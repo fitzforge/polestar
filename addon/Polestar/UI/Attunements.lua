@@ -394,7 +394,7 @@ Theme.OnChanged(changed)
 
 if UI.RegisterSection then
 	UI.RegisterSection({
-		key = KEY, label = L["Attunements"], icon = "key", order = 31,
+		key = KEY, label = L["Attunements"], icon = "key", order = 31, lite = true,
 		build = AT.Build,
 		render = AT.Render,
 	})

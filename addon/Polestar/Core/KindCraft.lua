@@ -942,7 +942,7 @@ function KC.Areas(s, gi, goal)
 	local kindLine = KC.KIND_LINE[verb]
 	for _, e in ipairs(list) do e.kinds = kindLine and KC.AreaKinds(kindLine, cands[e.i], v.pair) or nil end
 	-- `pair`: a paired gathering step's areas, which hold both skills' veins and herbs (Engine.AreaChoices).
-	return { verb = verb, pair = v.pair, list = list, safeFrom = #list == 0 and v.safeFrom or nil, safeZone = #list == 0 and v.safeZone or nil, out = out, what = item and itemName(item) or nil,
+	return { verb = verb, pair = v.pair, list = list, safeFrom = #list == 0 and v.safeFrom or nil, safeZone = #list == 0 and v.safeZone or nil, skillFrom = #list == 0 and v.skillFrom or nil, out = out, what = item and itemName(item) or nil,
 		step = s, goalIndex = gi }
 end
 
@@ -997,6 +997,7 @@ M.get = function(view, kind)
 				local p = type(gv.progress) == "table" and gv.progress or nil
 				e.need = p and p.max or a.needOf(goal)
 				e.have = min(p and p.cur or bags(goal.item), e.need)
+				e.taken = gv.status ~= "done" and a.takenFrom and a.takenFrom(goal) or nil
 			end
 			local w
 			-- A gather way that needs a gathering profession the character lacks (and the guide does not train:
@@ -1046,6 +1047,12 @@ M.get = function(view, kind)
 		e.need = e.need or 0
 		e.have = e.have or 0
 		e.done = e.status == "done"
+		if e.taken and not e.done then
+			local t = e.taken
+			local npc = t.npc and ((ns.Names and ns.Names.Npc and ns.Names.Npc(t.npc)) or t.name) or nil
+			e.ways = { { way = t.where, npc = npc, map = t.map, goalIndex = e.goalIndex, current = true } }
+		end
+		e.taken = nil
 	end
 	return { items = list, covers = covers, bagShort = bagShortage(list) }
 end

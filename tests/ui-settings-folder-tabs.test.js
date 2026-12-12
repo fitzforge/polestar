@@ -157,6 +157,24 @@ test('at 860 wide the tabs that do not fit show icons only, the label in the too
 	assert.equal(out.tip, out.label, 'the tooltip names the tab while compact');
 });
 
+// The window a player reported at (1447 x 1076 at Menu scale 90 %): Alerts &
+// toasts' six tabs keep their names there, the Changed filter at the right end.
+test('Alerts & toasts keeps its tab names at a 1447-wide window, Menu scale 90 %', () => {
+	const [out] = run(`
+		Polestar.Set("ui.menuScale", 0.9)
+		Polestar.Set("ui.optionsSize", { 1447, 1076 })
+		Polestar.UI.ShowOptions()
+		O.Select("alerts")
+		local f = O.frame.FolderTabs
+		local labels = {}
+		for _, b in ipairs(f.buttons) do if b:IsShown() then labels[#labels + 1] = b.Label:IsShown() and b.psTip or false end end
+		emit({ w = O.frame:GetWidth(), rightW = f.psOpts.rightWidth, compact = f.compact, labels = labels })`);
+	assert.equal(out.w, 1447);
+	assert.ok(out.rightW > 0, 'the filter stands at the right end');
+	assert.equal(out.compact, false, `the names fit: ${JSON.stringify(out)}`);
+	assert.deepEqual(out.labels, ['All alerts', 'Rare alert', 'Heads-up card', 'Transport alert', 'Class quest card', 'Guide']);
+});
+
 test('the filter at the right end takes its room: the tabs give way to icons for it', () => {
 	const [out] = run(`
 		Polestar.UI.ShowOptions()
@@ -212,7 +230,7 @@ test('the current page builds no folder tabs', () => {
 		O.Select("guidewindow")
 		local built = rawget(O.frame, "FolderTabs") ~= nil and O.frame.FolderTabs:IsShown()
 		G.SetOn(false)
-		emit({ folder = not classic, built = built, after = O.frame.FolderTabs:IsShown() })`, 'PolestarDB = { settings = {} }');
+		emit({ folder = not classic, built = built, after = O.frame.FolderTabs:IsShown() })`, 'PolestarDB = { settings = {}, optionsLayout = "classic" }');
 	assert.equal(out.folder, false);
 	assert.equal(out.built, true);
 	assert.equal(out.after, false);

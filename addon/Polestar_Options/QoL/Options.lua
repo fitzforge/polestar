@@ -85,7 +85,7 @@ function C.rewardAutoPick()
 end
 function C.rewardEquip()
 	return { kind = "toggle", key = "qol.rewardEquip", label = L["Wear reward upgrades"],
-		help = L["Puts on what a turn-in gives when it is an upgrade for your spec (with Gear advice on), once it reaches your bags and you are out of combat. Hold Shift at the turn-in to skip."],
+		help = L["Puts on what a turn-in gives when ForeverLevelingBiS calls it an upgrade (with Gear advice on), once it reaches your bags and you are out of combat. Hold Shift at the turn-in to skip."],
 		search = "auto equip, equip upgrades, wear gear, put on" }
 end
 function C.hideQuestTracker()
@@ -227,12 +227,12 @@ register(QUESTING, L["Buttons"], L["Targeting"], {
 -- Questing > Rewards & gear: the reward panel, and gear offered after a kill, a chest or a merchant.
 register(QUESTING, L["Rewards & gear"], L["Quest rewards"], {
 	{ kind = "toggle", key = "qol.rewardHighlight", label = L["Mark quest rewards"],
-		help = L["On the reward choices, a green arrow marks each upgrade for your spec (with Gear advice on), a thin frame in your accent colour the one to take, and a coin the one that sells for most."],
+		help = L["On the reward choices, a green arrow marks each ForeverLevelingBiS upgrade (with Gear advice on), a thin frame in your accent colour the one to take, and a coin the one that sells for most."],
 		search = "highlight reward, best reward, vendor price, upgrade" },
 	C.rewardAutoPick(),
 	C.rewardEquip(),
 	{ kind = "toggle", key = "qol.wearOffer", label = L["Offer gear upgrades"],
-		help = L["When gear from a kill, a chest or a merchant is an upgrade for your spec (with Gear advice on), the guide window offers to put it on. Nothing goes on until you press Wear it; Not this one stops it asking about that item."],
+		help = L["When gear from a kill, a chest or a merchant is a ForeverLevelingBiS upgrade (with Gear advice on), the guide window offers to put it on. Nothing goes on until you press Wear it; Not this one stops it asking about that item."],
 		search = "equip upgrades, loot upgrade, wear gear" },
 })
 
@@ -268,14 +268,7 @@ register(QUESTING, L["Quests"], L["Quest items"], {
 		search = "auction house, ah, auctioneer, buy, materials, shopping list, quest items, reagents" },
 })
 
--- References to the questing helpers' rows on Questing and Game, on Quality of Life's Quests tab.
-register(QOL, L["Quests"], L["Faster questing"], {
-	Ref("toggle", "behavior.autoAccept"), Ref("toggle", "behavior.autoTurnin"), Ref("toggle", "qol.skipGossip"),
-})
-register(QOL, L["Quests"], L["Rewards, buttons and tracker"], {
-	Ref("toggle", "qol.rewardAutoPick"), Ref("toggle", "qol.rewardEquip"), Ref("toggle", "qol.itemButton"),
-	Ref("toggle", "qol.questLoot", { child = true }), Ref("toggle", "qol.stepInteract"), Ref("toggle", "qol.instanceTrack"),
-})
+-- (QoL > Quests duplicate tab removed: all questing toggles live cleanly on Guiding > Questing.)
 
 -- Tooltips: a reference to every setting that adds a line to a game tooltip,
 -- by what the tooltip is of, each with the link to its home (`essentials`,
@@ -416,6 +409,7 @@ register(QOL, L["Vendors"], L["Merchants"], {
 local function restockSlider(kind, label, step, help)
 	local R = QoL.Restock
 	return { kind = "slider", label = label, min = 0, max = R.LIMITS[kind], step = step,
+		search = "restock, buy, vendor, supplies, water, drinks, food, arrows, bullets, ammo, consumables",
 		format = function(v) return v > 0 and tostring(math.floor(v + 0.5)) or L["Off"] end,
 		get = function() return R.Get(kind) end, set = function(v) R.Set(kind, v) end,
 		disabled = function() return not QoL.On("restock") end, help = help }

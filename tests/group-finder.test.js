@@ -15,6 +15,8 @@ w.moveTo(1429, 48.5, 42.5)
 w.accept(7, { { text = "Kobold Vermin slain: 0/10", required = 10 } }, "Kobold Camp Cleanup")
 stub.advance(1)
 GF = Polestar.GroupFinder
+origStepQuests = GF.Private.PolestarStepQuests
+GF.Private.PolestarStepQuests = function() return { 7 } end
 -- A search (S) from a player who runs it: their quest 7 at 3/10, the same language and faction as you.
 function heard(name, flags, size, quests)
 	g.search(name .. "-TestRealm", "S|" .. (name == "Ana" and "a1b2c3" or "d4e5f6") .. "|1429|490|430|5|MAGE|" .. (size or 0) .. "|" .. (flags or "A") .. "|e|" .. (quests or "7:k@3/10"))
@@ -446,7 +448,7 @@ stub.advance(8)
 GF.Search()
 stub.fire("PARTY_INVITE_REQUEST", "Mallory-TestRealm")
 emit(accepted)
--- A searcher with auto-group on, for a quest of our search: expected once the private position handshake completes within 200 yd.
+-- A searcher with auto-group on, for a quest of our search: expected once the private position handshake completes within 350 yd.
 heard("Ana", "gA")
 g.whisper("Ana-TestRealm", "P|a1b2c3|a|1429|490|430|gA")
 Polestar.Set("groupFinder.autoGroup", false)
@@ -702,7 +704,7 @@ emit(allTen)
 	assert.equal(preserved, true, 'all 10 custom channels remain untouched');
 });
 
-test('with Same zone only off, cross-zone players stay listed for manual invite while auto-group requires same zone within 200 yd', () => {
+test('with Same zone only off, cross-zone players stay listed for manual invite while auto-group requires same zone within 350 yd', () => {
 	const [listedFar, invitedFar, askedFar, acceptedFar, listedGap10, invitedGap10, invitedSameZone, acceptedSameZone] = run(`
 local accepted = 0
 AcceptGroup = function() accepted = accepted + 1 end
@@ -779,7 +781,7 @@ emit(#g.invited)
 UnitLevel = origUnitLevel
 `);
 	assert.equal(otherZoneInvited, 0, 'other zone does not auto-group');
-	assert.equal(sameZoneInvited, 1, 'same zone within 200 yd still auto-groups when level is unknown');
+	assert.equal(sameZoneInvited, 1, 'same zone within 350 yd still auto-groups when level is unknown');
 });
 
 test('Same zone only (on by default) filters other-zone players out of both the list and auto-group', () => {
@@ -906,7 +908,7 @@ GF.Private.Quests.Position = origPos
 });
 
 test('auto-group: never while you or they are on a taxi, and retries after landing', () => {
-	const [youFlags, youTaxiInvite, youTaxiAccept, afterLand, theyTaxiInvite, theyTaxiAccept] = run(`
+	const [youFlags, overflyFound, youTaxiInvite, youTaxiAccept, afterLand, theyTaxiInvite, theyTaxiAccept] = run(`
 local accepted = 0
 AcceptGroup = function() accepted = accepted + 1 end
 Polestar.Set("groupFinder.enabled", true)
@@ -914,13 +916,21 @@ Polestar.Set("groupFinder.autoGroup", true)
 stub.advance(8)
 GF.Private.Protocol.sid = "000000"
 GF.Search()
--- You are on a taxi: no auto-invite and no auto-accept; your flags carry "t".
-w.onTaxi = true
-emit(GF.Private.Protocol.Flags():find("t", 1, true) ~= nil)
+-- Match Ana on the ground while busy in combat so she has a fresh position and is deferred.
+stub.inCombat = true
 g.search("Ana-TestRealm", "S|a1b2c3|1429|||5|MAGE|0|gA|e|7:k@3/10")
-stub.advance(3)
+stub.advance(1)
 g.whisper("Ana-TestRealm", "P|a1b2c3|a|1429|535|425|gA")
+stub.advance(1)
+-- You board a taxi as combat drops: Group Finder pauses completely; your flags carry "t".
+w.onTaxi = true
+stub.inCombat = false
+stub.fire("PLAYER_REGEN_ENABLED")
+emit(GF.Private.Protocol.Flags():find("t", 1, true) ~= nil)
+-- Someone searching in a zone you fly over is ignored while on a taxi.
+g.search("Overfly-TestRealm", "S|c1c2c3|1429|||5|MAGE|0|gA|e|7:k@3/10")
 stub.advance(2)
+emit(GF.Private.Matcher.Get("Overfly-TestRealm") ~= nil)
 emit(#g.invited)
 stub.fire("PARTY_INVITE_REQUEST", "Ana-TestRealm")
 stub.advance(1)
@@ -942,6 +952,7 @@ stub.advance(1)
 emit(accepted)
 `);
 	assert.equal(youFlags, true, 'own flags carry "t" while on taxi');
+	assert.equal(overflyFound, false, 'player searching in a flown-over zone is not added while on taxi');
 	assert.equal(youTaxiInvite, 0, 'you on taxi: no auto-invite');
 	assert.equal(youTaxiAccept, 0, 'you on taxi: no auto-accept');
 	assert.equal(afterLand, 1, 'after landing, deferred peer is auto-invited');
@@ -1120,8 +1131,8 @@ emit(accepted)
 	assert.equal(acceptedLocal, 1, 'same-zone nearby invite is auto-accepted');
 });
 
-test('auto-group P handshake privacy and retry gap: ignores strangers, wrong sid, channel P, and does not loop after invite', () => {
-	const [strangerP, channelP, wrongSidP, validP, taxiCoords, invitesAfterRepeat] = run(`
+test('auto-group P handshake privacy and retry gap: ignores strangers, wrong sid, channel P, pauses on taxi, and does not loop after invite', () => {
+	const [strangerP, channelP, wrongSidP, taxiP, taxiCoords, validP, invitesAfterRepeat] = run(`
 Polestar.Set("groupFinder.enabled", true)
 Polestar.Set("groupFinder.autoGroup", true)
 stub.advance(8)
@@ -1144,18 +1155,20 @@ emit(sent("WHISPER", "P") - before)
 g.whisper("Ana-TestRealm", "P|deadbe|q|1429|490|430|gA")
 stub.advance(1)
 emit(sent("WHISPER", "P") - before)
--- Valid P|q from Ana while we are on a taxi: replies P|a with "t" flag and empty coords.
+-- While we are on a taxi: P|q gets no reply, and Protocol.Position itself still strips coords and sets "t".
 w.onTaxi = true
 g.whisper("Ana-TestRealm", "P|a1b2c3|q|1429|535|425|gA")
 stub.advance(1)
-local lastP
-for _, m in ipairs(p.sent) do if m.prefix == "PSGF" and m.chatType == "WHISPER" and m.text:sub(1, 1) == "P" then lastP = m.text end end
 emit(sent("WHISPER", "P") - before)
-emit(lastP and lastP:match("^P|%x+|a|%d+|(%d*)|(%d*)|([gtAH]*)$") or false)
--- Land: Ana is invited once; a repeat P|a within RETRY_GAP does not invite a second time.
+local taxiEncoded = GF.Private.Protocol.Position("a")
+emit(taxiEncoded:match("^P|%x+|a|%d+|(%d*)|(%d*)|([gtAH]*)$") or false)
+-- Land: valid P|q from listed peer now gets P|a reply and invites Ana once; repeat P|a within RETRY_GAP does not loop.
 w.onTaxi = false
 stub.fire("PLAYER_CONTROL_GAINED")
 stub.advance(1)
+g.whisper("Ana-TestRealm", "P|a1b2c3|q|1429|535|425|gA")
+stub.advance(1)
+emit(sent("WHISPER", "P") - before)
 g.whisper("Ana-TestRealm", "P|a1b2c3|a|1429|535|425|gA")
 stub.advance(1)
 emit(#g.invited)
@@ -1163,7 +1176,666 @@ emit(#g.invited)
 	assert.equal(strangerP, 0, 'stranger P|q gets no reply');
 	assert.equal(channelP, 0, 'channel P|q is ignored');
 	assert.equal(wrongSidP, 0, 'wrong-sid P|q is ignored');
-	assert.equal(validP, 1, 'valid P|q from listed peer gets P|a reply');
-	assert.equal(taxiCoords, '', 'while on taxi, P|a carries empty coords');
+	assert.equal(taxiP, 0, 'while on taxi, P|q gets no reply');
+	assert.equal(taxiCoords, '', 'while on taxi, Protocol.Position carries empty coords');
+	assert.equal(validP, 1, 'after landing, valid P|q from listed peer gets P|a reply');
 	assert.equal(invitesAfterRepeat, 1, 'RETRY_GAP prevents invite loops');
+});
+
+test('flight path pause: while on a taxi, no searches, auto-replies, matches, or auto-open happen; X clears stale peers; landing resumes cleanly', () => {
+	const [
+		searchWhileFlying, sentSWhileFlying, overflyFound, overflyReplies, peerNewFired,
+		staleRemovedByX, nearOpenWhileFlying, searchBtnWhileFlying,
+		afterLandFound, afterLandReplies, afterLandSearch, afterLandNearShown, searchBtnAfterLand,
+	] = run(`
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoReply", true)
+Polestar.Set("groupFinder.autoGroup", true)
+Polestar.Set("groupFinder.openNear", true)
+stub.advance(8)
+local peerNew = 0
+GF.Private.On("PEER_NEW", function() peerNew = peerNew + 1 end)
+GF.Private.PolestarStepQuests = function() return { 7 } end
+Polestar.Nav.GetDistance = function() return 50 end
+-- Match PreFlight before takeoff so we can verify X still cleans stale entries while flying.
+g.search("PreFlight-TestRealm", "S|112233|1429|||5|MAGE|0|A|e|7:k@3/10")
+stub.advance(3)
+local repliesBeforeFlight = sent("WHISPER", "R")
+local peerNewBeforeFlight = peerNew
+-- Board a flight path.
+w.onTaxi = true
+stub.fire("PLAYER_CONTROL_LOST")
+-- Starting a search while flying is blocked and broadcasts nothing.
+local sBefore = sent("CHANNEL", "S")
+local started = GF.Private.Comm.Search()
+emit(started)
+emit(sent("CHANNEL", "S") - sBefore)
+-- Flying over a zone: incoming S does not list, fire PEER_NEW, auto-reply, or invite.
+g.search("Overfly-TestRealm", "S|a1b2c3|1429|||5|MAGE|0|gA|e|7:k@3/10")
+stub.advance(3)
+local foundWhileFlying = GF.Found()
+local hasOverfly = false
+for _, name in ipairs(foundWhileFlying) do if name == "Overfly-TestRealm" then hasOverfly = true end end
+emit(hasOverfly)
+emit(sent("WHISPER", "R") - repliesBeforeFlight)
+emit(peerNew - peerNewBeforeFlight)
+-- X leave message from PreFlight still clears their stale entry cleanly.
+g.whisper("PreFlight-TestRealm", "X|112233")
+stub.advance(1)
+emit(#GF.Found())
+-- openNear does not pop open the panel while flying over an objective.
+GF.Private.UI.Hide()
+GF.Private.Nearby.Reset()
+emit(GF.Private.Nearby.Check())
+-- Search button in the panel is disabled while on a flight path.
+GF.Show()
+GF.Private.UI.Refresh()
+emit(GF.Private.UI.SearchButton():IsEnabled())
+GF.Private.UI.Hide()
+-- Land: Group Finder resumes cleanly.
+w.onTaxi = false
+stub.fire("PLAYER_CONTROL_GAINED")
+stub.advance(1)
+g.search("Landed-TestRealm", "S|445566|1429|||5|MAGE|0|A|e|7:k@3/10")
+stub.advance(3)
+emit(GF.Found())
+emit(sent("WHISPER", "R") - repliesBeforeFlight)
+emit(GF.Private.Comm.Search())
+emit(GF.Private.UI.IsShown())
+GF.Private.Comm.StopSearch()
+GF.Private.UI.Refresh()
+emit(GF.Private.UI.SearchButton():IsEnabled())
+`);
+	assert.equal(searchWhileFlying, false, 'search blocked while on a flight path');
+	assert.equal(sentSWhileFlying, 0, 'no search broadcast sent while on a flight path');
+	assert.equal(overflyFound, false, 'players in zones flown over are not added to matches');
+	assert.equal(overflyReplies, 0, 'no auto-reply sent while on a flight path');
+	assert.equal(peerNewFired, 0, 'no PEER_NEW notification fired while on a flight path');
+	assert.equal(staleRemovedByX, 0, 'X leave message still clears stale entries while flying');
+	assert.equal(nearOpenWhileFlying, false, 'openNear does not open panel while on a flight path');
+	assert.equal(searchBtnWhileFlying, false, 'Find a group button is disabled while on a flight path');
+	assert.deepEqual(afterLandFound, ['Landed-TestRealm'], 'matches resume after landing');
+	assert.equal(afterLandReplies, 1, 'auto-replies resume after landing');
+	assert.equal(afterLandSearch, true, 'searching works again after landing');
+	assert.equal(afterLandNearShown, true, 'openNear resumes and opens panel cleanly after landing');
+	assert.equal(searchBtnAfterLand, true, 'Find a group button re-enables after landing');
+});
+
+test('flight path pause: active autoRetry search pauses broadcasts mid-flight and resumes on landing; queued reply cancels on takeoff', () => {
+	const [
+		sBeforeFlight, sDuringFlight, rDuringFlight, queuedReplyDuringFlight,
+		sessionStillActive, sAfterLand, sNextTick,
+	] = run(`
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoReply", true)
+Polestar.Set("groupFinder.autoRetry", true)
+stub.advance(8)
+-- Start a search with autoRetry on the ground.
+GF.Search()
+local s0 = sent("CHANNEL", "S")
+emit(s0)
+-- A search arrives right before takeoff (schedules delayed answerLater), then player immediately boards a taxi.
+local r0 = sent("WHISPER", "R")
+g.search("JustBefore-TestRealm", "S|998877|1429|||5|MAGE|0|A|e|7:k@3/10")
+-- Clear matcher so autoRetry would otherwise keep broadcasting while flying.
+GF.Private.Matcher.Clear()
+w.onTaxi = true
+stub.fire("PLAYER_CONTROL_LOST")
+-- Advance across 25 seconds (multiple 10 s retry ticks) while flying: zero periodic search broadcasts.
+stub.advance(25)
+emit(sent("CHANNEL", "S") - s0)
+-- Incoming R reply while still flying: ignored, adds no match.
+g.whisper("OverflyR-TestRealm", "R|667788|1429|||5|MAGE|0|A|e|7@3/10")
+stub.advance(1)
+emit(#GF.Found())
+emit(sent("WHISPER", "R") - r0)
+emit(GF.Private.Session.Active())
+-- Land: paused search resumes immediately and continues periodic retries.
+w.onTaxi = false
+stub.fire("PLAYER_CONTROL_GAINED")
+stub.advance(1)
+emit(sent("CHANNEL", "S") - s0)
+stub.advance(10)
+emit(sent("CHANNEL", "S") - s0)
+`);
+	assert.equal(sBeforeFlight, 1, 'initial search broadcast sent on the ground');
+	assert.equal(sDuringFlight, 0, 'no periodic search broadcasts while on a flight path');
+	assert.equal(rDuringFlight, 0, 'incoming R while flying does not add matches');
+	assert.equal(queuedReplyDuringFlight, 0, 'pending delayed auto-reply does not send after takeoff');
+	assert.equal(sessionStillActive, true, 'active search session stays paused across flight');
+	assert.equal(sAfterLand, 1, 'search resumes broadcast on landing');
+	assert.equal(sNextTick, 2, 'periodic retry continues cleanly after resuming');
+});
+
+test('current-step-only search: ignores idle quest-log quests, shows searched quest(s) in panel, and refuses when current step has no open quest', () => {
+	const [
+		idlePanelShown, idlePanelText, sentSingle, activePanelShown, activePanelText,
+		multiSent, multiPanelText,
+		noStepOk, noStepSent, noStepPrint, noStepBtnEnabled, noStepForQuestShown, noStepEmptyText,
+	] = run(`
+Polestar.Set("groupFinder.enabled", true)
+stub.advance(8)
+-- Extra unfinished quests sitting in the quest log (NOT on step 1).
+w.accept(40, { { text = "Mining Tools: 0/4", type = "item", required = 4 } }, "Good Steel")
+w.accept(55, { { text = "Hogger slain: 0/1", required = 1 } }, "Wanted: Hogger (Elite)")
+w.accept(15, { { text = "Kobold Workers slain: 0/10", required = 10 } }, "Investigate Echo Ridge")
+stub.advance(1)
+-- Use real Step.lua with a guide: step 1 kills for quest 7; step 2 has only accept (40) + turnin (7).
+GF.Private.PolestarStepQuests = origStepQuests
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/step-only", pack = "test", title = "Step Only", minLevel = 1, maxLevel = 10, steps = {
+	{ title = "Kobolds", goals = { { t = "kill", quest = 7, oi = 1, target = "Kobold Vermin", count = 10, map = 1429, x = 47, y = 35 } } },
+	{ title = "Town", goals = {
+		{ t = "accept", quest = 40, title = "Good Steel", npc = 197, npcName = "Marshal McBride", map = 1429, x = 48.9, y = 41.6 },
+		{ t = "turnin", quest = 7, title = "Kobold Camp Cleanup", npc = 197, npcName = "Marshal McBride", map = 1429, x = 48.9, y = 41.6 },
+	} },
+} })
+Polestar.Engine.SetGuide("test/step-only")
+stub.advance(1)
+GF.Show()
+local UI = GF.Private.UI
+UI.Refresh()
+emit(UI.ForQuest():IsShown())
+emit(UI.ForQuest():GetText() or "")
+GF.Search()
+local function lastS()
+	local last
+	for _, m in ipairs(p.sent) do if m.prefix == "PSGF" and m.chatType == "CHANNEL" and m.text:sub(1, 1) == "S" then last = m.text end end
+	return last and last:match("|([^|]*)$") or ""
+end
+emit(lastS())
+UI.Refresh()
+emit(UI.ForQuest():IsShown())
+emit(UI.ForQuest():GetText() or "")
+GF.Private.Comm.StopSearch()
+-- Multi-quest live step: searches ONLY those two quests and names both in the panel.
+GF.Private.PolestarStepQuests = function() return { 7, 15 } end
+GF.Search()
+emit(lastS())
+UI.Refresh()
+emit(UI.ForQuest():GetText() or "")
+GF.Private.Comm.StopSearch()
+-- Finish quest 7 so the real guide advances to step 2 (accept 40 + turnin 7): no open groupable quest on current step,
+-- even though idle quests 40, 55, and 15 are still unfinished in the quest log.
+GF.Private.PolestarStepQuests = origStepQuests
+w.progress(7, 1, 10)
+stub.advance(2)
+local printed = {}
+local origPrint = Polestar.Print
+Polestar.Print = function(fmt, ...) printed[#printed + 1] = select("#", ...) > 0 and fmt:format(...) or fmt end
+local sBefore = sent("CHANNEL", "S")
+local ok = GF.Private.Comm.Search()
+Polestar.Print = origPrint
+UI.Refresh()
+emit(ok)
+emit(sent("CHANNEL", "S") - sBefore)
+emit(printed[#printed] or "")
+emit(UI.SearchButton():IsEnabled())
+emit(UI.ForQuest():IsShown())
+emit(UI.Empty and UI.Empty():GetText() or "")
+`);
+	assert.equal(idlePanelShown, true, 'panel shows current step quest before searching');
+	assert.match(idlePanelText, /Kobold Camp Cleanup/, 'panel names current step quest');
+	assert.equal(sentSingle, '7:k@0/10', 'search sends ONLY the current step quest, ignoring idle log quests');
+	assert.equal(activePanelShown, true, 'panel shows searched quest while searching');
+	assert.match(activePanelText, /Searching for.*Kobold Camp Cleanup/, 'panel names active searched quest');
+	assert.equal(multiSent, '7:k@0/10,15:k@0/10', 'multi-quest step sends only the step quests');
+	assert.match(multiPanelText, /Kobold Camp Cleanup.*Investigate Echo Ridge/, 'panel lists both quests being searched');
+	assert.equal(noStepOk, false, 'search refuses when current step has no open groupable quest');
+	assert.equal(noStepSent, 0, 'nothing broadcast when current step has no open quest');
+	assert.match(noStepPrint, /No quest to group for on your current step/i);
+	assert.equal(noStepBtnEnabled, false, 'Find a group button disabled when current step has no open quest');
+	assert.equal(noStepForQuestShown, false, 'forQuest line hidden when current step has no open quest');
+	assert.match(noStepEmptyText, /No quest to group for on your current step/i);
+});
+
+test('current-step-only matching and autoReply: incoming searches for idle quest-log quests get no reply, no list entry, and no auto-group', () => {
+	const [
+		idleFound, idleReplies, idlePeerNew, idleProbes, idleInvited, idleAccepted,
+		mixedFound, mixedPeerQuests, mixedReplyPayload,
+	] = run(`
+local accepted, peerNew = 0, 0
+AcceptGroup = function() accepted = accepted + 1 end
+GF.Private.On("PEER_NEW", function() peerNew = peerNew + 1 end)
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoReply", true)
+Polestar.Set("groupFinder.autoGroup", true)
+stub.advance(8)
+-- Quest 7 is on our current step; quest 40 sits idle in our quest log.
+w.accept(40, { { text = "Mining Tools: 0/4", type = "item", required = 4 } }, "Good Steel")
+stub.advance(1)
+GF.Private.Protocol.sid = "000000"
+-- Stranger searches ONLY for idle quest 40 (same zone, auto-group on, nearby): completely ignored.
+g.search("IdleSeeker-TestRealm", "S|a1b2c3|1429|||5|MAGE|0|gA|e|40:l@1/4")
+stub.advance(3)
+g.whisper("IdleSeeker-TestRealm", "P|a1b2c3|a|1429|535|425|gA")
+g.whisper("IdleSeeker-TestRealm", "G|a1b2c3|40")
+stub.fire("PARTY_INVITE_REQUEST", "IdleSeeker-TestRealm")
+stub.advance(3)
+emit(#GF.Found())
+emit(sent("WHISPER", "R"))
+emit(peerNew)
+emit(sent("WHISPER", "P"))
+emit(#g.invited)
+emit(accepted)
+-- Another player searches for BOTH quest 7 (current step) and quest 40 (idle in log):
+-- only quest 7 is matched and only quest 7 is sent in our R reply.
+g.search("Mixed-TestRealm", "S|b1b2b3|1429|||5|MAGE|0|A|e|7:k@3/10,40:l@1/4")
+stub.advance(3)
+emit(GF.Found())
+local e = GF.Private.Matcher.Get("Mixed-TestRealm")
+emit(e and e.quests or {})
+local lastR
+for _, m in ipairs(p.sent) do if m.prefix == "PSGF" and m.chatType == "WHISPER" and m.text:sub(1, 1) == "R" then lastR = m.text end end
+emit(lastR and lastR:match("|([^|]*)$") or "")
+`);
+	assert.equal(idleFound, 0, 'idle quest searcher is never listed');
+	assert.equal(idleReplies, 0, 'idle quest searcher gets no auto-reply');
+	assert.equal(idlePeerNew, 0, 'idle quest searcher fires no PEER_NEW');
+	assert.equal(idleProbes, 0, 'idle quest searcher gets no P handshake');
+	assert.equal(idleInvited, 0, 'idle quest searcher is never auto-invited');
+	assert.equal(idleAccepted, 0, 'idle quest searcher invite is never auto-accepted');
+	assert.deepEqual(mixedFound, ['Mixed-TestRealm'], 'current-step quest still matches');
+	assert.deepEqual(mixedPeerQuests, [7], 'matched entry only lists current-step quest 7, not idle 40');
+	assert.equal(mixedReplyPayload, '7@0/10', 'R reply only sends current-step quest 7, never leaks idle 40');
+});
+
+test('explicit single-quest search (Comm.Search(questID)): works for a non-step quest while still ignoring other idle quests', () => {
+	const [sentList, panelText, match40Found, match40Replies, idle55Found, idle55Replies] = run(`
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoReply", true)
+stub.advance(8)
+w.accept(40, { { text = "Mining Tools: 0/4", type = "item", required = 4 } }, "Good Steel")
+w.accept(55, { { text = "Hogger slain: 0/1", required = 1 } }, "Wanted: Hogger (Elite)")
+stub.advance(1)
+-- Current step is quest 7, but player explicitly searches for quest 40 via FindFor(40) / Comm.Search(40).
+GF.FindFor(40)
+local lastS
+for _, m in ipairs(p.sent) do if m.prefix == "PSGF" and m.chatType == "CHANNEL" and m.text:sub(1, 1) == "S" then lastS = m.text end end
+emit(lastS and lastS:match("|([^|]*)$") or "")
+local UI = GF.Private.UI
+UI.Refresh()
+emit(UI.ForQuest():GetText() or "")
+-- Peer on quest 40 matches and gets a reply.
+g.search("SteelMate-TestRealm", "S|c1c2c3|1429|||5|MAGE|0|A|e|40:l@2/4")
+stub.advance(3)
+emit(GF.Found())
+local r40 = sent("WHISPER", "R")
+emit(r40)
+-- Peer on unrelated idle quest 55 gets neither listed nor answered.
+g.search("HoggerMate-TestRealm", "S|d1d2d3|1429|||5|MAGE|0|A|e|55:g@0/1")
+stub.advance(3)
+emit(GF.Found())
+emit(sent("WHISPER", "R") - r40)
+`);
+	assert.equal(sentList, '40:l@0/4', 'explicit single-quest search broadcasts only quest 40');
+	assert.match(panelText, /Searching for.*Good Steel/, 'panel names explicit searched quest');
+	assert.deepEqual(match40Found, ['SteelMate-TestRealm'], 'peer on explicit searched quest is listed');
+	assert.equal(match40Replies, 1, 'peer on explicit searched quest gets reply');
+	assert.deepEqual(idle55Found, ['SteelMate-TestRealm'], 'unrelated idle quest peer is not listed');
+	assert.equal(idle55Replies, 0, 'unrelated idle quest peer gets no reply');
+});
+
+test('auto-group distance: accepts up to 350 yd in the same zone and rejects > 350 yd or another zone', () => {
+	const [
+		constYards, invited300, invited350, invited360, accepted360, dist360, invitedOtherZone, acceptedOtherZone,
+	] = run(`
+local accepted = 0
+AcceptGroup = function() accepted = accepted + 1 end
+w.addMap(1434, { name = "Stranglethorn Vale", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoGroup", true)
+Polestar.Set("groupFinder.sameZoneOnly", false)
+stub.advance(8)
+emit(GF.Private.Group.AUTO_GROUP_YARDS)
+GF.Private.Protocol.sid = "000000"
+GF.Search()
+-- Local player is at (48.5, 42.5) on map 1429 (1 unit x = 3 yd, 1 unit y = 2 yd).
+-- 300 yd away (x=585, y=425): within 350 yd -> auto-invited.
+g.search("Peer300-TestRealm", "S|a1b2c1|1429|||5|MAGE|0|gA|e|7:k@3/10")
+stub.advance(2)
+g.whisper("Peer300-TestRealm", "P|a1b2c1|a|1429|585|425|gA")
+stub.advance(1)
+emit(#g.invited)
+-- Exact 350 yd away (x=485, y=600 -> dy=175*2=350 yd): within 350 yd -> auto-invited.
+g.search("Peer350-TestRealm", "S|a1b2c2|1429|||5|MAGE|0|gA|e|7:k@3/10")
+stub.advance(2)
+g.whisper("Peer350-TestRealm", "P|a1b2c2|a|1429|485|600|gA")
+stub.advance(1)
+emit(#g.invited)
+-- 360 yd away (x=605, y=425 -> dx=120*3=360 yd): outside 350 yd -> NOT auto-invited and NOT auto-accepted.
+g.search("Peer360-TestRealm", "S|a1b2c3|1429|||5|MAGE|0|gA|e|7:k@3/10")
+stub.advance(2)
+g.whisper("Peer360-TestRealm", "P|a1b2c3|a|1429|605|425|gA")
+stub.advance(1)
+emit(#g.invited)
+stub.fire("PARTY_INVITE_REQUEST", "Peer360-TestRealm")
+stub.advance(1)
+emit(accepted)
+local e360 = GF.Private.Matcher.Get("Peer360-TestRealm")
+GF.Private.Matcher.List()
+emit(e360 and GF.Private.Widgets.Distance(e360) or false)
+-- Another zone (1434) even at identical coords: same-zone check still rejects.
+g.search("OtherZone-TestRealm", "S|a1b2c4|1434|||5|MAGE|0|gA|e|7:k@3/10")
+stub.advance(2)
+g.whisper("OtherZone-TestRealm", "P|a1b2c4|a|1434|485|425|gA")
+stub.advance(1)
+emit(#g.invited)
+stub.fire("PARTY_INVITE_REQUEST", "OtherZone-TestRealm")
+stub.advance(1)
+emit(accepted)
+`);
+	assert.equal(constYards, 350, 'AUTO_GROUP_YARDS is 350');
+	assert.equal(invited300, 1, '300 yd in same zone is auto-invited');
+	assert.equal(invited350, 2, '350 yd (exact boundary) in same zone is auto-invited');
+	assert.equal(invited360, 2, '360 yd in same zone is NOT auto-invited');
+	assert.equal(accepted360, 0, '360 yd invite is NOT auto-accepted');
+	assert.equal(dist360, '360 yd', '360 yd peer stays listed with distance');
+	assert.equal(invitedOtherZone, 2, 'different zone is NOT auto-invited');
+	assert.equal(acceptedOtherZone, 0, 'different zone invite is NOT auto-accepted');
+});
+
+test('pre-accept escort: RowWanted shows button on escort accept rows (hides on non-escort/done/skipped) and clicking it searches', () => {
+	const [
+		escortFlag, escortKnownId, escortDone, escortSkipped, nonEscortAccept,
+		btnShown, panelShown, sentList, forQuestText,
+	] = run(`
+stub.advance(8)
+emit(GF.RowWanted({ t = "accept", quest = 155, escort = true }))
+emit(GF.RowWanted({ t = "accept", quest = 219 }))
+emit(GF.RowWanted({ t = "accept", quest = 155, escort = true, status = "done" }))
+emit(GF.RowWanted({ t = "accept", quest = 155, escort = true, status = "skipped" }))
+emit(GF.RowWanted({ t = "accept", quest = 40 }))
+GF.Private.PolestarStepQuests = origStepQuests
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/escort-btn", pack = "test", title = "Escort Btn", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Escort", goals = { { t = "accept", quest = 155, escort = true, title = "The Defias Traitor", npc = 467, npcName = "The Defias Traitor", map = 1429, x = 42.5, y = 71.7 } } },
+	{ title = "Run", goals = { { t = "complete", quest = 155, escort = true, title = "The Defias Traitor", map = 1429, x = 42.5, y = 71.7 } } },
+} })
+Polestar.Engine.SetGuide("test/escort-btn")
+stub.advance(1)
+local btn
+for _, r in ipairs(Polestar.Theme.GuideParts().rows or {}) do
+	if r:IsShown() and r.psGoal and r.psGoal.quest == 155 and r.psGoal.t == "accept" then btn = r.psFinder end
+end
+emit(btn ~= nil and btn:IsShown())
+if btn then btn:GetScript("OnClick")(btn) end
+stub.advance(1)
+emit(GF.Private.UI.IsShown())
+local lastS
+for _, m in ipairs(p.sent) do if m.prefix == "PSGF" and m.chatType == "CHANNEL" and m.text:sub(1, 1) == "S" then lastS = m.text end end
+emit(lastS and lastS:match("|([^|]*)$") or "")
+GF.Private.UI.Refresh()
+emit(GF.Private.UI.ForQuest():GetText() or "")
+`);
+	assert.equal(escortFlag, true, 'escort accept row shows Group Finder button');
+	assert.equal(escortKnownId, true, 'known escort id accept row shows Group Finder button');
+	assert.equal(escortDone, false, 'done escort accept row hides button');
+	assert.equal(escortSkipped, false, 'skipped escort accept row hides button');
+	assert.equal(nonEscortAccept, false, 'non-escort accept row stays hidden');
+	assert.equal(btnShown, true, 'guide window renders finder button on escort accept row');
+	assert.equal(panelShown, true, 'clicking escort accept button opens panel');
+	assert.equal(sentList, '155:g', 'broadcasts escort quest with wire-compatible g kind');
+	assert.match(forQuestText, /Searching for.*The Defias Traitor/, 'panel shows real quest name before accept');
+});
+
+test('pre-accept escort: Step, Quests helpers, skip/complete exclusion, and non-escort blocking', () => {
+	const [
+		stepIds, isEscort, preAccept, pending, kind, state, progress, title, rel,
+		sentOk, sentList, decodedKind, nearOpened,
+		afterSkipStep, afterSkipRel, afterDoStep, afterCompleteGoalPreAccept,
+		donePreAccept, donePending, doneState, doneStep, doneSearchOk,
+		nonEscortPre, nonEscortState, nonEscortSearchOk, nonEscortPrint,
+	] = run(`
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.openNear", true)
+stub.advance(8)
+GF.Private.PolestarStepQuests = origStepQuests
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/escort-step", pack = "test", title = "Escort Step", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Escort", goals = {
+		{ t = "accept", quest = 155, escort = true, title = "The Defias Traitor", npc = 467, npcName = "The Defias Traitor", map = 1429, x = 42.5, y = 71.7 },
+		{ t = "accept", quest = 40, title = "A Fishy Peril", npc = 197, npcName = "Marshal McBride", map = 1429, x = 48.9, y = 41.6 },
+	} },
+	{ title = "Run", goals = { { t = "complete", quest = 155, escort = true, title = "The Defias Traitor", map = 1429, x = 42.5, y = 71.7 } } },
+} })
+Polestar.Engine.SetGuide("test/escort-step")
+stub.advance(1)
+local Q = GF.Private.Quests
+emit(GF.Private.PolestarStepQuests())
+emit(Q.IsEscort and Q.IsEscort(155) or false)
+emit(Q.PreAccept and Q.PreAccept(155) or false)
+emit(Q.Pending(155))
+emit(Q.Kind(155) or false)
+emit(Q.State(155))
+emit(Q.Progress(155))
+emit(Q.Title(155))
+emit(Q.Relevant())
+local ok = GF.Private.Comm.Search()
+emit(ok)
+local lastMsg
+for _, m in ipairs(p.sent) do if m.prefix == "PSGF" and m.chatType == "CHANNEL" and m.text:sub(1, 1) == "S" then lastMsg = m.text end end
+emit(lastMsg and lastMsg:match("|([^|]*)$") or "")
+local dec = lastMsg and GF.Private.Protocol.Decode(lastMsg)
+emit(dec and dec.quests and dec.quests[1] and dec.quests[1].kind or false)
+GF.Private.Comm.StopSearch()
+Polestar.Nav.GetDistance = function() return 40 end
+GF.Private.UI.Hide()
+GF.Private.Nearby.Reset()
+emit(GF.Private.Nearby.Check())
+GF.Private.UI.Hide()
+-- Skipping the escort via escort choice invalidates Step cache and excludes 155.
+Polestar.Engine.AnswerGroup(155, "skip")
+stub.advance(1)
+emit(#GF.Private.PolestarStepQuests())
+emit(#Q.Relevant())
+Polestar.Engine.AnswerGroup(155, "do")
+stub.advance(1)
+emit(GF.Private.PolestarStepQuests())
+-- Pre-accept escort on a combined accept+complete step (like real OOX escort steps) deduplicates cleanly before and after accept.
+Polestar.RegisterGuide({ id = "test/escort-combined", pack = "test", title = "Escort Combined", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Rescue", goals = {
+		{ t = "accept", quest = 219, escort = true, title = "Corporal Keeshan", npc = 349, npcName = "Corporal Keeshan", map = 1429, x = 28.0, y = 12.0 },
+		{ t = "complete", quest = 219, escort = true, title = "Corporal Keeshan", map = 1429, x = 28.0, y = 12.0 },
+	} },
+} })
+Polestar.Engine.SetGuide("test/escort-combined")
+stub.advance(1)
+emit(GF.Private.PolestarStepQuests())
+Polestar.Engine.SetGuide("test/escort-step")
+stub.advance(1)
+-- Completed escort is excluded everywhere.
+w.complete({ 155 })
+stub.fire("QUEST_TURNED_IN", 155)
+stub.advance(1)
+emit(Q.PreAccept and Q.PreAccept(155) or false)
+emit(Q.Pending(155))
+emit(Q.State(155))
+emit(#GF.Private.PolestarStepQuests())
+emit(GF.Private.Comm.Search(155))
+-- Non-escort quest not in quest log remains blocked.
+local printed = {}
+local origPrint = Polestar.Print
+Polestar.Print = function(fmt, ...) printed[#printed + 1] = select("#", ...) > 0 and fmt:format(...) or fmt end
+emit(Q.PreAccept and Q.PreAccept(40) or false)
+emit(Q.State(40))
+emit(GF.Private.Comm.Search(40))
+Polestar.Print = origPrint
+emit(printed[#printed] or "")
+`);
+	assert.deepEqual(stepIds, [155], 'PolestarStepQuests includes pre-accept escort and excludes non-escort accept');
+	assert.equal(isEscort, true);
+	assert.equal(preAccept, true);
+	assert.equal(pending, true);
+	assert.equal(kind, 'g');
+	assert.equal(state, 'open', 'pre-accept escort state is open, not gone');
+	assert.equal(progress, 0, 'pre-accept escort progress is 0, not 100 or nil');
+	assert.equal(title, 'The Defias Traitor', 'resolves real quest title before accept');
+	assert.deepEqual(rel, [{ id: 155, kind: 'g', step: true }]);
+	assert.equal(sentOk, true);
+	assert.equal(sentList, '155:g');
+	assert.equal(decodedKind, 'g', 'wire format decodes cleanly with existing protocol');
+	assert.equal(nearOpened, true, 'openNear works for pre-accept escort');
+	assert.equal(afterSkipStep, 0, 'skipping escort clears it from step cache');
+	assert.equal(afterSkipRel, 0);
+	assert.deepEqual(afterDoStep, [155], 'unskipping escort restores it');
+	assert.deepEqual(afterCompleteGoalPreAccept, [219], 'pre-accept escort on complete goal is included');
+	assert.equal(donePreAccept, false);
+	assert.equal(donePending, false);
+	assert.equal(doneState, 'done');
+	assert.equal(doneStep, 0);
+	assert.equal(doneSearchOk, false, 'completed escort cannot be searched');
+	assert.equal(nonEscortPre, false);
+	assert.equal(nonEscortState, 'gone');
+	assert.equal(nonEscortSearchOk, false, 'non-escort not in log cannot be searched');
+	assert.match(nonEscortPrint, /not open in your quest log/i);
+});
+
+test('pre-accept escort: Matcher matches and auto-replies between pre-accept players, handles in-log peer, auto-groups within 350 yd, and ignores off-step escorts', () => {
+	const [
+		foundBoth, replyPayload, inLogProgress, offStepFound, offStepReplies,
+		autoInvited, autoAccepted,
+	] = run(`
+local accepted = 0
+AcceptGroup = function() accepted = accepted + 1 end
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoReply", true)
+Polestar.Set("groupFinder.autoGroup", true)
+stub.advance(8)
+GF.Private.PolestarStepQuests = origStepQuests
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/escort-match", pack = "test", title = "Escort Match", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Escort", goals = { { t = "accept", quest = 155, escort = true, title = "The Defias Traitor", npc = 467, npcName = "The Defias Traitor", map = 1429, x = 42.5, y = 71.7 } } },
+} })
+Polestar.Engine.SetGuide("test/escort-match")
+stub.advance(1)
+-- Peer A is also pre-accept on escort 155: should match and get auto-reply even before we click Search.
+g.search("PreMate-TestRealm", "S|a1b2c1|1429|||15|WARRIOR|0|A|e|155:g")
+stub.advance(3)
+-- Peer B is already on escort 155 with 0/1: should match cleanly without nil error in PeerProgress.
+g.search("ActiveMate-TestRealm", "S|a1b2c2|1429|||15|PRIEST|0|A|e|155:g@0/1")
+stub.advance(3)
+local found = GF.Found()
+table.sort(found)
+emit(found)
+local lastR
+for _, m in ipairs(p.sent) do if m.prefix == "PSGF" and m.chatType == "WHISPER" and m.target == "PreMate-TestRealm" and m.text:sub(1, 1) == "R" then lastR = m.text end end
+emit(lastR and lastR:match("|([^|]*)$") or "")
+local activePeer = GF.Private.Matcher.Get("ActiveMate-TestRealm")
+emit(activePeer and GF.Private.Widgets.PeerProgress(activePeer, 155) or "")
+-- Off-step escort (219) must NOT match or trigger auto-reply.
+local rBefore = sent("WHISPER", "R")
+g.search("OtherEscort-TestRealm", "S|a1b2c3|1429|||15|MAGE|0|A|e|219:g")
+stub.advance(3)
+emit(GF.Private.Matcher.Get("OtherEscort-TestRealm") ~= nil)
+emit(sent("WHISPER", "R") - rBefore)
+-- Auto-group between two pre-accept players within 350 yd in the same zone.
+GF.Private.Protocol.sid = "000000"
+GF.Search()
+g.search("AutoMate-TestRealm", "S|b1b2b3|1429|||15|PALADIN|0|gA|e|155:g")
+stub.advance(3)
+g.whisper("AutoMate-TestRealm", "P|b1b2b3|a|1429|535|425|gA")
+stub.advance(1)
+emit(g.invited)
+stub.fire("PARTY_INVITE_REQUEST", "AutoMate-TestRealm")
+stub.advance(1)
+emit(accepted)
+`);
+	assert.deepEqual(foundBoth, ['ActiveMate-TestRealm', 'PreMate-TestRealm'], 'matches both pre-accept and already-active escort peers');
+	assert.equal(replyPayload, '155', 'auto-replies with escort quest id');
+	assert.equal(inLogProgress, '0/1', 'formats active peer progress cleanly when local player is pre-accept');
+	assert.equal(offStepFound, false, 'off-step escort does not match');
+	assert.equal(offStepReplies, 0, 'off-step escort does not auto-reply');
+	assert.deepEqual(autoInvited, ['AutoMate-TestRealm'], 'auto-group invites nearby same-zone pre-accept peer');
+	assert.equal(autoAccepted, 1, 'auto-group accepts expected pre-accept peer invite');
+});
+
+test('pre-accept escort: Session, Leave, Messages, and PartyBox survive pre-accept -> accept -> complete lifecycle', () => {
+	const [
+		sessionAfterLogUpdate, inviteWhisper, leaveActivePre, leaveQuestsPre, leaveAllDonePre,
+		boxModePre, boxPreviewPre, boxHasNotAccepted, boxHasDone, helloMsgPre,
+		preAcceptAfterTake, kindAfterTake, stateAfterTake, sessionAfterTake, leaveAllDoneAfterTake,
+		sessionAfterComplete, leaveAllDoneAfterComplete, boxModeAfterComplete,
+	] = run(`
+Polestar.Set("groupFinder.enabled", true)
+stub.advance(8)
+GF.Private.PolestarStepQuests = origStepQuests
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/escort-life", pack = "test", title = "Escort Life", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Escort", goals = { { t = "accept", quest = 155, escort = true, title = "The Defias Traitor", npc = 467, npcName = "The Defias Traitor", map = 1429, x = 42.5, y = 71.7 } } },
+	{ title = "Run", goals = { { t = "complete", quest = 155, escort = true, title = "The Defias Traitor", map = 1429, x = 42.5, y = 71.7 } } },
+} })
+Polestar.Engine.SetGuide("test/escort-life")
+stub.advance(1)
+-- Start searching before accepting; a log update burst must NOT prune the pre-accept escort.
+GF.FindFor(155)
+stub.fire("QUEST_LOG_UPDATE")
+stub.advance(2)
+emit(GF.Private.Session.Active())
+-- Match and invite peer before accepting.
+g.search("EscortMate-TestRealm", "S|c1c2c3|1429|||15|WARRIOR|0|A|e|155:g")
+stub.advance(3)
+GF.Private.Widgets.Invite(GF.Private.Matcher.Get("EscortMate-TestRealm"))
+emit(said("WHISPER")[1] or "")
+-- Peer joins party while escort is still NOT accepted.
+p.join("EscortMate", "TestRealm")
+stub.advance(2)
+emit(GF.Private.Leave.Active())
+emit(GF.Private.Leave.Quests())
+emit(GF.Private.Leave.AllDone())
+emit(GF.Private.PartyBox.Mode() or false)
+local f = GF.Private.PartyBox.Frame()
+emit(f and f.preview and f.preview:GetText() or "")
+-- Inspect PartyBox quest lines to verify clean formatting (not "done" and not blank).
+local hasNotAcc, hasDone = false, false
+if f then
+	for _, region in ipairs({ f:GetRegions() }) do
+		if region.GetText and region:IsShown() then
+			local txt = region:GetText() or ""
+			if txt:find("The Defias Traitor", 1, true) then
+				if txt:find("not accepted", 1, true) then hasNotAcc = true end
+				if txt:find("done", 1, true) then hasDone = true end
+			end
+		end
+	end
+end
+emit(hasNotAcc)
+emit(hasDone)
+emit(GF.Private.Messages.Expand("hello", { 155 }))
+-- Close hello box, verify Leave.Check does not trigger Goodbye before accepting.
+GF.Private.PartyBox.Other()
+GF.Private.Leave.Check()
+-- Now accept the escort quest into the quest log (event objective).
+w.accept(155, { { text = "Escort The Defias Traitor: 0/1", type = "event", required = 1 } }, "The Defias Traitor")
+stub.advance(2)
+emit(GF.Private.Quests.PreAccept(155))
+emit(GF.Private.Quests.Kind(155) or false)
+emit(GF.Private.Quests.State(155))
+emit(GF.Private.Session.Active())
+emit(GF.Private.Leave.AllDone())
+-- Now complete the escort objective: Session stops and Leave offers Goodbye!
+w.progress(155, 1, 1)
+stub.advance(3)
+emit(GF.Private.Session.Active())
+emit(GF.Private.Leave.AllDone())
+emit(GF.Private.PartyBox.Mode() or false)
+`);
+	assert.equal(sessionAfterLogUpdate, true, 'Session does not prune pre-accept escort on QUEST_LOG_UPDATE');
+	assert.match(inviteWhisper, /^Hi! I'm on The Defias Traitor too, I've sent you an invite\.$/);
+	assert.equal(leaveActivePre, true, 'Leave remembers pre-accept escort when group forms');
+	assert.deepEqual(leaveQuestsPre, [155]);
+	assert.equal(leaveAllDonePre, false, 'Leave does not think pre-accept escort is done or abandoned');
+	assert.equal(boxModePre, 'hello', 'PartyBox offers hello when pre-accept escort group forms');
+	assert.match(boxPreviewPre, /The Defias Traitor \(not accepted\)/, 'PartyBox preview formats pre-accept cleanly');
+	assert.equal(boxHasNotAccepted, true, 'PartyBox quest line shows not accepted');
+	assert.equal(boxHasDone, false, 'PartyBox quest line never shows done before accept');
+	assert.equal(helloMsgPre, "Hi all! I'm on The Defias Traitor (not accepted).");
+	assert.equal(preAcceptAfterTake, false, 'PreAccept becomes false once accepted into log');
+	assert.equal(kindAfterTake, 'g', 'in-log escort with event objective keeps kind g');
+	assert.equal(stateAfterTake, 'open');
+	assert.equal(sessionAfterTake, true, 'Session stays active after accepting escort');
+	assert.equal(leaveAllDoneAfterTake, false, 'Leave stays open after accepting escort');
+	assert.equal(sessionAfterComplete, false, 'Session stops once escort completes');
+	assert.equal(leaveAllDoneAfterComplete, true, 'Leave detects escort completion');
+	assert.equal(boxModeAfterComplete, 'goodbye', 'PartyBox offers goodbye once escort completes');
 });

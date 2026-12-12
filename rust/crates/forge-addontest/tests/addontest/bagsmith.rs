@@ -105,6 +105,7 @@ fn bagsmith_verdicts_follow_settings_items_and_refresh_events() {
 		r#"
 local G, Q, QoL = Polestar.Gear, Polestar.QuestDB, Polestar.QoL
 assert(widgets.polestar_upgrade and widgets.polestar_quest_needed and widgets.polestar_step_glow and widgets.polestar_keep_lock)
+G.UsesFLB = function() return true end
 G.IsUpgrade = function(link) return link == "item:9002" end
 G.FillsEmptySlot = function() return false end
 Q.IsRunning = function() return true end

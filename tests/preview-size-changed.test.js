@@ -35,7 +35,8 @@ f:SetSize(300, 40)`);
 });
 
 test('the settings window at its smallest size shows the search wording that fits, not the longest', () => {
-	const dump = P.dumpPanel({ roots: ['PolestarOptions'], script: 'Polestar.Set("ui.optionsSize", { 860, 560 })\nPolestar.UI.ShowOptions("guide")' }, prelude);
+	// Classic single-row header narrows the search box at 860x560 so OnSizeChanged refits its placeholder.
+	const dump = P.dumpPanel({ roots: ['PolestarOptions'], script: 'Polestar.DB().optionsLayout = "classic"\nPolestar.Set("ui.optionsSize", { 860, 560 })\nPolestar.UI.ShowOptions("guide")' }, prelude);
 	const shown = dump.objects.filter((o) => o.kind === 'FontString' && o.shown && o.text).map((o) => o.text);
 	assert.ok(!shown.includes('Ask or search: how do I hide the arrow?'), shown.join(' | '));
 	P.cleanupPacks();

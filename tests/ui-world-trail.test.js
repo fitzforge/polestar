@@ -17,8 +17,10 @@ test('the Ground trail page opens by its key, by /polestar trail and from a note
  const [out] = run(`
   local result = {}
   local function at()
-   local tab
-   for name, view in pairs(O.page.views) do if view == O.view then tab = name end end
+   local tab = O.view and rawget(O.view, "psTab") and O.view.psTab.name
+   if not tab and O.page.views then
+    for name, view in pairs(O.page.views) do if view == O.view then tab = name end end
+   end
    return O.page.key .. ": " .. PolestarOptions.Title:GetText() .. " > " .. (tab or "")
   end
   UI.ShowOptions("groundtrail"); result.groundtrail = at()
@@ -34,8 +36,8 @@ test('the Ground trail page opens by its key, by /polestar trail and from a note
    if p.key == "groundtrail" then result.pages = result.pages + 1; result.tabs = p.tabs end
   end
   emit(result)`);
- assert.deepEqual(out, { groundtrail:'groundtrail: Ground trail > Trail', slash:'groundtrail: Ground trail > Trail',
-  note:'groundtrail: Ground trail > Trail', guideSwitch:false, pages:1, tabs:['Trail'] });
+ assert.deepEqual(out, { groundtrail:'groundtrail: Guiding › Ground trail > Trail', slash:'groundtrail: Guiding › Ground trail > Trail',
+  note:'groundtrail: Guiding › Ground trail > Trail', guideSwitch:false, pages:1, tabs:['Trail'] });
 });
 
 test('Ground trail is opt-in with native searchable controls on its own page without changing the map style', () => {
@@ -44,7 +46,10 @@ test('Ground trail is opt-in with native searchable controls on its own page wit
 		UI.ShowOptions("groundtrail")
 		local controls = O.Controls("groundtrail", "Trail")
 		local row = controls["nav.worldTrail"]
-		local result = { found = row ~= nil, off = Polestar.Get("nav.worldTrail") == false }
+		local result = { found = row ~= nil, off = Polestar.Get("nav.worldTrail") == false, folded = controls["nav.worldTrailWaypoint"] == nil }
+		-- Turning the trail on unfolds its Legend card so every control is drawn.
+		Polestar.Set("nav.worldTrail", true)
+		controls = O.Controls("groundtrail", "Trail")
 		result.controls = {}
 		for key in pairs(controls) do
 			if key:find("^nav%.") then result.controls[#result.controls + 1] = key end
@@ -56,6 +61,7 @@ test('Ground trail is opt-in with native searchable controls on its own page wit
 		emit(result)`);
 	assert.equal(out.found, true, 'one master switch, in the header of the page\'s first section');
 	assert.equal(out.off, true);
+	assert.equal(out.folded, true, 'grouped Legend card folds while the trail is off');
 	assert.equal(out.mapStyle, 'dots');
 	assert.equal(out.search, true);
 	assert.deepEqual(out.controls, [
@@ -91,7 +97,7 @@ test('the trail has its own waypoint switch, on by default, and the page warns i
 		result.popups = Polestar.UI.WorldTrailIntro and Polestar.UI.WorldTrailIntro.frame and Polestar.UI.WorldTrailIntro.frame:IsShown() or false
 		emit(result)`);
 	assert.equal(out.default, true, 'on by default');
-	assert.deepEqual(out.off, { warned: false, switch: true, enabled: false });
+	assert.deepEqual(out.off, { warned: false, switch: false, enabled: false }, 'while the trail is off its Legend card is folded and no warning shows');
 	assert.deepEqual(out.on, { warned: false, switch: true, enabled: true });
 	assert.deepEqual(out.blind, { warned: true, switch: true, enabled: true }, 'the warning shows while that switch is off');
 	assert.equal(out.blindOff, true);
@@ -108,6 +114,9 @@ test('native sliders, saved looks and confirmed reset work without changing map 
 		Polestar.Set("ui.scale", 1.2)
 		UI.ShowOptions("groundtrail")
 		local c = O.Controls("groundtrail", "Trail")
+		local result = { controlsOff = not Polestar.Widgets.Enabled(c["nav.worldTrailIntensity"]) }
+		c["nav.worldTrail"]:Click()
+		c = O.Controls("groundtrail", "Trail")
 		local look = c["Look"]
 		local function offered(name)
 			look.Button:Click() -- opens the list
@@ -125,8 +134,6 @@ test('native sliders, saved looks and confirmed reset work without changing map 
 			end
 			error("no such look in the list: " .. name)
 		end
-		local result = { controlsOff = not Polestar.Widgets.Enabled(c["nav.worldTrailIntensity"]) }
-		c["nav.worldTrail"]:Click()
 		result.noSavedLook = not offered("Your saved look")
 		result.controlsOn = Polestar.Widgets.Enabled(c["nav.worldTrailIntensity"])
 		stub.RunScript(c["nav.worldTrailIntensity"].Slider, "OnValueChanged", 1, true)
@@ -166,6 +173,9 @@ test('the Look row names the look in use, lists every look and applies one in a 
 	const [out] = run(`
 		UI.ShowOptions("groundtrail")
 		local c = O.Controls("groundtrail", "Trail")
+		local result = { off = c["Look"] == nil }
+		c["nav.worldTrail"]:Click()
+		c = O.Controls("groundtrail", "Trail")
 		local look = c["Look"]
 		local function shown() return look.Button.Label:GetText() end
 		local function list()
@@ -184,8 +194,7 @@ test('the Look row names the look in use, lists every look and applies one in a 
 			end
 			error("no such look in the list: " .. name)
 		end
-		local result = { off = not Polestar.Widgets.Enabled(look), label = look.Label:GetText() }
-		c["nav.worldTrail"]:Click()
+		result.label = look.Label:GetText()
 		result.on = Polestar.Widgets.Enabled(look)
 		result.fresh, result.looks = shown(), list()
 		pick("Breadcrumbs")

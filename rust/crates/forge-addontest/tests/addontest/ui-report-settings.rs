@@ -284,12 +284,12 @@ set("behavior.whileHereTurninSeconds", 33.3333)
 set("behavior.trainReminder", "off")
 set("behavior.closeSkipped", false)
 set("behavior.noSuchSetting", true)
-set("gear.spec", { WARRIOR = "arms" })
+set("gear.minUpgrade", 5)
 emit(section(R.Details()).lines)"#);
 	assert_eq!(
 		strs(&out[0]),
-		["Settings: profile Default (account) \u{b7} 4 changed", "behavior.closeSkipped=off behavior.trainReminder=2->off behavior.whileHereTurninSeconds=20->33.33", "gear.spec.WARRIOR=auto->arms",],
-		"numbers to two places, a choice's id, a record's own key; a key no module registers (an old or a newer Polestar's) is no setting"
+		["Settings: profile Default (account) \u{b7} 4 changed", "behavior.closeSkipped=off behavior.trainReminder=2->off behavior.whileHereTurninSeconds=20->33.33", "gear.minUpgrade=1->5",],
+		"numbers to two places, a choice's id; a key no module registers (an old or a newer Polestar's) is no setting"
 	);
 }
 

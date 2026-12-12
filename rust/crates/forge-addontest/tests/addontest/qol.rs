@@ -5100,10 +5100,7 @@ fn rewards_a_reward_that_never_goes_on_its_bind_confirmation_cancelled_holds_up_
 fn rewards_with_the_real_gear_module_a_two_hander_stays_on_against_a_one_hander_that_wins_only_with_a_bag_shield_rings_end_as_the_best_two() {
 	let out = emitted(&RunAddon {
 		stubs: vec!["stub_qol.lua"],
-		addons: vec![Addon::files(
-			"Polestar",
-			&["Core/Init.lua", "Core/Compat.lua", "Theme/Theme.xml", "Gear/ItemDB.lua", "Gear/Weights.lua", "Gear/SpecData.lua", "Gear/PawnStats.lua", "Gear/Pawn.lua", "Gear/Gear.lua", "QoL/QoL.xml"],
-		)],
+		addons: vec![Addon::files("Polestar", &["Core/Init.lua", "Core/Compat.lua", "Theme/Theme.xml", "Gear/ItemDB.lua", "Gear/FLB.lua", "Gear/Gear.lua", "QoL/QoL.xml"])],
 		before: r#"
 			local q = stub.qol
 			q.level = 30
@@ -5127,6 +5124,26 @@ fn rewards_with_the_real_gear_module_a_two_hander_stays_on_against_a_one_hander_
 				[9010] = "11 20 15 2 4 0 sta5", [9011] = "11 20 15 2 4 0 sta2",
 				[9012] = "11 20 15 2 4 0 sta4", [9013] = "11 25 20 3 4 0 sta6",
 			})
+			local flbScores = { [9032] = 126.9, [9033] = 67.6, [9034] = 70, [9035] = 160, [9010] = 2.5, [9011] = 1, [9012] = 2, [9013] = 3 }
+			local function idOf(item)
+				if type(item) == "number" then return item end
+				return tonumber(tostring(item):match("item:(%d+)"))
+			end
+			ForeverLevelingBiS_API = {
+				version = 2,
+				OnChanged = function() end,
+				ScoreItem = function(item) return flbScores[idOf(item)] end,
+				GetGain = function(item)
+					local id = idOf(item)
+					local s = flbScores[id]
+					if not s then return nil end
+					if id >= 9010 and id <= 9013 then
+						local a, b = flbScores[q.worn[11]] or 0, flbScores[q.worn[12]] or 0
+						return s - math.min(a, b)
+					end
+					return s - (flbScores[q.worn[16]] or 0)
+				end,
+			}
 			for _, id in ipairs({ 9032, 9033, 9034, 9035, 9010, 9011, 9012, 9013 }) do q.items[id] = { name = "Item " .. id } end
 			q.landRewards = true
 			set("rewardEquip", true)
@@ -5151,7 +5168,7 @@ fn rewards_with_the_real_gear_module_a_two_hander_stays_on_against_a_one_hander_
 
 			q.calls = {}
 			turnIn({ { id = 9035 } }, {})
-			emit({ worn = worn(), main = q.worn[16], said = printed("Wearing |Hitem:9035|h%[Item 9035%]|h %(%+27%%%)") })
+			emit({ worn = worn(), main = q.worn[16], said = printed("Wearing |Hitem:9035|h%[Item 9035%]|h %(%+26%%%)") })
 
 			q.calls = {}
 			q.worn[11], q.worn[12] = 9013, 9011   -- 3 and 1
@@ -5310,7 +5327,7 @@ fn rewards_a_line_beside_the_heading_says_what_the_upgrade_arrows_were_scored_fo
 	assert_eq!((first["point"].clone(), first["onHeading"].clone(), first["relPoint"].clone(), first["x"].clone()), (json!("RIGHT"), json!(true), json!("RIGHT"), json!(0)));
 	assert_eq!(first["clear"], true, "clear of the heading's text: {first}");
 	assert_eq!(first["whole"], true, "the text fits whole in the room left: {first}");
-	assert_eq!(out[1], json!(["Scored for Arcane, from your talents", "Click: choose the stat weights"]));
+	assert_eq!(out[1], json!(["Scored for Arcane, from your talents", "Click: open Gear advice settings"]));
 	assert_eq!(out[2], 1, "a click opens Stat weights");
 	assert_eq!(out[3], false, "no upgrade arrow: no line");
 	assert_eq!(out[4], false, "the marks off: no line");

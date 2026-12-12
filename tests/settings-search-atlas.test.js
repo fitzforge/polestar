@@ -1,6 +1,6 @@
 'use strict';
 // A player could not find how to turn Atlas off (Discord, 0.4.5): the Standard / Atlas choice is a layout card on
-// Settings > Look > Guide window > Essentials > Presets, and searching "atlas" found only the fold-done-goals row.
+// Settings > Look > Guide window > Essentials > Layout, and searching "atlas" found only the fold-done-goals row.
 // The row with layout cards answers for them: "atlas" and "turn off atlas" put it first, and its chevron goes there.
 
 const { test } = require('node:test');
@@ -35,7 +35,7 @@ test('"atlas" and "turn off atlas" find the guide window\'s presets row first, t
 	for (const q of ['atlas', 'turn off atlas', 'atlas layout']) {
 		const hit = out[q];
 		assert.equal(hit.kind, 'cards', `${q}: ${JSON.stringify(hit)}`);
-		assert.match(hit.title, /Guide window.*Essentials.*Presets/, `${q}: ${hit.title}`);
+		assert.match(hit.title, /Guide window.*Layout/, `${q}: ${hit.title}`);
 				// The row that holds the layout cards (Atlas's when Polestar_Skins is installed; the stub has none) and Standard.
 		assert.equal(hit.layouts, true, `${q}: the row with the layout cards`);
 		assert.match(hit.cards, /\bstandard\b/, `${q}: the Standard card (${hit.cards})`);

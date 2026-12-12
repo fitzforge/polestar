@@ -2279,10 +2279,12 @@ fn world_map_canvas_scale_override_rescales_pins_and_route_strokes_when_getcanva
 	assert!((f(&clamped["strokeScreen"]) - base_screen).abs() < 1e-4, "6x stroke thickness stays constant: {clamped}");
 }
 
-// When a minimap addon parks Blizzard's Minimap at alpha 0 while keeping Minimap:IsVisible() true, RouteLines must
-// hide/clear its minimap strokes and stop ticking, then redraw cleanly when alpha returns to 1.
+// #6092, #6125: minimap companion addons such as OpenMap - Minimap set Blizzard's Minimap to alpha 0 while keeping
+// Minimap:IsVisible() true so addon route lines render on top of their painted minimap. RouteLines must keep drawing
+// and animating at alpha 0, and pause only when Minimap is genuinely hidden (Minimap:Hide() / IsVisible() == false),
+// resuming immediately on Minimap:Show().
 #[test]
-fn minimap_route_lines_hide_and_stop_drawing_when_minimap_effective_alpha_is_zero_and_resume_at_one() {
+fn minimap_route_lines_keep_drawing_at_alpha_zero_and_pause_only_when_minimap_is_hidden() {
 	let out = painted(
 		r#"
 		Polestar.Set("nav.travel", false)
@@ -2304,15 +2306,16 @@ fn minimap_route_lines_hide_and_stop_drawing_when_minimap_effective_alpha_is_zer
 		S.Minimap = function(...) draws = draws + 1; return layout(...) end
 		S.Flow = function(...) draws = draws + 1; return flow(...) end
 		local r = {
-			before = { mmShown = mm:IsShown(), strokes = R.GetStrokes("minimap").n, lines = shown(mm) },
+			before = { mmShown = mm:IsShown(), mmVisible = mm:IsVisible(), strokes = R.GetStrokes("minimap").n, lines = shown(mm) },
 		}
-		-- Minimap stays shown/visible, but its effective alpha drops to 0.
+		-- OpenMap - Minimap pattern: Minimap stays shown/visible while its effective alpha is 0.
 		Minimap:SetAlpha(0)
 		stub.advance(0.2)
 		r.alphaZero = {
 			minimapVisible = Minimap:IsVisible(),
 			minimapAlpha = Minimap:GetEffectiveAlpha(),
 			mmShown = mm:IsShown(),
+			mmVisible = mm:IsVisible(),
 			strokes = R.GetStrokes("minimap").n,
 			lines = shown(mm),
 		}
@@ -2321,26 +2324,66 @@ fn minimap_route_lines_hide_and_stop_drawing_when_minimap_effective_alpha_is_zer
 			nav.place(0, -i * 2)
 			stub.advance(0.05)
 		end
-		r.whileHidden = { runs = runs, draws = draws, mmShown = mm:IsShown(), strokes = R.GetStrokes("minimap").n }
-		-- Alpha returns to 1 with no further movement: strokes redraw and animation resumes.
-		Minimap:SetAlpha(1)
+		r.walkingAtAlphaZero = {
+			runs = runs,
+			draws = draws,
+			mmShown = mm:IsShown(),
+			strokes = R.GetStrokes("minimap").n,
+			lines = shown(mm),
+		}
+		R.Refresh()
+		r.refreshedAtAlphaZero = { mmShown = mm:IsShown(), strokes = R.GetStrokes("minimap").n, lines = shown(mm) }
+		-- Truly hidden minimap: Minimap:Hide() makes mm non-visible and stops ticking/redraws.
+		Minimap:Hide()
 		stub.advance(0.2)
-		r.resumed = { mmShown = mm:IsShown(), strokes = R.GetStrokes("minimap").n, lines = shown(mm) }
+		r.hiddenState = { minimapVisible = Minimap:IsVisible(), mmVisible = mm:IsVisible() }
+		runs, draws = 0, 0
+		for i = 21, 40 do
+			nav.place(0, -i * 2)
+			stub.advance(0.05)
+		end
+		r.whileHidden = { runs = runs, draws = draws, mmVisible = mm:IsVisible() }
+		-- Showing Minimap again (even at alpha 0) immediately redraws at the new position and resumes animation.
+		runs, draws = 0, 0
+		Minimap:Show()
+		r.resumed = {
+			minimapVisible = Minimap:IsVisible(),
+			mmVisible = mm:IsVisible(),
+			strokes = R.GetStrokes("minimap").n,
+			lines = shown(mm),
+			draws = draws,
+		}
 		runs, draws = 0, 0
 		stub.advance(0.5)
 		r.afterResume = { runs = runs, draws = draws }
 		emit(r)"#,
 	);
 	assert_eq!(out["before"]["mmShown"], true, "baseline minimap route shown: {}", out["before"]);
+	assert_eq!(out["before"]["mmVisible"], true, "baseline minimap route visible: {}", out["before"]);
 	assert!(f(&out["before"]["strokes"]) > 3.0 && out["before"]["lines"] == out["before"]["strokes"], "baseline strokes painted: {}", out["before"]);
 	assert_eq!(out["alphaZero"]["minimapVisible"], true, "Minimap:IsVisible() stays true");
 	assert_eq!(f(&out["alphaZero"]["minimapAlpha"]), 0.0, "Minimap:GetEffectiveAlpha() is 0");
-	assert_eq!(out["alphaZero"]["mmShown"], false, "minimap route frame hides at alpha 0: {}", out["alphaZero"]);
-	assert_eq!(f(&out["alphaZero"]["strokes"]), 0.0, "minimap strokes cleared at alpha 0: {}", out["alphaZero"]);
-	assert_eq!(f(&out["alphaZero"]["lines"]), 0.0, "minimap line textures hidden at alpha 0: {}", out["alphaZero"]);
-	assert_eq!(f(&out["whileHidden"]["runs"]), 0.0, "driver stops ticking at alpha 0: {}", out["whileHidden"]);
-	assert_eq!(f(&out["whileHidden"]["draws"]), 0.0, "no minimap route redraws while alpha is 0: {}", out["whileHidden"]);
-	assert_eq!(out["resumed"]["mmShown"], true, "minimap route frame returns at alpha 1: {}", out["resumed"]);
-	assert!(f(&out["resumed"]["strokes"]) > 3.0 && out["resumed"]["lines"] == out["resumed"]["strokes"], "strokes redraw at alpha 1: {}", out["resumed"]);
-	assert!(f(&out["afterResume"]["runs"]) > 0.0 && f(&out["afterResume"]["draws"]) > 0.0, "flowing animation resumes at alpha 1: {}", out["afterResume"]);
+	assert_eq!(out["alphaZero"]["mmShown"], true, "minimap route frame stays shown at alpha 0: {}", out["alphaZero"]);
+	assert_eq!(out["alphaZero"]["mmVisible"], true, "minimap route frame stays visible at alpha 0: {}", out["alphaZero"]);
+	assert!(f(&out["alphaZero"]["strokes"]) > 3.0 && out["alphaZero"]["lines"] == out["alphaZero"]["strokes"], "minimap strokes stay painted at alpha 0: {}", out["alphaZero"]);
+	assert!(f(&out["walkingAtAlphaZero"]["runs"]) > 0.0, "driver keeps ticking at alpha 0: {}", out["walkingAtAlphaZero"]);
+	assert!(f(&out["walkingAtAlphaZero"]["draws"]) > 0.0, "minimap route redraws while walking at alpha 0: {}", out["walkingAtAlphaZero"]);
+	assert_eq!(out["walkingAtAlphaZero"]["mmShown"], true, "minimap route frame stays shown while walking at alpha 0");
+	assert!(f(&out["walkingAtAlphaZero"]["strokes"]) > 3.0 && out["walkingAtAlphaZero"]["lines"] == out["walkingAtAlphaZero"]["strokes"], "strokes stay painted while walking at alpha 0");
+	assert_eq!(out["refreshedAtAlphaZero"]["mmShown"], true, "Refresh keeps minimap route shown at alpha 0: {}", out["refreshedAtAlphaZero"]);
+	assert!(
+		f(&out["refreshedAtAlphaZero"]["strokes"]) > 3.0 && out["refreshedAtAlphaZero"]["lines"] == out["refreshedAtAlphaZero"]["strokes"],
+		"Refresh keeps strokes painted at alpha 0: {}",
+		out["refreshedAtAlphaZero"]
+	);
+	assert_eq!(out["hiddenState"]["minimapVisible"], false, "Minimap:Hide() clears IsVisible()");
+	assert_eq!(out["hiddenState"]["mmVisible"], false, "mm becomes non-visible when Minimap is hidden");
+	assert_eq!(f(&out["whileHidden"]["runs"]), 0.0, "driver stops ticking when Minimap is hidden: {}", out["whileHidden"]);
+	assert_eq!(f(&out["whileHidden"]["draws"]), 0.0, "no minimap route redraws while Minimap is hidden: {}", out["whileHidden"]);
+	assert_eq!(out["whileHidden"]["mmVisible"], false, "mm stays non-visible while Minimap is hidden");
+	assert_eq!(out["resumed"]["minimapVisible"], true, "Minimap:Show() restores IsVisible()");
+	assert_eq!(out["resumed"]["mmVisible"], true, "mm becomes visible again on Show: {}", out["resumed"]);
+	assert!(f(&out["resumed"]["strokes"]) > 3.0 && out["resumed"]["lines"] == out["resumed"]["strokes"], "strokes stay painted on Show: {}", out["resumed"]);
+	assert!(f(&out["resumed"]["draws"]) >= 1.0, "route redrew immediately on Show: {}", out["resumed"]);
+	assert!(f(&out["afterResume"]["runs"]) > 0.0 && f(&out["afterResume"]["draws"]) > 0.0, "flowing animation resumes on Show: {}", out["afterResume"]);
 }

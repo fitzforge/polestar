@@ -18,6 +18,7 @@
 --   Pins.SetLayerVisible(layer, visible)
 --   pin = { map, x, y, f, icon, size, color = { r, g, b, a }, tooltip = string | function(tooltip),
 --           onClick = function(button, owner), priority, text }
+--   onMinimapClick(button, owner) overrides onClick on the minimap only.
 --   text: a few characters (a step number) drawn on the pin, outlined, in its colour's alpha.
 --   Additive pin fields: c, wx, wy (world position instead of map/x/y), glow (soft halo),
 --   area (yards: a soft disc of that radius under the pin, in the pin's colour, on the world
@@ -868,8 +869,9 @@ local function showTooltip(owner, p)
 	GameTooltip:Show()
 end
 
-local function click(p, button, owner)
-	if p and type(p.onClick) == "function" then ns.SafeCall(p.onClick, button, owner) end
+local function click(p, button, owner, minimap)
+	local fn = p and (minimap and p.onMinimapClick or p.onClick)
+	if type(fn) == "function" then ns.SafeCall(fn, button, owner) end
 end
 
 ---------------------------------------------------------------------------
@@ -2230,8 +2232,6 @@ local driver, watcher
 local sPc, sPx, sPy, sFacing, sRadius, sRotate, sHalf, sHeight, sSquare, sZoomK, sSizeK -- last sampled state
 local viewWatch, viewWatchers = {}, 0 -- key -> fn(pc, px, py, radius, facing, square); how many
 local dirty = true
--- Where the minimap's pins were last placed (sample), and the move in pixels that places them again.
-local drawnAt, DRAW_PX = {}, 0.5
 
 local function viewRadius()
 	if C_Minimap and C_Minimap.GetViewRadius then
@@ -2308,21 +2308,10 @@ function Pins.MinimapView()
 	return viewRadius(), facing, isSquare()
 end
 
--- Whether Blizzard's Minimap is shown and actually visible on screen (some
--- minimap addons park it off-screen at alpha 0 while keeping it shown).
-function Pins.MinimapVisible()
-	if not (Minimap and Minimap:IsVisible()) then return false end
-	if Minimap.GetEffectiveAlpha then
-		local a = Minimap:GetEffectiveAlpha()
-		if type(a) == "number" and a <= 0.01 then return false end
-	end
-	return true
-end
-
 -- The world delta (dNorth, dWest yards) from the player to the cursor on the
 -- minimap: Pins.Project undone. nil when the cursor is off the minimap's face.
 function Pins.MinimapCursor()
-	if not (Pins.MinimapVisible() and GetCursorPosition and Minimap.GetCenter) then return nil end
+	if not (Minimap and Minimap:IsVisible() and GetCursorPosition and Minimap.GetCenter) then return nil end
 	local cx, cy = Minimap:GetCenter()
 	if not cx then return nil end
 	local scale = Minimap:GetEffectiveScale()
@@ -2353,7 +2342,7 @@ local function acquireMinimap()
 		buildLook(f)
 		f:SetScript("OnEnter", function(self) showTooltip(self, self.pin) end)
 		f:SetScript("OnLeave", function() GameTooltip:Hide() end)
-		f:SetScript("OnMouseUp", function(self, button) click(self.pin, button, self) end)
+		f:SetScript("OnMouseUp", function(self, button) click(self.pin, button, self, true) end)
 	end
 	mmActive[#mmActive + 1] = f
 	return f
@@ -2521,7 +2510,7 @@ end
 -- with no trail (or none on the minimap) this hides them.
 local function drawTrailMinimap(frac)
 	local shown = 0
-	if trail and trail.minimap and sPc and not drawnAt.alphaHidden then
+	if trail and trail.minimap and sPc then
 		local half, radius, square = sHalf, sRadius, sSquare
 		local lim = half - TRAIL.MM_DOT * look.dotSize / 2
 		ua, ub, uc, va, vb, vc = 1, 0, -sPx, 0, 1, -sPy
@@ -2765,7 +2754,7 @@ local function drawMinimap()
 							applyLook(f, p, size)
 							setHit(f, PIN_ZOOM.minimap.hit)
 							f:SetFrameLevel(base + max(0, tonumber(p.priority) or 0))
-							f:EnableMouse(p.tooltip ~= nil or p.onClick ~= nil)
+							f:EnableMouse(p.tooltip ~= nil or p.onClick ~= nil or p.onMinimapClick ~= nil)
 							f:Show()
 						end
 						f.gen = gen
@@ -2817,36 +2806,17 @@ local function drawMinimap()
 	updateTrailDriver()
 end
 
+-- Where the minimap's pins were last placed (sample), and the move in pixels that places them again.
+local drawnAt, DRAW_PX = {}, 0.5
+
 -- Compare the state the minimap pins depend on; redraw when it changed.
 -- Returns true when something changed.
 local function sample(force)
 	if not Minimap or ns.Hidden() then return false end
-	-- A hidden minimap (its cluster hidden, another addon's, or parked at alpha 0
-	-- while kept shown) shows none of it: its view is not read until it shows again,
-	-- unless layers changed on a simply hidden minimap, which draw as before.
-	local vis = Pins.MinimapVisible()
-	if not vis then
-		if Minimap:IsVisible() then
-			if not drawnAt.alphaHidden then
-				drawnAt.alphaHidden = true
-				releaseAllMinimap()
-				hideAreasFrom(0)
-				hideHullsFrom(0)
-				drawTrailMinimap(0)
-				updateTrailDriver()
-				dirty = true
-				ns.Fire("MINIMAP_VISIBLE", false)
-			end
-			return false
-		end
-		if drawnAt.alphaHidden or (not force and not (dirty and hasMinimapPins())) then return false end
-	end
-	local reshow = drawnAt.alphaHidden
-	if reshow then
-		drawnAt.alphaHidden = false
-		drawnAt.metaDirty = true
-		force = true
-	end
+	-- A hidden minimap (its cluster hidden, another addon's) shows none of it:
+	-- its view is not read until it shows again, unless layers
+	-- changed, which draw as before.
+	if not force and not Minimap:IsVisible() and not (dirty and hasMinimapPins()) then return false end
 	local C = ns.Compat
 	local d = drawnAt
 	local now = GetTime and GetTime() or 0
@@ -2921,15 +2891,10 @@ local function sample(force)
 		dirty = false
 		drawMinimap()
 	end
-	if reshow then ns.Fire("MINIMAP_VISIBLE", true) end
-	if (moved or reshow) and viewWatchers > 0 then
+	if moved and viewWatchers > 0 then
 		for _, fn in pairs(viewWatch) do fn(pc, px, py, radius, facing, square) end
 	end
 	return true
-end
-
-function Pins.CheckMinimap()
-	sample(false)
 end
 
 local idle = 0
@@ -3034,7 +2999,7 @@ function Pins.WatchMinimapView(key, fn)
 	viewWatch[key] = fn
 	ensureMinimap()
 	updateWatcher()
-	if added and Pins.MinimapVisible() then wake() end
+	if added then wake() end
 end
 
 -- The pin a world map frame of Pins shows: { pin, layer, x, y } (x, y in
@@ -3137,7 +3102,7 @@ local trailDriver
 local trailAccum = 0
 
 local function minimapTrailShown()
-	return mmDotCount > 0 and Pins.MinimapVisible() and true or false
+	return mmDotCount > 0 and Minimap ~= nil and Minimap:IsVisible() and true or false
 end
 
 
@@ -3214,7 +3179,7 @@ ns.On("SETTING_CHANGED", function(path)
 	if path ~= "" and path ~= "ui" and path ~= "ui.reduceMotion" then return end
 	if not trail then return end
 	local frac = trailFrac()
-	if Pins.MinimapVisible() then drawTrailMinimap(frac) end
+	if Minimap then drawTrailMinimap(frac) end
 	drawTrailWorld(frac, true)
 	updateTrailDriver()
 end)
@@ -3249,7 +3214,7 @@ end)
 
 local function moved()
 	drawnAt.metaDirty = true
-	if (viewWatchers > 0 or hasMinimapPins()) and Pins.MinimapVisible() then wake() end
+	if viewWatchers > 0 or hasMinimapPins() then wake() end
 end
 for _, event in ipairs({
 	"PLAYER_STARTED_MOVING", "PLAYER_STARTED_TURNING", "MINIMAP_UPDATE_ZOOM", "CVAR_UPDATE",

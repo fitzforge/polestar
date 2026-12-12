@@ -618,7 +618,7 @@ pub fn publish(checkout: &Path, from: &Path, data: &Path) -> Result<Published, S
 			leads.sort();
 			let shared_text = String::from_utf8_lossy(&out[&s]).into_owned();
 			let lead_texts: Vec<(Vec<String>, String)> = leads.iter().map(|(_, f)| (header_races(&out[f]), String::from_utf8_lossy(&out[f]).into_owned())).collect();
-			let Some(merged) = crate::lead_in::merge_lead_ins(&shared_text, &lead_texts) else { continue };
+			let Some(merged) = crate::lead_in::merge_lead_ins(&shared_text, &lead_texts, Some(faction.lower())) else { continue };
 			let sid = guide_id(&s).to_string();
 			let lead_ids: Vec<String> = leads.iter().map(|(_, f)| guide_id(f).to_string()).collect();
 			// (The legs move to the merged guide's steps between the same two places; a step whose

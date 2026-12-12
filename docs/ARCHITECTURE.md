@@ -434,7 +434,7 @@ back and on a control whose category is not its page's.
 
 | Category (`id`) | Its settings |
 |---|---|
-| Skin & colours (`skin`) | Theme: Colour, Names and Frames (the skin, its variant `ui.skinVariants.*`, the accent, backgrounds, names' colours, frames and motion); the game menu's button (`ui.gameMenuButton`); EllesmereUI's accent |
+| Skin & colours (`skin`) | Theme: Skin, Colour, Names and Frames (the skin, its variant `ui.skinVariants.*`, the accent, backgrounds, names' colours, frames and motion); the game menu's button (`ui.gameMenuButton`); EllesmereUI's accent |
 | Fonts & text size (`fonts`) | Theme: Text (fonts, sizes, outline, shadow, text colours); EllesmereUI's font (`ui.matchFont`) |
 | Guide window (`window`) | The Guide window page (what it shows, when it hides, show and hide, lock and growth); Guide > While you play > Pause; Guide > Automation > Profession guides; Setup > Profiles > Install & updates; Buttons > Launcher & minimap; Gamepad; the guide menu's scale and faction |
 | Arrow & map pins (`arrow`) | The Arrow and Map pins pages; Guide > Arrow & routes > Arrow and Other waypoints; the Map page (guide pins, quest markers, rares', dungeons' and travel's pins, NPC services, zones and coordinates); TomTom; the arrival sound (`nav.arrivalSound`) |
@@ -1158,7 +1158,7 @@ labels holds `L["Home"]`, not `"Home"` translated later through
 `L[VIEW_LABEL[v]]`. `L[variable]` is left only for text that comes from data
 (a guide's category, race and class names, profession and spec names, the
 talent plans' spec names, the release stage), each listed in `DATA_KEYS`
-(`rust/crates/forge-i18n/src/keys.rs`, which also reads Gear/Weights.lua's spec labels,
+(`rust/crates/forge-i18n/src/keys.rs`, which also reads Gear/Gear.lua's spec labels,
 Talents/Builds.lua's `specs` and the Dungeons attunement notes of
 `data/codex/attunements.json`). Generated files carry their prose as
 literal keys too: `forge data talents build` writes the plan summary and per-level notes
@@ -4923,6 +4923,18 @@ Polestar.Pins.MinimapCursor() -> dNorth, dWest | nil      -- yards from the play
   lets it go. With a chat edit box
   open Shift-click stays Blizzard's (links into chat). A spot on no zone (open
   sea, the world map, the minimap's corner) prints one line and plans nothing.
+- **Follow the game's waypoint** (`nav.followBlizzard`, off). Blizzard or
+  OpenMap handles Ctrl-click on the world map. Journey reads
+  `C_Map.GetUserWaypoint()` a frame after `USER_WAYPOINT_UPDATED`, once
+  for all changes that frame. The event has no source. The bridges finish
+  recording their own writes first, including pins set through Waypoint UI.
+  Journey ignores those pins and follows a new external one through
+  `API.Navigate("Blizzard", ...)`. The game's pin stays clickable, with no
+  second target pin or write back through either bridge. Clearing the pin
+  releases only that override, even under a corpse run. A later pick stays.
+  A client without the event or getter skips native following. The minimap
+  only pings, so with `nav.mapPlan` also on, Ctrl-click there uses the same
+  temporary trip as Shift-click. Ctrl-click its minimap pin to let it go.
 - **Ownership**: a target replaced by another is not the owner's while it is
   away; while the death helper holds the arrow (`Nav.Hold`) the owner's target
   waits underneath and is theirs again once it lets go.
@@ -5272,6 +5284,7 @@ Polestar.Pins.ClearLayer(layer)
 Polestar.Pins.SetLayerVisible(layer, visible)
 -- pin = { map, x, y, f, icon (Theme.Media name, texture path, or "map:<name>": a map mark), size, minimapSize,
 --         color = { r, g, b, a }, tooltip = string | function(tooltip), onClick = function(button, owner), priority,
+--         onMinimapClick = function(button, owner) (overrides onClick on the minimap only),
 --         glow (soft halo), ring = { r, g, b } (ring round the disc), backdrop (scrim disc), area (yards),
 --         hull = { wx1, wy1, ... } (a convex region in world yards on the pin's continent `c`),
 --         areaOnly (only the area or hull draws, no pin), text (a few characters on the pin, outlined),
@@ -8395,8 +8408,9 @@ stay off by default, and chat messages only ever run on a click or a key.
   then every 10 s while nobody is found for 5 minutes with
   `groupFinder.autoRetry`, off by default; asked out with nobody found, the
   search ends, and with it auto-group's answers and expected invitations):
-  the quests of the live step first,
-  then the log's worth a group (kill, named, loot, group), each with its
+  the open quests of the live step only (never idle quests from the rest of
+  the quest log; explicit single-quest search still works from a goal row or
+  quest menu), each with its
   objective counts, the map, level, class, group size, flags (auto-group,
   faction) and the client's language; never the position. It goes over the
   finder's channel, `PSGroupFinder`, joined 6 s after the finder turns on and
@@ -8435,11 +8449,11 @@ stay off by default, and chat messages only ever run on a click or a key.
   sides and our own search running, both clients exchange their position
   privately (`P` whisper to that matched player only, never on the public
   channel). Only a player in the same zone (whatever `sameZoneOnly` says)
-  measured within 200 yards (`AUTO_GROUP_YARDS`) with a fresh position
+  measured within 350 yards (`AUTO_GROUP_YARDS`) with a fresh position
   (`POS_TTL`, re-checked at invite and at `PARTY_INVITE_REQUEST`) is invited,
   asked to invite (`G`), or auto-accepted. Never acts while either player is
   on a taxi (`t` flag), or while you are dead, a ghost, in an instance, or in
-  combat (retries once clear). Players outside 200 yd, in another zone, with
+  combat (retries once clear). Players outside 350 yd, in another zone, with
   an unknown position, or on an older 0.4.5.x client stay in the list for a
   manual invite.
 - **Messages** (`Messages.lua`): announce, invite, ask, hello, goodbye, each
@@ -8482,7 +8496,7 @@ client throttles is tried again, three times at most). Chat lines a player can r
 | `S` update | the same, with the quests left; the whispered copies carry the position with `shareCoords` | the channel, and whispered to at most 8 players found | an objective of the search is done, while that search runs |
 | `X` over | `X\|<sid>` | as an update | the search ends: its quests done, the group full, or Stop |
 | `R` answer | the header (the position only to a player who says they are on a quest of our search, with `shareCoords`); `<list>`: the quests both players have, with counts | whisper to the searcher | someone else's search, while Let others find me (`autoReply`, on by default) is on, or, while our search runs and theirs names one of its quests, when both players turned Auto group on. Once per player per 20 s, after 0.5-2.5 s at random; never to a whispered search. |
-| `G` group request | `G\|<sid>\|<quest ids>` | whisper | Auto group (`autoGroup`, off) on both sides, while our search runs, once the private `P` handshake confirms same zone and within 200 yd, when the other player is the one to invite (they are in a group, or both are solo and theirs is the lower session id). Once per player per 90 s. |
+| `G` group request | `G\|<sid>\|<quest ids>` | whisper | Auto group (`autoGroup`, off) on both sides, while our search runs, once the private `P` handshake confirms same zone and within 350 yd, when the other player is the one to invite (they are in a group, or both are solo and theirs is the lower session id). Once per player per 90 s. |
 | `P` position check | `P\|<sid>\|<q\|a>\|<map>\|<x>\|<y>\|<flags>` | whisper | Auto group (`autoGroup`, off) on both sides, while our search runs, to a listed peer in the same zone: `q` asks for a fresh position (carrying ours), `a` answers (never replies again). Carries position while `autoGroup` is on (even with `shareCoords` off), empty coords while on a taxi or unknown. 0.4.5.x clients ignore `P` and stay manual-only. |
 | `T` probe | `T\|<sid>\|<nonce>` | the channel | the channel test (`/polestar finder test`) only; nobody answers it |
 
@@ -8542,68 +8556,43 @@ has a switch and a text; one switch (`partyBox`) turns them all off with the
 message box.
 
 
-## Gear — item stats, stat weights, upgrade tooltips, reward picks
+## Gear — vendor sell prices, ForeverLevelingBiS integration, reward picks
 
 Gear's part in quest reward choices: QoL, "Quest reward marks".
 
-### Automatic stat weights: the spec from the talents — Gear/Gear.lua
+Polestar does not ship built-in stat weights, level weight bands, or a Pawn
+scale parser. Without ForeverLevelingBiS installed, quest rewards still
+highlight and auto-pick the highest vendor sell price (`QoL/Rewards.lua`,
+`Gear/Rewards.lua`, `Gear/Picks.lua`). When ForeverLevelingBiS is installed,
+Polestar connects to its public runtime API automatically (`Gear/FLB.lua`)
+to power quest reward upgrade picks, bag upgrade arrows (`Gear/Bags.lua`),
+equip prompts (`QoL/Equip.lua`, `QoL/Wear.lua`), route upgrades
+(`Gear/Upgrades.lua`), and item tooltips (`Gear/Tooltip.lua`).
+
+### Gear facade — Gear/Gear.lua
 
 ```lua
-Polestar.Gear.GetSpec() -> key, label, source        -- "setting" | "talents" | "default" | "custom" | "flbis"
-Polestar.Gear.DetectSpec(class, classID, all) -> key, source, report   -- Automatic's pick and what each reader said
-Polestar.Gear.ScoredFor(short) -> text | nil          -- "Scored for Arcane, from your talents" (#2035)
-Polestar.Gear.ShowWeightsSetting()                   -- Settings > Questing > Rewards & gear, Gear advice lit
+Polestar.Gear.IsEnabled() -> bool
+Polestar.Gear.UsesFLB(min) -> bool             -- ForeverLevelingBiS API usable at version `min`+
+Polestar.Gear.CanScore() -> bool               -- ForeverLevelingBiS v2 with GetGain active
+Polestar.Gear.GetSpec() -> key, label, "flbis" | nil
+Polestar.Gear.ScoredFor(short) -> text | nil   -- "Scored by Forever Leveling BiS (Fury)"
+Polestar.Gear.ShowWeightsSetting()             -- Settings > Questing > Rewards & gear, Gear advice lit
+Polestar.Gear.SellPrice(link) -> copper | nil
 ```
 
-- **Which config.** Forever's talent frame (Blizzard_PlayerSpells Camelot)
-  shows the active spec group's combat config
-  (`C_SpecializationInfo.GetCombatConfigIDForSpecGroup(GetActiveSpecGroup())`)
-  and treats `C_ClassTalents.GetActiveConfigID` as optional (its
-  `RefreshConfigID` falls back past nil). `Compat.TalentConfigs()` lists the
-  spec group's config first, then the active config's when it differs; Gear
-  and the talent plans read the first.
-- **The readers, most trusted first; the most points pick.** The ranks bought
-  on each config's nodes (`C_Traits.GetTreeNodes`, `GetNodeInfo`'s
-  `ranksPurchased`), counted for the column whose node group it is in (the
-  groups `GetGroupDisplayInfoByTreeID` heads, sorted by `orderIndex`), else
-  for the column its `posX` falls in (the widest gaps part the columns); the
-  column points the frame heads each column with (`GetGroupCurrencyInfo`'s
-  `currencyInfos[1].spent`; a row without its group ID or currency reads 0);
-  the talent tabs (`GetSpecializationInfo`'s points, 0 on Forever); the primary
-  tree with spec selection. A column matches a spec by its enUS name, else by
-  position. No point read anywhere: the class's levelling default,
-  `report.pending` when the client says its talent data has not loaded
-  (`C_SpecializationInfo.IsInitialized` false) or gives no config from level
-  10.
-- **Fresh.** `PLAYER_TALENT_UPDATE`, `ACTIVE_TALENT_GROUP_CHANGED`,
-  `CHARACTER_POINTS_CHANGED`, `TRAIT_CONFIG_UPDATED` and level-ups redo the
-  pick. `TRAIT_CONFIG_LIST_UPDATED`, `ACTIVE_COMBAT_CONFIG_CHANGED`,
-  `TRAIT_TREE_CURRENCY_INFO_UPDATED`, `TRAIT_NODE_CHANGED`,
-  `PLAYER_ENTERING_WORLD`, and 3 s and 15 s after login, read the talents again
-  (once a frame) and redo the advice only when the pick, or `pending`, changed.
-- **Talents in the weights** (`Gear.TALENT_STATS`): talents that turn one
-  stat into another, which the weights' sources (Classic formulas, sims) know
-  nothing of. On Polestar's built-in weights in use, never a custom scale or
-  Forever Leveling BiS's weights, the ranks bought add their share of the
-  target stat's weight to the source stat; the ranks are read by the talent's
-  spell on the config the talent frame shows (`Client.TalentSpellRanks`: each
-  node's entry and definition, read once per node). Mental Dexterity (Shaman,
-  3 ranks, spell 415140): 33, 66 and 100% of the attack power weight to
-  Intellect, as Forever's 12 November 2026 hotfix set it (the client's hotfix
-  data, talent curve 85272; #2090). `/polestar gear spec` prints what each
-  added.
-- **Said.** Under the tooltip's upgrade line (and the reward pick line) Gear
-  says what it scored with (`Gear.ScoredFor`); the guide window's reward pick
-  and the reward panel's line open Stat weights on a click.
-  `/polestar gear` prints the weights and their source, and where to choose
-  them; `/polestar gear spec` prints every reader's answer (the spec group and
-  configs, each config's ranks and column points, the tabs, the primary tree)
-  and why Automatic picks what it picks.
+- `Gear.CLASSES` holds class bits (for `ITEM_CLASSES_ALLOWED` tooltip checks)
+  and spec labels for ForeverLevelingBiS's `"Scored by Forever Leveling BiS (%s)"`.
+- `Gear.PROFICIENCY` holds armor and weapon proficiencies (also used by
+  `Nav/Nearby.lua` for weapon masters and ammo vendors).
+- `/polestar gear` prints live ForeverLevelingBiS connection status (or
+  recommends installing ForeverLevelingBiS / Polesim when absent);
+  `/polestar gear <item link>` compares the link via ForeverLevelingBiS.
 
 ### Bag upgrade arrows — Gear/Bags.lua
 
 ```lua
-Polestar.Gear.Bags.IsUpgrade(link) -> bool   -- what an arrow shows: Gear.IsUpgrade (or Forever Leveling BiS's IsUpgrade, below), with gear advice and gear.bagArrows on
+Polestar.Gear.Bags.IsUpgrade(link) -> bool   -- what an arrow shows: ForeverLevelingBiS upgrade verdict, with gear advice and gear.bagArrows on
 Polestar.Gear.Bags.Redraw()                  -- repaint the shown bags; GEAR_UPDATED schedules it, at most every 0.2 s
 ```
 
@@ -8645,70 +8634,21 @@ Polestar.Gear.Bags.Redraw()                  -- repaint the shown bags; GEAR_UPD
 - Other bag addons without an integration draw their own buttons and get no arrow; the tooltip line
   still shows on them.
 
-### Weights and Forever's ratings — Gear/Weights.lua, Gear.lua
-
-- **Weights by level band and weight mode.** `Gear.WeightsFor(class, key, level, mode)`
-  gives the spec's band for the level and selected weight mode
-  (`gear.mode.<CLASS>`, `"dungeon"` default, `"questing"`, or `"healing"` for
-  healing-capable classes `DRUID`, `PALADIN`, `PRIEST`, `SHAMAN`):
-  `Gear.WEIGHT_BANDS` (5-man Dungeon DPS/Tank/Healing), `Gear.QUESTING_BANDS`
-  (solo levelling), and `Gear.HEALING_BANDS` (off-spec dungeon healing, with
-  primary healers aliasing `Gear.WEIGHT_BANDS`), generated in `SpecData.lua`
-  from PoleSim v2 WoW: Forever simulations, else its table in `Weights.lua`.
-  `DRUID` also offers `feral_tank` (`Feral (Bear)`) as an explicit spec choice
-  (`trees = 3` keeps 3-column talent detection intact). Built-in weights no
-  longer auto-inject `haste`, `expertise`, or `armorPen`.
-- **Formula weights.** On that band, at the player's level, `Gear.WeightsFor`
-  works out health (Stamina / 15, Forever's 1 Dec 2026 hotfix) and mana
-  (Intellect less its spell crit, over 15); a formula whose input the spec does
-  not weigh leaves the value. Cached per band and level. Every rule, the game
-  numbers behind them (`Gear.HEALTH_PER_STA`, `Gear.MANA_PER_INT`,
-  `Gear.IntPerSpellCrit`) and every spec's weights at levels 10 to 60:
-  docs/gear-weights.md; addon tests `gear_weights::*`.
-- **The off hand.** A one-hander in the off hand counts at the weights'
-  `ohDps` where they have one (Pawn's OffHandDps, Forever Leveling BiS's
-  weights), else at half of `dps`.
-  Weights.lua's header records what was checked against Forever's client tables
-  (`ChrClasses`, `PlayerExpectedStat`, `gametables/combatratings.txt`, read
-  with `forge gamedata export` and `forge gamedata file`) and how the weights
-  of Forever's own ratings were set.
-- **Ratings at the client's rate.** `C_Item.GetItemStats` reports an item's
-  rating points. `Gear.RATINGS` divides each by the points per 1% of the
-  client's `combatratings` table (crit 14, hit 10, haste 10, expertise 10,
-  armor penetration 10, dodge 12, parry 15, block 5; the same at every level),
-  so the weights stay per 1%. A plain crit or hit rating counts for spells too
-  (`crit` and `spellCrit`, `hit` and `spellHit`): Forever unifies them. Defense
-  rating is defense skill, one for one. New stat keys: `haste`, `expertise`,
-  `armorPen` (Gear.STAT_KEYS, PawnStats.lua's HasteRating, ExpertiseRating and
-  ArmorPenetration).
-- **Spell penetration.** `spellPen` is points of the target's resistance, not
-  a rating: `ITEM_MOD_SPELL_PENETRATION_SHORT` and Pawn's SpellPenetration are
-  read one for one. No built-in spec weighs it (most levelling mobs resist no
-  school); a player weighs it with Adjust weights or a Pawn scale (#4301).
-- **Pawn scales in Pawn's unit.** A Pawn string weighs a rating per rating
-  point; Polestar per 1%. `Gear.Pawn.Weights` multiplies a rating stat's
-  weight by its rate (`Gear.RATING_RATE`, from `Gear.RATINGS`; to the
-  thousandth) and `Gear.Pawn.Build` divides it back (to five decimals, so
-  every thousandth comes back as it was at every rate), so a scale's weights
-  are per 1% and its string per point: CritRating=1 is crit 14. Scales kept before (no `PolestarDB.gearScaleUnits`) held rating
-  weights per point, when items counted rating points; they are converted
-  once, so each scores items as it did, and `gearScaleUnits` is 2 after.
-
 ### Forever Leveling BiS's API — Gear/FLB.lua
 
 ```lua
 Polestar.Gear.FLB.Installed() -> bool        -- ForeverLevelingBiS_API is there
 Polestar.Gear.FLB.Version() -> n | nil       -- its version while gear advice and gear.useFlbis are on
-Polestar.Gear.UsesFLB(min) -> bool           -- and Stat weights is Automatic (Gear.lua)
+Polestar.Gear.UsesFLB(min) -> bool           -- Gear.IsEnabled() and FLB.Version() >= min
 ```
 
-Gear scores from Forever Leveling BiS by Timearc when it is installed, through
-its public API (`## OptionalDeps: ForeverLevelingBiS` loads it first; its
+Gear upgrade advice queries Forever Leveling BiS by Timearc when it is installed,
+through its public API (`## OptionalDeps: ForeverLevelingBiS` loads it first; its
 reference: https://github.com/thunder426/ForeverLevelingBiS-API). Nothing of
 it is copied; every answer is asked of the player's copy, each call under
 `pcall` with a type check (a finite number; a spec, weapon setup or stat it
 adds later is left aside, as its terms ask), so an API that changes, errors or
-answers otherwise leaves Polestar's own answer. `version` missing is 1;
+answers otherwise safely returns no upgrade advice. `version` missing is 1;
 version 2's functions are called only at 2 or more.
 
 - **Version 1** (its `IsUpgrade`, `OnChanged`): `Bags.IsUpgrade` takes its
@@ -8717,21 +8657,19 @@ version 2's functions are called only at 2 or more.
   the bag arrows, never the reward picks or Wear, which its bag switch is not
   about. One listener per API table on `OnChanged` invalidates gear advice
   (`"flbis"`), once a frame.
-- **Version 2** (`GetSpec`, `GetWeights`, `ScoreItem`, `GetGain`), while
-  Automatic:
-  - `GetSpec()` -> spec, setup, classFile is Automatic's spec (source
+- **Version 2** (`GetSpec`, `GetWeights`, `ScoreItem`, `GetGain`):
+  - `GetSpec()` -> spec, setup, classFile is `Gear.GetSpec()` (source
     `"flbis"`): the one picked in it, else its class's first. Its `bear` is
     `"feral"` labelled "Bear", its `survivalmelee` `"survival"` labelled
     "Survival (melee)" (`Gear.GetSpec`'s label; the forge-i18n data keys list
     them); another class's answer, or a spec Polestar does not know, leaves
-    `Gear.DetectSpec`'s pick.
+    no spec label.
   - `GetWeights(classFile, spec, level, setup)` -> weights, info, for its spec
     and weapon setup (an unknown setup: nil, its default), read from its short
     stat names (a missing one 0; crit and hit per 1% to spell crit and hit for
     casters and healers; spell power split into damage and healing; expertise
-    per rating point to per 1% by `Gear.RATING_RATE`), are `Gear.GetWeights()`
-    (no talents or Adjust weights on them); `GetWeightsInfo()` is `{ source =
-    "flbis", from, upTo, profile, note }` (note: the player's profile name).
+    per rating point to per 1% at 10 points per 1%), are `Gear.GetWeights()`;
+    `GetWeightsInfo()` is `{ source = "flbis", from, upTo, profile, note }`.
   - `compare` (`flbCompare`): `GetGain(link)`, in its score points, is the
     result's `delta` (`r.flbis`). The places an item can go (`flbPlaces`:
     each ring or trinket slot; the main hand and, with Dual Wield, the off
@@ -8739,18 +8677,17 @@ version 2's functions are called only at 2 or more.
     a piece for either hand) are scored by its `ScoreItem` (`flbAt`: the
     item there, as an off hand where it goes in one, less the worn pieces it
     takes the place of); the place whose scores give the gain (within
-    0.01; Polestar's slot first among equals) is the worn piece the gain
-    measures against: its slot, `old`, `new`, `score`, `empty`, and `pct`
-    the gain's share of `old`. No such place, an empty slot or an `old` of
-    0 leave no `pct` ("+6.1 upgrade"). Its nil gain (cannot be worn now,
-    not gear, lighter armor while its Armor type is Class type) makes the
-    result unusable with no reason (no line, no arrow), except for a later
-    level: the place it gains most at. Any answer's second result true
-    (loading) makes it `pending`: no `delta` or `score`, not cached, and
-    `Gear.RankChoices` gives no pick (`Gear.QuestPick` caches none);
-    `OnChanged` or `GET_ITEM_INFO_RECEIVED` redo gear advice. A `GetGain`
-    that errors or answers another kind of value keeps Polestar's numbers
-    for that item. `Gear.IsUpgrade` needs a gain of `Gear.FLB_GAIN` (0.05:
+    0.01) is the worn piece the gain measures against: its slot, `old`,
+    `new`, `score`, `empty`, and `pct` the gain's share of `old`. No such
+    place, an empty slot or an `old` of 0 leave no `pct` ("+6.1 upgrade").
+    Its nil gain (cannot be worn now, not gear, lighter armor while its Armor
+    type is Class type) makes the result unusable with no reason (no line, no
+    arrow), except for a later level: the place it gains most at. Any answer's
+    second result true (loading) makes it `pending`: no `delta` or `score`,
+    not cached, and `Gear.RankChoices` gives no pick (`Gear.QuestPick` caches
+    none); `OnChanged` or `GET_ITEM_INFO_RECEIVED` redo gear advice. A `GetGain`
+    that errors or answers another kind of value returns no verdict for
+    that item. `Gear.IsUpgrade` needs a gain of `Gear.FLB_GAIN` (0.05:
     it reads 0.0 at one decimal), the bag arrows and auto-equip's slot follow
     it, and the tooltip shows `Gear.PointsText` ("+6.1 (+8%) upgrade", "+3.0
     upgrade (empty slot)"); the guide's reward pick shows the points too.
@@ -8758,9 +8695,9 @@ version 2's functions are called only at 2 or more.
   - An item link is passed as it is (its random suffix counts); a bare
     `item:<id>` (reward lists, `Gear.QuestPick`) as the ID.
   - `Gear.ScoredFor` says "Scored by Forever Leveling BiS (Fury)" (short:
-    "Scored by Forever Leveling BiS") while it answers with gains or weights.
-- A spec or custom scale chosen in Stat weights, or gear.useFlbis off, keeps
-  Polestar's own advice. `/polestar gear spec` says what of it is used. Tests:
+    "Scored by Forever Leveling BiS") while version 2's gains are active.
+- Turning off `gear.enabled` or `gear.useFlbis` disables ForeverLevelingBiS
+  queries while keeping vendor sell price highlights on quest rewards. Tests:
   `gear_flbis::*`, on a stub in the shapes of its reference (none, version 1
   and no version, version 2, an answer still loading, Bear, answers that error
   or make no sense).
@@ -10974,10 +10911,17 @@ Changed view and the resets see the home alone. A row's `psAfter` frame (a muted
 by `W.LayoutCompact`) names the home's tab and opens it. On Guide window and Alerts & toasts the page's Presets
 and preview come first. The current page keeps its own tabs.
 
-**Essentials, references and presets.** Each Look page opens on its lead
-tab, Essentials: a spec with `lead = true` puts its tab first, whatever
-registered before it, with a star before the label and a short upright
-hairline after it. Essentials holds the page's presets or style cards, then
+**Essentials, references and presets.** Guide window, Alerts & toasts and
+Trackers open on their lead tab, Essentials: a spec with `lead = true` puts
+its tab first, whatever registered before it, with a star before the label
+and a short upright hairline after it. Route lines, Arrow, Map pins, Buttons
+and Theme have no Essentials (it only repeated rows of their other tabs): Route
+lines has the Route tab alone, Arrow the Look and Text tabs, Theme Skin,
+Colour, Text, Names and Frames (the skin cards, variant and layout under
+Skin; Accent and Background under Colour). Map pins' and Buttons' presets
+are their first section (`first = true` on the spec moves a section to the
+front of its tab): Presets first on Pins and on Action buttons. Group
+Finder's first tab is General. Essentials holds the page's presets or style cards, then
 at most ten controls, each a **reference** to its home row on a deeper tab:
 `Polestar.UI.Options.Ref(kind, key, fields)` makes one (`ref = true`, with the
 kind and key the registry checks). A reference takes every other field from
@@ -11144,17 +11088,15 @@ window's own `GF.Placed()`); a part the crop would cut through is left out
 under the fade. The window there is the guide window itself: a copy drawn by
 its own code (`UI.GuideFrame.Copy`, below) and fed a sample step.
 
-The Look pages' bands: Theme (Essentials, Colour, Text, Frames), its three
+The Look pages' bands: Theme (Skin, Colour, Text, Frames), its three
 surfaces side by side (the guide window cut under its goals and
 faded into the panel; the heads-up card; the rare alert), at 86% to fit in
 the default window; its Names tab, a card of every subject's name in its
 colour. Guide window, the window alone. Arrow, the dial on its way, closing
 in and in combat (Look: arrived too; Text: on its way alone). Map pins
-(Essentials, Pins), the map hero, its preset cards the same scene on a sharp
+(Pins), the map hero, its preset cards the same scene on a sharp
 crop; Icons, the icon pack's marks on the same map. Route lines, the map
-hero with the Barrens route. Buttons, Essentials' dropdown of the action
-button set as laid out, the floating button and the minimap button; Action
-buttons, the set out of combat and in combat (its dropdown or the travel
+hero with the Barrens route. Buttons: Action buttons, the set out of combat and in combat (the travel
 button's row picks the travel button, alone); Launcher & minimap, the two
 side by side. Alerts & toasts, each alert alone with Play on its own tab,
 Essentials' dropdown of them (the rare alert and the transport banner in

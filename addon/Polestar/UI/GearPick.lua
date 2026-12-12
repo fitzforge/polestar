@@ -82,7 +82,7 @@ end
 -- reads on the game's dark tooltip (Theme.TipColor).
 local function clickHint(tip)
 	local r, g, b = Theme.TipColor("textMuted")
-	tip:AddLine(L["Click: choose the stat weights"], r, g, b)
+	tip:AddLine(L["Click: open Gear advice settings"], r, g, b)
 end
 
 local function onEnter(self)

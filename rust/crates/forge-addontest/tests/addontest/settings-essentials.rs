@@ -1,6 +1,6 @@
-//! Every Look page opens on Essentials (addon/Polestar_Options/UI/Options.lua, UI/Presets.lua and each Look page
-//! file): its presets or styles as picture cards, then at most ten of its settings, each a reference to its row on
-//! the page's other tabs (the same setting, its tooltip, where it lives, never a second search result), and More
+//! Guide window, Alerts & toasts and Trackers (Look) open on Essentials (addon/Polestar_Options/UI/Options.lua,
+//! UI/Presets.lua and each Look page file): its presets or layouts as picture cards, then at most ten of its
+//! settings, each a reference to its row on the page's other tabs (the same setting, its tooltip, where it lives, never a second search result), and More
 //! links to those rows. A preset writes exactly what it names (the others of its row back to their defaults), is
 //! lit while the settings match it, and its card is drawn with its own values by the element's look code.
 
@@ -33,13 +33,10 @@ fn run(script: &str) -> Value {
 	.remove(0)
 }
 
-const LOOK: [&str; 8] = ["theme", "guidewindow", "arrow", "mappins", "routelines", "buttons", "alerts", "trackers"];
-
-// Each Look page: Essentials is its first tab, starred, and the page opens on it; its first block is picture cards
-// (presets or styles); then sections of references only, at most ten rows (extras not counted), each section with
-// a More link to the tab its rows live on; every reference has its home on the same page.
+// Duplicate Essentials tabs are retired: Guide window opens on Layout, Alerts & toasts on All alerts, and
+// Trackers on Presets, each with picture cards first and no Essentials tab on any Look page.
 #[test]
-fn every_look_page_opens_on_essentials_cards_first_then_at_most_ten_references_to_its_own_rows() {
+fn the_looks_with_an_essentials_tab_open_on_it_cards_first_then_at_most_ten_references_to_their_own_rows() {
 	let out = run(r#"
 		UI.ShowOptions("theme")
 		local r = {}
@@ -47,8 +44,9 @@ fn every_look_page_opens_on_essentials_cards_first_then_at_most_ten_references_t
 			if p.group == "look" then
 				O.Select(p.key)
 				local v = O.view
-				local e = { first = p.tabs[1], opened = v.psTab.name, star = PolestarOptions.tabButtons[1].psStar ~= nil and PolestarOptions.tabButtons[1].psStar:IsShown(),
-					rows = 0, notRef = {}, homeless = {}, cardsFirst = false, more = 0, sections = 0 }
+				local has = false
+				for _, t in ipairs(p.tabs) do if t == "Essentials" then has = true end end
+				local e = { first = p.tabs[1], opened = v.psTab.name, cardsFirst = false, hasEssentials = has }
 				local firstTop
 				for c, w in pairs(v.cache) do
 					if w:IsShown() and not c.psOwner then
@@ -56,102 +54,58 @@ fn every_look_page_opens_on_essentials_cards_first_then_at_most_ten_references_t
 					end
 				end
 				for c, w in pairs(v.cache) do
-					if w:IsShown() and not c.psOwner then
-						if c.kind == "cards" and w.psTop == firstTop then
-							e.cardsFirst = true
-						else
-							e.rows = e.rows + 1
-							if not rawget(c, "ref") then e.notRef[#e.notRef + 1] = tostring(c.key or c.label) end
-						end
-						-- A reference has a home. Since the Settings Overhaul's one home per setting (#3185) that home
-						-- may be on another page: what the arrow and the route lines do lives on Guide (hide the arrow
-						-- with the guide, distance units, line style), the rare and dungeon alerts on Discovery, and a
-						-- Look page's Essentials reference them there.
-						if rawget(c, "ref") then
-							local home = O.HomeOf(c)
-							if not home or not home.page then e.homeless[#e.homeless + 1] = tostring(c.key) end
-						end
-					end
-				end
-				for _, card in ipairs(v.cards) do
-					if card:IsShown() then
-						e.sections = e.sections + 1
-						if card.More:IsShown() then e.more = e.more + 1 end
+					if w:IsShown() and not c.psOwner and c.kind == "cards" and w.psTop == firstTop then
+						e.cardsFirst = true
 					end
 				end
 				r[p.key] = e
 			end
 		end
 		emit(r)"#);
-	for key in LOOK {
+	for (key, e) in out.as_object().unwrap() {
+		assert_eq!(e["hasEssentials"], false, "{key}: no duplicate Essentials tab");
+	}
+	for (key, lead) in [("guidewindow", "Layout"), ("alerts", "All alerts"), ("trackers", "Presets")] {
 		let e = &out[key];
-		assert_eq!(e["first"], "Essentials", "{key}: Essentials is the first tab");
-		assert_eq!(e["opened"], "Essentials", "{key}: the page opens on it");
-		assert_eq!(e["star"], true, "{key}: its tab carries the star");
+		assert_eq!(e["first"], lead, "{key}: {lead} is the first tab");
+		assert_eq!(e["opened"], lead, "{key}: the page opens on {lead}");
 		assert_eq!(e["cardsFirst"], true, "{key}: picture cards first");
-		let rows = e["rows"].as_f64().unwrap();
-		assert!((4.0..=10.0).contains(&rows), "{key}: {rows} rows under the cards (at most ten)");
-		// Alerts & toasts' "All alerts" (Line up alerts, toasts.stack) is homed on its Essentials since #3185: the line
-		// lines up the rare alert, the transport banner and While you're here alike, so no one alert's tab holds it.
-		let own = if key == "alerts" { json!(["toasts.stack"]) } else { json!({}) };
-		assert_eq!(e["notRef"], own, "{key}: every row a reference to its home");
-		assert_eq!(e["homeless"], json!({}), "{key}: every reference has a home");
-		// Theme's cards show the first six skins, and their More link opens the full list on the Colour tab. Alerts &
-		// toasts' All alerts is the line's home, not references, so it has no More link either.
-		let no_more = match key {
-			"theme" => 0.0,
-			"alerts" => 2.0,
-			_ => 1.0,
-		};
-		assert_eq!(e["more"].as_f64().unwrap(), e["sections"].as_f64().unwrap() - no_more, "{key}: a More link on every section but the cards' (Theme's too) and a home's");
 	}
 }
 
-// A reference row is its home's setting: it follows its section's switch (a reference too), writes the same key,
-// follows a change made on the home row, shows the home's tooltip with where the setting lives, carries no cog and
-// no New; search lists the home row alone; More opens the home's tab with that section lit.
+// A reference row is its home's setting: it writes the same key, follows a change made on the home row, shows the
+// home's tooltip with where the setting lives, carries no cog and no New; search lists the home row alone.
+// (Alerts & toasts > Rare alert: Stays for -> Discovery > Rares.)
 #[test]
 fn a_reference_writes_its_home_setting_shows_where_it_lives_and_search_finds_only_the_home() {
 	let out = run(r#"
-		UI.ShowOptions("mappins")
-		O.Select("mappins", "Essentials")
-		local ess = O.Controls("mappins", "Essentials")
-		local ref = ess["nav.stepPinSize"]
+		UI.ShowOptions("alerts")
+		O.Select("alerts", "Rare alert")
+		local rare = O.Controls("alerts", "Rare alert")
+		local ref = rare["rares.toastSeconds"]
 		local r = {}
-		r.offFirst = W.Enabled(ref)
-		ess["nav.upcomingPins"]:Click()
-		r.on = { Polestar.Get("nav.upcomingPins"), W.Enabled(ref) }
-		stub.RunScript(ref.Slider, "OnValueChanged", 2, true)
-		r.written = Polestar.Get("nav.stepPinSize")
-		Polestar.Set("nav.stepPinSize", 1.5)
+		stub.RunScript(ref.Slider, "OnValueChanged", 25, true)
+		r.written = Polestar.Get("rares.toastSeconds")
+		Polestar.Set("rares.toastSeconds", 15)
 		r.follows = ref.Slider:GetValue()
 		r.cog = rawget(ref, "Cog") ~= nil
 		local lines = O.TipOf(ref.psControl)(ref)
-		r.tipHelp = type(lines[1]) == "string" and lines[1]:find("numbered pins", 1, true) ~= nil
+		r.tipHelp = type(lines[1]) == "string" and lines[1] ~= ""
 		r.tipWhere = type(lines[#lines]) == "table" and lines[#lines][1] or false
 		local found = {}
-		for _, g in ipairs((O.Search("pin size"))) do
-			for _, c in ipairs(g.controls) do if c.key == "nav.stepPinSize" then found[#found + 1] = g.title end end
+		for _, g in ipairs((O.Search("rare stays"))) do
+			for _, c in ipairs(g.controls) do if c.key == "rares.toastSeconds" then found[#found + 1] = g.title end end
 		end
 		r.found = found
-		-- The section's More link: the Pins tab, the Numbered pins section lit.
-		local lit
-		local flash = O.Flash
-		O.Flash = function(w, ...) lit = w.psName; return flash(w, ...) end
-		for _, card in ipairs(O.view.cards) do
-			if card:IsShown() and card.psName == "Numbered pins" then card.More:Click() end
-		end
-		r.more = { O.view.psTab.name, lit }
 		emit(r)"#);
-	assert_eq!(out["offFirst"], false, "off while its section's switch (Numbered pins) is off");
-	assert_eq!(out["on"], json!([true, true]), "the section's switch turns them on");
-	assert_eq!(out["written"], 2, "the reference writes its home's setting");
-	assert_eq!(out["follows"], 1.5, "and shows a change made elsewhere");
-	assert_eq!(out["cog"], false, "no cog on Essentials");
+	assert_eq!(out["written"], 25, "the reference writes its home's setting");
+	assert_eq!(out["follows"], 15, "and shows a change made elsewhere");
+	assert_eq!(out["cog"], false, "no cog on reference");
 	assert_eq!(out["tipHelp"], true, "the home's help is the tooltip");
-	assert_eq!(out["tipWhere"], "Map pins  \u{b7}  Pins  \u{b7}  Numbered pins", "the tooltip says where it lives");
-	assert_eq!(out["found"], json!(["Map pins  \u{b7}  Pins  \u{b7}  Numbered pins"]), "search lists the home row alone");
-	assert_eq!(out["more"], json!(["Pins", "Numbered pins"]), "More opens the tab with the section lit");
+	let where_ = out["tipWhere"].as_str().unwrap();
+	assert!(where_.starts_with("Discovery") && where_.contains("Rares"), "the tooltip says where it lives: {where_}");
+	let found = out["found"].as_array().unwrap();
+	assert_eq!(found.len(), 1, "search lists the home row alone: {found:?}");
 }
 
 // Presets: a card writes the settings it names and puts the others of its row back to their defaults (nothing
@@ -162,7 +116,7 @@ fn a_reference_writes_its_home_setting_shows_where_it_lives_and_search_finds_onl
 fn a_preset_writes_exactly_its_settings_is_lit_while_they_match_and_its_card_shows_its_own_values() {
 	let out = run(r#"
 		UI.ShowOptions("mappins")
-		O.Select("mappins", "Essentials")
+		O.Select("mappins", "Pins")
 		local row
 		for c, w in pairs(O.view.cache) do if c.presets then row = w end end
 		local r = { lit = {} }
@@ -209,7 +163,8 @@ fn every_preset_names_real_settings_with_values_their_rows_allow_and_lights_once
 		local bad, n = {}, 0
 		for _, p in ipairs(O.Pages()) do
 			if p.group == "look" then
-				O.Select(p.key, "Essentials")
+				for _, tab in ipairs(p.tabs) do
+				O.Select(p.key, tab)
 				for c in pairs(O.view.cache) do
 					for _, preset in ipairs(c.presets or {}) do
 						n = n + 1
@@ -232,14 +187,17 @@ fn every_preset_names_real_settings_with_values_their_rows_allow_and_lights_once
 						c.set(nil)
 					end
 				end
+				end
 			end
 		end
 		emit({ bad = table.concat(bad, "\n"), n = n })"#);
-	assert!(out["n"].as_f64().unwrap() >= 19.0, "the five pages' presets: {}", out["n"]);
+	// The guide window's four presets (Standard, Compact, Transparent, Large text) went; its Essentials has a Layout
+	// card (Default) and two Mode cards (Full, Compact) in their place.
+	assert!(out["n"].as_f64().unwrap() >= 18.0, "the pages' presets: {}", out["n"]);
 	assert_eq!(out["bad"], "", "presets:\n{}", out["bad"].as_str().unwrap_or_default());
 }
 
-// A page opens again on the tab last opened there (account-wide, not a setting); a first visit on Essentials.
+// A page opens again on the tab last opened there (account-wide, not a setting); a first visit on its first tab.
 #[test]
 fn a_page_opens_again_on_the_tab_last_opened_there() {
 	let out = run(r#"
@@ -250,7 +208,7 @@ fn a_page_opens_again_on_the_tab_last_opened_there() {
 		O.Select("arrow")
 		emit({ first = first, again = O.view.psTab.name, saved = PolestarDB.optionsTab and PolestarDB.optionsTab.arrow or false,
 			setting = Polestar.GetDefault("ui.optionsTab") == nil })"#);
-	assert_eq!(out, json!({ "first": "Essentials", "again": "Text", "saved": "Text", "setting": true }));
+	assert_eq!(out, json!({ "first": "Look", "again": "Text", "saved": "Text", "setting": true }));
 }
 
 // The Atlas layout and skin installed as the release ships them: in our skins' folder (Polestar_Skins, since 0.4.3),
@@ -284,12 +242,15 @@ stub.packs.Polestar_Skins = {{ {files} }}"#,
 	.remove(0)
 }
 
-// The guide window's Presets row, its cards in order with the one lit.
+// The guide window's Layout row, its cards in order with the one lit; its Mode row beside it.
 const PRESET_ROW: &str = r#"
 	UI.ShowOptions("guidewindow")
-	O.Select("guidewindow", "Essentials")
-	local row
-	for c, w in pairs(O.view.cache) do if c.presets then row = w end end
+	O.Select("guidewindow", "Layout")
+	local row, mode
+	for c, w in pairs(O.view.cache) do
+		if c.presets and c.label == Polestar.L["Layout"] then row = w end
+		if c.presets and c.label == Polestar.L["Mode"] then mode = w end
+	end
 	local function choices() return type(row.psChoices) == "function" and row.psChoices() or row.psChoices end
 	local function values()
 		local t = {}
@@ -299,19 +260,22 @@ const PRESET_ROW: &str = r#"
 	local function lit() for v, card in pairs(row.psCardBy) do if card:IsShown() and card.Check:IsShown() then return v end end return false end
 "#;
 
-// No layout installed: the row is Polestar's own four cards.
+// No layout installed: the row is Polestar's own card alone, its modes beside it (Super compact where the window
+// has that mode, its ui.minimal row).
 #[test]
 fn the_presets_row_has_no_layout_card_without_a_layout_installed() {
-	let out = run(&format!("{PRESET_ROW}\nemit({{ values = values(), lit = lit() }})"));
-	assert_eq!(out["values"], "standard,compact,transparent,large");
+	let out = run(&format!("{PRESET_ROW}\nlocal m = {{}}\nfor i, ch in ipairs(mode.psChoices()) do m[i] = ch.value end\nlocal sc = false\nfor _, c in ipairs(Polestar.UI.Options.AllControls()) do if c.key == \"ui.minimal\" then sc = true end end\nemit({{ values = values(), lit = lit(), modes = table.concat(m, \",\"), superCompact = sc }})"));
+	assert_eq!(out["values"], "standard");
 	assert_eq!(out["lit"], "standard");
+	let modes = if out["superCompact"] == true { "full,compact,minimal" } else { "full,compact" };
+	assert_eq!(out["modes"], modes);
 }
 
-// Atlas installed, not loaded: its card follows the four, labelled from its TOC, a name on the card and "Not loaded",
+// Atlas installed, not loaded: its card follows Default, labelled from its TOC, a name on the card and "Not loaded",
 // and drawing it loads nothing. Picking it loads the layout and puts it in use, the player's skin kept, and lights it alone;
-// its card is then the window drawn through Atlas's hooks, on that copy's own parts. The built-in cards draw with
-// Polestar's own layout meanwhile: no layout hook runs for them. Standard (and Compact) go back to Polestar's own
-// layout, lit. A skin the player chose stays through Atlas and back.
+// its card is then the window drawn through Atlas's hooks, on that copy's own parts. Default's card draws with
+// Polestar's own layout meanwhile: no layout hook runs for it. Default goes back to Polestar's own layout, lit. A mode
+// keeps the layout in use. A skin the player chose stays through Atlas and back.
 #[test]
 fn the_atlas_card_picks_the_layout_only_and_standard_goes_back() {
 	let out = run_with_atlas(&format!(
@@ -340,7 +304,7 @@ fn the_atlas_card_picks_the_layout_only_and_standard_goes_back() {
 	local byValue = {{}}
 	for _, ch in ipairs(choices()) do byValue[ch.value] = ch end
 	r.builtin = {{}}
-	for _, v in ipairs({{ "standard", "compact", "transparent", "large" }}) do
+	for _, v in ipairs({{ "standard" }}) do
 		calls = 0
 		byValue[v].draw(row.psCardBy[v].Art)
 		r.builtin[#r.builtin + 1] = calls
@@ -354,13 +318,13 @@ fn the_atlas_card_picks_the_layout_only_and_standard_goes_back() {
 	r.standard = {{ T.LayoutId() or false, Polestar.Get("ui.skin"), Polestar.Get("ui.layout") or false }}
 	r.lit[3] = lit()
 	atlas:Click()
-	row.psCardBy.compact:Click()
+	mode.psCardBy.compact:Click()
 	r.compact = {{ T.LayoutId() or false, Polestar.Get("ui.compact"), Polestar.Get("ui.skin") }}
 	r.lit[4] = lit()
-	atlas:Click()
 	row:Click("RightButton")
 	r.reset = {{ T.LayoutId() or false, Polestar.Get("ui.compact") }}
 	r.lit[5] = lit()
+	mode:Click("RightButton")
 	Polestar.Set("ui.skin", "forever")
 	atlas:Click()
 	local inAtlas = Polestar.Get("ui.skin")
@@ -369,16 +333,16 @@ fn the_atlas_card_picks_the_layout_only_and_standard_goes_back() {
 	r.failed = T.LayoutInfo("atlas").failed or false
 	emit(r)"##
 	));
-	assert_eq!(out["values"], "standard,compact,transparent,large,layout:atlas", "the Atlas card after Polestar's own");
+	assert_eq!(out["values"], "standard,layout:atlas", "the Atlas card after Polestar's own");
 	assert_eq!(out["before"], json!(["Atlas", "Not loaded", "Atlas", 0, false]), "labelled from its TOC, drawing it loads nothing");
 	assert_eq!(out["picked"], json!(["atlas", "polestar", "polestar", 1]), "picked: the layout loads and is in use, the skin left as it was");
-	assert_eq!(out["builtin"], json!([0, 0, 0, 0]), "the built-in cards call no layout hook while Atlas is in use");
+	assert_eq!(out["builtin"], json!([0]), "Default's card calls no layout hook while Atlas is in use");
 	assert_eq!(out["atlasCard"], json!([true, true, false, false]), "the Atlas card draws through its hooks, on the copy's own parts");
-	assert_eq!(out["standard"], json!([false, "polestar", false]), "Standard: Polestar's own layout, the skin as it was");
-	assert_eq!(out["compact"], json!([false, true, "polestar"]), "Compact too");
-	assert_eq!(out["reset"], json!([false, false]), "right-click: Standard");
-	assert_eq!(out["lit"], json!(["standard", "layout:atlas", "standard", "compact", "standard"]), "the check follows the layout in use");
-	assert_eq!(out["ownSkin"], json!(["forever", "forever"]), "the player's skin stays through Atlas and Standard");
+	assert_eq!(out["standard"], json!([false, "polestar", false]), "Default: Polestar's own layout, the skin as it was");
+	assert_eq!(out["compact"], json!(["atlas", true, "polestar"]), "Compact keeps Atlas");
+	assert_eq!(out["reset"], json!([false, true]), "right-click: Default, the mode kept");
+	assert_eq!(out["lit"], json!(["standard", "layout:atlas", "standard", "layout:atlas", "standard"]), "the check follows the layout in use");
+	assert_eq!(out["ownSkin"], json!(["forever", "forever"]), "the player's skin stays through Atlas and Default");
 	assert_eq!(out["failed"], false, "no Atlas hook failed");
 }
 

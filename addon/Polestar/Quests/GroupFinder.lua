@@ -35,8 +35,8 @@ OWN_LANGS[LOCALE_LETTER[GetLocale and GetLocale() or "enUS"] or "e"] = true
 ns.RegisterDefaults("groupFinder", {
 	enabled = true,         -- the whole finder: joins its channel, listens, can search (on since 0.5.0; profiles saved before keep theirs)
 	autoReply = true,       -- answer other players' searches for quests you have, without a click (on since 0.5.0; profiles saved before keep theirs)
-	autoGroup = false,      -- invite / accept a player in your zone within 200 yd who shares a quest, after a search, both sides on
-	sameZoneOnly = true,    -- list only players in the same zone (auto-group always requires the same zone and within 200 yd)
+	autoGroup = false,      -- invite / accept a player in your zone within 350 yd who shares a quest, after a search, both sides on
+	sameZoneOnly = true,    -- list only players in the same zone (auto-group always requires the same zone and within 350 yd)
 	autoRetry = false,      -- ask the search again every 10 s while nobody is found, 5 minutes at most
 	shareCoords = false,    -- your map position, whispered only to players who say they are on a quest of your search (never on the channel)
 	openNear = false,       -- open the panel near the live step's objective, once per step
@@ -133,12 +133,21 @@ function GroupFinder.MenuItems()
 end
 
 -- A goal row's "players on this quest" button (UI/GuideFrame.lua): on an open goal of a quest to kill, collect
--- or complete, only while the finder is loaded and on; gone otherwise.
+-- or complete, and on an open escort accept (accepting an escort starts the NPC right away, so players form a
+-- group first), only while the finder is loaded and on; gone otherwise.
 local ROW_VERBS = { kill = true, collect = true, complete = true }
+local function isEscortGoal(goal)
+	if goal.escort == true then return true end
+	local id = tonumber(goal.quest)
+	if not id then return false end
+	if ns.Engine and ns.Engine.EscortQuest and ns.Engine.EscortQuest(id) then return true end
+	return ns.EscortQuests and ns.EscortQuests.IsEscort and ns.EscortQuests.IsEscort(id) or false
+end
 function GroupFinder.RowWanted(goal)
 	if (ns.LiteMode and ns.LiteMode()) or not (GroupFinder.loaded and ns.Get("groupFinder.enabled")) then return false end
 	if type(goal) ~= "table" or not goal.quest or goal.status == "done" or goal.status == "skipped" then return false end
-	return ROW_VERBS[goal.t] == true
+	if ROW_VERBS[goal.t] then return true end
+	return goal.t == "accept" and isEscortGoal(goal)
 end
 
 -- A quest menu's row (UI/QuestLinks.lua: the quest log's and the tracker's right-click, the quest details'

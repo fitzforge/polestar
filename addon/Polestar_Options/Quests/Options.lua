@@ -118,8 +118,10 @@ if Q then
 			page = L["Questing"], tab = L["Quests"], section = L["Quest items"],
 			controls = {
 				{ kind = "toggle", key = "qol.questBagMarks", label = L["Quest marks in bags"], disabled = dbOff, offWhy = dbWhy,
+					search = "bags, bag icon, quest items, mark, badge, inventory",
 					help = L["Mark bag items a quest still needs, in your log or ahead in your guide, until you hand the quest in."] },
-				{ kind = "toggle", key = "qol.questSellWarning", label = L["Offer to buy back quest items"], disabled = dbOff, offWhy = dbWhy,
+				{ kind = "toggle", key = "qol.questSellWarning", label = L["Warn before selling quest items"], disabled = dbOff, offWhy = dbWhy,
+					search = "buy back, buyback, sold quest item, vendor, protect quest items, accident",
 					help = L["If you sell an item a quest still needs, ask whether to buy it back from the vendor."] },
 			},
 		},

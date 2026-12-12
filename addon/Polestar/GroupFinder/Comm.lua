@@ -23,12 +23,14 @@ local REPLY_GAP = 20      -- seconds between two answers to the same player (a s
 local lastSearch = -math.huge
 local searchStart       -- when the click started the search in progress
 local run = 0           -- the retry loop in force (a new search or Stop ends the old one)
+local pausedRetry       -- `run` id paused while on a flight path, resumed on landing
 local lastReply = {} -- sender -> time of our last answer
 
 -- Why a search cannot go out now (printed), or nil.
 local function blocked()
 	if not ns.Get("enabled") then return L["The group finder is off. Turn it on in its panel or in Polestar's settings."] end
 	if IsInInstance and IsInInstance() then return L["Searching is off inside an instance."] end
+	if ns.OnTaxi and ns.OnTaxi() then return L["Searching is paused while on a flight path."] end
 end
 
 ---------------------------------------------------------------------------
@@ -40,19 +42,26 @@ function Comm.SearchCooldown()
 	return math.max(0, SEARCH_GAP - (ns.Now() - lastSearch))
 end
 
--- Your quests near you: a session (Session.lua) that lasts until they are done.
--- `only`: one quest of your log to search for (a goal row's button, a quest
--- menu's row), whatever the route; else the quests worth a group.
+-- Your current-step quest(s): a session (Session.lua) that lasts until they
+-- are done. `only`: one open quest of your log to search for (a goal row's
+-- button, a quest menu's row), whatever the route; else the current live step's
+-- open quests only.
 function Comm.Search(only)
 	local why = blocked()
 	if why then ns.Print(why) return false end
 	local wait = Comm.SearchCooldown()
 	if wait > 0 then ns.Debug(L["Wait %d s before searching again."], math.ceil(wait)) return false end
-	local quests = ns.Quests.Relevant()
+	local quests
 	if only then
-		quests = ns.Quests.Has(only) and { { id = only, kind = ns.Quests.Kind(only) or "k" } } or {}
+		quests = ((ns.Quests.Has(only) or ns.Quests.PreAccept(only)) and ns.Quests.Pending(only))
+			and { { id = only, kind = ns.Quests.Kind(only) or "k" } } or {}
+	else
+		quests = ns.Quests.Relevant()
 	end
-	if #quests == 0 then ns.Print(L["No quest to search for: kill, named, loot or group quests in progress."]) return false end
+	if #quests == 0 then
+		ns.Print(only and L["That quest is not open in your quest log."] or L["No quest to group for on your current step."])
+		return false
+	end
 	local text, count = Protocol.Search(quests)
 	local sentOn = Channels.SendPublic(text)
 	if #sentOn == 0 then ns.Print(L["The finder's channel cannot send right now. Try /polestar finder test."]) return false end
@@ -65,6 +74,7 @@ function Comm.Search(only)
 	ns.Debug(L["Search sent on %s for %d quest(s)."], table.concat(sentOn, ", "), count)
 	ns.Fire("SEARCHED", quests, sentOn)
 	run = run + 1
+	pausedRetry = nil
 	Comm.Retry(run)
 	return true
 end
@@ -99,6 +109,13 @@ function Comm.Retry(id)
 	ns.After(RETRY_EVERY, function()
 		if id ~= run or not ns.Session.Active() or not ns.Get("enabled") then return end
 		if #ns.Matcher.List() > 0 then return end
+		if IsInInstance and IsInInstance() then return end
+		if ns.OnTaxi and ns.OnTaxi() then
+			pausedRetry = id
+			Comm.Retry(id)
+			return
+		end
+		pausedRetry = nil
 		-- Asked out with nobody found: the search ends.
 		if ns.Now() - (searchStart or 0) >= askFor() then
 			if ns.Get("autoRetry") then ns.Debug(L["No one found in 5 minutes: no more asking. Press Find a group to try again."]) end
@@ -107,7 +124,6 @@ function Comm.Retry(id)
 			ns.Fire("SEARCH_RETRY")
 			return
 		end
-		if IsInInstance and IsInInstance() then return end
 		if #Channels.SendPublic((Protocol.Search(ns.Session.List()))) > 0 then
 			lastSearch = ns.Now()
 			ns.searchedAt = lastSearch
@@ -121,6 +137,7 @@ end
 -- copy never carries our position; the players found get it whispered.
 function Comm.Update()
 	if not (ns.Get("enabled") and ns.Session.Active()) then return end
+	if ns.OnTaxi and ns.OnTaxi() then return end
 	local list = ns.Session.List()
 	Channels.SendQuiet((Protocol.Search(list)), (Protocol.Search(list, true)))
 end
@@ -128,6 +145,7 @@ end
 -- The search is over: tell the players who listed us.
 function Comm.Stop()
 	if not ns.Get("enabled") then return end
+	if ns.OnTaxi and ns.OnTaxi() then return end
 	Channels.SendQuiet(Protocol.Stop())
 end
 
@@ -138,6 +156,7 @@ function Comm.StopSearch()
 	if not ns.Session.Active() then return end
 	Comm.Stop()
 	run = run + 1
+	pausedRetry = nil
 	ns.searchedAt = nil
 	ns.searchOnly = nil
 	lastSearch = -math.huge
@@ -168,23 +187,26 @@ end
 
 -- Answers wait a moment at random, so that a crowd does not answer at once.
 local function answerLater(text, sender)
-	ns.After(0.5 + math.random() * 2, function() Channels.Whisper(text, sender) end)
+	ns.After(0.5 + math.random() * 2, function()
+		if not ns.Get("enabled") or (ns.OnTaxi and ns.OnTaxi()) or (IsInInstance and IsInInstance()) then return end
+		Channels.Whisper(text, sender)
+	end)
 end
 
--- S and R. `listed`: quests of my active search (else any open one) they
--- share; `answer`: every open quest of mine they look for.
+-- S and R. Only quests in Matcher.Mine (the active search, or the current live
+-- step when idle) are matched, listed or answered — idle quests elsewhere in
+-- the quest log are ignored completely.
 -- What a stranger's message can make this client do is bounded by the
 -- player's own search: an R is taken only while a search of ours runs (an
 -- answer nobody asked for lists nobody), and auto-group (an expected
 -- invitation, an answer without autoReply) only for a quest of that search.
 local function onSearchOrReply(sender, m, chatType)
 	local Matcher, Session = ns.Matcher, ns.Session
-	local listed, answer = {}, {}
+	local listed = {}
 	local searching, shared = Session.Active(), false
 	for _, q in ipairs(m.quests) do
-		if ns.Quests.Pending(q.id) then
-			answer[#answer + 1] = q.id
-			if Matcher.Mine(q.id) then listed[#listed + 1] = q.id end
+		if Matcher.Mine(q.id) then
+			listed[#listed + 1] = q.id
 			if searching and Session.Has(q.id) then shared = true end
 		end
 	end
@@ -195,10 +217,9 @@ local function onSearchOrReply(sender, m, chatType)
 	if #listed == 0 then
 		-- Their search no longer covers anything we look for.
 		Matcher.Remove(sender)
-	else
-		Matcher.Add(sender, m, listed, "asking")
+		return
 	end
-	if #answer == 0 then return end
+	Matcher.Add(sender, m, listed, "asking")
 	-- A whispered search is an update to a player already found: no new answer.
 	-- Two players with auto-group on, searching for the same quest, group
 	-- without a click: then the answer goes even with autoReply off, and the
@@ -213,7 +234,7 @@ local function onSearchOrReply(sender, m, chatType)
 		if wantsGroup then ns.Group.Expect(sender) end
 		-- Our position only to a player who says they are on a quest of our search (anyone can claim one).
 		local visible = Matcher.Get(sender) ~= nil and (not ns.Get("sameZoneOnly") or Matcher.SameZone(m))
-		answerLater(Protocol.Reply(answer, searching and visible), sender)
+		answerLater(Protocol.Reply(listed, searching and visible), sender)
 	end
 end
 
@@ -233,6 +254,7 @@ local function onMessage(_, prefix, text, chatType, sender)
 	if m.kind == "T" or ignored(sender) then return end
 	if IsInInstance and IsInInstance() then return end
 	if m.kind == "X" then ns.Matcher.Remove(sender) return end
+	if ns.OnTaxi and ns.OnTaxi() then return end
 	if m.kind == "G" then ns.Group.OnRequest(sender, m) return end
 	-- A player of the other faction cannot group with us.
 	local theirs, mine = m.flags:match("[AH]"), Protocol.Flags():match("[AH]")
@@ -249,5 +271,29 @@ local function onMessage(_, prefix, text, chatType, sender)
 end
 
 ns.RegisterEvent("CHAT_MSG_ADDON", onMessage)
+
+local function resumeFromTaxi()
+	if ns.OnTaxi and ns.OnTaxi() then return end
+	if pausedRetry and pausedRetry == run and ns.Session.Active() and ns.Get("enabled") then
+		pausedRetry = nil
+		if #ns.Matcher.List() > 0 or (IsInInstance and IsInInstance()) then return end
+		if ns.Now() - (searchStart or 0) >= askFor() then
+			if ns.Get("autoRetry") then ns.Debug(L["No one found in 5 minutes: no more asking. Press Find a group to try again."]) end
+			Comm.Stop()
+			ns.Session.Stop("asked")
+			ns.Fire("SEARCH_RETRY")
+			return
+		end
+		if #Channels.SendPublic((Protocol.Search(ns.Session.List()))) > 0 then
+			lastSearch = ns.Now()
+			ns.searchedAt = lastSearch
+			ns.Fire("SEARCH_RETRY")
+		end
+		run = run + 1
+		Comm.Retry(run)
+	end
+end
+ns.RegisterEvent("PLAYER_CONTROL_GAINED", resumeFromTaxi)
+ns.On("SESSION", function() if not ns.Session.Active() then pausedRetry = nil end end)
 
 ns.Search = Comm.Search

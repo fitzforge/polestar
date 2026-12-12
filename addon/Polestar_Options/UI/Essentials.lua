@@ -9,7 +9,8 @@
 -- muted link after its label, which opens the home row (O.JumpTo).
 --
 -- On Guide window and Alerts & toasts, whose own Essentials tab leads with
--- Presets, this tab takes that one's place on the new page: its Presets
+-- picture cards (the guide window's Layout and Mode, Alerts & toasts'
+-- Presets), this tab takes that one's place on the new page: those cards
 -- first, its live preview kept, and any section of it that is a setting's
 -- home (Alerts & toasts' All alerts), then these settings. The current page
 -- keeps its own tabs as they are.
@@ -44,8 +45,8 @@ G.ESSENTIALS = {
 		"qol.xpTracker", "qol.deathHelper", "qol.acceptSummon", "qol.declineDuels",
 	},
 	guidewindow = {
-		"ui.scale", "ui.width", "guideWindow.bgOpacity", "ui.combat", "ui.instance",
-		"ui.upcoming", "ui.showNotes", "ui.guideTextSize", "ui.compact", "ui.locked",
+		"ui.scale", "ui.width", "guideWindow.bgOpacity", "ui.combat", "ui.instance", "ui.upcoming",
+		"ui.showNotes", "ui.guideTextSize", "ui.locked",
 	},
 	alerts = {
 		"rares.alerts", "rares.treasureAlerts", "nav.alerts", "nav.alertBanner", "dungeons.headsUp",
@@ -54,9 +55,11 @@ G.ESSENTIALS = {
 	},
 }
 
--- More cards after Most used, by page key: each a name and its references'
--- keys, in order. Quality of Life's Tooltips: every setting that adds a line
--- to a game tooltip, wherever its home is (each row names it).
+-- More cards, by page key: each a name and its references' keys, in order
+-- (a key with fields for its reference: { key, { label = ... } }), after Most
+-- used, or before it with `first`. Quality of Life's Tooltips: every setting
+-- that adds a line to a game tooltip, wherever its home is (each row names
+-- it).
 G.ESSENTIALS_CARDS = {
 	qualityoflife = {
 		{ name = L["Tooltips"], keys = {
@@ -84,47 +87,14 @@ local function ownRows(s)
 end
 
 -- Page p's Essentials tab while the new page is on, else nil: the page's
--- own Presets (and preview) and its other sections of rows of their own,
--- then one section of references to the picks registered. -> t | nil
-function G.EssentialsTab(p)
-	if not (p and G.On()) then return nil end
-	local keys = G.ESSENTIALS[p.key]
-	if not keys then
-		-- A page's own Essentials tab wears the same star (the emblem's).
-		for _, own in ipairs(p.tabs) do
-			if own.name == L["Essentials"] then own.icon = "emblem" end
-		end
-		return nil
-	end
-	local t = built[p.key]
-	if t then return t end
-	local name = L["Essentials"]
-	t = { name = name, icon = "emblem", sections = {}, psEssentials = true }
-	for _, own in ipairs(p.tabs) do
-		if own.name == name then
-			t.preview = own.preview
-			for _, s in ipairs(own.sections) do
-				if s.name == L["Presets"] or ownRows(s) then t.sections[#t.sections + 1] = s end
-			end
-		end
-	end
-	-- A card of references to the settings keys registered.
-	local function card(title, list)
-		local s = { name = title, controls = {}, psTab = t }
-		for _, key in ipairs(list) do
-			local home = O.HomeControl(key)
-			if home then
-				local c = O.Ref(home.kind, key, { essentials = true })
-				c.page, c.tab, c.section, c.psSection = p, name, s.name, s
-				s.controls[#s.controls + 1] = c
-			end
-		end
-		if #s.controls > 0 then t.sections[#t.sections + 1] = s end
-	end
-	card(L["Most used"], keys)
-	for _, more in ipairs(G.ESSENTIALS_CARDS[p.key] or {}) do card(more.name, more.keys) end
-	built[p.key] = t
-	return t
+-- own Presets (and preview) and its other sections of rows of their own
+-- (the guide window's Layout and Mode), then the cards of references to the
+-- picks registered. -> t | nil
+-- Duplicate Essentials tabs have been retired so every setting lives once at
+-- its home tab. EssentialsLinks stays active for cross-tab references (such as
+-- Quality of Life > Tooltips).
+function G.EssentialsTab(_p)
+	return nil
 end
 
 -- The link's text: the home's tab ("Page › Tab" for a home on another

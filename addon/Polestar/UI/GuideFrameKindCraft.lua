@@ -275,6 +275,26 @@ ns.UI.GuideFrame.Part(function(GF)
 		return min(full, max(40, room)), 0
 	end
 
+	-- The skill line's numbers: the current one larger ("title" over "label"); in super compact both as the goal
+	-- rows' count column ("goal" at the goal size, as "0/43" under it), "Not learned yet" in the label's.
+	local function numberFont(fs, role, k)
+		if fs.psRole ~= role then
+			fs.psRole = role
+			Theme.Font(fs, role)
+		end
+		Theme.SetFontScale(fs, k)
+	end
+	local function numberFonts(r)
+		local small = GF.Minimal()
+		local k = small and GF.Num("goalSize") or 1
+		numberFont(r.Value, small and "goal" or "title", k)
+		local frac = small and (r.Max:GetText() or ""):find("^/")
+		numberFont(r.Max, frac and "goal" or "label", frac and k or 1)
+	end
+	-- The numbers' right edge, and the value's lift over the smaller cap: in super compact the goal rows' count
+	-- column's edge (measureRow, PAD - 4), one font.
+	local function numRight() return GF.Minimal() and PAD - 4 or PAD end
+	local function valueLift() return GF.Minimal() and 0 or 1 end
 	-- A slim line of a paired guide's skill, as the single guide's line: its glyph, name, bar, rank / max.
 	local function pairRow(parent)
 		local r = CreateFrame("Frame", nil, parent)
@@ -307,6 +327,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- rounded up) beside bars of BAR_MIN or more; where the line is too short for both, the bars give way.
 		local full, maxW, valW, notW, learned = 0, 0, 0, 0, false
 		for i, r in ipairs(f.PairRows) do
+			numberFonts(r)
 			full = max(full, ceil(r.Name:GetUnboundedStringWidth()))
 			if m.pair[i].learned ~= false then
 				learned = true
@@ -330,9 +351,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			r.Name:SetPoint("LEFT", r, "LEFT", textX, 0)
 			r.Name:SetWidth(nameW)
 			r.Max:ClearAllPoints()
-			r.Max:SetPoint("RIGHT", r, "RIGHT", -PAD, -1)
+			r.Max:SetPoint("RIGHT", r, "RIGHT", -numRight(), -1)
 			r.Value:ClearAllPoints()
-			r.Value:SetPoint("RIGHT", r.Max, "LEFT", 0, 1)
+			r.Value:SetPoint("RIGHT", r.Max, "LEFT", 0, valueLift())
 			local bx = textX + nameW + 10
 			local bw = width - PAD - maxW - valW - 3 - 10 - bx
 			r.Bar:ClearAllPoints()
@@ -348,9 +369,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		build = function(parent)
 			local f = CreateFrame("Frame", nil, parent)
 			f.Glyph = glyph(f, "skill", 14)
-			f.Name = W.Text(f, "name", "skill")
-			f.Value = W.Text(f, "title", "text")
-			f.Max = W.Text(f, "label", "textDim")
+			-- The window's own strings: outlined on the world, where super compact sets the line over the goal.
+			f.Name = GF.Text(f, "name", "skill")
+			f.Value = GF.Text(f, "title", "text")
+			f.Max = GF.Text(f, "label", "textDim")
 			f.Rank = W.Text(f, "label", "textDim")
 			f.Bar = meterBar(f, 3)
 			f.Line = W.Text(f, "small", "textDim")
@@ -419,6 +441,29 @@ ns.UI.GuideFrame.Part(function(GF)
 		end,
 		layout = function(f, m, width, mode)
 			if m.pair then return layoutPair(f, m, width, mode) end
+			-- Super compact: a plain line over the goal (GF.LiftRegions), as the journey's: the glyph, the name, the
+			-- value and the cap at the right; under it the bar the whole width, from the glyph to the right edge.
+			if GF.StarInRow() then
+				local h = 24
+				numberFonts(f)
+				f.Glyph:ClearAllPoints()
+				f.Glyph:SetPoint("LEFT", f, "TOPLEFT", PAD, -h / 2)
+				f.Name:ClearAllPoints()
+				f.Name:SetPoint("LEFT", f, "TOPLEFT", PAD + 22, -h / 2)
+				f.Max:ClearAllPoints()
+				f.Max:SetPoint("RIGHT", f, "TOPRIGHT", -PAD, -h / 2)
+				f.Value:ClearAllPoints()
+				f.Value:SetPoint("RIGHT", f.Max, "LEFT", m.kind == "skill" and 0 or -3, 0)
+				f.Name:SetWidth(max(40, width - PAD - 22 - PAD - f.Max:GetStringWidth() - f.Value:GetStringWidth() - 13))
+				f.Max:Show()
+				f.Rank:Hide()
+				f.Line:Hide()
+				f.Bar:ClearAllPoints()
+				f.Bar:SetPoint("TOPLEFT", f, "TOPLEFT", PAD, -h)
+				f.Bar:SetShown(m.learned ~= false)
+				placeBar(f.Bar, width - 2 * PAD, m.frac, m.seg, m.done or (m.line and m.line.reached))
+				return h + 3 + 3
+			end
 			local x = PAD
 			f.Glyph:ClearAllPoints()
 			f.Name:ClearAllPoints()
@@ -426,6 +471,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			f.Max:ClearAllPoints()
 			f.Rank:ClearAllPoints()
 			f.Bar:ClearAllPoints()
+			numberFonts(f)
 			local maxW = f.Max:GetStringWidth()
 			local valW = f.Value:GetStringWidth()
 			local rankW = (f.Rank:GetText() or "") ~= "" and f.Rank:GetStringWidth() + 6 or 0
@@ -436,8 +482,8 @@ ns.UI.GuideFrame.Part(function(GF)
 				local h = 26
 				f.Glyph:SetPoint("LEFT", f, "TOPLEFT", x, -h / 2)
 				f.Name:SetPoint("LEFT", f, "TOPLEFT", textX, -h / 2)
-				f.Max:SetPoint("RIGHT", f, "TOPRIGHT", -PAD, -h / 2 - 1)
-				f.Value:SetPoint("RIGHT", f.Max, "LEFT", m.kind == "skill" and 0 or -3, 1)
+				f.Max:SetPoint("RIGHT", f, "TOPRIGHT", -numRight(), -h / 2 - 1)
+				f.Value:SetPoint("RIGHT", f.Max, "LEFT", m.kind == "skill" and 0 or -3, valueLift())
 				-- The name and the bar share what the numbers leave (a gap of 10 after each).
 				local shared = width - PAD - maxW - valW - 3 - 10 - textX - 10
 				local nameW, bw = nameAndBar(f.Name, shared, shared + 12)
@@ -800,6 +846,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	local function wayText(w)
 		if w.way == "buy" then return L["Buy it at the Auction House"] end
 		if w.way == "vendor" then return w.npc and format(L["Buy it from %s"], hexed("npc", w.npc)) or L["Buy it from a vendor"] end
+		if w.way == "bank" then return L["Take it from your bank"] end
+		if w.way == "mail" then return L["Take it from your mail"] end
 		local v = w.verb
 		if v == "mine" then return L["Mine it"] end
 		if v == "herb" then return L["Gather it"] end
@@ -915,7 +963,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- one line (psSubs: then "No safe veins yet  ·  from level 8", the zone left to the tooltip, then "No safe veins
 	-- yet"); a water the rank still keeps: from which skill.
 	local function areaSafeTexts(areas)
-		if areas.skillFrom then return { format(L["A water opens at Fishing %d"], areas.skillFrom) } end
+		if areas.skillFrom then return { format(areas.verb == "skin" and L["Beasts open at Skinning %d"] or L["A water opens at Fishing %d"], areas.skillFrom) } end
 		local none = areas.pair and L["No safe herbs or veins yet"] or areas.verb == "fish" and L["No safe water yet"] or areas.verb == "herb" and L["No safe herbs yet"] or areas.verb == "skin" and L["No safe beasts yet"] or L["No safe veins yet"]
 		local level = none .. DOT .. format(L["from level %d"], areas.safeFrom)
 		if not areas.safeZone then return { level, none } end
@@ -975,7 +1023,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		else
 			if w.levels then parts[#parts + 1] = format(L["Requires Level %d-%d"], w.levels[1], w.levels[2]) end
 			local zone = w.map and UI.MapName(w.map)
-			if w.way == "gather" and w.npc then parts[#parts + 1] = hexed("npc", w.npc) end
+			if (w.way == "gather" or w.way == "bank") and w.npc then parts[#parts + 1] = hexed("npc", w.npc) end
 			if zone then parts[#parts + 1] = zone end
 			if w.minutes and toGet > 0 then
 				parts[#parts + 1] = w.minutes <= 90 and format(L["about %d min for the rest"], w.minutes) or (w.rate and format(L["about %d an hour"], w.rate)) or nil

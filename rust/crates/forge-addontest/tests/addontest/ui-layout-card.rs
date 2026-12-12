@@ -73,7 +73,7 @@ fn after_an_update_it_shows_once_in_what_s_new_the_buttons_switch_the_real_windo
 	assert_eq!(json!([opened["standardOn"], opened["atlasOn"]]), json!([true, false]), "the player's design is the one showing");
 	assert_eq!(opened["styles"], json!([["underline", false], ["switcher", false], ["edge", true], ["strip", false]]), "the tab style showing is marked");
 	assert_eq!(opened["credit"], "Atlas layout and tab styles by TTik3r");
-	assert_eq!(opened["saved"], "Your current setup is saved; you can go back to it any time in Settings > Guide window > Presets.");
+	assert_eq!(opened["saved"], "Your current setup is saved; you can go back to it any time in Settings > Guide window > Essentials.");
 	assert_eq!(opened["arrow"], "The arrow follows the route step you're on; to go to a quest you already have, open it in Lookup.", "what the arrow follows (#3701)");
 	assert_eq!(out["keepLabel"], "Keep this", "What's new's own button commits what shows");
 	assert!(out["snapName"].as_str().unwrap().starts_with("Before Atlas ("), "{}", out["snapName"]);
@@ -263,8 +263,9 @@ fn in_combat_it_waits_for_the_fight_to_end() {
 	assert_eq!(out, json!({ "during": false, "after": true }));
 }
 
-// Settings > Guide window > Presets lists the saved setup; a card picked over the player's own look saves that look
-// first (rule 10 of #3629: set ten window settings, pick Atlas, put the saved setup back: all ten identical).
+// Settings > Guide window > Essentials lists the saved setup under Layout, in the Saved setups row (always there, its
+// Save this setup card last); a layout picked over the player's own look saves that look first (rule 10 of #3629: set
+// ten window settings, pick Atlas, put the saved setup back: all ten identical).
 #[test]
 fn presets_list_the_saved_setup_and_picking_a_card_over_the_player_s_own_look_saves_it_first() {
 	let out = run_with(
@@ -276,23 +277,29 @@ fn presets_list_the_saved_setup_and_picking_a_card_over_the_player_s_own_look_sa
 		stub.addonMeta["Polestar_Skins"] = { ["X-Polestar-Layout"] = "atlas", ["X-Polestar-Layout-Preset"] = "atlas = Atlas" }
 		Polestar.UI.LoadOptions()
 		local O = Polestar.UI.Options
-		local row
+		local row, setups
 		for _, c in ipairs(O.AllControls()) do
-			if c.kind == "cards" and c.presets and c.watch and c.watch["ui.layout"] then row = c end
+			if c.kind == "cards" and c.watch and c.watch["ui.layout"] then
+				if c.presets then row = c elseif c.needs then setups = c end
+			end
 		end
 		local before = tuned()
+		local none = { setups.needs(), #setups.choices() }
 		row.set("layout:atlas")
 		local picked = { Polestar.Theme.LayoutId(), #LC.Snapshots() }
-		local saved
-		for _, ch in ipairs(row.choices()) do if ch.value:find("^snapshot:") then saved = ch end end
-		row.set("compact")
+		local saved = setups.choices()[1]
+		row.set("standard")
 		local again = #LC.Snapshots()
-		row.set(saved.value)
-		emit({ before = before, picked = picked, label = saved.label, again = again, after = tuned() })"#,
+		setups.set(saved.value)
+		emit({ before = before, none = none, shown = { setups.needs(), #setups.choices() }, picked = picked, label = saved.label, again = again,
+			lit = setups.get() or false, after = tuned() })"#,
 		Some(TUNED),
 	);
+	assert_eq!(out["none"], json!([true, 1]), "before one is saved, the Saved setups row holds Save this setup alone");
+	assert_eq!(out["shown"], json!([true, 2]), "the saved setup on the row once one is, before Save this setup");
 	assert_eq!(out["picked"], json!(["atlas", 1]), "the player's own look saved before Atlas");
 	assert!(out["label"].as_str().unwrap().starts_with("Before Atlas ("), "{}", out["label"]);
 	assert_eq!(out["again"], 1, "a card over another card's look saves nothing more");
+	assert_eq!(out["lit"], false, "a saved setup is never lit");
 	assert_eq!(out["after"], out["before"], "the saved setup puts back all ten, and Polestar's own layout");
 }

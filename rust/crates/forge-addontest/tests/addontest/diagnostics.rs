@@ -130,6 +130,30 @@ fn a_session_records_frames_each_hitch_with_its_shares_and_events_and_the_addons
 }
 
 #[test]
+fn a_secure_addon_does_not_interrupt_memory_samples_or_logout() {
+	let text = session(
+		r#"local memory = GetAddOnMemoryUsage
+		function GetAddOnMemoryUsage(name)
+			if name == "Blizzard_GroupFinder_VanillaStyle" then error("Cannot get memory usage for secure AddOns") end
+			return memory(name)
+		end"#,
+		r#"stub.addonLoaded("Blizzard_GroupFinder_VanillaStyle")
+		stub.play(61)
+		stub.addonMemory.Polestar = 19000
+		stub.frameWith(80, { Polestar = 70 })"#,
+		None,
+	);
+	let s = &db(&text)[0];
+	let protected = &s["addons"]["Blizzard_GroupFinder_VanillaStyle"];
+	assert!(protected["kb"].is_null());
+	assert_eq!(protected["over"]["50"], 0.0);
+	let ps = &s["addons"]["Polestar"];
+	assert_eq!(ps["kb0"], 18000.0);
+	assert_eq!(ps["kb"], 19000.0);
+	assert_eq!(ps["over"]["50"], 1.0);
+}
+
+#[test]
 fn the_report_names_the_cause_of_every_frame_over_50_ms() {
 	let text = session("", PLAY, None);
 	let s = &db(&text)[0];

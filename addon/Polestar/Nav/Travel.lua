@@ -637,6 +637,10 @@ end
 -- Grenka Bloodscreech's mesa in Thousand Needles (26.5,55.5) in Un'Goro
 -- Crater, a zone whose map ends far south of it, and the travel arrow read
 -- "Un'Goro Crater" for her (#1918).
+-- And so does a target across an unconnected border (no crossing or open
+-- ground joins the two zones): Blackmaw Hold in northern Azshara lies under
+-- Winterspring's ridge, so the walking maps' 2D chunk reads Winterspring
+-- while only Azshara reaches the cave (#5993).
 local INNER_MAX = 1500
 -- Zone frame z is a city's (at most INNER_MAX across) or inside o's; true when either has no frame.
 local function inner(z, o)
@@ -659,6 +663,16 @@ local function mapZoneOf(map, c, wx, wy, target)
 			local at = D and D.ZoneAt and D.ZoneAt(c, wx, wy)
 			local o = at and at ~= map and zoneInfo[at]
 			if not o or o.c ~= c or inner(z, o) or not Travel.InBox(o, wx, wy) then return map end
+			if not ((openPair[map] and openPair[map][at]) or (openPair[at] and openPair[at][map])) then
+				local joined = false
+				for _, e in ipairs(crossEnds) do
+					if e.map == map and e.partner and e.partner.map == at then
+						joined = true
+						break
+					end
+				end
+				if not joined then return map end
+			end
 			-- The walking maps hold one zone per 33-yard chunk, so a point within a chunk of the target's own zone is
 			-- on the border and may read as the neighbour's: the Ancient Egg's spot in Jintha'Alor (Hinterlands) reads
 			-- Arathi Highlands while the chunks beside it read Hinterlands, and the plan flew to Arathi for it (#5927).

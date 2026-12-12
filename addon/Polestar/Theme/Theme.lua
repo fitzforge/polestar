@@ -3562,6 +3562,15 @@ if ns.On then
 			elseif LIVE[path] and ns.SettingLive and ns.SettingLive() then
 				queueLive()
 			else
+				-- Load any lazy skin/scheme addon before refreshing so its
+				-- RegisterSkin does not trigger a second Theme.Refresh right after.
+				local internal = ns.ThemeInternal
+				if internal and internal.ensureSaved
+					and (path == "ui.skin" or path == "ui.scheme" or path == "ui" or path == "nav" or path == "") then
+					Batch.active, Batch.refresh = true, false
+					pcall(internal.ensureSaved)
+					Batch.active, Batch.refresh = false, false
+				end
 				Theme.Refresh()
 			end
 		end
@@ -3693,9 +3702,10 @@ function Batch.run(fn)
 	Batch.active, Batch.refresh = true, false
 	local ok, err = pcall(fn)
 	Batch.active = false
+	local willRefresh = Batch.refresh
 	local ends = Batch.ends
 	for i = 1, #ends do
-		local hok, herr = pcall(ends[i])
+		local hok, herr = pcall(ends[i], willRefresh)
 		if not hok and geterrorhandler then geterrorhandler()(herr) end
 	end
 	local refreshed = false
@@ -3746,6 +3756,7 @@ ns.ThemeInternal = {
 	switchSkin = switchSkin,
 	type = type,
 	batch = Batch.run,
+	markRefresh = function() Batch.refresh = true end,
 	field = field,
 	variantOf = variantOf,
 	previewing = previewing,

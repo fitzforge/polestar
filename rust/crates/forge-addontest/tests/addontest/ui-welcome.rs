@@ -72,13 +72,6 @@ function cards(g)
 end
 function card(g, name)
 	for _, c in ipairs(g.cards) do if c:IsShown() and c.Name:GetText() == name then return c end end
-end
--- The stat weights of a Warrior, as Gear/Weights.lua has them, without the rest of Gear.
-function warrior()
-	Polestar.Gear = { CLASSES = { WARRIOR = { specs = { { key = "arms", label = "Arms" }, { key = "fury", label = "Fury" },
-		{ key = "protection", label = "Protection (tank)" } } } }, Client = { PlayerClass = function() return "WARRIOR" end },
-		Scales = { List = function() return { { id = 7, name = "Mine" } } end } }
-	Polestar.RegisterDefaults("gear", { enabled = true, spec = { WARRIOR = "auto", MAGE = "auto" } })
 end"#;
 
 // uistub.install marks Install seen for every other UI test; here the account and the character keep what
@@ -132,53 +125,27 @@ fn a_later_login_of_a_character_that_has_seen_it_does_not_show_it() {
 }
 
 #[test]
-fn a_later_character_gets_its_own_choices_alone_the_stat_weights_of_its_class_polestar_install_shows_every_page() {
+fn a_later_character_gets_welcome_and_finish_without_repeating_account_choices_polestar_install_shows_every_page() {
 	let out = run_with(
 		r#"
-		warrior()
 		stub.advance(3)
 		local login = titles()
 		local loginDots = dots()
+		local ahead = plain(PolestarWelcome.pages.welcome.Body.Ahead:GetText())
 		SlashCmdList.POLESTAR("welcome")
 		PolestarWelcome.Next:Click()
 		PolestarWelcome.Next:Click()
-		local rows = { quest = PolestarWelcome.AutoQuest:IsShown(), gear = cards(PolestarWelcome.Gear).names }
+		local rows = { quest = PolestarWelcome.AutoQuest:IsShown(), gear = rawget(PolestarWelcome, "Gear") ~= nil }
 		PolestarWelcome:Hide()
-		emit({ login = login, loginDots = loginDots, rows = rows, char = PolestarCharDB.welcomeSeen,
-			ahead = plain(PolestarWelcome.pages.welcome.Body.Ahead:GetText()) })"#,
+		emit({ login = login, loginDots = loginDots, ahead = ahead, rows = rows, char = PolestarCharDB.welcomeSeen })"#,
 		Some(ACCOUNT_SEEN.to_string()),
 		"",
 	);
-	assert_eq!(out["login"], json!(["Hello, Testchar", "Questing", "Elwynn Forest"]), "the welcome, the character's own choice, the last page");
-	assert_eq!(out["loginDots"], "3:3");
-	assert_eq!(out["rows"], json!({ "quest": true, "gear": ["Automatic (talents)", "Arms", "Fury", "Protection (tank)"] }), "asked for, every row");
+	assert_eq!(out["login"], json!(["Hello, Testchar", "Elwynn Forest"]), "a later character gets welcome and finish cleanly with no gear spec step");
+	assert_eq!(out["loginDots"], "2:2");
+	assert_eq!(out["ahead"], "Your settings come with you from your other characters.");
+	assert_eq!(out["rows"], json!({ "quest": true, "gear": false }), "asked for, every questing row shows and no gear spec picker exists");
 	assert_eq!(out["char"], 1);
-
-	// Without a choice of its own (no Gear here): the welcome and the last page, as before.
-	let none = run_with("stub.advance(3)\nlocal login = titles()\nemit({ login = login, ahead = plain(PolestarWelcome.pages.welcome.Body.Ahead:GetText()) })", Some(ACCOUNT_SEEN.to_string()), "");
-	assert_eq!(none["login"], json!(["Hello, Testchar", "Elwynn Forest"]));
-	assert_eq!(none["ahead"], "Your settings come with you from your other characters.");
-}
-
-#[test]
-fn a_later_characters_questing_page_holds_its_stat_weights_alone_the_accounts_switches_stay_out() {
-	let out = run_with(
-		r#"
-		warrior()
-		stub.advance(3)
-		local ahead = plain(PolestarWelcome.pages.welcome.Body.Ahead:GetText())
-		PolestarWelcome.Next:Click()
-		local F = PolestarWelcome
-		emit({ ahead = ahead, title = title(), rows = { F.AutoQuest:IsShown(), F.SkipGrey:IsShown(), F.AutoGuide:IsShown() },
-			gear = cards(F.Gear), keep = F.pages.questing.Body.Keep:IsShown() })"#,
-		Some(ACCOUNT_SEEN.to_string()),
-		"",
-	);
-	assert_eq!(out["ahead"], "Your settings come with you from your other characters. Next, the choice that is this character's own.");
-	assert_eq!(out["title"], "Questing");
-	assert_eq!(out["rows"], json!([false, false, false]), "the account's settings are not asked again");
-	assert_eq!(out["gear"], json!({ "names": ["Automatic (talents)", "Arms", "Fury", "Protection (tank)"], "picked": "Automatic (talents)", "shown": true }));
-	assert_eq!(out["keep"], true);
 }
 
 #[test]
@@ -478,15 +445,14 @@ fn every_choice_page_says_skip_install_keeps_its_settings_and_skipping_keeps_the
 }
 
 #[test]
-fn the_questing_page_writes_quest_automation_both_ways_grey_quests_the_login_guide_and_the_stat_weights_of_the_class() {
+fn the_questing_page_writes_quest_automation_both_ways_grey_quests_and_the_login_guide() {
 	let out = run(r#"
-		warrior()
 		Wel.Show("questing")
 		local get = Polestar.Get
 		local F = PolestarWelcome
 		local start = { title = title(), on = F.AutoQuest.checked, grey = F.SkipGrey.checked, guide = F.AutoGuide.checked,
 			desc = uistub.findText(F, "Never picks between rewards") ~= nil, login = uistub.findText(F, "when no tab is open") ~= nil,
-			greyDesc = uistub.findText(F, "costs more time than they give") ~= nil }
+			greyDesc = uistub.findText(F, "costs more time than they give") ~= nil, noGear = rawget(F, "Gear") == nil }
 		F.AutoQuest:Click()
 		local off = { get("behavior.autoAccept"), get("behavior.autoTurnin"), F.AutoQuest.checked }
 		F.AutoQuest:Click()
@@ -495,26 +461,17 @@ fn the_questing_page_writes_quest_automation_both_ways_grey_quests_the_login_gui
 		local partly = F.AutoQuest.checked
 		F.SkipGrey:Click()
 		F.AutoGuide:Click()
-		local gear = cards(F.Gear)
-		card(F.Gear, "Fury"):Click()
-		local fury = { get("gear.spec.WARRIOR"), cards(F.Gear).picked, get("gear.spec.MAGE") }
-		card(F.Gear, "Fury"):Click("RightButton")
-		local reset = { get("gear.spec.WARRIOR"), cards(F.Gear).picked }
-		Polestar.Set("gear.spec.WARRIOR", "custom:7")
-		Wel.Show("questing")
-		local custom = cards(F.Gear)
-		emit({ start = start, off = off, on = on, partly = partly, grey = get("behavior.skipGrey"), guide = get("behavior.autoSelectGuide"),
-			gear = gear, fury = fury, reset = reset, custom = custom })"#);
-	assert_eq!(out["start"], json!({ "title": "Questing", "on": true, "grey": true, "guide": true, "desc": true, "login": true, "greyDesc": true }), "the defaults picked, descriptions shown inline");
+		emit({ start = start, off = off, on = on, partly = partly, grey = get("behavior.skipGrey"), guide = get("behavior.autoSelectGuide") })"#);
+	assert_eq!(
+		out["start"],
+		json!({ "title": "Questing", "on": true, "grey": true, "guide": true, "desc": true, "login": true, "greyDesc": true, "noGear": true }),
+		"the defaults picked, descriptions shown inline, no gear spec picker"
+	);
 	assert_eq!(out["off"], json!([false, false, false]), "one switch turns both accepting and turning in off");
 	assert_eq!(out["on"], json!([true, true, true]));
 	assert_eq!(out["partly"], false, "on only while both are on");
 	assert_eq!(out["grey"], false);
 	assert_eq!(out["guide"], false);
-	assert_eq!(out["gear"], json!({ "names": ["Automatic (talents)", "Arms", "Fury", "Protection (tank)"], "picked": "Automatic (talents)", "shown": true }));
-	assert_eq!(out["fury"], json!(["fury", "Fury", "auto"]), "the class's own weights, at once; other classes keep theirs");
-	assert_eq!(out["reset"], json!(["auto", "Automatic (talents)"]), "right-click puts Automatic back");
-	assert_eq!(out["custom"]["picked"], "Custom: Mine", "a custom scale in use shows as a card of its own");
 }
 
 #[test]
@@ -1215,7 +1172,7 @@ fn the_settings_windows_header_has_no_install_button_and_its_search_finds_instal
 		emit({ header = header, found = found, opened = shown() and step() })"#);
 	assert_eq!(out["header"], json!({ "button": false, "inHeader": false }), "no Install in the header");
 	// Install sits on Setup > Profiles' Install & updates card, where a first install and troubleshooting look.
-	let hit = json!({ "title": "Profiles  \u{b7}  Profiles  \u{b7}  Install & updates", "label": "Set Polestar up again" });
+	let hit = json!({ "title": "Profiles \u{203a} Profiles", "label": "Set Polestar up again" });
 	assert_eq!(out["found"], json!({ "install": hit.clone(), "setup": hit.clone(), "wizard": hit.clone(), "first run": hit }));
 	assert_eq!(out["opened"], "1 of 6", "the result opens it, every page");
 }

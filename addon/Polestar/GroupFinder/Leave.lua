@@ -63,12 +63,12 @@ end
 
 function Leave.Active() return memory() ~= nil end
 
--- Remembers `ids` (the ones in the log) as the reason for the current group.
+-- Remembers `ids` (in the log, or pre-accept escorts) as the reason for the current group.
 local function merge(ids)
 	local mem = ns.Char().party
 	local added = false
 	for _, id in ipairs(ids or {}) do
-		if ns.Quests.Has(id) then
+		if ns.Quests.Has(id) or ns.Quests.PreAccept(id) then
 			mem = mem or { quests = {} }
 			mem.quests[id] = true
 			added = true
@@ -161,7 +161,7 @@ function Leave.Check()
 	if mem.dismissed or mem.offered then return end
 	if IsInInstance and IsInInstance() then return end
 	if not Leave.AllDone() then return end
-	if InCombatLockdown and InCombatLockdown() then
+	if (InCombatLockdown and InCombatLockdown()) or (ns.OnTaxi and ns.OnTaxi()) then
 		waitingCombat = true
 		return
 	end
@@ -183,9 +183,14 @@ end)
 for _, ev in ipairs({ "QUEST_LOG_UPDATE", "QUEST_TURNED_IN", "QUEST_REMOVED", "ZONE_CHANGED_NEW_AREA" }) do
 	ns.RegisterEvent(ev, function() if memory() then schedule() end end)
 end
-ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
-	if waitingCombat then waitingCombat = false schedule() end
-end)
+for _, ev in ipairs({ "PLAYER_REGEN_ENABLED", "PLAYER_CONTROL_GAINED" }) do
+	ns.RegisterEvent(ev, function()
+		if waitingCombat and not (InCombatLockdown and InCombatLockdown()) and not (ns.OnTaxi and ns.OnTaxi()) then
+			waitingCombat = false
+			schedule()
+		end
+	end)
+end
 ns.On("LOGIN", function() ns.After(READY_AFTER, function() ready = true schedule() end) end)
 
 -- Would leaving say goodbye? A finder group, with the message on.

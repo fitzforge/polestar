@@ -35,10 +35,17 @@
 --   * Quest log row tooltip: QuestMapLogTitleButton_OnEnter.
 --   * Tracker title: the block's OnEnter (HookScript, once per block): the
 --     lines on the tooltip the client shows there, else a tooltip of its own.
---   * Quest details: QuestInfo_Display; a section under the last element.
+--   * Quest details: QuestInfo_Display; the mark after QuestInfoTitleHeader
+--     with the lines on hover and click-to-show in Guides when
+--     template.elements holds QuestInfo_ShowTitle, and a section under the
+--     last element.
 --   * Gossip and greeting quest buttons: the mark after the title and the
 --     lines on hover (GossipAvailableQuestButtonMixin / GossipActiveQuestButtonMixin
 --     Setup, QuestFrameGreetingPanel's OnShow).
+--   Parchment surfaces (gossip, greeting, parchment quest details) use a
+--   larger (16 px), high-contrast mark (deep sapphire for open guides, dark
+--   warm umber for other guides) and matching section colours so they read
+--   against the light parchment background.
 -- Off while Polestar is hidden and with the gamepad interface (QuestLevels.lua's reasons).
 
 local ADDON, ns = ...
@@ -260,8 +267,14 @@ local function wanted()
 	return not (ns.LiteMode and ns.LiteMode()) and ns.Get("qol.questGuides") and not ns.Hidden() and true or false
 end
 
-local function markTexture(r, g, b)
-	return format("|T%s:12:12:0:0:64:64:0:64:0:64:%d:%d:%d|t", MARK_PATH, r * 255, g * 255, b * 255)
+local PARCHMENT_OPEN = { 0.08, 0.30, 0.68 } -- deep sapphire: crisp on light parchment
+local PARCHMENT_OTHER = { 0.29, 0.25, 0.21 } -- dark warm umber: readable on parchment, secondary to open
+local PARCHMENT_OPEN_HEX = "ff144dae"
+local PARCHMENT_OTHER_HEX = "ff4a3f35"
+
+local function markTexture(r, g, b, size)
+	size = size or 12
+	return format("|T%s:%d:%d:0:0:64:64:0:64:0:64:%d:%d:%d|t", MARK_PATH, size, size, r * 255, g * 255, b * 255)
 end
 
 -- Keep the roles under the guide's name so they don't widen the tooltip.
@@ -297,22 +310,36 @@ end
 
 -- The mark after a title: accent when an open guide uses the quest, dimmed
 -- when only others do; nil when none does (or the index is not ready).
-local function markFor(q)
+-- Parchment surfaces use high-contrast dark tones and a larger size.
+local function markFor(q, parchment, size)
 	local list = QG.For(q)
 	if not list or #list == 0 then return nil end
 	local open = false
 	for _, e in ipairs(list) do if e.open then open = true break end end
-	return " " .. markTexture(ns.Theme.Color(open and "accent" or "textDim"))
+	local r, g, b
+	if parchment then
+		local c = open and PARCHMENT_OPEN or PARCHMENT_OTHER
+		r, g, b = c[1], c[2], c[3]
+	else
+		r, g, b = ns.Theme.Color(open and "accent" or "textDim")
+	end
+	return " " .. markTexture(r, g, b, size)
 end
 QG.MarkFor = markFor
 
 ---------------------------------------------------------------------------
--- Title marks (log, tracker, gossip, greeting)
+-- Title marks (log, tracker, gossip, greeting, detail)
 ---------------------------------------------------------------------------
+
+local KIND_FIXED = 1 -- log and tracker: dark ground, 12 px, never wrap
+local KIND_GOSSIP = 2 -- gossip button: parchment, 16 px, Resize() after
+local KIND_GREETING = 3 -- greeting button: parchment, 16 px, height from text after
+local KIND_DETAIL = 4 -- QuestInfoTitleHeader on parchment: 16 px, flows
+local KIND_DETAIL_DARK = 5 -- QuestInfoTitleHeader on non-parchment material: 16 px, flows
 
 local weak = { __mode = "k" }
 local questOf = setmetatable({}, weak) -- obj -> quest of the title drawn last
-local resizeOf = setmetatable({}, weak) -- obj -> fn to lay it out again, or false
+local kindOf = setmetatable({}, weak) -- obj -> KIND_*
 local origText = setmetatable({}, weak)
 local ourText = setmetatable({}, weak)
 
@@ -321,14 +348,26 @@ local function measureOf(obj)
 	return obj.GetFontString and obj:GetFontString()
 end
 
+local function relayout(obj, kind)
+	if kind == KIND_GOSSIP then
+		if obj.Resize then obj:Resize() end
+	elseif kind == KIND_GREETING then
+		local icon = obj.Icon
+		obj:SetHeight(max((obj:GetTextHeight() or 0) + 2, icon and icon:GetHeight() or 0))
+	end
+end
+
 local function apply(obj)
 	local q = questOf[obj]
 	if not q then return end
 	local text = readable(obj:GetText())
 	if type(text) ~= "string" or text == "" or text == ourText[obj] then return end
-	local mark = markFor(q)
+	local kind = kindOf[obj] or KIND_FIXED
+	local parchment = kind == KIND_GOSSIP or kind == KIND_GREETING or kind == KIND_DETAIL
+	local size = kind == KIND_FIXED and 12 or 16
+	local mark = markFor(q, parchment, size)
 	if not mark then return end
-	local measure = measureOf(obj)
+	local measure = kind == KIND_FIXED and measureOf(obj)
 	local lines = measure and measure:GetNumLines()
 	local new = text .. mark
 	obj:SetText(new)
@@ -337,21 +376,19 @@ local function apply(obj)
 		return
 	end
 	origText[obj], ourText[obj] = text, new
-	local resize = resizeOf[obj]
-	if resize then resize(obj) end
+	relayout(obj, kind)
 end
 
 local function restore(obj)
 	local ours = ourText[obj]
 	if ours and readable(obj:GetText()) == ours then
 		obj:SetText(origText[obj])
-		local resize = resizeOf[obj]
-		if resize then resize(obj) end
+		relayout(obj, kindOf[obj])
 	end
 	ourText[obj], origText[obj] = nil, nil
 end
 
-local function mark(obj, q, resize)
+local function mark(obj, q, kind)
 	if not obj then return end
 	ourText[obj], origText[obj] = nil, nil
 	q = readable(q)
@@ -359,14 +396,8 @@ local function mark(obj, q, resize)
 		questOf[obj] = nil
 		return
 	end
-	questOf[obj], resizeOf[obj] = q, resize or false
+	questOf[obj], kindOf[obj] = q, kind or KIND_FIXED
 	if enabled then apply(obj) end
-end
-
-local function gossipResize(button) if button.Resize then button:Resize() end end
-local function greetingResize(button)
-	local icon = button.Icon
-	button:SetHeight(max((button:GetTextHeight() or 0) + 2, icon and icon:GetHeight() or 0))
 end
 
 ---------------------------------------------------------------------------
@@ -415,6 +446,37 @@ end
 ---------------------------------------------------------------------------
 
 local section
+local titleHover
+
+local function syncTitleHover()
+	if not (enabled and QuestInfoTitleHeader and ourText[QuestInfoTitleHeader]) then
+		if titleHover then
+			titleHover:Hide()
+			onLeave(titleHover)
+		end
+		return
+	end
+	if not titleHover then
+		titleHover = ns.CreateFrameUnder("Button", nil, QuestInfoFrame)
+		titleHover:EnableMouse(true)
+		if titleHover.RegisterForClicks then titleHover:RegisterForClicks("LeftButtonUp") end
+		titleHover:Hide()
+		hoverable(titleHover, function() return questOf[QuestInfoTitleHeader] end)
+		titleHover:SetScript("OnClick", ns.Hook("click QuestGuides titleHover", function()
+			if not enabled then return end
+			local q = questOf[QuestInfoTitleHeader]
+			if q and ns.UI and ns.UI.Picker and ns.UI.Picker.ShowQuest then
+				ns.UI.Picker.ShowQuest(q)
+			end
+		end))
+	end
+	local parent = (QuestInfoTitleHeader.GetParent and QuestInfoTitleHeader:GetParent()) or QuestInfoFrame
+	if parent and titleHover:GetParent() ~= parent then titleHover:SetParent(parent) end
+	titleHover:ClearAllPoints()
+	titleHover:SetAllPoints(QuestInfoTitleHeader)
+	titleHover:Show()
+end
+QG.TitleHover = function() return titleHover end
 
 local function lowestShown(frame, low)
 	for _, r in ipairs({ frame:GetRegions() }) do
@@ -432,34 +494,59 @@ local function lowestShown(frame, low)
 	return low
 end
 
-local function detailText(q)
+local function isParchmentMaterial(material)
+	return material == nil or material == "Parchment" or material == "ParchmentLarge"
+end
+
+local function hasTitleElement(template)
+	local elements = type(template) == "table" and template.elements
+	if type(elements) ~= "table" then return false end
+	for i = 1, #elements, 3 do
+		if elements[i] == QuestInfo_ShowTitle then return true end
+	end
+	return false
+end
+
+local function detailText(q, parchment)
 	local list = QG.For(q)
 	if not list or #list == 0 then return nil end
 	local T = ns.Theme
-	local lines = { "|c" .. T.Hex("accent") .. L["Polestar guides"] .. "|r" }
+	local headHex = parchment and PARCHMENT_OPEN_HEX or T.Hex("accent")
+	local mutedHex = parchment and PARCHMENT_OTHER_HEX or T.Hex("textMuted")
+	local lines = { "|c" .. headHex .. L["Polestar guides"] .. "|r" }
 	for _, e in ipairs(shown(list)) do
 		local label = e.label
 		if e.open then
-			label = markTexture(T.Color("accent")) .. " |c" .. T.Hex("accent") .. label .. "|r  " .. rolesText(e.roles)
+			local icon = parchment
+				and markTexture(PARCHMENT_OPEN[1], PARCHMENT_OPEN[2], PARCHMENT_OPEN[3], 14)
+				or markTexture(T.Color("accent"))
+			label = icon .. " |c" .. headHex .. label .. "|r  " .. rolesText(e.roles)
 		else
-			label = "|c" .. T.Hex("textMuted") .. label .. "  " .. rolesText(e.roles) .. "|r"
+			label = "|c" .. mutedHex .. label .. "  " .. rolesText(e.roles) .. "|r"
 		end
 		lines[#lines + 1] = label
 	end
 	return table.concat(lines, "\n")
 end
 
-local function onInfoDisplay(template)
+local function onInfoDisplay(template, _, _, material)
 	if not QuestInfoFrame then return end
 	if section then section:Hide() end
-	if not enabled or type(template) ~= "table" then return end
+	if type(template) ~= "table" then return end
 	local q
 	if template.questLog then
 		q = C_QuestLog and C_QuestLog.GetSelectedQuest and C_QuestLog.GetSelectedQuest()
 	else
 		q = GetQuestID and GetQuestID()
 	end
-	local text = detailText(readable(q))
+	q = readable(q)
+	local parchment = isParchmentMaterial(material)
+	if QuestInfoTitleHeader and hasTitleElement(template) then
+		mark(QuestInfoTitleHeader, q, parchment and KIND_DETAIL or KIND_DETAIL_DARK)
+		syncTitleHover()
+	end
+	if not enabled then return end
+	local text = detailText(q, parchment)
 	if not text then return end
 	local low = lowestShown(QuestInfoFrame)
 	if QuestInfoFrame.rewardsFrame and QuestInfoFrame.rewardsFrame:IsShown() then
@@ -486,7 +573,7 @@ end
 local function onLogUpdate()
 	local pool = QuestScrollFrame and QuestScrollFrame.titleFramePool
 	if not pool then return end
-	for button in pool:EnumerateActive() do mark(button.Text, button.questID) end
+	for button in pool:EnumerateActive() do mark(button.Text, button.questID, KIND_FIXED) end
 end
 
 local function trackerQuest(frame)
@@ -500,7 +587,7 @@ local function onTrackerUpdate(module, quest)
 	if type(q) ~= "number" then return end
 	local block = module:GetExistingBlock(q)
 	if not block then return end
-	if block.HeaderText then mark(block.HeaderText, q) end
+	if block.HeaderText then mark(block.HeaderText, q, KIND_FIXED) end
 	-- The header's own button when the tracker has one (a frame), else the block.
 	local header = block.HeaderButton
 	hoverable(type(header) == "table" and header or block, trackerQuest)
@@ -515,7 +602,7 @@ local gossipQuest = setmetatable({}, weak)
 local function onGossipSetup(button, questInfo)
 	if type(questInfo) ~= "table" then return end
 	gossipQuest[button] = readable(questInfo.questID)
-	mark(button, questInfo.questID, gossipResize)
+	mark(button, questInfo.questID, KIND_GOSSIP)
 	hoverable(button, function(b) return gossipQuest[b] end)
 end
 
@@ -532,7 +619,7 @@ local function onGreetingShow()
 			q = select(5, GetAvailableQuestInfo(i))
 		end
 		greetingQuest[button] = readable(q)
-		mark(button, q, greetingResize)
+		mark(button, q, KIND_GREETING)
 		hoverable(button, function(b) return greetingQuest[b] end)
 	end
 end
@@ -602,6 +689,7 @@ function redraw()
 		restore(obj)
 		if enabled then apply(obj) end
 	end
+	syncTitleHover()
 end
 
 local function sync()
@@ -614,6 +702,7 @@ local function sync()
 		for obj in pairs(ourText) do restore(obj) end
 		if section then section:Hide() end
 	end
+	syncTitleHover()
 end
 
 ns.On("SETTING_CHANGED", function(path)

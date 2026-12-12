@@ -35,13 +35,8 @@
 		"4523": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav-reported.rs", "test": "felwood_the_walk_into_shadow_hold_goes_in_by_its_mouth" }
 		] },
-		"5334": { "tests": [
-			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear.rs", "test": "forever_school_spell_damage_aliases_count_once_5334" }
-		] },
-		"5219": { "tests": [
-			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear-weights.rs", "test": "every_spec_s_weights_are_its_band_with_the_formula_weights_at_the_level" },
-			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear.rs", "test": "single_slots_upgrade_downgrade_empty_slot_equipped_item" }
-		] },
+		"5334": { "uncheckable": "built-in stat weights and Forever school spell-damage scoring were removed in #6107; gear scoring now comes from ForeverLevelingBiS" },
+		"5219": { "uncheckable": "built-in stat weight bands and built-in gear scoring were removed in #6107; gear scoring now comes from ForeverLevelingBiS" },
 		"1825": { "tests": [
 			{ "cargo": "forge-data", "target": "data", "file": "rust/crates/forge-data/tests/data/talents.rs", "test": "builds_lua_names_every_plan_file_and_the_pinned_builds" }
 		] },
@@ -88,7 +83,7 @@
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol-spells.rs", "test": "trainer_panel_opens_beside_class_trainer_and_closes_with_it" }
 		] },
 		"5076": { "tests": [
-			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear-upgrades.rs", "test": "route_upgrades_lists_upcoming_quest_rewards_that_beat_equipped_gear_with_step_5076" }
+			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear-upgrades.rs", "test": "route_upgrades_empty_without_flbis_and_lists_upcoming_flbis_upgrades_when_installed_5076" }
 		] },
 		"5077": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/ui-quest-room.rs", "test": "tidy_list_explains_each_quest_and_abandons_only_what_the_player_ticks_5077" },
@@ -189,16 +184,11 @@
 		"4678": { "tests": [
 			{ "cargo": "forge-data", "target": "data", "file": "rust/crates/forge-data/tests/data/questdb.rs", "test": "a_prerequisite_no_one_starts_stays_in_the_pack_s_pre_4492" }
 		] },
-		"2086": { "tests": [
-			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear.rs", "test": "spec_automatic_reads_the_active_spec_group_s_talents_a_mage_with_25_arcane_and_2_frost_is_arcane" },
-			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear.rs", "test": "spec_automatic_reads_the_talents_again_when_they_load_after_login" }
-		] },
+		"2086": { "uncheckable": "built-in automatic spec detection from talents was removed in #6107; spec selection now comes from ForeverLevelingBiS" },
 		"3126": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol.rs", "test": "replace_enchant_answers_the_game_s_question_on_your_own_gear_off_by_default_never_in_a_trade_or_with_shift" }
 		] },
-		"4301": { "tests": [
-			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear-forever.rs", "test": "spell_penetration_is_read_one_for_one_weighed_by_no_spec_and_counts_once_the_player_weighs_it" }
-		] },
+		"4301": { "uncheckable": "built-in stat weights and custom weight adjustments were removed in #6107; gear scoring now comes from ForeverLevelingBiS" },
 		"4403": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/hide-with-guide.rs", "test": "with_hide_the_buttons_with_the_guide_off_the_buttons_stay_while_the_guide_is_hidden_but_not_while_polestar_is" }
 		] },
@@ -1141,9 +1131,7 @@
 		"1322": { "tests": [
 			{ "node": "tests/guides-reported-misc.test.js", "test": "DexeeXI's report (#1322): the guides name the elixirs the quests take by their names in the game" }
 		] },
-		"1324": { "tests": [
-			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/gear.rs", "test": "bonus_damage_to_several_schools_is_worth_no_more_than_its_largest_bonus_as_spell_power_soranruk_is_no_upgrade_over_spine_of_the_devourer" }
-		] },
+		"1324": { "uncheckable": "built-in multi-school spell power scoring was removed in #6107; gear scoring now comes from ForeverLevelingBiS" },
 		"1325": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/nav.rs", "test": "with_tomtom_s_arrow_polestar_s_guides_to_another_continent_and_gives_way_on_arriving_1325" }
 		] },

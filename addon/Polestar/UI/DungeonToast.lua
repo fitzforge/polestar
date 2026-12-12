@@ -107,7 +107,7 @@ end
 
 local function on()
 	local Dg = D()
-	return Dg and Dg.IsEnabled and Dg.IsEnabled() and ns.Get("dungeons.headsUp") and true or false
+	return not (ns.LiteMode and ns.LiteMode()) and Dg and Dg.IsEnabled and Dg.IsEnabled() and ns.Get("dungeons.headsUp") and true or false
 end
 
 -- At login, before any plan is made: whether dungeon d can have come due
@@ -669,7 +669,7 @@ ns.RegisterEvent("PLAYER_LEVEL_UP", function(_, level)
 	grindLater()
 end)
 ns.On("SETTING_CHANGED", function(path)
-	if path == "dungeons.headsUp" or path == "dungeons.enabled" or path == "" then grindAgain() end
+	if path == "dungeons.headsUp" or path == "dungeons.enabled" or path == "ui.mode" or path == "" then grindAgain() end
 end)
 
 ---------------------------------------------------------------------------
