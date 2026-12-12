@@ -75,7 +75,7 @@ test('every bundled look on every surface with the Atlas layout picked, at every
 // the guide window's surfaces (the only ones the tab style draws on), the
 // style saved before login as a player's is. EXPECTED_TAB_STYLES as EXPECTED:
 // a finding named with its owner, never a check loosened.
-const EXPECTED_TAB_STYLES = { switcher: [], edge: [], strip: [] };
+const EXPECTED_TAB_STYLES = { switcher: [], edge: [], strip: [], stripRight: [] };
 const GUIDE_SURFACES = SURFACES.filter((s) => s.family === 'guide');
 
 for (const style of TAB_STYLES.filter((s) => s !== 'underline')) {

@@ -382,7 +382,9 @@ local function duotone(t)
 end
 
 -- The guide window's own tabs (the guideTab hook, where Polestar has it):
--- the house wash and line give way to the pill and its pool of light.
+-- the house wash and line give way to the pill and its pool of light,
+-- spilling below a tab in a row, out past the outer side of a tab in a side
+-- column (parts.side), never over the window.
 local function guideTab(button, parts, active)
 	local kit = Theme.SkinKit
 	if not (kit and kit.store) then return end
@@ -395,8 +397,14 @@ local function guideTab(button, parts, active)
 		local ar, ag, ab = Theme.Accent()
 		tintAll(fill, ar, ag, ab, 0.2)
 		tintAll(rim, ar, ag, ab, 0.85)
-		own.pool = kit.glow(button, { key = "pool", point = "BOTTOM", offset = { 0, -2 }, size = { 150, 40 },
-			color = { ar, ag, ab, 0.3 }, layer = "BACKGROUND", sub = 0 })
+		local side = parts.style == "strip" and parts.side
+		if side then
+			own.pool = kit.glow(button, { key = "pool", point = side == "right" and "RIGHT" or "LEFT", offset = { side == "right" and 2 or -2, 0 },
+				size = { 40, 150 }, color = { ar, ag, ab, 0.3 }, layer = "BACKGROUND", sub = 0 })
+		else
+			own.pool = kit.glow(button, { key = "pool", point = "BOTTOM", offset = { 0, -2 }, size = { 150, 40 },
+				color = { ar, ag, ab, 0.3 }, layer = "BACKGROUND", sub = 0 })
+		end
 	else
 		for _, t in ipairs(fill) do t:Hide() end
 		for _, t in ipairs(rim) do t:Hide() end

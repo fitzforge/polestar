@@ -3,9 +3,10 @@
 -- asks for them). "switcher" turns the navigator's
 -- title into a menu of the open guides; "edge" stands small icon tabs on the
 -- window's top edge; "strip" runs an icon column down the window's left
--- edge. Every style keeps a tab's clicks, tooltip and menu (GF.TabClick,
--- GF.TabTip, GF.TabMenu) and the limit of six tabs. A part of the window
--- (GF.Part): it joins the live window and every copy.
+-- edge, "stripRight" the same column down its right edge. Every style keeps
+-- a tab's clicks, tooltip and menu (GF.TabClick, GF.TabTip, GF.TabMenu) and
+-- the limit of six tabs. A part of the window (GF.Part): it joins the live
+-- window and every copy.
 
 local ns = Polestar
 ns.UI.GuideFrame.Part(function(GF)
@@ -85,6 +86,13 @@ ns.UI.GuideFrame.Part(function(GF)
 		Theme.Skin(f, "window")
 	end
 
+	-- The side a tooltip opens to: above an edge tab, away from the window
+	-- beside a strip's (the strip's psRight: down the right side).
+	local function tipAnchor(b)
+		if b.psStyle == "edge" then return "ANCHOR_TOP" end
+		return b:GetParent().psRight and "ANCHOR_RIGHT" or "ANCHOR_LEFT"
+	end
+
 	-- An icon tab (edge, strip): its ground, the lit ground of the active
 	-- one, the accent mark, the glyph. kind: "tab" or "add".
 	local function iconTab(parent, kind, style)
@@ -121,13 +129,14 @@ ns.UI.GuideFrame.Part(function(GF)
 				if not self.psActive then
 					W.Color(self.Icon, "textDim")
 				end
-				GF.TabTip(self, style == "edge" and "ANCHOR_TOP" or "ANCHOR_LEFT")
+				GF.TabTip(self, tipAnchor(self))
 			end)
 			b:SetScript("OnLeave", function(self)
 				if not self.psActive then GF.PaintTabIcon(self.Icon, self, false) end
 				W.HideTooltip(self)
 			end)
-			-- Its parts for a skin's hooks.guideTab, with the style they are drawn in.
+			-- Its parts for a skin's hooks.guideTab, with the style they are drawn in
+			-- (and on the strip the side it stands on, parts.side, set at each render).
 			b.psParts = { selected = b.Selected, bar = b.Bar, icon = b.Icon, style = style }
 		else
 			b.Icon:SetTexture(Theme.Media("plus"))
@@ -137,7 +146,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			end))
 			b:SetScript("OnEnter", function(self)
 				if self:IsEnabled() then W.Color(self.Icon, "text") end
-				if style == "edge" then GF.TipAbove(self, self.psTip or "") else W.Tooltip(self, "ANCHOR_LEFT", self.psTip or "") end
+				if style == "edge" then GF.TipAbove(self, self.psTip or "") else W.Tooltip(self, tipAnchor(self), self.psTip or "") end
 				GF.HoverIn()
 			end)
 			b:SetScript("OnLeave", function(self)
@@ -239,12 +248,13 @@ ns.UI.GuideFrame.Part(function(GF)
 		return GF.AdoptTabFrame("edge", e)
 	end
 
-	-- The side strip: a column outside the window's left edge.
+	-- The side strip: a column outside the window's left edge, or its right
+	-- one (psRight, set at each render), its line on the window's side open.
 	local function sideOf()
 		if own.side then return own.side end
 		local s = CreateFrame("Frame", nil, F)
 		s:SetWidth(SIDE_W)
-		windowPaint(s, function() return 4 end)
+		windowPaint(s, function() return s.psRight and 3 or 4 end)
 		s.tabs = {}
 		s.Add = iconTab(s, "add", "strip")
 		s.Add.Ground:Hide()
@@ -379,12 +389,13 @@ ns.UI.GuideFrame.Part(function(GF)
 		for _, e in ipairs(rawget(b, "Edges") or {}) do W.Color(e, token) end
 	end
 
-	-- The side strip's lit tab: the window's left line cut beside it (the
-	-- strip's own right line is open, windowPaint), the two pieces above
-	-- and below it in the line's colour.
-	local function cutBeside(b)
+	-- The side strip's lit tab: the window's line on the strip's side (its
+	-- left one, or its right one with `right`) cut beside it (the strip's own
+	-- line there is open, windowPaint), the two pieces above and below it in
+	-- the line's colour.
+	local function cutBeside(b, right)
 		local border = rawget(F, "psBorder")
-		local t = border and border[3]
+		local t = border and border[right and 4 or 3]
 		local bt, bb = b:GetTop(), b:GetBottom()
 		local tt = t and t:GetTop()
 		if F.psBare or not (t and bt and bb and tt) then return uncut() end
@@ -489,18 +500,38 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 	end
 
-	local function renderSide(tabs, active)
+	-- right: down the window's right side ("stripRight"), the left side's
+	-- column mirrored: the accent mark and the menus on the outer side.
+	local function renderSide(tabs, active, right)
 		local s = sideOf()
+		s.psRight = right
 		local bottom = GF.BarsBottom()
 		local n = #tabs
 		s:ClearAllPoints()
 		-- Over the window's edge by its kit frame's clear rim (Theme.KitSeam),
 		-- so no gap shows between the strip and the window's frame.
 		local seam = (not F.psBare and Theme.KitSeam) and Theme.KitSeam(F) or 0
-		if bottom then
-			s:SetPoint("BOTTOMRIGHT", F, "BOTTOMLEFT", seam, 0)
+		local v = bottom and "BOTTOM" or "TOP"
+		if right then
+			s:SetPoint(v .. "LEFT", F, v .. "RIGHT", -seam, 0)
 		else
-			s:SetPoint("TOPRIGHT", F, "TOPLEFT", seam, 0)
+			s:SetPoint(v .. "RIGHT", F, v .. "LEFT", seam, 0)
+		end
+		-- The strip's outer side, away from the window, and a button's inset from it.
+		local outer = right and "RIGHT" or "LEFT"
+		local x = right and -(SIDE_PAD - 1) or SIDE_PAD - 1
+		local menuAt = right and { point = "TOPLEFT", relPoint = "TOPRIGHT", x = 2, y = 0 }
+			or { point = "TOPRIGHT", relPoint = "TOPLEFT", x = -2, y = 0 }
+		-- A button `w` wide, `top` down from the strip's top. The part of it
+		-- over the window's edge (the seam, the lit tab's pixel) is the
+		-- window's to click: a control of its own there (a goal's button at
+		-- the right edge) keeps the mouse.
+		local function place(b, w, top)
+			b:SetSize(w, SIDE_BTN_H)
+			b:ClearAllPoints()
+			b:SetPoint("TOP" .. outer, s, "TOP" .. outer, x, -top)
+			local over = max(0, SIDE_PAD - 1 + w - SIDE_W + seam)
+			b:SetHitRectInsets(right and over or 0, right and 0 or over, 0, 0)
 		end
 		-- Over the window's own rows: the part of a tab that reaches in (the seam, the active one's pixel) takes
 		-- the click, not the step's header beside it (Free mode's, at the top since its banner went).
@@ -510,24 +541,22 @@ ns.UI.GuideFrame.Part(function(GF)
 			local b = s.tabs[i]
 			if not b then
 				b = iconTab(s, "tab", "strip")
-				b.Bar:SetPoint("TOPLEFT", b, "TOPLEFT", 0, -5)
-				b.Bar:SetPoint("BOTTOMLEFT", b, "BOTTOMLEFT", 0, 5)
 				s.tabs[i] = b
 			end
-			b.psMenuAt = { point = "TOPRIGHT", relPoint = "TOPLEFT", x = -2, y = 0 }
+			b.Bar:ClearAllPoints()
+			b.Bar:SetPoint("TOP" .. outer, b, "TOP" .. outer, 0, -5)
+			b.Bar:SetPoint("BOTTOM" .. outer, b, "BOTTOM" .. outer, 0, 5)
+			b.psParts.side = right and "right" or "left"
+			b.psMenuAt = menuAt
 			fillTab(b, i, tabs[i], active)
 			b.Ground:Hide()
-			b:SetSize(b.psActive and SIDE_BTN_W + 1 or SIDE_BTN_W, SIDE_BTN_H)
-			b:ClearAllPoints()
-			-- The active one reaches over the window's left edge, one pixel in.
-			b:SetPoint("TOPLEFT", s, "TOPLEFT", SIDE_PAD - 1, -y)
+			-- The active one reaches over the window's edge, one pixel in.
+			place(b, b.psActive and SIDE_BTN_W + 1 or SIDE_BTN_W, y)
 			b:Show()
 			y = y + SIDE_BTN_H + SIDE_GAP
 		end
 		for i = n + 1, #s.tabs do s.tabs[i]:Hide() end
-		s.Add:SetSize(SIDE_BTN_W, SIDE_BTN_H)
-		s.Add:ClearAllPoints()
-		s.Add:SetPoint("TOPLEFT", s, "TOPLEFT", SIDE_PAD - 1, -y)
+		place(s.Add, SIDE_BTN_W, y)
 		s.Add.psTip = addTip(n)
 		if full(n) then s.Add:Disable() else s.Add:Enable() end
 		W.Color(s.Add.Icon, "textMuted", full(n) and 0.35 or 1)
@@ -537,7 +566,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		ground(s)
 		s:Show()
 		local on = active and s.tabs[active]
-		if on and on:IsShown() then cutBeside(on) else uncut() end
+		if on and on:IsShown() then cutBeside(on, right) else uncut() end
 	end
 
 	-- Where the switcher starts: at the title's left anchor. A layout's glyph
@@ -615,7 +644,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- before the layout's hooks).
 	function GF.TabStyleBuild(style)
 		if not own then return end
-		if style == "switcher" then switchOf() elseif style == "edge" then edgeOf() elseif style == "strip" then sideOf() end
+		if style == "switcher" then switchOf() elseif style == "edge" then edgeOf() elseif style == "strip" or style == "stripRight" then sideOf() end
 	end
 
 	-- Draw `style`'s tabs and hide the others' (GF.RenderTabStyle).
@@ -624,9 +653,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		local tabs, active
 		if style and style ~= "underline" then tabs, active = GF.TabsOf(Engine()) end
 		if style and style ~= "underline" and not tabs then style = nil end
+		local side = style == "strip" or style == "stripRight"
 		if style == "switcher" then renderSwitch(tabs, active) else hide(own.switch) end
 		if style == "edge" then renderEdge(tabs, active) else hide(own.edge); uncut() end
-		if style == "strip" then renderSide(tabs, active) else hide(own.side); if style ~= "edge" then uncut() end end
+		if side then renderSide(tabs, active, style == "stripRight") else hide(own.side); if style ~= "edge" then uncut() end end
 	end
 
 	-- Whether the cursor is on the tabs drawn outside the window (GF.Watch:
@@ -645,10 +675,11 @@ ns.UI.GuideFrame.Part(function(GF)
 		return over(e.Add)
 	end
 
-	-- How far `style` reaches past the window's left and top edges (GF.TabsOutside). -> left, top
+	-- How far `style` reaches past the window's left, top and right edges (GF.TabsOutside). -> left, top, right
 	function GF.TabStyleReach(style)
-		if style == "strip" then return SIDE_W, 0 end
-		if style == "edge" then return 0, EDGE_ON_H end
-		return 0, 0
+		if style == "strip" then return SIDE_W, 0, 0 end
+		if style == "stripRight" then return 0, 0, SIDE_W end
+		if style == "edge" then return 0, EDGE_ON_H, 0 end
+		return 0, 0, 0
 	end
 end)
