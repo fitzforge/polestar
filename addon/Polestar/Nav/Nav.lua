@@ -481,6 +481,11 @@ function Nav.GetTarget()
 	return target
 end
 
+-- The pick waiting underneath a hold still belongs to whoever set it.
+function Nav.GetOverride()
+	return override
+end
+
 function Nav.IsOverride()
 	return override ~= nil and target == override
 end

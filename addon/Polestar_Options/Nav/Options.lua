@@ -39,11 +39,10 @@ if Nav.journey then
 	register({
 		page = L["Guide"], tab = L["Arrow & routes"], section = L["Getting around"],
 		controls = {
-			H({ kind = "toggle", key = "nav.mapPlan", label = L["Plan routes with a map click"],
-				help = L["By default, Shift-click the world map or minimap to go there. Alt-click also works over world map icons. Repeat the click to return to the guide."] }),
-			H({ kind = "toggle", key = "nav.mapPlanCtrl", label = L["Use Ctrl-click instead of Shift or Alt"], child = true,
-				help = L["Ctrl-click empty space on the world map or minimap to set or replace a temporary destination. Ctrl-click the same spot or the target pin to return to the guide. Turn off other addons' Ctrl-click markers to avoid conflicts."],
-				disabled = function() return not ns.Get("nav.mapPlan") end }),
+			H({ kind = "toggle", key = "nav.mapPlan", label = L["Shift-click a map to go there"],
+				help = L["Shift-click the world map or minimap and the arrow takes you there; Alt-click works over map icons. Click the spot again to clear it."] }),
+			H({ kind = "toggle", key = "nav.followBlizzard", label = L["Follow the game's waypoint"],
+				help = L["Follow the game's waypoint, whether you set it with Ctrl-click on the world map or another addon sets it. Clear it to return to the guide. With map clicks enabled, Ctrl-click the minimap for a temporary destination."] }),
 		},
 	})
 	register({

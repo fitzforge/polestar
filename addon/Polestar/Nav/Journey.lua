@@ -13,8 +13,9 @@
 --     icon (a flight master, a dungeon entrance), except Polestar's own
 --     clickable pins, which keep their clicks. Shift- or Alt-clicking the
 --     planned spot again lets it go: the arrow returns to the guide.
---     With nav.mapPlanCtrl on, Ctrl-click replaces both modifiers for
---     empty map space, the minimap and releasing the target's own pin.
+--   * Follow the game's user waypoint (nav.followBlizzard). Blizzard and
+--     OpenMap handle Ctrl-click on the world map. The minimap only pings,
+--     so Ctrl-click there can still plan a temporary trip like Shift-click.
 --   * Polestar.Nav.API, for other addons (docs/ARCHITECTURE.md, "Nav API").
 --     Points are a uiMapID and x, y as 0-1 fractions, as TomTom and C_Map take them.
 --       API.Estimate(fromMap, fromX, fromY, toMap, toX, toY) -> seconds | nil, reason
@@ -69,7 +70,7 @@ Nav.journey = Journey
 
 ns.RegisterDefaults("nav", {
 	mapPlan = true,
-	mapPlanCtrl = false,
+	followBlizzard = false,
 	answerTomTom = false, -- the stand-in has methods only: an addon reading TomTom.db would error
 	followTomTom = false,
 })
@@ -170,7 +171,7 @@ local function releaseNear(c, wx, wy, yards)
 	return true
 end
 
--- A click at (x, y) percent of a world map `map`.
+-- A Shift- or Alt-click at (x, y) percent of a world map `map`.
 function Journey.OnMapClick(map, x, y, label)
 	local c, wx, wy = world(map, x, y)
 	local c1, top, left = world(map, 0, 0)
@@ -222,8 +223,6 @@ end
 -- it waits.
 local CLICK_WATCH, CLICK_EVERY = 20, 0.5
 local function leftToShortestPath(fn)
-	-- Only Shift and Alt are shared with Shortest Path Forever.
-	if ns.Get("nav.mapPlanCtrl") then return false end
 	local H = Nav.handoff
 	if not (H and H.Available and H.Available()) then return false end
 	ns.After(0, function()
@@ -243,16 +242,6 @@ end
 local function chatOpen()
 	local active = (ChatFrameUtil and ChatFrameUtil.GetActiveWindow) or ChatEdit_GetActiveWindow
 	return active ~= nil and active() ~= nil
-end
-
-local function ctrlClick()
-	return IsControlKeyDown() and not IsShiftKeyDown() and not IsAltKeyDown() and not chatOpen()
-end
-
--- A world pin has always accepted Shift with Ctrl as well. The canvas requires Shift alone.
-local function worldClick(pin)
-	if ns.Get("nav.mapPlanCtrl") then return ctrlClick() end
-	return IsShiftKeyDown() and not IsAltKeyDown() and (pin or not IsControlKeyDown()) and not chatOpen()
 end
 
 local function foci()
@@ -284,7 +273,8 @@ end
 -- Canvas click handlers run before the map's own (zooming into a zone);
 -- true takes the click. Clicks on pins never reach them.
 local function onCanvasClick(canvas, button)
-	if button ~= "LeftButton" or not planning() or not worldClick(false) then
+	if button ~= "LeftButton" or not planning() or not IsShiftKeyDown() or IsAltKeyDown()
+		or IsControlKeyDown() or chatOpen() then
 		return false
 	end
 	local mapID = canvas:GetMapID()
@@ -296,14 +286,13 @@ local function onCanvasClick(canvas, button)
 	return true
 end
 
--- The target's own frame takes the click before the map underneath it.
-local function onOwnPinClick(_, layer, button, minimap)
-	if button ~= "LeftButton" or not (layer and layer.name == "nav.target") or not planning() or not Nav.IsOverride() then
+-- Shift-click on the target's own pin (which takes the click) lets it go
+-- (Pins.OnWorldClick: Polestar's pins are its own frames, not the map's).
+local function onOwnPinClick(_, layer, button)
+	if button ~= "LeftButton" or not (layer and layer.name == "nav.target") or not planning()
+		or not IsShiftKeyDown() or IsAltKeyDown() or chatOpen() or not Nav.IsOverride() then
 		return false
 	end
-	if minimap then
-		if not ns.Get("nav.mapPlanCtrl") or not ctrlClick() then return false end
-	elseif not worldClick(true) then return false end
 	Nav.ReleaseTarget()
 	return true
 end
@@ -312,8 +301,7 @@ end
 -- GLOBAL_MOUSE_DOWN, as icons swallow canvas clicks.
 local added = {} -- MapCanvas.Add's maps: alt-click and shift-click work there as on the world map
 local function onGlobalMouseDown(_, button)
-	if button ~= "LeftButton" or not planning() or ns.Get("nav.mapPlanCtrl")
-		or not IsAltKeyDown() or IsShiftKeyDown() or IsControlKeyDown() then return end
+	if button ~= "LeftButton" or not planning() or not IsAltKeyDown() or IsShiftKeyDown() or IsControlKeyDown() then return end
 	local map
 	for i = 0, #added do
 		local m = i == 0 and WorldMapFrame or added[i]
@@ -329,17 +317,25 @@ local function onGlobalMouseDown(_, button)
 	Journey.OnMapClick(mapID, x * 100, y * 100, name)
 end
 
+local function minimapCtrl()
+	return ns.Get("nav.followBlizzard") and IsControlKeyDown() and not IsShiftKeyDown() and not IsAltKeyDown() and not chatOpen()
+end
+
+-- A minimap pin takes its own mouse-up. The world pin keeps its Shift-click filter.
+function Journey.OnMinimapTargetClick(button)
+	if button == "LeftButton" and planning() and minimapCtrl() and Nav.IsOverride() then
+		Nav.ReleaseTarget()
+	end
+end
+
 -- The stock handler still pings the spot, which shows your group too.
 local function onMinimapUp(_, button)
-	if button ~= "LeftButton" or not planning() then return end
-	if ns.Get("nav.mapPlanCtrl") then
-		if not ctrlClick() then return end
-	elseif not IsShiftKeyDown() then return end
+	if button ~= "LeftButton" or not planning() or not (IsShiftKeyDown() or minimapCtrl()) then return end
 	local P = ns.Pins
 	if not (P and P.MinimapCursor) then return end
 	local dNorth, dWest = P.MinimapCursor()
 	local radius = P.MinimapView()
-	if leftToShortestPath(function() Journey.OnMinimapClick(dNorth, dWest, radius) end) then return end
+	if IsShiftKeyDown() and leftToShortestPath(function() Journey.OnMinimapClick(dNorth, dWest, radius) end) then return end
 	Journey.OnMinimapClick(dNorth, dWest, radius)
 end
 
@@ -366,7 +362,6 @@ ns.OnLogin(function()
 	hookMinimap()
 	ns.RegisterEvent("GLOBAL_MOUSE_DOWN", onGlobalMouseDown)
 	if ns.Pins and ns.Pins.OnWorldClick then ns.Pins.OnWorldClick(onOwnPinClick) end
-	if ns.Pins and ns.Pins.OnMinimapClick then ns.Pins.OnMinimapClick(onOwnPinClick) end
 	ns.MapCanvas.OnAdd(function(map)
 		added[#added + 1] = map
 		-- Another addon's own map: its click handlers are no game table (the
@@ -800,6 +795,65 @@ function Journey.RefreshTomTomFollow()
 	if not ns.Get("nav.followTomTom") then unfollow(following) end
 end
 
+---------------------------------------------------------------------------
+-- The game's one user waypoint. USER_WAYPOINT_UPDATED has no payload and
+-- can fire inside a bridge's write. Read the final point next frame, after
+-- the bridge has recorded ownership and OpenMap has finished placing it.
+---------------------------------------------------------------------------
+
+local blizzard -- last pin's map and fractions, plus the exact override we set
+local pendingPin
+
+-- SetTarget notifies layers and bridges before Navigate returns the target
+-- (nil while setting it, false for a pin we left to a newer pick).
+function Journey.IsBlizzardTarget(target)
+	return blizzard ~= nil and (blizzard.target == nil or blizzard.target == target)
+end
+
+local function releaseBlizzard()
+	local old = blizzard
+	blizzard = nil
+	if old and old.target and Nav.GetOverride() == old.target then Nav.ReleaseTarget() end
+end
+
+local function readPin()
+	local before = pendingPin and pendingPin.pick
+	pendingPin = nil
+	if not ns.Get("nav.followBlizzard") then return releaseBlizzard() end
+	local B = Nav.bridges
+	local map, x, y = B.UserWaypoint()
+	if map == false then return end -- unavailable or unreadable
+	if not map or B.OwnsPin() then return releaseBlizzard() end
+	if Nav.HandedOff() or Nav.FollowerPins() then return end
+	-- A repeated notification must not take the arrow back from a newer pick.
+	if blizzard and blizzard.map == map and blizzard.x == x and blizzard.y == y then return end
+	if not (mapID(map) and fraction(x) and fraction(y)) then return end
+	local m, a, b = Journey.ZonePoint(map, x * 100, y * 100)
+	if not m then return releaseBlizzard() end
+	-- A restored TomTom waypoint or a newer pick in the same frame has priority.
+	blizzard = { map = map, x = x, y = y }
+	if Nav.GetOverride() ~= before then
+		blizzard.target = false
+		return
+	end
+	if API.Navigate("Blizzard", m, a / 100, b / 100, spotLabel(m, a, b)) then
+		blizzard.target = owned.target
+		blizzard.target.mine = true
+	else
+		blizzard = nil
+	end
+end
+
+local function queuePin()
+	if not live or not (blizzard or ns.Get("nav.followBlizzard")) then return end
+	if not pendingPin then
+		pendingPin = {}
+		ns.After(0, readPin)
+	end
+	pendingPin.pick = Nav.GetOverride()
+end
+local pinEvent = ns.RegisterEvent("USER_WAYPOINT_UPDATED", queuePin)
+
 -- One frame after the world is up, the arrow's restored waypoint is followed.
 local function worldUp()
 	ns.UnregisterEvent("PLAYER_ENTERING_WORLD", worldUp)
@@ -812,6 +866,7 @@ local function worldUp()
 			local valid = T.IsValidWaypoint
 			if type(valid) ~= "function" or valid(T, uid) then follow(uid) end
 		end
+		if pinEvent then readPin() end
 	end)
 end
 ns.RegisterEvent("PLAYER_ENTERING_WORLD", worldUp)
@@ -960,6 +1015,7 @@ ns.On("SETTING_CHANGED", function(path)
 		if ns.IsLoggedIn() then claimWay() end
 	end
 	if path == "" or path == "nav" or path == "nav.followTomTom" then Journey.RefreshTomTomFollow() end
+	if pinEvent and (path == "" or path == "nav" or path == "nav.followBlizzard") then queuePin() end
 end)
 
 ns.RegisterEvent("ADDON_LOADED", function(_, name)

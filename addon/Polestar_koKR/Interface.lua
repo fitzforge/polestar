@@ -1492,6 +1492,8 @@ L["/way is off: turn on Let other addons set waypoints in Polestar's settings."]
 L["Guide"] = "가이드"
 L["Arrow & routes"] = "화살표 및 경로"
 L["Routes"] = "경로"
+L["Shift-click a map to go there"] = "지도 Shift-클릭으로 이동"
+L["Shift-click the world map or minimap and the arrow takes you there; Alt-click works over map icons. Click the spot again to clear it."] = "지도나 미니맵을 Shift-클릭하면 화살표가 그곳으로 안내합니다. 지도 아이콘 위에서는 Alt-클릭. 같은 지점을 다시 클릭하면 지웁니다."
 L["Other waypoints"] = "기타 경유지"
 L["Let other addons set waypoints"] = "다른 애드온의 경유지 설정 허용"
 L["Without TomTom installed, waypoints other addons set through TomTom, and /way, point Polestar's arrow. Addons that expect TomTom's own settings may not work with it on."] = "TomTom이 없을 때 다른 애드온이 TomTom으로 설정한 경유지와 /way가 Polestar 화살표를 움직입니다. TomTom 자체 설정을 기대하는 애드온은 이 옵션을 켜면 작동하지 않을 수 있습니다."
@@ -5971,10 +5973,6 @@ L["Polestar's settings could not be loaded (%s): is the Polestar_Options folder 
 -- Nav/Options.lua
 L["Getting around"] = "이동 수단"
 L["Hearth and travel"] = "귀환석과 이동"
--- L["Plan routes with a map click"] = ""
--- L["By default, Shift-click the world map or minimap to go there. Alt-click also works over world map icons. Repeat the click to return to the guide."] = ""
--- L["Use Ctrl-click instead of Shift or Alt"] = ""
--- L["Ctrl-click empty space on the world map or minimap to set or replace a temporary destination. Ctrl-click the same spot or the target pin to return to the guide. Turn off other addons' Ctrl-click markers to avoid conflicts."] = ""
 
 -- Maps/Options.lua
 L["Rares, travel & zones"] = "희귀, 이동, 지역"
@@ -7675,5 +7673,3 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["The group finder can't load: its folder Polestar_GroupFinder is missing or turned off."] = "파티 찾기를 불러올 수 없습니다: Polestar_GroupFinder 폴더가 없거나 꺼져 있습니다."
 -- L["Polestar no longer uses these folders (%s): since 0.4.3 they are inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."] = "Polestar는 더 이상 이 폴더들(%s)을 사용하지 않습니다. 0.4.3부터 Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde, Polestar_Skins 안에 들어 있습니다. 게임을 종료하고 Interface/AddOns에서 삭제하세요."
 -- L["The language Polestar shows."] = "Polestar가 표시하는 언어입니다."
--- L["Shift-click a map to go there"] = "지도 Shift-클릭으로 이동"
--- L["Shift-click the world map or minimap and the arrow takes you there; Alt-click works over map icons. Click the spot again to clear it."] = "지도나 미니맵을 Shift-클릭하면 화살표가 그곳으로 안내합니다. 지도 아이콘 위에서는 Alt-클릭. 같은 지점을 다시 클릭하면 지웁니다."

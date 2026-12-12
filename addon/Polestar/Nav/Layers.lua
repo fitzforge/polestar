@@ -72,7 +72,9 @@ end
 
 local function updateTarget(world, minimap)
 	local target = Nav.GetTarget()
-	if not target then
+	local J = Nav.journey
+	-- Leave the game's own pin visible and clickable, including Ctrl-click to clear it.
+	if not target or (J and J.IsBlizzardTarget(target)) then
 		Pins.ClearLayer(TARGET)
 		return
 	end
@@ -86,7 +88,8 @@ local function updateTarget(world, minimap)
 	-- the player picked their own), so map and arrow agree.
 	Pins.SetLayer(TARGET, {
 		{ map = target.map, x = target.x, y = target.y, f = target.f, color = color("arrow"), glow = glow, icon = "map:target",
-			pulse = pulse, grow = grow, area = area, tooltip = targetTooltip, priority = 100 },
+			pulse = pulse, grow = grow, area = area, tooltip = targetTooltip, priority = 100,
+			onMinimapClick = J and J.OnMinimapTargetClick },
 	}, { world = world, minimap = minimap, edge = true, scale = scale, minimapAreas = true })
 end
 

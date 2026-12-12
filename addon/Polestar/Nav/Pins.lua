@@ -18,6 +18,7 @@
 --   Pins.SetLayerVisible(layer, visible)
 --   pin = { map, x, y, f, icon, size, color = { r, g, b, a }, tooltip = string | function(tooltip),
 --           onClick = function(button, owner), priority, text }
+--   onMinimapClick(button, owner) overrides onClick on the minimap only.
 --   text: a few characters (a step number) drawn on the pin, outlined, in its colour's alpha.
 --   Additive pin fields: c, wx, wy (world position instead of map/x/y), glow (soft halo),
 --   area (yards: a soft disc of that radius under the pin, in the pin's colour, on the world
@@ -868,23 +869,9 @@ local function showTooltip(owner, p)
 	GameTooltip:Show()
 end
 
--- Mouse clicks on a pin go to the map's filters before the pin's own action.
--- A filter returning true takes the click. Area and gamepad clicks skip the filters.
-local click
-do
-	local worldClicks, minimapClicks = {}, {}
-	function Pins.OnWorldClick(fn) worldClicks[#worldClicks + 1] = fn end
-	function Pins.OnMinimapClick(fn) minimapClicks[#minimapClicks + 1] = fn end
-
-	function click(p, button, owner, layer, minimap)
-		if layer then
-			local filters = minimap and minimapClicks or worldClicks
-			for i = 1, #filters do
-				if filters[i](p, layer, button, minimap) then return end
-			end
-		end
-		if p and type(p.onClick) == "function" then ns.SafeCall(p.onClick, button, owner) end
-	end
+local function click(p, button, owner, minimap)
+	local fn = p and (minimap and p.onMinimapClick or p.onClick)
+	if type(fn) == "function" then ns.SafeCall(fn, button, owner) end
 end
 
 ---------------------------------------------------------------------------
@@ -1233,6 +1220,8 @@ local world, worlds
 do
 	local PIN_LEVEL, BLOB_LEVEL = "PIN_FRAME_LEVEL_SUPER_TRACKED_QUEST", "PIN_FRAME_LEVEL_QUEST_BLOB"
 	local PIN_ZOOMED = 1.25 -- trail dot scale zoomed in (1 zoomed out)
+	local clickFilters = {}
+	function Pins.OnWorldClick(fn) clickFilters[#clickFilters + 1] = fn end
 
 	-- OpenMap's switch: the trail on its map (once, for every world).
 	local omHooked = false
@@ -1345,6 +1334,9 @@ do
 	-- off the map under it; the right button passes through), its OnEnter
 	-- and OnLeave say which pin the pointer is on, and a click is a
 	-- GLOBAL_MOUSE_DOWN and a GLOBAL_MOUSE_UP of one button on that pin.
+	-- Pins.OnWorldClick(fn): fn(pin, layer, button) -> true takes a click
+	-- on a world map pin before the pin's onClick (Nav/Journey.lua: Shift
+	-- lets the target go).
 	-- Areas and hulls whose pin has an onClick (the objective areas of
 	-- Quests/Tracker.lua) take a left click where no pin is: they are no
 	-- frames the mouse reads (a map click must still pass them), so the
@@ -1427,7 +1419,10 @@ do
 		end
 		if not (f == mousePin and button == pressedButton and f:IsVisible()) then return end
 		local d = f.data
-		click(d.pin, button, f, d.layer)
+		for i = 1, #clickFilters do
+			if clickFilters[i](d.pin, d.layer, button) then return end
+		end
+		click(d.pin, button, f)
 	end)
 
 	local function worldPin(i)
@@ -2360,7 +2355,7 @@ local function acquireMinimap()
 		buildLook(f)
 		f:SetScript("OnEnter", function(self) showTooltip(self, self.pin) end)
 		f:SetScript("OnLeave", function() GameTooltip:Hide() end)
-		f:SetScript("OnMouseUp", function(self, button) click(self.pin, button, self, self.layer, true) end)
+		f:SetScript("OnMouseUp", function(self, button) click(self.pin, button, self, true) end)
 	end
 	mmActive[#mmActive + 1] = f
 	return f
@@ -2772,7 +2767,7 @@ local function drawMinimap()
 							applyLook(f, p, size)
 							setHit(f, PIN_ZOOM.minimap.hit)
 							f:SetFrameLevel(base + max(0, tonumber(p.priority) or 0))
-							f:EnableMouse(p.tooltip ~= nil or p.onClick ~= nil)
+							f:EnableMouse(p.tooltip ~= nil or p.onClick ~= nil or p.onMinimapClick ~= nil)
 							f:Show()
 						end
 						f.gen = gen

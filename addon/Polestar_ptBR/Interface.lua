@@ -1410,6 +1410,8 @@ L["/way is off: turn on Let other addons set waypoints in Polestar's settings."]
 L["Guide"] = "Guia"
 L["Arrow & routes"] = "Seta e rotas"
 L["Routes"] = "Rotas"
+L["Shift-click a map to go there"] = "Shift+clique num mapa para ir lá"
+L["Shift-click the world map or minimap and the arrow takes you there; Alt-click works over map icons. Click the spot again to clear it."] = "Shift+clique no mapa ou no minimapa e a seta leva você até lá; Alt+clique funciona sobre ícones do mapa. Clique no local de novo para limpar."
 L["Other waypoints"] = "Outros pontos de rota"
 L["Let other addons set waypoints"] = "Deixar outros addons definirem pontos de rota"
 L["Without TomTom installed, waypoints other addons set through TomTom, and /way, point Polestar's arrow. Addons that expect TomTom's own settings may not work with it on."] = "Sem o TomTom instalado, pontos de rota que outros addons definem via TomTom, e o /way, apontam a seta do Polestar. Addons que esperam as configurações do próprio TomTom podem não funcionar com isso ativado."
@@ -5890,10 +5892,6 @@ L["Polestar's settings could not be loaded (%s): is the Polestar_Options folder 
 -- Nav/Options.lua
 L["Getting around"] = "Deslocamento"
 L["Hearth and travel"] = "Pedra de Regresso e viagem"
--- L["Plan routes with a map click"] = ""
--- L["By default, Shift-click the world map or minimap to go there. Alt-click also works over world map icons. Repeat the click to return to the guide."] = ""
--- L["Use Ctrl-click instead of Shift or Alt"] = ""
--- L["Ctrl-click empty space on the world map or minimap to set or replace a temporary destination. Ctrl-click the same spot or the target pin to return to the guide. Turn off other addons' Ctrl-click markers to avoid conflicts."] = ""
 
 -- Maps/Options.lua
 L["Rares, travel & zones"] = "Raros, viagem e zonas"
@@ -7609,5 +7607,3 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["The group finder can't load: its folder Polestar_GroupFinder is missing or turned off."] = "O localizador de grupos não pode ser carregado: a pasta Polestar_GroupFinder está ausente ou desativada."
 -- L["Polestar no longer uses these folders (%s): since 0.4.3 they are inside Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde and Polestar_Skins. Close the game and delete them from Interface/AddOns."] = "O Polestar não usa mais estas pastas (%s): desde a 0.4.3 elas estão dentro de Polestar, Polestar_Guides_Alliance, Polestar_Guides_Horde e Polestar_Skins. Feche o jogo e apague-as de Interface/AddOns."
 -- L["The language Polestar shows."] = "O idioma que o Polestar mostra."
--- L["Shift-click a map to go there"] = "Shift+clique num mapa para ir lá"
--- L["Shift-click the world map or minimap and the arrow takes you there; Alt-click works over map icons. Click the spot again to clear it."] = "Shift+clique no mapa ou no minimapa e a seta leva você até lá; Alt+clique funciona sobre ícones do mapa. Clique no local de novo para limpar."

@@ -170,17 +170,21 @@ return {
 			target()
 			return out
 		end,
-		-- Ctrl-click east of the player's position on the minimap.
-		["nav.mapPlanCtrl"] = function()
-			local cursor = stub.cursor
-			stub.cursor, stub.keys.ctrl = { 105, 70 }, true
-			stub.RunScript(Minimap, "OnMouseUp", "LeftButton")
-			stub.cursor, stub.keys.ctrl = cursor, false
+		-- A waypoint set in the game leads to Testshire even with Polestar's map clicks off.
+		["nav.followBlizzard"] = { with = { ["nav.mapPlan"] = false }, probe = function()
+			local get = C_Map.GetUserWaypoint
+			local point = { uiMapID = 9000, position = CreateVector2D(0.3, 0.7) }
+			C_Map.GetUserWaypoint = function() return point end
+			stub.fire("USER_WAYPOINT_UPDATED")
+			stub.runTimers()
 			local t = N.GetTarget()
-			local picked = t and t.mine == true
+			point = nil
+			stub.fire("USER_WAYPOINT_UPDATED")
+			stub.runTimers()
+			C_Map.GetUserWaypoint = get
 			target()
-			return picked
-		end,
+			return t and t.map == 9000 and t.x == 30 and t.y == 70 or false
+		end },
 		-- The game's tracking menu opened: Polestar's Nearby services in it.
 		["nav.nearbyMenu"] = function()
 			local made = 0

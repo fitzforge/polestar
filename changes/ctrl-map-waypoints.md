@@ -1,4 +1,4 @@
 ---
 section: players
 ---
-- Under Guide > Arrow & routes > Getting around, you can now choose Ctrl-click instead of Shift or Alt. Ctrl-click a new spot to move your destination or the same spot to return to the guide.
+- Turn on **Follow the game's waypoint** under Guide > Arrow & routes > Getting around to route to your Ctrl-click pin. Move it to change course or clear it to return to the guide. Shift-click and Alt-click still work as before.

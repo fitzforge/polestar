@@ -4920,11 +4920,21 @@ Polestar.Pins.MinimapCursor() -> dNorth, dWest | nil      -- yards from the play
   Alt-clicking within 1.5% of the map's width (8% of the minimap's radius) of
   the shown pick, or Shift-clicking its pin (`Pins.OnWorldClick`; Polestar's
   pins are its own frames, `Pins.WorldPinOf` tells them under the mouse),
-  lets it go. With `nav.mapPlanCtrl` on (off by default), Ctrl alone replaces
-  Shift and Alt. It works on empty space and the target pin on both maps.
-  Other icons keep their clicks. With a chat edit box open, Ctrl-click leaves
-  the target alone and Shift-click on the world map links into chat. A spot on no zone (open
+  lets it go. With a chat edit box
+  open Shift-click stays Blizzard's (links into chat). A spot on no zone (open
   sea, the world map, the minimap's corner) prints one line and plans nothing.
+- **Follow the game's waypoint** (`nav.followBlizzard`, off). Blizzard or
+  OpenMap handles Ctrl-click on the world map. Journey reads
+  `C_Map.GetUserWaypoint()` a frame after `USER_WAYPOINT_UPDATED`, once
+  for all changes that frame. The event has no source. The bridges finish
+  recording their own writes first, including pins set through Waypoint UI.
+  Journey ignores those pins and follows a new external one through
+  `API.Navigate("Blizzard", ...)`. The game's pin stays clickable, with no
+  second target pin or write back through either bridge. Clearing the pin
+  releases only that override, even under a corpse run. A later pick stays.
+  A client without the event or getter skips native following. The minimap
+  only pings, so with `nav.mapPlan` also on, Ctrl-click there uses the same
+  temporary trip as Shift-click. Ctrl-click its minimap pin to let it go.
 - **Ownership**: a target replaced by another is not the owner's while it is
   away; while the death helper holds the arrow (`Nav.Hold`) the owner's target
   waits underneath and is theirs again once it lets go.
@@ -5274,6 +5284,7 @@ Polestar.Pins.ClearLayer(layer)
 Polestar.Pins.SetLayerVisible(layer, visible)
 -- pin = { map, x, y, f, icon (Theme.Media name, texture path, or "map:<name>": a map mark), size, minimapSize,
 --         color = { r, g, b, a }, tooltip = string | function(tooltip), onClick = function(button, owner), priority,
+--         onMinimapClick = function(button, owner) (overrides onClick on the minimap only),
 --         glow (soft halo), ring = { r, g, b } (ring round the disc), backdrop (scrim disc), area (yards),
 --         hull = { wx1, wy1, ... } (a convex region in world yards on the pin's continent `c`),
 --         areaOnly (only the area or hull draws, no pin), text (a few characters on the pin, outlined),

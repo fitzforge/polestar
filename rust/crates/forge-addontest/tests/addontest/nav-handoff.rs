@@ -376,7 +376,6 @@ fn h3_nav_qa_with_it_installed_the_target_goes_as_one_stop_and_every_polestar_gu
 		s.owner = c.owner
 		s.stops = #c.stops
 		s.stop = { map = c.stops[1].map, x = r4(c.stops[1].x), y = r4(c.stops[1].y), title = c.stops[1].title, kind = c.stops[1].kind or false, hold = c.stops[1].hold or false }
-		s.sent = sent()
 		Polestar.Transit = { Now = function() return 0 end, Riding = function() return { kind = "boat", dock = "Farland Pier", arriveIn = 18, route = "r" } end }
 		s.alert = N.alerts.Check()
 		s.prompt = N.prompts and N.prompts.Wanted and N.prompts.Wanted() or false
@@ -385,10 +384,18 @@ fn h3_nav_qa_with_it_installed_the_target_goes_as_one_stop_and_every_polestar_gu
 		stub.keys.shift = true
 		s.click = stub.canvasClick()
 		stub.keys.shift = false
-		Polestar.Set("nav.mapPlanCtrl", true)
+		-- A waypoint set in the game and a Ctrl-click on the minimap leave its stop alone too.
+		local pin
+		function C_Map.GetUserWaypoint() return pin end
+		Polestar.Set("nav.followBlizzard", true)
+		pin = { uiMapID = 9000, position = CreateVector2D(0.7, 0.3) }
+		stub.fire("USER_WAYPOINT_UPDATED")
+		stub.runTimers()
+		stub.cursor = { 105, 70 }
 		stub.keys.ctrl = true
-		s.ctrlClick = stub.canvasClick()
+		stub.RunScript(Minimap, "OnMouseUp", "LeftButton")
 		stub.keys.ctrl = false
+		s.sent = sent()
 		s.target = N.GetTarget().label
 		emit(s)
 	"#,
@@ -400,7 +407,7 @@ fn h3_nav_qa_with_it_installed_the_target_goes_as_one_stop_and_every_polestar_gu
 			"arrow": false, "route": 0, "lines": 0, "journey": false, "trail": false, "walk": false, "pack": false, "way": false, "shim": false,
 			"handedOff": true, "shown": true, "owner": "Polestar", "stops": 1,
 			"stop": { "map": 9001, "x": 0.5, "y": 0.2, "title": "Farland camp", "kind": false, "hold": false },
-			"sent": 1, "alert": false, "prompt": false, "click": false, "ctrlClick": false, "target": "Farland camp",
+			"sent": 1, "alert": false, "prompt": false, "click": false, "target": "Farland camp",
 		})
 	);
 }
@@ -998,7 +1005,7 @@ const GREYED: [&str; 26] = [
 	"nav.trailDots",
 	"nav.minimapRoute",
 	"nav.mapPlan",
-	"nav.mapPlanCtrl",
+	"nav.followBlizzard",
 	"nav.routeStyle",
 	"nav.answerTomTom",
 	"nav.alerts",
@@ -1523,6 +1530,41 @@ fn d23_a_target_another_journey_replaced_goes_back_once_no_journey_runs_one_the_
 		assert_eq!(out["cleared"], json!([3, "Polestar"]), "API version {version}: another addon's journey cleared: back again");
 		assert_eq!(out["own"], json!([3, false]), "API version {version}: Polestar's own journey cleared stays cleared");
 	}
+}
+
+#[test]
+fn follow_blizzard_ignores_a_mirror_restored_by_shortest_path_and_releases_a_pin_removed_while_away() {
+	let out = run(
+		r#"
+		local pin
+		function C_Map.GetUserWaypoint() return pin end
+		function C_Map.SetUserWaypoint(p) pin = p; stub.fire("USER_WAYPOINT_UPDATED") end
+		Polestar.Set("nav.followBlizzard", true)
+		Polestar.Set("nav.blizzardWaypoint", true)
+		nav.setWaypoint(copy(FARLAND))
+		stub.runTimers()
+		local mirror = assert(pin)
+		spf.replace("ShortestPathForever")
+		stub.runTimers()
+		spf.clear()
+		C_Map.SetUserWaypoint(mirror)
+		stub.runTimers()
+		local r = { restored = N.IsOverride() }
+		C_Map.SetUserWaypoint({ uiMapID = 9000, position = CreateVector2D(0.3, 0.4) })
+		stub.runTimers()
+		r.followed = N.IsOverride()
+		spf.replace("ShortestPathForever")
+		stub.runTimers()
+		C_Map.SetUserWaypoint(nil)
+		stub.runTimers()
+		spf.clear()
+		stub.runTimers()
+		r.back = N.GetTarget().label
+		emit(r)
+	"#,
+		Opts { saved: FRESH, ..Default::default() },
+	);
+	assert_eq!(out, json!({ "restored": false, "followed": true, "back": "Farland camp" }));
 }
 
 // D23 with "Blizzard waypoint" on: stepping aside for Shortest Path Forever, Polestar cleared the game's pin; its
