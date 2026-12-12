@@ -1345,6 +1345,7 @@ the gamepad interface is on.
 | `guides` | Open the hub on Guides |
 | `options [page]` | Open the settings, optionally on a page |
 | `ask <question>` | Open the settings on the answer to a question in your own words (`/ps ask how do I hide the arrow?`): the question in the search box and the settings it finds under it |
+| `toggle <setting>`, `set <setting> [on\|off]` | Switch any setting off or on by its key, for a macro or a key bind (`/ps toggle behavior.autoAccept`); `set` with no value says how it is. Switches only. The keys are those `/polestar report` lists among the settings you changed |
 | `next`, `prev` | Look at the next or previous step (nothing is skipped) |
 | `skip` | Skip the step shown, for good (the window offers Undo) |
 | `status` | Current guide and step |
