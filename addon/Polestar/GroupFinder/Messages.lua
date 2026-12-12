@@ -12,8 +12,8 @@
 --   goodbye  said in the party just before leaving a group formed through
 --            the finder: the party box's Goodbye & leave, the panel's Leave
 --            button, the key binding
--- The defaults are in English for every client (the other players may read
--- any language); the player edits them freely. In a text:
+-- The defaults are localized through L (English when untranslated); the
+-- player edits them freely. In a text:
 --   {quests}   the quests concerned, as the client's quest links when they
 --              name the right quest, else their titles
 --   {progress} the same quests, each followed by what is left of it, as
@@ -44,7 +44,8 @@ Messages.KINDS = {
 Messages.ORDER = { "announce", "invite", "ask", "hello", "goodbye" }
 
 function Messages.Default(kind)
-	return ns.P.GetDefault(ns.SECTION .. "." .. Messages.KINDS[kind].text)
+	local d = ns.P.GetDefault(ns.SECTION .. "." .. Messages.KINDS[kind].text)
+	return type(d) == "string" and L[d] or d
 end
 
 -- The text to use: the player's own ("" when turned off), else the default.

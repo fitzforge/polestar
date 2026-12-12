@@ -1535,6 +1535,7 @@ emit(accepted)
 	assert.equal(acceptedOtherZone, 0, 'different zone invite is NOT auto-accepted');
 });
 
+<<<<<<< HEAD
 test('pre-accept escort: RowWanted shows button on escort accept rows (hides on non-escort/done/skipped) and clicking it searches', () => {
 	const [
 		escortFlag, escortKnownId, escortDone, escortSkipped, nonEscortAccept,
@@ -1838,4 +1839,23 @@ emit(GF.Private.PartyBox.Mode() or false)
 	assert.equal(sessionAfterComplete, false, 'Session stops once escort completes');
 	assert.equal(leaveAllDoneAfterComplete, true, 'Leave detects escort completion');
 	assert.equal(boxModeAfterComplete, 'goodbye', 'PartyBox offers goodbye once escort completes');
+});
+
+test('the Group Finder panel step label and default chat messages follow the client locale', () => {
+	const [panelLabel, announced, inviteDefault] = runAddon({
+		before: 'function GetLocale() return "esES" end',
+		stubs: ['stub_world.lua', 'stub_party.lua', 'stub_groupfinder.lua'],
+		addons: ['Polestar', { name: 'Polestar_esES', files: ['Interface.lua'] }],
+		login: true,
+		script: `${SETUP}
+GetChannelList = function() return 1, "General - Tierras Inhóspitas", false end
+emit(Polestar.L["Current step: %s"]:format("Terremotos"))
+GF.Announce()
+emit(said("CHANNEL")[1] or false)
+emit(GF.Private.Messages.Default("invite"))
+`,
+	}).emitted;
+	assert.equal(panelLabel, 'Paso actual: Terremotos');
+	assert.match(announced, /^Busco grupo para .*Kobold Camp Cleanup.*, ¡susúrrame!$/);
+	assert.equal(inviteDefault, '¡Hola! También estoy con {quests}, te he enviado una invitación.');
 });

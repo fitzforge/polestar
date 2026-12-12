@@ -47,14 +47,15 @@ ns.RegisterDefaults("groupFinder", {
 	partyBox = true,        -- the message box: hello when a finder group forms, goodbye when its quests are done
 	partyBoxStyle = "polestar", -- "polestar" (quests and objectives) or "compact"
 	announceTo = "GENERAL", -- where Announce speaks: GENERAL, LFG, SAY, YELL
-	-- The messages: each one's switch and text ("": never sent). In English for every client, as the other
-	-- players may read any language; {quests} and {progress} are filled when said (GroupFinder/Messages.lua).
+	-- The messages: each one's switch and text ("": never sent). Localized
+	-- through L with English as the fallback; {quests} and {progress} are filled
+	-- when said (GroupFinder/Messages.lua).
 	announceOn = true, inviteOn = true, askOn = true, helloOn = true, goodbyeOn = true,
-	announceMsg = "LFG {quests}, whisper me!",
-	inviteMsg = "Hi! I'm on {quests} too, I've sent you an invite.",
-	askMsg = "Hi! I'm on {quests} too, could you invite me to your group?",
-	helloMsg = "Hi all! I'm on {progress}.",
-	leaveMsg = "Thanks for the group, have fun!",
+	announceMsg = L["LFG {quests}, whisper me!"],
+	inviteMsg = L["Hi! I'm on {quests} too, I've sent you an invite."],
+	askMsg = L["Hi! I'm on {quests} too, could you invite me to your group?"],
+	helloMsg = L["Hi all! I'm on {progress}."],
+	leaveMsg = L["Thanks for the group, have fun!"],
 	panelPos = false,       -- { point, x, y } of the panel, where the player left it
 	panelWidth = false,     -- the panel's width, set by its grip
 	partyBoxPos = false,    -- { point, x, y } of the message box
