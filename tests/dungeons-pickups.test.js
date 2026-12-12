@@ -244,3 +244,34 @@ emit({ pickups = UI.GuideGlyph("lookup/pickups/dungeon-a,dungeon-b"), handins = 
 `);
 	assert.deepEqual(out, { pickups: 'icon-dungeon', handins: 'icon-dungeon', one: 'icon-dungeon' });
 });
+
+test('the first combined pickup step estimates peak log use and names the first stop over capacity (#6173)', () => {
+	const out = runPickups(`
+Polestar.Compat.GetLogCap = function() return 6 end
+local function forecast()
+	local def = D.PickupsGuide("dungeon-a,dungeon-b")
+	return def.steps[1].goals[1].note
+end
+local tight = forecast()
+Polestar.Compat.GetLogCap = function() return 7 end
+emit({ tight = tight, fits = forecast() })
+`, { logged: 'w.onQuest(99026, { 1 }, "B carried")' });
+	assert.match(out.tight, /1\/6.*estimated peak 7.*step 5.*Giver Fifty/);
+	assert.match(out.fits, /1\/7.*estimated peak 7/);
+	assert.doesNotMatch(out.fits, /step 5/);
+});
+
+test('the estimate counts shared quests once and frees only occupied slots, in goal order (#6173)', () => {
+	const out = runPickups(`
+Polestar.Compat.GetLogCap = function() return 2 end
+local steps = {
+	{ title = "A", goals = { { t = "accept", quest = 99026 }, { t = "turnin", quest = 99011 },
+		{ t = "accept", quest = 99014 }, { t = "accept", quest = 99014 } } },
+	{ title = "B", goals = { { t = "turnin", quest = 99026 }, { t = "turnin", quest = 99026 },
+		{ t = "accept", quest = 99015, item = 1 }, { t = "accept", quest = 99026 } } },
+	{ title = "C", goals = { { t = "accept", quest = 99022 }, { t = "turnin", quest = 99014 } } },
+}
+emit(D.PickupLogEstimate(steps))
+`, { logged: 'w.onQuest(99026, { 1 }, "B carried")' });
+	assert.match(out, /1\/2.*estimated peak 3.*step 3.*C/);
+});
