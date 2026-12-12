@@ -737,3 +737,54 @@ emit({ before = before, after = line(), shown = GF.RegionShown("skipped") })
 	assert.deepEqual(out.after.rows.map((r) => r[0]), ['“A Frightened Request”'], 'a quest skipped itself names no chain start');
 	assert.equal(out.after.rows[0][1], false);
 });
+
+const impDelivery = `
+w.setLevel(60)
+w.class, w.className = "WARLOCK", "Warlock"
+w.onQuest(7629, { { finished = false } }, "Imp Delivery")
+w.items[18688] = 1
+NPCS[14437] = npc(14437, "Gorzeeki Wildeyes", 1428, 12.44, 31.63)
+NPCS[14436] = npc(14436, "Mor'zul Bloodbringer", 1428, 12.7, 31.6)
+NPCS[14500] = { id = 14500, name = "J'eevee", faction = "H", instance = "scholomance", spawns = {} }
+ITEMS[18688] = { id = 18688, name = "Imp in a Jar" }
+QUESTS[7629] = quest(7629, "Imp Delivery", 14437, { { type = "kill", id = 14500, summonItem = 18688, count = 1 } })
+QUESTS[7631] = quest(7631, "Dreadsteed of Xoroth", 14436, {}, { 7629 })
+PAGE.key, PAGE.name, PAGE.entrance = "dire-maul", "Dire Maul", { map = 1444, x = 62.3, y = 25.5 }
+PAGE.quests = { pq(7631, "Dreadsteed of Xoroth", { 7629 }) }
+index()
+local scholo = { name = "Scholomance", entrance = { map = 1422, x = 69.9, y = 74 } }
+D.Get = function(key) return key == "scholomance" and scholo or key == PAGE.key and PAGE or nil end
+D.EntranceFor = function(key) return D.Get(key).entrance end
+`;
+
+test('Dire Maul pickup places Imp Delivery in Scholomance before returning to Gorzeeki (#6110)', () => {
+	const [out] = run(impDelivery + `
+local function read(steps)
+	local out = {}
+	for _, s in ipairs(steps) do
+		for _, g in ipairs(s.goals or {}) do
+			if g.quest == 7629 or g.quest == 7631 then
+				out[#out + 1] = { g.t, g.map or false, g.item or g.npc or false, s.note or "" }
+			end
+		end
+	end
+	return out
+end
+emit({ guide = read(assert(D.PickupGuide(PAGE.key)).steps), preview = read(D.OutsideWork(D.PickupPlan(PAGE.key))) })`);
+	for (const rows of [out.guide, out.preview]) {
+		assert.deepEqual(rows.filter(([t]) => t === 'use' || t === 'talk').map(r => r.slice(0, 3)), [
+			['use', 1422, 18688], ['talk', 1422, 14500],
+		]);
+		assert.match(rows.find(([t]) => t === 'use')[3], /Scholomance/);
+	}
+	assert.deepEqual(out.guide.slice(-2).map(r => r.slice(0, 3)), [['turnin', 1428, 14437], ['accept', 1428, 14436]]);
+});
+
+test('Dire Maul pickup keeps the Soul Shard reminder even without a place to collect it (#6110)', () => {
+	const [item] = run(impDelivery + `
+QUESTS[7631].bring = { { item = 6265, count = 1 } }
+for _, s in ipairs(assert(D.PickupGuide(PAGE.key)).steps) do
+	for _, g in ipairs(s.goals) do if g.bringFor == 7631 then emit(g.item) end end
+end`);
+	assert.equal(item, 6265);
+});

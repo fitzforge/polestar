@@ -1089,6 +1089,18 @@
 			],
 			"note": "Marshal Windsor (4241, the Alliance's Onyxia chain): its turn-in, Marshal Windsor (9023), has no open-world spawn; the Codex places him in Blackrock Depths. Source: the game's quest text ('enter Blackrock Depths. Find out what became of Marshal Windsor. You recall Ragged John talking about Windsor being dragged off to a prison')."
 		},
+		"7629": {
+			"kinds": [
+				{ "kind": "summon-by-item", "confidence": "high" }
+			],
+			"params": [
+				{ "kind": "summon-by-item", "item": 18688, "npc": 14500 }
+			],
+			"steps": [
+				{ "n": 1, "action": "use-item", "item": 18688, "fact": "Use the Imp in a Jar at the alchemy lab inside Scholomance. Wait for J'eevee to make the parchment before returning to Gorzeeki Wildeyes.", "confidence": "high" }
+			],
+			"note": "Imp Delivery (7629): the Forever quest objective names the Scholomance alchemy lab and the return to Gorzeeki after the parchment is made. The Warlock Dreadsteed guide places the jar (18688) there before Dreadsteed of Xoroth (7631). The shipped 0.4.5.1 Codex lists the jar as the summon item for J'eevee (14500). Player report #6110."
+		},
 		"98283": {
 			"kinds": [
 				{ "kind": "summon-by-item", "confidence": "high" }
