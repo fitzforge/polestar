@@ -318,8 +318,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		W.ShowMenu(button, items)
 	end
 
-	-- The vendor's page: the nearest vendor, or one that sells food and drink,
-	-- arrows, bullets, bows and guns (Nearby.VendorPage). Back returns to the
+	-- A service's page (Nearby.Page): the vendor's (the nearest vendor, or one
+	-- that sells food and drink, arrows, bullets, bows and guns), the auction
+	-- house's (any, the character's side's, the goblins'). Back returns to the
 	-- services.
 	local function openPage(button, entry)
 		local Nearby = ns.Nav.nearby
