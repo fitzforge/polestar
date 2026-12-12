@@ -46,6 +46,7 @@ UI.StepList = SL
 local PAD = 14 -- the guide window's side padding
 local IN = PAD - 4 -- a card's inset from the window's edges
 local GAP = 4 -- between cards
+local SMALL_LIST = 12 -- keep every button in order on short guides
 local PX, PT, PB = 8, 6, 7 -- a card's padding: sides, top, bottom
 local TAB_H = 14 -- the "N · title" line
 local ONE_H = 20 -- a finished step's one line
@@ -688,7 +689,8 @@ local function offsets()
 	for _, c in ipairs(SL.cards) do
 		c.top = y
 		SL.top[c.step or c.run.index] = y
-		y = y + (c.head and HEAD_H or 0) + (c.height or PT + TAB_H + 3 + GLYPH + PB) + GAP
+		local h = c.height or (c.frame and c.frame:GetHeight()) or PT + TAB_H + 3 + GLYPH + PB
+		y = y + (c.head and HEAD_H or 0) + h + GAP
 	end
 	SL.H = y
 end
@@ -729,9 +731,10 @@ function SL.Fill()
 		return
 	end
 	SL.sig, SL.at, SL.live, SL.lsig = sig, at, live, nil
-	for _, r in ipairs(SL.rows) do release(r) end
+	local previous = SL.rowOf
 	local cards, last, run = {}
 	SL.cards, SL.rowOf, SL.top = cards, {}, {}
+	for _, r in ipairs(SL.rows) do release(r) end
 	-- A run of steps that keep their number but do not apply now becomes one
 	-- card, drawn before the next step shown (or at the end).
 	local function flush()
@@ -761,6 +764,14 @@ function SL.Fill()
 	end
 	flush()
 	SL.n = #cards
+	-- Gamepad focus follows the button. Reserve it for the same step across
+	-- a refresh and use its last height until the new text is measured.
+	if previous and not SL.opened and SL.n > SMALL_LIST then
+		for _, c in ipairs(cards) do
+			local r = previous[c.step]
+			if r then c.frame, r.psCard = r, c end
+		end
+	end
 	offsets()
 end
 
@@ -821,8 +832,8 @@ end
 -- from the current view. Never keep a step view across scroll events.
 local function bind(c, width)
 	local r = c.frame
-	if not r then
-		r = row()
+	if not r or not c.height then
+		r = r or row()
 		r.psCard, c.frame, r.psHead = c, r, c.head
 		if c.step then
 			SL.rowOf[c.step] = r
@@ -861,7 +872,7 @@ local function window(y, view, bottom)
 	local first = max(1, anchor - 1)
 	local last = bottom and n or min(n, cardAt(y + view) + 1)
 	-- Tiny lists fit in the pool and need no recycling.
-	if n <= 12 then first, last = 1, n end
+	if n <= SMALL_LIST then first, last = 1, n end
 	for _, r in ipairs(SL.rows) do
 		local c = r.psCard
 		if c and (c.top < cards[first].top or c.top > cards[last].top) then release(r) end

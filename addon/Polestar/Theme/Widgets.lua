@@ -3657,7 +3657,8 @@ local function scrollUpdate(sf)
 	local h = max(24, track * view / content)
 	bar.Thumb:SetHeight(h)
 	bar.Thumb:ClearAllPoints()
-	bar.Thumb:SetPoint("TOPRIGHT", bar, "TOPRIGHT", 0, -(inset + (track - h) * (cur / range)))
+	bar.psThumbOffset = (track - h) * (cur / range)
+	bar.Thumb:SetPoint("TOPRIGHT", bar, "TOPRIGHT", 0, -(inset + bar.psThumbOffset))
 	-- Notify last. Measuring newly visible rows can change the range and redraw the thumb.
 	if heard then heard(sf, cur, range) end
 end
@@ -3671,8 +3672,9 @@ local function scrollDrag(bar)
 	local h = bar.Thumb:GetHeight()
 	local track = view - 2 * (bar.psInset or 0)
 	if track - h <= 0 then return end
-	local dy = (bar.psStartY - y / scale)
-	sf:SetVerticalScroll(min(range, max(0, bar.psStartScroll + dy * range / (track - h))))
+	-- Drag in track pixels. Measuring new cards may change the content range mid-drag.
+	local dy = bar.psStartY - y / scale
+	sf:SetVerticalScroll(range * min(1, max(0, (bar.psStartThumb + dy) / (track - h))))
 	scrollUpdate(sf)
 end
 
@@ -3732,7 +3734,7 @@ function W.Scroll(parent)
 		endGlide(sf)
 		local _, y = GetCursorPosition()
 		self.psStartY = y / self:GetEffectiveScale()
-		self.psStartScroll = sf:GetVerticalScroll()
+		self.psStartThumb = self.psThumbOffset or 0
 		self:SetScript("OnUpdate", ns.Safe(scrollDrag))
 	end)
 	bar:SetScript("OnMouseUp", function(self) self:SetScript("OnUpdate", nil) end)

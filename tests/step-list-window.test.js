@@ -88,6 +88,49 @@ emit(out)`);
 	assert.equal(out.open, false);
 });
 
+test('a refresh keeps the gamepad focus button on the same step after scrolling', () => {
+	const out = run(`
+E.Goto(72)
+SL.Toggle(true)
+stub.advance(0.2)
+for i = 73, 82 do W.ScrollTo(SL.scroll, SL.top[i] - 4) end
+local button = assert(SL.rowOf[82])
+SL.Refresh()
+local same = SL.rowOf[82] == button and button.psIndex == 82
+-- Earlier, folded cards are shorter than the initial estimate.
+for i = 1, 16 do W.ScrollTo(SL.scroll, SL.top[i] - 4) end
+local folded = assert(SL.rowOf[20])
+SL.Refresh()
+emit({ same = same, folded = SL.rowOf[20] == folded and folded.psIndex == 20 })`);
+	assert.deepEqual(out, { same: true, folded: true });
+});
+
+test('dragging the thumb from the middle reaches both ends as wrapped cards change the scroll range', () => {
+	const out = run(`
+E.Goto(72)
+SL.Toggle(true)
+stub.advance(0.2)
+local sc = SL.scroll
+local bar, y = sc.Bar, stub.cursor[2]
+local inset = bar.psInset or 0
+local start = -select(5, bar.Thumb:GetPoint(1)) - inset
+local travel = sc.psView - 2 * inset - bar.Thumb:GetHeight()
+local function drag(to)
+	stub.cursor[2] = y - (to - start) * bar:GetEffectiveScale()
+	stub.RunScript(bar, "OnUpdate", 0.02)
+end
+stub.RunScript(bar, "OnMouseDown")
+for i = 1, 50 do drag(start + (travel - start) * i / 50) end
+local bottom = sc.psContent - sc.psView - sc:GetVerticalScroll()
+local last = SL.rowOf[160] ~= nil
+drag(0)
+stub.RunScript(bar, "OnMouseUp")
+emit({ bottom = bottom, last = last, top = sc:GetVerticalScroll(), first = SL.rowOf[1] ~= nil })`);
+	assert.ok(Math.abs(out.bottom) < 1, `missed the bottom by ${out.bottom} pixels`);
+	assert.ok(Math.abs(out.top) < 1);
+	assert.ok(out.last && out.first);
+});
+
 test('a recycled Unskip link acts only on its new step', () => {
 	const out = run(`
 E.Goto(9); E.Skip()
