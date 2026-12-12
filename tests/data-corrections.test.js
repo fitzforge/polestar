@@ -53,6 +53,13 @@ test('Gnomish Garbage counts five discards, not five Wastewander Rogue kills (#3
 	assert.deepEqual([step.action, step.item, step.count], ['use-item', 278194, goal.count]);
 });
 
+test('Imp Delivery sends the jar to the alchemy lab in Scholomance (#6110)', () => {
+	const { steps: [step], params: [summon] } = require('../data/mechanics-public.json').quests[7629];
+	assert.deepEqual(summon, { kind: 'summon-by-item', item: 18688, npc: 14500 });
+	assert.deepEqual([step.action, step.item], ['use-item', 18688]);
+	assert.match(step.fact, /alchemy lab inside Scholomance/);
+});
+
 test('A Reliquary of Purity opens at Rabine Saturna only after a Dire Maul visit (#3104, #3270)', () => {
 	const [step] = require('../data/mechanics-public.json').quests[5527].steps;
 	assert.deepEqual([step.action, step.target.type, step.target.id], ['accept', 'npc', 11801]);
