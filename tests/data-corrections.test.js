@@ -1452,3 +1452,12 @@ test('Lookup points to the recorded placements for all three Valuable Vantages v
 		['event', 1424, 74.1, 73.4, 'l'],
 	]);
 });
+
+// #5875: Lord Banehollow (7623) requires drinking a Shadowy Potion (18802) bought from Gorzeeki Wildeyes (14437) so
+// Jaedenar's Shadow Hold stays friendly on the way down to Lord Banehollow.
+test('Lord Banehollow (7623) explains the Shadowy Potion from Gorzeeki Wildeyes (#5875)', () => {
+	const [step] = require('../data/mechanics-public.json').quests[7623].steps;
+	assert.deepEqual([step.action, step.target.type, step.target.id, step.item, step.count], ['collect', 'npc', 14437, 18802, 1]);
+	assert.match(step.fact, /Shadowy Potion/);
+	assert.match(step.fact, /Gorzeeki Wildeyes/);
+});

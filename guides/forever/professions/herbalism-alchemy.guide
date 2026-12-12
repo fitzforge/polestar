@@ -842,7 +842,7 @@ step Learn Fire Oil
   when !has 6371 x30
   when !knows 7837
   tip Taught at 130, earlier in the guide.
-  learn 7837 npc 5499,5177,11042,3347,4609,3009
+  learn 7837 npc 4160,259585,4611
 
 step Craft 15 Fire Oils
   when !has 6371 x30

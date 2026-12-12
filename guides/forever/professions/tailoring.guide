@@ -86,6 +86,17 @@ step Buy 28 Coarse Thread
   tip For 28 Linen Belts.
   buy 2320 x28 nearest
 
+step Get 56 Linen Cloth
+  when !has 2996 x28
+  tip For 28 Bolts of Linen Cloth, if yours are gone.
+  collect 2589 x56 nearest gather levels 5-20
+  auction 2589 x56
+
+step Craft 28 Bolts of Linen Cloth
+  when !has 2996 x28
+  tip Only if the ones made earlier are gone.
+  craft 2963 x28
+
 step Learn Linen Belt
   learn 8776 npc 1103,1300,1346,1703,2627,4159,4193,5153,5567,11050,11052,251972,251991,252380,2399,2855,3004,3363,3484,3523,3704,4576,11048,11049,11051
 
@@ -129,6 +140,23 @@ step Buy 32 Fine Thread
   tip For the crafts to 100.
   buy 2321 x32 nearest
 
+step Get 66 Wool Cloth
+  when !has 2997 x22
+  tip For 22 Bolts of Woolen Cloth, if yours are gone.
+  collect 2592 x66 nearest gather levels 15-30
+  auction 2592 x66
+
+step Learn Bolt of Woolen Cloth
+  when !has 2997 x22
+  when !knows 2964
+  tip Taught at 55, earlier in the guide.
+  learn 2964 npc 5567,5153,4159,3363,11049,3004
+
+step Craft 22 Bolts of Woolen Cloth
+  when !has 2997 x22
+  tip Only if the ones made earlier are gone.
+  craft 2964 x22
+
 step Learn Woolen Cape
   when !knows 2402
   tip Taught at 55, earlier in the guide.
@@ -137,6 +165,23 @@ step Learn Woolen Cape
 step Craft 22 Woolen Capes until 95
   tip These carry on from wherever the bolts left you.
   craft 2402 until 95
+
+step Get 45 Wool Cloth
+  when !has 2997 x15
+  tip For 15 Bolts of Woolen Cloth, if yours are gone.
+  collect 2592 x45 nearest gather levels 15-30
+  auction 2592 x45
+
+step Learn Bolt of Woolen Cloth
+  when !has 2997 x15
+  when !knows 2964
+  tip Taught at 55, earlier in the guide.
+  learn 2964 npc 5567,5153,4159,3363,11049,3004
+
+step Craft 15 Bolts of Woolen Cloth
+  when !has 2997 x15
+  tip Only if the ones made earlier are gone.
+  craft 2964 x15
 
 step Learn Double-stitched Woolen Shoulders
   learn 3848 npc 5567,5153,4159,3363,11049,3004
@@ -169,6 +214,23 @@ step Buy 10 Blue Dye
   when !has 6260 x10
   tip For 5 Azure Silk Hoods.
   buy 6260 x10 nearest
+
+step Get 40 Silk Cloth
+  when !has 4305 x10
+  tip For 10 Bolts of Silk Cloth, if yours are gone.
+  collect 4306 x40 nearest gather levels 25-45
+  auction 4306 x40
+
+step Learn Bolt of Silk Cloth
+  when !has 4305 x10
+  when !knows 3839
+  tip Taught at 100, earlier in the guide.
+  learn 3839 npc 5567,5153,4159,3363,11049,3004
+
+step Craft 10 Bolts of Silk Cloth
+  when !has 4305 x10
+  tip Only if the ones made earlier are gone.
+  craft 3839 x10
 
 step Learn Azure Silk Hood
   learn 8760 npc 5567,5153,4159,3363,11049,3004
@@ -204,6 +266,23 @@ step Get 30 Heavy Leather
   area Thousand Needles "The Great Lift" near lvl 26 count 20 lap 586 yield 3.2 levels 25-26 only Horde respawn 300 beasts 4248:14,4126:6 at 28.6,41.0 36.8,32.2 37.1,30.0 37.1,29.0 35.7,26.0 34.0,24.2 23.5,25.6 24.7,38.1 26.9,40.9
   area Stranglethorn Vale "Nesingwary's Expedition" near lvl 30 count 49 lap 1126 yield 9.8 levels 29-30 only Horde respawn 300 beasts 681:24,683:13,1150:12 at 35.9,15.9 38.8,15.9 43.3,13.8 43.5,12.4 43.4,10.4 41.7,7.7 34.2,7.7 31.0,8.2 31.1,9.8 33.3,13.4
   auction 4234 x30
+
+step Get 180 Silk Cloth
+  when !has 4305 x45
+  tip For 45 Bolts of Silk Cloth, if yours are gone.
+  collect 4306 x180 nearest gather levels 25-45
+  auction 4306 x180
+
+step Learn Bolt of Silk Cloth
+  when !has 4305 x45
+  when !knows 3839
+  tip Taught at 100, earlier in the guide.
+  learn 3839 npc 5567,5153,4159,3363,11049,3004
+
+step Craft 45 Bolts of Silk Cloth
+  when !has 4305 x45
+  tip Only if the ones made earlier are gone.
+  craft 3839 x45
 
 step Learn Small Silk Pack
   learn 3813 npc 5567,5153,4159,3363,11049,3004

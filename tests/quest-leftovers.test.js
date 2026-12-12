@@ -137,8 +137,12 @@ test('the bag-space button offers grey junk first, then a leftover no quest in t
 		starter[2] = 99
 		j = Space.Cheapest()
 		emit(j and { j.slot, j.id } or false)
+		-- An item handed over by a quest in the log (Q.LogHandsOver) is never a leftover or offered for deletion (#5902).
+		starter[2] = nil
+		Q.LogHandsOver = function(id) return id == 1 end
+		emit({ leftover = Q.LeftoverQuests(1) ~= nil, deletable = Q.IsDeletableLeftover(1), space = Space.Cheapest() ~= nil })
 	` }).emitted;
-	assert.deepEqual(out, [[3, 77], [1, 2], false]);
+	assert.deepEqual(out, [[3, 77], [1, 2], false, { leftover: false, deletable: false, space: false }]);
 });
 
 test('the bag-space button never deletes items needed by quests, delivery items, or guide items (#6014)', () => {

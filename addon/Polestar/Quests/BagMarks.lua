@@ -92,7 +92,7 @@ end
 function Q.LeftoverQuests(itemID)
 	local client = ns.QoL and ns.QoL.Client
 	if not (itemID and Q.IsRunning() and client and client.ItemClass) then return nil end
-	if client.ItemClass(itemID) ~= client.CLASS_QUEST or Q.IsItemNeededAhead(itemID) then return nil end
+	if client.ItemClass(itemID) ~= client.CLASS_QUEST or Q.IsItemNeededAhead(itemID) or (Q.LogHandsOver and Q.LogHandsOver(itemID)) then return nil end
 	local kept = ns.QoL and ns.QoL.Kept
 	if kept and kept(itemID) then return nil end
 	local log = C_QuestLog
