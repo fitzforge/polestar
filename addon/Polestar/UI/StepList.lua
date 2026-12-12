@@ -39,7 +39,8 @@ local UI, Theme, W = ns.UI, ns.Theme, ns.Widgets
 local L = ns.L
 local floor, max, min, ipairs = math.floor, math.max, math.min, ipairs
 
-local SL = { rows = {}, n = 0, open = false }
+-- cards holds the order and measured heights. rows is the reusable button pool.
+local SL = { cards = {}, rows = {}, n = 0, open = false }
 UI.StepList = SL
 
 local PAD = 14 -- the guide window's side padding
@@ -72,7 +73,7 @@ function SL.Toggle(on)
 	end
 	if not on then SL.height = nil end
 	SL.open = on and true or false
-	SL.sig, SL.opened = nil, SL.open
+	SL.sig, SL.opened, SL.wantScroll, SL.scrollTries = nil, SL.open, nil, nil
 	if G and G.Render then G.Render() end
 end
 
@@ -207,10 +208,9 @@ local function ensureUnskip(r, g)
 	return g.Unskip
 end
 
-local function row(i)
-	local r = SL.rows[i]
-	if r then return r end
-	r = CreateFrame("Button", nil, SL.scroll.Child)
+local function row()
+	for _, r in ipairs(SL.rows) do if not r.psCard then return r end end
+	local r = CreateFrame("Button", nil, SL.scroll.Child)
 	r:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 	-- The card's ground and, over it, the lift of the step on screen.
 	r.Card = r:CreateTexture(nil, "BACKGROUND", nil, -1)
@@ -276,7 +276,7 @@ local function row(i)
 		G.HoverIn()
 	end)
 	r:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
-	SL.rows[i] = r
+	SL.rows[#SL.rows + 1] = r
 	return r
 end
 
@@ -625,6 +625,7 @@ end
 -- in order, each once). -> a key of what it says
 local function fillSkipped(r, run)
 	r.psIndex, r.psRun, r.psOne, r.psHead, r.psWhy = nil, run, false, nil, nil
+	r.psNumCol, r.psOut = nil, nil
 	local nums = run.first == run.last and tostring(run.first) or (run.first .. "\226\128\147" .. run.last)
 	r.Tab:SetText(nums .. " \194\183 " .. L["Skipped for you"])
 	W.Color(r.Tab, "textMuted")
@@ -666,13 +667,34 @@ local function skippedKey()
 	return table.concat(ids, ",")
 end
 
--- The cards, in step order. Every step is read again only when the guide,
--- the step on screen, the live step, the progress, a step's gate (Engine.
--- StepGate: a later step's `when` turning, which a run card shows) or the
--- names (Names.revision: a run card's reasons name quests) or the skipped
--- quests moved; between those (a kill, a loot) only the live and the viewed
--- step's cards are, and the cards are measured again only when what one says
--- changed.
+-- Keep a button on the same step while it stays in sight. Once it leaves,
+-- the button (including any Unskip links) is available to another card.
+local function release(r)
+	if not r.psCard then return end
+	if r.psIndex then SL.rowOf[r.psIndex] = nil end
+	r.psCard.frame = nil
+	r.psCard, r.psIndex, r.psRun, r.psOut, r.psHead = nil, nil, nil, nil, nil
+	r:Hide()
+	for _, g in ipairs(r.G) do
+		local u = g.Unskip
+		if u ~= HIDDEN then u.psFix, u.psQuest, u.psStep = nil, nil, nil end
+	end
+end
+
+-- A card not yet in view counts as a title and one line. Replace that
+-- estimate with the wrapped height when the card first comes into view.
+local function offsets()
+	local y = GAP
+	for _, c in ipairs(SL.cards) do
+		c.top = y
+		SL.top[c.step or c.run.index] = y
+		y = y + (c.head and HEAD_H or 0) + (c.height or PT + TAB_H + 3 + GLYPH + PB) + GAP
+	end
+	SL.H = y
+end
+
+-- StepGate already tells us which steps apply. Only a failed gate needs
+-- its view here, to group the skipped steps and collect their reasons.
 function SL.Fill()
 	local E = ns.Engine
 	local guide = E and E.GetGuide and E.GetGuide()
@@ -700,38 +722,34 @@ function SL.Fill()
 				local v = r and E.GetStepView(i)
 				if v then
 					local key = fillRow(r, v, i, live, at)
-					if key ~= r.psKey then r.psKey, SL.lsig = key, nil end
+					if key ~= r.psKey then r.psKey, r.psMeasure = key, true end
 				end
 			end
 		end
 		return
 	end
 	SL.sig, SL.at, SL.live, SL.lsig = sig, at, live, nil
-	SL.rowOf = {}
-	local n, last, run = 0, nil, nil
+	for _, r in ipairs(SL.rows) do release(r) end
+	local cards, last, run = {}
+	SL.cards, SL.rowOf, SL.top = cards, {}, {}
 	-- A run of steps that keep their number but do not apply now becomes one
 	-- card, drawn before the next step shown (or at the end).
 	local function flush()
 		if not run then return end
-		n = n + 1
-		local r = row(n)
-		r.psKey = fillSkipped(r, run)
+		cards[#cards + 1] = { run = run }
 		run = nil
 	end
 	for i = 1, count do
-		local v = not UI.StepHidden(i) and E.GetStepView(i)
-		if v and v.status ~= "na" then
+		local hidden = UI.StepHidden(i)
+		local v = not hidden and gates[i] ~= "" and E.GetStepView(i)
+		if not hidden and (gates[i] == "" or (v and v.status ~= "na")) then
 			flush()
-			n = n + 1
-			local r = row(n)
-			local sec = v.section
-			r.psHead = sec and sec.index ~= last and sec or nil
+			local sec = E.GetSection and E.GetSection(i)
+			cards[#cards + 1] = { step = i, head = sec and sec.index ~= last and sec or nil }
 			last = sec and sec.index or nil
-			r.psKey = fillRow(r, v, i, live, at)
-			SL.rowOf[i] = r
 		elseif v and v.why then
 			local no = UI.StepNo(i)
-			run = run or { first = no, steps = {}, whys = {}, seen = {} }
+			run = run or { index = i, first = no, steps = {}, whys = {}, seen = {} }
 			run.last = no
 			run.steps[#run.steps + 1] = no .. " \194\183 " .. ((v.title and v.title ~= "") and v.title or string.format(L["Step %d"], no))
 			if not run.seen[v.why] then run.seen[v.why] = true; run.whys[#run.whys + 1] = v.why end
@@ -742,96 +760,178 @@ function SL.Fill()
 		end
 	end
 	flush()
-	for i = n + 1, #SL.rows do SL.rows[i]:Hide() end
-	SL.n = n
+	SL.n = #cards
+	offsets()
 end
 
--- Fill the cards and lay them out `width` wide, each as tall as its wrapped
--- lines; the list fills `room`, scrolling any overflow. With `least` (the
--- compact window) it is as tall as its cards instead, from `least` up to
--- `room`. -> height
+local function measure(r, width)
+	local textX = PX + GLYPH + 6
+	local tw = max(40, width - IN * 2 - textX - PX)
+	if r.psHead then
+		r.Head:SetWidth(max(40, width - IN * 2 - PX))
+		r.Head:ClearAllPoints()
+		r.Head:SetPoint("BOTTOMLEFT", r, "TOPLEFT", 2, 3)
+	end
+	-- A card headed by its number alone (r.psNumCol) sets it in a 24-wide column on its first line.
+	local nc = (r.psNumCol and r.psN > 0) and 24 or 0
+	r.Tab:SetWidth(nc > 0 and nc or max(40, width - IN * 2 - PX * 2 - 34))
+	r.Tab:ClearAllPoints()
+	r.Tab:SetPoint("TOPLEFT", r, "TOPLEFT", PX, -(r.psOne and PT - 3 or PT))
+	r.Tick:ClearAllPoints()
+	r.Tick:SetPoint("TOPRIGHT", r, "TOPRIGHT", -PX, -(r.psOne and PT - 2 or PT))
+	local ly = nc > 0 and PT or (PT + TAB_H + 3)
+	for j = 1, r.psN do
+		local g = r.G[j]
+		local lw = g.Unskip:IsShown() and g.Unskip:GetWidth() + 8 or 0
+		-- On the number's line, the card's own marks at the right (now, done) keep their room.
+		if j == 1 and nc > 0 then
+			if r.Live:IsShown() then lw = lw + math.ceil(r.Live:GetWidth()) + 6 end
+			if r.Tick:IsShown() then lw = lw + math.ceil(r.Tick:GetWidth()) + 6 end
+		end
+		if g.Count:IsShown() then
+			g.Count:ClearAllPoints()
+			g.Count:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(PX + lw), -ly)
+			lw = lw + math.ceil(g.Count:GetUnboundedStringWidth()) + 8
+		end
+		g.Text:SetWidth(max(40, tw - lw - nc))
+		g.Text:ClearAllPoints()
+		g.Text:SetPoint("TOPLEFT", r, "TOPLEFT", textX + nc, -ly)
+		local lh = g.Text:GetLineHeight()
+		if g.Unskip ~= HIDDEN then
+			g.Unskip:ClearAllPoints()
+			g.Unskip:SetPoint("TOPRIGHT", r, "TOPRIGHT", -PX, -ly + 1)
+			g.Unskip:SetHeight(lh + 2)
+		end
+		g.Icon:ClearAllPoints()
+		g.Icon:SetPoint("TOPLEFT", r, "TOPLEFT", PX + nc, -(ly + floor(max(0, (lh - GLYPH) / 2) + 0.5)))
+		ly = ly + max(lh, floor(g.Text:GetStringHeight() + 0.5)) + LINE_GAP
+	end
+	if r.More:IsShown() then
+		r.More:ClearAllPoints()
+		r.More:SetPoint("TOPLEFT", r, "TOPLEFT", textX + nc, -ly)
+		ly = ly + floor(r.More:GetStringHeight() + 0.5) + LINE_GAP
+	end
+	local h = r.psOne and ONE_H or (r.psN == 0 and PT + TAB_H + PB or (ly - LINE_GAP + PB))
+	r:SetHeight(h)
+	r.Card:SetShown(not transparent())
+	return h
+end
+
+-- First use of a card on this pass: borrow a free button, then fill it
+-- from the current view. Never keep a step view across scroll events.
+local function bind(c, width)
+	local r = c.frame
+	if not r then
+		r = row()
+		r.psCard, c.frame, r.psHead = c, r, c.head
+		if c.step then
+			SL.rowOf[c.step] = r
+			r.psKey = fillRow(r, ns.Engine.GetStepView(c.step), c.step, SL.live, SL.at)
+		else
+			r.psKey = fillSkipped(r, c.run)
+		end
+		r.psMeasure = true
+	end
+	if r.psMeasure then
+		local h = measure(r, width)
+		if h ~= c.height then c.height, SL.dirty = h, true end
+		r.psMeasure = nil
+	end
+	return c.height + (c.head and HEAD_H or 0) + GAP
+end
+
+-- The card at an offset, including its heading and leading gap.
+local function cardAt(y)
+	local lo, hi = 1, SL.n
+	while lo < hi do
+		local mid = floor((lo + hi + 1) / 2)
+		if SL.cards[mid].top - GAP <= y then lo = mid else hi = mid - 1 end
+	end
+	return lo
+end
+
+-- Keep the top card fixed as estimates above it become exact. At the end
+-- work back from the last card so a jump to the bottom always reaches it.
+local function window(y, view, bottom)
+	local cards, n = SL.cards, SL.n
+	if n == 0 then return 0 end
+	if bottom then y = max(0, SL.H - view) end
+	local anchor = cardAt(y)
+	local delta = y - (cards[anchor].top - GAP)
+	local first = max(1, anchor - 1)
+	local last = bottom and n or min(n, cardAt(y + view) + 1)
+	-- Tiny lists fit in the pool and need no recycling.
+	if n <= 12 then first, last = 1, n end
+	for _, r in ipairs(SL.rows) do
+		local c = r.psCard
+		if c and (c.top < cards[first].top or c.top > cards[last].top) then release(r) end
+	end
+	local height, above = 0, 0
+	for i = first, last do
+		local h = bind(cards[i], SL.width)
+		if i < anchor then above = above + h else height = height + h end
+	end
+	while last < n and height < view + delta do
+		last = last + 1
+		height = height + bind(cards[last], SL.width)
+	end
+	while last == n and first > 1 and height + above < view do
+		first = first - 1
+		above = above + bind(cards[first], SL.width)
+	end
+	if SL.dirty then offsets(); SL.dirty = nil end
+	for i = first, last do
+		local c = cards[i]
+		local r = c.frame
+		local top = c.top + (c.head and HEAD_H or 0)
+		if r.psTop ~= top then
+			r.psTop = top
+			r:ClearAllPoints()
+			r:SetPoint("TOPLEFT", SL.scroll.Child, "TOPLEFT", IN, -top)
+			r:SetPoint("TOPRIGHT", SL.scroll.Child, "TOPRIGHT", -IN, -top)
+		end
+	end
+	return max(0, min(SL.H - view, bottom and SL.H or cards[anchor].top - GAP + delta))
+end
+
+local function onScroll(sc, y, range)
+	if not SL.open then return end
+	local offset = window(y, sc.psView, range > 0 and y >= range)
+	if sc.psContent ~= SL.H or offset ~= y then
+		sc.psOnScroll = nil
+		W.SetScrollContent(sc, SL.H, sc.psView)
+		if offset ~= sc:GetVerticalScroll() then W.ScrollTo(sc, offset) end
+		sc.psOnScroll = onScroll
+	end
+end
+
 function SL.Layout(width, room, least)
-	SL.Fill()
 	local sc = SL.scroll
-	local first = SL.n > 0 and SL.rows[1].G[1]
+	sc.psOnScroll = nil
+	-- A quest or name update can rebuild the list after the player has
+	-- scrolled. Carry the reading position across by step, not by pixel.
+	local y = sc:GetVerticalScroll()
+	local pin = not SL.opened and SL.cards[cardAt(y)]
+	local bottom = y > 0 and y >= (sc.psContent or 0) - (sc.psView or 0)
+	SL.Fill()
+	local first = SL.rows[1] and SL.rows[1].G[1]
 	local lsig = table.concat({ width, transparent() and 1 or 0, first and first.Text:GetLineHeight() or 0 }, "|")
 	if lsig ~= SL.lsig then
-		SL.lsig = lsig
+		SL.lsig, SL.width = lsig, width
 		sc.Child:SetWidth(width)
-		local textX = PX + GLYPH + 6
-		local tw = max(40, width - IN * 2 - textX - PX)
-		local y, top = GAP, {}
-		for i = 1, SL.n do
-			local r = SL.rows[i]
-			if r.psHead then
-				r.Head:SetWidth(max(40, width - IN * 2 - PX))
-				r.Head:ClearAllPoints()
-				r.Head:SetPoint("BOTTOMLEFT", r, "TOPLEFT", 2, 3)
-				y = y + HEAD_H
-			end
-			r:ClearAllPoints()
-			r:SetPoint("TOPLEFT", sc.Child, "TOPLEFT", IN, -y)
-			r:SetPoint("TOPRIGHT", sc.Child, "TOPRIGHT", -IN, -y)
-			-- A card headed by its number alone (r.psNumCol) sets it in a 24-wide column on its first line.
-			local nc = (r.psNumCol and r.psN > 0) and 24 or 0
-			r.Tab:SetWidth(nc > 0 and nc or max(40, width - IN * 2 - PX * 2 - 34))
-			r.Tab:ClearAllPoints()
-			r.Tab:SetPoint("TOPLEFT", r, "TOPLEFT", PX, -(r.psOne and PT - 3 or PT))
-			r.Tick:ClearAllPoints()
-			r.Tick:SetPoint("TOPRIGHT", r, "TOPRIGHT", -PX, -(r.psOne and PT - 2 or PT))
-			local ly = nc > 0 and PT or (PT + TAB_H + 3)
-			for j = 1, r.psN do
-				local g = r.G[j]
-				local lw = g.Unskip:IsShown() and g.Unskip:GetWidth() + 8 or 0
-				-- On the number's line, the card's own marks at the right (now, done) keep their room.
-				if j == 1 and nc > 0 then
-					if r.Live:IsShown() then lw = lw + math.ceil(r.Live:GetWidth()) + 6 end
-					if r.Tick:IsShown() then lw = lw + math.ceil(r.Tick:GetWidth()) + 6 end
-				end
-				if g.Count:IsShown() then
-					g.Count:ClearAllPoints()
-					g.Count:SetPoint("TOPRIGHT", r, "TOPRIGHT", -(PX + lw), -ly)
-					lw = lw + math.ceil(g.Count:GetUnboundedStringWidth()) + 8
-				end
-				g.Text:SetWidth(max(40, tw - lw - nc))
-				g.Text:ClearAllPoints()
-				g.Text:SetPoint("TOPLEFT", r, "TOPLEFT", textX + nc, -ly)
-				local lh = g.Text:GetLineHeight()
-				if g.Unskip ~= HIDDEN then
-					g.Unskip:ClearAllPoints()
-					g.Unskip:SetPoint("TOPRIGHT", r, "TOPRIGHT", -PX, -ly + 1)
-					g.Unskip:SetHeight(lh + 2)
-				end
-				g.Icon:ClearAllPoints()
-				g.Icon:SetPoint("TOPLEFT", r, "TOPLEFT", PX + nc, -(ly + floor(max(0, (lh - GLYPH) / 2) + 0.5)))
-				ly = ly + max(lh, floor(g.Text:GetStringHeight() + 0.5)) + LINE_GAP
-			end
-			if r.More:IsShown() then
-				r.More:ClearAllPoints()
-				r.More:SetPoint("TOPLEFT", r, "TOPLEFT", textX + nc, -ly)
-				ly = ly + floor(r.More:GetStringHeight() + 0.5) + LINE_GAP
-			end
-			local h = r.psOne and ONE_H or (r.psN == 0 and PT + TAB_H + PB or (ly - LINE_GAP + PB))
-			r:SetHeight(h)
-			r.Card:SetShown(not transparent())
-			if r.psIndex then top[r.psIndex] = y - (r.psHead and HEAD_H or 0) end
-			y = y + h + GAP
-		end
-		SL.top, SL.H = top, y
+		for _, r in ipairs(SL.rows) do r.psMeasure = true end
 	end
-	local y = SL.H or GAP
-	local view = max(1, room or y)
-	if least then view = max(1, min(view, max(least, y))) end
+	local view = max(1, room or SL.H)
+	local want = SL.opened and (SL.top[SL.at or 0] or SL.top[SL.live or 0])
+	local here = pin and SL.top[pin.step or pin.run.index]
+	if here then y = here + (y - pin.top) end
+	if want then y = want - GAP end
+	local offset = window(SL.wantScroll or y, view, bottom and not (SL.opened or SL.wantScroll))
+	if least then view = max(1, min(view, max(least, SL.H))) end
 	SL.frame:SetHeight(view)
-	W.SetScrollContent(sc, y, view)
-	-- Opened: the step on screen (else the live one) at the top, the steps
-	-- before it above, reached by scrolling up.
-	if SL.opened then
-		local want = SL.top and (SL.top[SL.at or 0] or SL.top[SL.live or 0])
-		if want then
-			SL.wantScroll, SL.scrollTries = max(0, min(y - view, want - GAP)), 0
-			SL.opened = false
-		end
+	W.SetScrollContent(sc, SL.H, view)
+	if SL.opened or offset ~= sc:GetVerticalScroll() then
+		SL.wantScroll, SL.scrollTries, SL.opened = offset, SL.scrollTries or 0, false
 	end
 	-- The scroll frame learns its new size a frame later and clamps to the old
 	-- range until then: try again until it holds (a few times at most).
@@ -839,7 +939,7 @@ function SL.Layout(width, room, least)
 		W.ScrollTo(sc, SL.wantScroll)
 		SL.scrollTries = SL.scrollTries + 1
 		if sc:GetVerticalScroll() >= SL.wantScroll - 1 or SL.scrollTries > 8 then
-			SL.wantScroll = nil
+			SL.wantScroll, SL.scrollTries = nil, nil
 		else
 			ns.After(0.05, function()
 				local G = GF()
@@ -847,5 +947,6 @@ function SL.Layout(width, room, least)
 			end)
 		end
 	end
+	sc.psOnScroll = onScroll
 	return view
 end

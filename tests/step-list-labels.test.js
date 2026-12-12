@@ -44,6 +44,7 @@ GF.Text = function(parent, ...)
 end
 open("test/simple")
 GF.Text = text
+local cards = #SL.rows
 local unused = 0
 for _, fs in ipairs(labels) do if not fs:IsShown() then unused = unused + 1 end end
 local r = open("test/counts")
@@ -54,10 +55,12 @@ assert(open("test/simple") == r)
 result.cleared = not r.Head:IsShown() and not r.More:IsShown() and not count:IsShown()
 open("test/counts")
 result.reused = r.G[1].Count == count and count:IsShown()
+result.cards = cards
 emit(result)
 `,
 	}).emitted;
-	assert.ok(out.labels >= 25);
+	assert.ok(out.cards > 0 && out.cards < 25);
+	assert.ok(out.labels >= out.cards);
 	assert.equal(out.unused, 0);
 	assert.ok(out.head && out.more);
 	assert.equal(out.count, '0/10');

@@ -3643,10 +3643,10 @@ local function scrollUpdate(sf)
 	local cur = min(range, max(0, sf:GetVerticalScroll()))
 	if cur ~= sf:GetVerticalScroll() then sf:SetVerticalScroll(cur) end
 	local heard = rawget(sf, "psOnScroll")
-	if heard then heard(sf, cur, range) end
 	local bar = sf.Bar
 	if range <= 0 or view <= 0 then
 		bar:Hide()
+		if heard then heard(sf, cur, range) end
 		return
 	end
 	bar:Show()
@@ -3658,6 +3658,8 @@ local function scrollUpdate(sf)
 	bar.Thumb:SetHeight(h)
 	bar.Thumb:ClearAllPoints()
 	bar.Thumb:SetPoint("TOPRIGHT", bar, "TOPRIGHT", 0, -(inset + (track - h) * (cur / range)))
+	-- Notify last. Measuring newly visible rows can change the range and redraw the thumb.
+	if heard then heard(sf, cur, range) end
 end
 
 local function scrollDrag(bar)
