@@ -4800,7 +4800,13 @@ GF.Part(function(GF)
 		foot.Pct:SetPoint("RIGHT", foot, "RIGHT", -PAD, 0)
 		foot:SetScript("OnEnter", function(self)
 			if self.psTotal and self.psTotal > 0 then
-				W.Tooltip(self, tooltipAnchor(), L["Guide progress"], { string.format(L["%d of %d steps done"], self.psDone or 0, self.psTotal) })
+				local lines = {}
+				if nav.psCountPlain and nav.Steps.Count:GetText() ~= "" and GF.catchingUp ~= "guides" then
+					lines[#lines + 1] = string.format(L["Step %s"], nav.psCountPlain)
+				end
+				lines[#lines + 1] = string.format(L["%d of %d steps done"], self.psDone or 0, self.psTotal)
+				lines[#lines + 1] = L["Progress includes skipped steps and steps completed out of order."]
+				W.Tooltip(self, tooltipAnchor(), L["Guide progress"], lines)
 			end
 			GF.HoverIn()
 		end)
