@@ -998,9 +998,10 @@ fn skins_polestar_by_default_halo_and_hearth_bring_their_tokens_fonts_sizes_and_
 #[test]
 fn skins_a_window_repaints_from_the_house_style_to_halo_veil_no_fill_to_hearth_board_ember_light_and_back_live() {
 	let out = run(r#"
-		-- A window of Polestar's own (frames a test makes stand for the game's).
-		Polestar.UI.ShowOptions()
-		local f = PolestarOptions
+		-- A window of Polestar's own (frames a test makes stand for the game's): the Guides window, as the settings
+		-- window keeps the house style in every skin (#5976).
+		Polestar.UI.ShowPicker()
+		local f = PolestarPicker
 		local function state()
 			local d = f.psSkin
 			local k = d.kit or {}
@@ -1028,8 +1029,8 @@ fn skins_a_window_repaints_from_the_house_style_to_halo_veil_no_fill_to_hearth_b
 	let house = json!({ "bg": true, "veil": false, "board": false, "ember": false, "border": true, "shadow": true });
 	assert_eq!(out["house"], house);
 	assert_eq!(out["halo"], json!({ "bg": false, "veil": true, "board": false, "ember": false, "border": false, "shadow": false }), "Halo: the soft veil alone");
-	// The big windows' veil (84 %) scaled by the window's opacity against its default 94 %: the settings window
-	// (W.Shell) is opaque whatever ui.bgOpacity says, so 0.84 / 0.94.
+	// The big windows' veil (84 %) scaled by the window's opacity against its default 94 %: a big window (W.Shell)
+	// is opaque whatever ui.bgOpacity says, so 0.84 / 0.94.
 	assert_eq!((out["veilAlpha"].as_f64().unwrap() * 100.0).round() / 100.0, 0.89, "the big windows' veil, at full opacity");
 	assert_eq!(
 		out["hearth"],
@@ -1124,15 +1125,15 @@ fn guiding_stars_a_chinese_contributor_name_is_drawn_in_a_chinese_font_on_every_
 	}
 }
 
-// The game's looks (Theme/Looks/GameSkins.lua): each draws its own art source, and a window taken through all three
-// comes back to the house style as it was.
+// The game's looks (Theme/Looks/GameSkins.lua): each draws its own art source, and a window (the Guides window: the
+// settings window keeps the house style, #5976) taken through all three comes back to the house style as it was.
 #[test]
 fn skins_wow_forever_draws_the_client_s_atlas_blizzard_the_retail_sheet_classic_the_vanilla_dialog_a_window_goes_through_them_and_back() {
 	let out = run_with(
 		r#"
 		T._testShowHidden = true
-		Polestar.UI.ShowOptions()
-		local f = PolestarOptions
+		Polestar.UI.ShowPicker()
+		local f = PolestarPicker
 		local function state()
 			local d = f.psSkin
 			return { bg = d.bg ~= nil and d.bg:IsShown(), veil = d.veil ~= nil and d.veil:IsShown(),
@@ -1183,8 +1184,8 @@ fn skins_wow_forever_draws_the_client_s_atlas_blizzard_the_retail_sheet_classic_
 // edge, which left the active tab's right side as a lone line. The strip is 30 high there and every tab's
 // outline stops 6 under the window's edge (the frame's 3-unit line, then air) and 5 in from the tab's sides,
 // so it rises from the strip's foot and closes as a tab does: the active one in the active outline, the rest
-// 3 lower in theirs; the Settings divider runs along the strip's foot; the Options tabs keep the client's own
-// sizes.
+// 3 lower in theirs; the Settings divider runs along the strip's foot; the Guides window's tabs keep the client's
+// own sizes.
 #[test]
 fn skins_on_forever_the_guide_strip_s_tabs_keep_their_outline_clear_of_the_window_s_edge_312() {
 	let out = run_with(
@@ -1207,10 +1208,10 @@ fn skins_on_forever_the_guide_strip_s_tabs_keep_their_outline_clear_of_the_windo
 		out.line = { line:IsShown() and line.texture, p, rp, x, line:GetHeight() }
 		uistub.openTabs({ { uistub.elwynn, 3 }, { uistub.tailoring, 2 } }, 2)
 		out.moved = { first = art(GF.tabs[1]).outline, second = art(GF.tabs[2]).outline }
-		-- the Options tabs are not on the window's edge: the tab outline as the client draws it
-		Polestar.UI.ShowOptions("guide")
+		-- the Guides window's tabs are not on the window's edge: the tab outline as the client draws it
+		Polestar.UI.ShowPicker()
 		out.options = {}
-		for _, t in ipairs(PolestarOptions.tabButtons) do
+		for _, t in ipairs(PolestarPicker.tabButtons) do
 			if t:IsShown() then out.options[#out.options + 1] = art(t) end
 		end
 		emit(out)"#,
@@ -1266,9 +1267,10 @@ fn skins_forever_hover_plates_use_add_blend_306c() {
 }
 
 // Classic (Theme/Looks/GameSkins.lua, 0.3.7): the vanilla files composed as the client composes them, every backdrop
-// drawn piece by piece from its edge file (no BackdropTemplate frame, so the previews draw it too). The settings
-// window wears the dialog box with its header plate and its boxed sidebar; the guide window is a chat frame (the
-// tooltip tile under the chat tab's rim, its tabs cut from the chat tab sheet, the XP bar's purple progress in the
+// drawn piece by piece from its edge file (no BackdropTemplate frame, so the previews draw it too). A big window (the
+// Guides window: the settings window keeps the house style, #5976) wears the dialog box with its header plate and its
+// boxed sidebar; the guide window is a chat frame (the tooltip tile under the chat tab's rim, its tabs cut from the
+// chat tab sheet, the XP bar's purple progress in the
 // cast bar's frame); a toast and a menu are the game's tooltip; the slider wears its own border; the palette
 // keeps the text ladder legible; back in the house style every piece is hidden.
 #[test]
@@ -1282,9 +1284,9 @@ fn skins_classic_draws_the_dialog_box_the_chat_frame_and_the_tooltip_from_the_va
 		Polestar.Set("ui.skin", "classic")
 		local out = { pal = T.Palette(), bg = { T.Color("bg") } }
 		local function shown(t) return t ~= nil and t:IsShown() and (t.texture or true) or false end
-		-- the settings window: the dialog box, its plate, the boxed sidebar
-		Polestar.UI.ShowOptions("guide")
-		local f = PolestarOptions
+		-- a big window: the dialog box, its plate, the boxed sidebar
+		Polestar.UI.ShowPicker()
+		local f = PolestarPicker
 		local k = f.psSkin.kit
 		out.dialog = { edge = shown(k.dialogArt and k.dialogArt[5]), coords = k.dialogArt and #k.dialogArt[5].texCoord, tile = shown(k.dialogTile),
 			plate = shown(k.plate), title = k.title:GetText(), close = k.closeButton:IsShown(), shellClose = f.Close:IsShown() }
@@ -1322,7 +1324,8 @@ fn skins_classic_draws_the_dialog_box_the_chat_frame_and_the_tooltip_from_the_va
 		stub.RunScript(GF.menuButton, "OnClick", "LeftButton")
 		local m = PolestarMenu.psSkin.kit
 		out.menu = { edge = shown(m.tipEdge and m.tipEdge[1]), tile = shown(m.tipBg) }
-		-- a slider row in the settings window: its own border and tile, the round thumb
+		-- a slider row in a big window: its own border and tile, the round thumb
+		W.Slider(f.Content or f, "Scale", "ui.pickerScale", 0.5, 1.5, 0.05)
 		local slider
 		for _, fr in ipairs(stub.frames) do if rawget(fr, "Slider") and rawget(fr, "Thumb") and fr.psSkin and fr.psSkin.kit and fr.psSkin.kit.trackEdge then slider = fr end end
 		out.slider = slider and { edge = shown(slider.psSkin.kit.trackEdge[1]), tile = shown(slider.psSkin.kit.trackTile), tiled = slider.psSkin.kit.trackTile:GetHorizTile(), thumb = slider.Thumb.texture } or false
@@ -1334,7 +1337,7 @@ fn skins_classic_draws_the_dialog_box_the_chat_frame_and_the_tooltip_from_the_va
 			for _, v in pairs(t) do if anyShown(v) then return true end end
 			return false
 		end
-		out.back = { options = anyShown(k), guide = anyShown(gk), toast = anyShown(a) }
+		out.back = { window = anyShown(k), guide = anyShown(gk), toast = anyShown(a) }
 		emit(out)"#,
 		"",
 	);
@@ -1369,7 +1372,7 @@ fn skins_classic_draws_the_dialog_box_the_chat_frame_and_the_tooltip_from_the_va
 	assert_eq!(out["slider"]["tile"], "Interface\\Buttons\\UI-SliderBar-Background");
 	assert_eq!(out["slider"]["tiled"], true);
 	assert_eq!(out["slider"]["thumb"], "Interface\\Buttons\\UI-SliderBar-Button-Horizontal");
-	assert_eq!(out["back"], json!({ "options": false, "guide": false, "toast": false }), "back in the house style, every piece is hidden");
+	assert_eq!(out["back"], json!({ "window": false, "guide": false, "toast": false }), "back in the house style, every piece is hidden");
 }
 
 // #306 in game (Forever, after the border fix): the guide window's progress bar showed no fill, its frame

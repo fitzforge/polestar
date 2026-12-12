@@ -586,10 +586,11 @@ local function draw(art, id, variant, scheme, alone)
 		local d = drawn[art] or {}
 		drawn[art] = d
 		d.id, d.variant, d.scheme = id, variant, scheme
-		-- The live palette, built before the card's stands in.
-		Theme.Palette()
+		-- The live palette, built before the card's stands in (the skin in
+		-- use's, inside the settings window's own look too).
+		Theme.Live(Theme.Palette)
 	end
-	local live = Theme.SkinId()
+	local live = Theme.ChosenSkinId()
 	local wasId, wasPal, wasVariant = drawing.id, drawing.pal, previewing[id]
 	previewing[id], drawing.id, drawing.pal = variant, id, nil
 	local ok, err = pcall(paintCard, art, id, scheme, alone)

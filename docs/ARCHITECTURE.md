@@ -11443,6 +11443,26 @@ box's placeholder invites a question ("Ask or search: how do I hide the
 arrow?", "Ask or search settings" or "Search settings", the longest that
 fits).
 
+The settings window draws in Polestar's own look whatever the skin (#5976):
+the house style's painters, sizes, controls and font, in the player's scheme
+and own colours, with the skin's accent (the player's own Accent first)
+lifted to read on that ground. A skin dresses the windows played with: the
+guide window, alerts, cards, tooltips, modals and the guides window keep it.
+`W.Shell(..., { house = true })`, built in `Theme.DrawHouse`, marks the
+window with `Theme.HouseScope(frame, true)`; its cog popup is marked too, and
+the dropdown list takes the mark of the control that opened it. Nothing is
+switched or saved: while a frame under a mark is painted (`paint`,
+`paintFont`, the bands, `W.Color`, `W.Painter` and the row refresh) or a kit
+function is given it (`W.FollowScopes` wraps every `W.*` taking a frame
+first, run again as the window builds so the settings' own join), the
+house style answers for the skin through the picker cards' `drawing`
+override (`Theme.Within`, `Theme.HouseNeed`). A preview band
+(`P.Band`) is marked false: what it shows draws in the skin in use again,
+as do the picker cards. Code that asks which skin was chosen (the Theme
+page's choices, the guide window page's game bar, a colour swatch's colour
+in effect) asks `Theme.ChosenSkinId()`, `Theme.ChosenSkinKey()` or
+`Theme.Live(fn)`. With the house style in use, no frame is looked up.
+
 ### Guide window, guide menu and zone art
 
 Reading flow: `docs/DESIGN.md` ("Intent" and "The Guide Window").

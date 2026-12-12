@@ -963,8 +963,10 @@ local function resolveSkin(skin)
 end
 
 -- The palette of skin `id` (the one in use when nil); `schemeKey` stands for
--- the player's scheme (a scheme card's preview).
-local function resolve(id, schemeKey)
+-- the player's scheme (a scheme card's preview); `accent` for the scheme's
+-- own accent on the house style, lifted to read there (the settings window's:
+-- the skin in use's accent, Theme.HouseScope).
+local function resolve(id, schemeKey, accent)
 	id = id or Theme.SkinId()
 	local s = SKINS[id]
 	if s and baseOf(s) ~= "polestar" then
@@ -1025,6 +1027,7 @@ local function resolve(id, schemeKey)
 	elseif Theme.FollowsEllesmereAccent() then
 		r, g, b = euiAccent()
 	end
+	if not r and accent then r, g, b = legibleOn(out, accent[1], accent[2], accent[3]) end
 	if not r then
 		local a = skinAccent or SCHEME_INFO[key] and SCHEME_INFO[key].accent or DEFAULT_ACCENT
 		r, g, b = a[1], a[2], a[3]
@@ -1144,6 +1147,145 @@ function Theme.Color(name)
 	local pal = Theme.Palette()
 	local c = pal[name] or pal.text
 	return c[1], c[2], c[3], c[4]
+end
+
+-- The settings window in Polestar's own look whatever the skin (#5976): a
+-- frame marked with Theme.HouseScope(frame, true), and everything under it,
+-- is drawn as the house style draws it (its painters, sizes, font and
+-- controls), in the player's scheme and own colours, with the accent of the
+-- skin in use (the player's own Accent first) lifted to read there. A frame
+-- marked false inside it (a preview of the guide window or of a look) is
+-- drawn in the skin in use again; nil takes the mark off. Nothing is switched
+-- or saved: drawing.house answers for the skin while such a frame is
+-- painted, built or laid out (Theme.Within; Widgets' W.FollowScopes). With
+-- the house style in use nothing changes, and no frame is looked up.
+-- (In a block of its own: off the main chunk's locals.)
+do
+	local weak = { __mode = "k" }
+	-- scopes: frame -> true | false as marked; found: frame -> the same as
+	-- found above it, or House itself for a frame outside every scope.
+	local House = { scopes = setmetatable({}, weak), found = setmetatable({}, weak), any = false }
+	local chain = {}
+	-- The innermost mark at or above `region`: true, false or nil. Walks up
+	-- until a mark, a frame found before, or a boundary (UIParent, the world
+	-- map and its canvas: no method is called on those), noting each frame
+	-- passed.
+	local function scopeOf(region)
+		local scopes, found = House.scopes, House.found
+		local wm = WorldMapFrame
+		local wmScroll = wm and wm.ScrollContainer
+		local wmCanvas = wm and wm.GetCanvas and wm:GetCanvas()
+		local cur, n, ans = region, 0, House
+		while cur and n < 32 do
+			local own = scopes[cur]
+			if own ~= nil then ans = own break end
+			local seen = found[cur]
+			if seen ~= nil then ans = seen break end
+			if cur == UIParent or cur == wm or cur == wmScroll or cur == wmCanvas
+				or (cur.IsForbidden and cur:IsForbidden()) then
+				break
+			end
+			n = n + 1
+			chain[n] = cur
+			cur = cur.GetParent and cur:GetParent()
+		end
+		for i = 1, n do
+			found[chain[i]] = ans
+			chain[i] = nil
+		end
+		if ans == House then return nil end
+		return ans
+	end
+	-- Whether the house style answers now as the settings window's (not a
+	-- picker card's drawn inside it).
+	local function inHouse() return drawing.house ~= nil and drawing.pal == drawing.house end
+	-- The settings window's palette: the house style's, the live accent on
+	-- it; built again after the live one is.
+	local function housePal()
+		local live = P or Theme.Live(Theme.Palette)
+		if House.base ~= live then House.base, House.pal = live, resolve("polestar", nil, live.accent) end
+		return House.pal
+	end
+	local function done(id, pal, house, ok, ...)
+		drawing.id, drawing.pal, drawing.house = id, pal, house
+		if not ok then error((...), 0) end
+		return ...
+	end
+
+	function Theme.HouseScope(frame, on)
+		if type(frame) ~= "table" then return end
+		if on ~= nil then on = on and true or false end
+		House.scopes[frame] = on
+		House.any = next(House.scopes) ~= nil
+		for f in pairs(House.found) do House.found[f] = nil end
+	end
+
+	-- Whether `region` is in the settings window's look (marked true above it).
+	function Theme.Housed(region)
+		return House.any and type(region) == "table" and scopeOf(region) == true or false
+	end
+
+	-- How `region` is drawn other than as things stand: "house" (in the
+	-- settings window, the house style not answering yet, or its palette
+	-- out of date after a change), "live" (anything outside it, or a preview
+	-- inside it, while the house style answers), else nil.
+	function Theme.HouseNeed(region)
+		if not House.any or type(region) ~= "table" then return nil end
+		if inHouse() then
+			if scopeOf(region) ~= true then return "live" end
+			if House.base ~= P or drawing.house ~= House.pal then return "house" end
+			return nil
+		end
+		if drawing.id or Theme.SkinId() == "polestar" then return nil end
+		if scopeOf(region) == true then return "house" end
+		return nil
+	end
+
+	-- fn(...) with the house style answering for the skin ("house") or the
+	-- skin in use again ("live"). -> fn's results
+	function Theme.DrawFor(need, fn, ...)
+		local id, pal, house = drawing.id, drawing.pal, drawing.house
+		if need == "house" then
+			local hp = housePal()
+			drawing.id, drawing.pal, drawing.house = "polestar", hp, hp
+		else
+			drawing.id, drawing.pal, drawing.house = nil, nil, nil
+		end
+		return done(id, pal, house, pcall(fn, ...))
+	end
+
+	-- fn(...) in the settings window's look: the frames it builds before
+	-- their window is marked (W.Shell). -> fn's results
+	function Theme.DrawHouse(fn, ...)
+		if drawing.id or Theme.SkinId() == "polestar" then return fn(...) end
+		return Theme.DrawFor("house", fn, ...)
+	end
+
+	-- fn(...) drawn as `region` is (Theme.HouseNeed). -> fn's results
+	function Theme.Within(region, fn, ...)
+		local need = Theme.HouseNeed(region)
+		if not need then return fn(...) end
+		return Theme.DrawFor(need, fn, ...)
+	end
+
+	-- Theme.Color for a region, in the look it is drawn in.
+	function Theme.ColorIn(region, name)
+		local need = Theme.HouseNeed(region)
+		if not need then return Theme.Color(name) end
+		return Theme.DrawFor(need, Theme.Color, name)
+	end
+
+	-- fn(...) with the skin in use answering, whatever answers while a frame
+	-- is drawn (the settings window's house style, a picker card): what the
+	-- Theme page's choices, a colour's swatch and the guide window's look
+	-- ask. -> fn's results
+	function Theme.Live(fn, ...)
+		if not drawing.id then return fn(...) end
+		return Theme.DrawFor("live", fn, ...)
+	end
+	-- The skin the player chose, and the look it is drawn from.
+	function Theme.ChosenSkinId() return Theme.Live(Theme.SkinId) end
+	function Theme.ChosenSkinKey() return Theme.Live(Theme.SkinKey) end
 end
 
 -- "ffrrggbb" for |c escapes.
@@ -1451,6 +1593,8 @@ end
 local bands = setmetatable({}, { __mode = "k" }) -- sky texture -> true
 
 local function paintBand(sky)
+	local need = Theme.HouseNeed(sky)
+	if need then return Theme.DrawFor(need, paintBand, sky) end
 	local on = sky.psArt or Theme.ShowsBand()
 	sky:SetTexture(Theme.SkinMedia("band") or Theme.Media("band"))
 	sky.psStars:SetTexture(Theme.SkinMedia("bandStars") or Theme.Media("band-stars"))
@@ -2103,6 +2247,8 @@ local function shadowSpec()
 end
 
 local function paintShadow(fs)
+	local need = Theme.HouseNeed(fs)
+	if need then return Theme.DrawFor(need, paintShadow, fs) end
 	if not fs.SetShadowOffset then return end
 	local mode, r, g, b, own = shadowSpec()
 	if mode == "none" then
@@ -2182,6 +2328,9 @@ function Dot.undo(fs)
 end
 
 local function paintFont(fs, role)
+	-- A string in the settings window: its look's face and shadow (Theme.HouseScope).
+	local need = Theme.HouseNeed(fs)
+	if need then return Theme.DrawFor(need, paintFont, fs, role) end
 	local scope = Fonts.scopeOf(fs)
 	local path, size, flags
 	if scope then path, size, flags = Theme.FontSpec(role, Theme.TextScale(scope)) else path, size, flags = fontSpec(role) end
@@ -3111,6 +3260,9 @@ local function finishPaint(s, frame, kind, base)
 end
 
 local function paint(frame, kind)
+	-- A frame in the settings window: its look's painter (Theme.HouseScope).
+	local need = Theme.HouseNeed(frame)
+	if need then return Theme.DrawFor(need, paint, frame, kind) end
 	frame.psSkin = frame.psSkin or {}
 	local id = Theme.SkinId()
 	local s = SKINS[id]
@@ -3167,6 +3319,25 @@ end
 function Theme.Repaint(frame)
 	local kind = skinned[frame]
 	if kind then paint(frame, kind) end
+end
+
+-- Repaint the skinned frames and the strings under `root` (W.RepaintIn: a
+-- frame moved in or out of the settings window's look, Theme.HouseScope).
+function Theme.RepaintIn(root)
+	local function under(o)
+		local n = 0
+		while o and n < 32 do
+			if o == root then return true end
+			o, n = o.GetParent and o:GetParent(), n + 1
+		end
+		return false
+	end
+	for frame, kind in pairs(skinned) do
+		if under(frame) then paint(frame, kind) end
+	end
+	for fs, role in pairs(fonted) do
+		if under(fs) then paintFont(fs, role) end
+	end
 end
 
 -- Tabs we switch ourselves.

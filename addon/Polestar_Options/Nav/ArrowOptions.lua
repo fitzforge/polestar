@@ -276,8 +276,9 @@ local function schemeOff()
 	local theme = ns.Get("nav.arrowTheme")
 	if not (Theme.DrawAs and type(theme) == "string" and theme ~= "") then theme = nil end
 	local function off() return Theme.SkinKey() ~= "polestar" or (Theme.SkinScheme ~= nil and Theme.SkinScheme() ~= nil) end
-	if not theme then return off() end
-	return Theme.DrawAs(theme, nil, off)
+	-- The skins as chosen, not the settings window's own look (#5976).
+	if not theme then return Theme.Live(off) end
+	return Theme.Live(Theme.DrawAs, theme, nil, off)
 end
 
 local function fontChoices()

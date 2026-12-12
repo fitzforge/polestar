@@ -5,8 +5,9 @@ a **colour scheme** (the grounds and text of Polestar's own style) or a whole
 **skin** (palette, fonts, frame painters, the arrow, the map pins, the guide
 window, the cards and the buttons). Players pick them under **Settings > Look
 > Theme**, beside Polestar's own, with a live preview card and the name of
-your addon beside each. The Skin API is in Polestar 0.3.8 and later, at
-version 2.
+your addon beside each. The settings window itself keeps Polestar's own look
+in every skin, in the skin's accent. The Skin API is in Polestar 0.3.8 and
+later, at version 2.
 
 This page is the short form. The developer documentation is in
 [docs/skins/](skins/README.md):
