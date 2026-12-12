@@ -218,6 +218,14 @@ pub fn extract_keys(root: &Path, addon_dir: &Path) -> Result<Keys, String> {
 	for key in talent_specs(addon_dir) {
 		keys.add(key, data("Talents/Builds.lua"));
 	}
+	let mechanics = root.join("data/mechanics-public.json");
+	if addon_dir.join("Lookup/Guide.lua").exists() && mechanics.is_file() {
+		let text = std::fs::read_to_string(&mechanics).map_err(|e| format!("{}: {e}", mechanics.display()))?;
+		let doc = parse_json(&text).map_err(|e| format!("{}: {e}", mechanics.display()))?;
+		for key in forge_data::codex::merge::quest_tip_keys(&doc) {
+			keys.add(key, data("Lookup/Guide.lua"));
+		}
+	}
 	for key in attunement_notes(root, addon_dir)? {
 		keys.add(key, data("Dungeons/Attune.lua"));
 	}

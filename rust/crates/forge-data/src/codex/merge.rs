@@ -537,6 +537,17 @@ fn public_how_accept(public: &V, quest_id: f64) -> Option<String> {
 	public_facts(public, quest_id, true)
 }
 
+/// Interface keys for the Codex tips, with the same grouping and ordering as the packed quests.
+pub fn quest_tip_keys(public: &V) -> Vec<String> {
+	let mut tips = Vec::new();
+	for key in public.get("quests").keys() {
+		let id = str_to_num(&key);
+		tips.extend(public_how_accept(public, id));
+		tips.extend(public_how(public, id));
+	}
+	tips
+}
+
 fn public_facts(public: &V, quest_id: f64, accept: bool) -> Option<String> {
 	let mut steps: Vec<(f64, String)> = mechanics_entry(public, quest_id)
 		.get("steps")

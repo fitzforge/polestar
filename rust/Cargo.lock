@@ -705,6 +705,7 @@ version = "0.2.0"
 dependencies = [
  "fancy-regex",
  "forge-addontest",
+ "forge-data",
  "forge-guide",
  "regex",
  "serde_json",

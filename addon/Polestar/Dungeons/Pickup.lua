@@ -2312,7 +2312,7 @@ function Dungeons.OutsideWork(plan)
 		if far then for _, g in ipairs(goals) do g.optional = true end end
 		-- note: how the quest is done beyond its rows (the Codex's `how`: the amulet on each Khan's spirit,
 		-- the gems from inside, the combining), on the step.
-		local how = type(r.how) == "string" and r.how ~= "" and r.how or nil
+		local how = type(r.how) == "string" and r.how ~= "" and L[r.how] or nil
 		out[#out + 1] = { quest = r.id, title = ns.Compat.GetQuestTitle(r.id) or r.title, rec = r, goals = goals, take = take, optional = far, note = how }
 	end
 	for _, t in ipairs(plan.take or {}) do
@@ -2973,7 +2973,7 @@ local function route(key, plan, outside, open, start)
 					if a then
 						-- How a quest with no work step is done beyond its rows (the Codex's `how`: Data Rescue's
 						-- first punch card terminal, outside Gnomeregan), under its accept, where compact mode shows it too.
-						local how = t.rec and type(t.rec.how) == "string" and t.rec.how ~= "" and not worked[t.quest.id] and t.rec.how or nil
+						local how = t.rec and type(t.rec.how) == "string" and t.rec.how ~= "" and not worked[t.quest.id] and L[t.rec.how] or nil
 						if how then a.note = a.note and (a.note .. " " .. how) or how end
 						u.goals[#u.goals + 1] = a
 					end
@@ -3270,7 +3270,8 @@ function Dungeons.PickupGuide(key)
 	if visit then
 		table.insert(steps, 1, { title = format(L["%s: go inside once"], d.name), goals = {
 			{ t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = door.f, entrance = true, visit = key,
-				note = type(visit.how) == "string" and visit.how ~= "" and visit.how or nil },
+				note = type(visit.howAccept) == "string" and visit.howAccept ~= "" and L[visit.howAccept]
+					or type(visit.how) == "string" and visit.how ~= "" and L[visit.how] or nil },
 		} })
 	end
 	-- kind "dungeon" (Core/Guides.lua, GuideKinds): the window shows the run's regions (UI/GuideFrameKindDungeon.lua).
