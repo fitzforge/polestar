@@ -205,6 +205,7 @@ function DT.Model(c)
 	-- player decides; the pick-up guide is the second button.
 	local enemy = Dg.EnemyEntrance and Dg.EnemyEntrance(c.key, SIDE[player().faction or ""])
 	if enemy then m.giver = m.giver .. "\n|c" .. Theme.Hex("warning") .. enemy .. "|r" end
+	for _, line in ipairs(ns.DungeonHeadsUpLines(c.key)) do m.giver = m.giver .. "\n" .. line end
 	-- What its quests are worth, as on the dungeon's page (Dungeons.QuestXP).
 	local LT = UI.LevelTip
 	local xs = Dg.QuestXP and Dg.QuestXP(c.key)
