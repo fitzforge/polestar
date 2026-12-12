@@ -1,6 +1,6 @@
 'use strict';
 // Engine.ItemGuides: the guides whose steps use an item, the active one with its step, then the
-// guides ahead along `next` (at most three, stopping at a repeat), steps for this character only.
+// guides ahead along `next`, then any other guide, steps for this character only.
 // Real Core manifest, stub world; the QoL side: tests/qol-kept-line.test.js.
 
 const { test } = require('node:test');
@@ -29,6 +29,9 @@ Polestar.RegisterGuide({ id = "test/b", title = "B", ${HEAD}, next = "test/c", s
 Polestar.RegisterGuide({ id = "test/c", title = "C", ${HEAD}, next = "test/a", steps = {
 	{ goals = { { t = "collect", item = 900, itemName = "Thing 900", map = 1429, x = 30, y = 50 } } },
 } })
+Polestar.RegisterGuide({ id = "test/d", title = "D", ${HEAD}, steps = {
+	{ goals = { { t = "collect", item = 910, itemName = "Thing 910", quest = 7001, map = 1429, x = 30, y = 50 } } },
+} })
 `;
 
 function run(script) {
@@ -43,6 +46,8 @@ E = Polestar.Engine
 stub.login()
 E.SetGuide("test/a")
 stub.advance(0.6)
+E.ItemGuides(900) -- starts the scan of every guide
+stub.advance(2)
 local function ids(list)
 	if not list then return false end
 	local t = {}
@@ -69,4 +74,19 @@ test('steps and goals for another class are left out', () => {
 test('a second call answers the same from the cached index', () => {
 	const [out] = run('emit({ a = ids(E.ItemGuides(901)), b = ids(E.ItemGuides(901)) })');
 	assert.deepEqual(out.a, out.b);
+});
+
+test('a guide off the route is listed, until its quest for the item is handed in', () => {
+	const [out] = run(`
+		local before = ids(E.ItemGuides(910))
+		stub.world.completed[7001] = true
+		emit({ before = before, after = ids(E.ItemGuides(910)) })`);
+	assert.deepEqual(out.before, ['test/d:nil']);
+	assert.equal(out.after, false);
+});
+
+test('only a guide off the route is marked far', () => {
+	const [out] = run('emit({ route = E.ItemGuides(901)[1].far == true, off = E.ItemGuides(910)[1].far == true })');
+	assert.equal(out.route, false);
+	assert.equal(out.off, true);
 });
