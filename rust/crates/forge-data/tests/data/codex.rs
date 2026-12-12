@@ -205,16 +205,21 @@ fn a_quest_carries_the_profession_it_needs() {
 	let file = data.join("quests.json");
 	let mut quests: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(&file).unwrap()).unwrap();
 	quests["2751"]["skillLevel"] = 210.into();
+	quests["2751"]["reqSpell"] = 9787.into();
+	quests["2751"]["exclSpells"] = serde_json::json!([17039, 17040]);
 	std::fs::write(&file, quests.to_string()).unwrap();
 
 	let out = codex::build_logged(&options(&root, &data), &|_| {}).unwrap();
 	let json: serde_json::Value = serde_json::from_str(&out.json.iter().find(|(n, _)| n == "quests.json").unwrap().1).unwrap();
 	let skill = |id: &str| (json[id]["skill"].as_f64(), json[id]["skillLevel"].as_f64());
 	assert_eq!(skill("2751"), (Some(164.0), Some(210.0)), "Barbaric Battlements: Blacksmithing at the rank the data names");
+	assert_eq!(json["2751"]["reqSpell"].as_f64(), Some(9787.0));
+	assert_eq!(json["2751"]["exclSpells"], serde_json::json!([17039, 17040]));
 	assert_eq!(skill("862"), (Some(185.0), None), "Dig Rat Stew: Cooking, no rank in the data");
 	assert!(json["6"].get("skill").is_none() && json["6"].get("skillLevel").is_none(), "a quest without a profession carries neither");
 	let pack: String = out.pack.iter().map(|(_, t)| t.as_str()).collect();
 	assert_eq!(pack.matches(";l164,210").count(), 1, "2751's pack record");
+	assert_eq!(pack.matches(";A9787;X17039,17040").count(), 1, "2751's spell gates");
 	assert_eq!(pack.matches(";l185,").count(), 4, "the four Cooking quests (862, 6611, 8763, 8799), no rank");
 }
 

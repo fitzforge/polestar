@@ -12,7 +12,9 @@
 --   Codex.Load() -> loaded, reason   -- Data.Pack("Polestar_Codex"); fires CODEX_LOADED(meta) once
 --   Codex.IsLoaded() ; Codex.Meta()
 --   Codex.Item(id) / Npc(id) / Object(id) / Quest(id) / Instance(key) / Zone(id) / Faction(id)
---       (a quest's `xp`: its full XP reward, nil when not known or the pack predates it;
+--       a quest's `xp`: its full XP reward, nil when not known or the pack predates it;
+--       `reqSpell` (spell needed to take it) and `exclSpells` (spells that bar it),
+--       nil when none or the pack predates it;
 --       a child quest's `parent`: the quest its giver wants in the log, nil when none or
 --       the pack predates it; a quest's `direct`: true when it is handed in at
 --       one talk, never in the log (Bloodpetal Sprouts, #2686); its `repeatable`: true
@@ -525,6 +527,12 @@ local function decodeQuest(group, id, s)
 			-- Its objective must be done before something wears off (Mother's
 			-- Milk: Mother Smolderweb's poison): the hand-in guide leads it first.
 			rec.timed = true
+		elseif lead == "A" then
+			-- Spell required to take it (#5921: Weaponsmith 9787): A<spell>.
+			rec.reqSpell = tonumber(sub(f, 2))
+		elseif lead == "X" then
+			-- Spells that bar taking it (#5921: competing weapon masteries): X<spell>,<spell>...
+			rec.exclSpells = numbers(sub(f, 2))
 		elseif f == "t" then
 			-- The kill objective before it is a beast to tame (Taming the Beast).
 			local o = rec.objectives[#rec.objectives]

@@ -595,6 +595,15 @@ fn encode_quest(rec: &V) -> Result<String, String> {
 		}
 		parts.push(format!("R{}", r.join(",")));
 	}
+	// Spell required to take it (#5921: Weaponsmith 9787): A<spell>.
+	// Spells that bar taking it (#5921: competing weapon masteries 17039-17041): X<spell>,<spell>...
+	// Upper case: an older reader skips them.
+	if rec.get("reqSpell").num() > 0.0 {
+		parts.push(format!("A{}", num(&rec.get("reqSpell"))?));
+	}
+	if !rec.get("exclSpells").items().is_empty() {
+		parts.push(format!("X{}", list(&rec.get("exclSpells"))?));
+	}
 	Ok(parts.join(";"))
 }
 
@@ -1137,6 +1146,19 @@ mod tests {
 		assert!(line(r#", "skill": 171, "skillLevel": 210"#).ends_with(";x4950;l171,210"), "Badlands Reagent Run II: Alchemy 210");
 		assert!(line(r#", "skill": 171, "skillLevel": null"#).ends_with(";x4950;l171,"), "no rank in the data");
 		assert!(line("").ends_with(";x4950"), "no profession: no field");
+	}
+
+	#[test]
+	fn a_quest_record_carries_its_spell_gates_5921() {
+		let line = |extra: &str| {
+			let rec = forge_guide::js::parse_json(&format!(
+				r#"{{ "id": 5306, "level": 60, "minLevel": 50, "faction": null, "races": null, "classes": null, "zone": 1583, "start": {{ "npc": [11192], "object": [], "item": [] }}, "end": {{ "npc": [11192], "object": [] }}, "pre": [], "rewards": [], "choices": [], "preAny": [], "objectives": [], "xp": 6600{extra} }}"#
+			))
+			.unwrap();
+			encode_quest(&rec).unwrap()
+		};
+		assert!(line(r#", "skill": 164, "skillLevel": 250, "reqSpell": 9787, "exclSpells": [17039, 17040]"#).ends_with(";x6600;l164,250;A9787;X17039,17040"));
+		assert!(line(r#", "skill": 164, "skillLevel": 250"#).ends_with(";x6600;l164,250"));
 	}
 
 	#[test]

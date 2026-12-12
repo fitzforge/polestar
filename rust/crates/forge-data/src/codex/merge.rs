@@ -2616,6 +2616,15 @@ pub fn merge_codex(inputs: &Inputs) -> Merged {
 				o.set("skill", skill);
 				o.set("skillLevel", opt(int(&q.get("skillLevel")).filter(|r| *r > 0.0)));
 			}
+			// The spell it needs (Weaponsmith 9787 for 5305-5307) and spells that bar taking it (competing weapon
+			// masteries 17039-17041, #5921), from quests.json.
+			if let Some(spell) = int(&q.get("reqSpell")).filter(|s| *s > 0.0) {
+				o.set("reqSpell", spell);
+			}
+			let excl_spells: Vec<f64> = q.get("exclSpells").items().iter().filter_map(|s| int(s).filter(|n| *n > 0.0)).collect();
+			if !excl_spells.is_empty() {
+				o.set("exclSpells", nums(&excl_spells));
+			}
 			if let Some((faction, standing)) = quest_rep(&q) {
 				o.set("repFaction", faction);
 				o.set("repStanding", standing);

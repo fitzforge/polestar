@@ -790,6 +790,41 @@ fn a_page_quest_is_not_picked_up_below_the_profession_rank_it_needs_2752_snakest
 	assert_eq!(master[1], json!({ "why": false, "text": false }));
 }
 
+// #5921: Snakestone of the Shadow Huntress (5306), Sweet Serenity (5305) and Corruption (5307) require Weaponsmith
+// (spell 9787) and no competing weapon mastery (Master Swordsmith 17039, Master Hammersmith 17040), not only
+// Blacksmithing 250.
+#[test]
+fn a_page_quest_with_a_spell_gate_requires_it_and_no_competing_spell_5921() {
+	let (codex, inputs) = fixture_parts();
+	let mut c = codex.clone();
+	let mut i = inputs.clone();
+	c["npcs"]["9046"] = sideless_npc(9046, "Kilram", 1413, 48, 32);
+	c["quests"]["90712"] = page_quest(90712, "Snakestone of the Shadow Huntress", Value::Null, 9046, 9046);
+	c["quests"]["90712"]["xp"] = json!(2500);
+	c["quests"]["90712"]["skill"] = json!(164);
+	c["quests"]["90712"]["skillLevel"] = json!(250);
+	c["quests"]["90712"]["reqSpell"] = json!(9787);
+	c["quests"]["90712"]["exclSpells"] = json!([17039, 17040]);
+	i["forever"]["quests"]["90712"] = json!({ "area": 209, "xp": 2500 });
+	let own = pack_of(&c, &i);
+	let check = |setup: &str| {
+		let script = format!(
+			"stub.world.learnSkill(164, \"Blacksmithing\", 300, 300)\nC_Spell = C_Spell or {{}}\nfunction C_Spell.GetSpellName(id) if id == 9787 then return \"Weaponsmith\" end end\n{setup}\n{}\nlocal why, text = Polestar.Lookup.QuestBlock(Polestar.Codex.Quest(90712), Polestar.Lookup.PlayerInfo())\nemit({{ why = why or false, text = text or false }})",
+			k(TAKE)
+		);
+		run(&own, &script, Opts::default())
+	};
+	let armorsmith = check("stub.world.learnSpell(9788)");
+	assert!(!takes(&armorsmith[0], 90712), "Armorsmith without Weaponsmith: not picked up: {}", armorsmith[0]["take"]);
+	assert_eq!(armorsmith[1], json!({ "why": "profession", "text": "Requires Weaponsmith" }));
+	let weaponsmith = check("stub.world.learnSpell(9787)");
+	assert!(takes(&weaponsmith[0], 90712), "Weaponsmith without competing mastery: picked up: {}", weaponsmith[0]["take"]);
+	assert_eq!(weaponsmith[1], json!({ "why": false, "text": false }));
+	let hammersmith = check("stub.world.learnSpell(9787)\nstub.world.learnSpell(17040)");
+	assert!(!takes(&hammersmith[0], 90712), "Weaponsmith with Master Hammersmith: not picked up: {}", hammersmith[0]["take"]);
+	assert_eq!(hammersmith[1], json!({ "why": "profession", "text": "Not offered" }));
+}
+
 /// #2439's page: Blueleaf Tubers (90730) from Mebok in Ratchet, its crate (8100) from an object at his feet, a far
 /// item (8101) and the tubers (8102, found inside).
 fn blueleaf_pack() -> CodexPack {
