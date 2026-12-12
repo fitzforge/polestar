@@ -29,12 +29,12 @@ return {
 
 	-- Step 6: Get 56 Linen Cloth
 	-- {item:2589} Linen Cloth
-	["Get 56 {item:2589}"] = "",
-	["For 28 Bolts of Linen Cloth, if yours are gone."] = "",
+	["Get 56 {item:2589}"] = "Besorge 56 {item:2589}",
+	["For 28 Bolts of Linen Cloth, if yours are gone."] = "Für 28 Ballen Leinenstoff, falls du keine mehr hast.",
 
 	-- Step 7: Craft 28 Bolts of Linen Cloth
-	["Craft 28 Bolts of Linen Cloth"] = "",
-	["Only if the ones made earlier are gone."] = "",
+	["Craft 28 Bolts of Linen Cloth"] = "Stelle 28 Ballen Leinenstoff her",
+	["Only if the ones made earlier are gone."] = "Nur, wenn die zuvor hergestellten weg sind.",
 
 	-- Step 8: Learn Linen Belt
 	-- {spell:8776} Linen Belt
@@ -84,14 +84,14 @@ return {
 
 	-- Step 18: Get 66 Wool Cloth
 	-- {item:2592} Wool Cloth
-	["Get 66 {item:2592}"] = "",
-	["For 22 Bolts of Woolen Cloth, if yours are gone."] = "",
+	["Get 66 {item:2592}"] = "Besorge 66 {item:2592}",
+	["For 22 Bolts of Woolen Cloth, if yours are gone."] = "Für 22 Ballen Wollstoff, falls du keine mehr hast.",
 
 	-- Step 19: Learn Bolt of Woolen Cloth
 	["Taught at 55, earlier in the guide."] = "Du lernst das schon früher im Guide bei 55.",
 
 	-- Step 20: Craft 22 Bolts of Woolen Cloth
-	["Craft 22 Bolts of Woolen Cloth"] = "",
+	["Craft 22 Bolts of Woolen Cloth"] = "Stelle 22 Ballen Wollstoff her",
 
 	-- Step 22: Craft 22 Woolen Capes until 95
 	-- plural, as words: Woolen Capes = {spell:2402} Woolen Cape
@@ -100,11 +100,11 @@ return {
 
 	-- Step 23: Get 45 Wool Cloth
 	-- {item:2592} Wool Cloth
-	["Get 45 {item:2592}"] = "",
-	["For 15 Bolts of Woolen Cloth, if yours are gone."] = "",
+	["Get 45 {item:2592}"] = "Besorge 45 {item:2592}",
+	["For 15 Bolts of Woolen Cloth, if yours are gone."] = "Für 15 Ballen Wollstoff, falls du keine mehr hast.",
 
 	-- Step 25: Craft 15 Bolts of Woolen Cloth
-	["Craft 15 Bolts of Woolen Cloth"] = "",
+	["Craft 15 Bolts of Woolen Cloth"] = "Stelle 15 Ballen Wollstoff her",
 
 	-- Step 26: Learn Double-stitched Woolen Shoulders
 	-- {spell:3848} Double-stitched Woolen Shoulders
@@ -134,14 +134,14 @@ return {
 
 	-- Step 33: Get 40 Silk Cloth
 	-- {item:4306} Silk Cloth
-	["Get 40 {item:4306}"] = "",
-	["For 10 Bolts of Silk Cloth, if yours are gone."] = "",
+	["Get 40 {item:4306}"] = "Besorge 40 {item:4306}",
+	["For 10 Bolts of Silk Cloth, if yours are gone."] = "Für 10 Ballen Seidenstoff, falls du keine mehr hast.",
 
 	-- Step 34: Learn Bolt of Silk Cloth
 	["Taught at 100, earlier in the guide."] = "Du lernst das schon früher im Guide bei 100.",
 
 	-- Step 35: Craft 10 Bolts of Silk Cloth
-	["Craft 10 Bolts of Silk Cloth"] = "",
+	["Craft 10 Bolts of Silk Cloth"] = "Stelle 10 Ballen Seidenstoff her",
 
 	-- Step 36: Learn Azure Silk Hood
 	-- {spell:8760} Azure Silk Hood
@@ -163,11 +163,11 @@ return {
 
 	-- Step 40: Get 180 Silk Cloth
 	-- {item:4306} Silk Cloth
-	["Get 180 {item:4306}"] = "",
-	["For 45 Bolts of Silk Cloth, if yours are gone."] = "",
+	["Get 180 {item:4306}"] = "Besorge 180 {item:4306}",
+	["For 45 Bolts of Silk Cloth, if yours are gone."] = "Für 45 Ballen Seidenstoff, falls du keine mehr hast.",
 
 	-- Step 42: Craft 45 Bolts of Silk Cloth
-	["Craft 45 Bolts of Silk Cloth"] = "",
+	["Craft 45 Bolts of Silk Cloth"] = "Stelle 45 Ballen Seidenstoff her",
 
 	-- Step 43: Learn Small Silk Pack
 	-- {spell:3813} Small Silk Pack

@@ -110,15 +110,15 @@ return {
 
 	-- Step 24: Get 10 Light Hides
 	-- plural, as words: Cured Light Hides = {spell:3816} Cured Light Hide
-	["For 10 Cured Light Hides, if yours are gone."] = "",
+	["For 10 Cured Light Hides, if yours are gone."] = "Für {spell:3816} ×10, falls du keine mehr hast.",
 
 	-- Step 26: Learn Cured Light Hide
-	["Taught at 30, earlier in the guide."] = "",
+	["Taught at 30, earlier in the guide."] = "Wird bei 30 gelehrt, weiter vorn im Guide.",
 
 	-- Step 27: Craft 10 Cured Light Hides
 	-- plural, as words: Cured Light Hides = {spell:3816} Cured Light Hide
-	["Craft 10 Cured Light Hides"] = "",
-	["Only if the ones made earlier are gone."] = "",
+	["Craft 10 Cured Light Hides"] = "Stelle {spell:3816} ×10 her",
+	["Only if the ones made earlier are gone."] = "Nur, wenn die zuvor hergestellten weg sind.",
 
 	-- Step 28: Craft 10 Embossed Leather Pants until 80
 	-- {spell:3759} Embossed Leather Pants
@@ -169,24 +169,24 @@ return {
 
 	-- Step 39: Get 20 Medium Hides
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide
-	["For 20 Cured Medium Hides, if yours are gone."] = "",
+	["For 20 Cured Medium Hides, if yours are gone."] = "Für {spell:3817} ×20, falls du keine mehr hast.",
 
 	-- Step 41: Learn Cured Medium Hide
-	["Taught at 80, earlier in the guide."] = "",
+	["Taught at 80, earlier in the guide."] = "Wird bei 80 gelehrt, weiter vorn im Guide.",
 
 	-- Step 42: Craft 20 Cured Medium Hides
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide
-	["Craft 20 Cured Medium Hides"] = "",
+	["Craft 20 Cured Medium Hides"] = "Stelle {spell:3817} ×20 her",
 
 	-- Step 43: Get 120 Light Leather
 	-- {item:2318} Light Leather
-	["Get 120 {item:2318}"] = "",
+	["Get 120 {item:2318}"] = "Besorge 120 {item:2318}",
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
-	["For 20 Fine Leather Belts, if yours are gone."] = "",
+	["For 20 Fine Leather Belts, if yours are gone."] = "Für {spell:3763} ×20, falls du keine mehr hast.",
 
 	-- Step 46: Craft 20 Fine Leather Belts
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
-	["Craft 20 Fine Leather Belts"] = "",
+	["Craft 20 Fine Leather Belts"] = "Stelle {spell:3763} ×20 her",
 
 	-- Step 47: Learn Dark Leather Belt
 	-- {spell:3766} Dark Leather Belt
@@ -283,16 +283,16 @@ return {
 
 	-- Step 67: Get 15 Heavy Hides
 	-- plural, as words: Heavy Hides = {item:4235} Heavy Hide
-	["Get 15 Heavy Hides"] = "",
+	["Get 15 Heavy Hides"] = "Besorge {item:4235} ×15",
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["For 15 Cured Heavy Hides, if yours are gone."] = "",
+	["For 15 Cured Heavy Hides, if yours are gone."] = "Für {spell:3818} ×15, falls du keine mehr hast.",
 
 	-- Step 68: Buy 45 Salt
-	["Buy 45 Salt"] = "",
+	["Buy 45 Salt"] = "Kaufe 45 Salz",
 
 	-- Step 70: Craft 15 Cured Heavy Hides
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["Craft 15 Cured Heavy Hides"] = "",
+	["Craft 15 Cured Heavy Hides"] = "Stelle {spell:3818} ×15 her",
 
 	-- Step 71: Craft 15 Barbaric Shoulders until 165
 	-- {item:5964} Barbaric Shoulders
@@ -300,16 +300,16 @@ return {
 
 	-- Step 72: Get 10 Heavy Hides
 	-- plural, as words: Heavy Hides = {item:4235} Heavy Hide
-	["Get 10 Heavy Hides"] = "",
+	["Get 10 Heavy Hides"] = "Besorge {item:4235} ×10",
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["For 10 Cured Heavy Hides, if yours are gone."] = "",
+	["For 10 Cured Heavy Hides, if yours are gone."] = "Für {spell:3818} ×10, falls du keine mehr hast.",
 
 	-- Step 73: Buy 30 Salt
-	["Buy 30 Salt"] = "",
+	["Buy 30 Salt"] = "Kaufe 30 Salz",
 
 	-- Step 75: Craft 10 Cured Heavy Hides
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["Craft 10 Cured Heavy Hides"] = "",
+	["Craft 10 Cured Heavy Hides"] = "Stelle {spell:3818} ×10 her",
 
 	-- Step 76: Learn Guardian Gloves
 	-- {spell:7156} Guardian Gloves
