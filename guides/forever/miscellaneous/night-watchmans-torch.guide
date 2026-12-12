@@ -1,0 +1,28 @@
+guide forever/miscellaneous/night-watchmans-torch
+title Night Watchman's Torch
+category Miscellaneous
+keywords Night Watchman's Torch, Watchman's Torch, An Unfortunate End, Night Watch Guard, Duskwood, Dawn Waker
+collects 280612
+reward item 280612 "Night Watchman's Torch"
+why Find the fallen Night Watch Guard in Duskwood at night to claim the Night Watchman's Torch.
+levels 1-60
+zone map 1431
+author JohnCBurden
+
+# Night Watchman's Torch (280612) is rewarded by An Unfortunate End (98372,
+# side 0 / both factions, confirmed in-game on Alliance via
+# C_QuestLog.IsQuestFlaggedCompleted(98372) == true, 99267 == false).
+# Both start and end are on the fallen Night Watch Guard (npc 271866), which
+# spawns in Duskwood (map 1431) only at night at one of nine spots at a time.
+# Leaving coordinates off accept/turnin lets the compiler attach all nine
+# Duskwood spawns from forever-db/data/spawn.jsonl as a multi-spot search.
+# Sources:
+# - Item 280612, NPC 271866, quest 98372 (quest_start / quest_end) and all
+#   nine Duskwood spawns: forever-db/data/{item,npc,quest,quest_start,quest_end,spawn}.jsonl
+#   (seven spawns also corroborated in data/npc-floors.json).
+
+step The fallen Night Watch Guard
+  when !has 280612
+  tip The fallen Night Watch Guard appears in Duskwood only at night, at one of nine spots at a time. Follow the loop until you find his body; the quest hands in on the spot for the torch.
+  accept 98372
+  turnin 98372
