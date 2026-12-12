@@ -1534,3 +1534,308 @@ emit(accepted)
 	assert.equal(invitedOtherZone, 2, 'different zone is NOT auto-invited');
 	assert.equal(acceptedOtherZone, 0, 'different zone invite is NOT auto-accepted');
 });
+
+test('pre-accept escort: RowWanted shows button on escort accept rows (hides on non-escort/done/skipped) and clicking it searches', () => {
+	const [
+		escortFlag, escortKnownId, escortDone, escortSkipped, nonEscortAccept,
+		btnShown, panelShown, sentList, forQuestText,
+	] = run(`
+stub.advance(8)
+emit(GF.RowWanted({ t = "accept", quest = 155, escort = true }))
+emit(GF.RowWanted({ t = "accept", quest = 219 }))
+emit(GF.RowWanted({ t = "accept", quest = 155, escort = true, status = "done" }))
+emit(GF.RowWanted({ t = "accept", quest = 155, escort = true, status = "skipped" }))
+emit(GF.RowWanted({ t = "accept", quest = 40 }))
+GF.Private.PolestarStepQuests = origStepQuests
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/escort-btn", pack = "test", title = "Escort Btn", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Escort", goals = { { t = "accept", quest = 155, escort = true, title = "The Defias Traitor", npc = 467, npcName = "The Defias Traitor", map = 1429, x = 42.5, y = 71.7 } } },
+	{ title = "Run", goals = { { t = "complete", quest = 155, escort = true, title = "The Defias Traitor", map = 1429, x = 42.5, y = 71.7 } } },
+} })
+Polestar.Engine.SetGuide("test/escort-btn")
+stub.advance(1)
+local btn
+for _, r in ipairs(Polestar.Theme.GuideParts().rows or {}) do
+	if r:IsShown() and r.psGoal and r.psGoal.quest == 155 and r.psGoal.t == "accept" then btn = r.psFinder end
+end
+emit(btn ~= nil and btn:IsShown())
+if btn then btn:GetScript("OnClick")(btn) end
+stub.advance(1)
+emit(GF.Private.UI.IsShown())
+local lastS
+for _, m in ipairs(p.sent) do if m.prefix == "PSGF" and m.chatType == "CHANNEL" and m.text:sub(1, 1) == "S" then lastS = m.text end end
+emit(lastS and lastS:match("|([^|]*)$") or "")
+GF.Private.UI.Refresh()
+emit(GF.Private.UI.ForQuest():GetText() or "")
+`);
+	assert.equal(escortFlag, true, 'escort accept row shows Group Finder button');
+	assert.equal(escortKnownId, true, 'known escort id accept row shows Group Finder button');
+	assert.equal(escortDone, false, 'done escort accept row hides button');
+	assert.equal(escortSkipped, false, 'skipped escort accept row hides button');
+	assert.equal(nonEscortAccept, false, 'non-escort accept row stays hidden');
+	assert.equal(btnShown, true, 'guide window renders finder button on escort accept row');
+	assert.equal(panelShown, true, 'clicking escort accept button opens panel');
+	assert.equal(sentList, '155:g', 'broadcasts escort quest with wire-compatible g kind');
+	assert.match(forQuestText, /Searching for.*The Defias Traitor/, 'panel shows real quest name before accept');
+});
+
+test('pre-accept escort: Step, Quests helpers, skip/complete exclusion, and non-escort blocking', () => {
+	const [
+		stepIds, isEscort, preAccept, pending, kind, state, progress, title, rel,
+		sentOk, sentList, decodedKind, nearOpened,
+		afterSkipStep, afterSkipRel, afterDoStep, afterCompleteGoalPreAccept,
+		donePreAccept, donePending, doneState, doneStep, doneSearchOk,
+		nonEscortPre, nonEscortState, nonEscortSearchOk, nonEscortPrint,
+	] = run(`
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.openNear", true)
+stub.advance(8)
+GF.Private.PolestarStepQuests = origStepQuests
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/escort-step", pack = "test", title = "Escort Step", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Escort", goals = {
+		{ t = "accept", quest = 155, escort = true, title = "The Defias Traitor", npc = 467, npcName = "The Defias Traitor", map = 1429, x = 42.5, y = 71.7 },
+		{ t = "accept", quest = 40, title = "A Fishy Peril", npc = 197, npcName = "Marshal McBride", map = 1429, x = 48.9, y = 41.6 },
+	} },
+	{ title = "Run", goals = { { t = "complete", quest = 155, escort = true, title = "The Defias Traitor", map = 1429, x = 42.5, y = 71.7 } } },
+} })
+Polestar.Engine.SetGuide("test/escort-step")
+stub.advance(1)
+local Q = GF.Private.Quests
+emit(GF.Private.PolestarStepQuests())
+emit(Q.IsEscort and Q.IsEscort(155) or false)
+emit(Q.PreAccept and Q.PreAccept(155) or false)
+emit(Q.Pending(155))
+emit(Q.Kind(155) or false)
+emit(Q.State(155))
+emit(Q.Progress(155))
+emit(Q.Title(155))
+emit(Q.Relevant())
+local ok = GF.Private.Comm.Search()
+emit(ok)
+local lastMsg
+for _, m in ipairs(p.sent) do if m.prefix == "PSGF" and m.chatType == "CHANNEL" and m.text:sub(1, 1) == "S" then lastMsg = m.text end end
+emit(lastMsg and lastMsg:match("|([^|]*)$") or "")
+local dec = lastMsg and GF.Private.Protocol.Decode(lastMsg)
+emit(dec and dec.quests and dec.quests[1] and dec.quests[1].kind or false)
+GF.Private.Comm.StopSearch()
+Polestar.Nav.GetDistance = function() return 40 end
+GF.Private.UI.Hide()
+GF.Private.Nearby.Reset()
+emit(GF.Private.Nearby.Check())
+GF.Private.UI.Hide()
+-- Skipping the escort via escort choice invalidates Step cache and excludes 155.
+Polestar.Engine.AnswerGroup(155, "skip")
+stub.advance(1)
+emit(#GF.Private.PolestarStepQuests())
+emit(#Q.Relevant())
+Polestar.Engine.AnswerGroup(155, "do")
+stub.advance(1)
+emit(GF.Private.PolestarStepQuests())
+-- Pre-accept escort on a combined accept+complete step (like real OOX escort steps) deduplicates cleanly before and after accept.
+Polestar.RegisterGuide({ id = "test/escort-combined", pack = "test", title = "Escort Combined", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Rescue", goals = {
+		{ t = "accept", quest = 219, escort = true, title = "Corporal Keeshan", npc = 349, npcName = "Corporal Keeshan", map = 1429, x = 28.0, y = 12.0 },
+		{ t = "complete", quest = 219, escort = true, title = "Corporal Keeshan", map = 1429, x = 28.0, y = 12.0 },
+	} },
+} })
+Polestar.Engine.SetGuide("test/escort-combined")
+stub.advance(1)
+emit(GF.Private.PolestarStepQuests())
+Polestar.Engine.SetGuide("test/escort-step")
+stub.advance(1)
+-- Completed escort is excluded everywhere.
+w.complete({ 155 })
+stub.fire("QUEST_TURNED_IN", 155)
+stub.advance(1)
+emit(Q.PreAccept and Q.PreAccept(155) or false)
+emit(Q.Pending(155))
+emit(Q.State(155))
+emit(#GF.Private.PolestarStepQuests())
+emit(GF.Private.Comm.Search(155))
+-- Non-escort quest not in quest log remains blocked.
+local printed = {}
+local origPrint = Polestar.Print
+Polestar.Print = function(fmt, ...) printed[#printed + 1] = select("#", ...) > 0 and fmt:format(...) or fmt end
+emit(Q.PreAccept and Q.PreAccept(40) or false)
+emit(Q.State(40))
+emit(GF.Private.Comm.Search(40))
+Polestar.Print = origPrint
+emit(printed[#printed] or "")
+`);
+	assert.deepEqual(stepIds, [155], 'PolestarStepQuests includes pre-accept escort and excludes non-escort accept');
+	assert.equal(isEscort, true);
+	assert.equal(preAccept, true);
+	assert.equal(pending, true);
+	assert.equal(kind, 'g');
+	assert.equal(state, 'open', 'pre-accept escort state is open, not gone');
+	assert.equal(progress, 0, 'pre-accept escort progress is 0, not 100 or nil');
+	assert.equal(title, 'The Defias Traitor', 'resolves real quest title before accept');
+	assert.deepEqual(rel, [{ id: 155, kind: 'g', step: true }]);
+	assert.equal(sentOk, true);
+	assert.equal(sentList, '155:g');
+	assert.equal(decodedKind, 'g', 'wire format decodes cleanly with existing protocol');
+	assert.equal(nearOpened, true, 'openNear works for pre-accept escort');
+	assert.equal(afterSkipStep, 0, 'skipping escort clears it from step cache');
+	assert.equal(afterSkipRel, 0);
+	assert.deepEqual(afterDoStep, [155], 'unskipping escort restores it');
+	assert.deepEqual(afterCompleteGoalPreAccept, [219], 'pre-accept escort on complete goal is included');
+	assert.equal(donePreAccept, false);
+	assert.equal(donePending, false);
+	assert.equal(doneState, 'done');
+	assert.equal(doneStep, 0);
+	assert.equal(doneSearchOk, false, 'completed escort cannot be searched');
+	assert.equal(nonEscortPre, false);
+	assert.equal(nonEscortState, 'gone');
+	assert.equal(nonEscortSearchOk, false, 'non-escort not in log cannot be searched');
+	assert.match(nonEscortPrint, /not open in your quest log/i);
+});
+
+test('pre-accept escort: Matcher matches and auto-replies between pre-accept players, handles in-log peer, auto-groups within 350 yd, and ignores off-step escorts', () => {
+	const [
+		foundBoth, replyPayload, inLogProgress, offStepFound, offStepReplies,
+		autoInvited, autoAccepted,
+	] = run(`
+local accepted = 0
+AcceptGroup = function() accepted = accepted + 1 end
+Polestar.Set("groupFinder.enabled", true)
+Polestar.Set("groupFinder.autoReply", true)
+Polestar.Set("groupFinder.autoGroup", true)
+stub.advance(8)
+GF.Private.PolestarStepQuests = origStepQuests
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/escort-match", pack = "test", title = "Escort Match", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Escort", goals = { { t = "accept", quest = 155, escort = true, title = "The Defias Traitor", npc = 467, npcName = "The Defias Traitor", map = 1429, x = 42.5, y = 71.7 } } },
+} })
+Polestar.Engine.SetGuide("test/escort-match")
+stub.advance(1)
+-- Peer A is also pre-accept on escort 155: should match and get auto-reply even before we click Search.
+g.search("PreMate-TestRealm", "S|a1b2c1|1429|||15|WARRIOR|0|A|e|155:g")
+stub.advance(3)
+-- Peer B is already on escort 155 with 0/1: should match cleanly without nil error in PeerProgress.
+g.search("ActiveMate-TestRealm", "S|a1b2c2|1429|||15|PRIEST|0|A|e|155:g@0/1")
+stub.advance(3)
+local found = GF.Found()
+table.sort(found)
+emit(found)
+local lastR
+for _, m in ipairs(p.sent) do if m.prefix == "PSGF" and m.chatType == "WHISPER" and m.target == "PreMate-TestRealm" and m.text:sub(1, 1) == "R" then lastR = m.text end end
+emit(lastR and lastR:match("|([^|]*)$") or "")
+local activePeer = GF.Private.Matcher.Get("ActiveMate-TestRealm")
+emit(activePeer and GF.Private.Widgets.PeerProgress(activePeer, 155) or "")
+-- Off-step escort (219) must NOT match or trigger auto-reply.
+local rBefore = sent("WHISPER", "R")
+g.search("OtherEscort-TestRealm", "S|a1b2c3|1429|||15|MAGE|0|A|e|219:g")
+stub.advance(3)
+emit(GF.Private.Matcher.Get("OtherEscort-TestRealm") ~= nil)
+emit(sent("WHISPER", "R") - rBefore)
+-- Auto-group between two pre-accept players within 350 yd in the same zone.
+GF.Private.Protocol.sid = "000000"
+GF.Search()
+g.search("AutoMate-TestRealm", "S|b1b2b3|1429|||15|PALADIN|0|gA|e|155:g")
+stub.advance(3)
+g.whisper("AutoMate-TestRealm", "P|b1b2b3|a|1429|535|425|gA")
+stub.advance(1)
+emit(g.invited)
+stub.fire("PARTY_INVITE_REQUEST", "AutoMate-TestRealm")
+stub.advance(1)
+emit(accepted)
+`);
+	assert.deepEqual(foundBoth, ['ActiveMate-TestRealm', 'PreMate-TestRealm'], 'matches both pre-accept and already-active escort peers');
+	assert.equal(replyPayload, '155', 'auto-replies with escort quest id');
+	assert.equal(inLogProgress, '0/1', 'formats active peer progress cleanly when local player is pre-accept');
+	assert.equal(offStepFound, false, 'off-step escort does not match');
+	assert.equal(offStepReplies, 0, 'off-step escort does not auto-reply');
+	assert.deepEqual(autoInvited, ['AutoMate-TestRealm'], 'auto-group invites nearby same-zone pre-accept peer');
+	assert.equal(autoAccepted, 1, 'auto-group accepts expected pre-accept peer invite');
+});
+
+test('pre-accept escort: Session, Leave, Messages, and PartyBox survive pre-accept -> accept -> complete lifecycle', () => {
+	const [
+		sessionAfterLogUpdate, inviteWhisper, leaveActivePre, leaveQuestsPre, leaveAllDonePre,
+		boxModePre, boxPreviewPre, boxHasNotAccepted, boxHasDone, helloMsgPre,
+		preAcceptAfterTake, kindAfterTake, stateAfterTake, sessionAfterTake, leaveAllDoneAfterTake,
+		sessionAfterComplete, leaveAllDoneAfterComplete, boxModeAfterComplete,
+	] = run(`
+Polestar.Set("groupFinder.enabled", true)
+stub.advance(8)
+GF.Private.PolestarStepQuests = origStepQuests
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/escort-life", pack = "test", title = "Escort Life", minLevel = 1, maxLevel = 20, steps = {
+	{ title = "Escort", goals = { { t = "accept", quest = 155, escort = true, title = "The Defias Traitor", npc = 467, npcName = "The Defias Traitor", map = 1429, x = 42.5, y = 71.7 } } },
+	{ title = "Run", goals = { { t = "complete", quest = 155, escort = true, title = "The Defias Traitor", map = 1429, x = 42.5, y = 71.7 } } },
+} })
+Polestar.Engine.SetGuide("test/escort-life")
+stub.advance(1)
+-- Start searching before accepting; a log update burst must NOT prune the pre-accept escort.
+GF.FindFor(155)
+stub.fire("QUEST_LOG_UPDATE")
+stub.advance(2)
+emit(GF.Private.Session.Active())
+-- Match and invite peer before accepting.
+g.search("EscortMate-TestRealm", "S|c1c2c3|1429|||15|WARRIOR|0|A|e|155:g")
+stub.advance(3)
+GF.Private.Widgets.Invite(GF.Private.Matcher.Get("EscortMate-TestRealm"))
+emit(said("WHISPER")[1] or "")
+-- Peer joins party while escort is still NOT accepted.
+p.join("EscortMate", "TestRealm")
+stub.advance(2)
+emit(GF.Private.Leave.Active())
+emit(GF.Private.Leave.Quests())
+emit(GF.Private.Leave.AllDone())
+emit(GF.Private.PartyBox.Mode() or false)
+local f = GF.Private.PartyBox.Frame()
+emit(f and f.preview and f.preview:GetText() or "")
+-- Inspect PartyBox quest lines to verify clean formatting (not "done" and not blank).
+local hasNotAcc, hasDone = false, false
+if f then
+	for _, region in ipairs({ f:GetRegions() }) do
+		if region.GetText and region:IsShown() then
+			local txt = region:GetText() or ""
+			if txt:find("The Defias Traitor", 1, true) then
+				if txt:find("not accepted", 1, true) then hasNotAcc = true end
+				if txt:find("done", 1, true) then hasDone = true end
+			end
+		end
+	end
+end
+emit(hasNotAcc)
+emit(hasDone)
+emit(GF.Private.Messages.Expand("hello", { 155 }))
+-- Close hello box, verify Leave.Check does not trigger Goodbye before accepting.
+GF.Private.PartyBox.Other()
+GF.Private.Leave.Check()
+-- Now accept the escort quest into the quest log (event objective).
+w.accept(155, { { text = "Escort The Defias Traitor: 0/1", type = "event", required = 1 } }, "The Defias Traitor")
+stub.advance(2)
+emit(GF.Private.Quests.PreAccept(155))
+emit(GF.Private.Quests.Kind(155) or false)
+emit(GF.Private.Quests.State(155))
+emit(GF.Private.Session.Active())
+emit(GF.Private.Leave.AllDone())
+-- Now complete the escort objective: Session stops and Leave offers Goodbye!
+w.progress(155, 1, 1)
+stub.advance(3)
+emit(GF.Private.Session.Active())
+emit(GF.Private.Leave.AllDone())
+emit(GF.Private.PartyBox.Mode() or false)
+`);
+	assert.equal(sessionAfterLogUpdate, true, 'Session does not prune pre-accept escort on QUEST_LOG_UPDATE');
+	assert.match(inviteWhisper, /^Hi! I'm on The Defias Traitor too, I've sent you an invite\.$/);
+	assert.equal(leaveActivePre, true, 'Leave remembers pre-accept escort when group forms');
+	assert.deepEqual(leaveQuestsPre, [155]);
+	assert.equal(leaveAllDonePre, false, 'Leave does not think pre-accept escort is done or abandoned');
+	assert.equal(boxModePre, 'hello', 'PartyBox offers hello when pre-accept escort group forms');
+	assert.match(boxPreviewPre, /The Defias Traitor \(not accepted\)/, 'PartyBox preview formats pre-accept cleanly');
+	assert.equal(boxHasNotAccepted, true, 'PartyBox quest line shows not accepted');
+	assert.equal(boxHasDone, false, 'PartyBox quest line never shows done before accept');
+	assert.equal(helloMsgPre, "Hi all! I'm on The Defias Traitor (not accepted).");
+	assert.equal(preAcceptAfterTake, false, 'PreAccept becomes false once accepted into log');
+	assert.equal(kindAfterTake, 'g', 'in-log escort with event objective keeps kind g');
+	assert.equal(stateAfterTake, 'open');
+	assert.equal(sessionAfterTake, true, 'Session stays active after accepting escort');
+	assert.equal(leaveAllDoneAfterTake, false, 'Leave stays open after accepting escort');
+	assert.equal(sessionAfterComplete, false, 'Session stops once escort completes');
+	assert.equal(leaveAllDoneAfterComplete, true, 'Leave detects escort completion');
+	assert.equal(boxModeAfterComplete, 'goodbye', 'PartyBox offers goodbye once escort completes');
+});

@@ -109,10 +109,11 @@ function Messages.ObjectiveText(o)
 end
 
 -- What is left of quest `id`: its open objectives as "4/12 Defias Pillager
--- slain", joined by ", "; "(done)" once nothing is left; "" when unknown.
+-- slain", joined by ", "; "(not accepted)" for a pre-accept escort; "(done)"
+-- once nothing is left; "" when unknown.
 function Messages.Progress(id)
 	local q = ns.Quests.Log()[id]
-	if not q then return "" end
+	if not q then return ns.Quests.PreAccept(id) and "(not accepted)" or "" end
 	if not ns.Quests.Pending(id) then return "(done)" end
 	local parts = {}
 	for _, o in ipairs(q.objectives or {}) do

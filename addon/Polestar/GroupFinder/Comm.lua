@@ -53,7 +53,8 @@ function Comm.Search(only)
 	if wait > 0 then ns.Debug(L["Wait %d s before searching again."], math.ceil(wait)) return false end
 	local quests
 	if only then
-		quests = (ns.Quests.Has(only) and ns.Quests.Pending(only)) and { { id = only, kind = ns.Quests.Kind(only) or "k" } } or {}
+		quests = ((ns.Quests.Has(only) or ns.Quests.PreAccept(only)) and ns.Quests.Pending(only))
+			and { { id = only, kind = ns.Quests.Kind(only) or "k" } } or {}
 	else
 		quests = ns.Quests.Relevant()
 	end
