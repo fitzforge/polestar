@@ -2277,9 +2277,10 @@ L["Unlocks a teleport to %s from %s. Saves about %d min."] = "Desbloqueia um tel
 L["Left out because you skipped them: %s"] = "Deixadas de fora porque você as pulou: %s"
 L["%s needs %s: its page has a guide to it."] = "%s requer %s: a página dela tem um guia para isso."
 L["After the runs: Hand in their quests from the Dungeons window, where they stay chosen."] = "Depois das incursões: entregue as missões pela janela de Masmorras, onde elas continuam escolhidas."
-L["These are %d quests; your quest log has room for %d."] = "São %d missões; seu Registro de Missões tem espaço para %d."
 L["%s: go inside once"] = "%s: entre uma vez"
 L["Comes back at %s with %s: %s"] = "Volta às %s com %s: %s"
+-- L["Quest log at start: %d/%d, estimated peak %d."] = ""
+-- L["You may need more room at step %d (%s)."] = ""
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "Ainda não concluída: %s"
@@ -7764,6 +7765,7 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Starts the search for your quests."] = "Inicia a busca para as suas missões."
 -- L["No quest to search for: kill, named, loot or group quests in progress."] = "Nenhuma missão para buscar: não há missões de matar, de alvo nomeado, de saque ou de grupo em andamento."
 -- L["No one found yet. Players who search for your quests later show up here."] = "Ninguém encontrado ainda. Jogadores que buscarem suas missões depois aparecerão aqui."
+-- L["These are %d quests; your quest log has room for %d."] = "São %d missões; seu Registro de Missões tem espaço para %d."
 -- L["Offer to buy back quest items"] = "Oferecer recompra de itens de missão"
 -- L["Rewards, buttons and tracker"] = "Recompensas, botões e rastreador"
 -- L["Close offers the guide skips"] = "Fechar ofertas que a guia pula"

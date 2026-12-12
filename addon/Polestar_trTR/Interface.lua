@@ -4017,9 +4017,10 @@ L["Left out because you skipped them: %s"] = "Atladığın için dışarıda bı
 L["%s needs %s: its page has a guide to it."] = "%s, %s gerektirir: sayfasında ona götüren bir rehber var."
 L["After the runs: Hand in their quests from the Dungeons window, where they stay chosen."] = "Zindanlardan sonra: Zindanlar penceresinde seçili kalırlar; görevlerini oradan Görevlerini teslim et ile teslim et."
 L["Dungeons: %s."] = "Zindanlar: %s."
-L["These are %d quests; your quest log has room for %d."] = "Bunlar %d görev; görev günlüğünde %d görevlik yer var."
 L["%s: go inside once"] = "%s: bir kez içeri gir"
 L["Comes back at %s with %s: %s"] = "%s seviyesinde %s ile geri gelir: %s"
+-- L["Quest log at start: %d/%d, estimated peak %d."] = ""
+-- L["You may need more room at step %d (%s)."] = ""
 
 -- Quests/Timed.lua
 L["%d h"] = "%d sa"
@@ -6474,6 +6475,7 @@ L["Every sound Polestar plays, each with its own switch."] = "Polestar'ın çald
 -- L["Starts the search for your quests."] = "Görevlerin için aramayı başlatır."
 -- L["No quest to search for: kill, named, loot or group quests in progress."] = "Aranacak görev yok: devam eden öldürme, isimli yaratık, ganimet veya grup görevi yok."
 -- L["No one found yet. Players who search for your quests later show up here."] = "Henüz kimse bulunamadı. Daha sonra senin görevlerini arayan oyuncular burada görünür."
+-- L["These are %d quests; your quest log has room for %d."] = "Bunlar %d görev; görev günlüğünde %d görevlik yer var."
 -- L["Close offers the guide skips"] = "Rehberin atladığı görev tekliflerini kapat"
 -- L["Step key targets their mobs"] = "Adım tuşu önerilerin yaratıklarını da hedefler"
 -- L["A pause outside a dungeon lasts"] = "Zindan dışındaki duraklatma süresi"

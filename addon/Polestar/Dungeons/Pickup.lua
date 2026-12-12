@@ -3342,6 +3342,36 @@ function Dungeons.PruneOrders(field, kind, keep)
 	end
 end
 
+-- Estimate from the finished route, in display order. Assume each listed
+-- accept succeeds, including optional and item starts. A quest is unseen
+-- (nil), in the log (true) or handed in (false), even across shared chains.
+function Dungeons.PickupLogEstimate(steps)
+	local C = ns.Compat
+	local cap, log = C.GetLogCap(), C.GetLogQuests()
+	local held = {}
+	for _, id in ipairs(log) do held[id] = true end
+	local count, peak, over = #log, #log, nil
+	for i, step in ipairs(steps) do
+		for _, g in ipairs(step.goals) do
+			local id = g.quest
+			if id and g.t == "accept" and held[id] == nil then
+				held[id] = true
+				count = count + 1
+				peak = max(peak, count)
+				if count > cap and not over then over = i end
+			elseif id and g.t == "turnin" then
+				if held[id] then count = count - 1 end
+				held[id] = false
+			end
+		end
+	end
+	local text = format(L["Quest log at start: %d/%d, estimated peak %d."], #log, cap, peak)
+	if over then
+		text = text .. " " .. format(L["You may need more room at step %d (%s)."], over, steps[over].title or L["Quest giver"])
+	end
+	return text
+end
+
 --   Dungeons.PickupsGuide(id) -> def | nil, reason   -- id: "a,b,c" (Dungeons.PickupKeys)
 --       every dungeon's PickupPlan (its takes, carried items to fetch, breadcrumbs and closing quests, and its
 --       OutsideWork), as one plan: a quest two pages list is taken once, and a giver or prerequisite two
@@ -3350,7 +3380,7 @@ end
 --       dungeon to run first). Each dungeon's own lines (the quests in the log already, those that wait for a
 --       level, those left out because the player skipped them, a key or attunement still missing, an item the
 --       run uses) are notes on the last step, named by the dungeon; a missing key's steps stay on its page (its
---       own guide). The first goal says when the quests are more than the log has room for.
+--       own guide). The first goal estimates peak quest log use and the first stop over capacity.
 --       "nothing" when no dungeon has anything to take, fetch or do out in the world.
 function Dungeons.PickupsGuide(id)
 	local keys = Dungeons.PickupKeys(id)
@@ -3422,14 +3452,12 @@ function Dungeons.PickupsGuide(id)
 	local last = steps[#steps]
 	for _, g in ipairs(tail) do last.goals[#last.goals + 1] = g end
 	last.goals[#last.goals + 1] = { t = "note", text = L["After the runs: Hand in their quests from the Dungeons window, where they stay chosen."] }
-	-- The first goal: the prerequisites and their time, as the pick-up guide's, and a log too small for the takes.
+	-- The first goal: the prerequisites and their time, as the pick-up guide's, and the estimated log use.
 	local first = steps[1] and steps[1].goals and steps[1].goals[1]
 	if first then
 		-- The dungeons it is for, by name: its title and tab say only how many.
 		local head = { format(L["Dungeons: %s."], table.concat(names, ", ")) }
-		local C = ns.Compat
-		local room = (C.GetLogCap and C.GetLogCap() or 20) - #(C.GetLogQuests and C.GetLogQuests() or {})
-		if #merged.take > room then head[#head + 1] = format(L["These are %d quests; your quest log has room for %d."], #merged.take, math.max(room, 0)) end
+		head[#head + 1] = Dungeons.PickupLogEstimate(steps)
 		if pre.n > 0 then head[#head + 1] = format(L["Prerequisite quests first, about %s."], Dungeons.PrereqTime(pre.seconds)) end
 		if #head > 0 then
 			local text = table.concat(head, " ")

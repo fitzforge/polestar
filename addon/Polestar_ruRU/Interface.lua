@@ -2342,9 +2342,10 @@ L["Unlocks a teleport to %s from %s. Saves about %d min."] = "Открывает
 L["Left out because you skipped them: %s"] = "Не включены, так как вы их пропустили: %s"
 L["%s needs %s: its page has a guide to it."] = "%s требует %s: на его странице есть гайд."
 L["After the runs: Hand in their quests from the Dungeons window, where they stay chosen."] = "После прохождений: сдайте их задания из окна подземелий, где они остаются выбранными."
-L["These are %d quests; your quest log has room for %d."] = "Это %d заданий; в журнале заданий есть место для %d."
 L["%s: go inside once"] = "%s: зайдите внутрь один раз"
 L["Comes back at %s with %s: %s"] = "Снова доступно в %s с %s: %s"
+-- L["Quest log at start: %d/%d, estimated peak %d."] = ""
+-- L["You may need more room at step %d (%s)."] = ""
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "Еще не выполнено: %s"
@@ -7822,6 +7823,7 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Starts the search for your quests."] = "Начинает поиск по вашим заданиям."
 -- L["No quest to search for: kill, named, loot or group quests in progress."] = "Нет заданий для поиска: нет текущих заданий на убийство, именных, на добычу или групповых."
 -- L["No one found yet. Players who search for your quests later show up here."] = "Пока никого не найдено. Игроки, которые позже будут искать ваши задания, появятся здесь."
+-- L["These are %d quests; your quest log has room for %d."] = "Это %d заданий; в журнале заданий есть место для %d."
 -- L["Offer to buy back quest items"] = "Предлагать выкуп предметов для заданий"
 -- L["Rewards, buttons and tracker"] = "Награды, кнопки и трекер"
 -- L["Close offers the guide skips"] = "Закрывать предложения, которые гайд пропускает"
