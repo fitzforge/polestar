@@ -138,3 +138,32 @@ test("#5976: under classic, the settings window's switches and dropdowns stay th
 	}).emitted[0];
 	assert.equal(out.n, 0, `the game's control art inside the window: ${JSON.stringify(out.art)}`);
 });
+
+// The arrow's Scheme, with no theme of its own, follows the windows' skin as chosen: greyed out under one that brings
+// its own colours, though the settings window around it draws in Polestar's.
+for (const [skin, state] of [['forever', 'disabled'], ['polestar', 'enabled']]) {
+	test(`#5976: under ${skin}, the arrow's Scheme is ${state} in the settings window`, () => {
+		const out = runAddon({
+			stubs: ['stub_world.lua', 'stub_ui.lua'],
+			saved: { Polestar: 'PolestarDB = { settings = {}, optionsLayout = "grouped" }' },
+			addons: [{ name: 'Polestar', files: ALL }],
+			script: `Polestar.UI.LoadOptions()
+				uistub.install()
+				stub.login()
+				local O, W = Polestar.UI.Options, Polestar.Widgets
+				Polestar.Set("ui.skin", "${skin}")
+				Polestar.UI.ShowOptions()
+				O.Select("arrow", Polestar.L["Dedicated theme"])
+				stub.advance(0.5)
+				local res = {}
+				local function walk(f, n)
+					if n > 40 then return end
+					if rawget(f, "psPath") == "nav.arrowScheme" then res[#res + 1] = W.Enabled(f) and "enabled" or "disabled" end
+					for _, c in ipairs({ f:GetChildren() }) do walk(c, n + 1) end
+				end
+				walk(O.frame, 0)
+				emit({ states = table.concat(res, ",") })`,
+		}).emitted[0];
+		assert.equal(out.states, state);
+	});
+}
