@@ -23,7 +23,19 @@ local queue = {}
 -- scheduled: the GetTime() the next pump was armed at (Path.after), false while none is; pumped: a pump ran since the
 -- last Path.Busy().
 local scheduled, pumped = false, false
-local pump, combatWait
+local pump, combatWait, taxiWait, schedule
+local lastAt, lastSpent, prevSpent, lastDelta
+
+local function onTaxi()
+	if not UnitOnTaxi then
+		return false
+	end
+	local v = UnitOnTaxi("player")
+	if issecretvalue and issecretvalue(v) then
+		return false
+	end
+	return v and true or false
+end
 
 local function notify(job, callback, points, cost)
 	if callback then
@@ -57,9 +69,50 @@ local function newArm()
 end
 newArm()
 
-local function schedule()
+local watch
+local function waitForTaxi()
+	lastAt = nil
+	if watch then
+		watch:Hide()
+	end
+	if not CreateFrame then
+		return
+	end
+	if not taxiWait then
+		taxiWait = CreateFrame("Frame")
+		taxiWait:SetScript("OnEvent", function(self)
+			self:UnregisterEvent("PLAYER_CONTROL_GAINED")
+			if #queue == 0 then
+				return
+			end
+			if onTaxi() then
+				if C_Timer and C_Timer.After then
+					C_Timer.After(0.2, function()
+						if #queue > 0 then
+							schedule()
+						end
+					end)
+				else
+					self:RegisterEvent("PLAYER_CONTROL_GAINED")
+				end
+				return
+			end
+			schedule()
+		end)
+	end
+	taxiWait:RegisterEvent("PLAYER_CONTROL_GAINED")
+end
+
+schedule = function()
 	if #queue == 0 then
 		return
+	end
+	if onTaxi() then
+		waitForTaxi()
+		return
+	end
+	if watch then
+		watch:Show()
 	end
 	local t = GetTime and GetTime() or 0
 	if scheduled then
@@ -77,7 +130,6 @@ local function schedule()
 end
 
 -- The watch: while searches are queued, a look each frame for a lost pump when nothing else asks. Hidden at rest.
-local watch
 if CreateFrame then
 	watch = CreateFrame("Frame")
 	watch:Hide()
@@ -212,7 +264,7 @@ Path.lockGrow = 1.25
 Path.lockHold = 2
 Path.roomSeconds = 30
 -- The previous pump's clock() (nil: no pump last frame), the ms it and the one before spent, the frame before it.
-local lastAt, lastSpent, prevSpent, lastDelta
+-- (Declared at file top so waitForTaxi shares the same upvalue.)
 local adaptedFrameMs = DEFAULT_FRAME_MS
 local lockSlice, lockHeld = nil, 0 -- the slice while frames are held to the period (nil: not held); GetTime() it holds to
 local probeAt = 0 -- GetTime() before which no slice is doubled to ask whether frames are held to the period
@@ -386,7 +438,8 @@ end
 -- The job a pump took off the queue and has neither put back nor answered yet.
 local inHand
 
--- A pump's work: true while it waits out combat (PLAYER_REGEN_ENABLED schedules the next).
+-- A pump's work: true while it waits out combat (PLAYER_REGEN_ENABLED schedules the next)
+-- or a flight path (PLAYER_CONTROL_GAINED schedules the next).
 local function slices()
 	if InCombatLockdown and InCombatLockdown() then
 		if not combatWait then
@@ -398,6 +451,10 @@ local function slices()
 		end
 		combatWait:RegisterEvent("PLAYER_REGEN_ENABLED")
 		lastAt = nil
+		return true
+	end
+	if onTaxi() then
+		waitForTaxi()
 		return true
 	end
 	local now = clock()
@@ -541,6 +598,13 @@ function Path.Busy()
 	local busy = pumped or #queue > 0
 	pumped = false
 	return busy
+end
+
+-- Resume queued jobs if a taxi pause ended outside PLAYER_CONTROL_GAINED.
+function Path.Wake()
+	if #queue > 0 and not scheduled and not onTaxi() then
+		schedule()
+	end
 end
 
 -- Next-frame scheduling; tests replace it. On a frame of Polestar_Nav's own, made as it loads, not C_Timer.After: the

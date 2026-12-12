@@ -161,10 +161,14 @@ local function readMemory()
 	local t0 = profileStop()
 	UpdateAddOnMemoryUsage()
 	for name, a in pairs(session.addons) do
-		local kb = floor(GetAddOnMemoryUsage(name) or 0)
-		a.kb0 = a.kb0 or kb
-		a.kb = kb
-		if not a.kbMax or kb > a.kbMax then a.kbMax = kb end
+		-- The client raises an error for secure addons. Leave their memory unknown and keep sampling the rest.
+		local ok, kb = pcall(GetAddOnMemoryUsage, name)
+		if ok and type(kb) == "number" then
+			kb = floor(kb)
+			a.kb0 = a.kb0 or kb
+			a.kb = kb
+			if not a.kbMax or kb > a.kbMax then a.kbMax = kb end
+		end
 	end
 	mark("memory", round(profileStop() - t0, 0.1))
 end

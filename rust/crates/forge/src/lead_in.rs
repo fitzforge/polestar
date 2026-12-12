@@ -156,9 +156,10 @@ fn header_value<'a>(header: &[&'a str], key: &str) -> Option<&'a str> {
 	header.iter().find_map(|l| l.strip_prefix(key).and_then(|r| r.strip_prefix(' '))).map(str::trim)
 }
 
-fn levels(header: &[&str]) -> Option<(u32, u32)> {
-	let (a, b) = header_value(header, "levels")?.split_once('-')?;
-	Some((a.trim().parse().ok()?, b.trim().parse().ok()?))
+/// The levels `side` (`alliance`, `horde`) reads in a header: its own line's in a guide both factions
+/// play, else the plain line's.
+fn levels(header: &[&str], side: Option<&str>) -> Option<(u32, u32)> {
+	forge_writer::apply::levels_line_of(header, side).and_then(|i| forge_writer::apply::levels_range(header[i]))
 }
 
 /// A label for a step titled `title` (`The Crossroads` -> `crossroads`), not one of `taken`.
@@ -198,8 +199,8 @@ fn label_for(title: &str, taken: &[String]) -> String {
 /// - the header's `levels` span the lead-ins' too; the lead-ins' headers and the comments above
 ///   their first steps go (their `next` was this guide).
 ///
-/// None when the shared guide has no step.
-pub fn merge_lead_ins(shared: &str, leads: &[(Vec<String>, String)]) -> Option<String> {
+/// `side` is the lead-ins' faction (`alliance`, `horde`). None when the shared guide has no step.
+pub fn merge_lead_ins(shared: &str, leads: &[(Vec<String>, String)], side: Option<&str>) -> Option<String> {
 	let lines: Vec<&str> = shared.split('\n').collect();
 	let first = lines.iter().position(|l| is_step(l))?;
 	let first_end = (first + 1..lines.len()).find(|&k| !(lines[k].starts_with([' ', '\t']) && !lines[k].trim().is_empty())).unwrap_or(lines.len());
@@ -211,11 +212,14 @@ pub fn merge_lead_ins(shared: &str, leads: &[(Vec<String>, String)]) -> Option<S
 	let label = own_label.clone().unwrap_or_else(|| label_for(lines[first].strip_prefix("step").unwrap_or(""), &taken));
 	let mut merged: Vec<Merged> = Vec::new();
 	let mut all_races: Vec<String> = Vec::new();
-	let mut lv = levels(&lines[..first]);
+	// (The lead-ins are one faction's races': the shared guide's `levels` line that faction reads is
+	// the one that spans theirs; a line of the other faction's stays.)
+	let levels_at = forge_writer::apply::levels_line_of(&lines[..first], side);
+	let mut lv = levels(&lines[..first], side);
 	for (races, text) in leads {
 		all_races.extend(races.iter().cloned());
 		let (head, steps) = parse(text);
-		if let Some((a, b)) = levels(&head) {
+		if let Some((a, b)) = levels(&head, side) {
 			lv = Some(lv.map_or((a, b), |(x, y)| (x.min(a), y.max(b))));
 		}
 		if merged.is_empty() {
@@ -238,9 +242,9 @@ pub fn merge_lead_ins(shared: &str, leads: &[(Vec<String>, String)]) -> Option<S
 		merged = out;
 	}
 	let mut out: Vec<String> = Vec::with_capacity(lines.len() + merged.len() * 8);
-	for &l in &lines[..first] {
+	for (k, &l) in lines[..first].iter().enumerate() {
 		out.push(match lv {
-			Some((a, b)) if l.starts_with("levels ") => format!("levels {a}-{b}"),
+			Some((a, b)) if Some(k) == levels_at => forge_writer::apply::levels_text(a, b, l),
 			_ => l.to_string(),
 		});
 	}
@@ -283,6 +287,31 @@ mod tests {
 
 	fn s(xs: &[&str]) -> Vec<String> {
 		xs.iter().map(|x| x.to_string()).collect()
+	}
+
+	#[test]
+	fn merged_lead_ins_span_the_levels_line_their_faction_reads() {
+		let lead = "guide forever/horde/orc/02-lead\ntitle Lead\nrace Orc\nlevels 10-12\nzone Z\nnext forever/horde/02-shared\n\nstep Start\n  accept 2\n";
+		let leads = [(s(&["Orc"]), lead.to_string())];
+		// (A plain line spans the lead-ins' levels.)
+		let plain = "guide forever/horde/02-shared\ntitle Shared\nfaction Horde\nlevels 12-17\nzone Z\n\nstep Hub\n  accept 1\n";
+		assert!(merge_lead_ins(plain, &leads, Some("horde")).unwrap().contains("\nfaction Horde\nlevels 10-17\nzone Z\n"));
+		// (A line per faction: the lead-ins' faction's line spans them, the other one stays. Both were
+		// written `levels 10-12`, a duplicate header key.)
+		let both = "guide forever/horde/02-shared\ntitle Shared\nlevels 14-16 Alliance\nlevels 12-17 Horde\nzone Z\n\nstep Hub\n  accept 1\n";
+		assert!(merge_lead_ins(both, &leads, Some("horde")).unwrap().contains("\nlevels 14-16 Alliance\nlevels 10-17 Horde\nzone Z\n"));
+		// (A race both factions have: the faction is the publish's, and the plain line is the other one's.)
+		let sky = [(s(&["Skyborne"]), lead.replace("race Orc", "race Skyborne"))];
+		let mixed = "guide forever/horde/02-shared\ntitle Shared\nlevels 14-16\nlevels 18-20 Horde\nzone Z\n\nstep Hub\n  accept 1\n";
+		assert!(merge_lead_ins(mixed, &sky, Some("horde")).unwrap().contains("\nlevels 14-16\nlevels 10-20 Horde\nzone Z\n"));
+	}
+
+	#[test]
+	fn merged_lead_ins_count_a_commented_plain_range() {
+		let shared = "guide g\ntitle Shared\nlevels 12-17\nzone Z\n\nstep Hub\n  accept 1\n";
+		let lead = "guide l\ntitle Lead\nrace Orc\nlevels 10-12 # arrival\nzone Z\n\nstep Start\n  accept 2\n";
+		let leads = [(s(&["Orc"]), lead.to_string())];
+		assert!(merge_lead_ins(shared, &leads, Some("horde")).unwrap().contains("\nlevels 10-17\n"));
 	}
 
 	#[test]

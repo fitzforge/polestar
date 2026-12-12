@@ -637,6 +637,8 @@ impl GameItem {
 
 #[derive(Clone, Debug, Default, Deserialize)]
 pub struct Zone {
+	#[serde(default)]
+	pub name: String,
 	#[serde(default, rename = "areaId", deserialize_with = "lenient_num")]
 	pub area_id: Option<f64>,
 }

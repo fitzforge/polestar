@@ -339,8 +339,14 @@ local function registerScheme(id, spec)
 	for _, k in ipairs(Theme.SCHEME_ORDER) do if k == id then listed = true end end
 	if not listed then Theme.SCHEME_ORDER[#Theme.SCHEME_ORDER + 1] = id end
 	if note then report("scheme", id, spec, note) end
-	-- A saved choice waiting for this scheme shows now.
-	if get("ui.scheme") == id or (SKINS[Theme.SkinId()] or {}).scheme == id then Theme.Refresh() end
+	-- A saved choice waiting for this scheme shows now (coalesced if inside a batch).
+	if get("ui.scheme") == id or (SKINS[Theme.SkinId()] or {}).scheme == id then
+		if Theme.IsBatching and Theme.IsBatching() then
+			if I.markRefresh then I.markRefresh() end
+		else
+			Theme.Refresh()
+		end
+	end
 	return true, note
 end
 
@@ -619,8 +625,14 @@ local function registerSkin(id, spec)
 	for _, k in ipairs(Theme.SKIN_ORDER) do if k == id then listed = true end end
 	if not listed then Theme.SKIN_ORDER[#Theme.SKIN_ORDER + 1] = id end
 	if note then report("skin", id, spec, note) end
-	-- A saved choice waiting for this skin (its addon loaded late) shows now.
-	if get("ui.skin") == id then Theme.Refresh() end
+	-- A saved choice waiting for this skin (its addon loaded late) shows now (coalesced if inside a batch).
+	if get("ui.skin") == id then
+		if Theme.IsBatching and Theme.IsBatching() then
+			if I.markRefresh then I.markRefresh() end
+		else
+			Theme.Refresh()
+		end
+	end
 	return true, note
 end
 

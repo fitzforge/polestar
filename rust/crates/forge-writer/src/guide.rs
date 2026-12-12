@@ -28,6 +28,34 @@ pub fn is_goal(text: &str) -> bool {
 	head(text).is_some_and(|h| GOAL_WORDS.contains(&h))
 }
 
+pub fn has_keyword(line: &str, keyword: &str) -> bool {
+	forge_guide::lexer::lex_line(line).tokens.first().is_some_and(|t| !t.quoted && t.text.eq_ignore_ascii_case(keyword))
+}
+
+/// Whether the goal takes a loop's points (search work first, then roaming NPCs).
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum LoopGoal {
+	Npc,
+	Search,
+}
+
+pub fn loop_goal(line: &str) -> Option<(LoopGoal, bool)> {
+	let verb = head(line)?.to_ascii_lowercase();
+	let kind = match verb.as_str() {
+		"kill" | "collect" | "interact" | "skill" | "use" => LoopGoal::Search,
+		"accept" | "turnin" | "talk" => LoopGoal::Npc,
+		_ => return None,
+	};
+	let text = format!("guide forge/loop\nstep Search\n{line}");
+	let guide = forge_guide::parse::parse_guide(&text, "", &mut Default::default());
+	let goal = guide.get("steps").at(0).get("goals").at(0);
+	if goal.is_nullish() || (verb == "use" && goal.get("oi").is_undef()) {
+		return None;
+	}
+	let pinned = ["explicitCoords", "nearest", "anywhere"].iter().any(|key| goal.get(key).truthy());
+	Some((kind, !pinned))
+}
+
 pub fn kind_of(text: &str) -> Kind {
 	match head(text) {
 		Some(h) if GOAL_WORDS.contains(&h) => Kind::Goal,

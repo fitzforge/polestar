@@ -280,7 +280,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		ns.OnLogin(function()
 			if ns.GamepadUI() or not (Menu and Menu.ModifyMenu) then return end
 			Menu.ModifyMenu("MENU_QUEST_MAP_LOG_TITLE", function(owner, root)
-				local q = owner and owner.questID
+				-- Blizzard's divider initializer touches protected Smart Navigation.
+				if ns.Compat.InCombat() or ns.GamepadUI()
+					or (InputUtil and InputUtil.IsGamepadUIEnabled and InputUtil.IsGamepadUIEnabled()) then return end
+				local q = owner and ns.Compat.Readable(owner.questID)
 				local E = Engine()
 				if ns.Hidden() or type(q) ~= "number" or not (E and E.PinQuest) then return end
 				local pinned = E.IsPinned(q)
@@ -318,8 +321,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		W.ShowMenu(button, items)
 	end
 
-	-- The vendor's page: the nearest vendor, or one that sells food and drink,
-	-- arrows, bullets, bows and guns (Nearby.VendorPage). Back returns to the
+	-- A service's page (Nearby.Page): the vendor's (the nearest vendor, or one
+	-- that sells food and drink, arrows, bullets, bows and guns), the auction
+	-- house's (any, the character's side's, the goblins'). Back returns to the
 	-- services.
 	local function openPage(button, entry)
 		local Nearby = ns.Nav.nearby

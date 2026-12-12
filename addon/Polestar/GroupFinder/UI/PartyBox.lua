@@ -49,8 +49,13 @@ local function questLines()
 	local log = ns.Quests.Log()
 	for i, id in ipairs(ns.Leave.Quests()) do
 		if i > MAX_QUESTS then break end
-		local pct = ns.Quests.Progress(id)
-		local state = pct and (pct >= 100 and L["done"] or (pct .. "%")) or ""
+		local state
+		if ns.Quests.PreAccept(id) then
+			state = L["not accepted"]
+		else
+			local pct = ns.Quests.Progress(id)
+			state = pct and (pct >= 100 and L["done"] or (pct .. "%")) or ""
+		end
 		out[#out + 1] = "|cffffd100" .. ns.Quests.Title(id) .. "|r  " .. W.Dim() .. state .. "|r"
 		local n = 0
 		for _, o in ipairs(log[id] and log[id].objectives or {}) do
