@@ -21,6 +21,7 @@ const MULGORE: u32 = 1412;
 const TIRISFAL: u32 = 1420;
 const ZEPHRAS: u32 = 2521;
 const BARRENS: u32 = 1413;
+const STRANGLETHORN: u32 = 1434;
 
 /// [classFile, name, uiMapID]
 pub const CURATED: &[(&str, &str, u32)] = &[
@@ -258,6 +259,8 @@ pub const CURATED: &[(&str, &str, u32)] = &[
 	("DRUID", "Naeluna Swiftmend", ZEPHRAS),
 	// Trainers with no <… Trainer> tag, seen training in the game.
 	("WARLOCK", "Strahad Farsan", BARRENS),
+	// Out-of-capital trainers.
+	("HUNTER", "Kragg", STRANGLETHORN),
 ];
 
 fn name_key(s: &V) -> String {

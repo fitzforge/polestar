@@ -87,10 +87,14 @@ fn run(saved: Option<&str>, pre: &str, script: &str) -> Value {
 }
 
 fn run_files(saved: Option<&str>, pre: &str, script: &str, files: &[&str]) -> Value {
+	run_addons(saved, pre, script, vec![Addon::files("Polestar", files)])
+}
+
+fn run_addons(saved: Option<&str>, pre: &str, script: &str, addons: Vec<Addon>) -> Value {
 	emitted(&RunAddon {
 		stubs: vec!["stub_world.lua"],
 		before: WORLD.into(),
-		addons: vec![Addon::files("Polestar", files)],
+		addons,
 		saved: saved.map(|s| ("Polestar".to_string(), s.to_string())).into_iter().collect(),
 		script: [TEST_PACK, TEST_SOURCE, GUIDES, EVENTS, pre, "stub.login()", script].join("\n"),
 		..Default::default()
@@ -675,7 +679,7 @@ fn on_a_flight_the_banner_s_trainer_is_priced_once_and_picked_for_the_landing_zo
 // was routed to Ormak Grimshot in Orgrimmar because Kragg (1404) was missing from RegisterClassTrainers.
 #[test]
 fn horde_hunter_in_stranglethorn_vale_routes_to_kragg_not_orgrimmar_6115() {
-	let out = run(
+	let out = run_addons(
 		None,
 		r#"local w = stub.world
 		w.addMap(1434, { name = "Stranglethorn Vale", c = 0, left = 2220.833, right = -4160.417, top = -11168.75, bottom = -15422.916 })
@@ -690,6 +694,7 @@ fn horde_hunter_in_stranglethorn_vale_routes_to_kragg_not_orgrimmar_6115() {
 			nearby = place and place.id or false,
 			nearbyName = place and place.name or false,
 		})"#,
+		vec![Addon::name("Polestar")],
 	);
 	assert_eq!(out["trainer"], 1404, "{out}");
 	assert_eq!(out["trainerName"], "Kragg", "{out}");
