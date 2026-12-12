@@ -239,7 +239,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		ns.OnLogin(function()
 			if ns.GamepadUI() or not (Menu and Menu.ModifyMenu) then return end
 			Menu.ModifyMenu("MENU_QUEST_MAP_LOG_TITLE", function(owner, root)
-				local q = owner and owner.questID
+				-- Blizzard's divider initializer touches protected Smart Navigation.
+				if ns.Compat.InCombat() or ns.GamepadUI()
+					or (InputUtil and InputUtil.IsGamepadUIEnabled and InputUtil.IsGamepadUIEnabled()) then return end
+				local q = owner and ns.Compat.Readable(owner.questID)
 				local E = Engine()
 				if ns.Hidden() or type(q) ~= "number" or not (E and E.PinQuest) then return end
 				local pinned = E.IsPinned(q)
