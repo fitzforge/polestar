@@ -50,7 +50,6 @@ w.race, w.raceName, w.raceID, w.faction = "Troll", "Troll", 8, "Horde""#,
 		saved: o.saved.map(|s| ("Polestar".to_string(), s)).into_iter().collect(),
 		login: true,
 		script: ["G = Polestar.Gear\nPolestar.ItemDB.Register({ schema = 1, build = \"test\" }, ", ITEMS, ")\n", script].concat(),
-		..Default::default()
 	})
 }
 
