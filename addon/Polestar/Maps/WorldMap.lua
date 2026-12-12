@@ -375,7 +375,31 @@ end
 -- The view
 ---------------------------------------------------------------------------
 
+-- Show a guide location without taking over the arrow or the quest log.
+local GUIDE_POINT = "maps.guidePoint"
+function Maps.GuidePointMenuItem(place, label)
+	local C, P = ns.Compat, ns.Pins
+	if not (type(place) == "table" and type(place.map) == "number" and place.map > 0
+		and type(place.x) == "number" and place.x >= 0 and place.x <= 100
+		and type(place.y) == "number" and place.y >= 0 and place.y <= 100
+		and P and C.CanOpenWorldMap()) then return nil end
+	return { text = L["Show on map"], icon = "icon-goto", onClick = function()
+		if C.InCombat() then
+			ns.Print(L["The map can't open in combat: press Show on map again when it ends."])
+			return
+		end
+		if not ns.Compat.OpenWorldMap(place.map) then return end
+		local r, g, b = ns.Theme.Accent()
+		P.SetLayer(GUIDE_POINT, { {
+			map = place.map, x = place.x, y = place.y, f = place.f,
+			icon = "map:pin", size = 17, color = { r, g, b, 1 },
+			state = "focus", glow = true, pulse = true, priority = 80, tooltip = label,
+		} }, { world = true, minimap = false })
+	end }
+end
+
 local function onView(view, what)
+	if what == "hide" and view.map == WorldMapFrame and ns.Pins then ns.Pins.ClearLayer(GUIDE_POINT) end
 	local rec = recs[view.map]
 	if not rec then return end
 	if what == "show" or what == "map" then
