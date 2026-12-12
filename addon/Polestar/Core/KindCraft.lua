@@ -997,6 +997,7 @@ M.get = function(view, kind)
 				local p = type(gv.progress) == "table" and gv.progress or nil
 				e.need = p and p.max or a.needOf(goal)
 				e.have = min(p and p.cur or bags(goal.item), e.need)
+				e.taken = gv.status ~= "done" and a.takenFrom and a.takenFrom(goal) or nil
 			end
 			local w
 			-- A gather way that needs a gathering profession the character lacks (and the guide does not train:
@@ -1046,6 +1047,12 @@ M.get = function(view, kind)
 		e.need = e.need or 0
 		e.have = e.have or 0
 		e.done = e.status == "done"
+		if e.taken and not e.done then
+			local t = e.taken
+			local npc = t.npc and ((ns.Names and ns.Names.Npc and ns.Names.Npc(t.npc)) or t.name) or nil
+			e.ways = { { way = t.where, npc = npc, map = t.map, goalIndex = e.goalIndex, current = true } }
+		end
+		e.taken = nil
 	end
 	return { items = list, covers = covers, bagShort = bagShortage(list) }
 end
