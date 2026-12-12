@@ -226,17 +226,36 @@ ns.UI.GuideFrame.Part(function(GF)
 
 	-- The underline style's strip (guideWindow.tabStyle "underline"); the
 	-- other styles draw in UI/TabStyles (GF.RenderTabStyle).
+	-- Keep the active tab in a contiguous slice. The buttons carry the real
+	-- tab index so their clicks, menus and close buttons also work in overflow.
+	function GF.TabSlice(total, active, slots, overflowSlots)
+		local capacity = max(1, slots)
+		local overflow = total > capacity
+		local count = min(total, overflow and max(1, overflowSlots) or capacity)
+		local first = max(1, (active or 1) - count + 1)
+		return first, count, overflow
+	end
+
+	function GF.ShowTabOverflow(button)
+		if W.MenuShown(button) then return W.HideMenu() end
+		W.ShowMenu(button, GF.TabListItems(), { current = true })
+	end
+
 	function GF.RenderTabs()
 		if not F then return end
 		local tabs, active = tabsOf(Engine())
-		local n = tabs and #tabs or 0
-		strip.psCount = n
+		local total = tabs and #tabs or 0
+		strip.psCount = total
 		-- The room left of New tab (strip.Add): after the last tab, or the
 		-- slim strip's right end.
 		local thin = slim()
 		local tabH = GF.StripH()
 		local addW = thin and tabH or 24
 		local avail = F:GetWidth() - 2 - addW - (thin and 4 or 6)
+		local overflowW = addW + 2
+		-- Leave room for the active tab's title and the other tabs' glyphs.
+		local first, n, overflow = GF.TabSlice(total, active, floor(avail / 60), floor((avail - overflowW) / 60))
+		if overflow then avail = avail - overflowW end
 		-- The active tab gets the room to read its title; the rest share the remainder.
 		local share = n > 0 and floor(avail / n) or 0
 		local activeW, otherW = share, share
@@ -246,9 +265,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		activeW, otherW = min(TAB_MAX_W, activeW), min(TAB_MAX_W, otherW)
 		local x = 1
-		for i = 1, n do
+		for slot = 1, n do
+			local i = first + slot - 1
 			local t = tabs[i]
-			local b = tabButton(i)
+			local b = tabButton(slot)
 			b.psIndex = i
 			b.psActive = i == active
 			GF.TabFacts(b, t)
@@ -286,11 +306,22 @@ ns.UI.GuideFrame.Part(function(GF)
 		if thin then
 			strip.Add:SetPoint("RIGHT", strip, "BOTTOMRIGHT", -3, tabH / 2)
 		else
-			strip.Add:SetPoint("LEFT", strip, "BOTTOMLEFT", x + 2, tabH / 2)
+			strip.Add:SetPoint("LEFT", strip, "BOTTOMLEFT", x + 2 + (overflow and overflowW or 0), tabH / 2)
 		end
-		local full = n >= 6
-		W.SetIconState(strip.Add, false, not full)
-		strip.Add.psTip = full and L["Six tabs is the limit"] or L["Open a guide in a new tab"]
+		local more = rawget(strip, "Overflow")
+		if overflow then
+			if not more then
+				more = W.IconButton(strip, "chevron-down", addW, L["Open tabs"], GF.ShowTabOverflow, 12)
+				more.psOnEnter = iconTipAbove
+				strip.Overflow = more
+			end
+			more:SetSize(addW, addW)
+			more:ClearAllPoints()
+			more:SetPoint("RIGHT", strip.Add, "LEFT", -2, 0)
+			more:Show()
+		elseif more then
+			more:Hide()
+		end
 	end
 
 	-- The open tabs as menu entries: each guide with its levels, the one in
@@ -308,11 +339,10 @@ ns.UI.GuideFrame.Part(function(GF)
 				onClick = function() if E.SelectTab and i ~= active then E.SelectTab(i) end end }
 		end
 		items[#items + 1] = { separator = true }
-		local n = tabs and #tabs or 0
 		if active and tabs and tabs[active] then
 			items[#items + 1] = { text = L["Close tab"], icon = "close", disabled = not E.CloseTab, onClick = function() E.CloseTab(active) end }
 		end
-		items[#items + 1] = { text = L["Open in new tab"], icon = "plus", disabled = not (E and E.OpenTab) or n >= (E.MAX_TABS or 6),
+		items[#items + 1] = { text = L["Open in new tab"], icon = "plus", disabled = not (E and E.OpenTab),
 			onClick = function() UI.ShowPicker({ newTab = true }) end }
 		local reopen = GF.ReopenItem and GF.ReopenItem()
 		if reopen then items[#items + 1] = reopen end

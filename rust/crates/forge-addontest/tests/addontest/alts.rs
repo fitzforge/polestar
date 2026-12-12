@@ -79,6 +79,21 @@ emit(PolestarDB.alts.chars["Testchar-Test Realm"])"#,
 }
 
 #[test]
+fn the_snapshot_includes_the_selected_tab_past_six() {
+	let out = run(r#"
+local tabs = {}
+for i = 1, 7 do
+	tabs[i] = { guideId = "test/" .. i, stepIndex = i, stepCount = 10 }
+end
+Polestar.Engine.GetTabs = function() return tabs, 7 end
+stub.advance(6)
+local c = PolestarDB.alts.chars["Testchar-Test Realm"]
+emit({ count = #c.tabs, selected = c.tabs[c.active] })"#);
+	assert_eq!(out["count"], 7);
+	assert_eq!(out["selected"], json!({ "id": "test/7", "step": 7, "count": 10 }));
+}
+
+#[test]
 fn frequent_events_coalesce_into_one_write_after_the_delay_asking_to_leave_writes_at_once() {
 	let out = run(r#"
 IsResting = function() return false end

@@ -4,14 +4,13 @@
 -- title into a menu of the open guides; "edge" stands small icon tabs on the
 -- window's top edge; "strip" runs an icon column down the window's left
 -- edge. Every style keeps a tab's clicks, tooltip and menu (GF.TabClick,
--- GF.TabTip, GF.TabMenu) and the limit of six tabs. A part of the window
+-- GF.TabTip, GF.TabMenu). A part of the window
 -- (GF.Part): it joins the live window and every copy.
 
 local ns = Polestar
 ns.UI.GuideFrame.Part(function(GF)
 	local UI, Theme, W, Anim, L, floor, max, min = ns.UI, ns.Theme, ns.Widgets, ns.Anim, ns.L, math.floor, math.max, math.min
 	local Engine, T = GF.Engine, GF.Text
-	local MAX_TABS = 6
 
 	-- Sizes: an edge tab, its lit height and the row it stands in; a side
 	-- strip's column, its buttons and their gap.
@@ -26,8 +25,6 @@ ns.UI.GuideFrame.Part(function(GF)
 		own = GF.TabStyleFrames()
 	end)
 
-	local function full(n) return n >= MAX_TABS end
-	local function addTip(n) return full(n) and L["Six tabs is the limit"] or L["Open a guide in a new tab"] end
 	local function openPicker() UI.ShowPicker({ newTab = true }) end
 
 	-- A 1px edge on the sides of `f` that `sides` names ("TOP", "LEFT",
@@ -86,7 +83,7 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 
 	-- An icon tab (edge, strip): its ground, the lit ground of the active
-	-- one, the accent mark, the glyph. kind: "tab" or "add".
+	-- one, the accent mark, the glyph. kind: "tab", "add" or "overflow".
 	local function iconTab(parent, kind, style)
 		local b = CreateFrame("Button", nil, parent)
 		b.psStyle = style
@@ -130,10 +127,12 @@ ns.UI.GuideFrame.Part(function(GF)
 			-- Its parts for a skin's hooks.guideTab, with the style they are drawn in.
 			b.psParts = { selected = b.Selected, bar = b.Bar, icon = b.Icon, style = style }
 		else
-			b.Icon:SetTexture(Theme.Media("plus"))
+			local overflow = kind == "overflow"
+			b.psTip = overflow and L["Open tabs"] or L["Open a guide in a new tab"]
+			b.Icon:SetTexture(Theme.Media(overflow and "chevron-down" or "plus"))
 			b:SetScript("OnClick", ns.Hook("click TabStyles b", function(self, button)
 				if button ~= "LeftButton" or not self:IsEnabled() then return end
-				openPicker()
+				if overflow then GF.ShowTabOverflow(self) else openPicker() end
 			end))
 			b:SetScript("OnEnter", function(self)
 				if self:IsEnabled() then W.Color(self.Icon, "text") end
@@ -155,7 +154,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local tabs, active = GF.TabsOf(E)
 		if not tabs then return end
 		local n = #tabs
-		local items = { { heading = true, text = L["Open guides"], right = string.format(L["%d of %d"], n, MAX_TABS) } }
+		local items = { { heading = true, text = L["Open guides"], right = tostring(n) } }
 		local probe = {}
 		for i, t in ipairs(tabs) do
 			GF.TabFacts(probe, t)
@@ -173,8 +172,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			}
 		end
 		items[#items + 1] = { separator = true }
-		items[#items + 1] = { text = L["Open a guide in a new tab"], icon = "plus", disabled = full(n),
-			tip = full(n) and L["Six tabs is the limit"] or nil, onClick = openPicker }
+		items[#items + 1] = { text = L["Open a guide in a new tab"], icon = "plus", onClick = openPicker }
 		local reopen = GF.ReopenItem()
 		if reopen then
 			if reopen.tip and #reopen.tip <= 28 then reopen.sub, reopen.tip = reopen.tip, nil end
@@ -233,8 +231,11 @@ ns.UI.GuideFrame.Part(function(GF)
 		e:SetHeight(EDGE_ROW)
 		e.tabs = {}
 		e.Add = iconTab(e, "add", "edge")
-		e.Add.Ground:Hide()
-		for _, t in ipairs(e.Add.Edges) do W.Color(t, "border", 0.6) end
+		e.Overflow = iconTab(e, "overflow", "edge")
+		for _, b in ipairs({ e.Add, e.Overflow }) do
+			b.Ground:Hide()
+			for _, t in ipairs(b.Edges) do W.Color(t, "border", 0.6) end
+		end
 		e:Hide()
 		return GF.AdoptTabFrame("edge", e)
 	end
@@ -247,7 +248,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		windowPaint(s, function() return 4 end)
 		s.tabs = {}
 		s.Add = iconTab(s, "add", "strip")
+		s.Overflow = iconTab(s, "overflow", "strip")
 		s.Add.Ground:Hide()
+		s.Overflow.Ground:Hide()
 		s:Hide()
 		return GF.AdoptTabFrame("side", s)
 	end
@@ -449,13 +452,16 @@ ns.UI.GuideFrame.Part(function(GF)
 		local foot = bottom and "TOP" or "BOTTOM"
 		local cap = bottom and "BOTTOM" or "TOP"
 		local x = 0
-		local n = #tabs
+		local slots = floor((F:GetWidth() - 2 * EDGE_IN + EDGE_GAP) / (EDGE_W + EDGE_GAP)) - 1
+		local first, n, overflow = GF.TabSlice(#tabs, active, slots, slots - 1)
+		local on
 		local lift = outside(bottom) * (bottom and -1 or 1)
-		for i = 1, n do
-			local b = e.tabs[i]
+		for slot = 1, n do
+			local i = first + slot - 1
+			local b = e.tabs[slot]
 			if not b then
 				b = iconTab(e, "tab", "edge")
-				e.tabs[i] = b
+				e.tabs[slot] = b
 			end
 			b.psMenuAt = bottom and { point = "TOPLEFT", relPoint = "BOTTOMLEFT", x = 0, y = -2 }
 				or { point = "BOTTOMLEFT", relPoint = "TOPLEFT", x = 0, y = 2 }
@@ -469,30 +475,37 @@ ns.UI.GuideFrame.Part(function(GF)
 			b.Bar:SetPoint(cap .. "LEFT", b, cap .. "LEFT", 0, 0)
 			b.Bar:SetPoint(cap .. "RIGHT", b, cap .. "RIGHT", 0, 0)
 			b:SetFrameLevel(e:GetFrameLevel() + (b.psActive and 3 or 1))
+			if b.psActive then on = b end
 			b:Show()
 			x = x + EDGE_W + EDGE_GAP
 		end
 		for i = n + 1, #e.tabs do e.tabs[i]:Hide() end
+		e.Overflow:SetShown(overflow)
+		if overflow then
+			e.Overflow:SetSize(EDGE_W, EDGE_H)
+			e.Overflow:ClearAllPoints()
+			e.Overflow:SetPoint(foot .. "LEFT", e, foot .. "LEFT", x, lift)
+			ground(e.Overflow)
+			x = x + EDGE_W + EDGE_GAP
+		end
 		e.Add:SetSize(EDGE_W, EDGE_H)
 		e.Add:ClearAllPoints()
 		e.Add:SetPoint(foot .. "LEFT", e, foot .. "LEFT", x, lift)
-		e.Add.psTip = addTip(n)
-		if full(n) then e.Add:Disable() else e.Add:Enable() end
-		W.Color(e.Add.Icon, "textMuted", full(n) and 0.35 or 1)
 		for _, b in ipairs(e.tabs) do ground(b) end
 		ground(e.Add)
 		e:Show()
-		local on = active and e.tabs[active]
 		if on and on:IsShown() then cutUnder(on, bottom) else uncut() end
-		for i, b in ipairs(e.tabs) do
-			if i ~= active then for _, t in ipairs(rawget(b, "Edges") or {}) do W.Color(t, "border") end end
+		for _, b in ipairs(e.tabs) do
+			if b ~= on then for _, t in ipairs(rawget(b, "Edges") or {}) do W.Color(t, "border") end end
 		end
 	end
 
 	local function renderSide(tabs, active)
 		local s = sideOf()
 		local bottom = GF.BarsBottom()
-		local n = #tabs
+		local slots = floor((F:GetHeight() - 2 * SIDE_PAD + SIDE_GAP) / (SIDE_BTN_H + SIDE_GAP)) - 1
+		local first, n, overflow = GF.TabSlice(#tabs, active, slots, slots - 1)
+		local on
 		s:ClearAllPoints()
 		-- Over the window's edge by its kit frame's clear rim (Theme.KitSeam),
 		-- so no gap shows between the strip and the window's frame.
@@ -506,13 +519,14 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- the click, not the step's header beside it (Free mode's, at the top since its banner went).
 		s:SetFrameLevel(F:GetFrameLevel() + 20)
 		local y = SIDE_PAD
-		for i = 1, n do
-			local b = s.tabs[i]
+		for slot = 1, n do
+			local i = first + slot - 1
+			local b = s.tabs[slot]
 			if not b then
 				b = iconTab(s, "tab", "strip")
 				b.Bar:SetPoint("TOPLEFT", b, "TOPLEFT", 0, -5)
 				b.Bar:SetPoint("BOTTOMLEFT", b, "BOTTOMLEFT", 0, 5)
-				s.tabs[i] = b
+				s.tabs[slot] = b
 			end
 			b.psMenuAt = { point = "TOPRIGHT", relPoint = "TOPLEFT", x = -2, y = 0 }
 			fillTab(b, i, tabs[i], active)
@@ -521,22 +535,27 @@ ns.UI.GuideFrame.Part(function(GF)
 			b:ClearAllPoints()
 			-- The active one reaches over the window's left edge, one pixel in.
 			b:SetPoint("TOPLEFT", s, "TOPLEFT", SIDE_PAD - 1, -y)
+			if b.psActive then on = b end
 			b:Show()
 			y = y + SIDE_BTN_H + SIDE_GAP
 		end
 		for i = n + 1, #s.tabs do s.tabs[i]:Hide() end
+		s.Overflow:SetShown(overflow)
+		if overflow then
+			s.Overflow:SetSize(SIDE_BTN_W, SIDE_BTN_H)
+			s.Overflow:ClearAllPoints()
+			s.Overflow:SetPoint("TOPLEFT", s, "TOPLEFT", SIDE_PAD - 1, -y)
+			ground(s.Overflow)
+			y = y + SIDE_BTN_H + SIDE_GAP
+		end
 		s.Add:SetSize(SIDE_BTN_W, SIDE_BTN_H)
 		s.Add:ClearAllPoints()
 		s.Add:SetPoint("TOPLEFT", s, "TOPLEFT", SIDE_PAD - 1, -y)
-		s.Add.psTip = addTip(n)
-		if full(n) then s.Add:Disable() else s.Add:Enable() end
-		W.Color(s.Add.Icon, "textMuted", full(n) and 0.35 or 1)
 		s:SetHeight(y + SIDE_BTN_H + SIDE_PAD)
 		for _, b in ipairs(s.tabs) do ground(b) end
 		ground(s.Add)
 		ground(s)
 		s:Show()
-		local on = active and s.tabs[active]
 		if on and on:IsShown() then cutBeside(on) else uncut() end
 	end
 
@@ -578,10 +597,6 @@ ns.UI.GuideFrame.Part(function(GF)
 		local count = b.Badge.Text
 		count:SetText(tostring(n))
 		local badgeW = n > 1 and max(15, floor(count:GetStringWidth() + 1) + 10) or 0
-		b.Badge:SetWidth(max(1, badgeW))
-		b.Badge:SetShown(n > 1)
-		if n > (b.psCount or n) and n > 1 then Anim.To(b.Badge, "alpha", 0.25, 1, Anim.BASE, "out") end
-		b.psCount = n
 		local tail = (badgeW > 0 and badgeW + 6 or 0) + 10 + 8
 		-- The room the title had: its width at its anchors, at least 40; on
 		-- screen, up to the first control right of it.
@@ -594,8 +609,17 @@ ns.UI.GuideFrame.Part(function(GF)
 				local l = c:IsShown() and c:GetLeft()
 				if type(l) == "number" and l > left + 10 and (not edge or l < edge) then edge = l end
 			end
-			if edge then room = max(room, floor(edge - left - 6)) end
+			if edge then room = floor(edge - left - 6) end
 		end
+		-- Keep the wider count in the menu when its badge would push the
+		-- switcher into the next control on the navigator.
+		if n >= 10 and room < textX + tail + 10 then
+			badgeW, tail = 0, 10 + 8
+		end
+		b.Badge:SetWidth(max(1, badgeW))
+		b.Badge:SetShown(badgeW > 0)
+		if n > (b.psCount or n) and badgeW > 0 then Anim.To(b.Badge, "alpha", 0.25, 1, Anim.BASE, "out") end
+		b.psCount = n
 		local labelW = max(10, min(natural, room - textX - tail))
 		b.Label:SetWidth(labelW)
 		b.Label:ClearAllPoints()
@@ -631,7 +655,7 @@ ns.UI.GuideFrame.Part(function(GF)
 
 	-- Whether the cursor is on the tabs drawn outside the window (GF.Watch:
 	-- over them is over the window, #4687): the side strip, or the edge row's
-	-- tabs and its +, each reaching over half the gap to the next so crossing
+	-- tabs and controls, each reaching over half the gap to the next so crossing
 	-- it is still over the tabs. The edge row's empty rest is not. -> boolean
 	local HALF_GAP = math.ceil(EDGE_GAP / 2)
 	local function over(b) return b and b:IsVisible() and b:IsMouseOver(0, 0, -HALF_GAP, HALF_GAP) and true or false end
@@ -642,7 +666,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		local e = own.edge
 		if not (e and e:IsVisible()) then return false end
 		for _, b in ipairs(e.tabs) do if over(b) then return true end end
-		return over(e.Add)
+		return over(e.Overflow) or over(e.Add)
 	end
 
 	-- How far `style` reaches past the window's left and top edges (GF.TabsOutside). -> left, top

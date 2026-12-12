@@ -139,32 +139,32 @@ fn switching_a_pack_off_closes_its_tabs_and_keeps_them_saved_on_again_they_retur
 }
 
 #[test]
-fn saved_absent_tabs_never_take_an_open_tab_s_place_and_at_most_max_tabs_of_them_are_kept_newest_first() {
+fn saved_tabs_and_absent_guides_restore_past_the_old_login_limit() {
+	let many = (1..=12).map(|i| format!("\"gone/{i}\"")).collect::<Vec<_>>().join(", ");
+	let saved = format!("PolestarCharDB = {{ schema = 1, tabs = {{ \"test/1\", {many}, [15] = \"test/2\" }}, activeTab = 15 }}");
 	let out = run(
 		false,
-		Some(r#"PolestarCharDB = { schema = 1, tabs = { "test/1", "test/2", "test/3", "test/4", "test/5", "gone/1", "gone/2" }, activeTab = 1 }"#),
+		Some(&saved),
 		r#"
-			local r = { max = E.MAX_TABS, login = ids().tabs }
-			r.sixth = E.OpenTab("test/6") or false
-			r.seventh = E.OpenTab("test/7") or false
-			r.saved = PolestarCharDB.tabs
-			emit(r)
-		"#,
+		local r = { login = ids() }
+		for i = 3, 7 do E.OpenTab("test/" .. i, false) end
+		r.saved = PolestarCharDB.tabs
+		emit(r)
+	"#,
 	);
-	assert_eq!(out["max"], 6);
-	assert_eq!(out["login"], json!(["test/1", "test/2", "test/3", "test/4", "test/5"]));
-	assert_eq!(out["sixth"], 6, "five open tabs and two absent ones: a sixth still opens");
-	assert_eq!(out["seventh"], false, "six open tabs: full, as before");
-	assert_eq!(out["saved"], json!(["test/1", "test/2", "test/3", "test/4", "test/5", "test/6", "gone/1", "gone/2"]));
+	assert_eq!(out["login"], json!({ "tabs": ["test/1", "test/2"], "active": 2 }));
+	let expected: Vec<_> = (1..=7).map(|i| format!("test/{i}")).chain((1..=12).map(|i| format!("gone/{i}"))).collect();
+	assert_eq!(out["saved"], json!(expected));
 
-	let many = (1..=9).map(|i| format!("\"gone/{i}\"")).collect::<Vec<_>>().join(", ");
-	let saved = format!("PolestarCharDB = {{ schema = 1, tabs = {{ \"test/1\", {many} }}, activeTab = 1 }}");
-	let kept = run(false, Some(&saved), r#"E.OpenTab("test/2", false); emit(PolestarCharDB.tabs)"#);
-	assert_eq!(kept, json!(["test/1", "test/2", "gone/4", "gone/5", "gone/6", "gone/7", "gone/8", "gone/9"]));
+	let list = expected.iter().map(|id| format!("\"{id}\"")).collect::<Vec<_>>().join(", ");
+	let saved = format!("PolestarCharDB = {{ schema = 1, tabs = {{ {list} }}, activeTab = 7 }}");
+	let restored = run(false, Some(&saved), r#"emit({ open = ids(), saved = PolestarCharDB.tabs })"#);
+	assert_eq!(restored["open"], json!({ "tabs": &expected[..7], "active": 7 }));
+	assert_eq!(restored["saved"], json!(expected));
 }
 
 #[test]
-fn an_absent_guide_put_into_a_tab_by_setguide_is_no_longer_absent_closed_it_stays_closed() {
+fn a_pack_can_restore_a_guide_as_the_seventh_tab_and_closing_it_sticks() {
 	let script = fill(
 		r#"
 			Polestar.RegisterPack({ addon = "ZedAddon", id = "zed", format = 1, title = "Zed", author = "Z", version = "1", license = "MIT" })
@@ -187,8 +187,8 @@ fn an_absent_guide_put_into_a_tab_by_setguide_is_no_longer_absent_closed_it_stay
 		"#,
 	);
 	let out = run(true, None, &script);
-	assert_eq!(out["full"], json!(["test/1", "test/2", "test/3", "test/4", "test/5", "test/6"]), "full strip: joe/a stays absent");
-	assert_eq!(out["savedFull"], json!(["test/1", "test/2", "test/3", "test/4", "test/5", "test/6", "joe/a"]));
+	assert_eq!(out["full"], json!(["joe/a", "test/1", "test/2", "test/3", "test/4", "test/5", "test/6"]), "the returning guide takes its old place");
+	assert_eq!(out["savedFull"], out["full"]);
 	assert!(has(&out["set"], "joe/a"), "{}", joined(&out["set"]));
 	assert_eq!(out["savedSet"].as_array().unwrap().iter().filter(|id| id.as_str() == Some("joe/a")).count(), 1);
 	assert!(!has(&out["closed"], "joe/a"), "{}", joined(&out["closed"]));

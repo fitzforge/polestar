@@ -48,6 +48,9 @@ Polestar.RegisterGuide({ id = "test/areas", pack = "test", title = "Mining", cat
 } })
 local function far(n) return { title = "Far " .. n, goals = { { t = "goto", map = 1413, x = 10 * n, y = 50, text = "Far " .. n } } } end
 Polestar.RegisterGuide({ id = "test/four", pack = "test", title = "Four", minLevel = 1, maxLevel = 60, steps = { far(1), far(2), far(3), far(4) } })
+for i = 1, 6 do
+	Polestar.RegisterGuide({ id = "test/filler" .. i, pack = "test", title = "Filler " .. i, steps = { ${DONE} } })
+end
 E = Polestar.Engine
 local w = stub.world
 stub.login()
@@ -63,20 +66,22 @@ ${script}`,
 	}).emitted[0];
 }
 
-test('an area picked in a background tab: its listeners see the active guide, which keeps its own step', () => {
+test('an area picked in a background tab beyond six: its listeners see the active guide, which keeps its own step', () => {
 	const out = run(`
 -- The gathering guide behind the active tab; a level-up moves its area goal's pick (evaluate's pass over that tab,
 -- or the other-tab card reading it).
-E.OpenTab("test/areas", false)
+for i = 1, 6 do E.OpenTab("test/filler" .. i, false) end
+local index = E.OpenTab("test/areas", false)
 stub.advance(0.6)
 local n0 = #seen
 w.setLevel(5)
 local places = E.OtherTabPlaces()
 stub.advance(0.6)
-local before = E.GetTabs()[2].stepIndex
+local before = E.GetTabs()[8].stepIndex
 stub.advance(0.1)
-emit({ background = before, active = E.GetGuide().id, step = E.GetStepIndex(), count = E.GetStepCount(), n0 = n0, n = #seen,
+emit({ index = index, background = before, active = E.GetGuide().id, step = E.GetStepIndex(), count = E.GetStepCount(), n0 = n0, n = #seen,
 	seen = table.concat(seen, " "), card = places[1] and (places[1].guideId .. "@" .. places[1].step) or false })`);
+	assert.equal(out.index, 8, 'the gathering guide is open beyond the old cap');
 	assert.equal(out.background, 6, 'the gathering guide is on its sixth step');
 	assert.ok(out.n > out.n0, `the level-up moved the pick: ${out.seen}`);
 	for (const s of out.seen.split(' ')) assert.match(s, /^test\/four@[1-4]$/, `AREA_CHANGED saw ${s}`);

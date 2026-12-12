@@ -1304,6 +1304,7 @@ fn compact_mode_with_several_tabs_keeps_a_slim_strip_that_lists_and_switches_the
 fn compact_mode_with_six_tabs_truncates_the_titles_before_the_close_and_new_tab() {
 	let out = run(r#"
 		Polestar.Set("ui.compact", true)
+		F:SetWidth(430)
 		uistub.openTabs({ TABS[1], TABS[2], TABS[3], { "forever/alliance/03-darkshore", 1 }, { "forever/professions/cooking", 1 },
 			{ "forever/exploration/eastern-kingdoms-1-30", 1 } }, 1)
 		local strip = GF.parts.strip
@@ -1314,12 +1315,12 @@ fn compact_mode_with_six_tabs_truncates_the_titles_before_the_close_and_new_tab(
 			if b.Label:IsShown() and 27 + b.Label:GetWidth() > b:GetWidth() - 20 then bad[#bad + 1] = i end
 			if not b.Close:IsShown() then bad[#bad + 1] = "close " .. i end
 		end
-		emit({ n = #tabs, bad = table.concat(bad, ","), room = F:GetWidth() - used, add = strip.Add:GetWidth(), full = not strip.Add:IsEnabled() })"#)
+		emit({ n = #tabs, bad = table.concat(bad, ","), room = F:GetWidth() - used, add = strip.Add:GetWidth(), addEnabled = strip.Add:IsEnabled() and true or false })"#)
 	.remove(0);
 	assert_eq!(out["n"], 6);
 	assert_eq!(out["bad"], "", "each title ends clear of its close, and every tab has one");
 	assert!(f(&out["room"]) >= f(&out["add"]), "New tab keeps its room: {} for {}", out["room"], out["add"]);
-	assert_eq!(out["full"], true, "six tabs is the limit: New tab is off");
+	assert_eq!(out["addEnabled"], true, "New tab remains available");
 }
 
 #[test]

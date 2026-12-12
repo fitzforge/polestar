@@ -299,22 +299,26 @@ emit({before=before, after=tabIds(), ids=ids(Polestar.Guides.Get('lookup/carried
 }
 
 #[test]
-fn six_existing_tabs_are_preserved_when_start_cannot_open_a_route() {
+fn a_hand_in_route_opens_in_a_seventh_tab_without_replacing_the_others() {
 	let out = run(
 		"w.onQuest(7101, {})",
 		None,
 		r#"
 for i=1,6 do openOther('test/' .. i) end
-local before, active = tabIds(), E.GetGuide().id
+local before = tabIds()
 local id, why = H.Start(); settle()
-emit({before=before, after=tabIds(), id=id or false, why=why, active=E.GetGuide().id, prior=active})
+emit({before=before, after=tabIds(), id=id, why=why, active=E.GetGuide().id})
 "#,
 	);
-	assert_eq!(out["id"], false);
-	assert_eq!(out["why"], "tabs");
-	assert_eq!(out["before"], out["after"]);
-	assert_eq!(out["before"].as_array().unwrap().len(), 6);
-	assert_eq!(out["active"], out["prior"]);
+	assert_eq!(out["id"], ID);
+	assert_eq!(out["why"], Value::Null);
+	let before = out["before"].as_array().unwrap();
+	let after = out["after"].as_array().unwrap();
+	assert_eq!(before.len(), 6);
+	assert_eq!(after.len(), 7);
+	assert_eq!(&after[..6], before);
+	assert_eq!(after[6], ID);
+	assert_eq!(out["active"], ID);
 }
 
 #[test]

@@ -72,7 +72,6 @@ local LEARN_MIN_GAIN = 250
 local DEFAULT_MAX_LEVEL = 60
 local DELAY = 10 -- seconds between writes while the frequent events fire
 local LOGIN_DELAY = 5 -- the guide tabs exist by then
-local MAX_TABS = 6
 local RIDING = 762
 
 ns.RegisterDefaults("alts", { enabled = true, sort = "seen", view = "cards" }) -- sort: the Characters page's order, seen | rested | level; view: cards | list | leveling
@@ -229,7 +228,7 @@ local function tabList()
 	local ok, list, active = pcall(E.GetTabs)
 	if not (ok and type(list) == "table") then return nil end
 	local out = {}
-	for i = 1, min(#list, MAX_TABS) do
+	for i = 1, #list do
 		local t = list[i]
 		-- The step as that character counts it (#942: steps not theirs left out).
 		out[i] = { id = t.guideId, title = t.title, step = t.stepNumber or t.stepIndex, count = t.stepTotal or t.stepCount, complete = t.complete or nil }

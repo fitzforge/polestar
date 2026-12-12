@@ -202,7 +202,7 @@ fn a_route_option_changed_for_another_is_closed_and_choosing_it_again_restores_i
 }
 
 #[test]
-fn a_tab_polestar_closes_itself_is_not_kept_and_six_tabs_leave_no_room_to_reopen() {
+fn a_tab_polestar_closes_itself_is_not_kept_and_a_player_closed_tab_can_reopen_beyond_six() {
 	let out = run(
 		None,
 		r#"
@@ -215,12 +215,13 @@ fn a_tab_polestar_closes_itself_is_not_kept_and_six_tabs_leave_no_room_to_reopen
 		E.OpenTab("test/route"); flush()
 		E.CloseTab(at("test/route")); flush()
 		for i = 1, 5 do E.OpenTab("test/f" .. i); flush() end
-		r.full = { n = #E.GetTabs(), reopen = E.ReopenClosedTab() or false, list = closedIds() }
+		local reopened = E.ReopenClosedTab()
+		r.reopened = { n = #E.GetTabs(), index = reopened, list = closedIds() }
 		emit(r)
 	"#,
 	);
 	assert_eq!(out["quiet"], json!({ "list": {}, "fired": 0, "pin": false }));
-	assert_eq!(out["full"], json!({ "n": 6, "reopen": false, "list": ["test/route"] }));
+	assert_eq!(out["reopened"], json!({ "n": 7, "index": 2, "list": {} }));
 }
 
 // The full addon: the tab strip's close button closes the route; the window offers "Closed Goldshire" with

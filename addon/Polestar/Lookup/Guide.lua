@@ -1695,11 +1695,8 @@ local function register(def)
 	return ns.RegisterGuide(def)
 end
 
--- Opens guideId in a tab. A generated guide already open is reloaded in its
--- own tab (the tab holds the guide table it was opened with). Six tabs open:
--- nil, "tabs" (its callers say "Six tabs is the limit"), as the guide menu
--- and the class guide banner do; the active tab, often the leveling guide, is
--- never replaced (#1328).
+-- Open a generated guide in a tab or reload its existing tab.
+-- If a new tab cannot be opened, return nil, "tabs" and keep the active tab (#1328).
 local function openTab(guideId, rebuilt)
 	local E = ns.Engine
 	if not (E and ns.IsLoggedIn()) then return nil, "login" end

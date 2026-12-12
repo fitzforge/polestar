@@ -215,7 +215,7 @@ end, L["Close the current guide tab"])
 ns.RegisterCommand("reopen", function()
 	if Engine.ReopenClosedTab() then return end
 	local closed = Engine.ClosedTabs()
-	ns.Print(#closed == 0 and L["No closed tab to reopen."] or L["Six tabs is the limit. Close one to open another."])
+	ns.Print(#closed == 0 and L["No closed tab to reopen."] or L["Could not reopen the tab."])
 end, L["Reopen the last guide tab you closed"])
 
 ns.RegisterCommand("path", function()

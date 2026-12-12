@@ -1182,7 +1182,7 @@ fn every_rail_label_shows_on_the_hub_s_first_show_and_on_the_way_back_from_optio
 
 // Fitz's 0.4.4 probe: "Open in new tab" took 312 ms of one frame. The tab change it makes (TABS_CHANGED,
 // GUIDE_CHANGED) drew the whole menu again, every card, right before the menu closed. Loading from the menu draws
-// nothing; when the menu stays open (six tabs already), it is still open and says why.
+// nothing, including when opening a guide beyond the old six-tab limit.
 #[test]
 fn loading_a_guide_from_the_menu_into_a_new_tab_closes_it_without_drawing_it_again() {
 	let out = run(r#"
@@ -1201,11 +1201,11 @@ fn loading_a_guide_from_the_menu_into_a_new_tab_closes_it_without_drawing_it_aga
 		stub.advance(0.1)
 		before = P.shown
 		P.Load("forever/legacy/legacy-challenges", true)
-		r.full = { open = PolestarPicker:IsShown(), drew = P.shown ~= before }
+		r.seventh = { open = PolestarPicker:IsShown(), drew = P.shown ~= before, count = #Polestar.Engine.GetTabs() }
 		emit(r)"#);
 	assert_eq!(out["opened"], "forever/alliance/02-westfall", "the guide opens in a new tab: {out}");
 	assert_eq!(out["open"], false, "the menu closes: {out}");
 	assert_eq!(out["drew"], false, "the menu is not drawn again for the tab it opened: {out}");
 	assert_eq!(out["tabs"], 6, "six tabs open: {out}");
-	assert_eq!(out["full"]["open"], true, "with six tabs open the menu stays open: {out}");
+	assert_eq!(out["seventh"], json!({ "open": false, "drew": false, "count": 7 }), "the seventh tab opens and the menu closes without drawing again: {out}");
 }

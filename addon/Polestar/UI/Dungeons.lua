@@ -2670,7 +2670,7 @@ local function openPlanned(open, key, nothing)
 	if reason == "nothing" then
 		text = nothing()
 	elseif reason == "tabs" then
-		text = L["Six tabs is the limit. Close one to open another."]
+		text = L["Could not open a new tab."]
 	else
 		text = format(L["No guide could be made for this (%s)."], tostring(reason))
 	end
