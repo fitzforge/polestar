@@ -95,6 +95,9 @@ is on (the default) and Stat weights is Automatic. What it takes, by the API's
   - **Healing** (`Gear.HEALING_BANDS`, available to Druids, Paladins, Priests,
     and Shamans): 5-man dungeon-healing bands for off-spec healers (primary
     healers alias their Dungeon Healing bands).
+  - For Hunters, PoleSim measures melee and ranged attack power separately.
+    An item's **Attack Power** grants both, so its weight is their sum.
+    **Ranged Attack Power** uses only the ranged weight.
 - **The formula weights** (below), worked out for the band in use at your
   level (Health and Mana only — Polestar no longer auto-injects synthetic
   Haste, Expertise, or Armor Penetration weights onto built-in specs; imported
@@ -339,6 +342,7 @@ or Adjust weights: each spec's band for that level, with the formula weights
 | Spirit | – | – | – | 0.021 | 0.015 | 0.160 |
 | Health * | 0.013 | 0.013 | 0.013 | 0.013 | 0.013 | 0.013 |
 | Mana * | – | – | – | 0.003 | 0.028 | 0.042 |
+| Attack power | 0.420 | 0.420 | 0.420 | 0.390 | 0.380 | 0.380 |
 | Ranged attack power | 0.420 | 0.420 | 0.420 | 0.390 | 0.380 | 0.380 |
 | Crit (1%) | 2.00 | 3.30 | 4.50 | 7.70 | 10.0 | 13.0 |
 | Hit (1%) | 2.00 | 3.30 | 4.80 | 7.80 | 11.0 | 13.0 |
@@ -356,6 +360,7 @@ or Adjust weights: each spec's band for that level, with the formula weights
 | Spirit | – | – | 0.070 | – | – | 0.036 |
 | Health * | 0.013 | 0.013 | 0.013 | 0.013 | 0.013 | 0.013 |
 | Mana * | 0.005 | 0.027 | 0.037 | 0.027 | 0.036 | 0.043 |
+| Attack power | 0.410 | 0.410 | 0.410 | 0.390 | 0.390 | 0.390 |
 | Ranged attack power | 0.410 | 0.410 | 0.410 | 0.390 | 0.390 | 0.390 |
 | Crit (1%) | 2.00 | 3.30 | 5.20 | 8.30 | 10.0 | 12.0 |
 | Hit (1%) | 1.90 | 3.40 | 5.10 | 8.60 | 9.10 | 12.0 |
@@ -373,6 +378,7 @@ or Adjust weights: each spec's band for that level, with the formula weights
 | Spirit | – | – | – | – | 0.011 | 0.024 |
 | Health * | 0.013 | 0.013 | 0.013 | 0.013 | 0.013 | 0.013 |
 | Mana * | – | – | – | 0.000 | 0.019 | 0.041 |
+| Attack power | 0.420 | 0.420 | 0.420 | 0.350 | 0.350 | 0.350 |
 | Ranged attack power | 0.420 | 0.420 | 0.420 | 0.350 | 0.350 | 0.350 |
 | Crit (1%) | 2.10 | 3.40 | 4.50 | 5.70 | 7.60 | 9.20 |
 | Hit (1%) | 2.00 | 2.10 | 3.00 | 4.00 | 4.00 | 6.00 |
