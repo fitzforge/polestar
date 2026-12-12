@@ -26,13 +26,16 @@ if G and G.BindingRow then
 		["CLICK PolestarStepButton:LeftButton"] = L["Step action: NPC, quest item, mob or Hearthstone"],
 		["CLICK PolestarTravelButton:LeftButton"] = L["Use the route's Hearthstone or teleport"],
 	}
+	local SEARCH = {
+		POLESTAR_FREE_QUESTS = ", free mode, your quests, quest log",
+	}
 	for _, a in ipairs(G.ACTIONS) do
 		register({
 			page = PAGE, key = "gamepad", icon = "gamepad", order = ORDER,
 			subtitle = L["Keyboard shortcuts, action keybindings and gamepad controls for Polestar."],
 			tab = KEYS, section = SECTIONS[a.section],
 			controls = { { kind = "binding", action = a.action, label = a.label, help = HELP[a.action],
-				search = "keybind, key binding, hotkey, shortcut, bind, keyboard, gamepad" } },
+				search = "keybind, key binding, hotkey, shortcut, bind, keyboard, gamepad" .. (SEARCH[a.action] or "") } },
 		})
 	end
 	register({

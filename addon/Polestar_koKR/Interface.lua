@@ -1280,6 +1280,7 @@ L["Reset everything: clear every tick and skip for the current guide, also those
 -- L["Switched to Lite Mode: routes, the guide window, pathing, Dungeons and Attunements are on. Switch back anytime with /polestar full or in Settings."] = ""
 -- L["Switch to Lite Mode (routes, guide window, pathing, Dungeons and Attunements)"] = ""
 -- L["Mode: Lite Mode (routes, guide window, pathing, Dungeons and Attunements). Use /polestar full to switch."] = ""
+-- L["Free mode: Your quests"] = ""
 
 -- Theme/Theme.lua
 L["Dusk"] = "황혼"
@@ -1560,6 +1561,10 @@ L["Transmogrifier"] = "형상변환사"
 L["No %s for your side."] = "내 진영에 해당하는 %s 없음."
 L["Battlemaster"] = "전투단 군관"
 L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight master, stable master or battlemaster"] = "가장 가까운 상급자, 직업 상급자, 수리, 마법 재료, 상인, 여관주인, 은행, 우체통, 경매장, 비행 조련사, 야수 관리인 또는 전투단 군관으로 화살표를 가리킵니다"
+-- L["Friendly auction house"] = ""
+-- L["Friendly"] = ""
+-- L["Neutral auction house"] = ""
+-- L["Any"] = ""
 
 -- Nav/Prompts.lua
 L["travel button: Hearth"] = "귀환석"
@@ -5053,7 +5058,6 @@ L["How solid the arrow and its text are."] = "화살표와 글자의 불투명�
 L["Glow"] = "빛"
 L["The soft light under the flat arrow, behind the arrival ring and behind a travel instruction's sign."] = "평면 화살표 아래, 도착 고리 뒤, 이동 안내 표지 뒤에 깔리는 부드러운 빛."
 L["On arrival the ring breathes, and the skins' check follows the ring. Off: a still ring, the check at once."] = "도착하면 고리가 숨 쉬듯 움직이고, 스킨의 체크 표시가 고리를 따라갑니다. 끄면 고리가 멈춰 있고 체크 표시가 바로 나타납니다."
-L["Turning"] = "회전"
 L["How quickly the arrow swings round to a new direction. Only its movement on screen: where it points is the same."] = "화살표가 새 방향으로 얼마나 빨리 돌아가는지. 화면상의 움직임만 바뀌며, 가리키는 방향은 같습니다."
 L["Snappy"] = "빠르게"
 L["Smooth"] = "부드럽게"
@@ -5111,6 +5115,9 @@ L["The estimated time under the distance, and the arrow's last line, against the
 -- L["Dedicated theme"] = ""
 -- L["The skin the arrow is drawn in: its colours, dart, glow and text. The windows' (the default), or another, so the arrow keeps one look whatever skin the windows wear."] = ""
 -- L["The colour scheme the arrow is drawn in, on Polestar's own look: the windows' (the default), or another. A skin that brings its own colours greys this out."] = ""
+-- L["Basic"] = ""
+-- L["Themed 3D arrows"] = ""
+-- L["Turn speed"] = ""
 
 -- Nav/PinsOptions.lua
 L["Show node spawns for my gathering guides"] = "채집 가이드의 생성 위치 표시"
@@ -5529,7 +5536,6 @@ L["The size of Polestar's text, apart from the window scale. The guide window ha
 -- L["Skins from other addons. A click puts one on; right-click goes back to Polestar's own look."] = ""
 -- L["Pick a clean background tint for every Polestar window, or leave it on Skin default to match your chosen theme. Use the colour swatch beside Background to pick any custom colour."] = ""
 -- L["Muted text"] = ""
--- L["Skins from other addons. A click puts one on; right-click goes back to Polestar's own look."] = ""
 
 -- UI/Looks/GuideWindow.lua
 L["Marshal Dughan"] = "치안대장 더그한"
@@ -5691,15 +5697,6 @@ L["Where the cards round the window stand (Optional, While you're here, Along th
 -- L["Quests of later steps you can pick up or hand in on your way, under the step (Atlas: their card)."] = ""
 -- L["Your group's progress on the step's quests, under the step (Atlas: their card)."] = ""
 -- L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, under Layout."] = ""
--- L["Polestar's layout always folds finished goals into one line. Pick a layout that keeps them, such as Atlas, under Essentials > Layout."] = ""
--- L["Polestar's layout draws the Journey under the step. Pick a layout with more Journey styles, such as Atlas, under Essentials > Layout."] = ""
--- L["Panels & cards"] = ""
--- L["The quests close by you can do on the way, in the window (Atlas: their card). Off, they still show on the arrow and the map."] = ""
--- L["Polestar's layout shows optional goals in the step. Pick a layout with cards, such as Atlas, under Essentials > Layout."] = ""
--- L["The step's optional goals on a card of their own (Atlas). Off, they stay in the step's rows."] = ""
--- L["Quests of later steps you can pick up or hand in on your way, under the step (Atlas: their card)."] = ""
--- L["Your group's progress on the step's quests, under the step (Atlas: their card)."] = ""
--- L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, under Essentials > Layout."] = ""
 -- L["Polestar's own layout: the step, its parts and Up next in one window."] = ""
 -- L["The whole window: the tabs, the step bar, the step and its parts, Up next and the progress bar."] = ""
 -- L["Alpha: super compact is new and may still change."] = ""
@@ -7140,6 +7137,9 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Keybinds & Gamepad"] = ""
 -- L["Keyboard shortcuts, action keybindings and gamepad controls for Polestar."] = ""
 
+-- GroupFinder/UI/PartyBox.lua
+-- L["not accepted"] = ""
+
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "%s(으)로 돌아가기"
 -- L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute (/polestar free). Press again to go back to your guide."] = "내 퀘스트를 별도의 탭에서 가이드로: 화살표가 이동 거리 대비 가장 많이 해낼 수 있는 순서로, 또는 가까운 순, 분당 경험치 많은 순으로 안내합니다 (/polestar free). 다시 누르면 원래 가이드로 돌아갑니다."
@@ -7847,3 +7847,4 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Transport sound"] = "교통수단 소리"
 -- L["Language, sounds, profiles and gamepad."] = "언어, 소리, 프로필, 게임패드."
 -- L["Most used"] = "자주 쓰는 설정"
+-- L["Turning"] = "회전"

@@ -212,17 +212,24 @@ local function edges(f, alpha, on, contact, n)
 		-- showing, or a moment after this paint if it stays shown. A window
 		-- never opened has none.
 		if not f.psEdgeNow then
-			if not f.psEdgeWait then
-				f.psEdgeWait = true
-				local function shown(self)
-					if self.psSkin.edge or not self:IsVisible() or not Theme.House("edgeLight") then return end
-					self.psEdgeNow = true
-					Theme.Repaint(self)
+			if f.psEdgeChecked and f:IsVisible() then
+				f.psEdgeNow = true
+			else
+				if not f.psEdgeWait then
+					f.psEdgeWait = true
+					local function shown(self)
+						if self.psSkin.edge or not self:IsVisible() or not Theme.House("edgeLight") then return end
+						self.psEdgeNow = true
+						Theme.Repaint(self)
+					end
+					f:HookScript("OnShow", shown)
+					ns.After(0, function()
+						f.psEdgeChecked = true
+						shown(f)
+					end)
 				end
-				f:HookScript("OnShow", shown)
-				ns.After(0, function() shown(f) end)
+				return
 			end
-			return
 		end
 		e = {}
 		for i = 1, 5 do

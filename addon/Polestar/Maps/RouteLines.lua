@@ -1145,8 +1145,9 @@ end
 -- Sparkles along runList (froms as mapSparkles') on a minimap-like face
 -- `owner`, width x height, centred on the player (pc, px, py) and showing
 -- `radius` yards turned by `facing`; size: the minimap size (SIZE_KEYS),
--- alpha over every sparkle. The minimap and the page's preview draw through it.
-local function minimapSparkles(owner, runList, froms, pc, px, py, radius, facing, square, width, height, size, alpha)
+-- alpha over every sparkle; cropX, cropY: px a cropped square map leaves off
+-- its sides and top/bottom. The minimap and the page's preview draw through it.
+local function minimapSparkles(owner, runList, froms, pc, px, py, radius, facing, square, width, height, size, alpha, cropX, cropY)
 	local d = minimapDraw
 	d.used = 0
 	local side = height > 0 and height < width and height or width
@@ -1161,7 +1162,9 @@ local function minimapSparkles(owner, runList, froms, pc, px, py, radius, facing
 		d.now, d.perYard, d.px, d.py, d.radius, d.square, d.width, d.height, d.half = now, perYard, px, py, radius, square, width, height, half
 		local margin = st.size * size / 2 / half
 		d.inset = 1 - margin
-		d.limX, d.limY = width / (2 * half) - margin, (height > 0 and height / (2 * half) or 1) - margin
+		-- A cropped square map's shown part: cropX, cropY off its reach, in half-side units.
+		local offX, offY = square and (cropX or 0) / half or 0, square and (cropY or 0) / half or 0
+		d.limX, d.limY = width / (2 * half) - margin - offX, (height > 0 and height / (2 * half) or 1) - margin - offY
 		d.cosine, d.sine = cos(facing or 0), sin(facing or 0)
 		-- Only the stretches near the player: the face, turned any way, lies
 		-- within radius * hypot(spanX, spanY), and a sparkle on it up to its jitter off the run.
@@ -1184,8 +1187,8 @@ local function minimapSparkles(owner, runList, froms, pc, px, py, radius, facing
 	finishSparkles(owner, d.used)
 end
 
-local function drawMinimapSparkles(pc, px, py, radius, facing, square, width, height)
-	minimapSparkles(mm, runs, runFrom, pc, px, py, radius, facing, square, width, height, mmSize, mmAlpha)
+local function drawMinimapSparkles(pc, px, py, radius, facing, square, width, height, cropX, cropY)
+	minimapSparkles(mm, runs, runFrom, pc, px, py, radius, facing, square, width, height, mmSize, mmAlpha, cropX, cropY)
 end
 
 -- The minimap's dots flow toward the goal (RouteStrokes' view.phase) at the
@@ -1229,11 +1232,13 @@ local function drawMinimap(force, given, pc, px, py, radius, facing, square)
 		last.revision = nil
 		return
 	end
-	-- mm covers the minimap (SetAllPoints): its size is the minimap's.
+	-- mm covers the minimap (SetAllPoints): its size is the minimap's. It does not clip (Pins.MinimapCover's open):
+	-- the strokes and sparkles keep inside a cropped square map's shown part themselves.
 	local width, height, scale = Minimap:GetWidth(), Minimap:GetHeight(), mm:GetEffectiveScale()
+	local cropX, cropY = ns.Pins.FACE.cropX, ns.Pins.FACE.cropY
 	-- The sparkles: no line but a walk with no walking path known, drawn dashed over them (#3418).
 	if sparkling then
-		drawMinimapSparkles(pc, px, py, radius, facing, square, width, height)
+		drawMinimapSparkles(pc, px, py, radius, facing, square, width, height, cropX, cropY)
 		if #guesses == 0 then
 			if minimapStrokes.n > 0 then
 				minimapStrokes.n = 0
@@ -1248,11 +1253,12 @@ local function drawMinimap(force, given, pc, px, py, radius, facing, square)
 	local phase = trailPhase()
 	if not force and last.c == pc and last.x == px and last.y == py and last.radius == radius and last.facing == facing
 		and last.square == square and last.width == width and last.height == height and last.scale == scale
-		and last.revision == revision and last.phase == phase then
+		and last.cropX == cropX and last.cropY == cropY and last.revision == revision and last.phase == phase then
 		return
 	end
 	last.c, last.x, last.y, last.radius, last.facing, last.square = pc, px, py, radius, facing, square
 	last.width, last.height, last.scale, last.revision, last.phase = width, height, scale, revision, phase
+	last.cropX, last.cropY = cropX, cropY
 	if advance(pc, px, py) then
 		for v, pin in pairs(worldPins) do
 			if pin:IsShown() and v.shown then drawWorld(pin) end
@@ -1260,7 +1266,7 @@ local function drawMinimap(force, given, pc, px, py, radius, facing, square)
 	end
 	local v = minimapView
 	v.c, v.x, v.y, v.radius, v.facing, v.square = pc, px, py, radius, facing, square
-	v.width, v.height = width, height
+	v.width, v.height, v.cropX, v.cropY = width, height, cropX, cropY
 	mm.opacity = look(v, "minimap", scale)
 	v.goalC, v.goalX, v.goalY, v.goalRadius = not sparkling and goalC or nil, goalX, goalY, MINIMAP_GOAL
 	-- The flowing dots: their segments kept, so a flow tick only moves them (Strokes.Flow).
@@ -1311,9 +1317,7 @@ end
 
 local function ensureMinimap()
 	if mm or not Minimap then return mm ~= nil end
-	mm = newOwner(ns.CreateFrameUnder("Frame", nil, Minimap))
-	mm:SetAllPoints(Minimap)
-	mm:SetFrameLevel((Minimap:GetFrameLevel() or 1) + 3)
+	mm = newOwner(ns.Pins.MinimapCover(3, true))
 	mm:EnableMouse(false)
 	driver = ns.CreateFrameUnder("Frame", nil, mm)
 	driver:SetScript("OnUpdate", ns.Safe(tick))

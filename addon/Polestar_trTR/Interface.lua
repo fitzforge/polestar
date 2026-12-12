@@ -96,6 +96,7 @@ L["Reset everything: clear every tick and skip for the current guide, also those
 -- L["Switched to Lite Mode: routes, the guide window, pathing, Dungeons and Attunements are on. Switch back anytime with /polestar full or in Settings."] = ""
 -- L["Switch to Lite Mode (routes, guide window, pathing, Dungeons and Attunements)"] = ""
 -- L["Mode: Lite Mode (routes, guide window, pathing, Dungeons and Attunements). Use /polestar full to switch."] = ""
+-- L["Free mode: Your quests"] = ""
 
 -- Core/Engine.lua
 L["Quest"] = "Görev"
@@ -2788,6 +2789,10 @@ L["Transmogrifier"] = "Transmog ustası"
 L["No %s for your side."] = "Tarafın için %s yok."
 L["Battlemaster"] = "Savaş Ustası"
 L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight master, stable master or battlemaster"] = "Oku en yakın eğitmene, sınıf eğitmenine, tamirciye, reagent satıcısına, satıcıya, hancıya, bankaya, posta kutusuna, müzayede evine, uçuş ustasına, ahır ustasına ya da savaş ustasına yönelt"
+-- L["Friendly auction house"] = ""
+-- L["Friendly"] = ""
+-- L["Neutral auction house"] = ""
+-- L["Any"] = ""
 
 -- Nav/Prompts.lua
 L["Right-click to skip this leg."] = "Bu etabı atlamak için sağ tıkla."
@@ -4127,7 +4132,6 @@ L["How solid the arrow and its text are."] = "Okun ve metninin ne kadar opak old
 L["Glow"] = "Parıltı"
 L["The soft light under the flat arrow, behind the arrival ring and behind a travel instruction's sign."] = "Düz okun altındaki, varış halkasının ve bir yolculuk talimatı işaretinin arkasındaki yumuşak ışık."
 L["On arrival the ring breathes, and the skins' check follows the ring. Off: a still ring, the check at once."] = "Varışta halka nefes alır gibi atar, temaların onay işareti de halkayı izler. Kapalı: halka sabit kalır, onay işareti hemen çıkar."
-L["Turning"] = "Dönüş"
 L["How quickly the arrow swings round to a new direction. Only its movement on screen: where it points is the same."] = "Okun yeni bir yöne ne kadar hızlı döndüğü. Yalnızca ekrandaki hareketi değişir: gösterdiği yer aynı kalır."
 L["Snappy"] = "Çevik"
 L["Smooth"] = "Akıcı"
@@ -4185,6 +4189,9 @@ L["The estimated time under the distance, and the arrow's last line, against the
 -- L["Dedicated theme"] = ""
 -- L["The skin the arrow is drawn in: its colours, dart, glow and text. The windows' (the default), or another, so the arrow keeps one look whatever skin the windows wear."] = ""
 -- L["The colour scheme the arrow is drawn in, on Polestar's own look: the windows' (the default), or another. A skin that brings its own colours greys this out."] = ""
+-- L["Basic"] = ""
+-- L["Themed 3D arrows"] = ""
+-- L["Turn speed"] = ""
 
 -- Nav/PinsOptions.lua
 L["Show node spawns for my gathering guides"] = "Toplama rehberlerimde kaynakların doğma noktalarını göster"
@@ -4603,7 +4610,6 @@ L["The size of Polestar's text, apart from the window scale. The guide window ha
 -- L["Skins from other addons. A click puts one on; right-click goes back to Polestar's own look."] = ""
 -- L["Pick a clean background tint for every Polestar window, or leave it on Skin default to match your chosen theme. Use the colour swatch beside Background to pick any custom colour."] = ""
 -- L["Muted text"] = ""
--- L["Skins from other addons. A click puts one on; right-click goes back to Polestar's own look."] = ""
 
 -- UI/Looks/GuideWindow.lua
 L["Marshal Dughan"] = "Marshal Dughan"
@@ -4764,15 +4770,6 @@ L["In pixels and as a share of the screen: click the number to type the pixels, 
 -- L["Quests of later steps you can pick up or hand in on your way, under the step (Atlas: their card)."] = ""
 -- L["Your group's progress on the step's quests, under the step (Atlas: their card)."] = ""
 -- L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, under Layout."] = ""
--- L["Polestar's layout always folds finished goals into one line. Pick a layout that keeps them, such as Atlas, under Essentials > Layout."] = ""
--- L["Polestar's layout draws the Journey under the step. Pick a layout with more Journey styles, such as Atlas, under Essentials > Layout."] = ""
--- L["Panels & cards"] = ""
--- L["The quests close by you can do on the way, in the window (Atlas: their card). Off, they still show on the arrow and the map."] = ""
--- L["Polestar's layout shows optional goals in the step. Pick a layout with cards, such as Atlas, under Essentials > Layout."] = ""
--- L["The step's optional goals on a card of their own (Atlas). Off, they stay in the step's rows."] = ""
--- L["Quests of later steps you can pick up or hand in on your way, under the step (Atlas: their card)."] = ""
--- L["Your group's progress on the step's quests, under the step (Atlas: their card)."] = ""
--- L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, under Essentials > Layout."] = ""
 -- L["Polestar's own layout: the step, its parts and Up next in one window."] = ""
 -- L["The whole window: the tabs, the step bar, the step and its parts, Up next and the progress bar."] = ""
 -- L["Alpha: super compact is new and may still change."] = ""
@@ -6244,6 +6241,9 @@ L["Every sound Polestar plays, each with its own switch."] = "Polestar'ın çald
 -- L["Keybinds & Gamepad"] = ""
 -- L["Keyboard shortcuts, action keybindings and gamepad controls for Polestar."] = ""
 
+-- GroupFinder/UI/PartyBox.lua
+-- L["not accepted"] = ""
+
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["The guides window only. Click to pick a size; right-click to reset."] = "Yalnızca rehberler penceresi. Boyut seçmek için tıkla; sıfırlamak için sağ tıkla."
 -- L["Accept guide quests"] = "Rehber görevlerini kabul et"
@@ -6491,3 +6491,4 @@ L["Every sound Polestar plays, each with its own switch."] = "Polestar'ın çald
 -- L["Transport sound"] = "Ulaşım sesi"
 -- L["Language, sounds, profiles and gamepad."] = "Dil, sesler, profiller ve gamepad."
 -- L["Most used"] = "En çok kullanılanlar"
+-- L["Turning"] = "Dönüş"

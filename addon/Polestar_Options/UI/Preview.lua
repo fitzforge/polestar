@@ -591,13 +591,23 @@ function P.Band(parent, opts)
 			-- The scale that fits: the band's width less its sides, the room
 			-- the window gives it less the parts over and under the element
 			-- (the hint line too, as it then says so).
-			local below = (labels and (LINE_GAP + LINE_H) or 0) + BAND_PAD
-			local k = min(1, (width - 2 * BAND_SIDE) / max(1, w))
+			local labelH = 0
+			if labels then
+				labelH = LINE_H
+				for _, l in ipairs(labels) do
+					local lh = l[1].GetHeight and l[1]:GetHeight() or 0
+					if lh > labelH then labelH = lh end
+				end
+			end
+			local below = (labels and (LINE_GAP + labelH) or 0) + BAND_PAD
+			local kw = min(1, (width - 2 * BAND_SIDE) / max(1, w))
+			local k = kw
 			if room then k = min(k, (room - y - below) / max(1, h)) end
 			if k < 0.995 and room then k = min(k, (room - y - below - LINE_GAP - LINE_H) / max(1, h)) end
 			k = max(0.05, k)
 			if k >= 0.995 then k = 1 end
 			self.psFit = k
+			self.psHeightBound = room ~= nil and (k < kw or (y + h * k + below) > room)
 			local left = floor((width - w * k) / 2 + 0.5)
 			place(left, y, k)
 			local foot = y + h * k
@@ -620,7 +630,7 @@ function P.Band(parent, opts)
 					l[1]:ClearAllPoints()
 					l[1]:SetPoint("TOP", self, "TOPLEFT", P.Snap(self, left + l[2] * k), -P.Snap(self, y + LINE_GAP))
 				end
-				y = y + LINE_GAP + LINE_H
+				y = y + LINE_GAP + labelH
 			end
 			if k < 1 and self.psFitNote then
 				hint = string.format(L["Shown at %d%% to fit"], floor(k * 100 + 0.5))
@@ -996,7 +1006,9 @@ function P.Place(win, view, t, width, room, fresh)
 	if bands[f] then
 		host.Line:Hide()
 		local ok, h
-		if fresh and f:IsVisible() and not f.psDirty and f.psWidth == width and f.psRoom == maxH and f.psHeight then
+		if fresh and f:IsVisible() and not f.psDirty and f.psWidth == width and f.psHeight
+			and (f.psRoom == maxH or (not f.psHeightBound and f.psHeight <= maxH)) then
+			f.psRoom = maxH
 			ok, h = true, f.psHeight
 		else
 			ok, h = pcall(f.Layout, f, width, maxH)

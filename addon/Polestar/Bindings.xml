@@ -17,6 +17,9 @@
 	<Binding name="POLESTAR_MENU" category="Polestar">
 		Polestar.Bindings.Menu()
 	</Binding>
+	<Binding name="POLESTAR_FREE_QUESTS" category="Polestar">
+		Polestar.Bindings.FreeQuests()
+	</Binding>
 	<Binding name="POLESTAR_GOTO" category="Polestar">
 		Polestar.Bindings.GoTo()
 	</Binding>

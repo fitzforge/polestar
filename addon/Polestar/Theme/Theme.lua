@@ -223,6 +223,43 @@ SKIN_PALETTES.classic = gamePalette({
 })
 Theme.SKIN_PALETTES = SKIN_PALETTES
 Theme.SKIN_ORDER = { "polestar", "halo", "hearth", "forever", "blizzard", "classic" }
+-- Curated look lineup: ordered Polestar looks (9), Class looks (9), then
+-- authentic WoW-asset Game looks (3).
+local CURATED = {
+	order = {
+		-- Polestar Looks (Signature & Editorial)
+		"celestial", "obsidian", "folio", "tactical", "halo_craft",
+		"rose_pine", "nord", "ember", "mocha",
+		-- Class Looks (All 9 Classes)
+		"forest", "class_warrior", "class_paladin", "class_hunter", "class_rogue",
+		"class_priest", "class_shaman", "class_mage", "class_warlock",
+		-- Authentic WoW-Asset Game Looks (built-in GameSkins.lua)
+		"forever", "blizzard", "classic",
+	},
+	group = {
+		celestial = "polestar", obsidian = "polestar", folio = "polestar",
+		tactical = "polestar", halo_craft = "polestar",
+		rose_pine = "polestar", nord = "polestar", ember = "polestar", mocha = "polestar",
+		forest = "class", class_warrior = "class", class_paladin = "class",
+		class_hunter = "class", class_rogue = "class", class_priest = "class",
+		class_shaman = "class", class_mage = "class", class_warlock = "class",
+		forever = "game", blizzard = "game", classic = "game",
+	},
+	upgrade = {
+		polestar = "celestial",
+		halo = "halo_craft",
+		hearth = "folio",
+		forever_craft = "forever",
+		blizzard_craft = "blizzard",
+		classic_craft = "classic",
+	},
+	retired = {
+		vellum = true, lumen = true, beacon = true, aurora = true, hairline = true,
+		umbra = true, waymark = true, lanterns = true, sheen = true, atlas = true,
+		forever_craft = true, blizzard_craft = true, classic_craft = true,
+	},
+}
+Theme.SKIN_UPGRADE = CURATED.upgrade
 -- Skins hidden from the picker while their issues are fixed. A saved value
 -- naming a hidden skin resolves to the house style at load; the raw saved
 -- value is left alone so the player's choice restores when the skin returns.
@@ -690,28 +727,66 @@ function Theme.SkinId()
 	if drawing.id then return drawing.id end
 	if skinMemo and skinMemo.id then return skinMemo.id end
 	local k = get("ui.skin")
+	local up = not Theme._testShowHidden and CURATED.upgrade[k]
+	if up and SKINS[up] and not FAILED[up] and not HIDDEN_SKINS[up] then
+		k = up
+	end
 	local id = "polestar"
-	if SKINS[k] and not FAILED[k] and (Theme._testShowHidden or not HIDDEN_SKINS[k]) then id = k end
+	if SKINS[k] and not FAILED[k] and (Theme._testShowHidden or not HIDDEN_SKINS[k]) then
+		id = k
+	elseif SKINS["celestial"] and not FAILED["celestial"] and (Theme._testShowHidden or not HIDDEN_SKINS["celestial"]) then
+		id = "celestial"
+	end
 	if skinMemo then skinMemo.id = id end
 	return id
 end
 
 
--- The skin choices for the options: the built-in skins, then the skins other
--- addons registered, each with its addon. Installed skin addons that load
--- on demand load first (Theme.LoadInstalledSkins, Theme/SkinApi.lua), so
--- every skin the player has is listed. -> { { value, text, addon?, desc?, author? } }
+-- The skin choices for the options: curated looks in order (Polestar looks,
+-- then Game looks), followed by any remaining built-ins not superseded by an
+-- upgraded skin addon, and then any third-party community skins.
+-- -> { { value, text, addon?, desc?, author?, group? } }
 function Theme.SkinChoices()
 	if Theme.LoadInstalledSkins then Theme.LoadInstalledSkins() end
-	local out = {}
+	local out, added = {}, {}
+	local function addChoice(id)
+		if added[id] then return end
+		local s = SKINS[id]
+		if not (s and (Theme._testShowHidden or not HIDDEN_SKINS[id])) then return end
+		added[id] = true
+		local own = s.builtin or s.addon == "Polestar"
+		if s.builtin then
+			out[#out + 1] = { value = id, text = s.label(), group = CURATED.group[id] }
+		else
+			out[#out + 1] = {
+				value = id, text = s.name, addon = s.addon,
+				desc = s.desc, author = s.author, group = own and CURATED.group[id] or nil,
+			}
+		end
+	end
+	for _, id in ipairs(CURATED.order) do
+		if CURATED.group[id] ~= "game" then
+			local s = SKINS[id]
+			if s and (s.builtin or s.addon == "Polestar") then addChoice(id) end
+		end
+	end
 	for _, id in ipairs(Theme.SKIN_ORDER) do
 		local s = SKINS[id]
-		if s and (Theme._testShowHidden or not HIDDEN_SKINS[id]) then
-			if s.builtin then
-				out[#out + 1] = { value = id, text = s.label() }
-			else
-				out[#out + 1] = { value = id, text = s.name, addon = s.addon, desc = s.desc, author = s.author }
-			end
+		if s and s.builtin and not GAME_SKINS[id] then
+			local up = CURATED.upgrade[id]
+			local superseded = up and SKINS[up] and not FAILED[up] and not Theme._testShowHidden
+			if not superseded then addChoice(id) end
+		end
+	end
+	for _, id in ipairs(CURATED.order) do
+		if CURATED.group[id] == "game" then addChoice(id) end
+	end
+	for _, id in ipairs(Theme.SKIN_ORDER) do
+		local up = CURATED.upgrade[id]
+		local superseded = up and SKINS[up] and not FAILED[up] and not Theme._testShowHidden
+		local retired = CURATED.retired[id] and SKINS["celestial"] and not Theme._testShowHidden
+		if not superseded and not retired then
+			addChoice(id)
 		end
 	end
 	return out
@@ -1005,7 +1080,10 @@ local function resolve(id, schemeKey)
 		end
 	end
 	local custom = get("ui.bgColor")
-	if isColor(custom) then deriveGrounds(out, custom) end
+	if isColor(custom) then
+		deriveGrounds(out, custom)
+		out.menuBg = copy(out.panel)
+	end
 	-- The panels' and the sidebar's own grounds (alpha optional).
 	for _, gname in ipairs({ "panel", "sidebar" }) do
 		local c = get("ui." .. gname .. "Color")
@@ -1246,7 +1324,7 @@ end
 -- strength there): what the knob is seen against when on. On a light
 -- accent (Halo's yellow, a player's pale one) the shadow deepens until the
 -- knob reads at 3:1 against it.
--- -> { track, edge, knob, contact = { r, g, b }, shadow = { r, g, b, a } },
+-- -> { track, edge, knob, text, contact = { r, g, b }, shadow = { r, g, b, a } },
 -- shared per palette and state (read only), so repaints make no garbage.
 -- (Its helpers in a block of their own: this file is at Lua 5.1's 200 locals.)
 do
@@ -1256,7 +1334,7 @@ do
 	Theme.SWITCH_SHADOW_EDGE = 0.5
 	local function switchColors(pal, on, hover, enabled)
 		local ground, light = pal.panel, isLight(pal)
-		local track, edge, knob, shadowA
+		local track, edge, knob, text, shadowA
 		if on then
 			local t, p = pal.text, pal.panel
 			local lighter = Theme.Luminance(t[1], t[2], t[3]) >= Theme.Luminance(p[1], p[2], p[3]) and t or p
@@ -1269,6 +1347,8 @@ do
 			end
 			track = { track[1], track[2], track[3] }
 			edge = track
+			local ink = pal.onAccent or pal.text
+			text = { ink[1], ink[2], ink[3] }
 			shadowA = light and 0.45 or 0.7
 		else
 			track = light and shifted(ground, -0.07) or mix(ground, pal.shade, 0.55)
@@ -1276,6 +1356,7 @@ do
 			local wash = pal.toggle
 			edge = mix(ground, wash, math.min(1, (wash[4] or 1) * 1.6))
 			knob = { pal.textDim[1], pal.textDim[2], pal.textDim[3] }
+			text = knob
 			shadowA = light and 0.25 or 0.5
 		end
 		local s = pal.shade
@@ -1285,11 +1366,12 @@ do
 			end
 		end
 		if not enabled then
-			track, edge, knob = shifted(track, 0, 0.12), shifted(edge, 0, 0.12), shifted(knob, 0, 0.12)
+			track, edge, knob, text = shifted(track, 0, 0.12), shifted(edge, 0, 0.12), shifted(knob, 0, 0.12), shifted(text, 0, 0.12)
 			shadowA = shadowA * 0.5
 		end
 		return {
 			track = { track[1], track[2], track[3] }, edge = { edge[1], edge[2], edge[3] }, knob = { knob[1], knob[2], knob[3] },
+			text = { text[1], text[2], text[3] },
 			shadow = { s[1], s[2], s[3], shadowA }, contact = mix(track, s, shadowA * Theme.SWITCH_SHADOW_EDGE),
 		}
 	end

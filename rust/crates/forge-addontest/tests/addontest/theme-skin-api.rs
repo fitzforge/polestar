@@ -1805,7 +1805,7 @@ fn the_skin_picker_shows_every_installed_look_in_its_group_on_a_grid_that_fits_t
 	let out = run_all_cards(
 		r##"
 		local ids, mine = {}, {}
-		for _, c in ipairs(T.SkinChoices()) do ids[#ids + 1] = c.value; if not c.addon then mine[c.value] = true end end
+		for _, c in ipairs(T.SkinChoices()) do ids[#ids + 1] = c.value; if not c.addon or c.group then mine[c.value] = true end end
 		local function rowOf(id) return mine[id] and row or more end
 		local cards = {}
 		for _, id in ipairs(ids) do
@@ -1852,14 +1852,14 @@ fn the_skin_picker_shows_every_installed_look_in_its_group_on_a_grid_that_fits_t
 		for _, width in ipairs({ 560, 720, 980 }) do main[#main + 1] = grid(row, width); small[#small + 1] = grid(more, width) end
 		emit({ count = #ids, cards = cards, heads = headsOf(row), moreHeads = #headsOf(more), main = main, small = small })"##,
 	);
-	assert_eq!(out["count"], 17, "the six built in, the nine in the download, Atlas (in the same folder) and the example");
+	assert_eq!(out["count"], 22, "the 9 Polestar looks, 9 Class looks, 3 Game looks, and the example");
 	for c in out["cards"].as_array().unwrap() {
 		let id = c["id"].as_str().unwrap();
 		assert_eq!(c["shown"], true, "{id}: its card");
 		assert_eq!(c["swatch"], true, "{id}: drawn as a native palette swatch");
 		assert!(!c["name"].as_str().unwrap_or("").is_empty(), "{id}: labelled");
 	}
-	assert_eq!(out["heads"], json!(["Polestar looks", "Game looks"]), "the main row: Polestar's looks, then the game's");
+	assert_eq!(out["heads"], json!(["Polestar looks", "Class looks", "Game looks"]), "the main row: Polestar's looks, Class looks, then the game's");
 	assert_eq!(out["moreHeads"], 0, "More looks: its section's title alone");
 	let g = |k: &str, i: usize| json!([out[k][i]["fits"], out[k][i]["overlap"]]);
 	for i in 0..3 {
@@ -1878,22 +1878,28 @@ fn a_skin_card_click_picks_the_look_and_the_card_under_the_pointer_lights() {
 	let out = run_all_cards(
 		r##"
 		local function edge(c) return { hexOf({ c.psBorder[1]:GetVertexColor() }), c.psBorderSize, c.Check:IsShown() } end
-		local mine = more.psCardBy
-		mine.vellum:Click("LeftButton")
-		local out = { skin = T.SkinId(), vellum = edge(mine.vellum), polestar = edge(by.polestar), accent = hexOf({ T.Accent() }) }
-		local rest = edge(mine.beacon)
-		mine.beacon:GetScript("OnEnter")(mine.beacon)
-		out.hover = { edge(mine.beacon), hexOf({ mine.beacon.Name:GetTextColor() }) }
-		mine.beacon:GetScript("OnLeave")(mine.beacon)
-		out.left = edge(mine.beacon)
+		local extra = more.psCardBy
+		by.folio:Click("LeftButton")
+		local out = { skin = T.SkinId(), folio = edge(by.folio), celestial = edge(by.celestial), accent = hexOf({ T.Accent() }) }
+		local rest = edge(by.obsidian)
+		by.obsidian:GetScript("OnEnter")(by.obsidian)
+		out.hover = { edge(by.obsidian), hexOf({ by.obsidian.Name:GetTextColor() }) }
+		by.obsidian:GetScript("OnLeave")(by.obsidian)
+		out.left = edge(by.obsidian)
 		out.rest = rest
+		extra.moonlit:Click("LeftButton")
+		out.addonSkin = T.SkinId()
+		out.moonlit = edge(extra.moonlit)
+		out.addonAccent = hexOf({ T.Accent() })
 		emit(out)"##,
 	);
-	assert_eq!(out["skin"], "vellum");
-	assert_eq!(out["vellum"], json!([out["accent"].clone(), 2, true]), "the chosen card: the accent edge, 2px, the check");
-	assert_eq!(out["polestar"][2], false, "no check on another card");
+	assert_eq!(out["skin"], "folio");
+	assert_eq!(out["folio"], json!([out["accent"].clone(), 2, true]), "the chosen card: the accent edge, 2px, the check");
+	assert_eq!(out["celestial"][2], false, "no check on another card");
 	assert_ne!(out["hover"][0][0], out["rest"][0], "under the pointer: a lighter edge");
 	assert_eq!(out["left"], out["rest"], "back when the pointer leaves");
+	assert_eq!(out["addonSkin"], "moonlit");
+	assert_eq!(out["moonlit"], json!([out["addonAccent"].clone(), 2, true]), "a third-party skin card on More looks picks the look too");
 }
 
 // A variant drawn from another look, picked while its skin is in use and the guide window shows: the window is

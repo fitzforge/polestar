@@ -7,9 +7,48 @@
 use forge_addontest::{emitted, Addon, RunAddon};
 use serde_json::Value;
 
-// Each skin's id, the addon the picker names (Polestar: ours, all in Polestar_Skins/Skins), and its variants
-// (none: the skin alone). Also read by ui-switch.rs.
+// Curated bundled skins (18) plus legacy retired skins (9), all in Polestar_Skins/Skins.
+// Also read by ui-switch.rs.
+const CURATED_IDS: &[&str] = &[
+	"celestial",
+	"obsidian",
+	"folio",
+	"tactical",
+	"halo_craft",
+	"rose_pine",
+	"nord",
+	"ember",
+	"mocha",
+	"forest",
+	"class_warrior",
+	"class_paladin",
+	"class_hunter",
+	"class_rogue",
+	"class_priest",
+	"class_shaman",
+	"class_mage",
+	"class_warlock",
+];
+
 pub(crate) const SKINS: &[(&str, &str, &[&str])] = &[
+	("celestial", "Polestar", &[]),
+	("obsidian", "Polestar", &[]),
+	("folio", "Polestar", &[]),
+	("tactical", "Polestar", &[]),
+	("halo_craft", "Polestar", &[]),
+	("rose_pine", "Polestar", &[]),
+	("nord", "Polestar", &[]),
+	("ember", "Polestar", &[]),
+	("mocha", "Polestar", &[]),
+	("forest", "Polestar", &[]),
+	("class_warrior", "Polestar", &[]),
+	("class_paladin", "Polestar", &[]),
+	("class_hunter", "Polestar", &[]),
+	("class_rogue", "Polestar", &[]),
+	("class_priest", "Polestar", &[]),
+	("class_shaman", "Polestar", &[]),
+	("class_mage", "Polestar", &[]),
+	("class_warlock", "Polestar", &[]),
 	("vellum", "Polestar", &[]),
 	("lumen", "Polestar", &[]),
 	("beacon", "Polestar", &[]),
@@ -49,8 +88,11 @@ local out = {{ notes = {{}}, skins = {{}} }}
 for _, l in ipairs(Polestar.DebugLog(800)) do
 	if tostring(l):find("(Polestar)", 1, true) then out.notes[#out.notes + 1] = tostring(l) end
 end
-local listed = {{}}
+local listed, listedHidden = {{}}, {{}}
 for _, c in ipairs(T.SkinChoices()) do listed[c.value] = c.addon or false end
+T._testShowHidden = true
+for _, c in ipairs(T.SkinChoices()) do listedHidden[c.value] = c.addon or false end
+T._testShowHidden = false
 Polestar.Set("ui.shown", true)
 local function paint()
 	Polestar.UI.GuideFrame.Layout()
@@ -67,6 +109,7 @@ for _, s in ipairs(SKINS) do
 		out.skins[#out.skins + 1] = {{
 			key = s.id .. (v and ("/" .. v) or ""),
 			listed = listed[s.id] or false,
+			listedHidden = listedHidden[s.id] or false,
 			inUse = T.SkinId() == s.id,
 			failed = info and info.failed or false,
 			legible = T.Legibility(T.Palette()) >= 1,
@@ -95,7 +138,12 @@ fn every_bundled_skin_registers_as_given_and_paints_polestar_in_each_variant_wit
 		let key = s["key"].as_str().unwrap();
 		let id = key.split('/').next().unwrap();
 		let addon = SKINS.iter().find(|(i, _, _)| *i == id).unwrap().1;
-		assert_eq!(s["listed"], addon, "{key}: in the picker with its addon");
+		if CURATED_IDS.contains(&id) {
+			assert_eq!(s["listed"], addon, "{key}: curated skin in the picker with its addon");
+		} else {
+			assert_eq!(s["listed"], false, "{key}: retired skin hidden from the default picker");
+			assert_eq!(s["listedHidden"], addon, "{key}: retired skin still listed under _testShowHidden");
+		}
 		assert_eq!(s["inUse"], true, "{key}: in use once picked");
 		assert_eq!(s["failed"], false, "{key}: a painter or hook raised");
 		assert_eq!(s["legible"], true, "{key}: legible as painted");
@@ -164,6 +212,7 @@ fn every_bundled_skin_s_arrow_text_reads_over_a_night_zone() {
 	let script = format!(
 		r#"
 local T, N = Polestar.Theme, Polestar.Nav
+T._testShowHidden = true
 local A = N.arrow
 local out = {{}}
 local function rgb(fs) local r, g, b = fs:GetTextColor(); return {{ r, g, b }} end
@@ -212,6 +261,7 @@ fn every_look_s_lines_on_the_game_s_tooltip_read_at_4_5_1_on_its_dark_ground() {
 	let script = format!(
 		r#"
 local T, W, G = Polestar.Theme, Polestar.Widgets, Polestar.Gear
+T._testShowHidden = true
 local GROUND = {{ 0.09, 0.09, 0.19 }}
 Polestar.Set("gear.enabled", true)
 Polestar.Set("gear.tooltip", true)
@@ -467,6 +517,7 @@ fn every_look_shows_the_tab_strip_with_two_guides_open_normal_and_compact_at_eve
 	let script = format!(
 		r#"
 local T, E, GF = Polestar.Theme, Polestar.Engine, Polestar.UI.GuideFrame
+T._testShowHidden = true
 Polestar.RegisterPack({{ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" }})
 for _, id in ipairs({{ "a", "b" }}) do
 	Polestar.RegisterGuide({{ id = "test/" .. id, pack = "test", title = "Guide " .. id:upper(), minLevel = 1, maxLevel = 60,
@@ -561,11 +612,12 @@ emit({{ atLoad = atLoad, afterAtlas = afterAtlas, inUse = inUse, afterList = #wa
 		ids.join(", ")
 	);
 	let out = emitted(&RunAddon { stubs: vec!["stub_world.lua"], addons: with_skins(), login: true, script, ..Default::default() }).remove(0);
-	assert_eq!(out["atLoad"], ids.len(), "loading the folder builds none: {out}");
+	assert_eq!(out["atLoad"], ids.len() - 1, "loading the folder builds only the default celestial skin: {out}");
 	assert_eq!(out["inUse"], "atlas", "{out}");
 	assert_eq!(out["atlasInfo"], true);
 	let after: Vec<&str> = out["afterAtlas"].as_array().unwrap().iter().map(|v| v.as_str().unwrap()).collect();
-	assert_eq!(after.len(), ids.len() - 1, "Atlas built alone: {out}");
+	assert_eq!(after.len(), ids.len() - 2, "Atlas built alone beside default celestial: {out}");
 	assert!(!after.contains(&"atlas"), "{out}");
+	assert!(!after.contains(&"celestial"), "{out}");
 	assert_eq!(out["afterList"], 0, "the settings' list builds the rest: {out}");
 }

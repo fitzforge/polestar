@@ -588,7 +588,7 @@ function Lookup.AcceptPre(goal, q)
 	-- What to know about taking it (the Codex's howAccept, our public words: Rabine Saturna offers A Reliquary
 	-- of Purity only after a visit inside Dire Maul, #4898): on the accept, not the step's note, which goes
 	-- with the objectives and may be a later step.
-	local how = q and type(q.howAccept) == "string" and q.howAccept ~= "" and q.howAccept or nil
+	local how = q and type(q.howAccept) == "string" and q.howAccept ~= "" and L[q.howAccept] or nil
 	if how then goal.note = goal.note and (how .. " " .. goal.note) or how end
 	local all, any = q and q.pre or nil, q and q.preAny or nil
 	local titles
@@ -969,7 +969,7 @@ local function questStep(q, from, isTarget, opts)
 	local step = { title = q.title, goals = goals }
 	-- How the quest is done beyond its objectives (the Codex's `how`, our
 	-- public words: Powering the Pylons' mana from the rifts, #2714), first.
-	local how = type(q.how) == "string" and q.how ~= "" and q.how or nil
+	local how = type(q.how) == "string" and q.how ~= "" and L[q.how] or nil
 	if how or #order > 0 or #talks > 0 or #made > 0 or #summons > 0 then
 		local lines = {}
 		if how then lines[1] = how end

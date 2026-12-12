@@ -765,6 +765,7 @@ L["Polestar is already in Lite Mode (routes, guide window, pathing, Dungeons and
 L["Switched to Lite Mode: routes, the guide window, pathing, Dungeons and Attunements are on. Switch back anytime with /polestar full or in Settings."] = "In den Lite-Modus gewechselt: Routen, Guide-Fenster, Wegfindung, Dungeons und Einstimmungen sind an. Jederzeit zurück mit /polestar full oder in den Einstellungen."
 L["Switch to Lite Mode (routes, guide window, pathing, Dungeons and Attunements)"] = "In den Lite-Modus wechseln (Routen, Guide-Fenster, Wegfindung, Dungeons und Einstimmungen)"
 L["Mode: Lite Mode (routes, guide window, pathing, Dungeons and Attunements). Use /polestar full to switch."] = "Modus: Lite-Modus (Routen, Guide-Fenster, Wegfindung, Dungeons und Einstimmungen). Wechsle mit /polestar full."
+-- L["Free mode: Your quests"] = ""
 
 -- Core/Engine.lua
 L["Quest"] = "Quest"
@@ -3455,6 +3456,10 @@ L["Transmogrifier"] = "Transmogrifizierer"
 L["No %s for your side."] = "Kein Ziel (%s) für deine Fraktion."
 L["Battlemaster"] = "Kampfmeister"
 L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight master, stable master or battlemaster"] = "Den Pfeil auf den nächsten Lehrer, Klassenlehrer, Reparaturhändler, Reagenzienhändler, Händler, Gastwirt, die nächste Bank, den nächsten Briefkasten, das nächste Auktionshaus, den nächsten Flugmeister, Stallmeister oder Kampfmeister richten"
+-- L["Friendly auction house"] = ""
+-- L["Friendly"] = ""
+-- L["Neutral auction house"] = ""
+-- L["Any"] = ""
 
 -- Nav/Prompts.lua
 L["travel button: Hearth"] = "Ruhestein"
@@ -4633,7 +4638,7 @@ L["Turn off the \"quests aren't part of your route\" line and the guide window's
 L["Steps, floors, cave mouths and flights fixed. Found something off? Type %s."] = "Schritte, Stockwerke, Höhleneingänge und Flüge korrigiert. Etwas falsch? Gib %s ein."
 L["Ground trail (beta)"] = "Bodenspur (Beta)"
 L["Sparkles on the ground along the guide's walking route. Turn it on in Settings > Guiding > Ground trail, or type %s."] = "Funken auf dem Boden entlang der Laufroute des Guides. Schalte sie in den Einstellungen unter Führung > Bodenspur ein oder tippe %s."
-L["Find players on your quests who run Polestar and group in a click. Off until you turn it on in Settings > Group Finder."] = "Finde Spieler mit Polestar bei deinen Quests und bilde mit einem Klick eine Gruppe. Aus, bis du es in den Einstellungen unter Gruppensuche einschaltest."
+L["Find players on your quests who run Polestar and group in a click. Off until you turn it on in Settings > Group Finder."] = "Finde Polestar-Spieler bei deinen Quests und bilde per Klick eine Gruppe. Aus, bis du es unter Einstellungen > Gruppensuche einschaltest."
 L["Getting there"] = "Der Weg dorthin"
 L["More places reachable on foot; Hearthstone and class teleports where they save the walk; flights only where you've been."] = "Mehr Orte zu Fuß erreichbar; Ruhestein und Klassenteleports, wo sie den Weg sparen; Flüge nur dort, wo du schon warst."
 L["Free mode, steadier"] = "Freier Modus, stabiler"
@@ -4796,7 +4801,6 @@ L["How solid the arrow and its text are."] = "Wie deckend der Pfeil und sein Tex
 L["Glow"] = "Leuchten"
 L["The soft light under the flat arrow, behind the arrival ring and behind a travel instruction's sign."] = "Das weiche Licht unter dem flachen Pfeil, hinter dem Ankunftsring und hinter dem Schild einer Reiseanweisung."
 L["On arrival the ring breathes, and the skins' check follows the ring. Off: a still ring, the check at once."] = "Bei der Ankunft atmet der Ring, und das Häkchen der Designs folgt dem Ring. Aus: ein ruhiger Ring, das Häkchen sofort."
-L["Turning"] = "Drehung"
 L["How quickly the arrow swings round to a new direction. Only its movement on screen: where it points is the same."] = "Wie schnell der Pfeil in eine neue Richtung schwenkt. Nur seine Bewegung auf dem Bildschirm: Wohin er zeigt, bleibt gleich."
 L["Snappy"] = "Zackig"
 L["Smooth"] = "Fließend"
@@ -4854,6 +4858,9 @@ L["The windows' scheme"] = "Das Schema der Fenster"
 L["Dedicated theme"] = "Eigene Gestaltung"
 L["The skin the arrow is drawn in: its colours, dart, glow and text. The windows' (the default), or another, so the arrow keeps one look whatever skin the windows wear."] = "Das Design, in dem der Pfeil gezeichnet wird: seine Farben, Pfeilspitze, Leuchten und Text. Das der Fenster (Standard) oder ein anderes, damit der Pfeil sein Aussehen behält, welches Design die Fenster auch tragen."
 L["The colour scheme the arrow is drawn in, on Polestar's own look: the windows' (the default), or another. A skin that brings its own colours greys this out."] = "Das Farbschema, in dem der Pfeil im eigenen Look von Polestar gezeichnet wird: das der Fenster (Standard) oder ein anderes. Ein Design mit eigenen Farben graut dies aus."
+-- L["Basic"] = ""
+-- L["Themed 3D arrows"] = ""
+-- L["Turn speed"] = ""
 
 -- Nav/PinsOptions.lua
 L["Show node spawns for my gathering guides"] = "Fundorte für meine Sammelguides zeigen"
@@ -5272,7 +5279,6 @@ L["The size of Polestar's text, apart from the window scale. The guide window ha
 -- L["Skins from other addons. A click puts one on; right-click goes back to Polestar's own look."] = ""
 -- L["Pick a clean background tint for every Polestar window, or leave it on Skin default to match your chosen theme. Use the colour swatch beside Background to pick any custom colour."] = ""
 -- L["Muted text"] = ""
--- L["Skins from other addons. A click puts one on; right-click goes back to Polestar's own look."] = ""
 
 -- UI/Looks/GuideWindow.lua
 L["Marshal Dughan"] = "Marschall Dughan"
@@ -5434,14 +5440,6 @@ L["Where the cards round the window stand (Optional, While you're here, Along th
 -- L["Quests of later steps you can pick up or hand in on your way, under the step (Atlas: their card)."] = ""
 -- L["Your group's progress on the step's quests, under the step (Atlas: their card)."] = ""
 -- L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, under Layout."] = ""
--- L["Polestar's layout always folds finished goals into one line. Pick a layout that keeps them, such as Atlas, under Essentials > Layout."] = ""
--- L["Polestar's layout draws the Journey under the step. Pick a layout with more Journey styles, such as Atlas, under Essentials > Layout."] = ""
--- L["Panels & cards"] = ""
--- L["The quests close by you can do on the way, in the window (Atlas: their card). Off, they still show on the arrow and the map."] = ""
--- L["Polestar's layout shows optional goals in the step. Pick a layout with cards, such as Atlas, under Essentials > Layout."] = ""
--- L["The step's optional goals on a card of their own (Atlas). Off, they stay in the step's rows."] = ""
--- L["Quests of later steps you can pick up or hand in on your way, under the step (Atlas: their card)."] = ""
--- L["Your group's progress on the step's quests, under the step (Atlas: their card)."] = ""
 -- L["Polestar's own layout: the step, its parts and Up next in one window."] = ""
 -- L["The whole window: the tabs, the step bar, the step and its parts, Up next and the progress bar."] = ""
 -- L["Alpha: super compact is new and may still change."] = ""
@@ -6910,6 +6908,9 @@ L["%d kills · %d quests"] = "%d Tötungen · %d Quests"
 -- L["Keybinds & Gamepad"] = ""
 -- L["Keyboard shortcuts, action keybindings and gamepad controls for Polestar."] = ""
 
+-- GroupFinder/UI/PartyBox.lua
+-- L["not accepted"] = ""
+
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Zurück zu %s"
 -- L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute (/polestar free). Press again to go back to your guide."] = "Deine eigenen Quests als Guide, in einem eigenen Tab: Der Pfeil nimmt sie in der Reihenfolge, die für den Weg am meisten erledigt, oder die nächste zuerst, oder die meisten EP pro Minute (/polestar free). Erneut drücken, um zu deinem Guide zurückzukehren."
@@ -7685,3 +7686,4 @@ L["%d kills · %d quests"] = "%d Tötungen · %d Quests"
 -- L["Dynamic Questing, Lookup, Dungeons and Group Finder"] = "Dynamisches Questen, Nachschlagen, Dungeons und Gruppensuche"
 -- L["Just the routes, the guide window and the arrow."] = "Nur die Routen, das Guide-Fenster und der Pfeil."
 -- L["Guide pins on the world map and minimap"] = "Guide-Markierungen auf Weltkarte und Minikarte"
+-- L["Turning"] = "Drehung"

@@ -673,6 +673,15 @@ local function mapZoneOf(map, c, wx, wy, target)
 				end
 				if not joined then return map end
 			end
+			-- The walking maps hold one zone per 33-yard chunk, so a point within a chunk of the target's own zone is
+			-- on the border and may read as the neighbour's: the Ancient Egg's spot in Jintha'Alor (Hinterlands) reads
+			-- Arathi Highlands while the chunks beside it read Hinterlands, and the plan flew to Arathi for it (#5927).
+			-- Only a point whose neighbours all read the other zone moves to it.
+			for dx = -34, 34, 34 do
+				for dy = -34, 34, 34 do
+					if (dx ~= 0 or dy ~= 0) and D.ZoneAt(c, wx + dx, wy + dy) == map then return map end
+				end
+			end
 			return at
 		end
 		if wildZone[map] then return nil end
