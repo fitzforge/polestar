@@ -4069,3 +4069,19 @@ test("forever/alliance/50-60/01-burning-steppes.guide: Feeshy's report: Ravencre
 	assert.ok(gate.some((p) => p.k === 'turnedin' && !p.neg && [].concat(p.q).includes(3451)), 'the hand-in waits for Signal for Pickup');
 	assert.ok(!gate.some((p) => p.k === 'has'), 'not for the flare gun in the bags');
 });
+
+
+// #6105 (Gillesf31): Raene's Cleansing. Krolg only speaks to a furbolg, and Furbolg Form from Dartol's Rod of
+// Transformation runs out while Ran Bloodtooth and his guards are killed. The second Krolg step (turn in 1045, take
+// 1046) had no use row, so the item button did not come back and Krolg was hostile. The record puts the rod's use
+// right before the hand-in, where the first Krolg step has it for 1030. A generated guide takes it at the next build.
+test('forever/alliance/06-wetlands.guide: the second Krolg visit uses the rod again before the hand-in (#6105)', () => {
+	const rec = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes.find((f) => f.id === 'use-row-1045-turnin-06-wetlands');
+	assert.ok(rec, 'a guide-fixes record carries the use row');
+	assert.deepEqual(rec.at, { quest: 1045, goal: 'turnin', guide: 'forever/alliance/06-wetlands' });
+	assert.equal(rec.faction, 'Alliance');
+	assert.deepEqual(rec.rows, { before: ['use 5462 @50.8,75.0 map 1440'] }, "the rod's use right before the hand-in");
+	assert.equal(rec.issue, 6105);
+	const first = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes.find((f) => f.id === 'use-row-1030-turnin-06-wetlands');
+	assert.deepEqual(rec.rows, first.rows, 'the same use row as the first Krolg step');
+});
