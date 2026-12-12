@@ -27,6 +27,10 @@
 --     opens Stat weights (Gear.ShowWeightsSetting). Panels without that
 --     heading (the map's quest details) have none; their choices' tooltips
 --     say it.
+-- A reward chosen ahead in the guide window (qol.rewardPreselect,
+-- QoL/RewardPicks.lua) is the one to take: on the quest giver's panel it
+-- gets the accent frame in place of the best, it is selected when the panel
+-- opens (the client's QuestInfoItem_OnClick), and auto-pick takes it.
 -- Hovering a choice shows Gear's comparison line ("+12% upgrade · Head")
 -- through Polestar.Hooks (the client's SetQuestItem / SetQuestLogItem run the
 -- item tooltip post-calls).
@@ -43,7 +47,7 @@ local L = ns.L
 local QoL = ns.QoL
 local Client = QoL.Client
 
-local type, pairs, format, sort = type, pairs, string.format, table.sort
+local type, pairs, ipairs, format, sort, pcall = type, pairs, ipairs, string.format, table.sort, pcall
 
 local Rewards = {}
 QoL.Rewards = Rewards
@@ -130,6 +134,32 @@ local function unscored(G, probe, id)
 	return inv ~= nil and slots[inv] == nil
 end
 
+-- One reward choice: { index, link, itemID, count, value, upgrade, delta },
+-- whether all of it is known (link, price, an enabled Gear's verdict), and
+-- whether its link and price are.
+local function readChoice(G, i, link, count, itemID)
+	local complete, priced = true, true
+	local price = Client.SellPrice(link or itemID)
+	if not link or price == nil then complete, priced = false, false end
+	local stack = (count and count > 0) and count or 1
+	local c = { index = i, link = link, itemID = itemID, count = count or 1, value = (price or 0) * stack }
+	-- Gear can judge an uncached choice from its ID (ItemDB stats).
+	local probe = link or (type(itemID) == "number" and itemID > 0 and "item:" .. itemID) or nil
+	if G and probe then
+		local up, delta = G.IsUpgrade(probe)
+		c.upgrade, c.delta = up and true or false, delta
+		-- false,nil means both "not usable" and "not loaded yet" in
+		-- IsUpgrade. Only a settled comparison distinguishes the two.
+		local verdict = G.CompareToEquipped and G.CompareToEquipped(probe)
+		if (not verdict and not unscored(G, probe, itemID)) or (verdict and verdict.usable and delta == nil) then
+			complete = false
+		end
+	elseif G then
+		complete = false
+	end
+	return c, complete, priced
+end
+
 -- Read the shown choices (the quest giver's panel, or the quest log's when
 -- fromLog). complete = every link, price and enabled gear verdict known;
 -- priced = every link and price known (the coin needs no gear verdict).
@@ -139,27 +169,30 @@ function Rewards.ReadChoices(fromLog)
 	local G = gear()
 	for i = 1, n do
 		local link, count, itemID = choiceInfo(i, fromLog)
-		local price = Client.SellPrice(link or itemID)
-		if not link or price == nil then complete, priced = false, false end
-		local stack = (count and count > 0) and count or 1
-		local c = { index = i, link = link, itemID = itemID, count = count or 1, value = (price or 0) * stack }
-		-- Gear can judge an uncached choice from its ID (ItemDB stats).
-		local probe = link or (type(itemID) == "number" and itemID > 0 and "item:" .. itemID) or nil
-		if G and probe then
-			local up, delta = G.IsUpgrade(probe)
-			c.upgrade, c.delta = up and true or false, delta
-			-- false,nil means both "not usable" and "not loaded yet" in
-			-- IsUpgrade. Only a settled comparison distinguishes the two.
-			local verdict = G.CompareToEquipped and G.CompareToEquipped(probe)
-			if (not verdict and not unscored(G, probe, itemID)) or (verdict and verdict.usable and delta == nil) then
-				complete = false
-			end
-		elseif G then
-			complete = false
-		end
+		local c, done, known = readChoice(G, i, link, count, itemID)
+		if not done then complete = false end
+		if not known then priced = false end
 		list[i] = c
 	end
 	return list, complete, priced
+end
+
+-- The choice auto-pick would take among a quest's reward items, ahead of the
+-- reward panel (the guide window's choices, UI/GearPick.lua): the same
+-- ranking (Rewards.Rank) over one of each item, as the quest data lists no
+-- counts. -> itemID | nil while an item's link, price or gear verdict is unknown.
+function Rewards.BestOf(ids)
+	if type(ids) ~= "table" or #ids < 2 then return nil end
+	local G = gear()
+	local list = {}
+	for i, id in ipairs(ids) do
+		local link = Client.ItemLink(id)
+		local c, done = readChoice(G, i, link, 1, id)
+		if not done then return nil end
+		list[i] = c
+	end
+	local order = Rewards.Rank(list)
+	return order[1] and ids[order[1]] or nil
 end
 
 ---------------------------------------------------------------------------
@@ -371,6 +404,15 @@ end
 local generation = 0
 Rewards.best, Rewards.reason = nil, nil
 
+-- The quest giver's panel index of the reward chosen ahead for its quest, or nil.
+local function chosen()
+	local P = QoL.RewardPicks
+	if not (P and P.On() and GetQuestID) then return nil end
+	local q = ns.Compat.Readable(GetQuestID())
+	local id = type(q) == "number" and P.Get(q)
+	return id and P.PanelIndex(id) or nil
+end
+
 -- Draw the marks on the shown reward panel (none while Polestar is hidden).
 -- -> whether the best choice is marked, or nil when there is no best to mark.
 function Rewards.Mark()
@@ -383,7 +425,10 @@ function Rewards.Mark()
 	if #choices == 0 then return nil end
 	-- The best waits for complete item data, or for auto-pick's settled answer.
 	local best, reason
-	if #choices >= 2 then
+	local mine = not fromLog and #choices >= 2 and chosen()
+	if mine then
+		best = mine
+	elseif #choices >= 2 then
 		if complete then
 			local order
 			order, reason = Rewards.Rank(choices)
@@ -445,6 +490,33 @@ local function mayTake(gen, quest)
 	return gen == generation and quest and questID() == quest and QoL.On("rewardAutoPick") and not QoL.Shift() and not ns.PauseHides("automation")
 end
 
+-- Select the choice on the panel, as the player's click would (the
+-- client's QuestInfoItem_OnClick: its highlight and QuestInfoFrame.itemChoice).
+local function selectChoice(index)
+	local frame = rewardsFrame()
+	local b = frame and choiceButtons(frame)[index]
+	if not (b and QuestInfoItem_OnClick) then return end
+	if IsModifiedClick and IsModifiedClick() then return end -- would link the item instead
+	pcall(QuestInfoItem_OnClick, b)
+end
+
+-- A reward chosen ahead: framed and selected, and taken when auto-pick is on.
+local function takeChosen(gen, quest, index, choices)
+	Rewards.best, Rewards.reason = index, "chosen"
+	Rewards.Mark()
+	selectChoice(index)
+	if not mayTake(gen, quest) then return end
+	local money = GetQuestMoneyToGet and ns.Compat.Readable(GetQuestMoneyToGet())
+	if money ~= 0 or not GetQuestReward then return end
+	local function take()
+		GetQuestReward(index)
+		ns.Notice(format(L["Took %s (%s)."], choices[index] and choices[index].link or ("#" .. index), L["your choice"]))
+	end
+	local delay = ns.Automation and ns.Automation.Delay()
+	if not delay then return take() end
+	ns.After(delay, function() if mayTake(gen, quest) then take() end end)
+end
+
 local function evaluate(gen, tries, quest)
 	if gen ~= generation then return end
 	if quest and questID() ~= quest then return end
@@ -453,6 +525,8 @@ local function evaluate(gen, tries, quest)
 		Rewards.Mark()
 		return
 	end
+	local mine = chosen()
+	if mine then return takeChosen(gen, quest, mine, choices) end
 	if not complete and tries < RETRIES and C_Timer and C_Timer.After then
 		-- Meanwhile: the upgrades known so far, without a best.
 		if tries == 0 then Rewards.Mark() end
@@ -494,7 +568,7 @@ end
 
 function Rewards.OnQuestComplete()
 	reset()
-	if not (QoL.On("rewardHighlight") or QoL.On("rewardAutoPick")) then return end
+	if not (QoL.On("rewardHighlight") or QoL.On("rewardAutoPick") or chosen()) then return end
 	local gen, quest = generation, questID()
 	-- The panel lays its buttons out in the same event; mark them after it.
 	if C_Timer and C_Timer.After then
@@ -531,7 +605,7 @@ ns.RegisterEvent("QUEST_FINISHED", reset)
 ns.RegisterEvent("GET_ITEM_INFO_RECEIVED", function() if shown() then schedule() end end)
 ns.On("GEAR_UPDATED", function() if shown() then schedule() end end)
 ns.On("SETTING_CHANGED", function(path)
-	if path == "qol.rewardAutoPick" or path == "qol.rewardHighlight" or path == "qol" or path == "" then
+	if path == "qol.rewardAutoPick" or path == "qol.rewardHighlight" or path == "qol.rewardPreselect" or path == "qol" or path == "" then
 		reset()
 		schedule()
 	end

@@ -426,6 +426,23 @@ test('the real gear-reward link remains above the objective overlay and keeps it
 	assert.equal(out.navigation, 0);
 });
 
+test('the reward choices under a turn-in stay above the objective overlay', () => {
+	const [out] = run(`
+		Polestar.ItemDB = Polestar.ItemDB or {}
+		Polestar.ItemDB.Quest = function(q) return { id = q, choices = { 101, 102 }, items = {} } end
+		uistub.setGuide(uistub.elwynn, 4)
+		settle()
+		local row = assert(rowFor("Kobold Camp Cleanup"))
+		local strip = assert(row.psRewardChoices, "reward choices missing")
+		local b = assert(targetFor(row), "row overlay missing")
+		local listed = false
+		for _, c in ipairs(b.psControls or {}) do if c == strip then listed = true end end
+		emit({ shown = strip:IsShown(), listed = listed, above = strip:GetFrameLevel() > b:GetFrameLevel() })`);
+	assert.equal(out.shown, true);
+	assert.equal(out.listed, true, 'the overlay counts the strip as one of the row\'s controls');
+	assert.equal(out.above, true);
+});
+
 test('an accept goal shows a muted reward line when its quest pick is an upgrade', () => {
 	const [out] = run(`
 		local asked = {}

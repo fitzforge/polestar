@@ -8,9 +8,11 @@
 -- steps, or of the guides after the loaded one, at the NPC the player talks
 -- to (Engine.WantsQuest: Own.aheadWants, with its guards: gates, level,
 -- timers, the log's room); a reward with
--- several choices is always
--- left to the player, as are quests that cost money or flag for PvP, and
--- (behavior.warnClosing) quests that close another one for good.
+-- several choices is left to the player unless one was chosen ahead in the
+-- guide window (qol.rewardPreselect, QoL/RewardPicks.lua: then that one is
+-- taken; the choice never hands in a quest automation would leave), as
+-- are quests that cost money or flag for PvP, and (behavior.warnClosing)
+-- quests that close another one for good.
 --
 -- After an accept or turn-in of its own, the game often opens the NPC's next
 -- window by itself: the follow-up of the quest just handed in, or the NPC's
@@ -272,19 +274,34 @@ local function onProgress()
 	if IsQuestCompletable and IsQuestCompletable() and CompleteQuest then CompleteQuest() end
 end
 
+-- The reward panel's index of the reward chosen ahead for q in the guide
+-- window (QoL/RewardPicks.lua, qol.rewardPreselect), or nil. It changes
+-- nothing about whether a quest is handed in, only which reward is taken.
+local function chosenIndex(q)
+	local P = ns.QoL and ns.QoL.RewardPicks
+	if not (P and P.On() and q and q ~= 0) then return nil end
+	local id = P.Get(q)
+	return id and P.PanelIndex(id) or nil
+end
+
 local function onComplete()
 	if not canTurnIn() then return end
 	local q = questID()
 	if not wantsTurnIn(q) then return end
 	local choices = GetNumQuestChoices and GetNumQuestChoices() or 0
+	local take = choices == 1 and 1 or 0
 	if choices > 1 then
-		ns.Notice(L["Choose a reward to finish the turn-in."])
-		return
+		-- The reward the player chose in the guide window, when the panel offers it.
+		take = chosenIndex(q)
+		if not take then
+			ns.Notice(L["Choose a reward to finish the turn-in."])
+			return
+		end
 	end
 	local money = GetQuestMoneyToGet and GetQuestMoneyToGet() or 0
 	if money and money > 0 then return end -- costs gold: leave the confirmation to the player
 	noteActed()
-	if GetQuestReward then GetQuestReward(choices == 1 and 1 or 0) end
+	if GetQuestReward then GetQuestReward(take) end
 end
 
 -- The quest ids a greeting panel offers.

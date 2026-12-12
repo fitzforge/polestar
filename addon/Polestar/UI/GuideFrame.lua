@@ -4881,11 +4881,13 @@ GF.Part(function(GF)
 					-- Not a row scrolled out of sight (a folding row keeps its
 					-- target until the fold lands and the card refills).
 					if row:IsShown() and row.psGoal and inSight(row) then
-						-- The row's own controls win over the overlay: the tick, Skip, next spot, the item's icon, the gear pick.
+						-- The row's own controls win over the overlay: the tick, Skip, next spot, the item's icon, the gear pick,
+						-- the reward choices.
 						local controls = { row.Check, row.Skip, row.Alt }
 						local hit = rawget(row, "ItemHit")
 						if hit and hit:IsShown() then controls[#controls + 1] = hit end
 						if row.psGearPick then controls[#controls + 1] = row.psGearPick end
+						if row.psRewardChoices then controls[#controls + 1] = row.psRewardChoices end
 						entries[#entries + 1] = { owner = row, region = row, wholeRow = true, goal = row.psGoal, right = true,
 							controls = controls, raw = raw and raw.goals and raw.goals[row.psGoal.index] }
 					end
