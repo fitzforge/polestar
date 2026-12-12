@@ -77,6 +77,26 @@ emit({ list = list, why = why, skill = { DB.SkillFor(12), DB.SkillFor(21), DB.Sk
 	assert.deepEqual(out[0].skill, [1, 25, 25, 50, 200, 300]);
 });
 
+test('item data arriving during a scan drops its cache without interrupting the scan', () => {
+	const out = qol(`
+q.items[101].uncached = true
+function C_Item.RequestLoadItemDataByID(id)
+	q.items[id].uncached = nil
+	stub.fire("GET_ITEM_INFO_RECEIVED", id, true)
+end
+local changes = 0
+Polestar.On("DISENCHANT_BAG_CHANGED", function() changes = changes + 1 end)
+local function ids(entries)
+	local out = {}
+	for _, entry in ipairs(entries) do out[#out + 1] = entry.item end
+	return out
+end
+local first = DB.Scan()
+local second = DB.Scan()
+emit({ first = ids(first), second = ids(second), cached = DB.Scan() == second, changes = changes })`);
+	assert.deepEqual(out[0], { first: [102, 103], second: [102, 101, 103], cached: true, changes: 1 });
+});
+
 test('a green shirt or tabard is never offered: Disenchant does not take them (#5935)', () => {
 	const out = qol(`
 q.items[120] = { name = "Green Silk Shirt", quality = 2, classID = 4, level = 20, equipLoc = "INVTYPE_BODY" }
