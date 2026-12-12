@@ -1970,31 +1970,6 @@ do
 		render({ keep = true })
 	end)
 
-	-- A setting whose change only shows in full after a reload says so in its
-	-- spec (`reload = true`): one of them changed while the window was up, and
-	-- on its close a reload is offered, recommended, and may be skipped. Settings
-	-- that apply live (nearly every Guide window and Look setting does) never ask.
-	-- Not when the window only steps aside for Move frames (O.MoveFrame), whose
-	-- own bar brings it back.
-	local reloadAsk = false
-	ns.On("SETTING_CHANGED", function(path)
-		if not (shown and G.On() and type(path) == "string") then return end
-		local c = O.HomeControl(path)
-		if c and c.reload then reloadAsk = true end
-	end)
-
-	local function offerReload()
-		if not reloadAsk then return end
-		local M = ns.Movers
-		local w = win()
-		if (w and w:IsShown()) or (M and M.IsUnlocked and M.IsUnlocked()) then return end
-		reloadAsk = false
-		W.Modal({ title = L["Reload to finish?"], icon = "reload", action = L["Reload UI"], cancel = L["Not now"],
-			text = L["Some guide window and look changes only show in full after a reload. Recommended."],
-			onAccept = function() if ReloadUI then ReloadUI() end end })
-	end
-	G._offerReload = offerReload
-
 	-- A dependency's switch changed: the tab lays out again. A module's pill in
 	-- the search results: the results again (its hits dim or brighten).
 	ns.On("SETTING_CHANGED", function(path)
@@ -2015,6 +1990,31 @@ do
 		end
 	end)
 end
+
+-- A setting whose change only shows in full after a reload says so in its
+-- spec (`reload = true`): one of them changed while the window was up, and
+-- on its close a reload is offered, recommended, and may be skipped. Settings
+-- that apply live (nearly every Guide window and Look setting does) never ask.
+-- Not when the window only steps aside for Move frames (O.MoveFrame), whose
+-- own bar brings it back.
+local reloadAsk = false
+ns.On("SETTING_CHANGED", function(path)
+	if not (shown and G.On() and type(path) == "string") then return end
+	local c = O.HomeControl(path)
+	if c and c.reload then reloadAsk = true end
+end)
+
+local function offerReload()
+	if not reloadAsk then return end
+	local M = ns.Movers
+	local w = win()
+	if (w and w:IsShown()) or (M and M.IsUnlocked and M.IsUnlocked()) then return end
+	reloadAsk = false
+	W.Modal({ title = L["Reload to finish?"], icon = "reload", action = L["Reload UI"], cancel = L["Not now"],
+		text = L["Some guide window and look changes only show in full after a reload. Recommended."],
+		onAccept = function() if ReloadUI then ReloadUI() end end })
+end
+G._offerReload = offerReload
 
 ---------------------------------------------------------------------------
 -- The switch: "New settings page" in the header, in both layouts

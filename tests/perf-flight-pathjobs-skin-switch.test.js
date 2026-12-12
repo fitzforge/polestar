@@ -268,13 +268,18 @@ local function measure(fn)
 	return counts
 end
 
-local presetsCtrl
+local presetsCtrl, cardCount = nil, 0
 for _, s in ipairs(O.view.psTab.sections) do
 	for _, ctrl in ipairs(s.controls) do
-		if ctrl.presets then presetsCtrl = ctrl; break end
+		if ctrl.presets then
+			local list = ctrl.choices() or {}
+			cardCount = cardCount + #list
+			for _, choice in ipairs(list) do
+				if choice.value == "compact" then presetsCtrl = ctrl end
+			end
+		end
 	end
 end
-local cardCount = #(presetsCtrl and presetsCtrl.choices() or {})
 
 local atlasOn = measure(function() T.SetLayout("atlas") end)
 local atlasOff = measure(function() T.SetLayout(nil) end)
