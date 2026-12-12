@@ -111,7 +111,9 @@ pub fn areas_of(tables: &Tables) -> Areas {
 /// Players' clients' quest caches: EG Link's quest records (`forge data sources --only eglink`), the newest build's
 /// record of each quest. None when they are not cached.
 pub fn load_quest_cache(sources: &Path) -> Result<Option<FxHashMap<i64, Cached>>, String> {
-	use crate::players::{EG_COMMIT, EG_PRODUCT};
+	use crate::players::{EG_COMMIT, EG_PRODUCTS};
+	// The beta's quest caches, as before the live product was read beside it.
+	let product = EG_PRODUCTS[0];
 	let dir = sources.join("eg-link").join(&EG_COMMIT[..12]);
 	let read = |f: &Path| -> Result<Option<J>, String> {
 		match std::fs::read(f) {
@@ -121,14 +123,14 @@ pub fn load_quest_cache(sources: &Path) -> Result<Option<FxHashMap<i64, Cached>>
 		}
 	};
 	let Some(index) = read(&dir.join("index.json"))? else { return Ok(None) };
-	let Some(prod) = index.get("products").and_then(|p| p.get(EG_PRODUCT)).and_then(J::as_object) else { return Ok(None) };
+	let Some(prod) = index.get("products").and_then(|p| p.get(product)).and_then(J::as_object) else { return Ok(None) };
 	let number = |b: &str| b.rsplit('.').next().and_then(|n| n.parse::<i64>().ok()).unwrap_or(0);
 	let mut builds: Vec<&String> = prod.iter().filter(|(_, v)| v.get("quests.enUS").is_some_and(|d| !d.is_null())).map(|(k, _)| k).collect();
 	builds.sort_by_key(|b| std::cmp::Reverse(number(b)));
 	let int = |v: Option<&J>| v.and_then(J::as_f64).filter(|n| n.is_finite()).map(|n| n as i64);
 	let mut out: FxHashMap<i64, Cached> = FxHashMap::default();
 	for b in builds {
-		let Some(doc) = read(&dir.join(EG_PRODUCT).join(b).join("quests.enUS.json"))? else { return Ok(None) };
+		let Some(doc) = read(&dir.join(product).join(b).join("quests.enUS.json"))? else { return Ok(None) };
 		for (id, r) in doc.get("quests").and_then(J::as_object).into_iter().flatten() {
 			let Ok(id) = id.parse::<i64>() else { continue };
 			out.entry(id).or_insert_with(|| Cached {
