@@ -5522,7 +5522,7 @@ L["Dungeon quests, and the quests that lead to them, count among the quests that
 -- L["Cards"] = ""
 -- L["Where the cards round the window stand (Optional, While you're here, Along the way, notices): above the window or below it."] = ""
 L["Cards"] = "Karten"
-L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, in Presets."] = "Das Layout von Polestar hält seine Hinweise am Fenster. Wähle unter Vorlagen ein Layout mit Karten, etwa Atlas."
+L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, under Essentials > Layout."] = "Das Layout von Polestar hält seine Hinweise am Fenster. Wähle unter Grundlagen > Layout ein Layout mit Karten, etwa Atlas."
 L["Where the cards round the window stand (Optional, While you're here, Along the way, notices): above the window or below it."] = "Wo die Karten rund um das Fenster stehen (Optional, Wenn du schon hier bist, Nebenbei, Hinweise): über dem Fenster oder darunter."
 
 -- UI/Looks/Toasts.lua
