@@ -1,7 +1,5 @@
 ---
 section: players
 ---
-- Group Finder: localize the default announce, invite, ask, hello and goodbye
-  chat messages through the client locale (keeping English as the fallback),
-  and translate the missing Spanish (esES/esMX) Group Finder panel and status
-  strings including `Current step: %s` (`Paso actual: %s`).
+
+- Group Finder chat, whisper, hello, and goodbye default messages, as well as missing Group Finder panel and settings strings, now follow the player's game client language across all supported locales (`deDE`, `esES`, `esMX`, `frFR`, `koKR`, `ptBR`, `ruRU`, `trTR`, `zhCN`, `zhTW`).

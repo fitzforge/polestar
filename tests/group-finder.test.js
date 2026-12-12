@@ -1841,21 +1841,29 @@ emit(GF.Private.PartyBox.Mode() or false)
 	assert.equal(boxModeAfterComplete, 'goodbye', 'PartyBox offers goodbye once escort completes');
 });
 
-test('the Group Finder panel step label and default chat messages follow the client locale', () => {
-	const [panelLabel, announced, inviteDefault] = runAddon({
-		before: 'function GetLocale() return "esES" end',
-		stubs: ['stub_world.lua', 'stub_party.lua', 'stub_groupfinder.lua'],
-		addons: ['Polestar', { name: 'Polestar_esES', files: ['Interface.lua'] }],
-		login: true,
-		script: `${SETUP}
-GetChannelList = function() return 1, "General - Tierras Inhóspitas", false end
+test('the Group Finder panel step label and default chat messages follow the client locale across locales', () => {
+	const cases = [
+		['esES', 'Paso actual: Terremotos', /^Busco grupo para .*Kobold Camp Cleanup.*, ¡susúrrame!$/, '¡Hola! También estoy con {quests}, te he enviado una invitación.'],
+		['deDE', 'Aktueller Schritt: Terremotos', /^Suche Gruppe für .*Kobold Camp Cleanup.*, flüstert mir!$/, 'Hallo! Ich bin auch bei {quests}, habe dir eine Einladung geschickt.'],
+		['frFR', 'Étape actuelle : Terremotos', /^LFG .*Kobold Camp Cleanup.*, chuchotez-moi !$/, "Salut ! Je fais aussi {quests}, je t'ai envoyé une invitation."],
+		['zhCN', '当前步骤：Terremotos', /^求组 .*Kobold Camp Cleanup.*，请密语我！$/, '你好！我也在做 {quests}，已向你发送组队邀请。'],
+	];
+	for (const [loc, wantStep, wantAnnounce, wantInvite] of cases) {
+		const [panelLabel, announced, inviteDefault] = runAddon({
+			before: `function GetLocale() return "${loc}" end`,
+			stubs: ['stub_world.lua', 'stub_party.lua', 'stub_groupfinder.lua'],
+			addons: ['Polestar', { name: `Polestar_${loc}`, files: ['Interface.lua'] }],
+			login: true,
+			script: `${SETUP}
+GetChannelList = function() return 1, "General - Badlands", false end
 emit(Polestar.L["Current step: %s"]:format("Terremotos"))
 GF.Announce()
 emit(said("CHANNEL")[1] or false)
 emit(GF.Private.Messages.Default("invite"))
 `,
-	}).emitted;
-	assert.equal(panelLabel, 'Paso actual: Terremotos');
-	assert.match(announced, /^Busco grupo para .*Kobold Camp Cleanup.*, ¡susúrrame!$/);
-	assert.equal(inviteDefault, '¡Hola! También estoy con {quests}, te he enviado una invitación.');
+		}).emitted;
+		assert.equal(panelLabel, wantStep, `${loc}: step label`);
+		assert.match(announced, wantAnnounce, `${loc}: announce message`);
+		assert.equal(inviteDefault, wantInvite, `${loc}: invite message default`);
+	}
 });
