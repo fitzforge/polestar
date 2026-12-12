@@ -181,6 +181,99 @@ emit(Polestar.CharState().dungeonRun.dead[1] or false)
 	assert.deepEqual(out, [true, true]);
 });
 
+test('inside: a boss checkmark survives re-entry to the same copy and a UI reload', () => {
+	const out = run(`
+local R, m = Polestar.Dungeons.Run, stub.maps
+Polestar.Set("maps.instances", true)
+local function targets(first, second)
+	w.units.target = first
+	stub.fire("PLAYER_TARGET_CHANGED")
+	w.units.target = second
+	stub.fire("PLAYER_TARGET_CHANGED")
+end
+m.enter(PAGE.name, PAGE.map)
+targets("Creature-0-1-43-100-3671-000000AA", "Creature-0-1-43-100-3669-000000AB")
+stub.fire("ENCOUNTER_END", 585, "Lady Anacondra", 1, 5, 1)
+emit(R.IsDefeated(1))
+m.leave()
+m.jump(60)
+m.enter(PAGE.name, PAGE.map)
+targets("Creature-0-1-43-100-3671-000000AC", "Creature-0-1-43-100-3669-000000AD")
+emit(R.IsDefeated(1))
+stub.fire("PLAYER_ENTERING_WORLD", false, true)
+stub.advance(0.3)
+emit(R.IsDefeated(1))
+`, { stubs: ['stub_world.lua', 'stub_maps.lua'] });
+	assert.deepEqual(out, [true, true, true]);
+});
+
+test('inside: only a confirmed localized reset clears boss checkmarks with the instance counter disabled', () => {
+	const [afterOther, afterReset] = run(`
+local R, m = Polestar.Dungeons.Run, stub.maps
+local name = "Die Höhlen des Wehklagens"
+Polestar.Set("maps.instances", false)
+m.enter(name, PAGE.map)
+stub.fire("ENCOUNTER_END", 585, "Lady Anacondra", 1, 5, 1)
+m.leave()
+stub.fire("CHAT_MSG_SYSTEM", "Der Flammenschlund wurde zurückgesetzt.")
+stub.fire("CHAT_MSG_SYSTEM", name .. " konnte nicht zurückgesetzt werden.")
+m.jump(60)
+m.enter(name, PAGE.map)
+emit(R.IsDefeated(1))
+m.leave()
+stub.fire("CHAT_MSG_SYSTEM", name .. " wurde zurückgesetzt.")
+m.jump(60)
+m.enter(name, PAGE.map)
+emit({ defeated = R.IsDefeated(1), counted = Polestar.Maps.GetInstanceStatus().inHour })
+`, { stubs: ['stub_world.lua', 'stub_maps.lua'], before: 'INSTANCE_RESET_SUCCESS = "%s wurde zurückgesetzt."' });
+	assert.equal(afterOther, true);
+	assert.deepEqual(afterReset, { defeated: false, counted: 0 });
+});
+
+test('inside: pulling a previously defeated boss clears inherited checks without a confirmed copy', () => {
+	const out = run(`
+local R = Polestar.Dungeons.Run
+Polestar.Set("maps.instances", false)
+enter()
+stub.fire("ENCOUNTER_END", 585, "Lady Anacondra", 1, 5, 1)
+leave()
+enter()
+emit(R.IsDefeated(1))
+stub.fire("ENCOUNTER_END", 586, "Lord Cobrahn", 1, 5, 1)
+stub.fire("ENCOUNTER_START", 585, "Lady Anacondra", 1, 5)
+emit({ R.IsDefeated(1), R.IsDefeated(2) })
+`);
+	assert.deepEqual(out, [true, [false, true]]);
+});
+
+test('inside: a late instance copy change keeps only kills observed during the current visit', () => {
+	const [before, after] = run(`
+local R, m = Polestar.Dungeons.Run, stub.maps
+Polestar.Set("maps.instances", true)
+local function target(guid)
+	w.units.target = guid
+	stub.fire("PLAYER_TARGET_CHANGED")
+end
+local function defeated() return { R.IsDefeated(1), R.IsDefeated(2), R.IsDefeated(3) } end
+m.enter(PAGE.name, PAGE.map)
+target("Creature-0-1-43-100-3671-000000AA")
+target("Creature-0-1-43-100-3674-000000AB")
+stub.fire("ENCOUNTER_END", 585, "Lady Anacondra", 1, 5, 1)
+stub.fire("UNIT_DIED", "Creature-0-1-43-100-3674-000000AB")
+m.leave()
+m.jump(60)
+m.enter(PAGE.name, PAGE.map)
+target("Creature-0-1-43-200-3669-000000BA")
+stub.fire("ENCOUNTER_END", 586, "Lord Cobrahn", 1, 5, 1)
+stub.fire("UNIT_DIED", "Creature-0-1-43-200-3674-000000BB")
+emit(defeated())
+target("Creature-0-1-43-200-3674-000000BC")
+emit(defeated())
+`, { stubs: ['stub_world.lua', 'stub_maps.lua'] });
+	assert.deepEqual(before, [true, true, true]);
+	assert.deepEqual(after, [false, true, true]);
+});
+
 // Nothing here for a quest (none held, no loot reminder): no tracker, floating or docked, whatever the settings
 // (the try builds' "Without quests too" showed the boss list alone). A boss that drops what starts a quest is quest
 // information: its reminder alone shows the tracker, with no quests part.

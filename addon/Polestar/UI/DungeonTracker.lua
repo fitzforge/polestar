@@ -385,9 +385,13 @@ end
 
 local function enabled() return TR() == nil or TR().Get("dungeon", "enabled") ~= false end
 
+local function usingNativeObjectives()
+	return not sample and UI.DungeonObjectives and UI.DungeonObjectives.IsActive()
+end
+
 local function wanted(m)
 	if sample then return sample == "float" end
-	if (ns.LiteMode and ns.LiteMode()) or not m or windowShown() then return false end
+	if (ns.LiteMode and ns.LiteMode()) or not m or windowShown() or usingNativeObjectives() then return false end
 	if not enabled() or ns.Hidden() then return false end
 	return TR() == nil or TR().Allowed("dungeon") ~= false
 end
@@ -502,6 +506,7 @@ local function soon()
 end
 
 ns.On("DUNGEON_RUN_CHANGED", soon)
+ns.On("DUNGEON_OBJECTIVES_CHANGED", DT.Refresh)
 ns.On("GUIDE_VISIBILITY", soon)
 ns.On("GUIDE_SHOWN", soon)
 ns.On("POLESTAR_HIDDEN", soon)
@@ -575,7 +580,7 @@ UI.GuideFrame.Part(function(GF)
 	-- Inside the run, with quests here: the card is the tracker (every goal
 	-- of the step it covers, so its header goes too).
 	function GF.RegionOverride()
-		if not (GF.live and enabled()) or sample == "float" then return nil end
+		if not (GF.live and enabled()) or sample == "float" or usingNativeObjectives() then return nil end
 		return current() and { "tracker" } or nil
 	end
 	GF.RegisterRegion("tracker", {

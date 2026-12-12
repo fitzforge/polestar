@@ -544,6 +544,7 @@
 	"trackers.dungeon.compact",
 	"trackers.dungeon.enabled",
 	"trackers.dungeon.instance",
+	"trackers.dungeon.nativeObjectives",
 	"trackers.dungeon.outline",
 	"trackers.dungeon.scale",
 	"trackers.dungeon.style",

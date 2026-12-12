@@ -186,7 +186,7 @@ function DS.Choice.list()
 end
 function DS.Choice.has(key)
 	for _, k in ipairs(DS.Choice.list()) do
-		if k == key then return true end
+		if k == key or k == D().ParentKey(key) then return true end
 	end
 	return false
 end
@@ -348,7 +348,7 @@ local function forYouAs(d, plevel, f)
 end
 
 local function list()
-	if not listCache then listCache = D().List() end
+	if not listCache then listCache = D().List(true) end
 	return listCache
 end
 
@@ -362,7 +362,7 @@ end
 
 -- Whether dungeon d's name holds the search q (lower case; nil: no search).
 local function matches(d, q)
-	return not q or find(lower(d.name), q, 1, true) ~= nil
+	return not q or D().Matches(d, q)
 end
 
 -- The cards a sidebar key shows, in level order; For your level, the ones
@@ -611,7 +611,7 @@ local function chainEnter(self)
 		local r, g, b = Theme.Color(kind == "success" and "success" or "textDim")
 		lines[#lines + 1] = { stateText, r, g, b }
 	end
-	local obj = D().ObjectiveText(q)
+	local obj = D().ObjectiveText(q, page)
 	if obj then lines[#lines + 1] = obj end
 	lines[#lines + 1] = { left = L["Starts"], right = pointText(startOf(q, ns.PlayerPoint())) }
 	if q.finish then lines[#lines + 1] = { left = L["Ends"], right = pointText(endOf(q, ns.PlayerPoint())) } end
@@ -1061,6 +1061,20 @@ function DS.Build(parent, shell)
 	pg.Sub = textShadow(W.Text(over, "note", "textDim"))
 	pg.Sub:SetSpacing(2)
 	pg.Sub:SetPoint("TOPLEFT", pg.Title, "BOTTOMLEFT", 0, -8)
+	pg.Wing = W.Button(over, "", function(button)
+		if W.MenuShown(button) then return W.HideMenu() end
+		local Dg = D()
+		local parent = Dg.ParentKey(page)
+		local items = { { text = L["All"], checked = page == parent,
+			onClick = function() DS.SetWing(parent) end } }
+		for _, wing in ipairs(Dg.Wings(parent) or {}) do
+			local key = wing.key
+			items[#items + 1] = { text = L[wing.name], checked = page == key,
+				onClick = function() DS.SetWing(key) end }
+		end
+		W.ShowMenu(button, items, { current = true, short = true })
+	end, { height = 28, icon = "chevron-down" })
+	pg.Wing:SetPoint("TOPRIGHT", art, "TOPRIGHT", -52, -25)
 	-- The actions, right to left from the band's corner (pageHeader places
 	-- them): the primary one is "Hand in the quests" while quests here are
 	-- finished, else "Pick up the quests" while there are quests to pick up,
@@ -1070,11 +1084,11 @@ function DS.Build(parent, shell)
 	pg.Pickup = W.Button(over, L["Pick up the quests"], function() DS.PickUp() end, { primary = true, height = 28, icon = "icon-accept" })
 	pg.PickupQuiet = W.Button(over, L["Pick up the quests"], function() DS.PickUp() end, { height = 28, icon = "icon-accept" })
 	pg.PickupNone = W.Button(over, L["Nothing to pick up"], function() DS.PickUp() end, { height = 28 })
-	pg.Go = W.Button(over, L["Guide me to the entrance"], function() DS.GuideThere() end, { primary = true, height = 28, icon = "icon-goto" })
+	pg.Go = W.Button(over, L["Guide me to the entrance"], function(button) DS.GuideThere(button) end, { primary = true, height = 28, icon = "icon-goto" })
 	pg.Go.psTip = L["Set the arrow to the entrance."]
-	pg.GoQuiet = W.Button(over, L["Guide me to the entrance"], function() DS.GuideThere() end, { height = 28, icon = "icon-goto" })
+	pg.GoQuiet = W.Button(over, L["Guide me to the entrance"], function(button) DS.GuideThere(button) end, { height = 28, icon = "icon-goto" })
 	pg.GoQuiet.psTip = pg.Go.psTip
-	pg.MapBtn = W.Button(over, L["Show on map"], function() DS.ShowOnMap() end, { height = 28 })
+	pg.MapBtn = W.Button(over, L["Show on map"], function(button) DS.ShowOnMap(button) end, { height = 28 })
 
 	pg.MapArt = ZoneArt.Create(pg.Body, MW - PAD * 2, MAP_H, "bg")
 	pg.MapArt.psZoom = 1
@@ -1429,6 +1443,18 @@ local function pageHeader(d)
 	-- Forever chip; none at 60 or with no XP to count. With the pick-up and
 	-- hand-in plans, worked out once per page (memo).
 	local Dg, LKm = D(), ns.Lookup
+	local wings = Dg.Wings(Dg.ParentKey(d.key))
+	pg.Wing:SetShown(wings ~= nil)
+	if wings then
+		local current = L["All"]
+		for _, wing in ipairs(wings) do
+			if wing.key == d.key then current = L[wing.name]; break end
+		end
+		local label = wings[1].entranceOnly and L["Entrance"] or wings[1].activity and L["Wing"] or L["Route"]
+		local profile = Dg.Profile(d.key)
+		if profile and profile.manualOnly then label = L["Route"] end
+		W.SetButtonText(pg.Wing, label .. " · " .. current)
+	end
 	local m = memoFor(d.key, factionKey())
 	local hd = m.header
 	if not hd then
@@ -1538,7 +1564,13 @@ local function pageHeader(d)
 			prev = b
 		end
 	end
-	pg.Title:SetWidth(min(floor(pg.Title:GetStringWidth() + 1), MW - PAD * 2 - 140))
+	local titleLimit = MW - PAD * 2 - 140
+	if wings then
+		local chips = (pg.Forever:IsShown() and pg.Forever:GetWidth() + 12 or 0)
+			+ (pg.XP:IsShown() and pg.XP:GetWidth() + 12 or 0)
+		titleLimit = min(titleLimit, MW - PAD - pg.Wing:GetWidth() - 64 - chips)
+	end
+	pg.Title:SetWidth(max(1, min(floor(pg.Title:GetStringWidth() + 1), titleLimit)))
 	local subW = MW - PAD - 24 - used - (PAD - 12)
 	pg.Sub:SetWidth(subW)
 	pg.Sub:SetText(factLines(pg.Sub, facts, subW))
@@ -1640,7 +1672,7 @@ local function plan(q, key)
 	local VW = questWidth() - VALUE_X - PAD
 	local p = {}
 	local y = 74
-	p.objective = D().ObjectiveText(q)
+	p.objective = D().ObjectiveText(q, key)
 	if p.objective then
 		p.objective = "\226\128\162  " .. p.objective:gsub("\n", "\n\226\128\162  ")
 		p.obj = y
@@ -2035,7 +2067,9 @@ local function renderBosses(key, f, plevel)
 	local side = SIDE[f]
 	local MW = mainWidth()
 	local y, nt = 0, 0
-	local bosses = D().Bosses(key)
+	local Dg = D()
+	local bosses = Dg.Bosses(key)
+	local scoped = Dg.ParentKey(key) ~= key
 	-- A Codex pack built before boss drops (#2718) has no `loot` at all: say
 	-- "no drops known" only on a page whose pack carries them.
 	local anyLoot = false
@@ -2047,13 +2081,13 @@ local function renderBosses(key, f, plevel)
 		r:ClearAllPoints()
 		r:SetPoint("TOPLEFT", pg.Body, "TOPLEFT", 0, -y)
 		r:SetWidth(MW)
-		r.Num:SetText(tostring(boss.order or i))
+		r.Num:SetText(tostring(i))
 		r.Name:SetText(boss.name or L["Boss"])
 		r.Level:SetText(bossFacts(boss))
 		local h = 48
 		local n = 0
 		for _, t in ipairs(boss.quests or {}) do
-			local q = D().Quest(key, t.id)
+			local q = Dg.Quest(key, t.id, scoped)
 			if q and (not side or not q.faction or q.faction == side) then
 				nt = nt + 1
 				n = n + 1
@@ -2183,6 +2217,8 @@ local function renderMap(key, d, f)
 	if n > 0 then text = text .. " " .. (n == 1 and L["The quest giver nearby is marked; hover for their quests."] or format(L["The %d quest givers nearby are marked; hover for their quests."], n)) end
 	local warn = e and enemyWarning(d, f)
 	if warn then text = warn .. "\n" .. text end
+	local access = (e and e.access) or d.access
+	if access then text = text .. "\n" .. L[access] end
 	pg.MapNote:SetText(text)
 	shown.map, shown.givers = painted or "none", n
 	return 24 + MAP_H + 14 + pg.MapNote:GetStringHeight() + 24
@@ -2609,8 +2645,19 @@ function DS.SetFaction(f)
 end
 
 function DS.Open(key)
+	key = D().ChoosePage(key)
 	page, tab, qpass.focus, qpass.expanded = key, "quests", nil, nil
 	lootBoss = nil
+	if pg then W.ScrollTo(pg.Scroll, 0) end
+	refresh()
+end
+
+function DS.SetWing(key)
+	local Dg = D()
+	local parent = Dg.ParentKey(key)
+	if page == key or parent ~= Dg.ParentKey(page) then return end
+	page, qpass.focus, qpass.expanded, lootBoss = key, nil, nil, nil
+	Dg.SelectWing(parent, key ~= parent and key or nil)
 	if pg then W.ScrollTo(pg.Scroll, 0) end
 	refresh()
 end
@@ -2651,9 +2698,48 @@ function DS.ShowQuest(id)
 	qpass.scrollTo(id, 8)
 end
 
-function DS.GuideThere()
-	local Dg = D()
-	if page and Dg then Dg.GuideTo(page) end
+do
+	local function openEntrance(Dg, button, action)
+		if not button then return action(page) end
+		if W.MenuShown(button) then return W.HideMenu() end
+		local parent = Dg.ParentKey(page)
+		local items, seen = {}, {}
+		local function add(key, name, entrance)
+			local pos = format("%s/%s/%s/%s", entrance.map, entrance.x, entrance.y, entrance.z or "")
+			if seen[pos] then return end
+			seen[pos] = true
+			items[#items + 1] = { text = L[entrance.name or name], onClick = function()
+				DS.SetWing(key)
+				return action(key, entrance)
+			end }
+		end
+		for _, wing in ipairs(Dg.Wings(parent) or {}) do
+			if wing.entrance and (page == parent or page == wing.key) then
+				add(wing.key, wing.name, Dg.EntranceFor(wing.key) or wing.entrance)
+				for _, entrance in ipairs(wing.entrance.doors or {}) do add(wing.key, wing.name, entrance) end
+			end
+		end
+		if #items > 1 then return W.ShowMenu(button, items, { short = true }) end
+		if items[1] then return items[1].onClick() end
+		return action(page)
+	end
+
+	function DS.GuideThere(button)
+		local Dg = D()
+		if page and Dg then return openEntrance(Dg, button, Dg.GuideTo) end
+	end
+
+	-- In combat the map stays shut (Compat.OpenWorldMap: opening it then is
+	-- blocked); the chat says so instead of the button doing nothing (review P3-13).
+	function DS.ShowOnMap(button)
+		local Dg = D()
+		if not (page and Dg) then return end
+		if ns.Compat.InCombat() then
+			ns.Print(L["The map can't open in combat: press Show on map again when it ends."])
+			return
+		end
+		return openEntrance(Dg, button, Dg.ShowOnMap)
+	end
 end
 
 -- Open a dungeon's planned guide (open: Dungeons.PickUp or HandIn) in a new
@@ -2707,7 +2793,14 @@ function DS.Pick(key, on)
 	if type(key) ~= "string" then return end
 	local chosen = DS.Choice.list()
 	for i = #chosen, 1, -1 do
-		if chosen[i] == key then table.remove(chosen, i) end
+		if chosen[i] == key then
+			table.remove(chosen, i)
+		elseif chosen[i] == D().ParentKey(key) then
+			local parent = table.remove(chosen, i)
+			for _, wing in ipairs(D().Wings(parent)) do
+				if wing.activity and wing.key ~= key then chosen[#chosen + 1] = wing.key end
+			end
+		end
 	end
 	if on then chosen[#chosen + 1] = key end
 	refresh()
@@ -2720,7 +2813,12 @@ function DS.Picked()
 	local Dg = D()
 	if not (Dg and Dg.Load and Dg.Load()) then return out end
 	for _, d in ipairs(list()) do
-		if set[d.key] then out[#out + 1] = d.key end
+		local parent = Dg.ParentKey(d.key)
+		if set[parent] then
+			out[#out + 1], set[parent] = parent, nil
+		elseif set[d.key] then
+			out[#out + 1] = d.key
+		end
 	end
 	return out
 end
@@ -2758,18 +2856,6 @@ function DS.Attune(id, key)
 	end, key, function() return L["Nothing is left to do for it."] end)
 end
 
--- In combat the map stays shut (Compat.OpenWorldMap: opening it then is
--- blocked); the chat says so instead of the button doing nothing (review P3-13).
-function DS.ShowOnMap()
-	local Dg = D()
-	if not (page and Dg) then return end
-	if ns.Compat.InCombat() then
-		ns.Print(L["The map can't open in combat: press Show on map again when it ends."])
-		return
-	end
-	Dg.ShowOnMap(page)
-end
-
 function DS.Search(text)
 	setFilter(text)
 	page = nil
@@ -2787,6 +2873,7 @@ end
 -- SHOW_DUNGEON(key): the hub at the page (nil: Home), on tab `tabKey`
 -- ("quests" when nil; "attune", "bosses", "map").
 function DS.Show(key, tabKey)
+	if key and tabKey ~= "attune" then key = D().ChoosePage(key) end
 	page, tab, qpass.focus, qpass.expanded = key, tabKey or "quests", nil, nil
 	setFilter("")
 	local P = UI.Picker

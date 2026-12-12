@@ -7,9 +7,9 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 
-// The game events only the painter listens to (Polestar_GroundTrail/Render.lua's Render.events). Its
-// LOADING_SCREEN_DISABLED is left out: the core hears it too, to set early text again (Theme.lua's Fonts, #5293).
-const OWN = ['LOADING_SCREEN_ENABLED', 'PLAYER_STARTED_LOOKING'];
+// PLAYER_STARTED_LOOKING belongs to the painter. The dungeon tracker keeps
+// the shared LOADING_SCREEN_ENABLED registration for entrance detection.
+const EVENTS = ['LOADING_SCREEN_ENABLED', 'PLAYER_STARTED_LOOKING'];
 
 test('off, the ground trail loads nothing and hears nothing; on, it loads and starts; off again, it lets go', () => {
 	const [out] = runAddon({
@@ -17,10 +17,10 @@ test('off, the ground trail loads nothing and hears nothing; on, it loads and st
 		addons: ['Polestar'],
 		login: true,
 		script: `
-local OWN = { ${OWN.map((e) => JSON.stringify(e)).join(', ')} }
+local EVENTS = { ${EVENTS.map((e) => JSON.stringify(e)).join(', ')} }
 local function heard()
- local n = 0
- for _, f in ipairs(stub.frames) do for _, ev in ipairs(OWN) do if f.events[ev] then n = n + 1 end end end
+ local n = { 0, 0 }
+ for _, f in ipairs(stub.frames) do for i, ev in ipairs(EVENTS) do if f.events[ev] then n[i] = n[i] + 1 end end end
  return n
 end
 local function painting()
@@ -40,8 +40,8 @@ out.errors = #Polestar.Errors()
 emit(out)`,
 	}).emitted;
 	assert.deepEqual(out, {
-		offLoaded: false, offRender: false, offHeard: 0,
-		onLoaded: true, onHeard: OWN.length,
-		againHeard: 0, againPainting: false, errors: 0,
+		offLoaded: false, offRender: false, offHeard: [1, 0],
+		onLoaded: true, onHeard: [1, 1],
+		againHeard: [1, 0], againPainting: false, errors: 0,
 	});
 });

@@ -576,6 +576,8 @@ const SURFACES: &[(&str, &str, usize, &str, &str)] = &[
 	("Polestar/Theme/Widgets.lua", "UIParent", 2, "POLESTAR_HIDDEN", "the menu and its click-catcher: the ways back open it; one open as Polestar hides closes"),
 	("Polestar/UI/GuideFrameKindCraft.lua", "UIParent", 1, "secure:Hide()", "the profession card's Open button (secure): over the card out of combat, hidden with it"),
 	("Polestar/UI/Launcher.lua", "UIParent", 1, "PaintHidden", "the floating button: a way back, dimmed"),
+	("Polestar/UI/DungeonObjectives.lua", "nil", 1, "POLESTAR_HIDDEN", "the boss checklist attached to All Objectives: removed while Polestar is hidden, out of combat"),
+	("Polestar/UI/DungeonObjectives.lua", "panel.list.Child", 2, "POLESTAR_HIDDEN", "the boss and wing buttons under that checklist"),
 	("Polestar/UI/GameMenu.lua", "UIParent", 3, "SetHidden", "the game menu's Polestar button: a way back, in the game's own menu"),
 	(
 		"Polestar/UI/Gamepad.lua",

@@ -16,6 +16,29 @@ end
 local function shown() return PolestarDungeonTracker ~= nil and PolestarDungeonTracker:IsShown() end
 local GEMS = { { text = "Gem of Cobrahn: 0/1", type = "item", required = 1 }, { text = "Gem of Anacondra: 0/1", type = "item", required = 1 } }
 local function refresh() stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.3) end
+local create, xml, objectives
+local function nativeTracker()
+	create, xml, objectives = CreateFrame, C_XMLUtil, ObjectiveTrackerFrame
+	C_XMLUtil = { GetTemplateInfo = function() return {} end }
+	ObjectiveTrackerFrame = {
+		HasModule = function(self, module) return self.active == module end,
+		AddModule = function(self, module) self.active = module end,
+		RemoveModule = function(self) self.active = nil end,
+	}
+	function CreateFrame(kind, name, parent, template)
+		local f = create(kind, name, parent, template)
+		if template == "ObjectiveTrackerModuleTemplate" then
+			f.Header = create("Frame", nil, f)
+			f.Header.Text = f.Header:CreateFontString()
+			f.Header.MinimizeButton = create("Button", nil, f.Header)
+			f.ContentsFrame = create("Frame", nil, f)
+			function f:SetHeader(text) self.Header.Text:SetText(text) end
+			function f:MarkDirty() end
+		end
+		return f
+	end
+	Polestar.Fire("DUNGEON_RUN_CHANGED")
+end
 return {
 	setup = function()
 		w = stub.world
@@ -64,6 +87,14 @@ return {
 		["trackers.dungeon.bodySize"] = function() return size(tracker().psTracker.bodies[1]) end,
 		-- Only what is left: the list shorter.
 		["trackers.dungeon.compact"] = function() return tracker():GetHeight() end,
+		["trackers.dungeon.nativeObjectives"] = {
+			prepare = nativeTracker,
+			probe = function()
+				local panel = ObjectiveTrackerFrame.active
+				return { panel and panel.Header.Text:GetText() or false, shown() }
+			end,
+			cleanup = function() CreateFrame, C_XMLUtil, ObjectiveTrackerFrame = create, xml, objectives end,
+		},
 		-- In a fight: kept, faded or gone.
 		["trackers.dungeon.combat"] = { value = "hide",
 			prepare = function() stub.inCombat = true; stub.fire("PLAYER_REGEN_DISABLED"); stub.advance(0.3) end, probe = shown,

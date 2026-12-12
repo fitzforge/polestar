@@ -346,6 +346,8 @@ function Dungeons.StartDrops(key, pq, rec)
 	local id = startItemOf(pq, rec)
 	local item = id and C.Item(id)
 	if not item then return nil end
+	local wing, parent = Dungeons.Profile(key)
+	local side = wing and (wing.codexWing or wing.base or (wing.activity and wing.id))
 	local out = { item = id, itemName = item.name, inside = {}, outside = {} }
 	for _, src in ipairs(item.sources or {}) do
 		local kind, sid, r
@@ -357,8 +359,10 @@ function Dungeons.StartDrops(key, pq, rec)
 		if r then
 			local d = { kind = kind, id = sid, name = r.name, chance = src.chance, spawns = r.spawns, faction = r.faction,
 				requiresQuests = src.requiresQuests }
-			if (src.instance or r.instance) == key then
-				out.inside[#out.inside + 1] = d
+			if (src.instance or r.instance) == (parent or key) then
+				if not side or not r.wing or r.wing == side then
+					out.inside[#out.inside + 1] = d
+				end
 			elseif not (src.instance or r.instance) and r.spawns and #r.spawns > 0 then
 				out.outside[#out.outside + 1] = d
 			end
@@ -1220,7 +1224,9 @@ function Dungeons.PickupPlan(key, offer)
 	end
 	for _, t in ipairs(plan.take) do addWings(t.quest) end
 	for _, pq in ipairs(plan.carried) do addWings(pq) end
-	if wings then plan.dungeon.entrance = Dungeons.EntranceFor(key, wings) or plan.dungeon.entrance end
+	if wings and key == Dungeons.ParentKey(key) then
+		plan.dungeon.entrance = Dungeons.EntranceFor(key, wings) or plan.dungeon.entrance
+	end
 	-- A quest in the log whose items come from objects at its giver, missing
 	-- from the bags, still takes the guide to that giver (#4042: Blueleaf
 	-- Tubers carried, and the crate, manual and stick left in Ratchet). Not
@@ -2002,6 +2008,7 @@ function Dungeons.RunPlan(key, plan)
 	if type(plan) ~= "table" then return nil end
 	local C, Lk = ns.Codex, LK()
 	local p = Lk.PlayerInfo()
+	local instance = Dungeons.ParentKey(key)
 	-- One nothing gives (no NPC, object or item starts it: Blackfathom Deeps' second Amongst the Ruins, 908,
 	-- beside the one Je'neu Sancrea gives) is no chain either.
 	local function given(r)
@@ -2036,11 +2043,11 @@ function Dungeons.RunPlan(key, plan)
 	local function after(ph) return ph == 0 and 2 or ph end
 	for _, t in ipairs(plan.take or {}) do
 		local r = t.rec or C.Quest(t.quest.id)
-		if r and not seen[r.id] then add(r, after((phases(r, 0, key)))) end
+		if r and not seen[r.id] then add(r, after((phases(r, 0, instance)))) end
 	end
 	for _, pq in ipairs(plan.carried or {}) do
 		local r = C.Quest(pq.id)
-		if r and not seen[r.id] then add(r, after((phases(r, 0, key, true)))) end
+		if r and not seen[r.id] then add(r, after((phases(r, 0, instance, true)))) end
 	end
 	-- What the guide hands in before the way in counts as behind from the start (phase 0): the takes'
 	-- prerequisites and the key or attunement steps (Naxxramas: The Dread Citadel before Omarion's Handbook,
@@ -2075,14 +2082,15 @@ function Dungeons.RunPlan(key, plan)
 		end
 		for _, pq in ipairs(Dungeons.Quests(key) or {}) do cand[#cand + 1] = C.Quest(pq.id) end
 		for _, f in ipairs(cand) do
-			if f and not seen[f.id] and not late[f.id] and takeable(f) and sideInstance(f, "start") == key and ready(f) then
-				local ph = phases(f, avail(f, P), key)
+			if f and not seen[f.id] and not late[f.id] and takeable(f) and sideInstance(f, "start") == instance and ready(f)
+				and (instance == key or Dungeons.Quest(key, f.id, true)) then
+				local ph = phases(f, avail(f, P), instance)
 				if ph <= 2 then
 					add(f, ph)
 					grew = true
 				else
 					late[f.id] = true
-					lateOrder[#lateOrder + 1] = { r = f, where = key }
+					lateOrder[#lateOrder + 1] = { r = f, where = instance }
 				end
 			end
 		end
@@ -2107,7 +2115,7 @@ function Dungeons.RunPlan(key, plan)
 				if where then
 					anchors[#anchors + 1] = { r = f, where = where }
 				elseif from.hops < CHAIN_GAP then
-					PH[f.id] = phases(f, avail(f, PH), key)
+					PH[f.id] = phases(f, avail(f, PH), instance)
 					frontier[#frontier + 1] = { r = f, hops = from.hops + 1 }
 				end
 			end
@@ -2119,7 +2127,7 @@ function Dungeons.RunPlan(key, plan)
 		if not seen[a.r.id] then
 			local where = a.where
 			local ph = {}
-			if where == key then for id, v in pairs(PH) do ph[id] = v end end
+			if where == instance then for id, v in pairs(PH) do ph[id] = v end end
 			local nodes, parent, gap, keep = { a.r }, {}, { [a.r.id] = 0 }, {}
 			local last, j = 0, 0
 			while j < #nodes do
@@ -2145,7 +2153,7 @@ function Dungeons.RunPlan(key, plan)
 					end
 				end
 			end
-			local runs = where == key and last - 1 or last
+			local runs = where == instance and last - 1 or last
 			local title = ns.Compat.GetQuestTitle(a.r.id) or a.r.title
 			-- One chain a title: a quest's class variants (Dire Maul's Libram of Rapidity) are one.
 			if runs > 0 and not titles[title] then
@@ -2789,7 +2797,7 @@ end
 
 local function finishOf(plan)
 	local e = plan.dungeon.entrance
-	return located(e) and { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil } or nil
+	return located(e) and { map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil, z = e.z } or nil
 end
 
 -- plan -> steps (the givers and prerequisites in route order): the
@@ -3247,8 +3255,11 @@ function Dungeons.PickupGuide(key)
 		-- A way in through the other faction's land says so on the step.
 		local enemy = Dungeons.EnemyEntrance and Dungeons.EnemyEntrance(key)
 		if enemy then table.insert(notes, 1, enemy) end
+		local access = e.access or d.access
+		if access then notes[#notes + 1] = L[access] end
 		-- `run`: out of the dungeon before the run is over, the way leads back in (Dungeons.Run.BackIn, #4869).
-		last.goals[#last.goals + 1] = { t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil, entrance = true, run = key }
+		last.goals[#last.goals + 1] = { t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = e.f == "e" and "e" or nil,
+			z = e.z, entrance = true, run = Dungeons.ParentKey(key) }
 	end
 	if #notes > 0 then last.note = table.concat(notes, " ") end
 	-- The hand-in half (Dungeons/Handin.lua) is built after the run, from the
@@ -3280,7 +3291,7 @@ function Dungeons.PickupGuide(key)
 	end
 	if visit then
 		table.insert(steps, 1, { title = format(L["%s: go inside once"], d.name), goals = {
-			{ t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = door.f, entrance = true, visit = key,
+			{ t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = door.f, z = e.z, entrance = true, visit = Dungeons.ParentKey(key),
 				note = type(visit.how) == "string" and visit.how ~= "" and visit.how or nil },
 		} })
 	end

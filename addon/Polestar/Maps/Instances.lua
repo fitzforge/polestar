@@ -241,6 +241,7 @@ local function observe(unit)
 		active.entered, active.since, active.zone = visit, visit, zone
 		zoneRead[active] = true
 		refreshDisplay()
+		ns.Fire("INSTANCE_DUNGEON_COPY_CHANGED", active.id, active.entered)
 	end
 end
 
@@ -272,12 +273,15 @@ local function onSystem(_, msg)
 	local name = msg:match(RESET_PATTERN)
 	if not name then return end
 	local r = runs()
+	local id
 	for i = #r, 1, -1 do
 		if r[i].name == name then
+			id = r[i].id
 			if r[i] ~= active then r[i].reset = true end
 			break
 		end
 	end
+	ns.Fire("INSTANCE_DUNGEON_RESET", name, id)
 end
 
 local function readLockouts()

@@ -145,12 +145,13 @@ end
 -- point is the page's (this character's own way in).
 local SHOWN = "maps.dungeonShown"
 local shown = false
-function Maps.ShowDungeonEntrance(key, map, x, y, f, z)
+function Maps.ShowDungeonEntrance(key, map, x, y, f, z, name)
 	local X, Pins = ns.Codex, ns.Pins
 	local rec = X and X.Instance and X.Instance(key)
 	if not (Pins and Pins.SetLayer and type(rec) == "table" and map and x and y) then return false end
 	local at = {}
 	for k, v in pairs(rec) do at[k] = v end
+	at.name = name or at.name
 	at.entrance = { map = map, x = x, y = y, f = f, z = z }
 	local pin = Maps.BuildDungeonPins({ instances = { at }, page = false })[1]
 	pin.state, pin.glow, pin.pulse, pin.priority = "focus", true, true, 3
