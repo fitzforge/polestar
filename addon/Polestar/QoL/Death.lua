@@ -169,7 +169,7 @@ end
 
 -- The entrance of the dungeon or raid with instance map `map` (the Codex's
 -- instance record, Lookup's pack: read only while it is loaded or Lookup is
--- on): map, x, y, name; nil when unknown. Found once per instance.
+-- on): map, x, y, name, z; nil when unknown. Found once per instance.
 local entrances = {}
 function Death.EntranceOf(map)
 	if not map then return nil end
@@ -187,7 +187,7 @@ function Death.EntranceOf(map)
 	end
 	if not hit then return nil end
 	local e = hit.entrance
-	return e.map, e.x, e.y, hit.name
+	return e.map, e.x, e.y, hit.name, type(e.z) == "number" and e.z or nil
 end
 
 -- Where the character died, when in a dungeon or raid (QoL.State().diedIn =
@@ -395,13 +395,13 @@ function Death.Update()
 	local cc, cwx, cwy, cmap, cx, cy = corpse()
 	-- Released outside the dungeon or raid the character died in: its
 	-- entrance stands for the corpse; with none known, the run back into it.
-	local died, via = QoL.State().diedIn, nil
+	local died, via, ez = QoL.State().diedIn, nil, nil
 	if not cc and type(died) == "table" and not C.IsInInstance() then
-		local em, ex, ey, name = Death.EntranceOf(died.map)
+		local em, ex, ey, name, entranceZ = Death.EntranceOf(died.map)
 		local ec, ewx, ewy
 		if em then ec, ewx, ewy = C.MapToWorld(em, ex, ey) end
 		if not ec then return insideAdvice(died.name or name or L["the dungeon"]) end
-		cc, cwx, cwy, cmap, cx, cy, via = ec, ewx, ewy, em, ex, ey, name or L["the dungeon"]
+		cc, cwx, cwy, cmap, cx, cy, via, ez = ec, ewx, ewy, em, ex, ey, name or L["the dungeon"], entranceZ
 	end
 	local corpseYards
 	if cc == pc then corpseYards = sqrt((cwx - px) ^ 2 + (cwy - py) ^ 2) end
@@ -418,7 +418,7 @@ function Death.Update()
 	advice.healerYards, advice.healerSeconds = healerYards, hs
 	advice.corpseC, advice.corpseWX, advice.corpseWY = corpseYards and cc, cwx, cwy
 	advice.corpseMap, advice.corpseX, advice.corpseY, advice.via = cmap, cx, cy, via
-	advice.corpseZ = not via and cc and corpseFloor(cc, cwx, cwy) or nil
+	advice.corpseZ = ez or (not via and cc and corpseFloor(cc, cwx, cwy)) or nil
 	advice.healerC, advice.healerWX, advice.healerWY = hc, hwx, hwy
 	advice.healerMap, advice.healerEX, advice.healerEY = hmap, hx, hy
 	advice.ghost, advice.ghostKey = ghostGoal(pc)
