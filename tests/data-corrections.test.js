@@ -60,6 +60,13 @@ test('Imp Delivery sends the jar to the alchemy lab in Scholomance (#6110)', () 
 	assert.match(step.fact, /alchemy lab inside Scholomance/);
 });
 
+test("Scarlet Subterfuge applies the disguise through Myranda's gossip option", () => {
+	const [step] = require('../data/mechanics-public.json').quests[5862].steps;
+	assert.deepEqual([step.n, step.action, step.target.type, step.target.id], [1, 'talk', 'npc', 11872]);
+	assert.match(step.fact, /gossip option/);
+	assert.match(step.fact, /Scarlet Disguise/);
+});
+
 test('A Reliquary of Purity opens at Rabine Saturna only after a Dire Maul visit (#3104, #3270)', () => {
 	const [step] = require('../data/mechanics-public.json').quests[5527].steps;
 	assert.deepEqual([step.action, step.target.type, step.target.id], ['accept', 'npc', 11801]);
