@@ -14,7 +14,7 @@ const FILES = { name: 'Polestar', files: ['Core/Init.lua', 'Core/Compat.lua', 'T
 const CLIENT = String.raw`
 	local B, q = Polestar.QoL.Buttons, stub.qol
 	local function set(k, v) Polestar.Set("qol." .. k, v); stub.runTimers() end
-	local visible, pings = {}, {}
+	local visible, visibleList, pings = {}, {}, {}
 	local function condition(token)
 		if token == "@target" then return true end
 		if token == "exists" then return not not q.target end
@@ -53,12 +53,17 @@ const CLIENT = String.raw`
 			local command, message = line:match("^(%S+)%s*(.*)$")
 			if command == "/tm" and not markWords[command] then unknown[#unknown + 1] = line; command = nil
 			elseif markWords[command] then command = "/tm" end
-			assert(command == nil or command == "/cleartarget" or command == "/targetexact" or command == "/stopmacro"
-				or command == "/tm" or command == "/ping", "unmodelled macro command: " .. line)
+			assert(command == nil or command == "/cleartarget" or command == "/targetexact" or command == "/tar"
+				or command == "/stopmacro" or command == "/tm" or command == "/ping", "unmodelled macro command: " .. line)
 			local active, value = options(message)
 			if command and active then
 				if command == "/cleartarget" then q.target = false
 				elseif command == "/targetexact" then q.target = visible[value] or q.target
+				elseif command == "/tar" then
+					local low = value:lower()
+					for _, u in ipairs(visibleList) do
+						if u.name:lower():sub(1, #low) == low then q.target = u; break end
+					end
 				elseif command == "/stopmacro" then break
 				elseif command == "/ping" and q.target then pings[#pings + 1] = q.target.name
 				elseif command == "/tm" and q.target then
@@ -81,8 +86,13 @@ const CLIENT = String.raw`
 		return { name = name, hostile = hostile or false, mark = mark or 0, dead = dead or false }
 	end
 	local function world(...)
-		visible, pings, q.target = {}, {}, false
-		for _, u in ipairs({ ... }) do visible[u.name] = visible[u.name] or u end
+		visible, visibleList, pings, q.target = {}, {}, {}, false
+		for _, u in ipairs({ ... }) do
+			if not visible[u.name] then
+				visible[u.name] = u
+				visibleList[#visibleList + 1] = u
+			end
+		end
 	end
 	-- A right click targets and pings for the group; a left click only targets (and marks).
 	local function click(button, mouse)
@@ -223,7 +233,7 @@ test('a retry that selects the same friendly namesake leaves it unmarked and unp
 	`);
 	for (const [result, petMark] of rows) {
 		assert.deepEqual(outcome(result), [false, 0, 0]);
-		assert.match(result.macro, /\/targetexact \[noharm\] Hatefury Hellcaller/);
+		assert.match(result.macro, /\/(targetexact|tar) \[noharm\] Hatefury H/);
 		assert.equal(petMark, 0);
 	}
 });
@@ -480,12 +490,12 @@ test('a far NPC keeps its star when the kill retry would displace its name', () 
 			end
 		end
 	`);
-	for (const [i, [mob, npc, pings]] of [
-		['Roosting Duskbat', 'Scout Bolain', 1], ['Venture Co. Lumberjack', 'Hemet Nesingwary', 0],
+	for (const [i, [mob, npc, prefix, pings]] of [
+		['Roosting Duskbat', 'Scout Bolain', 'Scou', 1], ['Venture Co. Lumberjack', 'Hemet Nesingwary', 'Heme', 0],
 	].entries()) {
 		const base = [
-			'/cleartarget [nocombat][dead]', `/targetexact ${mob}`, '/cleartarget [dead]',
-			`/targetexact [noexists] ${npc}`, '/cleartarget [dead]',
+			'/cleartarget [nocombat][dead]', `/targetexact ${mob}`, `/targetexact [noharm] ${mob}`, '/cleartarget [dead][noharm]',
+			`/tar [noexists] ${prefix}`, '/cleartarget [dead]',
 			...(pings ? ['/ping [@target]'] : []), '/tm [@target,harm,nodead] !8', '/tm [@target,noharm,nodead] !1',
 		].join('\n');
 		for (const row of [rows[2 * i], rows[2 * i + 1]]) {
@@ -694,7 +704,9 @@ test('NPC-first, collect-first and kill-free lists keep their exact macro text',
 	const sources = open + 'Kobold Worker' + clear + fallback + 'Kobold Laborer' + clear;
 	const three = sources + fallback + 'Kobold Vermin' + clear;
 	assert.deepEqual(rows, [
-		eva + fallback + 'Skeletal Horror' + clear + mixed, eva + ping + mixed,
+		'/cleartarget [nocombat][dead]\n/tar Mada' + clear + '\n/tar [noexists] Skeletal F' + clear
+			+ '\n/tar [noexists] Skeletal H' + clear + '\n/tar [noexists] Rott' + clear + mixed,
+		eva + '\n/tar [noexists] Skeletal H' + clear + ping + mixed,
 		three + mob, three + ping + mob, sources + mob, sources + ping + mob,
 	]);
 });
@@ -733,16 +745,23 @@ test('the target button names the giver of a quest still to take, not that quest
 // /target line (a convenience) goes before any name, then names from the end; the preferred name and its kill
 // retry for a friendly namesake (#4433) stay. With room, the group word stays.
 test('past the macro limit the group word goes first, then names from the end; the kill retry stays', () => {
-	const [long, short] = run(`
+	const [adaptive, truncated, short] = run(`
 		local names = { "Ravenclaw Guardian Spirit", "Ravenclaw Apparition Elder", "Ravenclaw Drudger Thrall" }
+		local shared = string.rep("Ravenclaw ", 4)
+		local packed = { shared .. "Alpha", shared .. "Beta", shared .. "Gamma" }
 		emit(B.TargetMacro(names, 1, B.MarkLine("mob"), nil, nil, "kill", "Ravenclaw"))
+		emit(B.TargetMacro(packed, 1, B.MarkLine("mob"), nil, nil, "kill", "Ravenclaw"))
 		emit(B.TargetMacro({ names[1] }, 1, B.MarkLine("mob"), nil, nil, "kill", "Ravenclaw"))
 	`);
-	assert.ok(long.length <= 255, long);
-	assert.ok(!long.includes('/target [noexists] Ravenclaw'), 'the group word went first: ' + long);
-	assert.ok(long.includes('/targetexact [noharm] Ravenclaw Guardian Spirit\n'), 'the retry stays: ' + long);
-	assert.ok(long.includes('/targetexact [dead][noharm] Ravenclaw Apparition Elder'), 'the second name stays: ' + long);
-	assert.ok(!long.includes('Ravenclaw Drudger Thrall'), 'the last name went next: ' + long);
+	assert.ok(adaptive.length <= 255, adaptive);
+	assert.ok(!adaptive.includes('/target [noexists] Ravenclaw'), 'the group word went first: ' + adaptive);
+	assert.ok(adaptive.includes('/targetexact [noharm] Ravenclaw Guardian Spirit\n'), 'the retry stays: ' + adaptive);
+	assert.ok(adaptive.includes('/tar [dead][noharm] Ravenclaw A') && adaptive.includes('/tar [dead][noharm] Ravenclaw D'), 'adaptive /tar fits all three: ' + adaptive);
+	assert.ok(truncated.length <= 255, truncated);
+	assert.ok(!truncated.includes('/target [noexists] Ravenclaw'), 'the group word went first: ' + truncated);
+	assert.ok(truncated.includes('[noharm] ' + 'Ravenclaw '.repeat(4) + 'A\n'), 'the retry stays: ' + truncated);
+	assert.ok(truncated.includes('[dead][noharm] ' + 'Ravenclaw '.repeat(4) + 'B'), 'the second name stays: ' + truncated);
+	assert.ok(!truncated.includes('Ravenclaw '.repeat(4) + 'G'), 'the last name went next past 255 bytes: ' + truncated);
 	assert.ok(short.includes('\n/target [noexists] Ravenclaw\n/cleartarget [dead]'), 'with room, the group word stays: ' + short);
 	assert.ok(short.includes('/targetexact [noharm] Ravenclaw Guardian Spirit\n'), short);
 });
