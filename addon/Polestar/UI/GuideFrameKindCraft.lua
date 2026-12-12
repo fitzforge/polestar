@@ -938,6 +938,11 @@ ns.UI.GuideFrame.Part(function(GF)
 			if s and s ~= out[#out] then out[#out + 1] = s end
 		end
 		local safe = a.safeFrom and a.safeFrom > 1 and format(L["safe from %d"], a.safeFrom) or nil
+		-- Keep the warning even on a narrow window when the quest water is above the player (#6167).
+		if a.aboveLevel then
+			add(safe)
+			return out
+		end
 		local where = areaWhere(a)
 		local short = areaCount(verb, a)
 		if verb == "skin" then
