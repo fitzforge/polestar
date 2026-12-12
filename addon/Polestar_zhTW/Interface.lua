@@ -6897,12 +6897,12 @@ L["General (zone)"] = "綜合（地區）"
 L["Looking for group"] = "尋求組隊"
 L["Say"] = "說"
 L["Yell"] = "大喊"
--- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = ""
--- L["Same zone only"] = ""
--- L["After your search, with a player in your zone within 350 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = ""
--- L["When another player searches for a quest on your current step.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
--- L["Starts the search for the quest on your current step."] = ""
+L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "隊伍搜尋器：一鍵尋找並組隊同樣使用 Polestar 且解相同任務的玩家。\n\n開啟：可以進行搜尋，且搜尋器會加入其頻道。該頻道不會顯示在聊天框中，但屬於公開頻道：任何人都可以加入並讀取你的搜尋資訊（角色名、等級、職業、區域與任務）。\n關閉：不發送也不回覆任何訊息。\n\n預設：開啟。\n\n指令：/polestar finder（面板）、search、stop、announce、test（檢查頻道）、debug。"
+L["Same zone only"] = "僅限目前區域"
+L["After your search, with a player in your zone within 350 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "搜尋之後，與同一區域 350 碼內擁有共同任務的玩家搭配使用。雙方皆須開啟。\n\n開啟自動組隊時，會密語傳送你的位置給符合的玩家，以確認距離在 350 碼內。\n\n開啟：不須點擊即可自動邀請對方或接受對方的邀請。\n關閉：由你在清單中自行選擇（密語、邀請）。\n\n預設：關閉。"
+L["Only list players in your current zone (auto-group always requires your zone and within 350 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = "只列出目前區域的玩家（自動組隊一律要求同一區域且在 350 碼內）。\n\n開啟：清單會隱藏其他區域的玩家。\n關閉：其他區域的玩家仍會顯示在清單中供手動邀請。\n\n預設：開啟。"
+L["When another player searches for a quest on your current step.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = "當其他玩家搜尋你目前步驟的任務時。\n\n開啟：不須點擊即可透過隱藏密語回覆（角色名、等級、職業、語言、隊伍人數與含進度計數的共同任務，絕不傳送你的位置），讓你出現在對方的清單中。\n關閉：只會遇到與你同時搜尋的玩家。\n\n預設：開啟。"
+L["Starts the search for the quest on your current step."] = "開始搜尋目前步驟的任務。"
 
 -- UI/TrainerPanel.lua
 L["Lower rank kept on your bars"] = "快捷列上保留較低等級"
@@ -6984,8 +6984,8 @@ L["%s: refused (%s)."] = "%s：已拒絕（%s）。"
 L["%s: not available (%s)."] = "%s：無法使用（%s）。"
 L["Search channel in use: %s."] = "使用中的搜尋頻道：%s。"
 L["No channel answered. Only whisper replies will work."] = "沒有頻道回應。只有密語回覆有效。"
--- L["all 10 chat channels are full"] = ""
--- L["The group finder could not join its channel %s: all %d chat channels are full. Leave one custom channel, then turn the finder off and back on (or /reload)."] = ""
+L["all 10 chat channels are full"] = "全部 10 個聊天頻道已滿"
+L["The group finder could not join its channel %s: all %d chat channels are full. Leave one custom channel, then turn the finder off and back on (or /reload)."] = "隊伍搜尋器無法加入頻道 %s：全部 %d 個聊天頻道已滿。請離開一個自訂頻道，然後關閉並重新開啟搜尋器（或使用 /reload）。"
 
 -- Comm.lua
 L["Searching is off inside an instance."] = "在副本內無法搜尋。"
@@ -7092,7 +7092,7 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Dungeons, Attunements and guide map pins"] = ""
 
 -- GroupFinder/Door.lua
--- L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = ""
+L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = "精簡模式下隊伍搜尋器已關閉。使用 /polestar full 切回完整模式。"
 
 -- Alts/Leveling.lua
 -- L["Time"] = ""
@@ -7113,16 +7113,16 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["%d kills · %d quests"] = ""
 
 -- GroupFinder/Comm.lua
--- L["Searching is paused while on a flight path."] = ""
--- L["That quest is not open in your quest log."] = ""
--- L["No quest to group for on your current step."] = ""
+L["Searching is paused while on a flight path."] = "飛行途中已暫停搜尋。"
+L["That quest is not open in your quest log."] = "你的任務日誌中沒有這個任務。"
+L["No quest to group for on your current step."] = "目前步驟沒有需要組隊的任務。"
 
 -- GroupFinder/UI/Panel.lua
--- L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = ""
--- L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
--- L["Current step: %s"] = ""
--- L["No one found yet. Players who search for your current quest later show up here."] = ""
+L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = "搜尋之後，與同一區域 350 碼內且擁有共同任務的玩家自動組隊；雙方都必須開啟。開啟自動組隊時，系統會密語傳送你的位置給符合的玩家，以確認距離在 350 碼內。"
+L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = "只列出目前區域的玩家（自動組隊一律要求同一區域且在 350 碼內）。"
+L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = "當其他玩家搜尋你目前步驟的任務時，以隱藏密語回覆（僅包含角色名、等級、職業、語言、隊伍人數與共同任務，絕不傳送你的位置）。"
+L["Current step: %s"] = "目前步驟：%s"
+L["No one found yet. Players who search for your current quest later show up here."] = "尚未找到任何人。之後搜尋你目前任務的玩家會顯示在這裡。"
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"
@@ -7814,3 +7814,12 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Starts the search for your quests."] = "開始搜尋你的任務。"
 -- L["No quest to search for: kill, named, loot or group quests in progress."] = "沒有可搜尋的任務：需有進行中的擊殺、指名、拾取或小隊任務。"
 -- L["No one found yet. Players who search for your quests later show up here."] = "尚未找到任何人。之後搜尋你任務的玩家會顯示在這裡。"
+
+
+-- GroupFinder/Messages.lua
+L["not accepted"] = "未承接"
+L["LFG {quests}, whisper me!"] = "徵求 {quests} 組隊，請密我！"
+L["Hi! I'm on {quests} too, I've sent you an invite."] = "嗨！我也在解 {quests}，已送出組隊邀請。"
+L["Hi! I'm on {quests} too, could you invite me to your group?"] = "嗨！我也在解 {quests}，可以組我嗎？"
+L["Hi all! I'm on {progress}."] = "大家好！我目前的進度是 {progress}。"
+L["Thanks for the group, have fun!"] = "謝謝組隊，祝遊戲愉快！"

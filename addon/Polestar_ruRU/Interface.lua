@@ -6881,12 +6881,12 @@ L["General (zone)"] = "Общий (зона)"
 L["Looking for group"] = "Поиск спутников"
 L["Say"] = "Сказать"
 L["Yell"] = "Крик"
--- L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = ""
--- L["Same zone only"] = ""
--- L["After your search, with a player in your zone within 350 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = ""
--- L["When another player searches for a quest on your current step.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
--- L["Starts the search for the quest on your current step."] = ""
+L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "Поиск группы: игроки с вашими заданиями, использующие Polestar — нахождение и сбор группы в один клик.\n\nВкл.: вы можете искать, и поиск входит в свой канал. Канал скрыт из вашего чата, но публичен: любой может зайти в него и прочитать ваши запросы (имя, уровень, класс, зона и задания).\nВыкл.: ничего не отправляет и никому не отвечает.\n\nПо умолчанию: вкл.\n\nКоманды: /polestar finder (панель), search, stop, announce, test (проверка канала), debug."
+L["Same zone only"] = "Только в этой зоне"
+L["After your search, with a player in your zone within 350 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = "После вашего поиска — с игроком в вашей зоне в пределах 350 ярдов, у которого есть общее с вами задание. Опция должна быть включена у обоих.\n\nКогда автообъединение включено, ваши координаты передаются шёпотом подходящему игроку для проверки дистанции 350 ярдов.\n\nВкл.: поиск группы приглашает игрока или принимает его приглашение без нажатия.\nВыкл.: вы выбираете вручную в списке (Шёпот, Пригласить).\n\nПо умолчанию: выкл."
+L["Only list players in your current zone (auto-group always requires your zone and within 350 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = "Показывать только игроков в вашей текущей зоне (автообъединение всегда требует одну зону и дистанцию не более 350 ярдов).\n\nВкл.: игроки в других зонах скрываются из списка.\nВыкл.: игроки в других зонах остаются в списке для ручного приглашения.\n\nПо умолчанию: вкл."
+L["When another player searches for a quest on your current step.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = "Когда другой игрок ищет задание вашего текущего шага.\n\nВкл.: поиск отвечает ему скрытым шёпотом (имя, уровень, класс, язык, размер группы и общие задания со счётчиком прогресса, но не ваши координаты) без нажатия, чтобы вы появились в его списке.\nВыкл.: вы встречаете только тех, кто ищет одновременно с вами.\n\nПо умолчанию: вкл."
+L["Starts the search for the quest on your current step."] = "Начинает поиск для задания на вашем текущем шаге."
 
 -- UI/TrainerPanel.lua
 L["Lower rank kept on your bars"] = "На панелях остается низший ранг"
@@ -6968,8 +6968,8 @@ L["%s: refused (%s)."] = "%s: отказ (%s)."
 L["%s: not available (%s)."] = "%s: недоступно (%s)."
 L["Search channel in use: %s."] = "Канал поиска: %s."
 L["No channel answered. Only whisper replies will work."] = "Ни один канал не ответил. Будут работать только ответы шепотом."
--- L["all 10 chat channels are full"] = ""
--- L["The group finder could not join its channel %s: all %d chat channels are full. Leave one custom channel, then turn the finder off and back on (or /reload)."] = ""
+L["all 10 chat channels are full"] = "все 10 каналов чата заняты"
+L["The group finder could not join its channel %s: all %d chat channels are full. Leave one custom channel, then turn the finder off and back on (or /reload)."] = "Поиску группы не удалось войти в канал %s: все %d каналов чата заняты. Покиньте один пользовательский канал, затем выключите и снова включите поиск группы (или используйте /reload)."
 
 -- Comm.lua
 L["Searching is off inside an instance."] = "Поиск отключен внутри подземелья."
@@ -7076,7 +7076,7 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Dungeons, Attunements and guide map pins"] = ""
 
 -- GroupFinder/Door.lua
--- L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = ""
+L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = "Поиск группы отключён в облегчённом режиме. Используйте /polestar full, чтобы вернуться в полный режим."
 
 -- Alts/Leveling.lua
 -- L["Time"] = ""
@@ -7097,16 +7097,16 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["%d kills · %d quests"] = ""
 
 -- GroupFinder/Comm.lua
--- L["Searching is paused while on a flight path."] = ""
--- L["That quest is not open in your quest log."] = ""
--- L["No quest to group for on your current step."] = ""
+L["Searching is paused while on a flight path."] = "Поиск приостановлен во время перелёта."
+L["That quest is not open in your quest log."] = "Этого задания нет в вашем журнале заданий."
+L["No quest to group for on your current step."] = "На текущем шаге нет заданий для поиска группы."
 
 -- GroupFinder/UI/Panel.lua
--- L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = ""
--- L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
--- L["Current step: %s"] = ""
--- L["No one found yet. Players who search for your current quest later show up here."] = ""
+L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = "После вашего поиска — с игроком в вашей зоне в пределах 350 ярдов, у которого есть общее с вами задание; функция должна быть включена у обоих. Когда включено автообъединение, ваши координаты отправляются подходящему игроку шёпотом для проверки расстояния в 350 ярдов."
+L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = "Показывать только игроков в вашей текущей зоне (автообъединение всегда требует одну зону и дистанцию не более 350 ярдов)."
+L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = "Отвечает на запросы других игроков по заданию вашего текущего шага скрытым шёпотом (имя, уровень, класс, язык, размер группы и общие задания, но никогда не ваши координаты)."
+L["Current step: %s"] = "Текущий шаг: %s"
+L["No one found yet. Players who search for your current quest later show up here."] = "Пока никого не найдено. Игроки, которые позже будут искать ваше текущее задание, появятся здесь."
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Назад к %s"
@@ -7806,3 +7806,12 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Starts the search for your quests."] = "Начинает поиск по вашим заданиям."
 -- L["No quest to search for: kill, named, loot or group quests in progress."] = "Нет заданий для поиска: нет текущих заданий на убийство, именных, на добычу или групповых."
 -- L["No one found yet. Players who search for your quests later show up here."] = "Пока никого не найдено. Игроки, которые позже будут искать ваши задания, появятся здесь."
+
+
+-- GroupFinder/Messages.lua
+L["not accepted"] = "не взято"
+L["LFG {quests}, whisper me!"] = "Ищу группу на {quests}, пишите в лс!"
+L["Hi! I'm on {quests} too, I've sent you an invite."] = "Привет! Я тоже делаю {quests}, отправил тебе приглашение."
+L["Hi! I'm on {quests} too, could you invite me to your group?"] = "Привет! Я тоже делаю {quests}, можешь пригласить меня в группу?"
+L["Hi all! I'm on {progress}."] = "Всем привет! У меня {progress}."
+L["Thanks for the group, have fun!"] = "Спасибо за группу, удачной игры!"
