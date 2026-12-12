@@ -1,5 +1,5 @@
 -- The Group Finder page (docs/ARCHITECTURE.md, "Group Finder"; Polestar/Quests/GroupFinder.lua and
--- Polestar/GroupFinder/): Essentials (the finder on or off, grouping, the search languages, its keys) and
+-- Polestar/GroupFinder/): General (the finder on or off, grouping, the search languages, its keys) and
 -- Messages (the message box and its style, then each message: its switch, its key, its text). Part of the
 -- settings' addon: nothing of it is in memory before the settings open.
 
@@ -10,7 +10,7 @@ local GF = ns.GroupFinder
 if not (GF and ns.RegisterOptions) then return end
 
 local PAGE, KEY = L["Group Finder"], "groupfinder"
-local ESSENTIALS, MESSAGES = L["Essentials"], L["Messages"]
+local GENERAL, MESSAGES = L["General"], L["Messages"]
 local function key(k) return "groupFinder." .. k end
 
 local function register(spec)
@@ -28,11 +28,11 @@ end
 local function boxOff() return ns.Get(key("partyBox")) == false end
 
 ---------------------------------------------------------------------------
--- Essentials
+-- General
 ---------------------------------------------------------------------------
 
 -- The finder's switch heads its card; the card folds while it is off.
-register({ group = "guiding", order = 51, tab = ESSENTIALS, section = L["Group Finder"],
+register({ group = "guiding", order = 51, tab = GENERAL, section = L["Group Finder"],
 	toggle = { kind = "toggle", key = key("enabled"), label = L["Enable the group finder"], search = "group finder, lfg, party, players, quests",
 		help = L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] },
 	controls = {
@@ -58,7 +58,7 @@ for _, row in ipairs(GF.LanguagesOffered()) do
 		help = string.format(L["On: include players whose game is set to %s.\nOff: leave them out."], row.name),
 		disabled = function() return ns.Get(key("acceptAll")) and true or false end }
 end
-register({ tab = ESSENTIALS, section = L["Search languages"], controls = langs })
+register({ tab = GENERAL, section = L["Search languages"], controls = langs })
 
 ---------------------------------------------------------------------------
 -- Messages

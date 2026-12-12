@@ -1205,7 +1205,19 @@ end
 local function track(P, pc, px, py)
 	local now = GetTime()
 	aimAt = now
-	if pc == fC and now - fAt < EVERY then return end
+	local C = ns.Compat
+	local inside = C and C.IsIndoors and C.IsIndoors() or false
+	local readAt = city.readAt or -huge
+	if pc == fC and now - readAt < EVERY then
+		if playerZ(pc) == nil then
+			local dx, dy = px - fX, py - fY
+			if city.floorRetry or inside ~= city.fIn or dx * dx + dy * dy >= MOVE * MOVE then
+				city.floorDue = readAt + EVERY
+			end
+		end
+		return
+	end
+	city.floorDue = nil
 	local dx, dy = px - fX, py - fY
 	local d2 = dx * dx + dy * dy
 	local T = Nav.travel
@@ -1215,12 +1227,12 @@ local function track(P, pc, px, py)
 	if held or pc ~= fC or ghost ~= fGhost or d2 > JUMP * JUMP or (d2 >= NEAR * NEAR and now - fAt > FRESH) then
 		floorZ = nil
 		dropCandidates()
-	elseif d2 < MOVE * MOVE and city.nodeZ == nil and not (floorZ ~= nil and city.TalkNew(pc, px, py)) then
+	elseif not city.floorRetry and inside == city.fIn and d2 < MOVE * MOVE and city.nodeZ == nil and not (floorZ ~= nil and city.TalkNew(pc, px, py)) then
 		fAt = now
 		return
 	end
 	if held then
-		fC, fX, fY, fAt, fGhost = pc, px, py, now, ghost
+		fC, fX, fY, fAt, fGhost, city.readAt, city.fIn, city.floorRetry = pc, px, py, now, ghost, now, inside, nil
 		return
 	end
 	-- Decoded clusters only: nil queues the cluster's decode under the router's
@@ -1229,10 +1241,14 @@ local function track(P, pc, px, py)
 	-- there). An error is unknown.
 	local ok, n = pcall(P.SurfacesAt, pc, px, py, surf, surfArea)
 	if ok and n == nil then
-		fC, fAt, fGhost = pc, now, ghost
+		fC, fAt, fGhost, city.readAt = pc, now, ghost, now
+		if playerZ(pc) == nil then
+			city.floorRetry = true
+			city.floorDue = now + EVERY
+		end
 		return
 	end
-	fC, fX, fY, fAt, fGhost = pc, px, py, now, ghost
+	fC, fX, fY, fAt, fGhost, city.readAt, city.fIn, city.floorRetry = pc, px, py, now, ghost, now, inside, nil
 	if ok then n = wet(n, ghost) end
 	if not ok then
 		floorZ = nil
@@ -1299,7 +1315,7 @@ function Walk.AtNode(c, x, y, z)
 	if P and P.SurfacesAt and C and C.GetPlayerWorldPosition then
 		local pc, px, py = C.GetPlayerWorldPosition()
 		if pc == c then
-			fAt = -huge
+			fAt, city.readAt = -huge, -huge
 			track(P, pc, px, py)
 		end
 	end
@@ -1327,10 +1343,24 @@ function Walk.SurfaceSideZ(c, x, y, middle)
 	return nil
 end
 
+-- When a floor check was deferred (within EVERY of the last read after moving
+-- or an indoor transition, or while a cluster prefetch decoded), its due
+-- GetTime(); nil once settled at rest.
+function Walk.FloorDue()
+	return city.floorDue
+end
+
+-- Keep the tracked floor current while arrived near a target with a height
+-- (Nav.Sample returns "arrived" before Walk.Aim would run).
+function Walk.Track(pc, px, py)
+	local P = engine()
+	if P and P.SurfacesAt and pc then track(P, pc, px, py) end
+end
+
 -- The router may drop the cluster the floor reads (at rest it keeps only
 -- that one): no target, or no Walk.Aim for FRESH seconds.
 release = function()
-	aimAt = nil
+	aimAt, city.floorDue, city.floorRetry = nil, nil, nil
 	local P = Nav.Path
 	if P and P.ReleaseSurfaces then pcall(P.ReleaseSurfaces) end
 end

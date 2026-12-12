@@ -57,9 +57,9 @@ ns.UI.GuideFrame.Part(function(GF)
 	-- tabs show (guideWindow.tabs, the Engine has tabs); nil otherwise.
 	-- Compact mode keeps the player's style, with the strip down the left as
 	-- the edge tabs above the window; underline gives way there to the slim
-	-- strip (GF.StripShown), so it is nil.
+	-- strip (GF.StripShown), so it is nil. Super compact shows no tabs in any style.
 	function GF.TabStyle()
-		if not (strip and strip.psHasTabs) or not GF.On("tabs") then return nil end
+		if not (strip and strip.psHasTabs) or not GF.On("tabs") or GF.Minimal() then return nil end
 		local s = ns.Get("guideWindow.tabStyle")
 		if s == "strip" and GF.Compact() then s = "edge" end
 		if not STYLES[s] or s == "underline" then return not GF.Compact() and "underline" or nil end

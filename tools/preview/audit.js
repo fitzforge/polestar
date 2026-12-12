@@ -578,11 +578,15 @@ function analyze(dump, surface, fonts) {
 		const rr = clipped(b, rects.get(root.id));
 		const ir = ink.inkRect;
 		if (ir.x < rr.x - 0.5 || ir.y < rr.y - 0.5 || ir.x + ir.w > rr.x + rr.w + 0.5 || ir.y + ir.h > rr.y + rr.h + 0.5) add('close', describe(b), "its mark crosses its window's edge");
+		// What is drawn of each: a frame that clips (a picture card's copy of the guide window, a scroll frame)
+		// hides the text past its edge, which then lies over nothing.
+		const mark = clipped(b, ir);
 		for (const s of texts) {
 			if (within(s, b) || rootOf(s) !== root) continue;
-			const t = fit.textInk(s, rects.get(s.id), scaleOf(s), fonts);
-			const w = Math.min(t.x1, ir.x + ir.w) - Math.max(t.x0, ir.x);
-			const h = Math.min(t.y1, ir.y + ir.h) - Math.max(t.y0, ir.y);
+			const ti = fit.textInk(s, rects.get(s.id), scaleOf(s), fonts);
+			const t = clipped(s, { x: ti.x0, y: ti.y0, w: ti.x1 - ti.x0, h: ti.y1 - ti.y0 });
+			const w = Math.min(t.x + t.w, mark.x + mark.w) - Math.max(t.x, mark.x);
+			const h = Math.min(t.y + t.h, mark.y + mark.h) - Math.max(t.y, mark.y);
 			if (w > 0.5 && h > 0.5) add('close', describe(b), `its mark lies over "${s.plain.trim().slice(0, 30)}"`);
 		}
 		// A menu bar's glyph ("Hide window" in the guide window's menu) is drawn

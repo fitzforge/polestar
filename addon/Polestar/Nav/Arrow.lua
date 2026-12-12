@@ -1704,13 +1704,16 @@ local function stillState()
 		end
 	end
 	local f, v, spd = facing(), T and T.version, runSpeed()
+	local indoors = C and C.IsIndoors and C.IsIndoors() or false
 	local same = still.at ~= nil and c == still.c and x == still.x and y == still.y and z == still.z
-		and f == still.f and t == still.t and v == still.v and spd == still.spd
-	still.at, still.c, still.x, still.y, still.z, still.f, still.t, still.v, still.spd = true, c, x, y, z, f, t, v, spd
+		and f == still.f and t == still.t and v == still.v and spd == still.spd and indoors == still.indoors
+	still.at, still.c, still.x, still.y, still.z, still.f, still.t, still.v, still.spd, still.indoors = true, c, x, y, z, f, t, v, spd, indoors
 	still.hasRead = true
 	if not same then return "active" end
 	if c ~= nil then
 		if closeMoving or (showEta and etaArrive ~= nil and still.etaEasing) then return "active" end
+		local W = Nav.walk
+		if W and W.FloorDue and W.FloorDue() then return "blind" end
 		return "still"
 	end
 	return "blind"

@@ -3,7 +3,7 @@
 -- guide window, three guides open in tabs, on a step with three goals.
 local GF, F, P, Anim
 local TABS
-local PARTY -- ui.compactParty's probe: { the Party it stood in for }
+local PARTY -- the party line's probes (ui.compactParty, guideWindow.party): { the Party it stood in for }
 local function rgba(t) local r, g, b, a = t:GetVertexColor(); return { r, g, b, a } end
 local function size(fs) return select(2, fs:GetFont()) end
 local function flags(fs) return select(3, fs:GetFont()) or "" end
@@ -62,6 +62,47 @@ local function fold()
 	stub.advance(1)
 	return k
 end
+-- Saved setups (Essentials): a click puts back every window setting a setup holds. The row lights no card and has
+-- no default to go back to, so the check saves two setups, the window as it is and a wider one, picks the wider and
+-- goes back by putting the first one back (`restore`: the row answers the setup the window matches as its card).
+local SETUPS = { restore = true }
+local function setupValue(snap)
+	for i, s in ipairs(Polestar.UI.LayoutCard.Snapshots()) do
+		if s == snap then return i .. ":" .. tostring(s.at) end
+	end
+end
+-- The Saved setups row, as the registry and the settings window hold it.
+local function setupRows()
+	local out = {}
+	local function add(c) if type(c) == "table" and c.onCardRight and c.label == "Saved setups" then out[c] = true end end
+	for _, spec in ipairs(Polestar.Widgets.OptionsRegistry or {}) do
+		for _, c in ipairs(spec.controls or {}) do add(c) end
+	end
+	local O = Polestar.UI.Options
+	for _, c in ipairs(O and O.AllControls and O.AllControls() or {}) do add(c) end
+	return out
+end
+function SETUPS.prepare()
+	local LC = Polestar.UI.LayoutCard
+	SETUPS.now = LC.Take("As it is", true)
+	Polestar.Set("ui.width", 400)
+	SETUPS.wide = LC.Take("Wider", true)
+	Polestar.Set("ui.width", nil)
+	SETUPS.value = setupValue(SETUPS.wide)
+	SETUPS.rows = setupRows()
+	for c in pairs(SETUPS.rows) do
+		c.psGet = c.get
+		c.get = function() return LC.Matches(SETUPS.now) and setupValue(SETUPS.now) or nil end
+	end
+end
+function SETUPS.probe() return F:GetWidth() end
+function SETUPS.cleanup()
+	local LC = Polestar.UI.LayoutCard
+	for c in pairs(SETUPS.rows or {}) do c.get, c.psGet = c.psGet, nil end
+	if SETUPS.now then LC.Remove(SETUPS.now) end
+	if SETUPS.wide then LC.Remove(SETUPS.wide) end
+	SETUPS.rows, SETUPS.now, SETUPS.wide, SETUPS.value = nil, nil, nil, nil
+end
 return {
 	setup = function()
 		GF, F, Anim = Polestar.UI.GuideFrame, PolestarGuideFrame, Polestar.Anim
@@ -93,6 +134,41 @@ return {
 			probe = function() local p, rel, rp, _, y = P.foot:GetPoint(1); return { p, rp, rel == F, y } end },
 		["guideWindow.padding"] = one("rowTextX"),
 		["ui.compact"] = function() return { snapshot().person, snapshot().height } end,
+		-- Super compact: the navigator, the tabs, the progress bar and the step's header go; the window shrinks.
+		["ui.minimal"] = function() local s = snapshot(); return { s.nav, s.strip, s.foot, s.person, s.height } end,
+		-- The pill bar: the goal's ground rounded (square without it).
+		["ui.minimalPill"] = { with = { ["ui.minimal"] = true },
+			probe = function()
+				local p = rawget(firstRow(), "psPill")
+				return p and p.rim.psRound or false
+			end },
+		-- Super compact's Hide details: a note on each of the step's goals, under the goal or in its tooltip.
+		["ui.minimalDetailTip"] = { with = { ["ui.minimal"] = true },
+			probe = function()
+				local notes = {}
+				for i = 1, 3 do local g = uistub.goal(3, i); notes[i] = g.note; g.note = "A detail line" end
+				uistub.update(); stub.advance(0.3)
+				local r = firstRow()
+				local out = { r.Sub:IsShown(), rawget(r, "psSubAway") or false }
+				for i = 1, 3 do uistub.goal(3, i).note = notes[i] end
+				uistub.update(); stub.advance(0.3)
+				return out
+			end },
+		-- Super compact's order: another tab's step 10 yd off (given, then put back) over the goal, or under it.
+		["ui.minimalOrder"] = { value = "notice,goal,here,journey,otherTab", with = { ["ui.minimal"] = true },
+			probe = function()
+				local E, C, OT = Polestar.Engine, Polestar.Compat, Polestar.UI.OtherTabCard
+				local places, here, world = E.OtherTabPlaces, C.GetPlayerWorldPosition, C.MapToWorld
+				E.OtherTabPlaces = function() return { { index = 2, guideId = "Effects/other", title = "Other", step = 1, stepNumber = 1, map = 1, x = 10, y = 0 } } end
+				C.GetPlayerWorldPosition = function() return 1, 0, 0 end
+				C.MapToWorld = function(_, x, y) return 1, x, y end
+				OT.Check(); GF.Layout()
+				local OF = OT.Frame()
+				local over = OF and OF:IsShown() and select(5, OF:GetPoint(1)) > select(5, P.card:GetPoint(1)) or false
+				E.OtherTabPlaces, C.GetPlayerWorldPosition, C.MapToWorld = places, here, world
+				OT.Check(); GF.Layout()
+				return over
+			end },
 		-- A party line with no wait (the party stubbed): the compact window keeps it only with the switch on.
 		["ui.compactParty"] = { with = { ["ui.compact"] = true },
 			prepare = function()
@@ -264,6 +340,53 @@ return {
 				uistub.setStep(2)
 				uistub.setStep(3)
 			end },
+		-- While you're here (the fake Engine's answer: a line of work at Goldshire): the panel under the step and its
+		-- line, or nothing.
+		["guideWindow.whileHere"] = {
+			prepare = function()
+				GF.psHereList = Polestar.Engine.GetWhileHereList
+				Polestar.Engine.GetWhileHereList = function()
+					return { { step = 5, index = 1, t = "goto", here = "work", text = "Go to Goldshire", status = "active",
+						map = 1429, x = 42.1, y = 65.9, yards = 40 } }
+				end
+				uistub.update()
+			end,
+			probe = function() return P.here:IsShown() and P.here.Rows[1].Text:GetText() or false end,
+			cleanup = function()
+				Polestar.Engine.GetWhileHereList, GF.psHereList = GF.psHereList, nil
+				uistub.update()
+			end },
+		-- Along the way (the fake Engine's along steps: Echo Ridge Mine's kill): its row under the step, or none.
+		["guideWindow.alongTheWay"] = {
+			prepare = function()
+				uistub.along = { { 7, { 1 } } }
+				uistub.update()
+			end,
+			probe = function()
+				for _, r in ipairs(GF.alongRows) do
+					if r:IsShown() and r.psStep then return r.Text:GetText() end
+				end
+				return false
+			end,
+			cleanup = function()
+				uistub.along = nil
+				uistub.update()
+			end },
+		-- A party line with no wait (the party stubbed): under the step, or gone.
+		["guideWindow.party"] = {
+			prepare = function()
+				PARTY = { Polestar.Party }
+				local real = Polestar.Party
+				Polestar.Party = setmetatable({ StepLine = function() return "2 of 3 on this step", false end },
+					{ __index = real or { Line = function() return nil end } })
+				GF.UpdateParty(); GF.Layout()
+			end,
+			probe = function() return GF.party:IsShown() end,
+			cleanup = function()
+				Polestar.Party = PARTY and PARTY[1]
+				PARTY = nil
+				GF.UpdateParty(); GF.Layout()
+			end },
 		["guideWindow.foldAnim"] = fold,
 		-- The step's "N left out here" line (Engine.LeftOutHere, the fake Engine's answer for the step).
 		["guideWindow.leftOut"] = function()
@@ -274,7 +397,9 @@ return {
 			end
 			return false
 		end,
-		-- A preset card (Compact): the window narrower, without the step's person.
-		["Guide window:Presets"] = function() return { snapshot().width, snapshot().person } end,
+		-- The Mode cards (Essentials): Compact, the window down to the header and the step's goals; a right-click
+		-- goes back to Full.
+		["Guide window:Mode"] = function() return { snapshot().person, snapshot().height } end,
+		["Guide window:Saved setups"] = SETUPS,
 	},
 }

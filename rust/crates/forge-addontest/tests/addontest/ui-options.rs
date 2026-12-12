@@ -2875,7 +2875,7 @@ fn a_row_s_help_is_its_tooltip_after_a_moment_with_the_reset_hint_and_a_search_r
 	assert_eq!(out["plain"], json!({ "title": "Size", "lines": ["How big the discs are."] }));
 	assert_eq!(out["left"], false, "the cursor left before the moment: no tooltip");
 	assert_eq!(out["changed"], json!(["How big the discs are.", "Right-click to reset."]));
-	assert_eq!(out["found"], json!(["How big the discs are.", "Right-click to reset.", "Fake pins  \u{b7}  Medallions  \u{b7}  Medallions"]));
+	assert_eq!(out["found"], json!(["How big the discs are.", "Right-click to reset.", "Fake pins  \u{b7}  Medallions"]));
 }
 
 // Fixed columns: right of the control zone (as wide as the widest control) a half has, left to right, a swatch, a
@@ -3024,7 +3024,15 @@ fn every_page_keeps_the_layout_rules_at_defaults() {
 			-- way went to the get steps.
 			["Profession guides"] = true,
 			-- Setup > General > Language (#3643): the one setting players look for under that name.
-			["Language"] = true }
+			["Language"] = true,
+			-- Guide window > Compact > Compact: the mode's switch and its party line, on the tab of their own that
+			-- Super compact's section joins.
+			["Compact"] = true,
+			-- Theme > Colour > Accent: the accent and Class colour, above the scheme's cards (the skins went to Skin).
+			["Accent"] = true }
+		-- Tabs whose rows all wait on a section switch that is off at defaults: Guide window > Compact, where each mode's
+		-- section switch (Compact, Super compact) turns the mode on and lights its rows.
+		local ALL_OFF = { ["Guide window > Compact"] = true }
 		local bad, seen = {}, 0
 		for _, p in ipairs(O.Pages()) do
 			do
@@ -3070,7 +3078,7 @@ fn every_page_keeps_the_layout_rules_at_defaults() {
 						for _ in pairs(s and per[s] or {}) do lines = lines + 1 end
 						if s and lines < 2 and not cardsOnly[s] and p.key ~= "integrations" and not ONE_ROW[s.name] then bad[#bad + 1] = where .. ": section \"" .. tostring(s.name) .. "\" has " .. lines .. " row" end
 					end
-					if rows > 0 and on == 0 then bad[#bad + 1] = where .. ": every row is off at defaults" end
+					if rows > 0 and on == 0 and not ALL_OFF[where] then bad[#bad + 1] = where .. ": every row is off at defaults" end
 				end
 			end
 		end
