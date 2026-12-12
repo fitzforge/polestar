@@ -723,48 +723,55 @@ return {
 	["{area:1076}: kill these as you meet them"] = "{area:1076}：遇到就殺",
 	-- {area:2539} Malaka'jin · {npc:11858} Grundig Darkcloud · {object:19541} Deepmoss Eggs · {npc:3446} Mebok Mizzyrix
 	-- plural, as words: Grimtotem Brutes = {npc:11912} Grimtotem Brute · Deepmoss Creepers = {npc:4005} Deepmoss Creeper
-	-- was: ["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up."] = "從{area:2539}沿路向北：{npc:11858}和他的恐怖圖騰暴徒守著彎道，深苔爬行者和深苔噴毒者一路潛伏在小徑兩側的蛛網裡。"
-	["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up. Pick up {object:19541} among the webs for {npc:3446} as you go."] = "",
+	["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers lurk in the webs on both sides of the path. Pick up {object:19541} among the webs for {npc:3446} as you go."] = "",
 	-- {object:19541} Deepmoss Eggs · {area:1076} Webwinder Path
 	["{object:19541}, along the eastern {area:1076} clear of Besseleth"] = "",
 
-	-- Step 160: Ziz Fizziks
+	-- Step 160: Webwinder Path: Deepmoss Venomspitters
+	-- {area:1076} Webwinder Path
+	-- plural, as words: Deepmoss Venomspitters = {npc:4007} Deepmoss Venomspitter
+	["{area:1076}: Deepmoss Venomspitters"] = "",
+	-- {area:1076} Webwinder Path
+	-- plural, as words: Deepmoss Venomspitters = {npc:4007} Deepmoss Venomspitter
+	["Work the Deepmoss Venomspitters along the eastern {area:1076} clear of Besseleth (21, elite) in the south-west web."] = "",
+
+	-- Step 161: Ziz Fizziks
 	-- {area:1076} Webwinder Path · {quest:1483} Ziz Fizziks · {area:461} Windshear Crag
 	["The road climbs north as the {area:1076}. {quest:1483} has a hut where the road forks east to {area:461}."] = "道路以{area:1076}向北爬升。{quest:1483}的小屋在道路向東分岔通往{area:461}的地方。",
 	-- {quest:1483} Ziz Fizziks
 	["{quest:1483}, inside"] = "{quest:1483}，在裡面",
 
-	-- Step 161: Windshear Crag
+	-- Step 162: Windshear Crag
 	-- {area:461} Windshear Crag
 	["East of Ziz, the Venture Company is clear-cutting {area:461}; one of the Operators carries the blueprints."] = "在齊茲以東，風險投資公司正在砍伐{area:461}；其中一個操作員帶著圖紙。",
 	-- plural, as words: Venture Co. Loggers = {npc:3989} Venture Co. Logger
 	["Venture Co. Loggers, all over the clear-cut"] = "風險投資公司伐木工，遍佈砍伐區",
 
-	-- Step 162: Piznik
+	-- Step 163: Piznik
 	-- {npc:4276} Piznik · {area:2160} Windshear Mine
 	["{npc:4276}'s defence is hard alone at this level: grouping up is encouraged, look for people to do it with. Skip it if you are alone.\n{npc:4276} mines at the bottom of the {area:2160} on the east side of the crag, past its kobolds (levels 19-23). Talk to him, then keep him alive for five minutes while he mines: a dozen or more kobolds come at him in waves, melee fighters first, then casters, and the mine's own kobolds respawn into the fight. If he dies, the quest fails."] = "在這個等級，{npc:4276}的防守很難獨自完成：建議組隊，找幾個人一起做。只有你一個人就跳過。\n{npc:4276}在峭壁東側{area:2160}底部挖礦，要穿過他的狗頭人（19-23級）。和他對話，然後在他挖礦的五分鐘裡保住他的命：十幾隻狗頭人會分波衝上來，先是近戰，然後是施法者，礦洞裡的狗頭人也會重生並加入戰鬥。他死了，任務就失敗。",
 	-- {npc:4276} Piznik
 	["{npc:4276}, below ground"] = "{npc:4276}，在地下",
 
-	-- Step 163: Ziz Fizziks: Gerenzo's Orders
+	-- Step 164: Ziz Fizziks: Gerenzo's Orders
 	-- {npc:4201} Ziz Fizziks
 	["{npc:4201}, inside"] = "{npc:4201}，在裡面",
 
-	-- Step 164: Ziz Fizziks
+	-- Step 165: Ziz Fizziks
 	-- {npc:4201} Ziz Fizziks · {npc:3442} Sputtervalve · {area:392} Ratchet · {zone:1413} The Barrens
 	["{npc:4201}: for {npc:3442}, beside {area:392}'s flight master at the end of the {zone:1413} & Stonetalon guide"] = "{npc:4201}：交給{npc:3442}，他在{area:392}的飛行管理員旁，於{zone:1413}與石爪山脈指南的最後",
 
-	-- Step 165: Kaya Flathoof
+	-- Step 166: Kaya Flathoof
 	-- {area:1076} Webwinder Path · {npc:11856} Kaya Flathoof · {npc:11858} Grundig Darkcloud · {area:2538} Camp Aparaje
 	["On the way back down the {area:1076}, {npc:11856} is held in {npc:11858}'s hut at the bend in the road. Once you take her quest she walks straight off south-east to {area:2538}, the burned village, without waiting: stay close, or the quest fails.\nCareful: Three Grimtotems ambush her at the burned village and go for her, not you: pull them off her and kill their caster quickly."] = "沿{area:1076}往回下山時，{npc:11856}被關在道路轉彎處{npc:11858}的小屋裡。接下她的任務後，她會直接往東南走向被燒毀的村莊{area:2538}，不會等你：緊跟著她，否則任務會失敗。\n小心：三個恐怖圖騰成員會在被燒毀的村莊伏擊她，並且攻擊她而不是你：把他們從她身上拉開，並迅速擊殺他們的施法者。",
 	-- {npc:11856} Kaya Flathoof · {npc:11858} Grundig Darkcloud
 	["{npc:11856}, inside {npc:11858}'s hut"] = "{npc:11856}，在{npc:11858}的小屋裡",
 
-	-- Step 166: Malaka'jin
+	-- Step 167: Malaka'jin
 	-- {area:2539} Malaka'jin · {npc:12816} Xen'Zilla
 	["West from the burned village to {area:2539}: {npc:12816} stands just outside it, before the village."] = "從被燒毀的村莊往西前往{area:2539}：{npc:12816}就站在村外，在進村之前。",
 
-	-- Step 168: Seereth Stonebreak
+	-- Step 169: Seereth Stonebreak
 	-- {npc:4049} Seereth Stonebreak · {npc:11857} Makaba Flathoof
 	["East along the road to {npc:4049} and {npc:11857}'s camp, on the way back out of Stonetalon."] = "沿路向東前往{npc:4049}和{npc:11857}的營地，就在走出石爪山返回的路上。",
 	-- {npc:4049} Seereth Stonebreak · {quest:1063} The Elder Crone · {zone:1456} Thunder Bluff

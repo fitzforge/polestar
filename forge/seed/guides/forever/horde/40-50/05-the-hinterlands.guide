@@ -93,7 +93,7 @@ step The Grimesilt Dig Site
   tip From Powderfuse Port, ride into the Searing Gorge by its eastern pass, then west to the dig site. The Wooden Outhouse stands at its southern end; the Dark Iron Geologists dig just north of it. Bring the 15 Silk Cloth from Gadgetzan's Auction House: the Geologists drop it only now and then.
   accept 4449 object 173265             -- the Wooden Outhouse
   kill 5839 quest 4449.1
-  collect 4306 quest 4449.2
+  collect 4306 quest 4449.2 @65.5,62.2 map 1427
   turnin 4449 object 173265
 
 step Searing Gorge
@@ -110,12 +110,11 @@ step Thorium Point
   accept 7727
   accept 7722                           -- Master Smith Burninate
 
-step The Cauldron's slavers and golems
+step The Cauldron's slavers
   zone Searing Gorge
-  tip Ride south from Thorium Point into the Cauldron: stay south of Thorium Point's ramp to keep clear of Lieutenant Skarresh (58-60). The Dark Iron Taskmasters and Slavers drive the slaves on the southern paths, and the Heavy War Golems patrol the floor below Velarok. Careful: the biggest golems are 49: pull them one at a time.
+  tip Ride south from Thorium Point into the Cauldron: stay south of Thorium Point's ramp to keep clear of Lieutenant Skarresh (58-60). The Dark Iron Taskmasters and Slavers drive the slaves on the southern paths.
   kill 5846 quest 7729.1 @38.6,45.1 map 1427
   kill 5844 quest 7729.2 @38.6,45.1 map 1427
-  kill 5854 quest 7723.1
 
 step Velarok Windblade
   tip Velarok stands alone south of Thorium Point, at the edge of the Cauldron. Listen to his story.
@@ -128,16 +127,36 @@ step Velarok Windblade
   turnin 3441
   accept 3442
 
+step Searing Gorge: Heavy War Golems (Cauldron rim)
+  zone Searing Gorge
+  loop
+  tip Heavy War Golems patrol the upper Cauldron rim below Velarok along this four-point loop and drop Golem Oil too — pull the level 49 golems one at a time and watch for Slave Master Blackheart (rare, 50) patrolling the rim. If the rim is contested, you can optionally ride down the Cauldron ramp for extra golems on the floor, staying clear of Overseer Maltorius, Dark Iron Sentries, and Scald (rare, 49).
+  goto 39.86,44.17 map 1427 r 25
+  goto 43.26,44.02 map 1427 r 25
+  goto 47.66,39.48 map 1427 r 25
+  goto 50.90,38.71 map 1427 r 25
+  kill 5854 quest 7723.1
+  collect 10511 quest 3442.2 npc 5854
+
+step Searing Gorge: Hearts of Flame
+  zone Searing Gorge
+  loop
+  tip Magma and Blazing Elementals roam the open lava floor east of the Cauldron along this loop and drop Hearts of Flame, staying away from the Slag Pit elites and patrolling Infernus Siege Giants.
+  goto 45.49,47.81 map 1427 r 25
+  goto 53.78,47.2 map 1427 r 25
+  goto 57.56,46.7 map 1427 r 25
+  goto 57.56,45.02 map 1427 r 25
+  goto 55.57,40.62 map 1427 r 25
+  collect 10509 quest 3442.1
+
 step Searing Gorge: kill these as you meet them
   zone Searing Gorge
-  tip Heavy War Golems patrol the Cauldron below Velarok and drop the oil; the Magma and Blazing Elementals drifting among them drop the hearts. The Dark Iron Taskmasters and Slavers drive the slaves on the paths; a Slaver may drop the Grimesilt Outhouse Key: keep it.
+  tip The Dark Iron Taskmasters and Slavers drive the slaves on the paths; a Slaver may drop the Grimesilt Outhouse Key: keep it.
   tip The Searing Lava Spiders roam the plateaus and lava pools in the south-west of the gorge.
   tip The Slag Pit opens in the north of the Cauldron. Incendosaurs swim in its lava pools: pull them to the edge. The secret plans lie on the pit's upper ledge.
   tip Careful: Dark Iron Slavers (level 45-46) call for help from allies within 15 yd when pulled, cast Net from up to 15 yd, and use Rend in melee. The biggest Incendosaurs and Lava Spiders are 49: pull them one at a time.
   collect 11818 optional                -- Grimesilt Outhouse Key, a rare drop
-  collect 10509 quest 3442.1
   accept 4451 optional
-  collect 10511 quest 3442.2
   kill 5858 quest 7724.1 @26.0,69.2 map 1427
   kill 9318 quest 7727.1              -- Below ground
   collect 18922 quest 7722.1 @40.5,35.7 -- Below ground: the plans, on the Slag Pit's upper ledge
@@ -287,15 +306,22 @@ step Cortello's Riddle
 
 step Shaol'watha: kill these as you meet them
   zone The Hinterlands
-  tip West of the island, the Vilebranch scalpers hold the temples of Agol'watha and Shaol'watha. Slagtree's tools lie at one of the temples.
-  tip The Silvermane Stalkers, Savage Owlbeasts and Razorbeak Skylords share the hills between the temples and Skulk Rock. The Wildkin Muisek Vessel works on owlbeasts once they die, and the Skylords' Long Elegant Feathers count for Otho's second message (ten).
+  tip West of the island, the Silvermane Stalkers, Savage Owlbeasts and Razorbeak Skylords share the hills between Shaol'watha and Skulk Rock. Slagtree's tools lie at the temple, the Wildkin Muisek Vessel works on owlbeasts once they die, and the Skylords' Long Elegant Feathers count for Otho's second message (ten).
   tip Careful: Silvermane Stalkers are level 47-48 and stay stealthed while out of combat. Up close they use Infected Bite. When a Silvermane Howler falls to 50% health or lower, it calls for help from anything within 25 yd.
   kill 2926 quest 7828.1
   collect 19033 quest 7839.1
-  kill 4466 quest 7844.1
-  kill 4467 quest 7844.2
   collect 19025 quest 7830.1
   kill 2929 quest 7829.1
+
+step Shaol'watha: Vilebranch trolls
+  zone The Hinterlands
+  loop
+  tip Clear roughly half of Mystic Yayo'jin's Vilebranch Scalpers and Soothsayers at Shaol'watha along this temple loop before riding west to Skulk Rock (you finish the rest at Agol'watha).
+  goto 65.69,44.56 map 1425 r 25
+  goto 66.47,43.95 map 1425 r 25
+  goto 66.52,44.24 map 1425 r 25
+  kill 4466 quest 7844.1 upto 15
+  kill 4467 quest 7844.2 upto 8
 
 step Skulk Rock
   tip The crates of Hinterlands Honey Ripple lie around the abandoned Horde camp at Skulk Rock, among the oozes.
@@ -308,12 +334,19 @@ step Wildkin Muisek
   collect 4589 x10 "Long Elegant Feather"
 
 # ---------------------------------------------------------------- The west
-step The Altar of Zul: kill these as you meet them
+step Agol'watha: finish Vilebranch trolls
   zone The Hinterlands
-  tip South-west of the lake, the Vilebranch soothsayers hold the Altar of Zul, the troll temple south of the central hills. Qiaga and Morta'gya the Keeper (elite, 50) stand at its top: take the soothsayers on the lower steps.
-  tip South-west, the Silvermane Howlers roam the hills east of the Witherbark villages.
+  loop
+  tip West past Skulk Rock to Agol'watha: finish the remaining Vilebranch Scalpers and Soothsayers along this northern temple loop without heading down near the Altar of Zul elites.
+  goto 53.67,38.88 map 1425 r 25
+  goto 53.10,39.67 map 1425 r 25
+  goto 52.79,39.67 map 1425 r 25
   kill 4466 quest 7844.1
   kill 4467 quest 7844.2
+
+step Silvermane Howlers
+  zone The Hinterlands
+  tip South-west, the Silvermane Howlers roam the hills east of the Witherbark villages.
   kill 2925 quest 7828.2
 
 step OOX-09/HL
@@ -447,9 +480,10 @@ step Mirelle Tremayne
 step Chemist Fuely
   when level>=48
   zone Undercity
-  tip In the Apothecarium: Chemist Fuely wants slime samples from Un'Goro Crater and Felwood, gathered on the Kalimdor loop before your next Undercity stop.
+  tip In the Apothecarium: Chemist Fuely wants slime samples from Un'Goro Crater and Felwood, and Chemist Cuely beside him wants tide-pool samples from Azshara — all gathered on the Kalimdor loop before your next Undercity stop.
   accept 4293                           -- Chemist Fuely: A Sample of Slime... (Felwood)
   accept 4294                           -- Chemist Fuely: ... and a Batch of Ooze (Un'Goro)
+  accept 3568                           -- Chemist Cuely: Seeping Corruption (Azshara tide pools)
 
 step Zeppelin to Grom'gol
   zone Tirisfal Glades

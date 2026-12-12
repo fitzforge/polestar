@@ -64,8 +64,8 @@ return {
 	["Ride east to the ruins on the coast. The four tablets lie among the ruins, guarded by Spitelash naga (52-55): pull them one at a time."] = "向东骑到海岸边的废墟。四块石板散落在废墟中，由恶鞭纳迦（52-55级）守卫：一次引一只。",
 
 	-- Step 10: Ruins of Eldarath
-	-- {quest:3568} Seeping Corruption · {zone:1458} Undercity · {item:10695} Box of Empty Vials · {area:1231} Southridge Beach
-	["Only if you carry {quest:3568} from the {zone:1458}: open Cuely's {item:10695} in your bags for the four labelled vials, then stand in each tide pool from {area:1231} north up the coast."] = "",
+	-- {item:10695} Box of Empty Vials · {area:1231} Southridge Beach
+	["Open Cuely's {item:10695} in your bags for the four labelled vials, then stand in each tide pool from {area:1231} north up the coast."] = "",
 	-- {item:10691} Filled Vial Labeled #1 · {area:1231} Southridge Beach
 	["{item:10691}: the tide pool on {area:1231}"] = "{item:10691}，在{area:1231}的海潮之池装水",
 	["#2, north along the shore"] = "#2，沿海岸往北",
@@ -84,8 +84,8 @@ return {
 
 	-- Step 13: The Legashi satyrs
 	["The Legashi satyrs"] = "雷加希萨特",
-	-- {zone:1447} Azshara · {npc:235903} Ekkal · {npc:235892} Prince Halanox
-	["The Legashi satyrs (51-52) hold the hills in north-east {zone:1447}: {npc:235903} wants five of each kind.\nCareful: {npc:235892} (55, elite) stands at the north-east end of the satyrs' hills around 67,19: take the satyrs nearer the western edge and leave him be."] = "",
+	-- {npc:235903} Ekkal · {npc:235892} Prince Halanox
+	["The Legashi satyrs (51-52) hold the western Legashi camp north of the road: {npc:235903} wants five of each kind.\nCareful: {npc:235892} (55, elite) stands further east around 67,19 — work the western camp here and leave him be."] = "",
 
 	-- Step 14: Ekkal
 	-- {npc:235903} Ekkal · {quest:86746} The Legashi Threat · {npc:236573} Gatekeeper Rageroar · {area:1225} Ursolan

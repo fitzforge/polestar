@@ -215,14 +215,14 @@ return {
 
 	-- Step 50: Murlocs of the Misty Reed
 	["Murlocs of the Misty Reed"] = "Múrlocs de Juncobruma",
-	-- plural, as words: Marsh Murlocs = {npc:747} Marsh Murloc
-	["The Marsh Murlocs live on the strand south of the post; the Inkspewers are along the shore east of it and the Flesheaters further west, around the huts on the western shore."] = "Los Múrlocs de marisma ({npc:747}) viven en la playa al sur del puesto; los Vomitatintas están en la orilla al este y los Comecarnes más al oeste, alrededor de las chozas de la orilla oeste.",
-	["Below ground"] = "Bajo tierra",
+	-- {area:300} Misty Reed Strand
+	-- plural, as words: Marsh Murlocs = {npc:747} Marsh Murloc · Swamp Talkers = {npc:950} Swamp Talker
+	["The Marsh Murlocs, Inkspewers and Flesheaters all camp along the eastern {area:300} south-east of the post, well clear of the level-50 Swamp Talkers further west."] = "",
 
 	-- Step 52: Continued Threat
-	-- {area:1978} Misty Reed Post
-	-- plural, as words: Marsh Oracles = {npc:752} Marsh Oracle · Swamp Talkers = {npc:950} Swamp Talker
-	["The same murloc shore again: Inkspewers and Oracles along the coast by {area:1978}, Flesheaters around the western huts. Stay on the eastern strand for the Marsh Oracles to keep clear of the level-50 Swamp Talkers further west."] = "",
+	-- {area:300} Misty Reed Strand
+	-- plural, as words: Marsh Inkspewers = {npc:750} Marsh Inkspewer · Swamp Talkers = {npc:950} Swamp Talker
+	["Stay on the eastern {area:300} for the Marsh Inkspewers, Flesheaters and Oracles, well clear of the level-50 Swamp Talkers further west."] = "",
 
 	-- Step 54: Stonard
 	-- {npc:5598} Atal'ai Exile · {zone:1425} Hinterlands
@@ -578,6 +578,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back into town. The ships' captains, Seahorn's next request, are for your Stranglethorn stop at about 50."] = "Regresa al pueblo. Los capitanes de los barcos, el siguiente encargo de Seahorn, son para tu parada en Tuercespina hacia el nivel 50.",
+	-- ["Below ground"] = "Bajo tierra",
 	-- ["Carrying Tabetha's Task? {npc:7875} doesn't offer {quest:7731} while it is in your quest log: hand it in to Tabetha in {zone:1445} or abandon it first."] = "¿Llevas La tarea de Tabetha? {npc:7875} no ofrece {quest:7731} mientras la tengas en tu registro de misiones: entrégala a Tabetha en {zone:1445} o abandónala primero.",
 	-- ["Eastern Wastewander camps"] = "Campamentos Vagayermo del este",
 	-- ["Fly to the {area:1497}"] = "Vuela a {area:1497}",
@@ -623,6 +624,7 @@ return {
 	-- ["Southern Wastewander camps"] = "Campamentos Vagayermo del sur",
 	-- ["Sprite darters and Woodpaw alphas"] = "Duendes dardo y alfas Zarpaleña",
 	-- ["Stranglethorn's errands are done: from {object:3202}'s flight master, fly on to {area:75} for the swamp's coast and {area:1978}, which fit you now."] = "Los encargos de Tuercespina están hechos: desde el maestro de vuelo de Grom'gol, sigue en vuelo hasta {area:75} por la costa del pantano y {area:1978}, que ya son para ti.",
+	-- ["The Marsh Murlocs live on the strand south of the post; the Inkspewers are along the shore east of it and the Flesheaters further west, around the huts on the western shore."] = "Los Múrlocs de marisma ({npc:747}) viven en la playa al sur del puesto; los Vomitatintas están en la orilla al este y los Comecarnes más al oeste, alrededor de las chozas de la orilla oeste.",
 	-- ["The Woodpaw gnolls camp in the hills just north-west of Mojache; any of them can drop a mane."] = "Los gnolls Zarpaleña acampan en las colinas justo al noroeste de Mojache; cualquiera puede soltar una melena.",
 	-- ["The Zukk'ash hive burrows into the hills south-east of the camp; {quest:7731} waits in its deepest chamber."] = "La colmena Zukk'ash se adentra en las colinas al sureste del campamento; {quest:7731} espera en su cámara más profunda.",
 	-- ["The Zukk'ash hive burrows into the hills south-east of the camp; {quest:7731} waits in its deepest chamber.\nCareful: {quest:7731} is level 47: clear the hive around him and pull him alone at full health."] = "La colmena Zukk'ash se adentra en las colinas al sureste del campamento; {quest:7731} espera en su cámara más profunda.\nCuidado: {quest:7731} es de nivel 47: limpia la colmena a su alrededor y atráelo solo con la salud completa.",

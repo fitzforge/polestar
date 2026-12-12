@@ -1,7 +1,7 @@
 guide forever/40-50/shendralas
 title Shen'dralas
 levels 45-45 Alliance
-levels 45-46 Horde
+levels 45-45 Horde
 zone Shen'dralas
 coords live
 why About a dozen quests on a short trip into Forever's new zone (about 45-46 for the Alliance, 47 for the Horde), then on to Feralas.
@@ -178,8 +178,8 @@ step The western pylon: repair it
 step Unstable Mana Rifts: mana for the eastern pylon
   when onquest 96018
   when !complete 96018
-  tip Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the Mana Sieve in your bags. Gather four more for the eastern repair.
-  collect 255667 x4 npc 264149        -- Coalesced Mana Crystal, from the Unstable Mana Rifts with the Mana Sieve
+  tip Walk through the blue sparks that spawn from Unstable Mana Rifts along the road east toward Bristleback Retreat to collect Coalesced Mana Crystals. Keep the Mana Sieve in your bags. Gather four more for the eastern repair.
+  collect 255667 x4 npc 264149 @51.29,34.85 -- Coalesced Mana Crystal, from the Unstable Mana Rifts along the valley road with the Mana Sieve
 
 step Bristleback Retreat: repair the eastern pylon
   tip East along the valley road to the eastern pylon and repair it the same way with the Pile of Pylon Parts, coming in from the west and pulling the nearest Decrepit Pylon Protector away first: Kog'thug the Brave (level 43, elite) and his bodyguards hold the south side of the quilboar camp, and a Corpsefeeder (level 45, elite) walks the road.

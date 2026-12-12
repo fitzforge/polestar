@@ -30,8 +30,9 @@ return {
 	["From here on pick up every {npc:271301} (blue, green, red, yellow) and every {quest:3761} pile you pass: 20 for Hamuul, and 5 more for Pestlezugg if you carry {quest:4496}."] = "从现在起，捡起路过的每一块{npc:271301}（蓝色、绿色、红色、黄色）和每一堆{quest:3761}：20份给哈缪尔，如果你带着{quest:4496}，再多捡5份给匹斯特苏格。",
 
 	-- Step 4: Pterrordax
-	-- {npc:9166} Pterrordax · {npc:9998} Shizzle · {npc:9997} Spraggle Frock · {npc:9167} Frenzied Pterrordax
-	["{npc:9166} (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten of them. Leave the {npc:9167} over the west for the pylon loop."] = "{npc:9166}（50-52）在环形山东部飞行，从避难所下方的山坡一直分布到南边；它们的翼膜鳞片要交给{npc:9998}，{npc:9997}的木牌要十只。西边的{npc:9167}留到水晶塔路线再打。",
+	-- {npc:9166} Pterrordax · {npc:9165} Fledgling Pterrordax · {npc:9998} Shizzle · {npc:9997} Spraggle Frock · {npc:9167} Frenzied Pterrordax
+	-- was: ["{npc:9166} (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten of them. Leave the {npc:9167} over the west for the pylon loop."] = "{npc:9166}（50-52）在环形山东部飞行，从避难所下方的山坡一直分布到南边；它们的翼膜鳞片要交给{npc:9998}，{npc:9997}的木牌要十只。西边的{npc:9167}留到水晶塔路线再打。"
+	["{npc:9166} (50-52) and {npc:9165} (48-50) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten {npc:9166}. Leave the {npc:9167} over the west for the pylon loop."] = "",
 
 	-- Step 5: Power Crystals and soil
 	-- plural, as words: Power Crystals = {npc:271301} Power Crystal
@@ -151,9 +152,10 @@ return {
 	-- {npc:9623} A-Me 01 · {area:541} Marshal's Refuge
 	["Stay with {npc:9623} on the walk down to {area:541}: the plateau's gorillas and the crater's beasts go for her on the way."] = "",
 
-	-- Step 27: Un'Goro Crater: kill these as you meet them
-	-- {quest:3761} Un'Goro Soil
-	["Pick up any remaining {quest:3761} piles as you cross the eastern jungle."] = "",
+	-- Step 27: Un'Goro Crater: Un'Goro Soil
+	-- {quest:3761} Un'Goro Soil · {area:537} Fire Plume Ridge
+	-- plural, as words: Living Blazes = {npc:6521} Living Blaze
+	["Pick up any remaining {quest:3761} piles along this eastern crater loop (well clear of {area:537}'s Living Blazes and the southern ravasaurs)."] = "",
 
 	-- Step 28: Eastern Pylon
 	["Eastern Pylon"] = "东部水晶塔",
@@ -399,6 +401,7 @@ return {
 	-- ["{npc:8390}, the Apothecarium: the vials fill in {zone:1447} later"] = "{npc:8390}，在炼金房：瓶子之后在{zone:1447}装满",
 	-- ["{npc:9084} stands in {area:340} beside the Hierophant. His {quest:3906} is {npc:9026} (52, elite), at the {area:1584} portal inside {area:254}, on the way through the mountain: a fight for a group."] = "{npc:9084}在{area:340}，站在大祭司塞朵拉·穆瓦丹尼旁边。他给的{quest:3906}要打{npc:9026}（52级精英）。目标守在{area:1584}入口，位于{area:254}内部，穿过这座山时组队去打。",
 	-- ["{npc:9117}, at the back of the cave"] = "{npc:9117}，在洞穴深处",
+	-- ["{npc:9166} (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten of them. Leave the {npc:9167} over the west for the pylon loop."] = "{npc:9166}（50-52）在环形山东部飞行，从避难所下方的山坡一直分布到南边；它们的翼膜鳞片要交给{npc:9998}，{npc:9997}的木牌要十只。西边的{npc:9167}留到水晶塔路线再打。",
 	-- ["{npc:9459}' next errand is in {area:1584}: leave it."] = "{npc:9459}的下一个任务要去{area:1584}，跳过。",
 	-- ["{npc:9619} now asks for {npc:9622}'s pelt, back in the north-east cave: skip it."] = "{npc:9619}接下来要东北洞穴里{npc:9622}的毛皮：跳过它。",
 	-- ["{npc:9623} then wants a {item:10561}, an {skill:202} item. Skip it unless you have one."] = "{npc:9623}接着要一个{item:10561}，这是{skill:202}物品。除非你有，否则跳过。",

@@ -147,9 +147,10 @@ return {
 	-- Step 33: Eastern Plaguelands: kill these as you meet them
 	-- {zone:1423} Eastern Plaguelands
 	["{zone:1423}: kill these as you meet them"] = "{zone:1423}：沿途击杀以下目标",
-	-- {item:12957} Shattered Sword of Marduk · {area:2264} Corin's Crossing
+	-- {area:2260} Marris Stead · {area:2627} Terrordale · {item:12957} Shattered Sword of Marduk · {area:2264} Corin's Crossing
 	-- plural, as words: Plaguehounds = {npc:8597} Plaguehound · Plaguebats = {npc:8600} Plaguebat · Carrion Grubs = {npc:8603} Carrion Grub
-	["Plaguehounds and their runts roam the shores of the lake south-west of the chapel; Plaguebats and Carrion Grubs share the ground. The {item:12957} lies at the bottom of the gorge west of {area:2264}. Careful: the biggest Plaguehounds are 56, pull them one at a time."] = "瘟疫犬和瘟疫幼犬在礼拜堂西南方的湖边游荡，同一带也有瘟疫蝙蝠和腐肉虫。{item:12957}在{area:2264}以西的峡谷底部。小心，瘟疫犬最高56级，一次只引一只。",
+	-- was: ["Plaguehounds and their runts roam the shores of the lake south-west of the chapel; Plaguebats and Carrion Grubs share the ground. The {item:12957} lies at the bottom of the gorge west of {area:2264}. Careful: the biggest Plaguehounds are 56, pull them one at a time."] = "瘟疫犬和瘟疫幼犬在礼拜堂西南方的湖边游荡，同一带也有瘟疫蝙蝠和腐肉虫。{item:12957}在{area:2264}以西的峡谷底部。小心，瘟疫犬最高56级，一次只引一只。"
+	["Plaguehounds and their runts roam the shores of the lake south-west of the chapel; Plaguebats and Carrion Grubs share the ground — clear roughly half here (you finish the rest heading north from the {area:2260} to {area:2627}). The {item:12957} lies at the bottom of the gorge west of {area:2264}. Careful: the biggest Plaguehounds are 56, pull them one at a time."] = "",
 	-- {area:2264} Corin's Crossing
 	["At the bottom of the gorge west of {area:2264}"] = "在{area:2264}以西的峡谷底部",
 
@@ -502,6 +503,7 @@ return {
 	-- ["Plaguehounds and their runts roam the shores of the lake south-west of the chapel."] = "瘟疫犬和瘟疫幼犬在教堂西南的湖岸上游荡。",
 	-- ["Plaguehounds and their runts roam the shores of the lake south-west of the chapel; Plaguebats and Carrion Grubs share the ground.\nThe shattered sword lies on the ground north-west of the lake."] = "瘟疫犬和瘟疫犬幼崽在礼拜堂西南方的湖岸游荡，瘟疫蝙蝠和腐肉虫也在同一带活动。\n破碎的剑在湖泊西北方的地面上。",
 	-- ["Plaguehounds and their runts roam the shores of the lake south-west of the chapel; Plaguebats and Carrion Grubs share the ground. Careful: the biggest Plaguehounds are 56, pull them one at a time.\nThe shattered sword lies on the ground north-west of the lake."] = "瘟疫犬和瘟疫犬幼崽在礼拜堂西南方的湖岸游荡，瘟疫蝙蝠和腐肉虫也在同一带活动。小心：最大的瘟疫犬是56级，一次引一只。\n破碎的剑在湖泊西北方的地面上。",
+	-- ["Plaguehounds and their runts roam the shores of the lake south-west of the chapel; Plaguebats and Carrion Grubs share the ground. The {item:12957} lies at the bottom of the gorge west of {area:2264}. Careful: the biggest Plaguehounds are 56, pull them one at a time."] = "瘟疫犬和瘟疫幼犬在礼拜堂西南方的湖边游荡，同一带也有瘟疫蝙蝠和腐肉虫。{item:12957}在{area:2264}以西的峡谷底部。小心，瘟疫犬最高56级，一次只引一只。",
 	-- ["Ride back south to {area:272} and fly to {area:2268}."] = "向南骑回{area:272}，然后飞往{area:2268}。",
 	-- ["Ride back west along the road to the {area:2260}."] = "沿路向西返回{area:2260}。",
 	-- ["Ride east out of the {area:1497} along the road; the {area:152} guards the way into the {area:28}."] = "沿道路向东骑出{area:1497}；{area:152}守卫着进入{area:28}的通道。",

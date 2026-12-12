@@ -30,8 +30,9 @@ return {
 	["From here on pick up every {npc:271301} (blue, green, red, yellow) and every {quest:3761} pile you pass: 20 for Hamuul, and 5 more for Pestlezugg if you carry {quest:4496}."] = "지금부터 지나가는 {npc:271301}(파랑, 초록, 빨강, 노랑)과 {quest:3761} 더미를 모두 챙기세요. 하뮬에게 20개, {quest:4496}을(를) 가지고 있다면 페슬저그에게 5개 더 필요합니다.",
 
 	-- Step 4: Pterrordax
-	-- {npc:9166} Pterrordax · {npc:9998} Shizzle · {npc:9997} Spraggle Frock · {npc:9167} Frenzied Pterrordax
-	["{npc:9166} (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten of them. Leave the {npc:9167} over the west for the pylon loop."] = "{npc:9166}(50-52)는 피난처 아래 비탈에서 남쪽까지, 분화구 동쪽 위를 납니다. 물갈퀴 비늘은 {npc:9998}에게 가져가고, {npc:9997}의 표지판은 10마리를 원합니다. 서쪽의 {npc:9167}는 수정탑 순회 때 잡으세요.",
+	-- {npc:9166} Pterrordax · {npc:9165} Fledgling Pterrordax · {npc:9998} Shizzle · {npc:9997} Spraggle Frock · {npc:9167} Frenzied Pterrordax
+	-- was: ["{npc:9166} (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten of them. Leave the {npc:9167} over the west for the pylon loop."] = "{npc:9166}(50-52)는 피난처 아래 비탈에서 남쪽까지, 분화구 동쪽 위를 납니다. 물갈퀴 비늘은 {npc:9998}에게 가져가고, {npc:9997}의 표지판은 10마리를 원합니다. 서쪽의 {npc:9167}는 수정탑 순회 때 잡으세요."
+	["{npc:9166} (50-52) and {npc:9165} (48-50) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten {npc:9166}. Leave the {npc:9167} over the west for the pylon loop."] = "",
 
 	-- Step 5: Power Crystals and soil
 	-- plural, as words: Power Crystals = {npc:271301} Power Crystal
@@ -151,9 +152,10 @@ return {
 	-- {npc:9623} A-Me 01 · {area:541} Marshal's Refuge
 	["Stay with {npc:9623} on the walk down to {area:541}: the plateau's gorillas and the crater's beasts go for her on the way."] = "",
 
-	-- Step 27: Un'Goro Crater: kill these as you meet them
-	-- {quest:3761} Un'Goro Soil
-	["Pick up any remaining {quest:3761} piles as you cross the eastern jungle."] = "",
+	-- Step 27: Un'Goro Crater: Un'Goro Soil
+	-- {quest:3761} Un'Goro Soil · {area:537} Fire Plume Ridge
+	-- plural, as words: Living Blazes = {npc:6521} Living Blaze
+	["Pick up any remaining {quest:3761} piles along this eastern crater loop (well clear of {area:537}'s Living Blazes and the southern ravasaurs)."] = "",
 
 	-- Step 28: Eastern Pylon
 	["Eastern Pylon"] = "동쪽 수정탑",
@@ -353,6 +355,7 @@ return {
 	-- ["{npc:6522}, the {object:36073}"] = "{object:36073}의 {npc:6522}",
 	-- ["{npc:7825} stands in the {object:36082}."] = "{npc:7825}은(는) {object:36082}에 있습니다.",
 	-- ["{npc:8390}, the Apothecarium: the vials fill in {zone:1447} later"] = "연금술 실험실의 {npc:8390}: 약병은 나중에 {zone:1447}에서 채웁니다",
+	-- ["{npc:9166} (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten of them. Leave the {npc:9167} over the west for the pylon loop."] = "{npc:9166}(50-52)는 피난처 아래 비탈에서 남쪽까지, 분화구 동쪽 위를 납니다. 물갈퀴 비늘은 {npc:9998}에게 가져가고, {npc:9997}의 표지판은 10마리를 원합니다. 서쪽의 {npc:9167}는 수정탑 순회 때 잡으세요.",
 	-- ["{npc:9619} now asks for {npc:9622}'s pelt, back in the north-east cave: skip it."] = "이제 {npc:9619}이(가) 북동쪽 동굴에 있는 {npc:9622}의 가죽을 요구합니다. 건너뛰세요.",
 	-- ["{npc:9623} then wants a {item:10561}, an {skill:202} item. Skip it unless you have one."] = "그다음 {npc:9623}은(는) {skill:202} 아이템인 {item:10561}을(를) 원합니다. 가지고 있지 않으면 건너뛰세요.",
 	-- ["{npc:9684}'s lair is just south of the pylon. Use {npc:9619}'s bait there; {npc:9684} is level 56 and hits hard, so start at full health."] = "{npc:9684}의 소굴은 수정탑 바로 남쪽에 있습니다. 그곳에서 {npc:9619}의 미끼를 사용하세요. {npc:9684}은(는) 레벨 56이고 공격이 강하니 생명력을 가득 채우고 시작하세요.",

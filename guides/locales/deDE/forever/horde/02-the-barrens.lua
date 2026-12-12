@@ -719,48 +719,55 @@ return {
 	["{area:1076}: kill these as you meet them"] = "{area:1076}: Töte diese, wenn sie dir begegnen",
 	-- {area:2539} Malaka'jin · {npc:11858} Grundig Darkcloud · {object:19541} Deepmoss Eggs · {npc:3446} Mebok Mizzyrix
 	-- plural, as words: Grimtotem Brutes = {npc:11912} Grimtotem Brute · Deepmoss Creepers = {npc:4005} Deepmoss Creeper
-	-- was: ["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up."] = "Die Straße nördlich von {area:2539} hinauf: {npc:11858} und seine Grimmtotem-Rohlinge halten die Biegung der Straße, und die Deepmoss-Schleicher und Giftspucker lauern in den Netzen zu beiden Seiten des Pfades, den ganzen Weg hinauf."
-	["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up. Pick up {object:19541} among the webs for {npc:3446} as you go."] = "",
+	["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers lurk in the webs on both sides of the path. Pick up {object:19541} among the webs for {npc:3446} as you go."] = "",
 	-- {object:19541} Deepmoss Eggs · {area:1076} Webwinder Path
 	["{object:19541}, along the eastern {area:1076} clear of Besseleth"] = "",
 
-	-- Step 160: Ziz Fizziks
+	-- Step 160: Webwinder Path: Deepmoss Venomspitters
+	-- {area:1076} Webwinder Path
+	-- plural, as words: Deepmoss Venomspitters = {npc:4007} Deepmoss Venomspitter
+	["{area:1076}: Deepmoss Venomspitters"] = "",
+	-- {area:1076} Webwinder Path
+	-- plural, as words: Deepmoss Venomspitters = {npc:4007} Deepmoss Venomspitter
+	["Work the Deepmoss Venomspitters along the eastern {area:1076} clear of Besseleth (21, elite) in the south-west web."] = "",
+
+	-- Step 161: Ziz Fizziks
 	-- {area:1076} Webwinder Path · {quest:1483} Ziz Fizziks · {area:461} Windshear Crag
 	["The road climbs north as the {area:1076}. {quest:1483} has a hut where the road forks east to {area:461}."] = "Die Straße steigt als {area:1076} nach Norden an. {quest:1483} hat eine Hütte, wo die Straße nach Osten zum {area:461} abzweigt.",
 	-- {quest:1483} Ziz Fizziks
 	["{quest:1483}, inside"] = "{quest:1483}, drinnen",
 
-	-- Step 161: Windshear Crag
+	-- Step 162: Windshear Crag
 	-- {area:461} Windshear Crag
 	["East of Ziz, the Venture Company is clear-cutting {area:461}; one of the Operators carries the blueprints."] = "Östlich von Ziz rodet die Venture Company {area:461}; einer der Bediener trägt die Pläne.",
 	-- plural, as words: Venture Co. Loggers = {npc:3989} Venture Co. Logger
 	["Venture Co. Loggers, all over the clear-cut"] = "Holzfäller der Venture Co., überall im Kahlschlag",
 
-	-- Step 162: Piznik
+	-- Step 163: Piznik
 	-- {npc:4276} Piznik · {area:2160} Windshear Mine
 	["{npc:4276}'s defence is hard alone at this level: grouping up is encouraged, look for people to do it with. Skip it if you are alone.\n{npc:4276} mines at the bottom of the {area:2160} on the east side of the crag, past its kobolds (levels 19-23). Talk to him, then keep him alive for five minutes while he mines: a dozen or more kobolds come at him in waves, melee fighters first, then casters, and the mine's own kobolds respawn into the fight. If he dies, the quest fails."] = "Die Verteidigung von {npc:4276} ist auf dieser Stufe allein schwer: Eine Gruppe wird empfohlen, such dir Leute dafür. Überspringe es, wenn du allein bist.\n{npc:4276} baut am Grund der {area:2160} auf der Ostseite der Schlucht ab, hinter ihren Kobolden (Stufe 19-23). Sprich mit ihm und halte ihn dann fünf Minuten am Leben, während er abbaut: Ein Dutzend oder mehr Kobolde greifen ihn in Wellen an, erst Nahkämpfer, dann Zauberer, und die Kobolde der Mine respawnen mitten im Kampf. Wenn er stirbt, schlägt die Quest fehl.",
 	-- {npc:4276} Piznik
 	["{npc:4276}, below ground"] = "{npc:4276}, unter Tage",
 
-	-- Step 163: Ziz Fizziks: Gerenzo's Orders
+	-- Step 164: Ziz Fizziks: Gerenzo's Orders
 	-- {npc:4201} Ziz Fizziks
 	["{npc:4201}, inside"] = "{npc:4201}, drinnen",
 
-	-- Step 164: Ziz Fizziks
+	-- Step 165: Ziz Fizziks
 	-- {npc:4201} Ziz Fizziks · {npc:3442} Sputtervalve · {area:392} Ratchet · {zone:1413} The Barrens
 	["{npc:4201}: for {npc:3442}, beside {area:392}'s flight master at the end of the {zone:1413} & Stonetalon guide"] = "{npc:4201}: für {npc:3442}, neben dem Flugmeister von {area:392}, am Ende des Guides für {zone:1413} & Steinkrallengebirge",
 
-	-- Step 165: Kaya Flathoof
+	-- Step 166: Kaya Flathoof
 	-- {area:1076} Webwinder Path · {npc:11856} Kaya Flathoof · {npc:11858} Grundig Darkcloud · {area:2538} Camp Aparaje
 	["On the way back down the {area:1076}, {npc:11856} is held in {npc:11858}'s hut at the bend in the road. Once you take her quest she walks straight off south-east to {area:2538}, the burned village, without waiting: stay close, or the quest fails.\nCareful: Three Grimtotems ambush her at the burned village and go for her, not you: pull them off her and kill their caster quickly."] = "Auf dem Rückweg den {area:1076} hinunter wird {npc:11856} in der Hütte von {npc:11858} an der Straßenbiegung festgehalten. Sobald du ihre Quest annimmst, läuft sie ohne zu warten direkt nach Südosten zum {area:2538}, dem niedergebrannten Dorf: Bleib dicht bei ihr, sonst schlägt die Quest fehl.\nVorsicht: Drei Grimmtotem lauern ihr im niedergebrannten Dorf auf und greifen sie an, nicht dich: Zieh sie von ihr weg und töte schnell ihren Zauberwirker.",
 	-- {npc:11856} Kaya Flathoof · {npc:11858} Grundig Darkcloud
 	["{npc:11856}, inside {npc:11858}'s hut"] = "{npc:11856}, in der Hütte von {npc:11858}",
 
-	-- Step 166: Malaka'jin
+	-- Step 167: Malaka'jin
 	-- {area:2539} Malaka'jin · {npc:12816} Xen'Zilla
 	["West from the burned village to {area:2539}: {npc:12816} stands just outside it, before the village."] = "Vom niedergebrannten Dorf nach Westen nach {area:2539}: {npc:12816} steht gleich davor, noch vor dem Dorf.",
 
-	-- Step 168: Seereth Stonebreak
+	-- Step 169: Seereth Stonebreak
 	-- {npc:4049} Seereth Stonebreak · {npc:11857} Makaba Flathoof
 	["East along the road to {npc:4049} and {npc:11857}'s camp, on the way back out of Stonetalon."] = "Entlang der Straße nach Osten zum Lager von {npc:4049} und {npc:11857}, auf dem Rückweg aus dem Steinkrallengebirge.",
 	-- {npc:4049} Seereth Stonebreak · {quest:1063} The Elder Crone · {zone:1456} Thunder Bluff

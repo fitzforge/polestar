@@ -35,7 +35,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { parseArgs } = require('./lib/cli');
 const { ROOT, DATA } = require('./lib/paths');
-const { levelsOf, sweep, compare, censusFromSummary, GATE_MARGIN, CENSUS_MIN, RECHECK_KINDS } = require('./lib/danger');
+const { levelsOf, sweep, compare, dedupeSpots, censusFromSummary, GATE_MARGIN, CENSUS_MIN, RECHECK_KINDS } = require('./lib/danger');
 const { Geo } = require('./lib/planner/geo.js');
 
 const DEATH_R = 60;
@@ -62,42 +62,121 @@ function indexRecordings(rec, geo) {
 		if (!grid.has(k)) grid.set(k, []);
 		grid.get(k).push({ d, p });
 	}
-	return { rec, toWorld, grid };
+	// Structured item-loot recordings for unlinked `collect item <id>` goals:
+	// accepts either `{ "<side>:<item>": [[person, lv, map, x, y], ...] }` or `[{ person, side, item, lv?, map, x, y }]`.
+	const itemLoots = new Map();
+	const addLoot = (key, entry) => {
+		if (!itemLoots.has(key)) itemLoots.set(key, []);
+		itemLoots.get(key).push(entry);
+	};
+	const rawLoots = rec.itemLoots;
+	if (Array.isArray(rawLoots)) {
+		for (const e of rawLoots) {
+			if (!e || e.item == null || e.map == null || e.x == null) continue;
+			const p = toWorld(e.map, e.x, e.y, 'l');
+			if (!p) continue;
+			const row = { person: e.person, lv: e.lv ?? null, p };
+			if (e.side) addLoot(`${e.side}:${e.item}`, row);
+			else addLoot(`${e.item}`, row);
+		}
+	} else if (rawLoots && typeof rawLoots === 'object') {
+		for (const [k, rows] of Object.entries(rawLoots)) {
+			for (const r of rows || []) {
+				if (!Array.isArray(r) || r.length < 5) continue;
+				const [person, lv, map, x, y] = r;
+				const p = toWorld(map, x, y, 'l');
+				if (!p) continue;
+				addLoot(k, { person, lv: lv ?? null, p });
+			}
+		}
+	}
+	return { rec, toWorld, grid, itemLoots };
 }
 
 function evidence(recOrIdx, flag, geo) {
 	if (!recOrIdx) return null;
 	const idx = recOrIdx.grid ? recOrIdx : indexRecordings(recOrIdx, geo);
-	const { rec, toWorld, grid } = idx;
+	const { rec, toWorld, grid, itemLoots } = idx;
 	const side = sideOf(flag.guide);
-	const at = flag.at ? toWorld(flag.at.map, flag.at.x, flag.at.y, flag.at.f) : null;
-	const deaths = [];
-	if (at) {
+	const allSpots = dedupeSpots(flag.spots && flag.spots.length ? flag.spots : flag.at ? [flag.at] : []);
+	const checkSpots = dedupeSpots(flag.flaggedSpots && flag.flaggedSpots.length ? flag.flaggedSpots : allSpots);
+	const checkKeys = new Set(checkSpots.map((s) => `${s.map}:${s.x},${s.y}:${s.f}`));
+	const flaggedNames = new Set((flag.mobs || []).map((s) => s.replace(/\s+\d+-\d+.*$/, '')));
+	const unionPeople = new Set();
+	const unionByMob = new Set();
+	let maxCheckedDeaths = 0;
+	let worstSpot = null;
+	const checkWorldSpots = [];
+	for (const sp of allSpots) {
+		const at = toWorld(sp.map, sp.x, sp.y, sp.f);
+		if (!at) continue;
+		const sk = `${sp.map}:${sp.x},${sp.y}:${sp.f}`;
+		if (checkKeys.has(sk)) checkWorldSpots.push(at);
+		const spPeople = new Set();
+		const spByMob = new Set();
 		const cx = Math.floor(at.x / DEATH_R);
 		const cy = Math.floor(at.y / DEATH_R);
 		for (let i = -1; i <= 1; i++) {
 			for (let j = -1; j <= 1; j++) {
 				for (const entry of grid.get(`${at.c}:${cx + i}:${cy + j}`) || []) {
 					if (side && entry.d.side && entry.d.side !== side) continue;
-					if (Math.hypot(entry.p.x - at.x, entry.p.y - at.y) <= DEATH_R) deaths.push(entry.d);
+					if (Math.hypot(entry.p.x - at.x, entry.p.y - at.y) <= DEATH_R) {
+						spPeople.add(entry.d.person);
+						unionPeople.add(entry.d.person);
+						if (entry.d.killerName && flaggedNames.has(entry.d.killerName)) {
+							spByMob.add(entry.d.person);
+							unionByMob.add(entry.d.person);
+						}
+					}
 				}
 			}
+		}
+		if (checkKeys.has(sk) && spPeople.size > maxCheckedDeaths) maxCheckedDeaths = spPeople.size;
+		if (
+			spPeople.size > 0 &&
+			(!worstSpot || spByMob.size > worstSpot.deathsByMob || (spByMob.size === worstSpot.deathsByMob && spPeople.size > worstSpot.deathPeople))
+		) {
+			worstSpot = { map: sp.map, x: sp.x, y: sp.y, f: sp.f, deathPeople: spPeople.size, deathsByMob: spByMob.size };
 		}
 	}
 	const ticksMap = rec.ticks || {};
 	const abandonsMap = rec.abandons || {};
 	const tickKey = flag.quest && flag.oi ? `${flag.quest}.${flag.oi}` : flag.quest ? `${flag.quest}` : null;
-	const ticks = tickKey ? ((side && ticksMap[`${side}:${tickKey}`]) || ticksMap[tickKey] || []) : [];
-	const lv = ticks.map((t) => t[1]).filter((v) => v != null).sort((a, b) => a - b);
+	let donePeople = 0;
+	let lv = [];
+	if (tickKey) {
+		const ticks = (side && ticksMap[`${side}:${tickKey}`]) || ticksMap[tickKey] || [];
+		donePeople = new Set(ticks.map((t) => t[0])).size;
+		lv = ticks.map((t) => t[1]).filter((v) => v != null).sort((a, b) => a - b);
+	} else if (flag.item != null && itemLoots && checkWorldSpots.length) {
+		// Never fall back to pooled cross-faction loot when the flag's faction is known, and evaluate local
+		// unlinked item coverage per flagged location (taking the least-covered flagged spot) so one well-looted
+		// flagged point cannot clear a distant flagged point with no local pickups.
+		const rows = side ? (itemLoots.get(`${side}:${flag.item}`) || []) : (itemLoots.get(`${flag.item}`) || []);
+		let worstSpotPeople = null;
+		for (const w of checkWorldSpots) {
+			const byPerson = new Map();
+			for (const row of rows) {
+				if (w.c !== row.p.c || Math.hypot(row.p.x - w.x, row.p.y - w.y) > DEATH_R) continue;
+				if (!byPerson.has(row.person)) byPerson.set(row.person, row.lv);
+				else if (row.lv != null && (byPerson.get(row.person) == null || row.lv < byPerson.get(row.person))) byPerson.set(row.person, row.lv);
+			}
+			if (!worstSpotPeople || byPerson.size < worstSpotPeople.size) worstSpotPeople = byPerson;
+		}
+		donePeople = worstSpotPeople ? worstSpotPeople.size : 0;
+		lv = worstSpotPeople ? [...worstSpotPeople.values()].filter((v) => v != null).sort((a, b) => a - b) : [];
+	}
 	const p25 = lv.length ? lv[Math.floor((lv.length - 1) * 0.25)] : null;
-	const flaggedNames = new Set((flag.mobs || []).map((s) => s.replace(/\s+\d+-\d+.*$/, '')));
-	const deathsByMob = new Set(deaths.filter((d) => d.killerName && flaggedNames.has(d.killerName)).map((d) => d.person)).size;
+	const deathsByMob = unionByMob.size;
+	const deathPeople = Math.max(maxCheckedDeaths, deathsByMob);
 	const abEntry = flag.quest ? ((side && abandonsMap[`${side}:${flag.quest}`]) ?? abandonsMap[flag.quest]) : null;
 	const abandons = Array.isArray(abEntry) ? new Set(abEntry.map((a) => a[0])).size : (typeof abEntry === 'number' ? abEntry : 0);
 	return {
-		deathPeople: new Set(deaths.map((d) => d.person)).size,
+		deathPeople,
 		deathsByMob,
-		donePeople: new Set(ticks.map((t) => t[0])).size,
+		totalDeathPeople: unionPeople.size,
+		...(worstSpot ? { worstSpot } : {}),
+		donePeople,
 		doneMedian: lv.length ? lv[Math.floor(lv.length / 2)] : null,
 		doneP25: p25,
 		abandons,
@@ -143,7 +222,9 @@ function main(argv) {
 	} else {
 		const line = (f) => `  ${f.guide} step ${f.step} "${f.title}": ${f.goal} ${f.kind} (+${f.margin}) at level ${f.level}${f.levelEnd != null ? ' to ' + f.levelEnd : ''}: ${f.mobs.join(', ')}` +
 			(f.mobsChanged ? ` [mobs changed from baseline: ${(f.baselineMobs || []).join(', ')}]` : '') +
-			(f.recordings ? ` | recordings: done by ${f.recordings.donePeople} (p25 ${f.recordings.doneP25}, median ${f.recordings.doneMedian}), deaths ${f.recordings.deathPeople} (by-mob ${f.recordings.deathsByMob}), abandons ${f.recordings.abandons}` : '');
+			(f.recordings ? ` | recordings: done by ${f.recordings.donePeople} (p25 ${f.recordings.doneP25}, median ${f.recordings.doneMedian}), deaths ${f.recordings.deathPeople} (by-mob ${f.recordings.deathsByMob}` +
+				(f.recordings.worstSpot ? `, worst @${f.recordings.worstSpot.x},${f.recordings.worstSpot.y} ${f.recordings.worstSpot.deathPeople}/${f.recordings.worstSpot.deathsByMob}` : '') +
+				`), abandons ${f.recordings.abandons}` : '');
 		console.log(`danger gate: ${flags.length} flags, ${baseline.length} in the baseline`);
 		if (census) {
 			const npc = (s) => `${s.name} ${s.level} (${s.side}, ${s.people})`;

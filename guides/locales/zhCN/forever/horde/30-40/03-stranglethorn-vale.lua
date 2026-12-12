@@ -97,30 +97,38 @@ return {
 	-- Step 13: Nesingwary's Expedition: kill these as you meet them
 	-- {area:100} Nesingwary's Expedition
 	["{area:100}: kill these as you meet them"] = "{area:100}：沿途遇到就击杀",
-	-- {item:4614} Pendant of Myzrael
 	-- plural, as words: River Crocolisks = {npc:1150} River Crocolisk · Young Stranglethorn Tigers = {npc:681} Young Stranglethorn Tiger · Young Panthers = {npc:683} Young Panther · Stranglethorn Raptors = {npc:685} Stranglethorn Raptor
-	-- was: ["River Crocolisks lie along the river below the camp. Young Stranglethorn Tigers prowl west of the camp, Young Panthers east of it. Head west past the camp. Stranglethorn Raptors (33-34) hunt the clearings, and the Bloodscalp trolls hold the ruins on the coast: every Bloodscalp can drop a tusk. A {item:4614} is a very rare drop from them: if one drops, read it. Careful: The troll camps have many patrolling mobs, so other trolls often join a fight."] = "淡水鳄趴在营地下方的河边。荆棘谷猛虎幼崽在营地西侧徘徊，猎豹幼崽则在营地东侧。向西经过营地。荆棘谷迅猛龙（33-34级）在空地上狩猎，血顶巨魔占据着海岸废墟：任何血顶巨魔都可能掉落獠牙。它们有极低概率掉落{item:4614}：掉落后记得阅读。小心：巨魔营地有很多巡逻怪，因此其他巨魔经常会加入战斗。"
-	["River Crocolisks lie along the river below the camp. Young Stranglethorn Tigers prowl west of the camp, Young Panthers east of it. Stranglethorn Raptors (33-34) hunt the clearings south-west of the camp, and the Bloodscalp trolls hold the ruins on the coast: every Bloodscalp can drop a tusk. A {item:4614} is a very rare drop from them: if one drops, read it. Careful: The troll camps have many patrolling mobs, and the raptor nest has young raptors that join the fight when you attack the adults."] = "",
+	["River Crocolisks lie along the river below the camp. Young Stranglethorn Tigers prowl west of the camp, Young Panthers east of it. Stranglethorn Raptors (33-34) hunt the clearings south-west of the camp. Careful: the raptor nest has young raptors that join the fight when you attack the adults."] = "",
 
-	-- Step 15: Stranglethorn Tigers and Panthers
+	-- Step 14: Bloodscalp Tusks
+	-- plural, as words: Bloodscalp Tusks = {item:3901} Bloodscalp Tusk
+	["Bloodscalp Tusks"] = "",
+	-- {item:4614} Pendant of Myzrael
+	["Work the outer eastern Bloodscalp camps along this loop (staying clear of the level 36-37 Berserkers deeper in north-west Zul'Kunda): every Bloodscalp can drop a tusk, and a {item:4614} is a rare drop — read it if it drops."] = "",
+
+	-- Step 15: Crystal in the Mountains
+	-- {item:4614} Pendant of Myzrael · {quest:635} Crystal in the Mountains
+	["If a {item:4614} dropped from the Bloodscalp trolls, read it to start {quest:635}."] = "",
+
+	-- Step 17: Stranglethorn Tigers and Panthers
 	-- plural, as words: Stranglethorn Tigers = {npc:682} Stranglethorn Tiger
 	["Stranglethorn Tigers and Panthers"] = "",
 	-- {area:37} Lake Nazferiti
 	-- plural, as words: Stranglethorn Tigers = {npc:682} Stranglethorn Tiger
 	["Stranglethorn Tigers (32) roam the hills west of the camp and toward {area:37}; Panthers (32) roam the clearings west and south-west of the camp."] = "",
 
-	-- Step 16: Nesingwary's camp
+	-- Step 18: Nesingwary's camp
 	-- {npc:718} Sir S. J. Erlgadin
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
 	["{npc:718}: Shadowmaw Panthers (37-38) wait for the next Stranglethorn visit at 39-40"] = "",
 
-	-- Step 17: Elder Stranglethorn Tigers
+	-- Step 19: Elder Stranglethorn Tigers
 	-- plural, as words: Elder Stranglethorn Tigers = {npc:1085} Elder Stranglethorn Tiger
 	["Elder Stranglethorn Tigers"] = "老年荆棘谷猛虎",
 	-- plural, as words: Elder Stranglethorn Tigers = {npc:1085} Elder Stranglethorn Tiger
 	["The Elder Stranglethorn Tigers (34-35) roam the hills south-west of Nesingwary's camp."] = "",
 
-	-- Step 18: Lake Nazferiti: Venture Co. Geologists
+	-- Step 20: Lake Nazferiti: Venture Co. Geologists
 	-- {area:37} Lake Nazferiti
 	-- plural, as words: Venture Co. Geologists = {npc:1096} Venture Co. Geologist
 	["{area:37}: Venture Co. Geologists"] = "",
@@ -130,26 +138,34 @@ return {
 	-- plural, as words: Tumbled Crystals = {item:4106} Tumbled Crystal
 	["Tumbled Crystals, eastern shore geologists"] = "",
 
-	-- Step 19: Nesingwary's camp
+	-- Step 21: Nesingwary's camp
 	-- {npc:729} Sin'Dall
 	-- plural, as words: Shadowmaw Panthers = {npc:684} Shadowmaw Panther
 	["Back north to the camp. {npc:729} (37) and Shadowmaw Panthers (37-38) wait for the next Stranglethorn visit at 39-40."] = "",
 	-- {npc:717} Ajeck Rouack · {npc:729} Sin'Dall
 	["{npc:717}: {npc:729} (37) waits for the next Stranglethorn visit at 39-40"] = "",
 
-	-- Step 20: Thoroughly Scavenged Supplies
+	-- Step 22: Thoroughly Scavenged Supplies
 	-- {object:661516} Thoroughly Scavenged Supplies · {quest:97328} Anything of Value · {area:102} Ruins of Zul'Kunda
 	-- plural, as words: Stolen Shipments = {item:277953} Stolen Shipment
 	["On the walk west from Nesingwary's camp, a pile of {object:661516} lies by the path: it starts {quest:97328}, whose Stolen Shipments lie in the {area:102} on the coast ahead."] = "从奈辛瓦里远征队营地向西走时，路边有一堆{object:661516}：它会开始{quest:97328}，任务所需的被盗的货物就在前方海岸的{area:102}。",
 
-	-- Step 21: The Savage Coast: kill these as you meet them
-	-- {area:301} The Savage Coast
-	["{area:301}: kill these as you meet them"] = "{area:301}：沿途击杀以下目标",
+	-- Step 23: Bloodscalp Scavengers
+	-- plural, as words: Bloodscalp Scavengers = {npc:702} Bloodscalp Scavenger
+	["Bloodscalp Scavengers"] = "",
 	-- {quest:189} Bloodscalp Ears
-	-- plural, as words: Crystal Spine Basilisks = {npc:689} Crystal Spine Basilisk · Bloodscalp Scavengers = {npc:702} Bloodscalp Scavenger
-	["West past the camp, Crystal Spine Basilisks (32-34) sit on the rocks; Bloodscalp Scavengers (33-34) camp just east of the ruins near the scavenged supplies and drop {quest:189} cleanly without pulling the higher Berserkers deeper in Zul'Kunda."] = "",
+	-- plural, as words: Bloodscalp Scavengers = {npc:702} Bloodscalp Scavenger
+	["Bloodscalp Scavengers (33-34) camp right beside the scavenged supplies and drop {quest:189} cleanly without pulling the higher Berserkers deeper in Zul'Kunda."] = "",
 
-	-- Step 22: Zimmix Sputterspark
+	-- Step 24: The Savage Coast: Crystal Spine Basilisks
+	-- {area:301} The Savage Coast
+	-- plural, as words: Crystal Spine Basilisks = {npc:689} Crystal Spine Basilisk
+	["{area:301}: Crystal Spine Basilisks"] = "",
+	-- {area:301} The Savage Coast · {area:101} Kurzen's Compound
+	-- plural, as words: Crystal Spine Basilisks = {npc:689} Crystal Spine Basilisk
+	["Continue west past the scavengers to the {area:301} rocks for Crystal Spine Basilisks (32-34) — stay along this western strip clear of {area:101} to the east."] = "",
+
+	-- Step 25: Zimmix Sputterspark
 	-- {npc:268992} Zimmix Sputterspark · {area:102} Ruins of Zul'Kunda · {item:277957} Primitive Key
 	-- plural, as words: Stolen Shipments = {item:277953} Stolen Shipment · Bloodscalp Beastmasters = {npc:699} Bloodscalp Beastmaster
 	["{npc:268992} is held at the east edge of the {area:102}; the southern Stolen Shipments lie around 24.3,12.2. The Bloodscalp Beastmasters and Scouts (34-35) east of {npc:268992} around 26.3,13.4 carry his {item:277957}: stay along the southern and eastern edges clear of the deeper Berserkers and Headhunters (36-37)."] = "",
@@ -159,7 +175,7 @@ return {
 	-- plural, as words: Bloodscalp Beastmasters = {npc:699} Bloodscalp Beastmaster
 	["{item:277957}, from the Bloodscalp Beastmasters and Scouts east of {npc:268992}"] = "",
 
-	-- Step 23: Escort Zimmix Sputterspark
+	-- Step 26: Escort Zimmix Sputterspark
 	-- {npc:268992} Zimmix Sputterspark
 	["Escort {npc:268992}"] = "护送{npc:268992}",
 	-- {npc:268992} Zimmix Sputterspark
@@ -167,17 +183,17 @@ return {
 	-- {npc:268992} Zimmix Sputterspark
 	["Escort {npc:268992} out of the ruins and keep him alive: Lozgil takes the news once he is safe."] = "护送{npc:268992}走出废墟并保证他存活：他安全后，罗兹基尔会接收消息。",
 
-	-- Step 24: Grom'gol
+	-- Step 27: Grom'gol
 	-- {object:3202} Grom'gol · {npc:2497} Nimboya · {area:35} Booty Bay
 	["Back south to {object:3202} to hand in {npc:2497}'s tusks before flying to {area:35}."] = "",
 
-	-- Step 25: Fly to Booty Bay
+	-- Step 28: Fly to Booty Bay
 	-- {area:35} Booty Bay
 	["Fly to {area:35}"] = "飞往{area:35}",
 	-- {object:3202} Grom'gol
 	["{object:3202} flight master"] = "{object:3202} 的飞行管理员。",
 
-	-- Step 26: Booty Bay
+	-- Step 29: Booty Bay
 	-- {npc:2495} Drizzlik · {npc:2498} Crank Fizzlebub · {npc:2496} Baron Revilgaz · {npc:737} Kebok · {npc:773} Krazek · {npc:4631} Wharfmaster Lozgil
 	["{npc:2495}'s shop is in the building east of the inn; {npc:2498} is on the inn's bottom floor, {npc:2496}, {npc:737} and {npc:773} upstairs beside the flight master. {npc:4631} stands on the pier."] = "{npc:2495}的商店在旅店东边的建筑里；{npc:2498}在旅店底层，{npc:2496}、{npc:737}和{npc:773}在楼上飞行管理员旁边。{npc:4631}站在码头上。",
 	-- {npc:2498} Crank Fizzlebub
@@ -188,25 +204,25 @@ return {
 	-- {npc:4631} Wharfmaster Lozgil · {npc:268992} Zimmix Sputterspark
 	["{npc:4631}: {npc:268992} is safe"] = "{npc:4631}：{npc:268992}平安无事",
 
-	-- Step 27: Fly to Grom'gol
+	-- Step 30: Fly to Grom'gol
 	-- {object:3202} Grom'gol
 	["Fly to {object:3202}"] = "飞往{object:3202}",
 	-- {area:35} Booty Bay
 	["{area:35} flight master"] = "{area:35}的飞行管理员",
 
-	-- Step 28: The Vile Reef
+	-- Step 31: The Vile Reef
 	-- {area:104} Vile Reef · {item:4094} Tablet Shard · {object:58} Gri'lek the Wanderer
 	["North-west of Grom'gol, swim out to the outer western edge of the {area:104} (23.5,22.5 to 24.2,22.4) to loot the {item:4094} from {object:58} on the sea floor. Stay on the outer western side, well clear of Gazban (40) patrolling the eastern ruins."] = "",
 	["Underwater, outer western reef edge away from Gazban"] = "",
 
-	-- Step 29: Grom'gol
+	-- Step 32: Grom'gol
 	-- {object:3202} Grom'gol · {area:104} Vile Reef · {area:35} Booty Bay · {area:392} Ratchet
 	["Back to {object:3202} to hand in the {area:104} tablet and clear your bags before flying south to {area:35} for the boat to {area:392}."] = "",
 	-- {zone:1435} Swamp of Sorrows · {zone:1445} Dustwallow Marsh · {zone:1443} Desolace · {npc:729} Sin'Dall
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor · Snapjaw Crocolisks = {npc:1152} Snapjaw Crocolisk · Bloody Bone Necklaces = {item:3915} Bloody Bone Necklace · Shadowmaw Panthers = {npc:684} Shadowmaw Panther · Carnivorous Weeds = {npc:269175} Carnivorous Weed
 	["Lashtail Raptors, Snapjaw Crocolisks, Mosh'Ogg ogres, Kurzen Compound, Enemies in the Water and the {zone:1435} run at 35-37 right after {zone:1445} and {zone:1443}; Headhunting, Bloody Bone Necklaces, Shadowmaw Panthers, {npc:729} and Carnivorous Weeds wait for 39-40."] = "",
 
-	-- Step 31: Boat to Ratchet
+	-- Step 34: Boat to Ratchet
 	-- {area:392} Ratchet
 	["Boat to {area:392}"] = "",
 
@@ -275,6 +291,7 @@ return {
 	-- ["grind on {npc:686}"] = "刷{npc:686}升级",
 	-- ["{area:102}: kill these as you meet them"] = "{area:102}：沿途遇到就击杀",
 	-- ["{area:2408} flight master"] = "{area:2408}的飞行管理员",
+	-- ["{area:301}: kill these as you meet them"] = "{area:301}：沿途击杀以下目标",
 	-- ["{area:35}'s and {object:3202}'s next quests are 35-38. Below 35? The Lashtail Raptors (35) hunt the slopes south of the camp, on your way back to {object:3202}: kill them until level 35. Or, with a group, run the {area:796} dungeon (Library or Armory) instead."] = "{area:35}和{object:3202}接下来的任务适合35-38级。还没到35级？返回{object:3202}途中，营地南边的山坡上有鞭尾迅猛龙（35级）觅食：击杀它们，直到35级。也可以组队刷{area:796}地下城的图书馆或武器库。",
 	-- ["{area:35}'s and {object:3202}'s next quests are 35-38. Still below 35 after Aggro'gosh's hand-in? The Lashtail Raptors (35) hunt the jungle just north of {object:3202}: kill them until level 35."] = "{area:35}和{object:3202}接下来的任务为35-38级。向阿格罗戈什交还任务后还没到35级？{object:3202}正北边的丛林里有鞭尾迅猛龙（35级）觅食：击杀它们，直到35级。",
 	-- ["{item:277957}, from the Bloodscalp Scouts, Hunters and Mystics"] = "{item:277957}，击杀血顶斥候、猎手和秘法师获取",

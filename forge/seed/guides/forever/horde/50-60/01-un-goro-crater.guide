@@ -2,7 +2,7 @@
 guide forever/horde/50-60/01-un-goro-crater
 title Un'Goro Crater & Tanaris
 faction Horde
-levels 51-52
+levels 50-52
 zone Un'Goro Crater
 next forever/horde/50-60/02-felwood
 pitch Un'Goro Crater and Gadgetzan, staying in Kalimdor for Felwood and Azshara.
@@ -43,8 +43,8 @@ step Out of the refuge
 # ---------------------------------------------------------------- Loop 1A: east and south-east (50-52)
 
 step Pterrordax
-  tip Pterrordax (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for Shizzle, and Spraggle's sign wants ten of them. Leave the Frenzied Pterrordax over the west for the pylon loop.
-  collect 11831 quest 4503.2
+  tip Pterrordax (50-52) and Fledgling Pterrordax (48-50) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for Shizzle, and Spraggle's sign wants ten Pterrordax. Leave the Frenzied Pterrordax over the west for the pylon loop.
+  collect 11831 quest 4503.2 npc 9165 @66.07,34.49 map 1449
   kill 9166 quest 4501.1
 
 step Power Crystals and soil
@@ -184,9 +184,14 @@ step Escort A-Me 01
   complete 4245
   turnin 4245                         -- Karna Remtravel, Marshal's Refuge
 
-step Un'Goro Crater: kill these as you meet them
+step Un'Goro Crater: Un'Goro Soil
+  loop
   zone Un'Goro Crater
-  tip Pick up any remaining Un'Goro Soil piles as you cross the eastern jungle.
+  tip Pick up any remaining Un'Goro Soil piles along this eastern crater loop (well clear of Fire Plume Ridge's Living Blazes and the southern ravasaurs).
+  goto 58.9,48.4 map 1449 r 15
+  goto 62.6,45.8 map 1449 r 15
+  goto 67.3,38.4 map 1449 r 15
+  goto 71.9,32.4 map 1449 r 15
   collect 11018 quest 3761
   collect 11018 quest 4496.2
 

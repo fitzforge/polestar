@@ -144,8 +144,8 @@ return {
 
 	-- Step 25: Dry Branches
 	["Dry Branches"] = "Dry Branches",
-	-- {area:159} Brill
-	["The Dry Branches lie on the ground around the south-west edge of {area:159}."] = "Les Dry Branches sont au sol autour de la lisière sud-ouest de {area:159}.",
+	-- {area:159} Brill · {npc:36} Harvest Golem
+	["The Dry Branches lie on the ground around the west edge of {area:159} — stay along this north-west loop clear of the {npc:36} to the south."] = "",
 
 	-- Step 26: Eleanor Shackleton
 	-- {area:159} Brill · {zone:1458} Undercity
@@ -567,6 +567,7 @@ return {
 	-- ["Rot Hide graveyards"] = "Cimetières des Poil-Putride",
 	-- ["Scarlet Warriors guard the outpost just west of the pumpkin fields. {npc:275954} is held inside: talk to him and stay with him until he is out."] = "Les Guerriers écarlates gardent l'avant-poste juste à l'ouest des champs de potirons. {npc:275954} est retenu à l'intérieur : parlez-lui et restez avec lui jusqu'à ce qu'il soit sorti.",
 	-- ["Talk to {npc:265944}"] = "Parlez à {npc:265944}",
+	-- ["The Dry Branches lie on the ground around the south-west edge of {area:159}."] = "Les Dry Branches sont au sol autour de la lisière sud-ouest de {area:159}.",
 	-- ["The Rattlecage Skeletons in the ruined houses drop the skulls."] = "Les Squelettes Cliquethorax des maisons en ruine lâchent les crânes.",
 	-- ["The Rot Hide Graverobbers dig through the graveyards north of {area:159}; all the Rot Hides drop the ichor."] = "Les Profanateurs Poil-Putride ({npc:1941}) fouillent les cimetières au nord de {area:159} ; tous les Poil-Putride lâchent l'ichor.",
 	-- ["The Rot Hide Mongrels hold the hills further north. {npc:1753} (level 11) stands in their camp on the hill south of the shore: clear the gnolls around him first."] = "Les Bâtards Poil-Putride ({npc:1675}) tiennent les collines plus au nord. {npc:1753} (niveau 11) se tient dans leur camp sur la colline au sud du rivage : éliminez d'abord les gnolls autour de lui.",

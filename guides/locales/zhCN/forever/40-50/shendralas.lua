@@ -125,9 +125,13 @@ return {
 	-- Step 20: Unstable Mana Rifts: mana for the eastern pylon
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
 	["Unstable Mana Rifts: mana for the eastern pylon"] = "从不稳定的法力裂隙为东侧水晶塔收集法力",
-	-- {item:255662} Mana Sieve
+	-- {area:16677} Bristleback Retreat · {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift · Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
-	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "穿过不稳定的法力裂隙中冒出的蓝色火花，收集凝聚的法力水晶。把{item:255662}放在背包里。再收集四块，用于修复东侧水晶塔。",
+	-- was: ["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "穿过不稳定的法力裂隙中冒出的蓝色火花，收集凝聚的法力水晶。把{item:255662}放在背包里。再收集四块，用于修复东侧水晶塔。"
+	["Walk through the blue sparks that spawn from Unstable Mana Rifts along the road east toward {area:16677} to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "",
+	-- {item:255667} Coalesced Mana Crystal · {item:255662} Mana Sieve
+	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
+	["{item:255667}, from the Unstable Mana Rifts along the valley road with the {item:255662}"] = "",
 
 	-- Step 21: Bristleback Retreat: repair the eastern pylon
 	-- {area:16677} Bristleback Retreat
@@ -215,6 +219,7 @@ return {
 	-- ["The {item:255656} lies at the western edge of the village; Magram Guardians (levels 39-41) watch over it."] = "{item:255656}位于村落西缘，有玛格拉姆守护者（39-41级）看守。",
 	-- ["Use the west face of the western pylon, where you repaired it. Approach on the road from the south and pull one {npc:252711} back to you. Wait for the elite patrols to pass; do not follow a Protector around the east side."] = "沿道路从南边接近西侧水晶塔，把一只{npc:252711}引过来。等巡逻的精英经过，从塔西面之前修复的位置操作，别跟着保护者绕到塔东侧。",
 	-- ["Use the {item:255662} on the Unstable Mana Rifts, the floating sparks along the road north: each pylon takes four Coalesced Mana Crystals, and the repair uses them up."] = "沿道路向北，对路边漂浮的火花，也就是不稳定的法力裂隙，使用{item:255662}。每座水晶塔要用四颗凝聚的法力水晶，修复时会消耗掉。",
+	-- ["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "穿过不稳定的法力裂隙中冒出的蓝色火花，收集凝聚的法力水晶。把{item:255662}放在背包里。再收集四块，用于修复东侧水晶塔。",
 	-- ["{npc:252711}, then {spell:1289727} on it"] = "{npc:252711}，然后对其使用{spell:1289727}",
 	-- ["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {area:1637} back to {area:1099}."] = "{zone:2652}的路线已完成。向北穿过{area:2657}，再沿{area:405}南缘向西回到{area:2408}，飞往{area:1637}。下一份指南从那里接上，交{zone:1444}指南的任务。保持炉石绑定（{area:1099}），下一份指南会用它从{area:1637}回{area:1099}。",
 	-- ["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408}: the next guide picks up in {area:1637}, with the {zone:1444} guide's hand-ins. Your hearthstone is bound at {area:1099}: if it is ready, hearth there and fly to {area:1637} from {area:1099} instead."] = "{zone:2652}已完成。骑马向北穿过{area:2657}，再沿{area:405}南缘向西前往{area:2408}：下一篇指南从{area:1637}开始，交还{zone:1444}指南的任务。你的炉石绑定在{area:1099}：如果炉石已冷却，就用炉石回去，从{area:1099}飞往{area:1637}。",

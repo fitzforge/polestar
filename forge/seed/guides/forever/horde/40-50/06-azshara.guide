@@ -255,7 +255,7 @@ step Gadgetzan
 
 step Alchemist Pestlezugg
   zone Tanaris
-  when turnedin 4494
+  when level>=50
   when available 4496
   accept 4496                         -- Alchemist Pestlezugg, inside
 

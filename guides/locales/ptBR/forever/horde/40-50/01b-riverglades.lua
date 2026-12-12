@@ -95,8 +95,8 @@ return {
 
 	-- Step 17: The lions
 	["The lions"] = "Os leões",
-	-- {area:16743} Rog'mar · {npc:263315} Ombassa
-	["The Wildplains lions roam the plains just south of {area:16743}.\nCareful: {npc:263315}, an elite lion (level 41), prowls the same plains around 59.6,53.2: keep an eye out for him and pull the lions away from where he walks."] = "Os leões das Planícies Selvagens vagam pelas planícies logo ao sul de {area:16743}.\nCuidado: {npc:263315}, um leão elite (nível 41), ronda as mesmas planícies em torno de 59.6,53.2: fique de olho nele e puxe os leões para longe de onde ele anda.",
+	-- {area:16743} Rog'mar · {npc:263315} Ombassa · {npc:263380} Ghostmaw · {npc:257079} Cavalry Scout Alturin
+	["The Wildplains lions roam the plains south-east of {area:16743}. Stay along this eastern loop away from {npc:263315} (41, elite) around 59.6,53.2, {npc:263380} along the river, and {npc:257079} to the north-west."] = "",
 
 	-- Step 20: Neza Bloodsnout's elites
 	-- {npc:258031} Neza Bloodsnout
@@ -341,62 +341,68 @@ return {
 
 	-- Step 71: The murlocs, south-west
 	["The murlocs, south-west"] = "Os murlocs, a sudoeste",
-	-- {quest:95260} Terrors From the Deep · {npc:260231} Argo Brinewhistle
-	["South-west along the shore from the port: the saltwater murlocs camp on the beaches. On the way, a painted hide is stretched beside the path: it starts {quest:95260} for {npc:260231} at the docks."] = "Siga a costa para sudoeste a partir do porto: os murlocs de água salgada acampam nas praias. No caminho, um couro pintado está esticado ao lado da trilha: ele inicia {quest:95260} para {npc:260231} nas docas.",
+	-- {npc:257001} Old Rot-Chum · {quest:95260} Terrors From the Deep · {npc:260231} Argo Brinewhistle
+	["South-west along the shore from the port: the saltwater murlocs camp along this northern stretch of the beach — stay along this loop clear of {npc:257001} (42, elite) patrolling south-east around 77,73. On the way, a painted hide is stretched beside the path: it starts {quest:95260} for {npc:260231} at the docks."] = "",
 
-	-- Step 73: Back through the port
+	-- Step 72: The sand crawlers, south-west
+	["The sand crawlers, south-west"] = "",
+	-- {npc:257001} Old Rot-Chum · {npc:257861} Admiral Lamora
+	["Work the sand crawlers along this stretch of the south-west beach before heading back to port — clear of {npc:257001} to the south and {npc:257861} north of the docks."] = "",
+
+	-- Step 74: Back through the port
 	["Back through the port"] = "De volta pelo porto",
-	["Back north along the shore: hand in the murlocs and the hide on the docks on your way to the crawlers."] = "Volte para o norte pela costa: entregue os murlocs e o couro nas docas a caminho dos rastejadores.",
+	-- {npc:259962} Fimbo Greasemitz
+	["Back north along the shore: hand in the murlocs, the hide, and {npc:259962}'s Taste of the Sea on the docks on your way north."] = "",
 	-- {quest:95261} It Takes Guts
 	["{quest:95261}: the beasts' entrails come as you go; the mushrooms grow on the ridge west of the pirates"] = "{quest:95261}: as entranhas das feras vêm pelo caminho; os cogumelos crescem na serra a oeste dos piratas",
 
-	-- Step 74: Beast Entrails as you go
+	-- Step 75: Beast Entrails as you go
 	-- {item:268632} Beast Entrails
 	["{item:268632} as you go"] = "{item:268632} pelo caminho",
 	-- {zone:2548} Riverglades · {item:268632} Beast Entrails · {npc:260231} Argo Brinewhistle · {npc:257001} Old Rot-Chum · {npc:263380} Ghostmaw
-	["Most beasts in the {zone:2548} drop {item:268632} for {npc:260231}: the shore crawlers on this coast and the boars on the ridge west of the pirates.\nCareful: {npc:257001} (elite, 42) wanders the shore and {npc:263380} (elite, 42) the river: take your beasts away from them."] = "A maioria das feras em {zone:2548} deixa cair {item:268632} para {npc:260231}: os rastejadores da costa neste litoral e os javalis na serra a oeste dos piratas.\nCuidado: {npc:257001} (Elite, 42) vagueia pela praia e {npc:263380} (Elite, 42) pelo rio: afaste suas feras deles.",
+	-- plural, as words: Young Paletusks = {npc:258331} Young Paletusk · Plains Prowlers = {npc:268831} Plains Prowler
+	["Most beasts in the {zone:2548} drop {item:268632} for {npc:260231}: work the Young Paletusks and Plains Prowlers along the ridge west of the pirates (72.4,39.9 to 73.0,41.0).\nCareful: {npc:257001} (elite, 42) wanders the south shore and {npc:263380} (elite, 42) the river: take your beasts away from them."] = "",
 
-	-- Step 75: The crawlers and Trapclaw
-	-- {npc:260235} Trapclaw
-	["The crawlers and {npc:260235}"] = "Os rastejadores e {npc:260235}",
-	-- {npc:259962} Fimbo Greasemitz · {npc:260231} Argo Brinewhistle · {npc:260235} Trapclaw · {npc:259758} Gul'gash
-	["North along the beach from the docks: the crawlers drop the meat for {npc:259962}, and their entrails count for {npc:260231}. {npc:260235}, a big crab, scuttles along the rocks east of the docks. {npc:259758}, a rare elite of level 49, roams this coast from the docks up to the pirates' camp: if you see him, keep well away."] = "Ao norte pela praia a partir das docas: os rastejadores deixam cair a carne para {npc:259962}, e as entranhas deles contam para {npc:260231}. {npc:260235}, um caranguejo grande, anda pelas pedras a leste das docas. {npc:259758}, um Raro Elite de nível 49, percorre esta costa das docas até o acampamento dos piratas: se o vir, mantenha distância.",
+	-- Step 76: Trapclaw
+	-- {npc:260235} Trapclaw · {npc:259758} Gul'gash
+	["East of the docks among the shore rocks: {npc:260235}, a big crab, scuttles along the outer rocks away from the town guards. {npc:259758}, a rare elite of level 49, roams the coast from the docks north to the pirates' camp: if you see him, keep well away."] = "",
 
-	-- Step 76: The Eastsea pirates
+	-- Step 77: The Eastsea pirates
 	["The Eastsea pirates"] = "Os piratas do Mar Leste",
 	-- {npc:259758} Gul'gash
 	["North-east along the coast to the pirates' camp on the cliffs. The buccaneers and musketeers carry the smuggled goods. {npc:259758} walks the camp too: keep an eye out for him."] = "Siga a costa para nordeste até o acampamento dos piratas nos penhascos. Os bucaneiros e mosqueteiros carregam as mercadorias contrabandeadas. {npc:259758} também anda pelo acampamento: fique de olho nele.",
 
-	-- Step 77: Powderfuse Port
+	-- Step 78: Powderfuse Port
 	-- {npc:259961} Wharfmaster Whizzbuzz · {zone:1446} Tanaris · {area:16727} Powderfuse Port
 	["Back to the port, from the north pier west through the docks. Leave {npc:259961}'s level 44-45 pirate follow-ups for when the {zone:1446} boat brings you back to {area:16727} later."] = "",
 	-- {quest:95293} Smuggler's Special · {npc:260390} Captain Bentcoin
 	["{quest:95293}: for {npc:260390} at the pirates' camp"] = "{quest:95293}: para {npc:260390} no acampamento dos piratas",
 
-	-- Step 79: Sweetberries
+	-- Step 80: Sweetberries
 	["Sweetberries"] = "",
 	-- {npc:257058} Gobam · {item:265808} Sweetberry
 	["North along the coast toward the pirates' camp: {npc:257058}'s {item:265808} bushes grow on the slopes west of the camp."] = "",
 
-	-- Step 80: Captain Bentcoin
+	-- Step 81: Captain Bentcoin
 	-- {npc:260390} Captain Bentcoin · {npc:260391} Captain Haynes · {npc:259758} Gul'gash
 	-- was: ["East along the cliffs to the far end of the pirates' camp: {npc:260390} waits by the water, {npc:260391} beside him."] = "Para o leste pelos penhascos até o fim do acampamento dos piratas: {npc:260390} espera junto à água, com {npc:260391} ao lado dele."
 	["East along the cliffs to the far end of the pirates' camp: {npc:260390} waits by the water, {npc:260391} beside him. Watch for {npc:259758} on these cliffs."] = "",
 
-	-- Step 81: Rotflesh Mushrooms
+	-- Step 82: Rotflesh Mushrooms
 	-- plural, as words: Rotflesh Mushrooms = {item:268664} Rotflesh Mushroom
 	["Rotflesh Mushrooms"] = "Cogumelos Carne-podre",
 	-- plural, as words: Rotflesh Mushrooms = {item:268664} Rotflesh Mushroom · Mature Paletusks = {npc:255851} Mature Paletusk
 	-- was: ["West from the northern ship, up the ridge: the Rotflesh Mushrooms grow among the rocks, close to the Twilight ogres' camp. The Mature Paletusks on the ridge give entrails too."] = "Do navio do norte, siga para oeste e suba a serra: os Cogumelos Carne-podre crescem entre as pedras, perto do acampamento dos ogros do Crepúsculo. Os Presapálidas Maduros na serra também deixam cair entranhas."
 	["West from the pirates' camp, up the ridge: the Rotflesh Mushrooms grow among the rocks, close to the Twilight ogres' camp. The Mature Paletusks on the ridge give entrails too."] = "",
 
-	-- Step 82: Finish the Beast Entrails
+	-- Step 83: Finish the Beast Entrails
 	-- {item:268632} Beast Entrails
 	["Finish the {item:268632}"] = "Termine as {item:268632}",
-	-- {npc:259758} Gul'gash
-	["South-east back towards the port: the shore crawlers on the beach north of the docks are the quickest entrails. {npc:259758} wanders down to this beach too."] = "Volte para sudeste rumo ao porto: os rastejadores da costa na praia ao norte das docas são as entranhas mais rápidas. {npc:259758} também desce até esta praia.",
+	-- {item:268632} Beast Entrails · {npc:259758} Gul'gash
+	-- plural, as words: Young Paletusks = {npc:258331} Young Paletusk · Plains Prowlers = {npc:268831} Plains Prowler
+	["Work the Young Paletusks and Plains Prowlers on this ridge south-east of the mushroom camp to finish {item:268632} safely away from the port bruisers and {npc:259758}."] = "",
 
-	-- Step 83: Powderfuse Port
+	-- Step 84: Powderfuse Port
 	-- {npc:255897} Friz Frazzlespark · {area:35} Booty Bay · {area:977} Steamwheedle Port · {npc:260231} Argo Brinewhistle
 	["Down to the port: {npc:255897} has two errands for {area:35} and {area:977}, and {npc:260231} wants the sea monster off the southern shallows."] = "",
 	-- {npc:255897} Friz Frazzlespark · {quest:95295} I Know a Guy · {npc:3945} Caravaneer Ruzzgot · {area:35} Booty Bay
@@ -407,29 +413,29 @@ return {
 	-- {quest:95267} The Monster Surfaces · {npc:260244} Monstrous Threshadon
 	["{quest:95267}: summon the {npc:260244} (level 42) in the western shallows south-west of the port"] = "",
 
-	-- Step 84: The Monster Surfaces
+	-- Step 85: The Monster Surfaces
 	-- {npc:260244} Monstrous Threshadon · {npc:257001} Old Rot-Chum
 	["The {npc:260244} (level 42) surfaces in the western shallows south-west of the port, well clear of {npc:257001} along the eastern shore."] = "",
 	-- {item:268633} Sea Monster's Head
 	["{item:268633}, where the Threshadon surfaces when you call him"] = "{item:268633}, onde o Threshadon emerge quando você o chama",
 
-	-- Step 86: The river: Riverweed
+	-- Step 87: The river: Riverweed
 	-- {item:265806} Riverweed
 	["The river: {item:265806}"] = "",
 	-- {area:16726} Bolder'ok · {npc:257058} Gobam · {item:265806} Riverweed · {area:16743} Rog'mar
 	["From the port, ride north-west to the river and follow it upstream towards {area:16726}: {npc:257058}'s {item:265806} grows along its banks between {area:16743} and {area:16726}."] = "",
 
-	-- Step 88: Gobam
+	-- Step 89: Gobam
 	-- {area:16726} Bolder'ok · {npc:263440} Hamur · {npc:257058} Gobam · {npc:257062} Jezap Jinglesprocket
 	["North up the river to {area:16726}: {npc:263440} just south of the ring, {npc:257058} north-east of it, then {npc:257062}."] = "",
 
-	-- Step 89: The Bloodmaster's Ring: Snufflesnout
+	-- Step 90: The Bloodmaster's Ring: Snufflesnout
 	-- {quest:94965} Bloodmaster's Ring
 	["The {quest:94965}: Snufflesnout"] = "",
 	["Snufflesnout (44) is elite: a hard one-on-one fight in the ring, where nobody can help you. Come in rested, with full health and mana."] = "",
 	["Snufflesnout (44)"] = "Fuçafocinho (44)",
 
-	-- Step 90: The Bloodmaster's Ring: Chub'chob
+	-- Step 91: The Bloodmaster's Ring: Chub'chob
 	-- {quest:94965} Bloodmaster's Ring · {npc:257059} Chub'chob
 	["The {quest:94965}: {npc:257059}"] = "",
 	-- {npc:257059} Chub'chob
@@ -437,26 +443,26 @@ return {
 	-- {npc:255829} Clugfist
 	["{npc:255829}, on the hill"] = "{npc:255829}, na colina",
 
-	-- Step 91: Rog'mar
+	-- Step 92: Rog'mar
 	-- {area:16743} Rog'mar · {area:16726} Bolder'ok · {npc:256418} Krom'rosh · {npc:255829} Clugfist · {npc:258570} Da'grosh
 	-- was: ["Back to {area:16743} from the port, where your Hearthstone is set. {npc:256418} in the middle of the fort: {npc:255829}'s word sends him looking for {npc:258570}, his warrior in the west."] = "Volte do porto para {area:16743}, onde sua Pedra de Regresso está vinculada. {npc:256418}, no meio do forte: a palavra de {npc:255829} o faz procurar {npc:258570}, seu guerreiro no oeste."
 	["Back to {area:16743}: from {area:16726} south-west down the river, or from the port, where your Hearthstone is set. {npc:256418} in the middle of the fort: {npc:255829}'s word sends him looking for {npc:258570}, his warrior in the west."] = "",
 	-- {quest:94744} The Wayward Warrior · {npc:258570} Da'grosh · {area:16723} Sunnyglade
 	["{quest:94744}: for {npc:258570}, west of {area:16723}"] = "{quest:94744}: para {npc:258570}, a oeste de {area:16723}",
 
-	-- Step 93: Fly to Kargath
+	-- Step 94: Fly to Kargath
 	-- {npc:258570} Da'grosh · {npc:256899} Chogg'Zac · {zone:2548} Riverglades · {area:16743} Rog'mar · {npc:255993} Grakna · {area:340} Kargath · {area:3} Badlands
 	["The rest of this guide is {npc:258570}'s camp in the west, which waits on {npc:256899}: without him the {zone:2548} end here. Back to {area:16743} from the port, where your Hearthstone is set: {npc:255993}, the wind rider master in the middle of the fort, flies to {area:340} in the {area:3}, where the next guide starts."] = "",
 
-	-- Step 94: Da'grosh
+	-- Step 95: Da'grosh
 	-- {area:16743} Rog'mar · {area:16723} Sunnyglade · {area:16685} Twilight's Shroud · {npc:258570} Da'grosh · {npc:256418} Krom'rosh
 	["West from {area:16743} through {area:16723} and on up the valley towards {area:16685}: {npc:258570}, {npc:256418}'s wayward warrior, keeps a camp in the hills below the Twilight cult's fortress."] = "Para oeste a partir de {area:16743}, passando por {area:16723} e subindo o vale rumo a {area:16685}: {npc:258570}, o guerreiro desgarrado de {npc:256418}, mantém um acampamento nas colinas abaixo da fortaleza do culto do Crepúsculo.",
 
-	-- Step 95: Crag'rog
+	-- Step 96: Crag'rog
 	-- {npc:260993} Crag'rog · {area:16726} Bolder'ok · {npc:258570} Da'grosh
 	["{npc:260993}, a {area:16726} ogre, hides in the cave west of {npc:258570}'s camp."] = "{npc:260993}, um ogro de {area:16726}, se esconde na caverna a oeste do acampamento de {npc:258570}.",
 
-	-- Step 96: The Twilight camps
+	-- Step 97: The Twilight camps
 	["The Twilight camps"] = "Os acampamentos do Crepúsculo",
 	-- {npc:256881} Overlord Kilgar · {npc:256891} Executioner Morg · {npc:258032} Twilight Forgemaster · {item:265821} Twilight Key · {npc:257450} Rog'mar Scout
 	-- plural, as words: Twilight Champions = {npc:256799} Twilight Champion · Twilight Enforcers = {npc:256800} Twilight Enforcer
@@ -464,7 +470,7 @@ return {
 	-- plural, as words: Rog'mar Scouts = {npc:257450} Rog'mar Scout
 	["free five captive Rog'mar Scouts"] = "liberte cinco Batedores Rog'mar cativos",
 
-	-- Step 97: The ogre mine
+	-- Step 98: The ogre mine
 	["The ogre mine"] = "A mina dos ogros",
 	-- plural, as words: Twilight Enforcers = {npc:256800} Twilight Enforcer
 	-- was: ["North of the camps the cult works ogre miners in a mine: talk five of them into rising up against their masters.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in."] = "Ao norte dos acampamentos, o culto faz ogros mineiros trabalharem numa mina: convença cinco deles a se rebelar contra seus mestres.\nCuidado: Executores do Crepúsculo (elites, nível 45) passam pela entrada da mina no caminho pelos acampamentos. Espere um passar antes de entrar."
@@ -472,31 +478,31 @@ return {
 	-- plural, as words: Ogre Miners = {npc:260995} Ogre Miner
 	["recruit five Ogre Miners"] = "recrute cinco Ogros Mineiros",
 
-	-- Step 100: Bring Me His Head
+	-- Step 101: Bring Me His Head
 	-- {npc:256881} Overlord Kilgar
 	["{npc:256881} is an elite (level 46) in the fortress at the head of the valley, with the Enforcers around him: grouping up is advised."] = "{npc:256881} é um elite (nível 46) na fortaleza no alto do vale, cercado pelos Executores: recomenda-se formar um grupo.",
 
-	-- Step 101: Twilight's Shroud
+	-- Step 102: Twilight's Shroud
 	-- {area:340} Kargath · {area:3} Badlands · {area:16685} Twilight's Shroud · {npc:258570} Da'grosh · {area:16743} Rog'mar · {area:16723} Sunnyglade
 	["The next guide flies from {area:340} in the {area:3}: up through {area:16685}, the pass at the valley's north-west end, just north of {npc:258570}'s camp. Coming from {area:16743}, ride west through {area:16723} and keep north of the Twilight camps below the pass."] = "",
 
-	-- Step 102: Kargath
+	-- Step 103: Kargath
 	-- {area:3} Badlands · {area:340} Kargath · {npc:1068} Gorn · {npc:2944} Boss Tho'grun
 	-- was: ["Across the {area:3} to {area:340}, the Horde fortress built into the cliffs at the zone's western edge: its flight master stands at the foot of the fortress."] = "Atravesse {area:3} até {area:340}, a fortaleza da Horda construída nos penhascos na borda oeste da Zona: o Mestre de voo fica ao pé da fortaleza."
 	["Across the {area:3} to {area:340}, the Horde fortress built into the cliffs at the zone's western edge: its flight master stands at the foot of the fortress, and {npc:1068} inside wants {npc:2944} in the south-western {area:3}."] = "",
 
-	-- Step 103: Lotwil Veriatus
+	-- Step 104: Lotwil Veriatus
 	-- {npc:2921} Lotwil Veriatus · {npc:2944} Boss Tho'grun
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental
 	["East along the road to {npc:2921}: his Greater Rock Elementals (42-44) wait in the same south-western hills as {npc:2944}."] = "",
 
-	-- Step 104: Boss Tho'grun
+	-- Step 105: Boss Tho'grun
 	-- {npc:2944} Boss Tho'grun · {area:3} Badlands · {area:342} Camp Boff · {npc:269756} Malevolent Mirage
 	["{npc:2944} (41-42) does not stay in one spot: he walks a long loop across the southern {area:3} with his guards, from {area:342} in the west along the south to about 61,69, north to about 49,49 and back west. Follow his loop until you meet him; watch for {npc:269756} (level 42 elite), Anathemus (45, rare) and Zaricotl (55-56, rare) roaming the southern {area:3}."] = "",
 	-- {item:4640} Sign of the Earth · {npc:2944} Boss Tho'grun
 	["{item:4640}, from {npc:2944}"] = "",
 
-	-- Step 105: Greater Rock Elementals
+	-- Step 106: Greater Rock Elementals
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental
 	["Greater Rock Elementals"] = "Elementais Maiores da Rocha",
 	-- {npc:2944} Boss Tho'grun
@@ -506,26 +512,33 @@ return {
 	-- plural, as words: Greater Rock Elementals = {npc:2736} Greater Rock Elemental
 	["{item:4628}, from Greater Rock Elementals"] = "",
 
-	-- Step 107: Kargath: Broken Alliances
+	-- Step 108: Kargath: Broken Alliances
 	-- {area:340} Kargath · {npc:1068} Gorn · {item:4640} Sign of the Earth · {object:3202} Grom'gol (no name in this language: may be words)
 	["Back to {area:340}: {npc:1068} takes the {item:4640}, then the next guide flies from {area:340} to {object:3202}."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Across the {area:3} to {area:340}, the Horde fortress built into the cliffs at the zone's western edge: its flight master stands at the foot of the fortress."] = "Atravesse {area:3} até {area:340}, a fortaleza da Horda construída nos penhascos na borda oeste da Zona: o Mestre de voo fica ao pé da fortaleza.",
+	-- ["Back north along the shore: hand in the murlocs and the hide on the docks on your way to the crawlers."] = "Volte para o norte pela costa: entregue os murlocs e o couro nas docas a caminho dos rastejadores.",
 	-- ["Back to the port, from the north pier west through the docks."] = "De volta ao porto, do píer norte para oeste pelas docas.",
 	-- ["Back to the port."] = "De volta ao porto.",
 	-- ["Back to {area:16743} from the port, where your Hearthstone is set. {npc:256418} in the middle of the fort: {npc:255829}'s word sends him looking for {npc:258570}, his warrior in the west."] = "Volte do porto para {area:16743}, onde sua Pedra de Regresso está vinculada. {npc:256418}, no meio do forte: a palavra de {npc:255829} o faz procurar {npc:258570}, seu guerreiro no oeste.",
 	-- ["Careful: {npc:256899}, the two-headed ogre at the western edge of {area:16723}, is an elite (level 41): grouping up is advised under 43. Clear the cultists around him first and come in with full health and mana: recorded players of 42-43 killed him alone. {npc:255829}'s quests in {area:16726} wait on this one: skip him and {quest:95420}, the {area:16726} quests and {npc:258570}'s camp in the west go with him (about 21,000 XP); the guide then leaves them out."] = "Cuidado: {npc:256899}, o ogro de duas cabeças na borda oeste de {area:16723}, é um Elite (nível 41): recomenda-se formar Grupo abaixo do nível 43. Limpe os cultistas ao redor dele primeiro e chegue com vida e mana cheias: jogadores registrados de nível 42-43 o mataram sozinhos. As Missões de {npc:255829} em {area:16726} dependem desta: se você o pular, {quest:95420}, as Missões de {area:16726} e o acampamento de {npc:258570} no oeste vão junto (cerca de 21.000 XP); o Guia então as deixa de fora.",
 	-- ["Down to the port."] = "Desça até o porto.",
 	-- ["East along the cliffs to the far end of the pirates' camp: {npc:260390} waits by the water, {npc:260391} beside him."] = "Para o leste pelos penhascos até o fim do acampamento dos piratas: {npc:260390} espera junto à água, com {npc:260391} ao lado dele.",
+	-- ["Most beasts in the {zone:2548} drop {item:268632} for {npc:260231}: the shore crawlers on this coast and the boars on the ridge west of the pirates.\nCareful: {npc:257001} (elite, 42) wanders the shore and {npc:263380} (elite, 42) the river: take your beasts away from them."] = "A maioria das feras em {zone:2548} deixa cair {item:268632} para {npc:260231}: os rastejadores da costa neste litoral e os javalis na serra a oeste dos piratas.\nCuidado: {npc:257001} (Elite, 42) vagueia pela praia e {npc:263380} (Elite, 42) pelo rio: afaste suas feras deles.",
+	-- ["North along the beach from the docks: the crawlers drop the meat for {npc:259962}, and their entrails count for {npc:260231}. {npc:260235}, a big crab, scuttles along the rocks east of the docks. {npc:259758}, a rare elite of level 49, roams this coast from the docks up to the pirates' camp: if you see him, keep well away."] = "Ao norte pela praia a partir das docas: os rastejadores deixam cair a carne para {npc:259962}, e as entranhas deles contam para {npc:260231}. {npc:260235}, um caranguejo grande, anda pelas pedras a leste das docas. {npc:259758}, um Raro Elite de nível 49, percorre esta costa das docas até o acampamento dos piratas: se o vir, mantenha distância.",
 	-- ["North along the coast from the port: the Eastsea raiders and bombardiers have dug in on the slopes west of the buccaneers' camp, among their powder kegs. Watch for {npc:259758} on these cliffs.\nCareful: the Eastsea Raiders are level 44-45, a level or two over you here: pull them one at a time from the edge of the slopes and keep clear of the camp behind them."] = "Ao norte pela costa a partir do porto: os saqueadores e bombardeiros do Mar Leste se entrincheiraram nas encostas a oeste do acampamento dos bucaneiros, entre seus barris de pólvora. Fique de olho em {npc:259758} nestes penhascos.\nCuidado: os Saqueadores do Mar Leste são de nível 44-45, um ou dois níveis acima de você aqui: puxe-os um de cada vez da beira das encostas e fique longe do acampamento atrás deles.",
 	-- ["North of the camps the cult works ogre miners in a mine: talk five of them into rising up against their masters.\nCareful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in."] = "Ao norte dos acampamentos, o culto faz ogros mineiros trabalharem numa mina: convença cinco deles a se rebelar contra seus mestres.\nCuidado: Executores do Crepúsculo (elites, nível 45) passam pela entrada da mina no caminho pelos acampamentos. Espere um passar antes de entrar.",
 	-- ["Out to the pirates' cliffs once more. Plant Whizzbuzz's charges on the three ships moored below the camp, south to north; {quest:95124} stands by the middle one, with her loot chest beside her. Keep an eye out for {npc:259758} on the way.\nCareful: {quest:95124} is level 45, a level or two over you here: clear the deck around her first and come in with full health."] = "Volte mais uma vez aos penhascos dos piratas. Plante as cargas de Whizzbuzz nos três navios atracados abaixo do acampamento, de sul para norte; {quest:95124} fica junto ao do meio, com seu baú de saque ao lado. Fique de olho em {npc:259758} no caminho.\nCuidado: {quest:95124} é de nível 45, um ou dois níveis acima de você aqui: limpe o convés ao redor dela primeiro e chegue com a vida cheia.",
 	-- ["Plant a {item:268505} on the middle ship"] = "Coloque uma {item:268505} no navio do meio",
 	-- ["Plant a {item:268505} on the northern ship"] = "Coloque uma {item:268505} no navio do norte",
 	-- ["Plant a {item:268505} on the southern ship"] = "Coloque uma {item:268505} no navio do sul",
+	-- ["South-east back towards the port: the shore crawlers on the beach north of the docks are the quickest entrails. {npc:259758} wanders down to this beach too."] = "Volte para sudeste rumo ao porto: os rastejadores da costa na praia ao norte das docas são as entranhas mais rápidas. {npc:259758} também desce até esta praia.",
 	-- ["South-east down out of the hills to {area:16727}, the goblins' harbour on the coast. {npc:255897} keeps a stall at the west end of the docks, {npc:259962} cooks by the inn, and {npc:259961} works the north pier."] = "Desça das colinas para sudeste até {area:16727}, o porto dos goblins no litoral. {npc:255897} tem uma banca na ponta oeste das docas, {npc:259962} cozinha junto à Estalagem e {npc:259961} trabalha no píer norte.",
 	-- ["South-east out of the hills: {npc:262399}, a prospector who deals with both sides, has camped by the Cinderscale dragonkin's hollow."] = "Saia das colinas para sudeste: {npc:262399}, uma garimpeira que negocia com os dois lados, acampou perto da depressão dos dracônicos Escama-de-brasa.",
+	-- ["South-west along the shore from the port: the saltwater murlocs camp on the beaches. On the way, a painted hide is stretched beside the path: it starts {quest:95260} for {npc:260231} at the docks."] = "Siga a costa para sudoeste a partir do porto: os murlocs de água salgada acampam nas praias. No caminho, um couro pintado está esticado ao lado da trilha: ele inicia {quest:95260} para {npc:260231} nas docas.",
+	-- ["The Wildplains lions roam the plains just south of {area:16743}.\nCareful: {npc:263315}, an elite lion (level 41), prowls the same plains around 59.6,53.2: keep an eye out for him and pull the lions away from where he walks."] = "Os leões das Planícies Selvagens vagam pelas planícies logo ao sul de {area:16743}.\nCuidado: {npc:263315}, um leão elite (nível 41), ronda as mesmas planícies em torno de 59.6,53.2: fique de olho nele e puxe os leões para longe de onde ele anda.",
+	-- ["The crawlers and {npc:260235}"] = "Os rastejadores e {npc:260235}",
 	-- ["The cult's camps fill the valley south and west of {npc:258570}. Free the captive Rog'mar Scouts as you find them. Twilight Enforcers (elites, level 45) patrol through the camps: watch where they walk before each pull. {npc:256881} and {npc:256891} (elites, 46) hold the fortress at the valley's head: pull the cultists away from them. {npc:258023}'s Alliance camp sits at the valley's south end, and its Farholde Lookouts (level 46) attack the Horde: stay north of it."] = "Os acampamentos do culto ocupam o vale ao sul e a oeste de {npc:258570}. Liberte os Batedores Rog'mar cativos conforme encontrá-los. Executores do Crepúsculo (elites, nível 45) patrulham os acampamentos: observe por onde andam antes de cada puxada. {npc:256881} e {npc:256891} (elites, 46) ocupam a fortaleza na cabeceira do vale: afaste os cultistas deles. O acampamento da Aliança de {npc:258023} fica na ponta sul do vale, e seus Vigias de Farholde (nível 46) atacam a Horda: fique ao norte dele.",
 	-- ["The next guide flies from {area:340} in the {area:3}: north out of {npc:258570}'s valley and up through {area:16685}, the way through to the {area:3}."] = "O próximo Guia parte de voo de {area:340}, em {area:3}: siga para o norte saindo do vale de {npc:258570} e suba por {area:16685}, a passagem para {area:3}.",
 	-- ["The pirates' second wave"] = "A segunda onda dos piratas",

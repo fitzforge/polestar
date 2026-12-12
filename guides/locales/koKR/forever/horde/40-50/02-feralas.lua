@@ -215,14 +215,14 @@ return {
 
 	-- Step 50: Murlocs of the Misty Reed
 	["Murlocs of the Misty Reed"] = "안개갈대 멀록",
-	-- plural, as words: Marsh Murlocs = {npc:747} Marsh Murloc
-	["The Marsh Murlocs live on the strand south of the post; the Inkspewers are along the shore east of it and the Flesheaters further west, around the huts on the western shore."] = "늪지멀록은 주둔지 남쪽 해변에 삽니다. 먹물쟁이는 주둔지 동쪽 해안을 따라 있고, 청소부는 더 서쪽, 서쪽 해안의 오두막 주변에 있습니다.",
-	["Below ground"] = "지하",
+	-- {area:300} Misty Reed Strand
+	-- plural, as words: Marsh Murlocs = {npc:747} Marsh Murloc · Swamp Talkers = {npc:950} Swamp Talker
+	["The Marsh Murlocs, Inkspewers and Flesheaters all camp along the eastern {area:300} south-east of the post, well clear of the level-50 Swamp Talkers further west."] = "",
 
 	-- Step 52: Continued Threat
-	-- {area:1978} Misty Reed Post
-	-- plural, as words: Marsh Oracles = {npc:752} Marsh Oracle · Swamp Talkers = {npc:950} Swamp Talker
-	["The same murloc shore again: Inkspewers and Oracles along the coast by {area:1978}, Flesheaters around the western huts. Stay on the eastern strand for the Marsh Oracles to keep clear of the level-50 Swamp Talkers further west."] = "",
+	-- {area:300} Misty Reed Strand
+	-- plural, as words: Marsh Inkspewers = {npc:750} Marsh Inkspewer · Swamp Talkers = {npc:950} Swamp Talker
+	["Stay on the eastern {area:300} for the Marsh Inkspewers, Flesheaters and Oracles, well clear of the level-50 Swamp Talkers further west."] = "",
 
 	-- Step 54: Stonard
 	-- {npc:5598} Atal'ai Exile · {zone:1425} Hinterlands
@@ -579,6 +579,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back into town. The ships' captains, Seahorn's next request, are for your Stranglethorn stop at about 50."] = "마을로 돌아가세요. 시혼의 다음 의뢰인 선장들은 50레벨쯤 가시덤불 골짜기에 들를 때 처리합니다.",
+	-- ["Below ground"] = "지하",
 	-- ["Eastern Wastewander camps"] = "동쪽 사막유랑단 야영지",
 	-- ["Fly to the {area:1497}"] = "{area:1497}(으)로 비행",
 	-- ["Fly to {area:1637}"] = "{area:1637}(으)로 날아가기",
@@ -611,6 +612,7 @@ return {
 	-- ["Southern Gordunni ruins"] = "남쪽 골두니 폐허",
 	-- ["Southern Wastewander camps"] = "남쪽 사막유랑단 야영지",
 	-- ["Sprite darters and Woodpaw alphas"] = "화살요정용과 덩굴발일족 우두머리",
+	-- ["The Marsh Murlocs live on the strand south of the post; the Inkspewers are along the shore east of it and the Flesheaters further west, around the huts on the western shore."] = "늪지멀록은 주둔지 남쪽 해변에 삽니다. 먹물쟁이는 주둔지 동쪽 해안을 따라 있고, 청소부는 더 서쪽, 서쪽 해안의 오두막 주변에 있습니다.",
 	-- ["The Zukk'ash hive burrows into the hills south-east of the camp; {quest:7731} waits in its deepest chamber."] = "주크애쉬 벌집은 야영지 남동쪽 언덕 속으로 파고들어 있습니다. {quest:7731}은(는) 가장 깊은 방에서 기다립니다.",
 	-- ["The Zukk'ash hive burrows into the hills south-east of the camp; {quest:7731} waits in its deepest chamber.\nCareful: {quest:7731} is level 47: clear the hive around him and pull him alone at full health."] = "주크애쉬 벌집은 야영지 남동쪽 언덕 속으로 파고들어 있습니다. {quest:7731}은(는) 가장 깊은 방에서 기다립니다.\n주의: {quest:7731}은(는) 47레벨입니다. 주변 벌집을 정리하고 생명력이 가득 찬 상태에서 혼자 끌어오세요.",
 	-- ["The bandits and thieves camp in the dunes east of {area:976}. Every Wastewander can carry a water pouch: Luglunket wants five.\nCareful: Wastewander Rogues (level 43-44) move stealthed, so they can approach unseen."] = "약탈자와 좀도둑은 {area:976} 동쪽 모래언덕에 야영하고 있습니다. 사막유랑단은 누구나 물주머니를 지니고 있을 수 있습니다. 루글룬켓에게 다섯 개가 필요합니다.\n주의: 사막유랑단 도적(43-44레벨)은 은신한 채 움직이므로 보이지 않게 다가올 수 있습니다.",

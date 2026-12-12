@@ -30,8 +30,9 @@ return {
 	["From here on pick up every {npc:271301} (blue, green, red, yellow) and every {quest:3761} pile you pass: 20 for Hamuul, and 5 more for Pestlezugg if you carry {quest:4496}."] = "Daqui em diante, pegue todo {npc:271301} (azul, verde, vermelho, amarelo) e todo monte de {quest:3761} pelo caminho: 20 para Hamuul, e mais 5 para Almofarrista se você tiver {quest:4496}.",
 
 	-- Step 4: Pterrordax
-	-- {npc:9166} Pterrordax · {npc:9998} Shizzle · {npc:9997} Spraggle Frock · {npc:9167} Frenzied Pterrordax
-	["{npc:9166} (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten of them. Leave the {npc:9167} over the west for the pylon loop."] = "Os {npc:9166} (50-52) voam sobre o leste da cratera, a partir das encostas abaixo do refúgio, rumo ao sul; as escamas membranosas deles são para {npc:9998}, e a placa de {npc:9997} pede dez deles. Deixe os {npc:9167} do oeste para o circuito dos pilares.",
+	-- {npc:9166} Pterrordax · {npc:9165} Fledgling Pterrordax · {npc:9998} Shizzle · {npc:9997} Spraggle Frock · {npc:9167} Frenzied Pterrordax
+	-- was: ["{npc:9166} (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten of them. Leave the {npc:9167} over the west for the pylon loop."] = "Os {npc:9166} (50-52) voam sobre o leste da cratera, a partir das encostas abaixo do refúgio, rumo ao sul; as escamas membranosas deles são para {npc:9998}, e a placa de {npc:9997} pede dez deles. Deixe os {npc:9167} do oeste para o circuito dos pilares."
+	["{npc:9166} (50-52) and {npc:9165} (48-50) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten {npc:9166}. Leave the {npc:9167} over the west for the pylon loop."] = "",
 
 	-- Step 5: Power Crystals and soil
 	-- plural, as words: Power Crystals = {npc:271301} Power Crystal
@@ -151,9 +152,10 @@ return {
 	-- {npc:9623} A-Me 01 · {area:541} Marshal's Refuge
 	["Stay with {npc:9623} on the walk down to {area:541}: the plateau's gorillas and the crater's beasts go for her on the way."] = "",
 
-	-- Step 27: Un'Goro Crater: kill these as you meet them
-	-- {quest:3761} Un'Goro Soil
-	["Pick up any remaining {quest:3761} piles as you cross the eastern jungle."] = "",
+	-- Step 27: Un'Goro Crater: Un'Goro Soil
+	-- {quest:3761} Un'Goro Soil · {area:537} Fire Plume Ridge
+	-- plural, as words: Living Blazes = {npc:6521} Living Blaze
+	["Pick up any remaining {quest:3761} piles along this eastern crater loop (well clear of {area:537}'s Living Blazes and the southern ravasaurs)."] = "",
 
 	-- Step 28: Eastern Pylon
 	["Eastern Pylon"] = "Pilar do Leste",
@@ -381,6 +383,7 @@ return {
 	-- ["{npc:7825} stands in the {object:36082}."] = "{npc:7825} fica no {object:36082}.",
 	-- ["{npc:8390}, the Apothecarium: the vials fill in {zone:1447} later"] = "{npc:8390}, no Apothecarium: os frascos são enchidos em {zone:1447} depois",
 	-- ["{npc:9117}, at the back of the cave"] = "{npc:9117}, no fundo da caverna",
+	-- ["{npc:9166} (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten of them. Leave the {npc:9167} over the west for the pylon loop."] = "Os {npc:9166} (50-52) voam sobre o leste da cratera, a partir das encostas abaixo do refúgio, rumo ao sul; as escamas membranosas deles são para {npc:9998}, e a placa de {npc:9997} pede dez deles. Deixe os {npc:9167} do oeste para o circuito dos pilares.",
 	-- ["{npc:9619} now asks for {npc:9622}'s pelt, back in the north-east cave: skip it."] = "Agora {npc:9619} pede a pele de {npc:9622}, lá na caverna a nordeste: pule.",
 	-- ["{npc:9623} then wants a {item:10561}, an {skill:202} item. Skip it unless you have one."] = "Depois {npc:9623} quer {item:10561}, um item de {skill:202}. Pule, a menos que tenha um.",
 	-- ["{npc:9623}, the robot on the plateau"] = "{npc:9623}, o robô no platô",

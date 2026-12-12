@@ -215,14 +215,14 @@ return {
 
 	-- Step 50: Murlocs of the Misty Reed
 	["Murlocs of the Misty Reed"] = "Les murlocs de Misty Reed",
-	-- plural, as words: Marsh Murlocs = {npc:747} Marsh Murloc
-	["The Marsh Murlocs live on the strand south of the post; the Inkspewers are along the shore east of it and the Flesheaters further west, around the huts on the western shore."] = "Les Murlocs des marais vivent sur la grève au sud du poste ; les Crache-encre sont le long du rivage à l'est et les Mange-chair plus à l'ouest, autour des huttes de la rive ouest.",
-	["Below ground"] = "Sous terre",
+	-- {area:300} Misty Reed Strand
+	-- plural, as words: Marsh Murlocs = {npc:747} Marsh Murloc · Swamp Talkers = {npc:950} Swamp Talker
+	["The Marsh Murlocs, Inkspewers and Flesheaters all camp along the eastern {area:300} south-east of the post, well clear of the level-50 Swamp Talkers further west."] = "",
 
 	-- Step 52: Continued Threat
-	-- {area:1978} Misty Reed Post
-	-- plural, as words: Marsh Oracles = {npc:752} Marsh Oracle · Swamp Talkers = {npc:950} Swamp Talker
-	["The same murloc shore again: Inkspewers and Oracles along the coast by {area:1978}, Flesheaters around the western huts. Stay on the eastern strand for the Marsh Oracles to keep clear of the level-50 Swamp Talkers further west."] = "",
+	-- {area:300} Misty Reed Strand
+	-- plural, as words: Marsh Inkspewers = {npc:750} Marsh Inkspewer · Swamp Talkers = {npc:950} Swamp Talker
+	["Stay on the eastern {area:300} for the Marsh Inkspewers, Flesheaters and Oracles, well clear of the level-50 Swamp Talkers further west."] = "",
 
 	-- Step 54: Stonard
 	-- {npc:5598} Atal'ai Exile · {zone:1425} Hinterlands
@@ -581,6 +581,7 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back into town. The ships' captains, Seahorn's next request, are for your Stranglethorn stop at about 50."] = "Retournez en ville. Les capitaines de navires, prochaine demande de Seahorn, sont pour votre passage à Strangleronce vers le niveau 50.",
 	-- ["Back to {area:976}"] = "Retour à {area:976}",
+	-- ["Below ground"] = "Sous terre",
 	-- ["Eastern Wastewander camps"] = "Camps Bat-le-désert de l'est",
 	-- ["Fly to the {area:1497}"] = "Prendre un vol pour {area:1497}",
 	-- ["Fly to {area:1637}"] = "Prendre un vol pour {area:1637}",
@@ -625,6 +626,7 @@ return {
 	-- ["Southern Gordunni ruins"] = "Ruines Gordunni du sud",
 	-- ["Southern Wastewander camps"] = "Camps Bat-le-désert du sud",
 	-- ["Sprite darters and Woodpaw alphas"] = "Fées fléchetteuses et Alphas Griffebois",
+	-- ["The Marsh Murlocs live on the strand south of the post; the Inkspewers are along the shore east of it and the Flesheaters further west, around the huts on the western shore."] = "Les Murlocs des marais vivent sur la grève au sud du poste ; les Crache-encre sont le long du rivage à l'est et les Mange-chair plus à l'ouest, autour des huttes de la rive ouest.",
 	-- ["The Woodpaw gnolls camp in the hills just north-west of Mojache; any of them can drop a mane."] = "Les gnolls Griffebois campent dans les collines juste au nord-ouest de Mojache ; chacun peut laisser tomber une Crinière de gnoll Griffebois.",
 	-- ["The Zukk'ash hive burrows into the hills south-east of the camp; {quest:7731} waits in its deepest chamber."] = "La ruche des Zukk'ash s'enfonce dans les collines au sud-est du camp ; {quest:7731} attend dans sa chambre la plus profonde.",
 	-- ["The Zukk'ash hive burrows into the hills south-east of the camp; {quest:7731} waits in its deepest chamber.\nCareful: {quest:7731} is level 47: clear the hive around him and pull him alone at full health."] = "La ruche des Zukk'ash s'enfonce dans les collines au sud-est du camp ; {quest:7731} attend dans sa chambre la plus profonde.\nAttention : {quest:7731} est de niveau 47 : nettoyez la ruche autour de lui et attirez-le seul, avec toute votre vie.",

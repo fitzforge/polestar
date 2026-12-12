@@ -185,6 +185,18 @@ step Into Eastern Plaguelands
   tip Follow the southern road east out of the Western Plaguelands.
   goto 8.8,66.2 "Into Eastern Plaguelands"
 
+step Tirion Fordring
+  zone Eastern Plaguelands
+  tip Stop at Tirion Fordring's hut just north of the river crossing and take his three hunts: clear his Plaguehound Runts along the southern road on the way to Darrowshire.
+  accept 5542
+  accept 5543
+  accept 5544
+
+step Western Eastern Plaguelands: Plaguehound Runts
+  zone Eastern Plaguelands
+  tip Kill the Plaguehound Runts (53-54) along the southern road as you ride east to Darrowshire.
+  kill 8596 quest 5542.1              -- Plaguehound Runt
+
 step Pamela Redpath
   zone Eastern Plaguelands
   tip Pamela's ghost plays by the ruined house at the south end of Darrowshire.
@@ -236,9 +248,46 @@ step Mulgris Deepriver
   turnin 4985                         -- Inside
   accept 4986                         -- Glyphed Oaken Branch: for Mathrengyl Bearwalker on this guide's Darnassus stop: keep it
 
+step Kirsta Deepshadow
+  zone Western Plaguelands
+  tip Ride north past Dalson's Tears to Northridge Lumber Mill: Kirsta hides at the southern edge of the camp.
+  accept 6004
+
+step The Scarlet Crusade
+  zone Western Plaguelands
+  tip Work the southern camp and road south of Kirsta for Scarlet Medics (52-54), Hunters (52-53), Knights (54-55) and Mages (55-56); watch for Scarlet Avengers (56-57) and the Fallen Hero (58-60, elite) patrolling the western road.
+  kill 10605 quest 6004.1 @51.76,44.83 map 1422 -- Scarlet Medic
+  kill 1831 quest 6004.2 @51.63,44.53 map 1422  -- Scarlet Hunter
+  kill 1826 quest 6004.3 @51.03,40.21 map 1422  -- Scarlet Mage
+  kill 1833 quest 6004.4 @50.43,41.06 map 1422  -- Scarlet Knight
+
+step Kirsta Deepshadow
+  zone Western Plaguelands
+  tip Hold Unfinished Business part 2 (Radley and Durgen, level 56-57) until after the Eastern Plaguelands, when you return to Northridge at 56+.
+  turnin 6004
+  accept 6023                         -- Worked after Eastern Plaguelands at 56+: keep it
+
+step Chromie
+  zone Western Plaguelands
+  tip Ride south-west past Dalson's Tears to the west side of Andorhal, upstairs in the ruined inn, to hand Joseph's Wedding Ring to Chromie and take The Annals of Darrowshire.
+  turnin 5153                         -- Upstairs
+  accept 5154
+
+step Andorhal
+  zone Western Plaguelands
+  tip The Annals of Darrowshire is one of the musty tomes in the town hall: enter from the south side to avoid the Fallen Hero (58-60, elite) patrolling outside the northern door.
+  tip Careful: Skeletal Warlords and Flesh Golems (57, elites) walk the streets, and Araj the Summoner (61, elite) stands in the middle of town: stay to the western side and let them pass.
+  collect 12900 quest 5154.1 @43.4,69.9 map 1422 -- Annals of Darrowshire
+
+step Chromie: The Annals of Darrowshire
+  zone Western Plaguelands
+  tip Return to Chromie upstairs in the ruined inn, then ride north-east to Dalson's Tears at 55+.
+  turnin 5154                         -- Upstairs
+  accept 5210                         -- Brother Carlin, at Light's Hope Chapel: keep it
+
 step Dalson's Tears
   zone Western Plaguelands
-  tip Ride north-west to Dalson's Tears: clear the Scourge Cauldron south-west of the farmhouse first; Mrs. Dalson's Diary lies in the barn, a wandering skeleton carries the outhouse key, and Farmer Dalson (56) waits in the outhouse with the cabinet key.
+  tip Ride north-east to Dalson's Tears: clear the Scourge Cauldron south-west of the farmhouse first; Mrs. Dalson's Diary lies in the barn, a wandering skeleton carries the outhouse key, and Farmer Dalson (56) waits in the outhouse with the cabinet key.
   collect 13195 quest 5219.1 @46.1,52.6 map 1422 -- Dalson's Tears Cauldron Key
   turnin 5219                         -- Scourge Cauldron
   accept 5220
@@ -261,7 +310,7 @@ step Argent Officer Pureheart
 
 step Chillwind Camp
   zone Western Plaguelands
-  tip Ride back south from Dalson's Tears to Chillwind Camp: pick up the Writhing Haunt cauldron and Alchemist Arbington's Skeletal Fragments before clearing Andorhal and Northridge in one pass.
+  tip Ride south to Chillwind Camp: pick up the Writhing Haunt cauldron and Alchemist Arbington's Skeletal Fragments before clearing Andorhal and the Writhing Haunt in one pass.
   turnin 5220                         -- High Priestess MacDonnell
   accept 5222
   level 55
@@ -279,18 +328,10 @@ step Andorhal: Skeletal Fragments
   goto 45.7,75.0 map 1422 r 25
   collect 14619 quest 5537.1          -- Skeletal Fragments, southern outer edge away from Araj the Summoner
 
-step Chromie
+step Chromie: Counting Out Time
   zone Western Plaguelands
-  tip West side of Andorhal, upstairs in the ruined inn.
-  turnin 5153                         -- Upstairs
-  accept 5154
+  tip West side of Andorhal, upstairs in the ruined inn: take Counting Out Time for the grain silos on the north side of town.
   accept 4971                         -- Counting Out Time: grain silos on the north side of Andorhal
-
-step Andorhal
-  zone Western Plaguelands
-  tip The Annals of Darrowshire is one of the musty tomes in the town hall: enter from the south side to avoid the Fallen Hero (58-60, elite) patrolling outside the northern door.
-  tip Careful: Skeletal Warlords and Flesh Golems (57, elites) walk the streets, and Araj the Summoner (61, elite) stands in the middle of town: stay to the western side and let them pass.
-  collect 12900 quest 5154.1 @43.4,69.9 map 1422 -- Annals of Darrowshire
 
 step Araj the Summoner
   when group 211
@@ -312,10 +353,8 @@ step Andorhal's grain silos
   use 12627 quest 4971.1              -- Temporal Displacer
   kill 10717 quest 4971.1             -- Temporal Parasite
 
-step Chromie: Counting Out Time
+step Chromie: Attuned Dampener watches
   zone Western Plaguelands
-  turnin 5154                         -- Upstairs
-  accept 5210                         -- Brother Carlin, at Light's Hope Chapel: keep it
   turnin 4971                         -- Upstairs
   accept 4972
 
@@ -330,25 +369,6 @@ step Chromie: Counting Out Time hand-in
   when complete 4972
   zone Western Plaguelands
   turnin 4972                         -- Upstairs
-
-step Kirsta Deepshadow
-  zone Western Plaguelands
-  tip Ride north past Dalson's Tears to Northridge Lumber Mill: Kirsta hides at the southern edge of the camp.
-  accept 6004
-
-step The Scarlet Crusade
-  zone Western Plaguelands
-  tip The Scarlet Medics, Hunters, Knights and Mages patrol the lumber camp and the road toward Hearthglen.
-  kill 1826 quest 6004.3              -- Scarlet Mage
-  kill 1831 quest 6004.2              -- Scarlet Hunter
-  kill 10605 quest 6004.1             -- Scarlet Medic
-  kill 1833 quest 6004.4              -- Scarlet Knight
-
-step Kirsta Deepshadow
-  zone Western Plaguelands
-  tip Hold Unfinished Business part 2 (Radley and Durgen, level 56-57) until after the Eastern Plaguelands, when you return to Northridge at 56+.
-  turnin 6004
-  accept 6023                         -- Worked after Eastern Plaguelands at 56+: keep it
 
 step Writhing Haunt cauldron
   zone Western Plaguelands
@@ -373,21 +393,11 @@ step Commander Ashlam Valorfist: Alas, Andorhal hand-in
 
 # ---------------------------------------------------------------- Eastern Plaguelands
 
-step Tirion Fordring
+step Eastern Plaguelands: Plaguebats
   zone Eastern Plaguelands
-  tip Ride east across the river border to Tirion's hut on the bank: take his hunts before riding on to Light's Hope Chapel.
-  accept 5542
-  accept 5543
-  accept 5544
-
-# ---------------------------------------------------------------- Light's Hope Chapel
-
-step Eastern Plaguelands: kill these as you meet them
-  zone Eastern Plaguelands
-  tip Ride east along the southern road across the Eastern Plaguelands to Light's Hope Chapel: Plaguehound Runts and Plaguebats roam beside it.
+  tip Ride east along the southern road across the Eastern Plaguelands to Light's Hope Chapel: Plaguebats fly beside the road.
   tip Careful: Gargantuan Plaguebats (60) fly among the smaller bats near the western border: take the Plaguebats of your level.
   kill 8600 quest 5543.1              -- Plaguebat
-  kill 8596 quest 5542.1              -- Plaguehound Runt
 
 step Light's Hope Chapel
   zone Eastern Plaguelands

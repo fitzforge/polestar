@@ -697,9 +697,15 @@ step The sunken temple
   complete 1448 @70.2,45.2
 
 step Misty Reed Strand
-  tip The Silt Crawlers (40-41) crowd the north end of the eastern shore, and the driftwood washes up along it from there.
-  tip Careful: the big Monstrous Crawlers (43-44) further south on the shore are over you: take the legs at the north end and pick up the driftwood without pulling them.
-  collect 5938 quest 1258 npc 922 @80.0,8.0 -- Pristine Crawler Leg, from the Silt Crawlers
+  loop
+  zone Swamp of Sorrows
+  tip The Silt Crawlers (40-41) crowd the north end of the eastern shore, and Sundried Driftwood washes up along the northern beach from 83.5,13.8 south to 90.9,27.4.
+  tip Careful: the big Monstrous Crawlers (43-44) further south on the shore are over you: take the legs at the north end and pick up the driftwood along the northern beach loop.
+  goto 83.51,13.78 map 1435 r 25
+  goto 87.02,18.82 map 1435 r 25
+  goto 89.68,22.48 map 1435 r 25
+  goto 90.91,27.44 map 1435 r 25
+  collect 5938 quest 1258 npc 922 @80.0,8.0 map 1435 -- Pristine Crawler Leg, from the Silt Crawlers
   collect 6146 quest 1398             -- Sundried Driftwood
 
 step Watcher Biggs

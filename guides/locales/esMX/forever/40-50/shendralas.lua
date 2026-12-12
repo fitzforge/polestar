@@ -125,9 +125,12 @@ return {
 	-- Step 20: Unstable Mana Rifts: mana for the eastern pylon
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
 	["Unstable Mana Rifts: mana for the eastern pylon"] = "Unstable Mana Rifts: maná para el pilón del este",
-	-- {item:255662} Mana Sieve
+	-- {area:16677} Bristleback Retreat · {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift · Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
-	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "",
+	["Walk through the blue sparks that spawn from Unstable Mana Rifts along the road east toward {area:16677} to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "",
+	-- {item:255667} Coalesced Mana Crystal · {item:255662} Mana Sieve
+	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
+	["{item:255667}, from the Unstable Mana Rifts along the valley road with the {item:255662}"] = "",
 
 	-- Step 21: Bristleback Retreat: repair the eastern pylon
 	-- {area:16677} Bristleback Retreat

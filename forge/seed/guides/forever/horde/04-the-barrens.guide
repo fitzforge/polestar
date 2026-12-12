@@ -108,6 +108,7 @@ step Apothecary Zamah
   when onquest 1064
   tip Apothecary Zamah stands in the Pools of Vision, the caves under Spirit Rise, west of Tal.
   turnin 1064                         -- Apothecary Zamah
+  accept 1065                         -- Journey to Tarren Mill, handed in on 30-40/01-hillsbrad-foothills
 
 step Apothecary Zamah
   zone Thunder Bluff

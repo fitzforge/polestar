@@ -8,8 +8,8 @@ do
 			pack = "guides",
 			title = "{zone:2652}",
 			minLevel = 45,
-			maxLevel = 46,
-			factionLevels = { Alliance = { min = 45, max = 45 }, Horde = { min = 45, max = 46 } },
+			maxLevel = 45,
+			factionLevels = { Alliance = { min = 45, max = 45 }, Horde = { min = 45, max = 45 } },
 			category = "Leveling",
 			keywords = { "shen'dralas", "shendralas", "valley of bones", "evenshade's overlook", "forlorn gardens", "bristleback retreat", "pylons", "desolace" },
 			why = "About a dozen quests on a short trip into Forever's new zone (about 45-46 for the Alliance, 47 for the Horde), then on to {zone:1444}.",
@@ -183,10 +183,10 @@ do
 				},
 				{
 					title = "Unstable Mana Rifts: mana for the eastern pylon",
-					note = "Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair.",
+					note = "Walk through the blue sparks that spawn from Unstable Mana Rifts along the road east toward {area:16677} to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair.",
 					when = { { k = "onquest", q = { 96018 } }, { k = "complete", neg = true, q = 96018 } },
 					goals = {
-						{ t = "collect", npc = 264149, npcName = "Unstable Mana Rift", item = 255667, itemName = "Coalesced Mana Crystal", count = 4, map = 2652, x = 44.38, y = 32.25, spotsPacked = "46.1,35.4,,56,34;37.9,46.9,,60,37;37,59.4,,67,35;42.9,60.8,,69,16;46,52.5,,57,28;54,49.4,,40,9;55.1,62.7,,40,6;63.7,57.4,,64,16;63.8,72,,64,25;57.1,77.2,,69,29;48.7,86.2,,41,11;71.8,78.9,,40,8;46.4,41.2,,58,26,1;50.5,37.8,,69,24,1;41,48.4,,47,19,1;42,54,,60,45,1;35.7,52.7,,67,34,1;52.3,53.4,,45,14,1;46.6,57.9,,57,27,1;55,53.2,,40,7,1;49.6,64.8,,63,17,1;54.9,67.4,,66,23,1;53,83.3,,52,16,1", spread = true, lvl = 40, note = "{item:255667}, from the Unstable Mana Rifts with the {item:255662}" },
+						{ t = "collect", npc = 264149, npcName = "Unstable Mana Rift", item = 255667, itemName = "Coalesced Mana Crystal", count = 4, map = 2652, x = 51.29, y = 34.85, spotsPacked = "51.29,34.85,,113,24;46.1,35.4,,56,34,1;46.4,41.2,,58,26,1;54,49.4,,40,9,1;52.3,53.4,,45,14,1;55,53.2,,40,7,1;46,52.5,,57,28,1;41,48.4,,47,19,1;37.9,46.9,,60,37,1;42,54,,60,45,1;46.6,57.9,,57,27,1;55.1,62.7,,40,6,1;42.9,60.8,,69,16,1;63.7,57.4,,64,16,1;35.7,52.7,,67,34,1;49.6,64.8,,63,17,1;37,59.4,,67,35,1;54.9,67.4,,66,23,1;63.8,72,,64,25,1;57.1,77.2,,69,29,1;53,83.3,,52,16,1;48.7,86.2,,41,11,1;71.8,78.9,,40,8,1", lvl = 40, note = "{item:255667}, from the Unstable Mana Rifts along the valley road with the {item:255662}" },
 					},
 				},
 				{

@@ -213,6 +213,20 @@ step Tarren Mill
   accept 7321                         -- Christoph Jeffcoat: Soothing Turtle Bisque, the Snapjaws of the river south of town
   buy 3713 npc 2393                   -- Soothing Spices, from Christoph Jeffcoat
 
+step Apothecary Lydon: Blood of Innocents
+  when onquest 1065
+  zone Hillsbrad Foothills
+  tip Hand Zamah's Note to Apothecary Lydon inside the inn and take Blood of Innocents for the Syndicate Shadow Mages east at Durnholde Keep.
+  turnin 1065                         -- Apothecary Lydon, inside
+  accept 1066                         -- Blood of Innocents: Syndicate Shadow Mages at Durnholde Keep
+
+step Apothecary Lydon: Blood of Innocents
+  when turnedin 1065
+  when available 1066
+  zone Hillsbrad Foothills
+  tip If you already handed Zamah's Note in earlier, take Blood of Innocents from Apothecary Lydon inside the inn.
+  accept 1066                         -- Blood of Innocents: Syndicate Shadow Mages at Durnholde Keep
+
 # ---------------------------------------------------------------- Darthalia: the Battle of Hillsbrad
 
 step High Executor Darthalia
@@ -252,6 +266,12 @@ step Deathstalker Masoj
   tip Deathstalker Masoj scouts the hills south of the river bend, just north of the Mudsnout gnolls.
   turnin 98094                        -- Deathstalker Masoj
   accept 98095                        -- Deathstalker Masoj: Valuable Vantages, three vials placed on this guide's loops
+
+step Durnholde Keep: Blood of Innocents
+  when onquest 1066
+  zone Hillsbrad Foothills
+  tip East of the river at Durnholde Keep, collect five Vials of Innocent Blood from the Syndicate Shadow Mages (level 21-22).
+  collect 5620 quest 1066.1 @76.75,41.87 map 1424 -- Vial of Innocent Blood, from Syndicate Shadow Mages
 
 step Durnholde Keep
   when onquest 498
@@ -329,6 +349,11 @@ step Tarren Mill
   accept 513                          -- for Master Apothecary Faranell, on the Undercity stop at the end of this guide
   accept 552                          -- Novice Thaivand, in the town: Helcular's Rod, worked after Azurelode Mine at the end of this guide
   accept 546                          -- Deathguard Samsa, beside Christoph Jeffcoat: Hillsbrad Human Skulls, from the townsfolk and miners this guide fights next
+
+step Apothecary Lydon: Blood of Innocents hand-in
+  when complete 1066
+  zone Hillsbrad Foothills
+  turnin 1066                         -- Apothecary Lydon, inside (skip Return to Thunder Bluff)
 
 # ---------------------------------------------------------------- The town hall
 

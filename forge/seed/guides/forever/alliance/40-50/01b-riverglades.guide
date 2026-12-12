@@ -105,9 +105,16 @@ step Meadowsbrook and the river
   kill 258574 x8 quest 94614.1          -- Mudfin Warrior
   kill 258573 x8 quest 94614.2          -- Mudfin Oracle
   collect 267266 x8 quest 94842.3       -- Mudfin Murloc Head
-  collect 266157 x4 quest 94842.1       -- Jumbo Crawfish Shell
   collect 266884 quest 94923.1          -- Robbie's Hat
   collect 266156 x4 quest 94842.2       -- Fresh Manure
+
+step Meadowsbrook: Jumbo Crawfish Shells
+  loop
+  tip Work the crawfish along the southern riverbanks along this loop. Careful: Ghostmaw (elite, 42) patrols the river here — watch the water and let him pass before pulling.
+  goto 51.1,75.8 map 2548 r 25
+  goto 48.9,69.4 map 2548 r 25
+  goto 53.7,66.1 map 2548 r 25
+  collect 266157 x4 quest 94842.1       -- Jumbo Crawfish Shell
 
 step Robbie Holmsby
   turnin 94923
@@ -436,26 +443,67 @@ step The north pier
   accept 95119                          -- Unfriendly Competition
 
 step The murlocs, south-west
-  tip South-west along the shore from the port: the saltwater murlocs camp on the beaches. On the way, a painted hide is stretched beside the path: it starts Terrors From the Deep for Argo Brinewhistle at the docks.
+  loop
+  tip South-west along the shore from the port: the saltwater murlocs camp along this northern stretch of the beach — stay along this loop clear of Old Rot-Chum (42, elite) patrolling south-east around 77,73. On the way, a painted hide is stretched beside the path: it starts Terrors From the Deep for Argo Brinewhistle at the docks.
   accept 95260                          -- Painted Hide: Terrors From the Deep
+  goto 75.0,62.1 map 2548 r 25
+  goto 72.8,61.2 map 2548 r 25
+  goto 71.8,62.8 map 2548 r 25
+  goto 70.55,66.60 map 2548 r 25
+  goto 73.8,75.1 map 2548 r 25
   collect 268344 x12 quest 95121.1      -- Saltwater Murloc Eye
   kill 256801 x8 quest 95118.1          -- Murloc Warrior
   kill 255898 x8 quest 95118.2          -- Murloc Oracle
+
+step The sand crawlers, south-west
+  loop
+  tip Work the sand crawlers along this stretch of the south-west beach for Fimbo's meat before heading back to port — watch for Old Rot-Chum to the south and save Crawler Spittle for the Shore Crawlers east of the docks.
+  goto 75.6,62.2 map 2548 r 25
+  goto 73.4,61.0 map 2548 r 25
+  goto 71.3,64.9 map 2548 r 25
+  goto 71.5,67.3 map 2548 r 25
+  goto 70.20,69.65 map 2548 r 25
+  collect 268345 x6 quest 95121.2       -- Sand Crawler Meat
 
 step Old Rot-Chum
   when group 95120
   collect 268341 quest 95120.1 @77.4,72.3  -- Rot-Covered Harpoon
 
 step Back through the port
-  tip Back north along the shore: hand in the murlocs and the hide on the docks on your way to the crawlers.
+  tip Back north along the shore: hand in the murlocs, the hide, and Fimbo's Taste of the Sea on the docks on your way east to the Shore Crawlers and Trapclaw.
   turnin 95118                          -- Wharfmaster Whizzbuzz
   turnin 95260                          -- Argo Brinewhistle
   accept 95261                          -- It Takes Guts: the beasts' entrails come as you go; the mushrooms are for later
+  turnin 95121                          -- Fimbo Greasemitz
 
-step The crawlers and Trapclaw
-  tip North along the beach from the docks: the crawlers drop the meat for Fimbo and the spittle for Zizplink, and their entrails count for Argo. Trapclaw, a big crab, scuttles along the rocks east of the docks. Gul'gash, a rare elite of level 49, roams this coast from the docks up to the pirates' camp: if you see him, keep well away.
-  collect 268345 x6 quest 95121.2       -- Sand Crawler Meat
+step Beast Entrails as you go
+  along until argo
+  background
+  loop
+  tip Most beasts in the Riverglades drop Beast Entrails for Argo: the Shore Crawlers east of the docks and the Young Paletusks and Plains Prowlers on the ridge west of the pirates (72.4,39.9 to 73.0,41.0).
+  tip Careful: Old Rot-Chum (elite, 42), Komuk (a Horde elite, 45) and Ghostmaw (elite, 42) range over the zone's wilds: take your beasts away from them.
+  goto 72.40,39.91 map 2548 r 25
+  goto 72.70,40.50 map 2548 r 25
+  goto 73.00,40.45 map 2548 r 25
+  goto 73.00,41.00 map 2548 r 25
+  collect 268632 x15 quest 95261.1      -- Beast Entrails
+
+step Shore Crawlers: Crawler Spittle
+  loop
+  tip East of the docks along the outer shore rocks: only the Shore Crawlers here drop Crawler Spittle for Innkeeper Zizplink (and their entrails count for Argo). Careful: Gul'gash (49, rare elite) roams further north along the coast.
+  goto 84.44,50.33 map 2548 r 25
+  goto 84.45,49.32 map 2548 r 25
+  goto 85.5,47.89 map 2548 r 25
+  goto 86.31,47.27 map 2548 r 25
   collect 271650 x3 quest 95988.1       -- Crawler Spittle
+
+step Trapclaw
+  loop
+  tip East of the docks among the outer shore rocks: Trapclaw, a big crab, scuttles along this stretch away from the town guards. Gul'gash, a rare elite of level 49, roams the coast north to the pirates' camp: if you see him, keep well away.
+  goto 83.72,53.18 map 2548 r 25
+  goto 85.28,50.95 map 2548 r 25
+  goto 86.32,48.69 map 2548 r 25
+  goto 84.55,48.14 map 2548 r 25
   collect 268586 quest 95254.1          -- Trapclaw's Pincer
 
 step The Eastsea pirates
@@ -470,7 +518,6 @@ step Powderfuse Port
   accept 95122                          -- Unchecked Expansion: for later in this guide
   accept 95123                          -- A Blast Ye Scurvy Dogs!: for later in this guide
   turnin 95254                          -- Fimbo Greasemitz
-  turnin 95121
   turnin 95988                          -- Innkeeper Zizplink
   accept 95957                          -- Drink Up!
   turnin 95957                          -- Gray Dawnbright
@@ -499,13 +546,6 @@ step Wharfmaster Whizzbuzz
 # Shipping and Handling (95296, Steamwheedle Port -> Gadgetzan chain in 40-50/04); the return-to-Riverglades finale
 # (95472) is left out.
 
-step Beast Entrails as you go
-  along until argo
-  background
-  tip Most beasts in the Riverglades drop Beast Entrails for Argo: the shore crawlers on this coast and the boars on the ridge west of the pirates.
-  tip Careful: Old Rot-Chum (elite, 42), Komuk (a Horde elite, 45) and Ghostmaw (elite, 42) range over the zone's wilds: take your beasts away from them.
-  collect 268632 x15 quest 95261.1      -- Beast Entrails
-
 step Rotflesh Mushrooms
   tip North-west up the ridge from the port: the Rotflesh Mushrooms grow among the rocks, close to the Twilight ogres' camp. The Mature Paletusks on the ridge give entrails too.
   collect 268664 x8 quest 95261.2       -- Rotflesh Mushroom
@@ -528,8 +568,13 @@ step Dunston Willis
 
 step Finish the Beast Entrails
   when !has 268632 x15
-  tip South-east back over the mushroom ridge towards the port: the Mature Paletusks (37-39) on the ridge finish the entrails safely away from the port's bruisers and Gul'gash on the beach.
-  collect 268632 x15 quest 95261.1 @73.1,34.0  -- Beast Entrails
+  loop
+  tip South-east back over the mushroom ridge towards the port: work the Young Paletusks and Plains Prowlers along this loop (72.4,39.9 to 73.0,41.0) to finish Beast Entrails away from Komuk, the port bruisers, and Gul'gash.
+  goto 72.40,39.91 map 2548 r 25
+  goto 72.70,40.50 map 2548 r 25
+  goto 73.00,40.45 map 2548 r 25
+  goto 73.00,41.00 map 2548 r 25
+  collect 268632 x15 quest 95261.1      -- Beast Entrails
 
 step Powderfuse Port
   label argo

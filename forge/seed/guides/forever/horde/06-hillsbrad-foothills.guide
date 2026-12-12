@@ -296,6 +296,7 @@ step The Elder Crone
   turnin 1063                         -- Magatha Grimtotem
   accept 1064                         -- Magatha Grimtotem
   turnin 1064                         -- Apothecary Zamah
+  accept 1065                         -- Journey to Tarren Mill, handed in on 30-40/01-hillsbrad-foothills
 
 step Forsaken Aid
   only Tauren,Skyborne,Druid
@@ -306,6 +307,7 @@ step Forsaken Aid
   tip Magatha Grimtotem stands on Elder Rise near Turak Runetotem; Apothecary Zamah waits in the Pools of Vision under Spirit Rise.
   accept 1064                         -- Magatha Grimtotem
   turnin 1064                         -- Apothecary Zamah
+  accept 1065                         -- Journey to Tarren Mill, handed in on 30-40/01-hillsbrad-foothills
 
 step Back to the Crossroads
   only Tauren,Skyborne,Druid

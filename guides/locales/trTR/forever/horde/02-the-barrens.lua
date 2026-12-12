@@ -720,48 +720,55 @@ return {
 	["{area:1076}: kill these as you meet them"] = "{area:1076}: karşılaştıkça bunları öldür",
 	-- {area:2539} Malaka'jin · {npc:11858} Grundig Darkcloud · {object:19541} Deepmoss Eggs · {npc:3446} Mebok Mizzyrix
 	-- plural, as words: Grimtotem Brutes = {npc:11912} Grimtotem Brute · Deepmoss Creepers = {npc:4005} Deepmoss Creeper
-	-- was: ["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up."] = "{area:2539}'den yol boyunca kuzeye: yolun dönemecini {npc:11858} ve emrindeki Grimtotem Brutes tutar; yukarıya kadar patikanın iki yanındaki ağlarda Deepmoss Creepers ve Venomspitters pusuda bekler."
-	["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up. Pick up {object:19541} among the webs for {npc:3446} as you go."] = "",
+	["North up the road from {area:2539}: {npc:11858} and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers lurk in the webs on both sides of the path. Pick up {object:19541} among the webs for {npc:3446} as you go."] = "",
 	-- {object:19541} Deepmoss Eggs · {area:1076} Webwinder Path
 	["{object:19541}, along the eastern {area:1076} clear of Besseleth"] = "",
 
-	-- Step 160: Ziz Fizziks
+	-- Step 160: Webwinder Path: Deepmoss Venomspitters
+	-- {area:1076} Webwinder Path
+	-- plural, as words: Deepmoss Venomspitters = {npc:4007} Deepmoss Venomspitter
+	["{area:1076}: Deepmoss Venomspitters"] = "",
+	-- {area:1076} Webwinder Path
+	-- plural, as words: Deepmoss Venomspitters = {npc:4007} Deepmoss Venomspitter
+	["Work the Deepmoss Venomspitters along the eastern {area:1076} clear of Besseleth (21, elite) in the south-west web."] = "",
+
+	-- Step 161: Ziz Fizziks
 	-- {area:1076} Webwinder Path · {quest:1483} Ziz Fizziks · {area:461} Windshear Crag
 	["The road climbs north as the {area:1076}. {quest:1483} has a hut where the road forks east to {area:461}."] = "Yol buradan itibaren {area:1076} adını alır ve kuzeye tırmanır. Yolun doğuya, {area:461}'a ayrıldığı yerde {quest:1483}'in bir kulübesi vardır.",
 	-- {quest:1483} Ziz Fizziks
 	["{quest:1483}, inside"] = "{quest:1483}, içeride",
 
-	-- Step 161: Windshear Crag
+	-- Step 162: Windshear Crag
 	-- {area:461} Windshear Crag
 	["East of Ziz, the Venture Company is clear-cutting {area:461}; one of the Operators carries the blueprints."] = "Ziz'in doğusunda Venture Company, {area:461}'daki ormanı tamamen kesiyor; Operator'lardan biri planları taşır.",
 	-- plural, as words: Venture Co. Loggers = {npc:3989} Venture Co. Logger
 	["Venture Co. Loggers, all over the clear-cut"] = "Venture Co. Loggers, kesim alanının her yerinde",
 
-	-- Step 162: Piznik
+	-- Step 163: Piznik
 	-- {npc:4276} Piznik · {area:2160} Windshear Mine
 	["{npc:4276}'s defence is hard alone at this level: grouping up is encouraged, look for people to do it with. Skip it if you are alone.\n{npc:4276} mines at the bottom of the {area:2160} on the east side of the crag, past its kobolds (levels 19-23). Talk to him, then keep him alive for five minutes while he mines: a dozen or more kobolds come at him in waves, melee fighters first, then casters, and the mine's own kobolds respawn into the fight. If he dies, the quest fails."] = "{npc:4276}'i korumak bu seviyede tek başına zordur: grup kurman önerilir, birlikte yapacak oyuncular ara. Yalnızsan atla.\n{npc:4276}, kayalığın doğu tarafındaki {area:2160} madeninin dibinde, kobold'ların (19-23. seviye) ötesinde maden kazar. Onunla konuş, sonra o kazarken beş dakika boyunca hayatta tut: bir düzine ya da daha fazla kobold dalgalar hâlinde ona saldırır, önce yakın dövüşçüler, sonra büyücüler; madenin kendi kobold'ları da yeniden doğup dövüşe katılır. Ölürse görev başarısız olur.",
 	-- {npc:4276} Piznik
 	["{npc:4276}, below ground"] = "{npc:4276}, yerin altında",
 
-	-- Step 163: Ziz Fizziks: Gerenzo's Orders
+	-- Step 164: Ziz Fizziks: Gerenzo's Orders
 	-- {npc:4201} Ziz Fizziks
 	["{npc:4201}, inside"] = "{npc:4201}, içeride",
 
-	-- Step 164: Ziz Fizziks
+	-- Step 165: Ziz Fizziks
 	-- {npc:4201} Ziz Fizziks · {npc:3442} Sputtervalve · {area:392} Ratchet · {zone:1413} The Barrens
 	["{npc:4201}: for {npc:3442}, beside {area:392}'s flight master at the end of the {zone:1413} & Stonetalon guide"] = "{npc:4201}: {zone:1413} & Stonetalon rehberinin sonunda, {area:392} uçuş ustasının yanındaki {npc:3442} için",
 
-	-- Step 165: Kaya Flathoof
+	-- Step 166: Kaya Flathoof
 	-- {area:1076} Webwinder Path · {npc:11856} Kaya Flathoof · {npc:11858} Grundig Darkcloud · {area:2538} Camp Aparaje
 	["On the way back down the {area:1076}, {npc:11856} is held in {npc:11858}'s hut at the bend in the road. Once you take her quest she walks straight off south-east to {area:2538}, the burned village, without waiting: stay close, or the quest fails.\nCareful: Three Grimtotems ambush her at the burned village and go for her, not you: pull them off her and kill their caster quickly."] = "{area:1076} patikasından geri inerken, {npc:11856} yolun dönemecindeki {npc:11858}'un kulübesinde tutsaktır. Görevini alır almaz beklemeden doğruca güneydoğuya, yanmış köye, {area:2538} kampına yürür: yakınında kal, yoksa görev başarısız olur.\nDikkat: Yanmış köyde üç Grimtotem onu pusuya düşürür ve sana değil ona saldırır: onları üstünden çek ve büyücülerini çabuk öldür.",
 	-- {npc:11856} Kaya Flathoof · {npc:11858} Grundig Darkcloud
 	["{npc:11856}, inside {npc:11858}'s hut"] = "{npc:11856}, {npc:11858}'un kulübesinin içinde",
 
-	-- Step 166: Malaka'jin
+	-- Step 167: Malaka'jin
 	-- {area:2539} Malaka'jin · {npc:12816} Xen'Zilla
 	["West from the burned village to {area:2539}: {npc:12816} stands just outside it, before the village."] = "Yanmış köyden batıya, {area:2539}'e: {npc:12816} köyden önce, hemen dışında durur.",
 
-	-- Step 168: Seereth Stonebreak
+	-- Step 169: Seereth Stonebreak
 	-- {npc:4049} Seereth Stonebreak · {npc:11857} Makaba Flathoof
 	["East along the road to {npc:4049} and {npc:11857}'s camp, on the way back out of Stonetalon."] = "Stonetalon'dan çıkarken yol boyunca doğuya, {npc:4049} ve {npc:11857}'un kampına git.",
 	-- {npc:4049} Seereth Stonebreak · {quest:1063} The Elder Crone · {zone:1456} Thunder Bluff

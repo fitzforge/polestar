@@ -76,7 +76,7 @@ const OVER_MIN_PEOPLE = 10;
 const OVER_MAX_DEATH_RATE = 0.05;
 const RECHECK_KINDS = new Set(['over', 'target']);
 const NO_DATA_EVIDENCE = /\b(no objective ticks|done by 0)\b|^PENDING\b/i;
-const CENSUS_CLEARED = /\b(met friendly|never met|event creature|never fight)\b/i;
+const CENSUS_CLEARED = /\b(met friendly|never met)\b/i;
 const KINDS = ['target', 'over', 'elite', 'rare', 'pack', 'mixed', 'grind'];
 const WORK = new Set(['kill', 'collect', 'use', 'interact', 'complete']);
 
@@ -250,13 +250,13 @@ function flagGoal({ goal, level, near, npcs, group, side = null }) {
 		if (easiest > cap) flags.push({ kind: 'target', margin: easiest - cap, mobs: ownTargets.map((n) => `${n.name} ${n.level}-${top(n)}`) });
 	}
 	const inR = near.filter((m) => m.dmin <= R && top(npcs[m.id]) >= level - 6);
-	const over = inR.filter((m) => !targets.has(m.id) && top(npcs[m.id]) > level + 3 && m.count >= 2);
+	const over = inR.filter((m) => !targets.has(m.id) && !isRare(npcs[m.id]) && top(npcs[m.id]) > level + 3 && m.count >= 2);
 	if (over.length) flags.push({ kind: 'over', margin: Math.max(...over.map((m) => top(npcs[m.id]))) - (level + 3), mobs: named(over) });
 	const elites = inR.filter((m) => isElite(npcs[m.id]) && top(npcs[m.id]) >= level - 2);
 	if (elites.length && !group) flags.push({ kind: 'elite', margin: Math.max(...elites.map((m) => top(npcs[m.id]))) - (level - 2), mobs: named(elites) });
 	const rares = near.filter((m) => isRare(npcs[m.id]) && top(npcs[m.id]) > level + 2);
 	if (rares.length) flags.push({ kind: 'rare', margin: Math.max(...rares.map((m) => top(npcs[m.id]))) - (level + 2), mobs: named(rares) });
-	const packed = inR.filter((m) => top(npcs[m.id]) >= level + 2);
+	const packed = inR.filter((m) => !isRare(npcs[m.id]) && top(npcs[m.id]) >= level + 2);
 	const pack = packed.reduce((s, m) => s + m.count, 0);
 	// The margin: the smaller of how far the strongest is past the line and how far the count is past six (half a level a
 	// spawn), so a pack that only just counts six stays borderline.
@@ -300,20 +300,31 @@ function sweep({ dataDir, guidesDir, levels, guides = null, archive = null, cens
 		const w = geo.toWorld(map, x, y, f === 'e' ? 'e' : 'l');
 		return w ? { c: w.c, x: w.wx ?? w[0], y: w.wy ?? w[1] } : null;
 	};
-	// Every counted npc's spawns on a CELL-yard grid; whether one is a threat to a goal's side is settled per goal.
+	// Every counted npc's representative spawns on a CELL-yard grid; whether one is a threat to a goal's side is settled per goal.
 	const grid = new Map();
 	const spawnsOf = new Map();
+	const addSpawn = (id, w) => {
+		const k = `${w.c}:${Math.floor(w.x / CELL)}:${Math.floor(w.y / CELL)}`;
+		if (!grid.has(k)) grid.set(k, []);
+		grid.get(k).push({ id, w });
+		if (!spawnsOf.has(id)) spawnsOf.set(id, []);
+		spawnsOf.get(id).push(w);
+	};
 	for (const [id, n] of Object.entries(npcs)) {
 		if (!n.spawns || !counts(n)) continue;
 		for (const [map, s] of Object.entries(n.spawns)) {
 			for (const [x, y] of s.pts || []) {
 				const w = world(+map, x, y, s.f);
-				if (!w) continue;
-				const k = `${w.c}:${Math.floor(w.x / CELL)}:${Math.floor(w.y / CELL)}`;
-				if (!grid.has(k)) grid.set(k, []);
-				grid.get(k).push({ id: +id, w });
-				if (!spawnsOf.has(+id)) spawnsOf.set(+id, []);
-				spawnsOf.get(+id).push(w);
+				if (w) addSpawn(+id, w);
+			}
+			// Census-only (`never met`): include overflow spawn points so passers-by around non-sampled spawns count
+			// without putting roaming/patrol points into the static threat grid.
+			for (const [x, y] of s.more || []) {
+				const w = world(+map, x, y, s.f);
+				if (w) {
+					if (!spawnsOf.has(+id)) spawnsOf.set(+id, []);
+					spawnsOf.get(+id).push(w);
+				}
 			}
 		}
 	}
@@ -328,20 +339,32 @@ function sweep({ dataDir, guidesDir, levels, guides = null, archive = null, cens
 		}
 		return out;
 	};
-	// The counted npcs within RARE_R of a goal's points: [{ id, count (spawns within R of a point), dmin (yd) }].
-	const nearOf = (goal, pts) => {
+	// The counted npcs within RARE_R of one point: [{ id, count (spawns within R), dmin (yd) }].
+	// Evaluated per selectable spot so disjoint farming points never sum into a phantom pack or double-count spawns.
+	const nearAtPoint = (goal, p) => {
 		const seen = new Map();
-		for (const p of pts) {
-			const w = world(goal.map, p.x, p.y, goal.f);
-			if (!w) continue;
-			for (const s of around(w)) {
-				const m = seen.get(s.id) || { id: s.id, count: 0, dmin: Infinity };
-				if (s.d <= R) m.count++;
-				m.dmin = Math.min(m.dmin, s.d);
-				seen.set(s.id, m);
-			}
+		const w = world(goal.map, p.x, p.y, goal.f);
+		if (!w) return [];
+		for (const s of around(w)) {
+			const m = seen.get(s.id) || { id: s.id, count: 0, dmin: Infinity };
+			if (s.d <= R) m.count++;
+			m.dmin = Math.min(m.dmin, s.d);
+			seen.set(s.id, m);
 		}
 		return [...seen.values()];
+	};
+	const selectableSpots = (goal) => {
+		const raw = [{ x: goal.x, y: goal.y }, ...(goal.spots || []).filter((s) => !s.alt)];
+		const seen = new Set();
+		const out = [];
+		for (const p of raw) {
+			if (p.x == null || p.y == null) continue;
+			const k = `${p.x},${p.y}`;
+			if (seen.has(k)) continue;
+			seen.add(k);
+			out.push({ map: goal.map, x: p.x, y: p.y, f: goal.f || 'l' });
+		}
+		return out;
 	};
 	const files = [];
 	(function walk(d) {
@@ -393,7 +416,8 @@ function sweep({ dataDir, guidesDir, levels, guides = null, archive = null, cens
 						// Over the route's level here, the route grinds: its camp is the goal's point and spots.
 						const end = goal.level + (goal.frac || 0);
 						if (end > stepLevel && goal.map != null && goal.x != null) {
-							work.push({ rel, side: faction[0], si, step, goal, level: stepLevel, end, near: nearOf(goal, [{ x: goal.x, y: goal.y }, ...(goal.spots || [])]) });
+							const pts = selectableSpots(goal);
+							work.push({ rel, side: faction[0], si, step, goal, level: stepLevel, end, pts, spotNears: pts.map((pt) => ({ pt, near: nearAtPoint(goal, pt) })) });
 						}
 						if (stepUniversal && universal(goal.only)) {
 							level = Math.max(level, goal.level);
@@ -408,46 +432,104 @@ function sweep({ dataDir, guidesDir, levels, guides = null, archive = null, cens
 				for (const goal of step.goals) {
 					if (!WORK.has(goal.t) || goal.map == null || goal.x == null || !fits(goal.only, faction)) continue;
 					if (goal.t === 'collect' && !goal.quest && goal.optional) continue;
-					work.push({ rel, side: faction[0], si, step, goal, level: stepLevel, near: nearOf(goal, [{ x: goal.x, y: goal.y }, ...(goal.spots || []).slice(0, 4)]) });
+					const pts = selectableSpots(goal);
+					work.push({ rel, side: faction[0], si, step, goal, level: stepLevel, pts, spotNears: pts.map((pt) => ({ pt, near: nearAtPoint(goal, pt) })) });
 				}
 			});
 		}
 	}
 	const census = prebuiltCensus || (archive
-		? readCensus(archive, { world: (map, x, y) => world(map, x, y, 'l'), targets: new Map([...new Set(work.flatMap((w) => w.near.map((m) => m.id)))].map((id) => [id, spawnsOf.get(id)])) })
+		? readCensus(archive, { world: (map, x, y) => world(map, x, y, 'l'), targets: new Map([...new Set(work.flatMap((w) => w.spotNears.flatMap((sn) => sn.near.map((m) => m.id))))].map((id) => [id, spawnsOf.get(id)])) })
 		: null);
 	// Templates around the goals the census settles otherwise than the data: cleared (no threat) or added (a threat).
 	const settled = new Map();
 	const flags = [];
-	for (const { rel, side, si, step, goal, level, end, near } of work) {
-		const threats = near.filter((m) => {
-			const n = npcs[m.id];
-			const t = threatTo(n, side, census);
-			if (census && t !== hostileTo(n, side) && !settled.has(`${m.id}:${side}`)) {
-				const met = census.met.get(m.id);
-				const died = census.died.get(m.id);
-				const why = t ? (met && met[side].hostile.size ? 'met hostile' : 'killed one') : met ? 'met friendly' : 'never met';
-				const people = t ? new Set([...(met ? met[side].hostile : []), ...(died ? died[side] : [])]).size : met ? met[side].friendly.size : census.near.get(m.id);
-				settled.set(`${m.id}:${side}`, { id: m.id, name: n.name, level: top(n), side, threat: t, why, people });
-			}
-			return t;
-		});
+	const filterThreats = (near, side) => near.filter((m) => {
+		const n = npcs[m.id];
+		const t = threatTo(n, side, census);
+		if (census && t !== hostileTo(n, side) && !settled.has(`${m.id}:${side}`)) {
+			const met = census.met.get(m.id);
+			const died = census.died.get(m.id);
+			const why = t ? (met && met[side].hostile.size ? 'met hostile' : 'killed one') : met ? 'met friendly' : 'never met';
+			const people = t ? new Set([...(met ? met[side].hostile : []), ...(died ? died[side] : [])]).size : met ? met[side].friendly.size : census.near.get(m.id);
+			settled.set(`${m.id}:${side}`, { id: m.id, name: n.name, level: top(n), side, threat: t, why, people });
+		}
+		return t;
+	});
+	for (const { rel, side, si, step, goal, level, end, pts, spotNears } of work) {
 		const grind = goal.t === 'level';
 		const what = grind ? `${goal.level}${goal.frac ? String(goal.frac).slice(1) : ''}${goal.grind ? ' grind ' + goal.grind : ''}`
 			: goal.quest ? `${goal.quest}${goal.oi ? '.' + goal.oi : ''}` : goal.npc ? `npc ${goal.npc}` : `item ${goal.item}`;
-		const found = grind ? flagGrind({ goal, start: level, end, near: threats, npcs }) : flagGoal({ goal, level, near: threats, npcs, group: !!goal.group, side });
-		for (const f of found) {
-			flags.push({ key: `${rel}|${goal.t} ${what}|${f.kind}`, guide: rel, step: si + 1, title: step.title, goal: `${goal.t} ${what}`, quest: goal.quest || null, oi: goal.oi || null, kind: f.kind, level: +level.toFixed(1), ...(grind ? { levelEnd: +end.toFixed(2) } : {}), margin: +f.margin.toFixed(2), mobs: f.mobs, at: { map: goal.map, x: goal.x, y: goal.y, f: goal.f || 'l' } });
+		const base = { guide: rel, step: si + 1, title: step.title, goal: `${goal.t} ${what}`, quest: goal.quest || null, oi: goal.oi || null, item: goal.item || null, level: +level.toFixed(1), ...(grind ? { levelEnd: +end.toFixed(2) } : {}), at: { map: goal.map, x: goal.x, y: goal.y, f: goal.f || 'l' }, spots: pts };
+		for (const { pt, near } of spotNears) {
+			const threats = filterThreats(near, side);
+			const found = grind ? flagGrind({ goal, start: level, end, near: threats, npcs }) : flagGoal({ goal, level, near: threats, npcs, group: !!goal.group, side });
+			for (const f of found) {
+				const flaggedSpots = (f.kind === 'target' || f.kind === 'mixed') ? pts : [pt];
+				flags.push({ ...base, key: `${rel}|${goal.t} ${what}|${f.kind}`, kind: f.kind, margin: +f.margin.toFixed(2), mobs: f.mobs, flaggedSpots });
+			}
 		}
 	}
-	// One flag per key: the strongest (a goal worked in two steps).
-	const byKey = new Map();
-	for (const f of flags) if (!byKey.has(f.key) || byKey.get(f.key).margin < f.margin) byKey.set(f.key, f);
 	const list = [...settled.values()].sort((a, b) => b.level - a.level || a.side.localeCompare(b.side) || a.id - b.id);
 	return {
-		flags: [...byKey.values()],
+		flags: mergeFlags(flags),
 		census: census && { sessions: census.sessions, cleared: list.filter((s) => !s.threat), added: list.filter((s) => s.threat) },
 	};
+}
+
+function dedupeSpots(spots) {
+	const out = [];
+	const seen = new Set();
+	for (const s of spots || []) {
+		if (!s || s.map == null || s.x == null || s.y == null) continue;
+		const f = s.f || 'l';
+		const k = `${s.map}:${s.x},${s.y}:${f}`;
+		if (seen.has(k)) continue;
+		seen.add(k);
+		out.push({ map: s.map, x: s.x, y: s.y, f });
+	}
+	return out;
+}
+
+function mergeMobs(kind, prevMobs, nextMobs, nextMargin, prevMargin) {
+	if (kind === 'pack') return nextMargin > prevMargin ? [...nextMobs] : [...prevMobs];
+	const byBase = new Map();
+	const add = (label) => {
+		const m = /^(.*?)(?:\s+x(\d+))?$/.exec(String(label));
+		const base = m ? m[1] : String(label);
+		const cnt = m && m[2] ? Number(m[2]) : 1;
+		const cur = byBase.get(base) || 0;
+		if (cnt > cur) byBase.set(base, cnt);
+	};
+	for (const s of prevMobs || []) add(s);
+	for (const s of nextMobs || []) add(s);
+	return [...byBase.entries()].map(([base, cnt]) => (cnt > 1 ? `${base} x${cnt}` : base));
+}
+
+// Merge flags sharing a key across multiple selectable spots or repeated steps without dropping any spot, flagged
+// spot or threat mob name (even when margins tie or a harmless primary spot appears first).
+function mergeFlags(flags) {
+	const byKey = new Map();
+	for (const f of flags) {
+		const fSpots = dedupeSpots(f.spots && f.spots.length ? f.spots : f.at ? [f.at] : []);
+		const fFlagged = dedupeSpots(f.flaggedSpots && f.flaggedSpots.length ? f.flaggedSpots : f.at ? [f.at] : []);
+		const prev = byKey.get(f.key);
+		if (!prev) {
+			byKey.set(f.key, { ...f, mobs: [...(f.mobs || [])], spots: fSpots, flaggedSpots: fFlagged });
+			continue;
+		}
+		const spots = dedupeSpots([...prev.spots, ...fSpots]);
+		const flaggedSpots = dedupeSpots([...prev.flaggedSpots, ...fFlagged]);
+		const mobs = mergeMobs(f.kind, prev.mobs, f.mobs, f.margin, prev.margin);
+		if (f.margin > prev.margin) {
+			byKey.set(f.key, { ...f, mobs, spots, flaggedSpots });
+		} else {
+			prev.mobs = mobs;
+			prev.spots = spots;
+			prev.flaggedSpots = flaggedSpots;
+		}
+	}
+	return [...byKey.values()];
 }
 
 function mobTopOf(flag) {
@@ -472,11 +554,12 @@ function overVerified(flag, rec) {
 }
 
 // Static baseline evidence guard: a row of a rechecked kind (`over`, `target`) cannot rest on placeholder
-// (`PENDING`) or zero-data (`no objective ticks`, `done by 0`) evidence unless explicitly census-cleared.
+// (`PENDING`) or zero-data (`no objective ticks`, `done by 0`) evidence unless explicitly census-cleared
+// (`met friendly` or `never met` in its evidence).
 function baselineEvidenceOk(row, recheckKinds = RECHECK_KINDS) {
 	if (!row || !recheckKinds.has(row.kind)) return true;
 	const noData = NO_DATA_EVIDENCE.test(row.evidence || '');
-	const cleared = CENSUS_CLEARED.test(`${row.reason || ''} ${row.evidence || ''}`);
+	const cleared = CENSUS_CLEARED.test(row.evidence || '');
 	return !noData || cleared;
 }
 
@@ -490,15 +573,17 @@ function mobNamesOf(mobs) {
 	return names;
 }
 
-// True when a non-pack flag's current nearby enemy set shares no name with its approved baseline row: the threat
-// changed under the same key and needs renewed review rather than inheriting an old justification.
+// True when a non-pack flag's current nearby enemy set introduces any enemy name absent from its approved baseline
+// row (or when the baseline row lacks prior enemy names altogether): changed, additional, or unrecorded threats
+// under the same key need renewed review rather than inheriting an old sign-off.
 function mobsChanged(flag, row) {
 	if (!flag || !row || flag.kind === 'pack') return false;
 	const cur = mobNamesOf(flag.mobs);
+	if (!cur.size) return false;
 	const prev = mobNamesOf(row.mobs);
-	if (!cur.size || !prev.size) return false;
-	for (const n of cur) if (prev.has(n)) return false;
-	return true;
+	if (!prev.size) return true;
+	for (const n of cur) if (!prev.has(n)) return true;
+	return false;
 }
 
 function compare(flags, baseline, recordingsByKey = null, opts = {}) {
@@ -516,8 +601,7 @@ function compare(flags, baseline, recordingsByKey = null, opts = {}) {
 		const recheck = recheckKinds.has(f.kind);
 		const badStatic = recheck && strictBaseline && !baselineEvidenceOk(row, recheckKinds);
 		const rec = recheck && recordingsByKey ? recordingsByKey.get(f.key) || null : null;
-		const unlinkedCleared = f.quest == null && CENSUS_CLEARED.test(`${row.reason || ''} ${row.evidence || ''}`) && (!rec || (rec.deathsByMob || 0) < 2);
-		const badLive = recheck && !!recordingsByKey && !unlinkedCleared && !overVerified(f, rec);
+		const badLive = recheck && !!recordingsByKey && !overVerified(f, rec);
 		if (mobDrift || badStatic || badLive) {
 			unverified.push({
 				...f,
@@ -541,6 +625,8 @@ module.exports = {
 	sweep,
 	solo,
 	compare,
+	mergeFlags,
+	dedupeSpots,
 	flagGoal,
 	flagGrind,
 	threatTo,

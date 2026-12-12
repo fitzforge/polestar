@@ -359,11 +359,20 @@ step Rethiel the Greenwarden
 
 # ---------------------------------------------------------------- The Dragonmaw Gates and Dun Modr
 
+step Crimson Whelps
+  zone Wetlands
+  loop
+  tip East from Rethiel: work the Crimson Whelps (25-26) along this northern hill loop away from the elite Dragonmaw patrols to the south and east, Carnage to the north, and Ados at the Dragonmaw Gates.
+  goto 61.30,33.87 map 1437 r 25
+  goto 61.99,33.13 map 1437 r 25
+  goto 62.80,34.07 map 1437 r 25
+  goto 62.04,34.76 map 1437 r 25
+  collect 279385 quest 98072.1 npc 1069   -- Pristine Crimson Scale
+
 step Dragonmaw Gates: kill these as you meet them
   zone Wetlands
-  tip East from Rethiel: the Crimson Whelps (25-26) nest in the hills north-east of the Angerfang Encampment, and the Highland Razormaws (27-28) hunt the highlands north of them, towards Dun Modr. The Perfect Razormaw Eggs lie in the raptors' nests.
+  tip The Highland Razormaws (27-28) hunt the highlands north of the whelps, towards Dun Modr. The Perfect Razormaw Eggs lie in the raptors' nests.
   tip Careful: Carnage, an elite raptor, prowls the hills north of the whelps, and Ados, an elite Goaz guardian, stands at the Dragonmaw Gates: give both room. The Dragonmaw east of Howin are elite too.
-  collect 279385 quest 98072.1            -- Pristine Crimson Scale
   collect 280103 quest 98245.1            -- Razormaw Incisor
   collect 280132 quest 98246.1 @69.2,32.7 -- Perfect Razormaw Egg
 

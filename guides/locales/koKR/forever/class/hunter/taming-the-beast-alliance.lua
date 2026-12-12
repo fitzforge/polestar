@@ -97,9 +97,9 @@ return {
 	["{npc:3601}: the first {item:15911}"] = "",
 
 	-- Step 12: Webwood Lurker
-	-- {area:186} Dolanaar · {spell:1265843} Web · {npc:3601} Dazalar
+	-- {area:186} Dolanaar · {npc:3601} Dazalar
 	-- plural, as words: Webwood Lurkers = {npc:1998} Webwood Lurker
-	["Webwood Lurkers (level 5-6) creep through the woods just north-east, south-west and east of {area:186}. The rod's channel only works on a living beast, standing still while it hits you; moving, attacking it or anyone else's help breaks it and costs one of the rod's few charges, and with none left the quest has to be taken again. Their {spell:1265843} roots you but does not break the channel. Each rod goes back to {npc:3601}."] = "",
+	["Webwood Lurkers (level 5-6) creep through the woods just north-east, south-west and east of {area:186}. The rod's channel only works on a living beast, standing still while it hits you; moving, attacking it or anyone else's help breaks it and costs one of the rod's few charges, and with none left the quest has to be taken again. Their Web roots you but does not break the channel. Each rod goes back to {npc:3601}."] = "",
 	-- {item:15921} Taming Rod
 	["Use the {item:15921} on a living spider"] = "",
 

@@ -155,8 +155,12 @@ step King of the Wild Plains
   accept 96105                          -- Neza Bloodsnout
 
 step The lions
-  tip The Wildplains lions roam the plains just south of Rog'mar.
-  tip Careful: Ombassa, an elite lion (level 41), prowls the same plains around 59.6,53.2: keep an eye out for him and pull the lions away from where he walks.
+  loop
+  tip The Wildplains lions roam the plains south-east of Rog'mar. Stay along this eastern loop away from Ombassa (41, elite) around 59.6,53.2, Ghostmaw along the river, and Cavalry Scout Alturin to the north-west.
+  goto 63.71,49.94 map 2548 r 25
+  goto 64.08,51.85 map 2548 r 25
+  goto 63.82,54.10 map 2548 r 25
+  goto 63.21,56.25 map 2548 r 25
   collect 266888 x6 quest 96109.1       -- Prized Lion Hide
 
 step Ombassa
@@ -510,32 +514,58 @@ step Wharfmaster Whizzbuzz
   turnin 97332                          -- Wharfmaster Whizzbuzz
 
 step The murlocs, south-west
-  tip South-west along the shore from the port: the saltwater murlocs camp on the beaches. On the way, a painted hide is stretched beside the path: it starts Terrors From the Deep for Argo Brinewhistle at the docks.
+  loop
+  tip South-west along the shore from the port: the saltwater murlocs camp along this northern stretch of the beach — stay along this loop clear of Old Rot-Chum (42, elite) patrolling south-east around 77,73. On the way, a painted hide is stretched beside the path: it starts Terrors From the Deep for Argo Brinewhistle at the docks.
   accept 95260                          -- Painted Hide: Terrors From the Deep
+  goto 75.0,62.1 map 2548 r 25
+  goto 72.8,61.2 map 2548 r 25
+  goto 71.8,62.8 map 2548 r 25
+  goto 70.55,66.60 map 2548 r 25
+  goto 73.8,75.1 map 2548 r 25
   collect 268344 x12 quest 95121.1      -- Saltwater Murloc Eye
   kill 256801 x8 quest 95118.1          -- Murloc Warrior
   kill 255898 x8 quest 95118.2          -- Murloc Oracle
+
+step The sand crawlers, south-west
+  loop
+  tip Work the sand crawlers along this stretch of the south-west beach before heading back to port — clear of Old Rot-Chum to the south and Admiral Lamora north of the docks.
+  goto 75.6,62.2 map 2548 r 25
+  goto 73.4,61.0 map 2548 r 25
+  goto 71.3,64.9 map 2548 r 25
+  goto 71.5,67.3 map 2548 r 25
+  goto 70.20,69.65 map 2548 r 25
+  collect 268345 x6 quest 95121.2       -- Sand Crawler Meat
 
 step Old Rot-Chum
   when group 95120
   collect 268341 quest 95120.1 @77.4,72.3  -- Rot-Covered Harpoon
 
 step Back through the port
-  tip Back north along the shore: hand in the murlocs and the hide on the docks on your way to the crawlers.
+  tip Back north along the shore: hand in the murlocs, the hide, and Fimbo's Taste of the Sea on the docks on your way north.
   turnin 95118                          -- Wharfmaster Whizzbuzz
   turnin 95260                          -- Argo Brinewhistle
   accept 95261                          -- It Takes Guts: the beasts' entrails come as you go; the mushrooms grow on the ridge west of the pirates
+  turnin 95121                          -- Fimbo Greasemitz
 
 step Beast Entrails as you go
   along until argo
   background
-  tip Most beasts in the Riverglades drop Beast Entrails for Argo: the shore crawlers on this coast and the boars on the ridge west of the pirates.
-  tip Careful: Old Rot-Chum (elite, 42) wanders the shore and Ghostmaw (elite, 42) the river: take your beasts away from them.
+  loop
+  tip Most beasts in the Riverglades drop Beast Entrails for Argo: work the Young Paletusks and Plains Prowlers along the ridge west of the pirates (72.4,39.9 to 73.0,41.0).
+  tip Careful: Old Rot-Chum (elite, 42) wanders the south shore and Ghostmaw (elite, 42) the river: take your beasts away from them.
+  goto 72.40,39.91 map 2548 r 25
+  goto 72.70,40.50 map 2548 r 25
+  goto 73.00,40.45 map 2548 r 25
+  goto 73.00,41.00 map 2548 r 25
   collect 268632 x15 quest 95261.1      -- Beast Entrails
 
-step The crawlers and Trapclaw
-  tip North along the beach from the docks: the crawlers drop the meat for Fimbo, and their entrails count for Argo. Trapclaw, a big crab, scuttles along the rocks east of the docks. Gul'gash, a rare elite of level 49, roams this coast from the docks up to the pirates' camp: if you see him, keep well away.
-  collect 268345 x6 quest 95121.2       -- Sand Crawler Meat
+step Trapclaw
+  loop
+  tip East of the docks among the shore rocks: Trapclaw, a big crab, scuttles along the outer rocks away from the town guards. Gul'gash, a rare elite of level 49, roams the coast from the docks north to the pirates' camp: if you see him, keep well away.
+  goto 83.72,53.18 map 2548 r 25
+  goto 85.28,50.95 map 2548 r 25
+  goto 86.32,48.69 map 2548 r 25
+  goto 84.55,48.14 map 2548 r 25
   collect 268586 quest 95254.1          -- Trapclaw's Pincer
 
 step The Eastsea pirates
@@ -548,7 +578,6 @@ step Powderfuse Port
   tip Back to the port, from the north pier west through the docks. Leave Wharfmaster Whizzbuzz's level 44-45 pirate follow-ups for when the Tanaris boat brings you back to Powderfuse Port later.
   turnin 95119                          -- Wharfmaster Whizzbuzz
   turnin 95254                          -- Fimbo Greasemitz
-  turnin 95121
   turnin 95288                          -- Friz Frazzlespark
   accept 95293                          -- Smuggler's Special: for Captain Bentcoin at the pirates' camp
 
@@ -573,8 +602,13 @@ step Rotflesh Mushrooms
 
 step Finish the Beast Entrails
   when !has 268632 x15
-  tip South-east back towards the port: the shore crawlers on the beach north of the docks are the quickest entrails. Gul'gash wanders down to this beach too.
-  collect 268632 x15 quest 95261.1 @78.7,49.8  -- Beast Entrails
+  loop
+  tip Work the Young Paletusks and Plains Prowlers on this ridge south-east of the mushroom camp to finish Beast Entrails safely away from the port bruisers and Gul'gash.
+  goto 72.40,39.91 map 2548 r 25
+  goto 72.70,40.50 map 2548 r 25
+  goto 73.00,40.45 map 2548 r 25
+  goto 73.00,41.00 map 2548 r 25
+  collect 268632 x15 quest 95261.1      -- Beast Entrails
 
 step Powderfuse Port
   label argo

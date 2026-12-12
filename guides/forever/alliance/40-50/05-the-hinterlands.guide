@@ -48,12 +48,19 @@ step Rhapsody Shindigger
   note Skip Rhapsody's Kalimdor Kocktail (it sends you back across Kalimdor).
 
 step Witherbark villages
-  tip The first two cages stand together in Zun'watha south of Rhapsody; the third is in Hiri'watha just east. Every Witherbark troll can drop a necklace.
-  tip Careful: Witch Doctor Ti'ik (49) and his Hexed Larvae (45) keep to the huts of the western village, around 25,64: take the necklaces from the trolls outside.
+  tip The first two cages stand together in Zun'watha south of Rhapsody; the third is in Hiri'watha just east.
+  tip Careful: Witch Doctor Ti'ik (49) and his Hexed Larvae (45) keep to the huts of the western village, around 25,64: stay clear of those huts.
   interact 144066 quest 2988          -- First Witherbark Cage
   interact 144067 quest 2988          -- Second Witherbark Cage
-  collect 9259 quest 2880             -- Troll Tribal Necklace
   interact 144068 quest 2988          -- Third Witherbark Cage
+
+step Witherbark villages: Troll Tribal Necklaces
+  loop
+  tip Finish five Troll Tribal Necklaces from the outer Witherbark trolls around Zun'watha along this loop (well clear of Witch Doctor Ti'ik to the south and the elite Altar of Zul to the east).
+  goto 21.75,57.54 map 1425 r 25
+  goto 22.85,55.16 map 1425 r 25
+  goto 23.69,56.62 map 1425 r 25
+  collect 9259 quest 2880             -- Troll Tribal Necklace
 
 step Aerie Peak
   tip Return to Aerie Peak to turn in the west loop and pick up The Altar of Zul.

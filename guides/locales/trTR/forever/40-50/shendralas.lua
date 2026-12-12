@@ -125,9 +125,13 @@ return {
 	-- Step 20: Unstable Mana Rifts: mana for the eastern pylon
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
 	["Unstable Mana Rifts: mana for the eastern pylon"] = "Unstable Mana Rifts: doğu pilonu için mana",
-	-- {item:255662} Mana Sieve
+	-- {area:16677} Bristleback Retreat · {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift · Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
-	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "Coalesced Mana Crystal toplamak için Unstable Mana Rift'lerden çıkan mavi kıvılcımların içinden geç. {item:255662} çantanda kalsın. Doğudaki tamir için dört tane daha topla.",
+	-- was: ["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "Coalesced Mana Crystal toplamak için Unstable Mana Rift'lerden çıkan mavi kıvılcımların içinden geç. {item:255662} çantanda kalsın. Doğudaki tamir için dört tane daha topla."
+	["Walk through the blue sparks that spawn from Unstable Mana Rifts along the road east toward {area:16677} to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "",
+	-- {item:255667} Coalesced Mana Crystal · {item:255662} Mana Sieve
+	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
+	["{item:255667}, from the Unstable Mana Rifts along the valley road with the {item:255662}"] = "",
 
 	-- Step 21: Bristleback Retreat: repair the eastern pylon
 	-- {area:16677} Bristleback Retreat
@@ -204,5 +208,6 @@ return {
 	-- ["A Prowler gave up a {quest:93568}: {npc:255385}, north of the temple, knows whose it was."] = "Bir Prowler'dan bir {quest:93568} çıktı: tapınağın kuzeyindeki {npc:255385} onun kime ait olduğunu biliyor.",
 	-- ["The Unstable Mana Rifts are the floating sparks along the road north, and with the {item:255662} in the bags they give Coalesced Mana Crystals. Each pylon takes four, and the repair uses them up."] = "Unstable Mana Rifts, kuzeye giden yol boyunca süzülen kıvılcımlardır; çantanda {item:255662} varken sana Coalesced Mana Crystal verirler. Her pilon dört tane ister ve tamir onları tüketir.",
 	-- ["The western repair used up the crystals, and the {item:271882} needs four more Coalesced Mana Crystals for the next repair."] = "Batıdaki tamir kristalleri bitirdi; bir sonraki tamir için {item:271882} dört Coalesced Mana Crystal daha ister.",
+	-- ["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "Coalesced Mana Crystal toplamak için Unstable Mana Rift'lerden çıkan mavi kıvılcımların içinden geç. {item:255662} çantanda kalsın. Doğudaki tamir için dört tane daha topla.",
 	-- ["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {area:1637} back to {area:1099}."] = "{zone:2652} tamam. {area:2657} üzerinden kuzeye dön, {area:405} bölgesinin güney kenarı boyunca batıya, {area:2408}'e git ve {area:1637}'a uç: sonraki rehber {zone:1444} rehberinin görev teslimleriyle oradan devam eder. Hearthstone'unu kullanmadan sakla ({area:1099} kampına bağlı): sonraki rehber onu {area:1637}'dan {area:1099} kampına dönmek için kullanır.",
 }

@@ -144,8 +144,8 @@ return {
 
 	-- Step 25: Dry Branches
 	["Dry Branches"] = "Dry Branches",
-	-- {area:159} Brill
-	["The Dry Branches lie on the ground around the south-west edge of {area:159}."] = "Dry Branches, {area:159}'in güneybatı kenarı çevresinde yerde duruyor.",
+	-- {area:159} Brill · {npc:36} Harvest Golem
+	["The Dry Branches lie on the ground around the west edge of {area:159} — stay along this north-west loop clear of the {npc:36} to the south."] = "",
 
 	-- Step 26: Eleanor Shackleton
 	-- {area:159} Brill · {zone:1458} Undercity
@@ -526,4 +526,7 @@ return {
 	["{npc:2132}, inside"] = "{npc:2132}, içeride",
 	-- {area:159} Brill · {zone:1421} Silverpine Forest
 	["The next guide walks south from {area:159} into {zone:1421}."] = "Sonraki rehber {area:159}'den güneye, {zone:1421}'a yürüyor.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["The Dry Branches lie on the ground around the south-west edge of {area:159}."] = "Dry Branches, {area:159}'in güneybatı kenarı çevresinde yerde duruyor.",
 }

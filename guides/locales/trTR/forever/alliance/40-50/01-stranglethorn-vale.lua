@@ -481,8 +481,9 @@ return {
 	["Head east; the Tangled Horrors along the way also drop the essays. Search the edge of the {area:74}, where the temple's ruins break the water."] = "Doğuya git; yoldaki Tangled Horrors da denemeleri düşürür. Tapınağın harabelerinin sudan yükseldiği {area:74}'in kenarını ara.",
 
 	-- Step 97: Misty Reed Strand
+	-- {item:6146} Sundried Driftwood
 	-- plural, as words: Silt Crawlers = {npc:922} Silt Crawler · Monstrous Crawlers = {npc:1088} Monstrous Crawler
-	["The Silt Crawlers (40-41) crowd the north end of the eastern shore, and the driftwood washes up along it from there.\nCareful: the big Monstrous Crawlers (43-44) further south on the shore are over you: take the legs at the north end and pick up the driftwood without pulling them."] = "Silt Crawlers (40-41) doğu kıyısının kuzey ucunda toplanır, sürüklenmiş odunlar da oradan itibaren kıyı boyunca karaya vurur.\nDikkat: kıyının daha güneyindeki büyük Monstrous Crawlers (43-44) senden yüksek: bacakları kuzey uçta topla ve odunları onları çekmeden al.",
+	["The Silt Crawlers (40-41) crowd the north end of the eastern shore, and {item:6146} washes up along the northern beach from 83.5,13.8 south to 90.9,27.4.\nCareful: the big Monstrous Crawlers (43-44) further south on the shore are over you: take the legs at the north end and pick up the driftwood along the northern beach loop."] = "",
 	-- {item:5938} Pristine Crawler Leg
 	-- plural, as words: Silt Crawlers = {npc:922} Silt Crawler
 	["{item:5938}, from the Silt Crawlers"] = "{item:5938}, Silt Crawlers'dan",
@@ -636,6 +637,7 @@ return {
 	-- ["If you didn't take {quest:2872} on the earlier stop: \"Sea Wolf\" MacKinley, on the top floor."] = "Önceki durakta {quest:2872} görevini almadıysan: \"Sea Wolf\" MacKinley, en üst katta.",
 	-- ["Seahorn's next errand goes back to Arathi: skip it."] = "Seahorn'un sonraki görevi Arathi'ye geri gidiyor: atla.",
 	-- ["The Jungle Stalkers roam the slopes west of the mine."] = "Jungle Stalkers madenin batısındaki yamaçlarda dolaşır.",
+	-- ["The Silt Crawlers (40-41) crowd the north end of the eastern shore, and the driftwood washes up along it from there.\nCareful: the big Monstrous Crawlers (43-44) further south on the shore are over you: take the legs at the north end and pick up the driftwood without pulling them."] = "Silt Crawlers (40-41) doğu kıyısının kuzey ucunda toplanır, sürüklenmiş odunlar da oradan itibaren kıyı boyunca karaya vurur.\nDikkat: kıyının daha güneyindeki büyük Monstrous Crawlers (43-44) senden yüksek: bacakları kuzey uçta topla ve odunları onları çekmeden al.",
 	-- ["You missed this on the route's earlier visit here: take it now, before the Bloodsail camp. Its gorillas live on the hills just above the camp."] = "Rotanın buraya daha önceki uğrayışında bunu kaçırdın: şimdi, Bloodsail kampından önce al. Gorilleri kampın hemen üstündeki tepelerde yaşar.",
 	-- ["{item:4611}; underwater"] = "{item:4611}; su altında",
 	-- ["{npc:2487}, top floor: {quest:669}, if you did {area:327} with a group"] = "{npc:2487}, en üst kat: {area:327}'u grupla yaptıysan {quest:669}",

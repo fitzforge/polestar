@@ -215,14 +215,14 @@ return {
 
 	-- Step 50: Murlocs of the Misty Reed
 	["Murlocs of the Misty Reed"] = "Мурлоки Тростникового берега",
-	-- plural, as words: Marsh Murlocs = {npc:747} Marsh Murloc
-	["The Marsh Murlocs live on the strand south of the post; the Inkspewers are along the shore east of it and the Flesheaters further west, around the huts on the western shore."] = "Болотные мурлоки живут на берегу к югу от лагеря; чернильщики – вдоль берега к востоку, а трупоеды – дальше к западу, у хижин на западном берегу.",
-	["Below ground"] = "Под землей",
+	-- {area:300} Misty Reed Strand
+	-- plural, as words: Marsh Murlocs = {npc:747} Marsh Murloc · Swamp Talkers = {npc:950} Swamp Talker
+	["The Marsh Murlocs, Inkspewers and Flesheaters all camp along the eastern {area:300} south-east of the post, well clear of the level-50 Swamp Talkers further west."] = "",
 
 	-- Step 52: Continued Threat
-	-- {area:1978} Misty Reed Post
-	-- plural, as words: Marsh Oracles = {npc:752} Marsh Oracle · Swamp Talkers = {npc:950} Swamp Talker
-	["The same murloc shore again: Inkspewers and Oracles along the coast by {area:1978}, Flesheaters around the western huts. Stay on the eastern strand for the Marsh Oracles to keep clear of the level-50 Swamp Talkers further west."] = "",
+	-- {area:300} Misty Reed Strand
+	-- plural, as words: Marsh Inkspewers = {npc:750} Marsh Inkspewer · Swamp Talkers = {npc:950} Swamp Talker
+	["Stay on the eastern {area:300} for the Marsh Inkspewers, Flesheaters and Oracles, well clear of the level-50 Swamp Talkers further west."] = "",
 
 	-- Step 54: Stonard
 	-- {npc:5598} Atal'ai Exile · {zone:1425} Hinterlands
@@ -580,6 +580,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back into town. The ships' captains, Seahorn's next request, are for your Stranglethorn stop at about 50."] = "Возвращайтесь в город. Капитаны кораблей, следующая просьба Морского Рога, – для визита в Тернистую долину примерно на 50-м уровне.",
+	-- ["Below ground"] = "Под землей",
 	-- ["Eastern Wastewander camps"] = "Восточные лагеря Скитальцев Пустыни",
 	-- ["Fly to the {area:1497}"] = "Летите сюда: {area:1497}",
 	-- ["Fly to {area:1637}. The Droffers brothers run their shop in the Drag."] = "Летите сюда: {area:1637}. Лавка братьев Дрофферсов – на Волоке.",
@@ -613,6 +614,7 @@ return {
 	-- ["Southern Gordunni ruins"] = "Южные руины Гордунни",
 	-- ["Southern Wastewander camps"] = "Южные лагеря Скитальцев Пустыни",
 	-- ["Sprite darters and Woodpaw alphas"] = "Летучие хамелеоны и вожаки Древолапов",
+	-- ["The Marsh Murlocs live on the strand south of the post; the Inkspewers are along the shore east of it and the Flesheaters further west, around the huts on the western shore."] = "Болотные мурлоки живут на берегу к югу от лагеря; чернильщики – вдоль берега к востоку, а трупоеды – дальше к западу, у хижин на западном берегу.",
 	-- ["The Zukk'ash hive burrows into the hills south-east of the camp; {quest:7731} waits in its deepest chamber."] = "Улей Цуккаш врыт в холмы к юго-востоку от лагеря; {quest:7731} ждет в самой дальней камере.",
 	-- ["The Zukk'ash hive burrows into the hills south-east of the camp; {quest:7731} waits in its deepest chamber.\nCareful: {quest:7731} is level 47: clear the hive around him and pull him alone at full health."] = "Улей Цуккаш врыт в холмы к юго-востоку от лагеря; {quest:7731} ждет в самой дальней камере.\nОсторожно: {quest:7731} – 47-го уровня: зачистите улей вокруг него и выманивайте его в одиночку с полным здоровьем.",
 	-- ["The bandits and thieves camp in the dunes east of {area:976}. Every Wastewander can carry a water pouch: Luglunket wants five.\nCareful: Wastewander Rogues (level 43-44) move stealthed, so they can approach unseen."] = "Бандиты и воры стоят лагерем в дюнах к востоку от места {area:976}. С любого Скитальца Пустыни может упасть бурдюк с водой: Люглункету нужно пять.\nОсторожно: разбойники Скитальцев Пустыни (43-44-й уровень) передвигаются в незаметности, так что могут подойти незамеченными.",

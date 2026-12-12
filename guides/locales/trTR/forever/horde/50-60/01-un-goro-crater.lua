@@ -30,8 +30,9 @@ return {
 	["From here on pick up every {npc:271301} (blue, green, red, yellow) and every {quest:3761} pile you pass: 20 for Hamuul, and 5 more for Pestlezugg if you carry {quest:4496}."] = "Bundan sonra yolda geçtiğin her {npc:271301} (mavi, yeşil, kırmızı, sarı) ve her {quest:3761} yığınını topla: Hamuul için 20, {quest:4496} görevin varsa Pestlezugg için 5 tane daha.",
 
 	-- Step 4: Pterrordax
-	-- {npc:9166} Pterrordax · {npc:9998} Shizzle · {npc:9997} Spraggle Frock · {npc:9167} Frenzied Pterrordax
-	["{npc:9166} (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten of them. Leave the {npc:9167} over the west for the pylon loop."] = "{npc:9166} (50-52) kraterin doğusunda, sığınağın aşağısındaki yamaçlardan güneye doğru uçar; perdeli pulları {npc:9998} için, {npc:9997}'un tabelası da onlardan on tane istiyor. Batıdaki {npc:9167} yaratıklarını pylon turuna bırak.",
+	-- {npc:9166} Pterrordax · {npc:9165} Fledgling Pterrordax · {npc:9998} Shizzle · {npc:9997} Spraggle Frock · {npc:9167} Frenzied Pterrordax
+	-- was: ["{npc:9166} (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten of them. Leave the {npc:9167} over the west for the pylon loop."] = "{npc:9166} (50-52) kraterin doğusunda, sığınağın aşağısındaki yamaçlardan güneye doğru uçar; perdeli pulları {npc:9998} için, {npc:9997}'un tabelası da onlardan on tane istiyor. Batıdaki {npc:9167} yaratıklarını pylon turuna bırak."
+	["{npc:9166} (50-52) and {npc:9165} (48-50) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten {npc:9166}. Leave the {npc:9167} over the west for the pylon loop."] = "",
 
 	-- Step 5: Power Crystals and soil
 	-- plural, as words: Power Crystals = {npc:271301} Power Crystal
@@ -151,9 +152,10 @@ return {
 	-- {npc:9623} A-Me 01 · {area:541} Marshal's Refuge
 	["Stay with {npc:9623} on the walk down to {area:541}: the plateau's gorillas and the crater's beasts go for her on the way."] = "",
 
-	-- Step 27: Un'Goro Crater: kill these as you meet them
-	-- {quest:3761} Un'Goro Soil
-	["Pick up any remaining {quest:3761} piles as you cross the eastern jungle."] = "",
+	-- Step 27: Un'Goro Crater: Un'Goro Soil
+	-- {quest:3761} Un'Goro Soil · {area:537} Fire Plume Ridge
+	-- plural, as words: Living Blazes = {npc:6521} Living Blaze
+	["Pick up any remaining {quest:3761} piles along this eastern crater loop (well clear of {area:537}'s Living Blazes and the southern ravasaurs)."] = "",
 
 	-- Step 28: Eastern Pylon
 	["Eastern Pylon"] = "Doğu pylon'u",
@@ -298,6 +300,7 @@ return {
 	-- ["{npc:7825} stands in the {object:36082}."] = "{npc:7825} {object:36082}'da duruyor.",
 	-- ["{npc:8390}, the Apothecarium: a {item:10695} comes with the quest. Keep four bag slots free and open it for Empty Vials Labeled #1 to #4, filled in {zone:1447} later"] = "{npc:8390}, Apothecarium: görevle birlikte bir {item:10695} verilir. Çantanda dört boş yuva bırak ve Empty Vial Labeled #1 - #4 şişeleri için onu aç; bunlar daha sonra {zone:1447} bölgesinde doldurulur",
 	-- ["{npc:9084} stands in {area:340} beside the Hierophant. His {quest:3906} is {npc:9026} (52, elite), at the {area:1584} portal inside {area:254}, on the way through the mountain: a fight for a group."] = "{npc:9084}, {area:340}'ta Hierophant'ın yanında duruyor. {quest:3906} görevinin hedefi, dağın içinden geçerken {area:254} içindeki {area:1584} portalının yanındaki {npc:9026} (52, elit): grupla yapılacak bir dövüş.",
+	-- ["{npc:9166} (50-52) fly over the east of the crater, from the slopes below the refuge southward; their webbed scales are for {npc:9998}, and {npc:9997}'s sign wants ten of them. Leave the {npc:9167} over the west for the pylon loop."] = "{npc:9166} (50-52) kraterin doğusunda, sığınağın aşağısındaki yamaçlardan güneye doğru uçar; perdeli pulları {npc:9998} için, {npc:9997}'un tabelası da onlardan on tane istiyor. Batıdaki {npc:9167} yaratıklarını pylon turuna bırak.",
 	-- ["{npc:9459}' next errand is in {area:1584}: leave it."] = "{npc:9459}'ın sonraki işi {area:1584} içinde: bırak.",
 	-- ["{npc:9623} then wants a {item:10561}, an {skill:202} item. Skip it unless you have one."] = "{npc:9623} sonra bir {skill:202} eşyası olan {item:10561} ister. Sende yoksa atla.",
 	-- ["{npc:9706}, by the dock: for {quest:4324} at {area:251}, later in this guide"] = "İskelenin yanında {npc:9706}: bu rehberin ilerisinde, {area:251}'teki {quest:4324} görevi için",

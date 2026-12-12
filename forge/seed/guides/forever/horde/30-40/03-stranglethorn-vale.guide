@@ -159,13 +159,25 @@ step Nesingwary's camp
 
 step Nesingwary's Expedition: kill these as you meet them
   zone Stranglethorn Vale
-  tip River Crocolisks lie along the river below the camp. Young Stranglethorn Tigers prowl west of the camp, Young Panthers east of it. Stranglethorn Raptors (33-34) hunt the clearings south-west of the camp, and the Bloodscalp trolls hold the ruins on the coast: every Bloodscalp can drop a tusk. A Pendant of Myzrael is a very rare drop from them: if one drops, read it. Careful: The troll camps have many patrolling mobs, and the raptor nest has young raptors that join the fight when you attack the adults.
+  tip River Crocolisks lie along the river below the camp. Young Stranglethorn Tigers prowl west of the camp, Young Panthers east of it. Stranglethorn Raptors (33-34) hunt the clearings south-west of the camp. Careful: the raptor nest has young raptors that join the fight when you attack the adults.
   collect 4053 quest 575
   kill 681 quest 185
   kill 683 quest 190 @39.81,11 map 1434 era
-  collect 3901 quest 581
   kill 685 quest 194
-  collect 4614 x1 optional
+
+step Bloodscalp Tusks
+  zone Stranglethorn Vale
+  loop
+  tip Work the outer eastern Bloodscalp camps along this loop (staying clear of the level 36-37 Berserkers deeper in north-west Zul'Kunda): every Bloodscalp can drop a tusk, and a Pendant of Myzrael is a rare drop — read it if it drops.
+  goto 25.56,13.21 map 1434 r 25
+  goto 26.31,11.32 map 1434 r 25
+  goto 29.82,19.1 map 1434 r 25
+  collect 3901 quest 581
+
+step Crystal in the Mountains
+  when has 4614
+  zone Stranglethorn Vale
+  tip If a Pendant of Myzrael dropped from the Bloodscalp trolls, read it to start Crystal in the Mountains.
   accept 635 optional
 
 step Nesingwary's camp
@@ -211,11 +223,20 @@ step Thoroughly Scavenged Supplies
   tip On the walk west from Nesingwary's camp, a pile of Thoroughly Scavenged Supplies lies by the path: it starts Anything of Value, whose Stolen Shipments lie in the Ruins of Zul'Kunda on the coast ahead.
   accept 97328 object 661516 @31.5,12.85 map 1434
 
-step The Savage Coast: kill these as you meet them
+step Bloodscalp Scavengers
   zone Stranglethorn Vale
-  tip West past the camp, Crystal Spine Basilisks (32-34) sit on the rocks; Bloodscalp Scavengers (33-34) camp just east of the ruins near the scavenged supplies and drop Bloodscalp Ears cleanly without pulling the higher Berserkers deeper in Zul'Kunda.
-  collect 3918 quest 605
+  tip Bloodscalp Scavengers (33-34) camp right beside the scavenged supplies and drop Bloodscalp Ears cleanly without pulling the higher Berserkers deeper in Zul'Kunda.
   collect 1519 quest 189 npc 702 @31.2,12.8 map 1434
+
+step The Savage Coast: Crystal Spine Basilisks
+  zone Stranglethorn Vale
+  loop
+  tip Continue west past the scavengers to the Savage Coast rocks for Crystal Spine Basilisks (32-34) — stay along this western strip clear of Kurzen's Compound to the east.
+  goto 23.71,16.98 map 1434 r 25
+  goto 24.52,16.84 map 1434 r 25
+  goto 25.11,17.68 map 1434 r 25
+  goto 27.09,18.55 map 1434 r 25
+  collect 3918 quest 605 npc 689
 
 step Zimmix Sputterspark
   zone Stranglethorn Vale

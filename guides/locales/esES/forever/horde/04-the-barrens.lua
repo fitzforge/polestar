@@ -25,6 +25,8 @@ return {
 	-- Step 4: Apothecary Zamah
 	-- {npc:3419} Apothecary Zamah · {area:2197} Pools of Vision · {area:1640} Spirit Rise · {npc:2995} Tal
 	["{npc:3419} stands in the {area:2197}, the caves under {area:1640}, west of {npc:2995}."] = "{npc:3419} está en {area:2197}, las cuevas bajo {area:1640}, al oeste de {npc:2995}.",
+	-- {quest:1065} Journey to Tarren Mill
+	["{quest:1065}, handed in on 30-40/01-hillsbrad-foothills"] = "",
 
 	-- Step 5: Apothecary Zamah
 	-- {npc:3419} Apothecary Zamah · {item:5638} Toxic Fogger · {object:19594} Venture Co. Copter Pad · {area:461} Windshear Crag

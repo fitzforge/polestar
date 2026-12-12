@@ -216,14 +216,14 @@ return {
 
 	-- Step 50: Murlocs of the Misty Reed
 	["Murlocs of the Misty Reed"] = "Múrlocs de Juncobruma",
-	-- plural, as words: Marsh Murlocs = {npc:747} Marsh Murloc
-	["The Marsh Murlocs live on the strand south of the post; the Inkspewers are along the shore east of it and the Flesheaters further west, around the huts on the western shore."] = "Los Múrlocs del pantano viven en la playa al sur del puesto; los Vomitatintas están en la orilla al este y los Comecarnes más al oeste, alrededor de las chozas de la orilla oeste.",
-	["Below ground"] = "Bajo tierra",
+	-- {area:300} Misty Reed Strand
+	-- plural, as words: Marsh Murlocs = {npc:747} Marsh Murloc · Swamp Talkers = {npc:950} Swamp Talker
+	["The Marsh Murlocs, Inkspewers and Flesheaters all camp along the eastern {area:300} south-east of the post, well clear of the level-50 Swamp Talkers further west."] = "",
 
 	-- Step 52: Continued Threat
-	-- {area:1978} Misty Reed Post
-	-- plural, as words: Marsh Oracles = {npc:752} Marsh Oracle · Swamp Talkers = {npc:950} Swamp Talker
-	["The same murloc shore again: Inkspewers and Oracles along the coast by {area:1978}, Flesheaters around the western huts. Stay on the eastern strand for the Marsh Oracles to keep clear of the level-50 Swamp Talkers further west."] = "",
+	-- {area:300} Misty Reed Strand
+	-- plural, as words: Marsh Inkspewers = {npc:750} Marsh Inkspewer · Swamp Talkers = {npc:950} Swamp Talker
+	["Stay on the eastern {area:300} for the Marsh Inkspewers, Flesheaters and Oracles, well clear of the level-50 Swamp Talkers further west."] = "",
 
 	-- Step 54: Stonard
 	-- {npc:5598} Atal'ai Exile · {zone:1425} Hinterlands
@@ -581,6 +581,7 @@ return {
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back into town. The ships' captains, Seahorn's next request, are for your Stranglethorn stop at about 50."] = "Vuelve al pueblo. Los capitanes de barco, el siguiente encargo de Cuernomar, son para tu parada en Tuercespina hacia el nivel 50.",
+	-- ["Below ground"] = "Bajo tierra",
 	-- ["Eastern Wastewander camps"] = "Campamentos Deambulador del este",
 	-- ["Fly to the {area:1497}"] = "Vuela a {area:1497}",
 	-- ["Fly to {area:1637}"] = "Vuela a {area:1637}",
@@ -617,6 +618,7 @@ return {
 	-- ["Southern Gordunni ruins"] = "Ruinas Gordunni del sur",
 	-- ["Southern Wastewander camps"] = "Campamentos Deambulador del sur",
 	-- ["Sprite darters and Woodpaw alphas"] = "Duendes dardo y Alfas Zarpaleña",
+	-- ["The Marsh Murlocs live on the strand south of the post; the Inkspewers are along the shore east of it and the Flesheaters further west, around the huts on the western shore."] = "Los Múrlocs del pantano viven en la playa al sur del puesto; los Vomitatintas están en la orilla al este y los Comecarnes más al oeste, alrededor de las chozas de la orilla oeste.",
 	-- ["The Zukk'ash hive burrows into the hills south-east of the camp; {quest:7731} waits in its deepest chamber."] = "La colmena Zukk'ash excava en las colinas al sureste del campamento; {quest:7731} espera en su cámara más profunda.",
 	-- ["The Zukk'ash hive burrows into the hills south-east of the camp; {quest:7731} waits in its deepest chamber.\nCareful: {quest:7731} is level 47: clear the hive around him and pull him alone at full health."] = "La colmena Zukk'ash excava en las colinas al sureste del campamento; {quest:7731} espera en su cámara más profunda.\nCuidado: {quest:7731} es de nivel 47: limpia la colmena a su alrededor y atráelo solo, con la salud al máximo.",
 	-- ["The bandits and thieves camp in the dunes east of {area:976}. Every Wastewander can carry a water pouch: Luglunket wants five.\nCareful: Wastewander Rogues (level 43-44) move stealthed, so they can approach unseen."] = "Los bandidos y ladrones acampan en las dunas al este de {area:976}. Cualquier Deambulador puede llevar una bolsa de agua: Luglunket quiere cinco.\nCuidado: los Pícaros Deambuladores (nivel 43-44) se mueven en sigilo, así que pueden acercarse sin que los veas.",

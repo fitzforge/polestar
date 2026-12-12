@@ -215,14 +215,14 @@ return {
 
 	-- Step 50: Murlocs of the Misty Reed
 	["Murlocs of the Misty Reed"] = "Misty Reed murlokları",
-	-- plural, as words: Marsh Murlocs = {npc:747} Marsh Murloc
-	["The Marsh Murlocs live on the strand south of the post; the Inkspewers are along the shore east of it and the Flesheaters further west, around the huts on the western shore."] = "Marsh Murloc'lar karakolun güneyindeki sahilde yaşar; Inkspewer'lar karakolun doğusundaki kıyı boyunca, Flesheater'lar ise daha batıda, batı kıyısındaki kulübelerin çevresinde.",
-	["Below ground"] = "Yer altında",
+	-- {area:300} Misty Reed Strand
+	-- plural, as words: Marsh Murlocs = {npc:747} Marsh Murloc · Swamp Talkers = {npc:950} Swamp Talker
+	["The Marsh Murlocs, Inkspewers and Flesheaters all camp along the eastern {area:300} south-east of the post, well clear of the level-50 Swamp Talkers further west."] = "",
 
 	-- Step 52: Continued Threat
-	-- {area:1978} Misty Reed Post
-	-- plural, as words: Marsh Oracles = {npc:752} Marsh Oracle · Swamp Talkers = {npc:950} Swamp Talker
-	["The same murloc shore again: Inkspewers and Oracles along the coast by {area:1978}, Flesheaters around the western huts. Stay on the eastern strand for the Marsh Oracles to keep clear of the level-50 Swamp Talkers further west."] = "",
+	-- {area:300} Misty Reed Strand
+	-- plural, as words: Marsh Inkspewers = {npc:750} Marsh Inkspewer · Swamp Talkers = {npc:950} Swamp Talker
+	["Stay on the eastern {area:300} for the Marsh Inkspewers, Flesheaters and Oracles, well clear of the level-50 Swamp Talkers further west."] = "",
 
 	-- Step 54: Stonard
 	-- {npc:5598} Atal'ai Exile · {zone:1425} Hinterlands
@@ -575,6 +575,7 @@ return {
 	["{zone:2652} is next, a ride north from {area:1099} into {zone:1443}: keep your {zone:1454} hand-ins (Neeru, {npc:4485}, {npc:7311}) for the flight there after it, and keep {quest:7730} and {quest:7731} for your {area:1099} hearth at the end of the Dustwallow guide."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Below ground"] = "Yer altında",
 	-- ["Carrying Tabetha's Task? {npc:7875} doesn't offer {quest:7731} while it is in your quest log: hand it in to Tabetha in {zone:1445} or abandon it first."] = "Tabetha's Task sende mi? Görev günlüğündeyken {npc:7875} {quest:7731} görevini vermez: önce onu {zone:1445} bölgesindeki Tabetha'ya teslim et ya da iptal et.",
 	-- ["Fly to the {area:1497}"] = "{area:1497}'ye uç",
 	-- ["From {area:75}'s flight master, fly to the {area:1497} (by way of {area:340}): {npc:5204}'s errands and your {area:1497} training, then the zeppelin from the towers outside the city to {zone:1454}."] = "{area:75}'ın uçuş ustasından {area:1497}'ye uç ({area:340} üzerinden): {npc:5204}'nin işleri ve {area:1497}'deki eğitimin, sonra şehrin dışındaki kulelerden {zone:1454}'a giden zeplin.",
@@ -590,6 +591,7 @@ return {
 	-- ["Riding needs level 40 and costs 100 gold; learning it gives you a mount. {npc:4752} teaches Orcs in the {object:172958}, by {npc:3362}'s kennel. Skyborne learn it from {npc:265756} at the {area:17684} in {area:16638} on Zephras Isle, with a Galestrider: the skyboat to the isle leaves the cliffs south of {area:17045}, north of {zone:1456}, about every five minutes. Your race's other mounts are 20 gold each: Collectibles, Mounts · Level 40 has a guide for each."] = "Binicilik 40. seviye ister ve 100 altına mal olur; öğrendiğinde bir binek de alırsın. Orc'lara {object:172958}'da, {npc:3362}'ın kulübesinin yanında {npc:4752} öğretir. Skyborne'lara ise Zephras Isle'daki {area:16638} içinde, {area:17684}'da {npc:265756} öğretir ve bir Galestrider verir: adaya giden gökgemisi {zone:1456}'ın kuzeyinde, {area:17045}'nun güneyindeki uçurumlardan yaklaşık beş dakikada bir kalkar. Irkının diğer binekleri tanesi 20 altın: her biri için Koleksiyon, Binekler · Seviye 40 altında bir rehber var.",
 	-- ["South along the coast, the Southsea pirates hold the cove. {npc:7883} and the stolen cargo are on the docks at its far end. Any pirate can drop a hat, the kidnappers most often.\nCareful: Two or three pirates stand with {npc:7883} (45), and many more pirates from the town join the fight once it starts: pull his guards away from him first.\nThe cove's pirates sometimes drop a {item:9276}: open it, and if it holds a {item:9250}, read it to start a quest for the Security Chief in {area:977}."] = "Kıyı boyunca güneyde Southsea korsanları koyu tutuyor. {npc:7883} ve çalınan kargo koyun en ucundaki rıhtımda. Her korsan şapka düşürebilir, en sık da adam kaçıranlar.\nDikkat: {npc:7883} (45) ile birlikte iki üç korsan duruyor ve savaş başlayınca kasabadan çok daha fazla korsan katılır: önce muhafızlarını ondan uzağa çek.\nKoyun korsanları bazen {item:9276} düşürür: aç, içinden {item:9250} çıkarsa oku; {area:977}'taki Security Chief için bir görev başlatır.",
 	-- ["Stranglethorn's errands are done: from {object:3202}'s flight master, fly on to {area:75} for the swamp's coast and {area:1978}, which fit you now."] = "Stranglethorn'daki işler bitti: artık sana uygun olan bataklık kıyısı ve {area:1978} için {object:3202}'un uçuş ustasından {area:75}'a uç.",
+	-- ["The Marsh Murlocs live on the strand south of the post; the Inkspewers are along the shore east of it and the Flesheaters further west, around the huts on the western shore."] = "Marsh Murloc'lar karakolun güneyindeki sahilde yaşar; Inkspewer'lar karakolun doğusundaki kıyı boyunca, Flesheater'lar ise daha batıda, batı kıyısındaki kulübelerin çevresinde.",
 	-- ["The Zukk'ash hive burrows into the hills south-east of the camp; {quest:7731} waits in its deepest chamber.\nCareful: {quest:7731} is level 47: clear the hive around him and pull him alone at full health."] = "Zukk'ash kovanı kampın güneydoğusundaki tepelerin içine uzanır; {quest:7731} en derin odasında bekliyor.\nDikkat: {quest:7731} 47. seviye: çevresindeki kovanı temizle ve onu tam canla, tek başına çek.",
 	-- ["The flight lands at {object:3202}. Stranglethorn's harder errands, carried from your first visit, fit you now: the Skullsplitter chief, Zanzil's camps, {area:35}'s pirates, the naga coast and {npc:1514}, before the {zone:1435} and the {zone:1458}. The {object:2076} beside Nimboya has the Skullsplitter chief's quest."] = "Uçuş {object:3202}'da iner. İlk ziyaretinden kalan, Stranglethorn'un daha zor işleri artık sana uygun: Skullsplitter şefi, Zanzil'in kampları, {area:35}'in korsanları, naga kıyısı ve {npc:1514}; hepsi {zone:1435} ve {zone:1458}'den önce. Nimboya'nın yanındaki {object:2076}, Skullsplitter şefinin görevini veriyor.",
 	-- ["The flight lands at {object:3202}: {npc:2519} and {npc:2465}, then back to the flight master."] = "Uçuş {object:3202}'da iner: {npc:2519} ve {npc:2465}, sonra uçuş ustasına geri dön.",

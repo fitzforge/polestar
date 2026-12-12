@@ -321,6 +321,25 @@ step Eastern Pylon
   tip The pylon stands on the eastern cliffs above the eastern jungle.
   interact 164957 quest 4287.1
 
+step Eastern Crater: Un'Goro Soil
+  loop
+  zone Un'Goro Crater
+  tip Gather Un'Goro Soil from the dirt piles along the eastern crater right beside the pylon, staying clear of the stegodons in the south-west and the fire elementals on Fire Plume Ridge.
+  goto 58.9,48.4 r 15
+  goto 64.1,41.0 r 15
+  goto 71.9,32.4 r 15
+  collect 11018 quest 4496.2          -- Un'Goro Soil
+
+step Un'Goro Soil
+  when onquest 3764
+  loop
+  zone Un'Goro Crater
+  tip Gather twenty Un'Goro Soil from the dirt piles and creatures along the eastern crater (staying clear of the level-60 Venomhide Ravasaurs in the south-east and the stegodons in the south-west) for Jenal in Darnassus.
+  goto 58.9,48.4 r 15
+  goto 64.1,41.0 r 15
+  goto 71.9,32.4 r 15
+  collect 11018 quest 3764.1          -- Un'Goro Soil, 20 for Jenal in Darnassus
+
 step Lakkari Tar Pits: kill these as you meet them
   zone Un'Goro Crater
   tip Ride north-west to the Lakkari Tar Pits for Super Sticky Tar from the Tar Beasts and Tar Lords (now at 52+).
@@ -334,21 +353,6 @@ step The Slithering Scar: Gorishi Scent Gland
   goto 54.75,82.4 r 15
   goto 54.15,84.62 r 15
   collect 11837 quest 4496.1          -- Gorishi Scent Gland
-
-step Eastern Crater: Un'Goro Soil
-  loop
-  zone Un'Goro Crater
-  tip Gather Un'Goro Soil from the dirt piles along the eastern crater, clear of the stegodons in the south-west and the fire elementals on Fire Plume Ridge.
-  goto 58.9,48.4 r 15
-  goto 64.1,41.0 r 15
-  goto 71.9,32.4 r 15
-  collect 11018 quest 4496.2          -- Un'Goro Soil
-
-step Un'Goro Soil
-  when onquest 3764
-  zone Un'Goro Crater
-  tip Gather twenty Un'Goro Soil from dirt piles and creatures around the crater for Jenal in Darnassus (handed in on the next guide).
-  collect 11018 quest 3764.1          -- Un'Goro Soil, 20 for Jenal in Darnassus
 
 step The Gorishi hive
   tip West along the south of the crater: the Gorishi hive fills it. Use the Scraping Vial on a hatchery, a chamber with hanging larvae.
@@ -510,6 +514,14 @@ step Arathandris Silversky
   when has 11515 x6
   tip Arathandris takes the six Corrupted Soul Shards from Shadow Hold on the spot.
   turnin 5882 direct
+
+step Jadefire Glen: satyrs
+  when onquest 4421
+  zone Felwood
+  tip On your way south out of Felwood toward Ashenvale, clear the Jadefire Felsworn, Shadowstalkers and Rogues (50-52) in Jadefire Glen just west of the road, leaving Xavathras (54) at the Ruins of Constellas for your return Felwood pass at 53+.
+  kill 7109 quest 4421.1              -- Jadefire Felsworn
+  kill 7110 quest 4421.2              -- Jadefire Shadowstalker
+  kill 7106 quest 4421.3              -- Jadefire Rogue
 
 # ---------------------------------------------------------------- Unified Azshara (51-55)
 
@@ -852,10 +864,17 @@ step Saria Fairmoon: Your Final Reward
   turnin 89053                        -- Saria's Knapsack
   accept 89470                        -- Saria's Knapsack: Ill Tidings
 
+step Talrendis Point: Eldarath and Ill Tidings
+  when onquest 88809,89470
+  zone Azshara
+  tip Ride west to Talrendis Point to turn in Preserving Eldarath and Ill Tidings to Commander Truesong so you tackle Ravencrest Monument cleanly at 53+.
+  turnin 88809                        -- Commander Truesong
+  turnin 89470                        -- Commander Truesong
+
 step Ravencrest Monument: Reclaiming Ravencrest
   when onquest 88812
   zone Azshara
-  tip Ride back south-east to Ravencrest Monument (now at 53+) to slay five Spitelash Battlemasters (53-54) and five Enchantresses (54-55) and nullify the three Naga Power Stones with Commander Truesong's ward.
+  tip Ride south-east to Ravencrest Monument (now at 53+) to slay five Spitelash Battlemasters (53-54) and five Enchantresses (54-55) and nullify the three Naga Power Stones with Commander Truesong's ward.
   kill 7885 quest 88812.1             -- Spitelash Battlemaster
   kill 7886 quest 88812.2             -- Spitelash Enchantress
 
@@ -909,20 +928,10 @@ step Ogtinc: Ichor hand-in
   zone Azshara
   turnin 8256 only Priest -- Ogtinc
 
-step Talrendis Point: Eldarath and Ravencrest
-  when complete 88809
-  zone Azshara
-  turnin 88809                        -- Commander Truesong
-
 step Talrendis Point: Reclaiming Ravencrest hand-in
   when complete 88812
   zone Azshara
   turnin 88812                        -- Commander Truesong
-
-step Talrendis Point: Ill Tidings
-  when onquest 89470
-  zone Azshara
-  turnin 89470                        -- Commander Truesong
 
 step Commander Truesong: The Head of the Serpent
   when turnedin 88809
@@ -951,12 +960,9 @@ step Into Felwood
   tip Ride west from Talrendis Point across Ashenvale and north up the road into Felwood to Jadefire Glen.
   goto 51.2,82.1 "The Emerald Sanctuary"
 
-step Jadefire Glen and Ruins of Constellas
+step Ruins of Constellas: Xavathras
   zone Felwood
-  tip The Jadefire satyrs hold the glen west of the road, with Xavathras (54) at the back of the Ruins of Constellas around 32.2,67.1. Clear the stealthed Shadowstalkers around him first, then pull Xavathras alone at full health.
-  kill 7109 quest 4421.1              -- Jadefire Felsworn
-  kill 7110 quest 4421.2              -- Jadefire Shadowstalker
-  kill 7106 quest 4421.3              -- Jadefire Rogue
+  tip Ride north to the back of the Ruins of Constellas around 32.2,67.1 for Xavathras (54), finishing The Corruption of the Jadefire. Clear the stealthed Shadowstalkers around him first, then pull Xavathras alone at full health.
   kill 9454 quest 4421.4              -- Xavathras
 
 step The Emerald Sanctuary

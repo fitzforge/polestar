@@ -217,31 +217,38 @@ return {
 	-- {quest:98283} Carnage · {npc:271334} Maddened Rotclaw · {zone:1437} Wetlands · {zone:1424} Hillsbrad Foothills
 	["{quest:98283}, an elite raptor called out with a {npc:271334}'s flesh, on the {zone:1437} loop of the {zone:1424} guide"] = "{quest:98283}, un raptor élite appelé avec la chair d'un {npc:271334}, sur la boucle {zone:1437} du guide {zone:1424}",
 
-	-- Step 40: Dragonmaw Gates: kill these as you meet them
+	-- Step 40: Crimson Whelps
+	-- plural, as words: Crimson Whelps = {npc:1069} Crimson Whelp
+	["Crimson Whelps"] = "",
+	-- {npc:1244} Rethiel the Greenwarden · {quest:98283} Carnage · {area:1038} Dragonmaw Gates
+	-- plural, as words: Crimson Whelps = {npc:1069} Crimson Whelp
+	["East from {npc:1244}: work the Crimson Whelps (25-26) along this northern hill loop away from the elite Dragonmaw patrols to the south and east, {quest:98283} to the north, and Ados at the {area:1038}."] = "",
+
+	-- Step 41: Dragonmaw Gates: kill these as you meet them
 	-- {area:1038} Dragonmaw Gates
 	["{area:1038}: kill these as you meet them"] = "{area:1038} : tuez-les au passage",
-	-- {npc:1244} Rethiel the Greenwarden · {area:1036} Angerfang Encampment · {area:205} Dun Modr · {quest:98283} Carnage · {npc:270892} Goaz Warder · {area:1038} Dragonmaw Gates · {npc:270637} Howin Kindfeather
-	-- plural, as words: Crimson Whelps = {npc:1069} Crimson Whelp · Highland Razormaws = {npc:1018} Highland Razormaw · Perfect Razormaw Eggs = {item:280132} Perfect Razormaw Egg
-	["East from {npc:1244}: the Crimson Whelps (25-26) nest in the hills north-east of the {area:1036}, and the Highland Razormaws (27-28) hunt the highlands north of them, towards {area:205}. The Perfect Razormaw Eggs lie in the raptors' nests.\nCareful: {quest:98283}, an elite raptor, prowls the hills north of the whelps, and Ados, an elite {npc:270892} guardian, stands at the {area:1038}: give both room. The Dragonmaw east of {npc:270637} are elite too."] = "",
+	-- {area:205} Dun Modr · {quest:98283} Carnage · {npc:270892} Goaz Warder · {area:1038} Dragonmaw Gates · {npc:270637} Howin Kindfeather
+	-- plural, as words: Highland Razormaws = {npc:1018} Highland Razormaw · Perfect Razormaw Eggs = {item:280132} Perfect Razormaw Egg
+	["The Highland Razormaws (27-28) hunt the highlands north of the whelps, towards {area:205}. The Perfect Razormaw Eggs lie in the raptors' nests.\nCareful: {quest:98283}, an elite raptor, prowls the hills north of the whelps, and Ados, an elite {npc:270892} guardian, stands at the {area:1038}: give both room. The Dragonmaw east of {npc:270637} are elite too."] = "",
 
-	-- Step 41: The Algaz Gauntlet
+	-- Step 42: The Algaz Gauntlet
 	-- {area:205} Dun Modr · {area:836} Dun Algaz · {npc:2086} Valstag Ironjaw
 	-- plural, as words: Dragonmaw Scouts = {npc:2103} Dragonmaw Scout
 	["Before heading north to {area:205}, swing south-west to the {area:836} pass for Dragonmaw Scouts and Grunts (19-21), then hand in to {npc:2086} along the road."] = "",
 	-- {area:836} Dun Algaz
 	["Traverse {area:836}"] = "",
 
-	-- Step 42: Longbraid the Grim
+	-- Step 43: Longbraid the Grim
 	-- {area:205} Dun Modr · {npc:1071} Longbraid the Grim · {npc:1075} Rhag Garmason · {object:147516} Dark Iron
 	["North-west to the road and north along it to {area:205}. {npc:1071} and {npc:1075} stand together in the dwarves' camp on the east side of the road; the {object:147516} ruins west of it are full of elites: keep to the road.\nCareful: Modr (32, elite) walks the {object:147516} ruins about 55 yards west of {npc:1075}; players have met it from the camp and the road: stay on the camp's east side."] = "",
 
-	-- Step 43: Dun Modr
+	-- Step 44: Dun Modr
 	-- {npc:1075} Rhag Garmason · {npc:1073} Ashlan Stonesmirk · {npc:1071} Longbraid the Grim · {area:205} Dun Modr · {object:147516} Dark Iron
 	["{npc:1075} and {npc:1073} stand beside {npc:1071} in the dwarves' camp at {area:205}, east of the road; keep out of the {object:147516} ruins west of it, where Modr (32, elite) walks."] = "",
 	-- {npc:1073} Ashlan Stonesmirk · {npc:1093} Chief Engineer Hinderweir VII · {zone:1432} Loch Modan
 	["{npc:1073}, from {npc:1093} in {zone:1432}"] = "",
 
-	-- Step 44: Ebenezer Rustlocke
+	-- Step 45: Ebenezer Rustlocke
 	["Ebenezer Rustlocke"] = "Ebenezer Rustlocke",
 	-- {area:205} Dun Modr · {area:880} Thandol Span · {npc:1075} Rhag Garmason
 	-- plural, as words: Dark Iron Saboteurs = {npc:1052} Dark Iron Saboteur
@@ -250,24 +257,24 @@ return {
 	["{object:2652}, inside"] = "{object:2652}, à l'intérieur",
 	["the same corpse"] = "le même cadavre",
 
-	-- Step 45: Rhag Garmason
+	-- Step 46: Rhag Garmason
 	-- {area:205} Dun Modr · {npc:1075} Rhag Garmason · {object:147516} Dark Iron
 	["Back down the road to {area:205}: {npc:1075} wants the {object:147516} explosives under the far end of the span destroyed. Keep to the camp's east side, away from Modr (32, elite) in the ruins."] = "",
 
-	-- Step 46: The Cache of Explosives
+	-- Step 47: The Cache of Explosives
 	-- {object:2704} Cache of Explosives
 	["The {object:2704}"] = "{object:2704}",
 	-- {area:880} Thandol Span
 	-- plural, as words: Dark Irons = {object:147516} Dark Iron · Dark Iron Shadowcasters = {npc:2577} Dark Iron Shadowcaster
 	["Over the {area:880}: the Dark Irons' cache of explosives sits by its Arathi end.\nCareful: Dark Iron Shadowcasters (31-32) and Bombardiers (30-31), who fight from range, and a Supplier (31-32) stand within 15-25 yards of the cache: pull them one at a time to the bridge before you touch it."] = "",
 
-	-- Step 47: Waterlogged Envelope
+	-- Step 48: Waterlogged Envelope
 	-- {area:880} Thandol Span · {item:4433} Waterlogged Envelope · {npc:2695} Sara Balloo · {zone:1455} Ironforge
 	-- plural, as words: Dark Iron Saboteurs = {npc:1052} Dark Iron Saboteur
 	["Drop off the {area:880} into the river under its Arathi end for the {item:4433} lying on the bottom ({npc:2695} in {zone:1455} takes it at the end of this guide). Careful: Dark Iron Saboteurs (28-29, elite) guard the bridge piers above — stay in the water and swim away from them."] = "",
 	["Underwater"] = "Sous l'eau",
 
-	-- Step 48: Rhag Garmason again
+	-- Step 49: Rhag Garmason again
 	-- {npc:1075} Rhag Garmason
 	["{npc:1075} again"] = "Encore {npc:1075}",
 	-- {area:205} Dun Modr
@@ -275,15 +282,15 @@ return {
 	-- {npc:2700} Captain Nials · {area:320} Refuge Pointe · {zone:1417} Arathi Highlands
 	["For {npc:2700} at {area:320}, on your {zone:1417} visit (30-40)"] = "",
 
-	-- Step 49: Howin Kindfeather
+	-- Step 50: Howin Kindfeather
 	-- {area:1025} Green Belt · {npc:270637} Howin Kindfeather · {npc:1244} Rethiel the Greenwarden
 	["South along the road to the {area:1025}: {npc:270637} camps among the Fenrunners, just west of {npc:1244}."] = "",
 
-	-- Step 50: Rethiel the Greenwarden
+	-- Step 51: Rethiel the Greenwarden
 	-- {area:17732} Excavation Site: Wetlands · {npc:1244} Rethiel the Greenwarden · {npc:260808} Highland Horror
 	["For your {area:17732} run, on the way back west: {npc:1244} wants the root core of a {npc:260808} inside."] = "Pour votre expédition dans {area:17732}, sur le chemin du retour vers l'ouest : {npc:1244} veut le cœur de racine d'une {npc:260808} de l'intérieur.",
 
-	-- Step 51: Excavation Site: Wetlands
+	-- Step 52: Excavation Site: Wetlands
 	-- {area:17732} Excavation Site: Wetlands · {npc:260808} Highland Horror · {npc:1244} Rethiel the Greenwarden · {npc:260326} Relic Guardian · {item:270865} Titan Relic · {npc:1077} Prospector Whelgar
 	["{area:17732} is a dungeon for a group of five at about level 28 to 31. Its entrance lies just south of the road west, east of Whelgar's dig.\nInside: the Thicket raptors and Shadetooth drop the hides for Halloran, a {npc:260808} the root core for {npc:1244}. Saltspine, Shadetooth and the {npc:260326} are the bosses; the {npc:260326} drops a {item:270865}, which starts a quest for {npc:1077}."] = "{area:17732} est un donjon pour un groupe de cinq, vers les niveaux 28 à 31. Son entrée se trouve juste au sud de la route vers l'ouest, à l'est des fouilles de Whelgar.\nÀ l'intérieur : les raptors du fourré et Shadetooth lâchent les peaux pour Halloran, une {npc:260808} le cœur de racine pour {npc:1244}. Saltspine, Shadetooth et le {npc:260326} sont les boss ; le {npc:260326} lâche un {item:270865}, qui lance une quête pour {npc:1077}.",
 	-- {quest:98815} Highland Hides
@@ -291,7 +298,7 @@ return {
 	-- {quest:95646} Horrors in the Highland
 	["{quest:95646}: the root core, inside"] = "{quest:95646} : le cœur de racine, à l'intérieur",
 
-	-- Step 52: Prospector Whelgar
+	-- Step 53: Prospector Whelgar
 	-- {item:270865} Titan Relic · {area:17732} Excavation Site: Wetlands · {npc:1077} Prospector Whelgar
 	["The {item:270865} from your {area:17732} run: {npc:1077} is below ground in his dig, west of the entrance on the way back west."] = "Le {item:270865} de votre expédition dans {area:17732} : {npc:1077} est sous terre dans ses fouilles, à l'ouest de l'entrée, sur le chemin du retour vers l'ouest.",
 	-- {npc:1077} Prospector Whelgar
@@ -299,11 +306,11 @@ return {
 	-- {npc:1077} Prospector Whelgar · {npc:5387} High Explorer Magellas · {zone:1455} Ironforge
 	["{npc:1077}: for {npc:5387} in {zone:1455}, at the end of this guide"] = "{npc:1077} : pour {npc:5387} à {zone:1455}, à la fin de ce guide",
 
-	-- Step 53: Prospector Whelgar
+	-- Step 54: Prospector Whelgar
 	-- {item:287959} Titan Relic · {npc:1077} Prospector Whelgar · {quest:98824} Prehistoric Prism
 	["The {item:287959} is already with {npc:1077}: take {quest:98824} from him, below ground in his dig."] = "{item:287959} est déjà chez {npc:1077} : prenez {quest:98824} auprès de lui, sous terre dans son chantier de fouilles.",
 
-	-- Step 54: Captain Stoutfist
+	-- Step 55: Captain Stoutfist
 	-- {area:150} Menethil Harbor · {area:2104} Deepwater Tavern · {npc:2104} Captain Stoutfist · {area:2103} Menethil Keep · {npc:2094} James Halloran
 	-- was: ["Hearth back to {area:150} if you bound at the {area:2104}, or walk west along the road: {npc:2104} stands on the top floor of {area:2103}, {npc:2094} by the docks on the way to the boat."] = "Utilisez votre pierre de foyer pour revenir à {area:150} si vous l'avez liée à {area:2104}, ou marchez vers l'ouest par la route : {npc:2104} se tient au dernier étage de {area:2103}, {npc:2094} près des quais, sur le chemin du bateau."
 	["Hearth back to {area:150} if you bound at the {area:2104}, or walk west along the road: {npc:2104} stands on the top floor of {area:2103}, {npc:2094} by the docks."] = "",
@@ -311,20 +318,20 @@ return {
 	-- {zone:1437} Wetlands · {zone:1424} Hillsbrad Foothills
 	["For the Dragonmaw catapult, on the {zone:1437} loop of the {zone:1424} guide"] = "",
 
-	-- Step 55: Captain Halyndor
+	-- Step 56: Captain Halyndor
 	-- {npc:1160} Captain Halyndor · {npc:270589} Nightveiled Rotheap · {zone:1437} Wetlands
 	-- plural, as words: Cursed Marines = {npc:1158} Cursed Marine
 	["From level 29: north along the coast from Menethil to the wreck of the Intrepid. {npc:1160} (30) is aboard, and the locked strongbox sits in the wreck.\nCareful: Cursed Marines (27-28) crowd the deck around him: clear them first. {npc:270589}, a level 31-32 elite, roams the {zone:1437}: give it a wide berth."] = "",
 	-- {item:2629} Intrepid Strongbox Key · {npc:1160} Captain Halyndor
 	["{item:2629}, from {npc:1160}"] = "{item:2629}, du {npc:1160}",
 
-	-- Step 56: Glorin Steelbrow
+	-- Step 57: Glorin Steelbrow
 	-- {npc:1217} Glorin Steelbrow · {area:2104} Deepwater Tavern
 	["Back south to Menethil: {npc:1217} stands in the {area:2104}."] = "Retour au sud jusqu'à Menethil : {npc:1217} se trouve dans la {area:2104}.",
 	-- {npc:1284} Archbishop Benedictus · {zone:1453} Stormwind
 	["For {npc:1284} in {zone:1453}, at the end of this guide"] = "Pour {npc:1284} à {zone:1453}, à la fin de ce guide",
 
-	-- Step 57: Level 28
+	-- Step 58: Level 28
 	["Level 28"] = "Niveau 28",
 	-- {zone:1437} Wetlands · {zone:1440} Ashenvale
 	-- plural, as words: Bluegill Raiders = {npc:1418} Bluegill Raider
@@ -332,28 +339,28 @@ return {
 	-- {npc:1418} Bluegill Raider
 	["grind on {npc:1418}"] = "tuez des {npc:1418} en boucle",
 
-	-- Step 58: James Halloran
+	-- Step 59: James Halloran
 	-- {npc:2094} James Halloran
 	["Your Excavation Site hides: {npc:2094}, by the docks."] = "Vos peaux du site de fouilles : {npc:2094}, près des quais.",
 
-	-- Step 59: Boat to Auberdine
+	-- Step 60: Boat to Auberdine
 	-- {area:442} Auberdine
 	["The boat to {area:442} leaves from the far end of Menethil's western pier."] = "Le bateau pour {area:442} part du bout de la jetée ouest de Menethil.",
 
-	-- Step 60: Thundris Windweaver
+	-- Step 61: Thundris Windweaver
 	-- {npc:3649} Thundris Windweaver · {area:442} Auberdine
 	["{npc:3649} stands at the north end of {area:442}, up the road from the dock."] = "{npc:3649} se tient à l'extrémité nord d'{area:442}, en remontant la route depuis le quai.",
 	-- {item:279915} Nord'el · {npc:270844} Sylessa Duskwhisper · {area:150} Menethil Harbor
 	["{item:279915}, from {npc:270844} in {area:150}"] = "{item:279915}, de {npc:270844} à {area:150}",
 
-	-- Step 61: Thundris Windweaver
+	-- Step 62: Thundris Windweaver
 	-- {npc:3649} Thundris Windweaver · {area:442} Auberdine
 	["{npc:3649} stands at the north end of {area:442}."] = "{npc:3649} se tient à l'extrémité nord d'{area:442}.",
 	-- {zone:1439} Darkshore · {area:442} Auberdine
 	-- was: ["Alexston's reply, if you still carry it (the route hands it in on 03-darkshore-return's first {area:442} stop)"] = "La réponse d'Alexston, si vous l'avez encore (l'itinéraire la rend au premier arrêt à {area:442} de 03-darkshore-return)"
 	["Alexston's reply, if you still carry it (the route hands it in on the {zone:1439} return's first {area:442} stop)"] = "",
 
-	-- Step 62: Auberdine
+	-- Step 63: Auberdine
 	-- {npc:3693} Terenthis · {quest:990} Trek to Ashenvale · {npc:3694} Sentinel Selarin
 	["{npc:3693} stands by the flight master. No {quest:990} yet? Give it a minute after the hand-in: {npc:3694} comes to {npc:3693}'s side shortly after Volcor's escort is handed in. Changing layer can also find her."] = "{npc:3693} se tient près du maître de vol. Pas encore de {quest:990} ? Attendez une minute après avoir rendu la quête : {npc:3694} rejoint {npc:3693} peu après que l'escorte de Volcor a été rendue. Changer de couche peut aussi la faire apparaître.",
 	-- {npc:3693} Terenthis · {zone:1439} Darkshore
@@ -361,15 +368,15 @@ return {
 	-- {npc:3694} Sentinel Selarin · {quest:990} Trek to Ashenvale · {npc:3691} Raene Wolfrunner · {area:415} Astranaar
 	["{npc:3694}, once she comes: {quest:990}, for {npc:3691} in {area:415}"] = "{npc:3694}, une fois arrivée : {quest:990}, pour {npc:3691} à {area:415}",
 
-	-- Step 63: Gershala Nightwhisper
+	-- Step 64: Gershala Nightwhisper
 	-- {area:2797} Blackfathom Deeps · {npc:8997} Gershala Nightwhisper · {npc:3693} Terenthis
 	["Your {area:2797} brain stems: {npc:8997} stands a short walk west of {npc:3693}."] = "Vos troncs cérébraux de {area:2797} : {npc:8997} se tient à quelques pas à l'ouest de {npc:3693}.",
 
-	-- Step 64: Fly to Astranaar
+	-- Step 65: Fly to Astranaar
 	-- {area:415} Astranaar
 	["Fly to {area:415}"] = "Prendre un vol pour {area:415}",
 
-	-- Step 65: Shindrell Swiftfire
+	-- Step 66: Shindrell Swiftfire
 	-- {npc:3845} Shindrell Swiftfire · {npc:3970} Llana · {area:415} Astranaar
 	["{npc:3845} and {npc:3970} stand by {area:415}'s flight master."] = "{npc:3845} et {npc:3970} se tiennent près du maître de vol d'{area:415}.",
 	-- {quest:4581} Kayneth Stillwind · {area:2358} Forest Song
@@ -377,113 +384,113 @@ return {
 	-- {npc:3970} Llana · {quest:95737} Seeking Caitlin · {npc:1480} Caitlin Grassman · {area:150} Menethil Harbor
 	["{npc:3970}: {quest:95737}, for {npc:1480} in {area:150}"] = "{npc:3970} : {quest:95737}, pour {npc:1480} à {area:150}",
 
-	-- Step 66: Astranaar
+	-- Step 67: Astranaar
 	-- {npc:3894} Pelturas Whitemoon
 	["{npc:3894}, inside"] = "{npc:3894}, à l'intérieur",
 
-	-- Step 67: Raene Wolfrunner
+	-- Step 68: Raene Wolfrunner
 	-- {npc:3691} Raene Wolfrunner
 	["{npc:3691} stands in the inn, beside the innkeeper."] = "{npc:3691} se tient dans l'auberge, à côté de l'aubergiste.",
 	-- {npc:3691} Raene Wolfrunner · {quest:990} Trek to Ashenvale · {zone:1439} Darkshore
 	["{npc:3691}: {quest:990}, if you still carry it from {zone:1439}"] = "{npc:3691} : {quest:990}, si vous l'avez encore depuis {zone:1439}",
 
-	-- Step 68: Raene Wolfrunner
+	-- Step 69: Raene Wolfrunner
 	-- {npc:3691} Raene Wolfrunner
 	["{npc:3691}, at the inn, if you missed her first visit"] = "",
 
-	-- Step 69: Teronis' Corpse
+	-- Step 70: Teronis' Corpse
 	-- {area:415} Astranaar · {area:441} Lake Falathim
 	["Go west from {area:415} to {area:441}. Teronis lies on the shore among the Saltspittle murlocs."] = "",
 
-	-- Step 70: Glowing Gem
+	-- Step 71: Glowing Gem
 	-- {area:441} Lake Falathim · {item:5463} Glowing Gem
 	["The Saltspittle murlocs around Teronis at {area:441} drop the {item:5463}."] = "",
 
-	-- Step 71: Melyria and Illiyana
+	-- Step 72: Melyria and Illiyana
 	-- {npc:3901} Illiyana
 	["Melyria and {npc:3901}"] = "Melyria et {npc:3901}",
 	-- {area:415} Astranaar
 	["The two stand together at the western end of the road, south-west of {area:415}."] = "Les deux se tiennent ensemble à l'extrémité ouest de la route, au sud-ouest d'{area:415}.",
 
-	-- Step 72: Therysil
+	-- Step 73: Therysil
 	-- {npc:3585} Therysil · {area:416} Shrine of Aessina · {npc:3901} Illiyana
 	["{npc:3585} stands at the {area:416}, a short walk from Melyria and {npc:3901}."] = "{npc:3585} se tient au {area:416}, à quelques pas de Melyria et d'{npc:3901}.",
 	-- {npc:3585} Therysil · {quest:945} Therylune's Escape · {zone:1439} Darkshore
 	["{npc:3585}: {quest:945}, if you still carry it from {zone:1439}"] = "{npc:3585} : {quest:945}, si vous l'avez encore depuis {zone:1439}",
 
-	-- Step 73: Raene Wolfrunner
+	-- Step 74: Raene Wolfrunner
 	-- {npc:3691} Raene Wolfrunner · {area:415} Astranaar
 	["{npc:3691}, at the {area:415} inn"] = "",
 
-	-- Step 74: Raene Wolfrunner's delivery
+	-- Step 75: Raene Wolfrunner's delivery
 	-- {npc:3691} Raene Wolfrunner
 	["{npc:3691}'s delivery"] = "",
 	-- {npc:3916} Shael'dryn
 	["Take her message to {npc:3916} on the way east"] = "",
 
-	-- Step 75: Raene Wolfrunner's message
+	-- Step 76: Raene Wolfrunner's message
 	-- {npc:3691} Raene Wolfrunner
 	["{npc:3691}'s message"] = "",
 	-- {area:419} Howling Vale · {npc:3916} Shael'dryn
 	["Follow the road east to the {area:419}. {npc:3916} stands by the moonwell."] = "",
 
-	-- Step 76: Shael'dryn
+	-- Step 77: Shael'dryn
 	-- {area:419} Howling Vale · {npc:3916} Shael'dryn
 	["Follow the road east to the {area:419}; {npc:3916} stands by the moonwell."] = "Suivez la route vers l'est jusqu'au Val hurlant ({area:419}) ; {npc:3916} se tient près du puits de lune.",
 
-	-- Step 77: Dartol's Rod
+	-- Step 78: Dartol's Rod
 	["Dartol's Rod"] = "Bâtonnet de transformation de Dartol",
 	-- {item:5475} Wooden Key
 	-- plural, as words: Withered Ancients = {npc:3919} Withered Ancient
 	["The Crazed and Withered Ancients north of the moonwell carry the {item:5475}; the worn chest it opens stands among them."] = "Les Anciens fous et les Anciens flétris au nord du puits de lune portent la {item:5475} ; le vieux coffre qu'elle ouvre se trouve parmi eux.",
 
-	-- Step 79: Anilia
+	-- Step 80: Anilia
 	-- {area:429} Xavian · {npc:3920} Anilia
 	["Follow the road east to the satyr camps of {area:429}; {npc:3920} hides at their edge."] = "Suivez la route vers l'est jusqu'aux camps de satyres de {area:429} ; {npc:3920} se cache à leur lisière.",
 	-- {npc:3920} Anilia · {quest:1031} The Branch of Cenarius · {npc:4619} Geltharis
 	["{npc:3920}: {quest:1031}, from {npc:4619} (level 32): a fight for a group at this level"] = "{npc:3920} : {quest:1031}, sur {npc:4619} (niveau 32) : un combat de groupe à ce niveau",
 
-	-- Step 80: Geltharis
+	-- Step 81: Geltharis
 	-- {npc:4619} Geltharis · {area:429} Xavian
 	["{npc:4619} leads the {area:429} satyrs; he carries the branch. He is level 32, above you here, among level 29-30 satyrs: grouping up is advised."] = "{npc:4619} dirige les satyres de {area:429} ; il porte la branche. Il est de niveau 32, au-dessus de vous ici, entouré de satyres de niveau 29-30 : il est conseillé de se grouper.",
 
-	-- Step 81: Forest Song
+	-- Step 82: Forest Song
 	-- {area:2358} Forest Song · {npc:3848} Kayneth Stillwind · {npc:221269} Maseara Autumnmoon
 	["{area:2358}, the Night Elf outpost at the eastern end of the road: {npc:3848} stands there, {npc:221269} a few steps east of her."] = "{area:2358}, l'avant-poste elfe de la nuit à l'extrémité est de la route : {npc:3848} s'y trouve, et {npc:221269} à quelques pas à l'est d'elle.",
 	-- {npc:221269} Maseara Autumnmoon · {area:430} Satyrnaar
 	["{npc:221269}: her husband's trail in {area:430}, on the way back from the lake"] = "{npc:221269} : la piste de son mari à {area:430}, sur le chemin du retour depuis le lac",
 
-	-- Step 82: The Dor'Danil Barrow Den: kill these as you meet them
+	-- Step 83: The Dor'Danil Barrow Den: kill these as you meet them
 	-- {area:432} The Dor'Danil Barrow Den
 	["{area:432}: kill these as you meet them"] = "{area:432} : tuez-les au passage",
 	-- {area:2358} Forest Song · {object:19021} Rusty Chest
 	-- plural, as words: Rotting Slimes = {npc:3928} Rotting Slime
 	["The Forsaken's camp lies in the woods south of {area:2358}.\nRotting Slimes in and around the Barrow Den leave a {object:19021} when they die: open the chests until one holds the pommel.\nCareful: Non-elite Forsaken of about level 28-30 guard the camp. Some of them are stealthed, and the ones around the table often aggro together."] = "",
 
-	-- Step 83: Fallen Sky Lake
+	-- Step 84: Fallen Sky Lake
 	-- {npc:3931} Shadethicket Oracle · {quest:1035} Fallen Sky Lake · {object:669176} Gleaming Crescent Pendant
 	["The {npc:3931} walks the shore of {quest:1035}, south-west of the chests; the {object:669176} lies north of the lake, on the way.\nCareful: Other mobs, some of them underwater, sit near the island. Clear them first so they don't join the fight when you pull the Oracle."] = "{npc:3931} arpente les rives de {quest:1035}, au sud-ouest des coffres ; {object:669176} se trouve au nord du lac, en chemin.\nAttention : d'autres monstres, dont certains sous l'eau, se tiennent près de l'île. Éliminez-les d'abord pour qu'ils ne se joignent pas au combat quand vous attirez l'Oracle.",
 	-- {object:669176} Gleaming Crescent Pendant · {npc:3961} Maliynn · {area:415} Astranaar
 	["{object:669176}: for {npc:3961} in {area:415}"] = "{object:669176} : pour {npc:3961} à {area:415}",
 
-	-- Step 84: Satyrnaar
+	-- Step 85: Satyrnaar
 	-- {area:430} Satyrnaar · {area:2358} Forest Song · {object:19901} Circle of Imprisonment · {object:673431} Kurothel's Knapsack (no name in this language: may be words) · {item:281014} Vine-Wrapped Scroll · {area:428} Night Run
 	-- plural, as words: Felmusk Rogues = {npc:3759} Felmusk Rogue
 	["North from the lake to the satyr camp of {area:430}, just west of {area:2358}: the {object:19901} stands in it, and {object:673431} lies beside it with the {item:281014}.\nCareful: The Felmusk Rogues in {area:428} often go stealthed, and {area:430} has satyr casters."] = "Au nord du lac, rejoignez le camp des satyres de {area:430}, juste à l'ouest de {area:2358} : le {object:19901} s'y trouve, et {object:673431} est posé à côté, avec le {item:281014}.\nAttention : les Voleurs Gangremusc de {area:428} sont souvent camouflés, et {area:430} compte des satyres lanceurs de sorts.",
 	-- {item:281014} Vine-Wrapped Scroll · {object:673431} Kurothel's Knapsack (no name in this language: may be words)
 	["{item:281014}, from {object:673431}"] = "{item:281014}, dans {object:673431}",
 
-	-- Step 85: Kayneth Stillwind
+	-- Step 86: Kayneth Stillwind
 	-- {npc:3848} Kayneth Stillwind · {quest:1012} Insane Druids · {area:432} The Dor'Danil Barrow Den
 	["Optional: {npc:3848} also offers {quest:1012}, three level 32 druids deep in {area:432}, a cave of quickly respawning, stealthed mobs, and back to her afterwards. It is above your level here: take it only if you are grouped or want the extra XP; the guide doesn't need it."] = "Facultatif : {npc:3848} propose aussi {quest:1012}, trois druides de niveau 32 au fond de {area:432}, une grotte aux monstres camouflés qui réapparaissent vite, puis retour auprès d'elle. C'est au-dessus de votre niveau ici : ne la prenez que si vous êtes en groupe ou si vous voulez l'XP en plus ; le guide n'en a pas besoin.",
 	-- {npc:221269} Maseara Autumnmoon
 	["{npc:221269}, a few steps east"] = "{npc:221269}, à quelques pas à l'est",
 
-	-- Step 86: The Dor'Danil Barrow Den's entrance
+	-- Step 87: The Dor'Danil Barrow Den's entrance
 	-- {area:432} The Dor'Danil Barrow Den
 	["{area:432}'s entrance"] = "Entrée de {area:432}",
 
-	-- Step 87: Insane druids
+	-- Step 88: Insane druids
 	["Insane druids"] = "Druides fous",
 	-- {area:432} The Dor'Danil Barrow Den · {npc:3940} Taneel Darkwood · {npc:3941} Uthil Mooncall · {npc:3942} Mavoris Cloudsbreak
 	["The three druids are inside {area:432}, apart from each other: go in at its mouth, south of the Forsaken camp, not over the hill above them. {npc:3940} is in the eastern halls, {npc:3941} deepest down at the north-east end and {npc:3942} at the western end.\nCareful: The den has many mobs that respawn quickly, including stealthed undead and patrols, so extra mobs often join a fight."] = "Les trois druides sont dans {area:432}, éloignés les uns des autres : entrez par l'ouverture de la grotte, au sud du camp des Réprouvés, et non par la colline au-dessus d'eux. {npc:3940} est dans les salles est, {npc:3941} tout au fond, à l'extrémité nord-est, et {npc:3942} à l'extrémité ouest.\nAttention : la tanière abrite de nombreux monstres qui réapparaissent vite, dont des morts-vivants camouflés et des patrouilles : des monstres supplémentaires se joignent souvent au combat.",
@@ -494,19 +501,19 @@ return {
 	-- {npc:3942} Mavoris Cloudsbreak · {area:432} The Dor'Danil Barrow Den
 	["{npc:3942}, inside {area:432}"] = "{npc:3942}, à l'intérieur de {area:432}",
 
-	-- Step 89: Night Run
+	-- Step 90: Night Run
 	-- {object:19901} Circle of Imprisonment · {area:428} Night Run
 	["The second {object:19901} lies in the valley of {area:428}, on the way west."] = "Le second {object:19901} se trouve dans la vallée de {area:428}, sur le chemin vers l'ouest.",
 
-	-- Step 91: Hidden Shrine
+	-- Step 92: Hidden Shrine
 	["The shrine sits on the hill just south-east of the moonwell; follow the winding path up."] = "L'Autel caché se trouve sur la colline juste au sud-est du puits de lune ; suivez le sentier sinueux.",
 
-	-- Step 93: The Howling Vale
+	-- Step 94: The Howling Vale
 	-- {area:419} Howling Vale · {npc:3792} Terrowulf Packlord
 	-- plural, as words: Terrowulf Fleshrippers = {npc:3789} Terrowulf Fleshripper
 	["Take the tunnel into the {area:419}; the tome lies in the ruins at its west end. Careful: Terrowulf Fleshrippers and Shadow Weavers (28-30) stand in tight packs around the tome, and the {npc:3792}, a level 32 rare, walks the vale. Pull the wolves one at a time from the tunnel and let the Packlord pass first."] = "Empruntez le tunnel jusqu'au {area:419} ; le tome se trouve dans les ruines à son extrémité ouest. Attention : des Déchireurs et des Tisseurs des ombres Frayeloup (28-30) se tiennent en groupes serrés autour du tome, et le {npc:3792}, un rare de niveau 32, arpente le val. Attirez les loups un par un depuis le tunnel et laissez d'abord passer le Chef de meute.",
 
-	-- Step 94: Astranaar
+	-- Step 95: Astranaar
 	-- {npc:3691} Raene Wolfrunner · {npc:3961} Maliynn · {npc:3894} Pelturas Whitemoon
 	["{npc:3691} and {npc:3961} are in the inn; {npc:3894} is inside the building just south of it."] = "{npc:3691} et {npc:3961} sont à l'auberge ; {npc:3894} est dans le bâtiment juste au sud.",
 	-- {npc:3961} Maliynn
@@ -514,16 +521,16 @@ return {
 	-- {npc:3894} Pelturas Whitemoon
 	["{npc:3894}, inside the building south of the inn"] = "{npc:3894}, dans le bâtiment au sud de l'auberge",
 
-	-- Step 95: Raene Wolfrunner
+	-- Step 96: Raene Wolfrunner
 	-- {zone:1440} Ashenvale · {npc:3691} Raene Wolfrunner · {quest:1025} An Aggressive Defense · {npc:3897} Krolg · {quest:1054} Culling the Threat · {npc:3987} Dal Bloodclaw · {area:413} Maestra's Post
 	["Not done on your first {zone:1440} visit? {npc:3691} also has {quest:1025} (the Foulweald, on the way to {npc:3897}) and {quest:1054} ({npc:3987}, on the way back from {area:413})."] = "",
 
-	-- Step 96: The Foulweald
+	-- Step 97: The Foulweald
 	["The Foulweald"] = "Les Vile-sylve",
 	-- {npc:3897} Krolg · {area:415} Astranaar
 	["On the way south-east to {npc:3897}: the Foulweald furbolgs live in the woods south of the road, south-east of {area:415}. The Den Watcher and the Ursas guard the den."] = "En route vers le sud-est pour voir {npc:3897} : les furbolgs Mauvebois vivent dans les bois au sud de la route, au sud-est d'{area:415}. Le Guetteur de la tanière et les Ursas gardent la tanière.",
 
-	-- Step 97: Mystral Lake
+	-- Step 98: Mystral Lake
 	-- {npc:3885} Sentinel Velene Starstrike · {area:420} Silverwind Refuge · {area:421} Mystral Lake · {npc:3897} Krolg · {npc:12759} Tideress
 	-- plural, as words: Befouled Water Elementals = {npc:3917} Befouled Water Elemental
 	["{npc:3885} is at {area:420} on the east shore of {area:421}, just north of the road to {npc:3897}. Befouled Water Elementals wade in the lake, and {npc:12759}, a level 27 water elemental among them, also drops the bracers."] = "",
@@ -531,24 +538,24 @@ return {
 	-- plural, as words: Intact Elemental Bracers = {item:12220} Intact Elemental Bracer
 	["Kill the elementals for 5 Intact Elemental Bracers, then use the {item:5456}"] = "Tuez les élémentaires pour 5 Bracelets élémentaires intacts ({item:12220}), puis utilisez {item:5456}",
 
-	-- Step 98: Shandrina
+	-- Step 99: Shandrina
 	-- {npc:3955} Shandrina · {area:420} Silverwind Refuge · {area:421} Mystral Lake · {npc:3897} Krolg
 	["{npc:3955} stands at {area:420} on the east shore of {area:421}, on the road down to {npc:3897}."] = "",
 	-- {npc:3955} Shandrina · {quest:86757} Slowing the Orc Advance · {npc:3897} Krolg
 	-- plural, as words: Horde Grunts = {npc:11682} Horde Grunt
 	["{npc:3955}: {quest:86757}, Horde Grunts and Scouts south-east of {npc:3897}"] = "",
 
-	-- Step 99: Krolg
+	-- Step 100: Krolg
 	-- {npc:3897} Krolg · {area:421} Mystral Lake · {item:5462} Dartol's Rod of Transformation
 	["{npc:3897}, a furbolg untouched by the corruption, sits south of the road below {area:421}. He only speaks to a furbolg, and {item:5462} makes you one."] = "",
 
-	-- Step 100: Ran Bloodtooth
+	-- Step 101: Ran Bloodtooth
 	-- {npc:3696} Ran Bloodtooth · {npc:3897} Krolg
 	["{npc:3696} and his guards camp just east of {npc:3897}.\nCareful: Wolves and spiders roam near the camp and can join a fight. Some of the wolves come in pairs."] = "{npc:3696} et ses gardes campent juste à l'est de {npc:3897}.\nAttention : des loups et des araignées rôdent près du camp et peuvent se joindre au combat. Certains loups vont par deux.",
 	-- {item:5388} Ran Bloodtooth's Skull · {npc:3696} Ran Bloodtooth
 	["{item:5388}, from {npc:3696}"] = "{item:5388}, sur {npc:3696}",
 
-	-- Step 101: Warsong border camp
+	-- Step 102: Warsong border camp
 	["Warsong border camp"] = "",
 	-- {npc:3696} Ran Bloodtooth · {zone:1413} Barrens
 	-- plural, as words: Horde Grunts = {npc:11682} Horde Grunt · Horde Scouts = {npc:11680} Horde Scout
@@ -560,74 +567,74 @@ return {
 	-- plural, as words: Horde Scouts = {npc:11680} Horde Scout
 	["{item:279507}, from Horde Scouts"] = "",
 
-	-- Step 103: Shandrina
+	-- Step 104: Shandrina
 	-- {area:421} Mystral Lake · {npc:3955} Shandrina · {area:420} Silverwind Refuge · {area:416} Shrine of Aessina
 	["North past {area:421} to {npc:3955} at {area:420}, then west along the southern hills to the {area:416}."] = "",
 
-	-- Step 104: Melyria and Illiyana
+	-- Step 105: Melyria and Illiyana
 	-- {npc:3897} Krolg · {area:416} Shrine of Aessina · {npc:3901} Illiyana
 	["West from {npc:3897} along the southern hills to the {area:416}: Melyria and {npc:3901} stand together by it."] = "À l'ouest de {npc:3897}, longez les collines du sud jusqu'au {area:416} : Melyria et {npc:3901} s'y tiennent ensemble.",
 
-	-- Step 105: Illiyana
+	-- Step 106: Illiyana
 	-- {npc:3901} Illiyana
 	["{npc:3901} stands beside Melyria."] = "{npc:3901} se tient à côté de Melyria.",
 	-- {npc:3901} Illiyana · {item:5461} Branch of Cenarius
 	["{npc:3901}: the {item:5461}"] = "{npc:3901} : {item:5461}",
 
-	-- Step 106: The Branch of Cenarius, taken alone
+	-- Step 107: The Branch of Cenarius, taken alone
 	-- {quest:1031} The Branch of Cenarius
 	["{quest:1031}, taken alone"] = "{quest:1031}, prise seul",
 	-- {quest:1031} The Branch of Cenarius · {npc:4619} Geltharis
 	["Not grouped? {quest:1031} ({npc:4619}, 32) is a fight for a group at this level: abandon it, the route doesn't come back for it."] = "Pas en groupe ? {quest:1031} ({npc:4619}, 32) est un combat de groupe à ce niveau : abandonnez-la, l'itinéraire n'y revient pas.",
 
-	-- Step 107: Insane Druids, taken alone
+	-- Step 108: Insane Druids, taken alone
 	-- {quest:1012} Insane Druids
 	["{quest:1012}, taken alone"] = "{quest:1012}, prise seul",
 	-- {quest:1012} Insane Druids · {area:432} The Dor'Danil Barrow Den
 	["Not grouped? {quest:1012} (the {area:432}) is a fight for a group at this level: abandon it, the route doesn't come back for it."] = "Pas en groupe ? {quest:1012} ({area:432}) est un combat de groupe à ce niveau : abandonnez-la, l'itinéraire n'y revient pas.",
 
-	-- Step 108: Delgren the Purifier
+	-- Step 109: Delgren the Purifier
 	-- {npc:3663} Delgren the Purifier · {quest:967} The Tower of Althalaxx · {zone:1439} Darkshore
 	["{npc:3663}: {quest:967}, if you still carry it from {zone:1439}"] = "{npc:3663} : {quest:967}, si vous l'avez encore depuis {zone:1439}",
 
-	-- Step 109: Delgren the Purifier
+	-- Step 110: Delgren the Purifier
 	-- {area:413} Maestra's Post
 	["North to {area:413}."] = "Au nord jusqu'au {area:413}.",
 	-- {npc:3661} Balthule Shadowstrike · {area:442} Auberdine
 	["For {npc:3661} north of {area:442}, right off your flight back"] = "",
 
-	-- Step 110: Dal Bloodclaw
+	-- Step 111: Dal Bloodclaw
 	-- {area:413} Maestra's Post · {area:415} Astranaar · {npc:3987} Dal Bloodclaw
 	["From {area:413}, east to the Thistlefur camp north of {area:415}: {npc:3987} leads the furbolgs there. Then south to {area:415}.\nCareful: The furbolgs near him usually join in when he is pulled. Killing the ones along his path first lets you fight him alone."] = "Depuis {area:413}, allez à l'est jusqu'au camp Chardonpelt au nord d'{area:415} : {npc:3987} y dirige les furbolgs. Puis descendez au sud vers {area:415}.\nAttention : les furbolgs proches de lui se joignent généralement au combat quand vous l'attirez. Tuez d'abord ceux sur son chemin pour l'affronter seul.",
 
-	-- Step 111: Astranaar
+	-- Step 112: Astranaar
 	-- {area:413} Maestra's Post · {area:415} Astranaar · {npc:3691} Raene Wolfrunner
 	-- was: ["South-east along the road to {area:415}: {npc:3691} in the inn, the flight master at the west end."] = "Au sud-est par la route jusqu'à {area:415} : {npc:3691} à l'auberge, le maître de vol à l'extrémité ouest."
 	["Back east along the road from {area:413} to {area:415}: {npc:3691} in the inn, the flight master at the west end."] = "",
 
-	-- Step 112: Fly to Auberdine
+	-- Step 113: Fly to Auberdine
 	-- {area:442} Auberdine
 	["Fly to {area:442}"] = "Prendre un vol pour {area:442}",
 	-- {area:415} Astranaar
 	["{area:415} flight master"] = "Maître de vol d'{area:415}",
 
-	-- Step 113: Balthule Shadowstrike
+	-- Step 114: Balthule Shadowstrike
 	-- {area:442} Auberdine · {npc:3661} Balthule Shadowstrike · {area:444} Tower of Althalaxx
 	["Head north-east up the road from {area:442} to {npc:3661} outside the {area:444}."] = "",
 	-- {npc:3660} Athrikus Narassin
 	["{npc:3660} stands inside the tower right beside him"] = "",
 
-	-- Step 114: The Tower of Althalaxx
+	-- Step 115: The Tower of Althalaxx
 	-- {area:444} Tower of Althalaxx · {npc:3660} Athrikus Narassin · {npc:3661} Balthule Shadowstrike
 	["Clear into the {area:444} for {npc:3660} (31) and take his head back to {npc:3661} outside."] = "",
 	-- {npc:3663} Delgren the Purifier · {area:413} Maestra's Post · {zone:1440} Ashenvale
 	["For {npc:3663} at {area:413} on your next {zone:1440} visit: keep it"] = "",
 
-	-- Step 116: Caitlin Grassman
+	-- Step 117: Caitlin Grassman
 	-- {npc:1480} Caitlin Grassman
 	["Off the boat, {npc:1480} stands beside Menethil's inn, on the way to the flight master."] = "En descendant du bateau, {npc:1480} se tient à côté de l'auberge de Menethil, sur le chemin du maître de vol.",
 
-	-- Step 117: Fly to Ironforge
+	-- Step 118: Fly to Ironforge
 	-- {area:1537} Ironforge
 	["Fly to {area:1537}"] = "Prendre un vol pour {area:1537}",
 	-- {npc:1571} Shellei Brondir
@@ -635,94 +642,94 @@ return {
 	-- {area:150} Menethil Harbor
 	["{area:150} flight master"] = "Maître de vol de {area:150}",
 
-	-- Step 119: High Explorer Magellas
+	-- Step 120: High Explorer Magellas
 	-- {quest:98824} Prehistoric Prism · {npc:5387} High Explorer Magellas · {object:32356} Hall of Explorers · {object:32372} Great Forge
 	["{quest:98824}: {npc:5387} stands in the {object:32356}, north-east of the {object:32372}."] = "{quest:98824} : {npc:5387} se tient dans {object:32356}, au nord-est de {object:32372}.",
 
-	-- Step 120: Ironforge priests
+	-- Step 121: Ironforge priests
 	-- {zone:1455} Ironforge
 	["{zone:1455} priests"] = "Prêtres d'{zone:1455}",
 	-- {npc:11406} High Priest Rohan · {npc:258785} High Priestess Mims · {object:32386} Hall of Mysteries (no name in this language: may be words) · {object:32362} Mystic Ward
 	["{npc:11406} and {npc:258785} are in the {object:32386}, in the {object:32362}."] = "{npc:11406} et {npc:258785} sont dans le {object:32386}, dans {object:32362}.",
 
-	-- Step 121: Sara Balloo
+	-- Step 122: Sara Balloo
 	-- {area:880} Thandol Span · {npc:2695} Sara Balloo · {zone:1455} Ironforge
 	["Sully Balloo's letter, from the {area:880}: {npc:2695} takes it here in {zone:1455}."] = "",
 	-- {npc:2695} Sara Balloo · {zone:1455} Ironforge
 	["{npc:2695}: for King Magni, on the same {zone:1455} stop"] = "{npc:2695} : pour le roi Magni, lors de la même escale à {zone:1455}",
 
-	-- Step 122: King Magni Bronzebeard
+	-- Step 123: King Magni Bronzebeard
 	-- {npc:2784} King Magni Bronzebeard · {object:171709} High Seat
 	["{npc:2784} holds court in the {object:171709}."] = "",
 	-- {npc:2784} King Magni Bronzebeard · {npc:2790} Grand Mason Marblesten · {zone:1455} Ironforge
 	["{npc:2784}: for {npc:2790}, next door in {zone:1455}"] = "",
 
-	-- Step 123: Grand Mason Marblesten
+	-- Step 124: Grand Mason Marblesten
 	-- {npc:2790} Grand Mason Marblesten · {object:32362} Mystic Ward · {item:4521} Alterac Granite · {area:271} Southshore · {zone:1417} Arathi Highlands
 	["{npc:2790} stands in the Commons, near the {object:32362} entrance: his {item:4521} lies on the road out of {area:271} in the {zone:1417} guide."] = "",
 	-- {npc:2790} Grand Mason Marblesten · {zone:1416} Alterac Mountains
 	["{npc:2790}: keep it for the {zone:1416} trip in 30-40/05"] = "",
 
-	-- Step 124: Tram to Stormwind
+	-- Step 125: Tram to Stormwind
 	-- {zone:1453} Stormwind
 	["Tram to {zone:1453}"] = "Tram pour {zone:1453}",
 
-	-- Step 125: Baros Alexston
+	-- Step 126: Baros Alexston
 	-- {npc:1646} Baros Alexston · {object:2098} Cathedral Square
 	["{npc:1646} stands in the {object:2098}."] = "{npc:1646} se tient sur {object:2098}.",
 	-- {npc:1646} Baros Alexston · {quest:97914} Expanding Horizons · {npc:3649} Thundris Windweaver
 	["{npc:1646}: {quest:97914}, {npc:3649}'s letter, if you still carry it"] = "{npc:1646} : {quest:97914}, la lettre de {npc:3649}, si vous l'avez encore",
 
-	-- Step 126: Grimand Elmore
+	-- Step 127: Grimand Elmore
 	-- {object:28027} Dwarven District · {npc:1416} Grimand Elmore
 	["The tram comes in at the {object:28027}: {npc:1416} works at the forge there."] = "",
 	-- {npc:1416} Grimand Elmore · {quest:322} Blessed Arm · {npc:1217} Glorin Steelbrow
 	["{npc:1416}: {quest:322}, from {npc:1217} in Menethil"] = "",
 
-	-- Step 127: Cathedral of Light
+	-- Step 128: Cathedral of Light
 	["Cathedral of Light"] = "Cathédrale de la Lumière",
 	-- {area:2257} Deeprun Tram · {object:171524} Tinker Town · {zone:1453} Stormwind · {object:28027} Dwarven District · {object:2098} Cathedral Square
 	["Take the {area:2257} from {object:171524} to {zone:1453}'s {object:28027}, then walk to the {object:2098}."] = "Prenez le {area:2257} de {object:171524} jusqu'au {object:28027} de {zone:1453}, puis marchez jusqu'à la {object:2098}.",
 	-- {npc:4982} Thomas
 	["{npc:4982}, in the Cathedral of Light"] = "{npc:4982}, dans la Cathédrale de la Lumière",
 
-	-- Step 128: Archbishop Benedictus
+	-- Step 129: Archbishop Benedictus
 	-- {quest:293} Cleansing the Eye · {npc:1217} Glorin Steelbrow · {npc:1284} Archbishop Benedictus
 	["{quest:293}, from {npc:1217} in Menethil: {npc:1284} stands in the Cathedral of Light."] = "",
 
-	-- Step 129: Stormwind Keep
+	-- Step 130: Stormwind Keep
 	-- {quest:337} An Old History Book · {zone:1431} Duskwood
 	["Only if you looted {quest:337} in {zone:1431}"] = "Seulement si vous avez ramassé {quest:337} à {zone:1431}",
 
-	-- Step 130: Lord Grayson Shadowbreaker
+	-- Step 131: Lord Grayson Shadowbreaker
 	-- {npc:928} Lord Grayson Shadowbreaker
 	["Back to the Cathedral of Light: {npc:928} stands inside."] = "Retournez à la Cathédrale de la Lumière : {npc:928} se tient à l'intérieur.",
 	-- {npc:2228} Lieutenant Farren Orinelle · {area:271} Southshore
 	["For {npc:2228} in {area:271}: keep it"] = "Pour {npc:2228} à {area:271} : gardez-la",
 
-	-- Step 131: Warden Thelwater
+	-- Step 132: Warden Thelwater
 	-- {area:717} Stockade · {npc:1719} Warden Thelwater · {object:2098} Cathedral Square
 	["For your {area:717} run: {npc:1719} keeps the {area:717}'s gate, south of the {object:2098}."] = "Pour votre expédition dans {area:717} : {npc:1719} garde l'entrée de {area:717}, au sud de {object:2098}.",
 
-	-- Step 132: Warden Thelwater
+	-- Step 133: Warden Thelwater
 	-- {npc:1719} Warden Thelwater · {quest:389} Bazil Thredd · {npc:1646} Baros Alexston
 	["{npc:1719}: {quest:389}, from {npc:1646}"] = "{npc:1719} : {quest:389}, de la part de {npc:1646}",
 
-	-- Step 134: Stockade
+	-- Step 135: Stockade
 	-- {area:717} Stockade · {npc:1719} Warden Thelwater · {object:2098} Cathedral Square · {npc:1663} Dextren Ward · {quest:389} Bazil Thredd
 	["{area:717} is a dungeon for a group of five, about levels 23 to 29, and a run takes under an hour. Its gate is {npc:1719}'s, south of the {object:2098}.\nInside: the Defias prisoners, convicts and insurgents for Thelwater, {npc:1663}'s hand for Millstipe, and {quest:389} at the far end."] = "{area:717} est un donjon pour un groupe de cinq, vers les niveaux 23 à 29, et une expédition prend moins d'une heure. Son entrée est celle de {npc:1719}, au sud de {object:2098}.\nÀ l'intérieur : les prisonniers, forçats et insurgés défias pour Thelwater, la main de {npc:1663} pour Millstipe, et {quest:389} tout au fond.",
 
-	-- Step 135: Warden Thelwater
+	-- Step 136: Warden Thelwater
 	-- {npc:1719} Warden Thelwater
 	["{npc:1719}, at the gate"] = "{npc:1719}, à l'entrée",
 
-	-- Step 137: Jorgen and Elling Trias
+	-- Step 138: Jorgen and Elling Trias
 	-- {npc:4959} Jorgen · {npc:482} Elling Trias
 	["{npc:4959} and {npc:482}"] = "{npc:4959} et {npc:482}",
 	-- {npc:482} Elling Trias · {object:2096} Trade District
 	["{npc:482}, the cheese shop in the {object:2096}"] = "{npc:482}, la fromagerie du {object:2096}",
 
-	-- Step 138: Trade District
+	-- Step 139: Trade District
 	-- {area:42} Darkshire
 	["Next: fly to {area:42}."] = "Ensuite : volez jusqu'à {area:42}.",
 

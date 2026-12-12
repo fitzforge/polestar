@@ -84,7 +84,7 @@ step Ruins of Eldarath: kill these as you meet them
 
 step Ruins of Eldarath
   when onquest 3568
-  tip Only if you carry Seeping Corruption from the Undercity: open Cuely's Box of Empty Vials in your bags for the four labelled vials, then stand in each tide pool from Southridge Beach north up the coast.
+  tip Open Cuely's Box of Empty Vials in your bags for the four labelled vials, then stand in each tide pool from Southridge Beach north up the coast.
   use 10687 quest 3568.1 @48.0,60.6 map 1447
   collect 10691 quest 3568.1 @48.0,60.6 map 1447 -- Filled Vial Labeled #1: the tide pool on Southridge Beach
   use 10688 quest 3568.2 @48.0,51.2 map 1447
@@ -104,11 +104,11 @@ step Ekkal
   accept 86746                        -- Ekkal: The Legashi Threat, the satyrs north of the blood elves' camp
 
 step The Legashi satyrs
-  tip The Legashi satyrs (51-52) hold the hills in north-east Azshara: Ekkal wants five of each kind.
-  tip Careful: Prince Halanox (55, elite) stands at the north-east end of the satyrs' hills around 67,19: take the satyrs nearer the western edge and leave him be.
-  kill 6200 quest 86746.1             -- Legashi Satyr
-  kill 6201 quest 86746.2             -- Legashi Rogue
-  kill 6202 quest 86746.3             -- Legashi Hellcaller
+  tip The Legashi satyrs (51-52) hold the western Legashi camp north of the road: Ekkal wants five of each kind.
+  tip Careful: Prince Halanox (55, elite) stands further east around 67,19 — work the western camp here and leave him be.
+  kill 6200 quest 86746.1 @51.42,18.25 map 1447 -- Legashi Satyr
+  kill 6201 quest 86746.2 @52.06,19.08 map 1447 -- Legashi Rogue
+  kill 6202 quest 86746.3 @50.74,18.41 map 1447 -- Legashi Hellcaller
 
 step Ekkal
   tip Back south-west to Ekkal by the road: turning in The Legashi Threat opens his note for Gatekeeper Rageroar at Ursolan, just north-west of the satyr hills.

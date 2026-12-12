@@ -103,7 +103,11 @@ describe('Alliance 52-60 (Band A4) route v2', () => {
 		}
 		const g3501 = list.filter(({ goal }) => goal.quest === 3501);
 		assert.ok(g3501.length > 0 && g3501.every(({ goal }) => goal.optional), '3501 Kum\'isha stays optional');
-		assert.match(bs.text, /goto 63\.05,54\.34 r 20[\s\S]*goto 89\.34,50\.65 r 20[\s\S]*collect 11467 quest 4283\.1/, '4283.1 covers safe level 51-54 Ember Worgs and Slavering Ember Worgs across a multi-spot loop');
+		assert.match(bs.text, /goto 63\.05,54\.34 r 20[\s\S]*goto 89\.34,50\.65 r 20[\s\S]*collect 11467 quest 4283\.1 optional/, '4283.1 keeps the safe worg medallion loop optional so players are not forced to farm 50 medallions');
+		assert.ok(list.some(({ goal }) => goal.verb === 'accept' && goal.quest === 4283 && !goal.optional), '4283 is still accepted at Morgan\'s Vigil so medallions track as you quest');
+		assert.ok(!list.some(({ goal }) => goal.verb === 'abandon' && goal.quest === 4283), '4283 is never auto-abandoned');
+		const turnin4283Step = bs.ast.steps.find((s) => s.goals.some((g) => g.verb === 'turnin' && g.quest === 4283));
+		assert.ok(turnin4283Step && turnin4283Step.goals.every((g) => g.quest === 4283) && (turnin4283Step.when || []).some((p) => p.k === 'complete' && !p.neg && p.q === 4283), '4283 turn-in sits in its own when complete 4283 step at Oralius');
 		assert.match(bs.text, /goto 57\.32,41\.66 r 15[\s\S]*interact 153556 quest 3701\.1/, '3701.1 pinned to southern Ruins of Thaurissan');
 		const aerieOut = bs.ast.steps.find((s) => s.title === 'Fly to Nethergarde Keep' && s.goals.some((g) => /Aerie Peak/.test(g.text || g.label || '')));
 		assert.ok(aerieOut, '01-burning-steppes has Aerie Peak departure after 2944 catch-up');
@@ -152,6 +156,10 @@ describe('Alliance 52-60 (Band A4) route v2', () => {
 		const idxPortal = wpl.ast.steps.findIndex((s) => s.title === 'Portal to Darnassus');
 		assert.ok(idxDaryn >= 0 && idxDaryn < idxPortal, 'late 2944 turn-in at Daryn sits in Rut\'theran Village before the Darnassus portal');
 		assert.ok(!list.some(({ goal }) => goal.verb === 'accept' && goal.quest === 2943), 'late 2944 recovery does not offer 2943 after Feathermoon is past');
+		const idx6004 = wpl.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'turnin' && g.quest === 6004));
+		const idx5154 = wpl.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'turnin' && g.quest === 5154));
+		const idx5533 = wpl.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'accept' && g.quest === 5533));
+		assert.ok(idx6004 >= 0 && idx5154 > idx6004 && idx5533 > idx5154, '6004 and 5153/5154 complete before the level 55 Scholomance hold at Chillwind Camp');
 	});
 
 	test('route-order regressions: 727 Yagyin\'s Digest, 2944 Super Snapper FX chain, and Winterspring tips', () => {

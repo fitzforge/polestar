@@ -183,8 +183,15 @@ step Junior Apothecary Holland
   accept 5482
 
 step Dry Branches
-  tip The Dry Branches lie on the ground around the south-west edge of Brill.
-  collect 279991 quest 86784.1 @56.5,53.5
+  loop
+  tip The Dry Branches lie on the ground around the west edge of Brill — stay along this north-west loop clear of the Harvest Golem to the south.
+  goto 57.31,52.28 map 1420 r 20
+  goto 57.66,51.18 map 1420 r 20
+  goto 56.53,50.61 map 1420 r 20
+  goto 56.2,50.61 map 1420 r 20
+  goto 55.66,50.76 map 1420 r 20
+  goto 55.31,50.94 map 1420 r 20
+  collect 279991 quest 86784.1
 
 step Eleanor Shackleton
   tip Eleanor camps just south-west of town. With a profession learned, she also offers its Camping 101, which its trainer takes: in Brill, east of Brill for fishing, at Linnea's camp, or in the Undercity in the next guide.

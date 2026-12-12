@@ -317,15 +317,17 @@ step Gor'tesh the Brute Lord
   collect 11080 quest 3824.1 @39.33,55.3 map 1428 -- Gor'tesh's Lopped Off Head
 
 step Burning Steppes: FIFTY! YEP!
+  when onquest 4283
+  when !complete 4283
   loop
   zone Burning Steppes
-  tip Finish Oralius's fifty Blackrock Medallions (80% drop) across the safe level 51-54 worgs: Slavering Ember Worgs (53-54) across the central plains (63.1,54.3 to 72.4,46.9) and Ember Worgs (51-52) east of Morgan's Vigil (84.1,60.6 to 89.3,50.7), well clear of the Blackrock camps to the north and Black Dragonflight drakes to the south-west and far east.
+  tip Optional: Blackrock Medallions drop across the Steppes as you quest. If you want to finish all fifty now rather than keeping the quest for later, work the level 51-54 worgs along this loop — Slavering Ember Worgs (53-54) across the central plains (63.1,54.3 to 72.4,46.9) and Ember Worgs (51-52) east of Morgan's Vigil (84.1,60.6 to 89.3,50.7), clear of the Blackrock camps to the north and Black Dragonflight drakes to the south-west and far east. You can move straight on to Flame Crest at any time.
   goto 63.05,54.34 r 20
   goto 68.16,60.96 r 20
   goto 72.44,46.88 r 20
   goto 84.06,60.61 r 20
   goto 89.34,50.65 r 20
-  collect 11467 quest 4283.1          -- Blackrock Medallion, from Ember Worgs and Slavering Ember Worgs across the southern and eastern Steppes
+  collect 11467 quest 4283.1 optional -- Blackrock Medallion, from Ember Worgs and Slavering Ember Worgs across the southern and eastern Steppes
 
 # ---------------------------------------------------------------- Flame Crest and the Ruins of Thaurissan
 
@@ -404,6 +406,11 @@ step Morgan's Vigil
   tip Ride back south to Oralius at Morgan's Vigil, then fly straight north to Ironforge for the Plaguelands.
   vendor nearest
   turnin 3825                         -- Oralius
+
+step Morgan's Vigil: FIFTY! YEP!
+  when complete 4283
+  zone Burning Steppes
+  tip Hand your fifty Blackrock Medallions to Oralius before flying north.
   turnin 4283                         -- Oralius: FIFTY! YEP!
 
 step Fly to Ironforge

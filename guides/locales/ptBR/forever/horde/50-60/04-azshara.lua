@@ -393,87 +393,114 @@ return {
 	-- Step 84: Bloodmage Lynnore
 	-- {zone:1419} Blasted Lands · {npc:7506} Bloodmage Lynnore
 	["Ride south through the canyon into the {zone:1419}: {npc:7506} stands by the road just inside."] = "",
+	-- {quest:81917} Chains That Bind
+	["{quest:81917}: Shadowsworn cultists at the eastern camp"] = "",
 
-	-- Step 85: The bloodmages
+	-- Step 86: The bloodmages
 	["The bloodmages"] = "",
 	-- {npc:7505} Bloodmage Drazial · {npc:7506} Bloodmage Lynnore
 	["Take the five beast-part quests from {npc:7505} and {npc:7506}: at 54-55+ every beast here is at or below your level."] = "",
 
-	-- Step 86: Serpent's Coil: kill these as you meet them
+	-- Step 87: Serpent's Coil: kill these as you meet them
 	-- {area:1440} Serpent's Coil
 	["{area:1440}: kill these as you meet them"] = "{area:1440}: vá matando estes pelo caminho",
 	-- {zone:1419} Blasted Lands · {area:1440} Serpent's Coil
-	["Work the boars, scorpids, basilisks and vultures in the northern {zone:1419} around {area:1440}."] = "",
+	["Work the basilisks and vultures in the northern {zone:1419} around {area:1440}."] = "",
 
-	-- Step 87: Blasted Lands: Snickerfang Hyenas
+	-- Step 88: Blasted Lands: Ashmane Boars
+	-- {zone:1419} Blasted Lands
+	-- plural, as words: Ashmane Boars = {npc:5992} Ashmane Boar
+	["{zone:1419}: Ashmane Boars"] = "",
+	-- plural, as words: Ashmane Boars = {npc:5992} Ashmane Boar · Blasted Boar Lungs = {item:8392} Blasted Boar Lung · Snickerfang Matriarchs = {npc:272386} Snickerfang Matriarch
+	["Work the Ashmane Boars (48-49) across the north-eastern ridge (58.2,27.3 to 62.9,27.8) for Blasted Boar Lungs, staying well north of the level-60 Snickerfang Matriarchs to the south. Watch for rare spawns Grunter (50) and Spiteflayer (52) along this ridge."] = "",
+
+	-- Step 89: Shadowsworn Cultists: Chains That Bind
+	-- {quest:81917} Chains That Bind
+	-- plural, as words: Shadowsworn Cultists = {npc:6004} Shadowsworn Cultist
+	["Shadowsworn Cultists: {quest:81917}"] = "",
+	-- plural, as words: Shadowsworn Cultists = {npc:6004} Shadowsworn Cultist · Ashmane Boars = {npc:5992} Ashmane Boar
+	["The Shadowsworn Cultists, Thugs and Adepts (51-53) camp in the eastern hills south of the Ashmane Boars."] = "",
+
+	-- Step 90: Blasted Lands: Scorpok Stingers
+	-- {zone:1419} Blasted Lands
+	-- plural, as words: Scorpok Stingers = {npc:5988} Scorpok Stinger
+	["{zone:1419}: Scorpok Stingers"] = "",
+	-- plural, as words: Scorpok Stingers = {npc:5988} Scorpok Stinger · Snickerfang Matriarchs = {npc:272386} Snickerfang Matriarch
+	["Work the Scorpok Stingers (50-51) across the western flats (44.2,19.8 to 48.8,23.8), staying west of the level-60 Snickerfang Matriarchs to the east."] = "",
+
+	-- Step 91: Blasted Lands: Snickerfang Hyenas
 	-- {zone:1419} Blasted Lands
 	-- plural, as words: Snickerfang Hyenas = {npc:5985} Snickerfang Hyena
 	["{zone:1419}: Snickerfang Hyenas"] = "",
 	-- plural, as words: Snickerfang Hyenas = {npc:5985} Snickerfang Hyena · Snickerfang Matriarchs = {npc:272386} Snickerfang Matriarch
-	["Work the Snickerfang Hyenas (49-50) across the central flats west of the road (49.1,36.6 to 51.0,36.5), well clear of the level-60 Snickerfang Matriarchs to the north-east."] = "",
+	["Work the Snickerfang Hyenas (49-50) across the central flats west of the road (49.1,36.6 to 51.0,36.5), staying west of the level-60 Snickerfang Matriarchs to the north-east."] = "",
 
-	-- Step 89: Fly to Undercity
+	-- Step 93: Bloodmage Lynnore: Chains That Bind hand-in
+	-- {npc:7506} Bloodmage Lynnore · {quest:81917} Chains That Bind
+	["{npc:7506}: {quest:81917} hand-in"] = "",
+
+	-- Step 94: Fly to Undercity
 	-- {area:1497} Undercity
 	["Fly to {area:1497}"] = "Voe para {area:1497}",
 	-- {area:75} Stonard
 	["{area:75} flight master"] = "Mestre de voo de {area:75}",
 
-	-- Step 90: Harbinger Balthazad
+	-- Step 95: Harbinger Balthazad
 	-- {npc:10879} Harbinger Balthazad · {object:36078} Trade Quarter (no name in this language: may be words)
 	["{npc:10879}, the {object:36078}, beside the bat master"] = "{npc:10879}, {object:36078}, ao lado do mestre de voo",
 
-	-- Step 91: Genavie Callow
+	-- Step 96: Genavie Callow
 	-- {quest:1164} To Steal From Thieves · {npc:4486} Genavie Callow
 	["Only if you still carry {quest:1164} from Arathi: {npc:4486} stands beside the flight master."] = "",
 
-	-- Step 92: Oran Snakewrithe
+	-- Step 97: Oran Snakewrithe
 	-- {npc:7825} Oran Snakewrithe · {object:36082} Magic Quarter (no name in this language: may be words)
 	["{npc:7825} stands in the {object:36082}."] = "{npc:7825} fica no {object:36082}.",
 
-	-- Step 93: Oran Snakewrithe
+	-- Step 98: Oran Snakewrithe
 	-- {npc:7825} Oran Snakewrithe · {object:36082} Magic Quarter (no name in this language: may be words) · {zone:1425} Hinterlands
 	["{npc:7825}, {object:36082} (Highvale objectives in the {zone:1425} guide)"] = "",
 
-	-- Step 94: Apothecary Zinge
+	-- Step 99: Apothecary Zinge
 	-- {quest:864} Return to Apothecary Zinge
 	["Only if you carry {quest:864} from Tanaris Field Sampling."] = "",
 	-- {npc:5204} Apothecary Zinge
 	["{npc:5204}, the Apothecarium"] = "",
 
-	-- Step 95: Chemist Cuely
-	-- {quest:3568} Seeping Corruption
-	["Only if you still carry {quest:3568} from an earlier pass."] = "",
+	-- Step 100: Chemist Cuely
+	-- {quest:3568} Seeping Corruption · {npc:8390} Chemist Cuely · {npc:8393} Thersa Windsong
+	["Turn in {quest:3568} to {npc:8390} in the Apothecarium and hand the follow-up right beside him to {npc:8393}."] = "",
 	-- {npc:8390} Chemist Cuely
 	["{npc:8390}, the Apothecarium"] = "",
 
-	-- Step 96: Thersa Windsong
+	-- Step 101: Thersa Windsong
 	-- {npc:8393} Thersa Windsong
 	["{npc:8393}, beside him"] = "{npc:8393}, ao lado dele",
 
-	-- Step 97: Andron Gant
+	-- Step 102: Andron Gant
 	-- {npc:6522} Andron Gant · {object:36126} Royal Quarter (no name in this language: may be words) · {npc:8587} Jediga · {zone:1447} Azshara · {area:1237} Valormok
 	["{npc:6522} stands just outside the Apothecarium, on the way to the {object:36126}: take his payment back to {npc:8587} in {zone:1447} (turned in on 50-60/05's {area:1237} stop)."] = "",
 
-	-- Step 98: Andron Gant: Payment
+	-- Step 103: Andron Gant: Payment
 	-- {npc:6522} Andron Gant
 	["{npc:6522}: Payment"] = "",
 
-	-- Step 99: Chemist Fuely
+	-- Step 104: Chemist Fuely
 	-- {zone:1448} Felwood · {object:174848} Testing Equipment · {npc:10136} Chemist Fuely
 	-- plural, as words: Un'Goro Slime Samples = {item:12235} Un'Goro Slime Sample · Corrupted Felwood Samples = {item:12234} Corrupted Felwood Sample · Pure Un'Goro Samples = {item:12236} Pure Un'Goro Sample
 	["Inside the Apothecarium: test your {zone:1448} and Un'Goro Slime Samples at the {object:174848} right beside {npc:10136} for five Corrupted Felwood Samples and five Pure Un'Goro Samples, then turn both quests in."] = "",
 	-- {npc:10136} Chemist Fuely
 	["{npc:10136}: ... and a Batch of Ooze"] = "",
 
-	-- Step 100: The Undercity
+	-- Step 105: The Undercity
 	-- {object:36126} Royal Quarter (no name in this language: may be words)
 	["Lady Sylvanas holds the {object:36126}."] = "Lady Sylvanas fica no {object:36126}.",
 
-	-- Step 101: The Undercity: training
+	-- Step 106: The Undercity: training
 	-- {object:1661} The Undercity (no name in this language: may be words)
 	["{object:1661}: training"] = "",
 
-	-- Step 103: The Bulwark
+	-- Step 108: The Bulwark
 	-- {zone:1458} Undercity · {zone:1420} Tirisfal Glades · {area:152} The Bulwark
 	["Leave the {zone:1458} and ride east along the road through {zone:1420} to the {area:152}, the Forsaken fort on the border."] = "Saia de {zone:1458} e siga para o leste pela estrada através de {zone:1420} até o {area:152}, o forte dos Renegados na fronteira.",
 	-- {quest:5405} Argent Dawn Commission
@@ -483,35 +510,35 @@ return {
 	-- {npc:11615} Mickey Levine · {area:2627} Terrordale
 	["{npc:11615}: the termites are in {area:2627}, on the next guide"] = "{npc:11615}: os cupins estão em {area:2627}, no próximo guia",
 
-	-- Step 104: Scarlet forward camp
+	-- Step 109: Scarlet forward camp
 	["Scarlet forward camp"] = "Acampamento avançado Escarlate",
 	["The Scarlets around the tents reach level 54, and the Invokers are casters."] = "",
 
-	-- Step 105: Janice Felstone
+	-- Step 110: Janice Felstone
 	-- {npc:10778} Janice Felstone
 	["Back a few steps west to Felstone Farm, the first farm along the road; {npc:10778} waits in the house."] = "Volte alguns passos para o oeste até a Fazenda Pedravil, a primeira fazenda ao longo da estrada; {npc:10778} espera na casa.",
 	["Upstairs"] = "No andar de cima",
 	-- {object:175894} Janice's Parcel
 	["{object:175894}, beside the house; inside"] = "{object:175894}, ao lado da casa; lá dentro",
 
-	-- Step 106: Mulgris Deepriver
+	-- Step 111: Mulgris Deepriver
 	-- {area:200} Dalson's Tears · {area:202} Writhing Haunt · {npc:10739} Mulgris Deepriver
 	["Ride east past {area:200} to the {area:202}: {npc:10739} camps inside the farmhouse."] = "",
 	["Inside"] = "Lá dentro",
 
-	-- Step 107: Diseased Wolves
+	-- Step 112: Diseased Wolves
 	["Diseased Wolves"] = "Lobos Doentes",
 	-- {area:200} Dalson's Tears · {area:202} Writhing Haunt
 	["The wolves roam the fields between Andorhal, {area:200} and the {area:202}."] = "",
 
-	-- Step 108: Mulgris Deepriver
+	-- Step 113: Mulgris Deepriver
 	["His next hunt, the Diseased Grizzlies (55-56), runs in the next guide."] = "",
 
-	-- Step 109: The Bulwark
+	-- Step 114: The Bulwark
 	-- {area:152} The Bulwark · {quest:5096} Scarlet Diversions
 	["Ride west back to the {area:152} to turn in {quest:5096} and pick up the watchtowers and first cauldron."] = "",
 
-	-- Step 110: Royal Quarter
+	-- Step 115: Royal Quarter
 	-- {zone:1458} Undercity · {object:175894} Janice's Parcel · {npc:10781} Royal Overseer Bauhaus · {object:36078} Trade Quarter (no name in this language: may be words) · {npc:8403} Jeremiah Payson
 	["Short ride west to the {zone:1458} for {object:175894}: {npc:10781} stands in the {object:36078}, beside the guild and tabard registrars near the bank, and {npc:8403} stands nearby."] = "",
 	-- {npc:8403} Jeremiah Payson
@@ -520,11 +547,11 @@ return {
 	-- plural, as words: Library Books = {object:386759} Library Book
 	["Only with {quest:79095} from {area:159}'s alchemy shop in your bags (the Library Books guide)"] = "Só com {quest:79095}, da loja de alquimia de {area:159}, nas bolsas (o guia dos Livros da Biblioteca)",
 
-	-- Step 111: Felstone Field
+	-- Step 116: Felstone Field
 	-- {area:152} The Bulwark · {npc:11075} Cauldron Lord Bilemaw
 	["Ride back east past the {area:152} to Felstone Farm. {npc:11075} guards the cauldron in the field. Careful: one or two undead usually fight alongside him, and more cauldron lords can attack after you use the cauldron."] = "",
 
-	-- Step 113: Good Luck Other-Half-Charm
+	-- Step 118: Good Luck Other-Half-Charm
 	-- {item:12722} Good Luck Other-Half-Charm · {npc:10778} Janice Felstone
 	-- plural, as words: Jabbering Ghouls = {npc:10801} Jabbering Ghoul
 	["Jabbering Ghouls on Felstone Farm carry the {item:12722}. {npc:10778} is upstairs."] = "",

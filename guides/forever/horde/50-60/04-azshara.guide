@@ -617,6 +617,13 @@ step Bloodmage Lynnore
   zone Blasted Lands
   tip Ride south through the canyon into the Blasted Lands: Bloodmage Lynnore stands by the road just inside.
   turnin 81900                        -- Bloodmage Lynnore: The Burning Beast
+  accept 81917                        -- Chains That Bind: Shadowsworn cultists at the eastern camp
+
+step Bloodmage Lynnore: Chains That Bind
+  when turnedin 81900
+  when available 81917
+  zone Blasted Lands
+  accept 81917                        -- Chains That Bind: Shadowsworn cultists at the eastern camp
 
 step The bloodmages
   when available 2581
@@ -631,28 +638,52 @@ step The bloodmages
 step Serpent's Coil: kill these as you meet them
   when onquest 2581
   zone Blasted Lands
-  tip Work the boars, scorpids, basilisks and vultures in the northern Blasted Lands around Serpent's Coil.
-  collect 8393 x1 quest 2581.3
-  collect 8393 x2 quest 2583.2
-  collect 8393 x3 quest 2585.1
+  tip Work the basilisks and vultures in the northern Blasted Lands around Serpent's Coil.
   collect 8396 x2 quest 2601.2
   collect 8396 x2 quest 2585.2
   collect 8396 x10 quest 2603.1
-  collect 8391 x3 quest 2581.1
-  collect 8391 x2 quest 2603.2
   collect 8394 x10 quest 2601.1
   collect 8394 x1 quest 2583.3
+
+step Blasted Lands: Ashmane Boars
+  when onquest 2581
+  zone Blasted Lands
+  tip Work the Ashmane Boars (48-49) across the north-eastern ridge (58.2,27.3 to 62.9,27.8) for Blasted Boar Lungs, staying well north of the level-60 Snickerfang Matriarchs to the south. Watch for rare spawns Grunter (50) and Spiteflayer (52) along this ridge.
+  loop
+  goto 58.25,27.28 map 1419 r 25
+  goto 62.86,27.75 map 1419 r 25
+  goto 61.78,28.99 map 1419 r 25
+  collect 8392 x3 quest 2583.1 npc 5992
+  collect 8392 x1 quest 2585.3 npc 5992
+  collect 8392 x2 quest 2581.2 npc 5992
+
+step Shadowsworn Cultists: Chains That Bind
+  when onquest 81917
+  zone Blasted Lands
+  tip The Shadowsworn Cultists, Thugs and Adepts (51-53) camp in the eastern hills south of the Ashmane Boars.
+  collect 220214 x5 quest 81917.1 @62.6,41.4 map 1419 -- Infernal Chain Link
+
+step Blasted Lands: Scorpok Stingers
+  when onquest 2581
+  zone Blasted Lands
+  tip Work the Scorpok Stingers (50-51) across the western flats (44.2,19.8 to 48.8,23.8), staying west of the level-60 Snickerfang Matriarchs to the east.
+  loop
+  goto 44.2,19.8 map 1419 r 30
+  goto 46.2,22.6 map 1419 r 30
+  goto 48.8,23.8 map 1419 r 30
+  collect 8393 x1 quest 2581.3 npc 5988
+  collect 8393 x2 quest 2583.2 npc 5988
+  collect 8393 x3 quest 2585.1 npc 5988
 
 step Blasted Lands: Snickerfang Hyenas
   when onquest 2581
   zone Blasted Lands
-  tip Work the Snickerfang Hyenas (49-50) across the central flats west of the road (49.1,36.6 to 51.0,36.5), well clear of the level-60 Snickerfang Matriarchs to the north-east.
+  tip Work the Snickerfang Hyenas (49-50) across the central flats west of the road (49.1,36.6 to 51.0,36.5), staying west of the level-60 Snickerfang Matriarchs to the north-east.
   loop
   goto 49.1,36.56 map 1419 r 30
   goto 51.03,36.46 map 1419 r 30
-  collect 8392 x3 quest 2583.1 npc 5985
-  collect 8392 x1 quest 2585.3 npc 5985
-  collect 8392 x2 quest 2581.2 npc 5985
+  collect 8391 x3 quest 2581.1 npc 5985
+  collect 8391 x2 quest 2603.2 npc 5985
 
 step The bloodmages
   when onquest 2581
@@ -662,6 +693,11 @@ step The bloodmages
   turnin 2581                         -- Bloodmage Drazial
   turnin 2601                         -- Bloodmage Lynnore
   turnin 2603
+
+step Bloodmage Lynnore: Chains That Bind hand-in
+  when complete 81917
+  zone Blasted Lands
+  turnin 81917                        -- Bloodmage Lynnore
 
 step Fly to Undercity
   zone Swamp of Sorrows
@@ -701,7 +737,7 @@ step Apothecary Zinge
 step Chemist Cuely
   when complete 3568
   zone Undercity
-  tip Only if you still carry Seeping Corruption from an earlier pass.
+  tip Turn in Seeping Corruption to Chemist Cuely in the Apothecarium and hand the follow-up right beside him to Thersa Windsong.
   turnin 3568                         -- Chemist Cuely, the Apothecarium
 
 step Thersa Windsong

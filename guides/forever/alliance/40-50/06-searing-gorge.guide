@@ -120,12 +120,27 @@ step Velarok Windblade
   accept 3442
 
 # ---------------------------------------------------------------- The Cauldron
-step Golems and elementals
+step Heavy War Golems: Cauldron rim
   zone Searing Gorge
-  tip Heavy War Golems patrol the floor of the Cauldron below Velarok; Magma Elementals drift among them. Golems and elementals drop the oil, elementals the hearts.
-  collect 10509 quest 3442            -- Heart of Flame
-  collect 10511 quest 3442            -- Golem Oil
+  loop
+  tip Heavy War Golems patrol the upper Cauldron rim below Velarok along this four-point loop and drop Golem Oil too — pull the level 49 golems one at a time and watch for Slave Master Blackheart (rare, 50) patrolling the rim. If the rim is contested, you can optionally ride down the Cauldron ramp for extra golems on the floor, staying clear of Dark Iron Sentries and Scald (rare, 49).
+  goto 39.86,44.17 map 1427 r 25
+  goto 43.26,44.02 map 1427 r 25
+  goto 47.66,39.48 map 1427 r 25
+  goto 50.90,38.71 map 1427 r 25
   kill 5854 quest 7723                -- Heavy War Golem
+  collect 10511 quest 3442 npc 5854   -- Golem Oil
+
+step Magma and Blazing Elementals
+  zone Searing Gorge
+  loop
+  tip Magma and Blazing Elementals roam the open lava floor east of the Cauldron along this loop and drop Hearts of Flame, staying away from the Slag Pit elites and patrolling Infernus Siege Giants.
+  goto 45.49,47.81 map 1427 r 25
+  goto 53.78,47.2 map 1427 r 25
+  goto 57.56,46.7 map 1427 r 25
+  goto 57.56,45.02 map 1427 r 25
+  goto 55.57,40.62 map 1427 r 25
+  collect 10509 quest 3442            -- Heart of Flame
 
 step Velarok Windblade
   turnin 3442
@@ -170,7 +185,11 @@ step Velarok Windblade
   turnin 3443
 
 step Searing Lava Spiders
-  tip Ride west onto the lava plateaus south of Firewatch Ridge for the Searing Lava Spiders (47-49). Pull them one at a time and stay south of the Twilight elite camp on the ridge.
+  loop
+  tip Ride south-west onto the lava plateaus for the Searing Lava Spiders (47-49). Pull them one at a time, staying along this western stretch away from the Anvilrage elites to the east and Smoldar (rare, 50) to the north-east.
+  goto 26.04,69.17 map 1427 r 25
+  goto 22.84,74.89 map 1427 r 25
+  goto 22.03,77.29 map 1427 r 25
   kill 5858 quest 7724                -- Searing Lava Spider
 
 step Weathered Etching

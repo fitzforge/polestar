@@ -12,6 +12,7 @@ const {
 	flagGoal,
 	flagGrind,
 	compare,
+	mergeFlags,
 	threatTo,
 	readCensus,
 	censusFromSummary,
@@ -274,10 +275,10 @@ test('overVerified and compare re-check signed-off over and target baseline rows
 	assert.equal(overVerified(overFlag, { donePeople: 20, doneP25: 50.5, deathPeople: 2, deathsByMob: 0 }), false);
 
 	const baseline = [
-		{ key: overFlag.key, kind: 'over', reason: 'checked', evidence: 'done by 50' },
-		{ key: targetFlag.key, kind: 'target', reason: 'checked', evidence: 'done by 50' },
-		{ key: packFlag.key, kind: 'pack', reason: 'checked', evidence: 'done by 50' },
-		{ key: eliteFlag.key, kind: 'elite', reason: 'checked', evidence: 'done by 50' },
+		{ key: overFlag.key, kind: 'over', mobs: overFlag.mobs, reason: 'checked', evidence: 'done by 50' },
+		{ key: targetFlag.key, kind: 'target', mobs: targetFlag.mobs, reason: 'checked', evidence: 'done by 50' },
+		{ key: packFlag.key, kind: 'pack', mobs: packFlag.mobs, reason: 'checked', evidence: 'done by 50' },
+		{ key: eliteFlag.key, kind: 'elite', mobs: eliteFlag.mobs, reason: 'checked', evidence: 'done by 50' },
 	];
 	const recByKey = new Map([
 		[overFlag.key, { donePeople: 25, doneP25: 50.1, deathPeople: 1, deathsByMob: 1 }], // passes
@@ -296,16 +297,21 @@ test('overVerified and compare re-check signed-off over and target baseline rows
 	assert.deepEqual(resAll.unverified.map((f) => f.key).sort(), [targetFlag.key, packFlag.key].sort());
 });
 
-test('baselineEvidenceOk rejects no-data and PENDING evidence on over/target rows unless census-cleared', () => {
+test('baselineEvidenceOk rejects no-data and PENDING evidence on over/target rows unless census-cleared in evidence', () => {
 	assert.equal(baselineEvidenceOk({ kind: 'over', reason: 'tip added', evidence: 'PENDING review' }), false);
 	assert.equal(baselineEvidenceOk({ kind: 'over', reason: 'tip added', evidence: 'recordings: no objective ticks' }), false);
 	assert.equal(baselineEvidenceOk({ kind: 'target', reason: 'tip added', evidence: 'recordings: done by 0 (median null)' }), false);
-	assert.equal(baselineEvidenceOk({ kind: 'over', reason: 'event creature players never fight', evidence: 'done by 0' }), true);
+	// Free-text phrases in reason ("event creature", "never fight") must never bypass zero-data evidence.
+	assert.equal(baselineEvidenceOk({ kind: 'over', reason: 'event creature players never fight', evidence: 'done by 0' }), false);
+	assert.equal(baselineEvidenceOk({ kind: 'over', reason: 'met friendly in town', evidence: 'done by 0' }), false);
+	// Genuine census outcomes recorded in evidence still pass.
+	assert.equal(baselineEvidenceOk({ kind: 'over', reason: 'npc cleared', evidence: 'census: met friendly by 40, done by 0' }), true);
+	assert.equal(baselineEvidenceOk({ kind: 'over', reason: 'npc absent', evidence: 'census: never met across 200 passers, done by 0' }), true);
 	assert.equal(baselineEvidenceOk({ kind: 'over', reason: 'tip added', evidence: 'recordings: done by 42 (p25 51.8), deaths 0' }), true);
 	assert.equal(baselineEvidenceOk({ kind: 'elite', reason: 'tip added', evidence: 'PENDING review' }), true);
 
 	const flag = { key: 'g|kill 1.1|over', kind: 'over', margin: 2, mobs: ['Foo 55-55 x2'] };
-	const badBase = [{ key: flag.key, kind: 'over', reason: 'tip added', evidence: 'PENDING' }];
+	const badBase = [{ key: flag.key, kind: 'over', mobs: flag.mobs, reason: 'players never fight it', evidence: 'PENDING' }];
 	assert.equal(compare([flag], badBase, null, { strictBaseline: false }).fail.length, 0);
 	const strict = compare([flag], badBase, null, { strictBaseline: true });
 	assert.deepEqual(strict.unverified.map((f) => f.key), [flag.key]);
@@ -367,24 +373,276 @@ test('the sweep leaves out Hillsbrad\'s group-only Captive Fire Elemental and st
 	assert.deepEqual(flags.filter((f) => f.quest === 87491).map((f) => f.key), []);
 });
 
-test('mobsChanged rejects a baseline match when the nearby enemy set becomes disjoint under the same key', () => {
+test('mobsChanged rejects a baseline match when any new enemy name appears under the same key', () => {
 	assert.deepEqual([...mobNamesOf(['Firegut Brute 52-53 x2', 'Volchan 60-60'])], ['Firegut Brute', 'Volchan']);
-	const row = { key: 'g|kill 1.1|elite', kind: 'elite', mobs: ['Grimroot 60-60'], reason: 'checked', evidence: 'done by 50' };
-	const sameMob = { key: 'g|kill 1.1|elite', kind: 'elite', margin: 2, mobs: ['Grimroot 60-60 x2'] };
-	const partialOverlap = { key: 'g|kill 1.1|elite', kind: 'elite', margin: 2, mobs: ['Grimroot 60-60', 'Head Scratcher 59-60'] };
+	const row = { key: 'g|kill 1.1|elite', kind: 'elite', mobs: ['Grimroot 60-60', 'Old Guard 58-58'], reason: 'checked', evidence: 'done by 50' };
+	const sameMob = { key: 'g|kill 1.1|elite', kind: 'elite', margin: 2, mobs: ['Grimroot 60-60 x2', 'Old Guard 58-58'] };
+	const subsetMob = { key: 'g|kill 1.1|elite', kind: 'elite', margin: 2, mobs: ['Grimroot 60-60'] };
+	const addedMob = { key: 'g|kill 1.1|elite', kind: 'elite', margin: 2, mobs: ['Grimroot 60-60', 'Head Scratcher 59-60'] };
 	const disjointMob = { key: 'g|kill 1.1|elite', kind: 'elite', margin: 2, mobs: ['Head Scratcher 59-60 x4'] };
+	const missingRowMobs = { key: 'g|kill 1.1|elite', kind: 'elite', reason: 'checked', evidence: 'done by 50' };
+	const emptyRowMobs = { key: 'g|kill 1.1|elite', kind: 'elite', mobs: [], reason: 'checked', evidence: 'done by 50' };
 	const packFlag = { key: 'g|kill 1.1|pack', kind: 'pack', margin: 2, mobs: ['8 spawns 59+'] };
 	assert.equal(mobsChanged(sameMob, row), false);
-	assert.equal(mobsChanged(partialOverlap, row), false);
+	assert.equal(mobsChanged(subsetMob, row), false);
+	assert.equal(mobsChanged(addedMob, row), true);
 	assert.equal(mobsChanged(disjointMob, row), true);
+	assert.equal(mobsChanged(sameMob, missingRowMobs), true);
+	assert.equal(mobsChanged(sameMob, emptyRowMobs), true);
 	assert.equal(mobsChanged(packFlag, { ...row, kind: 'pack', mobs: ['6 spawns 58+'] }), false);
+	assert.equal(mobsChanged(packFlag, { ...missingRowMobs, kind: 'pack' }), false);
 
 	assert.equal(compare([sameMob], [row]).fail.length, 0);
-	const drift = compare([disjointMob], [row]);
-	assert.equal(drift.unverified.length, 1);
-	assert.equal(drift.fail.length, 1);
-	assert.equal(drift.fail[0].mobsChanged, true);
-	assert.deepEqual(drift.fail[0].baselineMobs, ['Grimroot 60-60']);
+	assert.equal(compare([subsetMob], [row]).fail.length, 0);
+	assert.equal(compare([sameMob], [missingRowMobs]).fail.length, 1);
+	assert.equal(compare([sameMob], [emptyRowMobs]).fail.length, 1);
+	for (const drifted of [addedMob, disjointMob]) {
+		const drift = compare([drifted], [row]);
+		assert.equal(drift.unverified.length, 1);
+		assert.equal(drift.fail.length, 1);
+		assert.equal(drift.fail[0].mobsChanged, true);
+		assert.deepEqual(drift.fail[0].baselineMobs, ['Grimroot 60-60', 'Old Guard 58-58']);
+	}
+});
+
+test('evidence checks every selectable spot, preserves equal-margin repeated step spots, and supports structured itemLoots', () => {
+	const fakeGeo = { toWorld: (map, x, y) => ({ c: map, wx: x * 10, wy: y * 10 }) };
+	const rec = {
+		deaths: [
+			// Primary pin (10,10) has 0 deaths; secondary spot (80,80) has 3 deaths (2 by flagged mob).
+			{ person: 'd1', side: 'H', map: 1, x: 80, y: 80, killerName: 'Admiral Lamora' },
+			{ person: 'd2', side: 'H', map: 1, x: 81, y: 80, killerName: 'Admiral Lamora' },
+			{ person: 'd3', side: 'H', map: 1, x: 80, y: 81, killerName: 'Other Mob' },
+			// Unlinked item spot (45,78) has 1 death by Pylon Protector.
+			{ person: 'a1', side: 'A', map: 2, x: 46, y: 78, killerName: 'Pylon Protector' },
+		],
+		ticks: {
+			'H:95121.2': Array.from({ length: 40 }, (_, i) => [`h${i}`, 40.5]),
+		},
+		itemLoots: {
+			'A:255662': Array.from({ length: 25 }, (_, i) => [`p${i}`, 45.2, 2, 45.9, 78.2]),
+		},
+	};
+	const idx = indexRecordings(rec, fakeGeo);
+
+	// 1. Unsafe secondary selectable spot is caught even when primary pin is safe.
+	const secondaryFlag = {
+		key: 'forever/horde/40-50/01b-riverglades.guide|collect 95121.2|over',
+		guide: 'forever/horde/40-50/01b-riverglades.guide',
+		quest: 95121,
+		oi: 2,
+		kind: 'over',
+		margin: 2,
+		mobs: ['Admiral Lamora 45-45 x3'],
+		at: { map: 1, x: 10, y: 10, f: 'l' },
+		spots: [{ map: 1, x: 10, y: 10, f: 'l' }, { map: 1, x: 80, y: 80, f: 'l' }],
+		flaggedSpots: [{ map: 1, x: 80, y: 80, f: 'l' }],
+	};
+	const secEv = evidence(idx, secondaryFlag, fakeGeo);
+	assert.equal(secEv.deathPeople, 3);
+	assert.equal(secEv.deathsByMob, 2);
+	assert.equal(secEv.worstSpot.x, 80);
+	assert.equal(overVerified(secondaryFlag, secEv), false);
+
+	// 2. Equal-margin repeated step: a harmless earlier step sharing the same key cannot erase the second step's deaths.
+	const merged = mergeFlags([
+		{
+			key: secondaryFlag.key,
+			guide: secondaryFlag.guide,
+			step: 1,
+			quest: 95121,
+			oi: 2,
+			kind: 'over',
+			margin: 2,
+			mobs: ['Safe Scout 45-45 x2'],
+			at: { map: 1, x: 10, y: 10, f: 'l' },
+			spots: [{ map: 1, x: 10, y: 10, f: 'l' }],
+			flaggedSpots: [{ map: 1, x: 10, y: 10, f: 'l' }],
+		},
+		{
+			key: secondaryFlag.key,
+			guide: secondaryFlag.guide,
+			step: 2,
+			quest: 95121,
+			oi: 2,
+			kind: 'over',
+			margin: 2,
+			mobs: ['Admiral Lamora 45-45 x3'],
+			at: { map: 1, x: 80, y: 80, f: 'l' },
+			spots: [{ map: 1, x: 80, y: 80, f: 'l' }],
+			flaggedSpots: [{ map: 1, x: 80, y: 80, f: 'l' }],
+		},
+	]);
+	assert.equal(merged.length, 1);
+	assert.equal(merged[0].spots.length, 2);
+	assert.equal(merged[0].flaggedSpots.length, 2);
+	const mergedEv = evidence(idx, merged[0], fakeGeo);
+	assert.equal(mergedEv.deathsByMob, 2);
+	assert.equal(mergedEv.deathPeople, 3);
+	assert.equal(overVerified(merged[0], mergedEv), false);
+
+	// 3. Unlinked item collect clears on structured itemLoots evidence and rejects without it (no free-text bypass).
+	const itemFlag = {
+		key: 'forever/40-50/shendralas.guide@Alliance|collect item 255662|over',
+		guide: 'forever/40-50/shendralas.guide@Alliance',
+		quest: null,
+		oi: null,
+		item: 255662,
+		kind: 'over',
+		margin: 12,
+		mobs: ['Pylon Protector 61-61 x8'],
+		at: { map: 2, x: 45.9, y: 78.2, f: 'l' },
+		spots: [{ map: 2, x: 45.9, y: 78.2, f: 'l' }],
+		flaggedSpots: [{ map: 2, x: 45.9, y: 78.2, f: 'l' }],
+	};
+	const itemEv = evidence(idx, itemFlag, fakeGeo);
+	assert.equal(itemEv.donePeople, 25);
+	assert.equal(itemEv.deathPeople, 1);
+	assert.equal(itemEv.deathsByMob, 1);
+	assert.equal(overVerified(itemFlag, itemEv), true);
+
+	const noLootIdx = indexRecordings({ deaths: rec.deaths, ticks: rec.ticks }, fakeGeo);
+	const noLootEv = evidence(noLootIdx, itemFlag, fakeGeo);
+	assert.equal(noLootEv.donePeople, 0);
+	assert.equal(overVerified(itemFlag, noLootEv), false);
+	const baseRow = [{ key: itemFlag.key, kind: 'over', mobs: itemFlag.mobs, reason: 'players never fight them', evidence: 'done by 25' }];
+	assert.equal(compare([itemFlag], baseRow, new Map([[itemFlag.key, noLootEv]])).fail.length, 1);
+	assert.equal(compare([itemFlag], baseRow, new Map([[itemFlag.key, itemEv]])).fail.length, 0);
+
+	// 4. Array-form Horde itemLoots must never cross-faction approve an Alliance flag.
+	const hordeArrayIdx = indexRecordings({
+		deaths: [],
+		ticks: {},
+		itemLoots: Array.from({ length: 25 }, (_, i) => ({ person: `h${i}`, side: 'H', item: 255662, lv: 45.2, map: 2, x: 45.9, y: 78.2 })),
+	}, fakeGeo);
+	const crossEv = evidence(hordeArrayIdx, itemFlag, fakeGeo);
+	assert.equal(crossEv.donePeople, 0);
+	assert.equal(overVerified(itemFlag, crossEv), false);
+
+	// 5. Same-faction itemLoots at an unflagged spot 400+ yd away must not approve a flagged spot with 0 local loot.
+	const twoSpotItemFlag = {
+		...itemFlag,
+		spots: [{ map: 2, x: 5.0, y: 5.0, f: 'l' }, { map: 2, x: 45.9, y: 78.2, f: 'l' }],
+		flaggedSpots: [{ map: 2, x: 45.9, y: 78.2, f: 'l' }],
+	};
+	const farLootIdx = indexRecordings({
+		deaths: [],
+		ticks: {},
+		itemLoots: Array.from({ length: 25 }, (_, i) => ({ person: `a${i}`, side: 'A', item: 255662, lv: 45.2, map: 2, x: 5.0, y: 5.0 })),
+	}, fakeGeo);
+	const farEv = evidence(farLootIdx, twoSpotItemFlag, fakeGeo);
+	assert.equal(farEv.donePeople, 0);
+	assert.equal(overVerified(twoSpotItemFlag, farEv), false);
+
+	// 6. Two flagged spots 400+ yd apart: 25 pickups at flagged spot A cannot clear flagged spot B with 0 local pickups.
+	const twoFlaggedItem = {
+		...itemFlag,
+		spots: [{ map: 2, x: 5.0, y: 5.0, f: 'l' }, { map: 2, x: 45.9, y: 78.2, f: 'l' }],
+		flaggedSpots: [{ map: 2, x: 5.0, y: 5.0, f: 'l' }, { map: 2, x: 45.9, y: 78.2, f: 'l' }],
+	};
+	const splitIdx = indexRecordings({
+		deaths: [{ person: 'a1', side: 'A', map: 2, x: 46.0, y: 78.2, killerName: 'Pylon Protector' }],
+		ticks: {},
+		itemLoots: Array.from({ length: 25 }, (_, i) => ({ person: `a${i}`, side: 'A', item: 255662, lv: 45.2, map: 2, x: 5.0, y: 5.0 })),
+	}, fakeGeo);
+	const splitEv = evidence(splitIdx, twoFlaggedItem, fakeGeo);
+	assert.equal(splitEv.donePeople, 0);
+	assert.equal(splitEv.deathPeople, 1);
+	assert.equal(overVerified(twoFlaggedItem, splitEv), false);
+});
+
+test('sweep checks 6th+ selectable spots and never sums disjoint points into a phantom pack (reference data)', { skip: !hasData && 'no data/forever' }, () => {
+	const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'polestar-danger-spots-'));
+	try {
+		const dir = path.join(tmp, 'forever', 'alliance');
+		fs.mkdirSync(dir, { recursive: true });
+		const rel = 'forever/alliance/test-spots.guide';
+		// 6-point loop in Duskwood where points 1-5 are safe town/road points and point 6 sits beside Mor'Ladim (16.8,37.8).
+		fs.writeFileSync(path.join(tmp, rel), [
+			'guide forever/alliance/test-spots',
+			'title Test Spots',
+			'faction Alliance',
+			'levels 20-25',
+			'zone Duskwood',
+			'',
+			'step Six-point loop with 6th spot near Mor\'Ladim',
+			'  zone Duskwood',
+			'  loop',
+			'  goto 73.5,46.0 map 1431 r 20',
+			'  goto 74.5,46.0 map 1431 r 20',
+			'  goto 75.5,46.0 map 1431 r 20',
+			'  goto 76.5,46.0 map 1431 r 20',
+			'  goto 77.5,46.0 map 1431 r 20',
+			'  goto 16.8,37.8 map 1431 r 20',
+			'  collect 11515 x6',
+			'',
+		].join('\n'));
+		const levels = new Map([['forever/alliance/test-spots', { start: 20, q: new Map() }]]);
+		const { flags } = sweep({ dataDir: DATA, guidesDir: tmp, levels, guides: [rel] });
+		const eliteFlag = flags.find((f) => f.goal === 'collect item 11515' && f.kind === 'elite');
+		assert.ok(eliteFlag, '6th selectable spot near Mor\'Ladim is scanned and flagged');
+		assert.equal(eliteFlag.spots.length, 6, 'all 6 selectable spots are retained on the flag');
+		assert.ok(eliteFlag.flaggedSpots.some((s) => s.x === 16.8 && s.y === 37.8), 'flaggedSpots pinpoints the 6th spot');
+	} finally {
+		fs.rmSync(tmp, { recursive: true, force: true });
+	}
+});
+
+test('sweep does not sum three disjoint 2-mob points into a phantom pack (reference data)', { skip: !hasData && 'no data/forever' }, () => {
+	// Pick three disjoint points on the same map where each point alone has 2-4 spawns >= level+2 (<6)
+	// so summing across the three points would hit >=6, while per-spot evaluation stays below 6.
+	const npcsData = JSON.parse(fs.readFileSync(path.join(DATA, 'npcs.json'), 'utf8'));
+	const { Geo } = require('../tools/lib/planner/geo.js');
+	const geo = new Geo(
+		JSON.parse(fs.readFileSync(path.join(DATA, 'map-frames.json'), 'utf8')),
+		JSON.parse(fs.readFileSync(path.join(DATA, 'zones.json'), 'utf8')),
+	);
+	const map = 1431; // Duskwood
+	const pts = [];
+	for (const n of Object.values(npcsData)) {
+		if (!n.spawns || !n.spawns[map] || !n.level || n.level < 22 || n.level > 30 || n.rank) continue;
+		const s = n.spawns[map];
+		for (const [x, y] of s.pts || []) {
+			const w = geo.toWorld(map, x, y, s.f === 'e' ? 'e' : 'l');
+			if (w) pts.push({ x, y, f: s.f || 'l', wx: w.wx ?? w[0], wy: w.wy ?? w[1] });
+		}
+	}
+	// Find 3 points >= 150 yd apart, each having 2..4 spawns within 40 yd.
+	const picked = [];
+	for (const p of pts) {
+		if (picked.some((q) => Math.hypot(p.wx - q.wx, p.wy - q.wy) < 150)) continue;
+		const cnt = pts.filter((q) => Math.hypot(p.wx - q.wx, p.wy - q.wy) <= 40).length;
+		if (cnt >= 2 && cnt <= 4) {
+			picked.push(p);
+			if (picked.length === 3) break;
+		}
+	}
+	assert.equal(picked.length, 3, 'found 3 disjoint Duskwood points with 2-4 spawns each');
+	const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'polestar-danger-pack-'));
+	try {
+		const dir = path.join(tmp, 'forever', 'alliance');
+		fs.mkdirSync(dir, { recursive: true });
+		const rel = 'forever/alliance/test-phantom-pack.guide';
+		fs.writeFileSync(path.join(tmp, rel), [
+			'guide forever/alliance/test-phantom-pack',
+			'title Test Phantom Pack',
+			'faction Alliance',
+			'levels 18-22',
+			'zone Duskwood',
+			'',
+			'step Three disjoint pairs',
+			'  zone Duskwood',
+			'  loop',
+			...picked.map((p) => `  goto ${p.x},${p.y} map ${map} r 20`),
+			'  collect 11515 x6',
+			'',
+		].join('\n'));
+		const levels = new Map([['forever/alliance/test-phantom-pack', { start: 18, q: new Map() }]]);
+		const { flags } = sweep({ dataDir: DATA, guidesDir: tmp, levels, guides: [rel] });
+		assert.equal(flags.filter((f) => f.kind === 'pack').length, 0, 'three disjoint pairs must not combine into a phantom pack');
+	} finally {
+		fs.rmSync(tmp, { recursive: true, force: true });
+	}
 });
 
 test('sweep isolates class-only turn-in XP and checks required unlinked collects (reference data)', { skip: !hasData && 'no data/forever' }, () => {
@@ -425,4 +683,78 @@ test('sweep isolates class-only turn-in XP and checks required unlinked collects
 	} finally {
 		fs.rmSync(tmp, { recursive: true, force: true });
 	}
+});
+
+test('flagGoal reports a rare with multiple spawn candidates as rare only, never over or pack', () => {
+	const rareMobs = {
+		1: { name: 'Target', level: 8, levelMax: 8, rank: 0 },
+		2: { name: 'Stormherald Ukta', level: 12, levelMax: 12, rank: 4 },
+	};
+	const flags = flagGoal({
+		goal: { t: 'kill', npc: 1 },
+		level: 8.5,
+		near: [{ id: 1, count: 1, dmin: 0 }, { id: 2, count: 6, dmin: 15 }],
+		npcs: rareMobs,
+		group: false,
+	});
+	assert.deepEqual(flags.map((f) => f.kind), ['rare']);
+});
+
+test('sweep uses s.more for never-met census only and keeps overflow points out of the static threat grid', (t) => {
+	const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'polestar-danger-more-'));
+	t.after(() => fs.rmSync(tmp, { recursive: true, force: true }));
+	const dataDir = path.join(tmp, 'data');
+	const guidesDir = path.join(tmp, 'guides');
+	const recDir = path.join(tmp, 'rec');
+	fs.mkdirSync(dataDir, { recursive: true });
+	fs.mkdirSync(path.join(guidesDir, 'forever', 'alliance'), { recursive: true });
+	fs.mkdirSync(recDir, { recursive: true });
+
+	// Map 1431: 1000 x 1000 yd frame (1 map pct = 10 yd).
+	fs.writeFileSync(path.join(dataDir, 'zones.json'), JSON.stringify({
+		1431: { id: 1431, name: 'Test Zone', areaId: 10, parent: 1415, type: 3 },
+	}));
+	const frame = { 1431: { c: 0, left: 1000, right: 0, top: 1000, bottom: 0 } };
+	fs.writeFileSync(path.join(dataDir, 'map-frames.json'), JSON.stringify({ era: frame, forever: frame }));
+	// NPC 101: peaceful high-level town NPC whose pts spawn sits right at the goal (50,50) and whose
+	// overflow s.more spawn sits at (10,10) where CENSUS_MIN players walk past without meeting it.
+	// NPC 102: roaming elite whose pts spawn is far away (90,90) and only an overflow s.more point sits at (50,50).
+	fs.writeFileSync(path.join(dataDir, 'npcs.json'), JSON.stringify({
+		101: { id: 101, name: 'Town Scholar', level: 55, levelMax: 55, rank: 0, spawns: { 1431: { pts: [[50, 50], [50.5, 50]], more: [[10, 10]] } } },
+		102: { id: 102, name: 'Roaming Elite', level: 55, levelMax: 55, rank: 1, spawns: { 1431: { pts: [[90, 90]], more: [[50, 50]] } } },
+	}));
+	for (const f of ['quests.json', 'objects.json', 'items.json', 'meta.json']) {
+		fs.writeFileSync(path.join(dataDir, f), '{}');
+	}
+	const rel = 'forever/alliance/test-more.guide';
+	fs.writeFileSync(path.join(guidesDir, rel), [
+		'guide forever/alliance/test-more',
+		'title Test More',
+		'faction Alliance',
+		'levels 20-25',
+		'zone Test Zone',
+		'',
+		'step Collect at town square',
+		'  zone Test Zone',
+		'  collect 99999 x1 @50,50 map 1431',
+		'',
+	].join('\n'));
+	for (let i = 0; i < CENSUS_MIN; i++) {
+		fs.writeFileSync(path.join(recDir, `p${i}.json`), JSON.stringify({
+			contributor: `p${i}`,
+			char: { faction: 'Alliance' },
+			events: [{ e: 'unit', npc: 999, react: 'friendly', map: 1431, x: 10, y: 10 }],
+		}));
+	}
+	const levels = new Map([['forever/alliance/test-more', { start: 20, q: new Map() }]]);
+	// Without census: Town Scholar (pts at 50,50) flags `over`, while Roaming Elite (more-only at 50,50) does NOT flag `elite`.
+	const raw = sweep({ dataDir, guidesDir, levels, guides: [rel] });
+	assert.deepEqual(raw.flags.map((f) => f.kind), ['over']);
+	assert.ok(raw.flags[0].mobs.some((m) => m.includes('Town Scholar')));
+	assert.equal(raw.flags.filter((f) => f.kind === 'elite').length, 0);
+
+	// With census: passers-by at Town Scholar's s.more point (10,10) clear it via never-met.
+	const withCensus = sweep({ dataDir, guidesDir, levels, guides: [rel], archive: recDir });
+	assert.equal(withCensus.flags.length, 0, 'Town Scholar cleared via s.more census passers-by');
+	assert.ok(withCensus.census.cleared.some((c) => c.id === 101 && c.why === 'never met'));
 });

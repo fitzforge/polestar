@@ -1003,7 +1003,6 @@
 		"data/route-fixes.json overrides.pairs a=turnin 253 b=accept 583 Alliance": "no guide has quest 253 (0.4.0)",
 		"data/route-fixes.json overrides.pairs a=turnin 4261 b=turnin 4496 Alliance": "no guide has quest 4261 (2026-11-20: Arei's escort (Ancient Spirit) ends at Kayneth Stillwind in Forest Song, south of 50-60/03's Felwood pass, which goes north from the Emerald Sanctuary to Timbermaw and Winterspring)",
 		"data/route-fixes.json overrides.pairs a=turnin 5542 b=task 6024": "no guide has quest 6024 (2026-11-20: the Alliance 50-60 redraw left it out and the Horde route skips it)",
-		"data/route-fixes.json overrides.skip q=1065 Horde": "no guide has quest 1065 (2026-12-11 route rework: Journey to Tarren Mill skipped on Horde 1-40 after moving 1063-1064 turn-ins to 04-the-barrens; skip keeps a build from taking it back)",
 		"data/route-fixes.json overrides.skip q=115 Alliance": "no guide has quest 115 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=1151 Horde": "no guide has quest 1151 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=1282 Alliance": "no guide has quest 1282 (0.4.0)",

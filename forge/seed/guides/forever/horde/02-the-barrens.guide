@@ -412,7 +412,7 @@ step The Barrens: kill these as you meet them
   zone The Barrens
   tip The pools lie just north of Regthar. Walk into the water to explore them; the Laden Mushrooms for Helbrim grow around them. Kill every Kolkar you pass for bracers. Barak Kodobane stands in the Kolkar camp west of the pools.
   tip Careful: the Kolkar stand in packs around their camp west of the pools, and the Stormers cast from range: pull them one at a time from the edge. When anyone starts Regthar's Counterattack!, Kolkar Invaders (16-17) and Warlord Krom'zar (20, elite) charge his watch post: keep away from it until the attack is over.
-  collect 5030 quest 855.1
+  collect 5030 quest 855.1 @43.57,23.40 map 1413
   complete 870 @45.3,22.8
   collect 5012 quest 848.1
   collect 5022 quest 850.1
@@ -1219,12 +1219,21 @@ step Malaka'jin
 
 step Webwinder Path: kill these as you meet them
   zone Stonetalon Mountains
-  tip North up the road from Malaka'jin: Grundig Darkcloud and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers and Venomspitters lurk in the webs on both sides of the path all the way up. Pick up Deepmoss Eggs among the webs for Mebok as you go.
+  tip North up the road from Malaka'jin: Grundig Darkcloud and his Grimtotem Brutes hold the bend in the road, and the Deepmoss Creepers lurk in the webs on both sides of the path. Pick up Deepmoss Eggs among the webs for Mebok as you go.
   kill 11858 quest 6629.1
   kill 11912 quest 6629.2
   kill 4005 quest 6461.1
-  kill 4007 quest 6461.2
   collect 5570 quest 1069 @61.4,56.7 map 1442 -- Deepmoss Eggs, along the eastern Webwinder Path clear of Besseleth
+
+step Webwinder Path: Deepmoss Venomspitters
+  zone Stonetalon Mountains
+  loop
+  tip Work the Deepmoss Venomspitters along the eastern Webwinder Path clear of Besseleth (21, elite) in the south-west web.
+  goto 61.18,57.25 map 1442 r 25
+  goto 60.99,66.39 map 1442 r 25
+  goto 53.97,61.45 map 1442 r 25
+  goto 53.24,55.43 map 1442 r 25
+  kill 4007 quest 6461.2
 
 step Ziz Fizziks
   tip The road climbs north as the Webwinder Path. Ziz Fizziks has a hut where the road forks east to Windshear Crag.

@@ -190,9 +190,9 @@ return {
 	["Ride west across the {zone:1428} to the ruins south of the Blackrock camp: {npc:9176} (54) stands among the Blackrock Worgs, Soldiers and Sorcerers (54-55) — all of them drop Blackrock Medallions for {quest:4283} as you clear around him. Pull nearby Slayers first and watch for Gruklash (59, rare) patrolling the hills nearby."] = "",
 
 	-- Step 39: Burning Steppes: FIFTY! YEP!
-	-- {npc:9177} Oralius · {area:2418} Morgan's Vigil
+	-- {area:2418} Morgan's Vigil · {area:251} Flame Crest
 	-- plural, as words: Blackrock Medallions = {item:11467} Blackrock Medallion · Slavering Ember Worgs = {npc:9694} Slavering Ember Worg · Ember Worgs = {npc:9690} Ember Worg
-	["Finish {npc:9177}'s fifty Blackrock Medallions (80% drop) across the safe level 51-54 worgs: Slavering Ember Worgs (53-54) across the central plains (63.1,54.3 to 72.4,46.9) and Ember Worgs (51-52) east of {area:2418} (84.1,60.6 to 89.3,50.7), well clear of the Blackrock camps to the north and Black Dragonflight drakes to the south-west and far east."] = "",
+	["Optional: Blackrock Medallions drop across the Steppes as you quest. If you want to finish all fifty now rather than keeping the quest for later, work the level 51-54 worgs along this loop — Slavering Ember Worgs (53-54) across the central plains (63.1,54.3 to 72.4,46.9) and Ember Worgs (51-52) east of {area:2418} (84.1,60.6 to 89.3,50.7), clear of the Blackrock camps to the north and Black Dragonflight drakes to the south-west and far east. You can move straight on to {area:251} at any time."] = "",
 	-- {item:11467} Blackrock Medallion
 	-- plural, as words: Ember Worgs = {npc:9690} Ember Worg · Slavering Ember Worgs = {npc:9694} Slavering Ember Worg
 	["{item:11467}, from Ember Worgs and Slavering Ember Worgs across the southern and eastern Steppes"] = "",
@@ -255,11 +255,16 @@ return {
 	-- {npc:9177} Oralius · {area:2418} Morgan's Vigil · {zone:1455} Ironforge
 	["Ride back south to {npc:9177} at {area:2418}, then fly straight north to {zone:1455} for the Plaguelands."] = "",
 
-	-- Step 52: Fly to Ironforge
+	-- Step 52: Morgan's Vigil: FIFTY! YEP!
+	-- {npc:9177} Oralius
+	-- plural, as words: Blackrock Medallions = {item:11467} Blackrock Medallion
+	["Hand your fifty Blackrock Medallions to {npc:9177} before flying north."] = "",
+
+	-- Step 53: Fly to Ironforge
 	-- {area:1537} Ironforge · {zone:1423} Eastern Plaguelands
 	["Fly north to {area:1537} for the Western and {zone:1423}."] = "",
 
-	-- Step 53: Royal Historian Archesonus
+	-- Step 54: Royal Historian Archesonus
 	-- {object:171709} High Seat
 	["Archesonus stands beside King Magni in the {object:171709}: the relics you read in the Steppes are his."] = "阿克瑟努斯站在{object:171709}的國王麥格尼身旁：你在燃燒平原閱讀的聖物就是他要的。",
 

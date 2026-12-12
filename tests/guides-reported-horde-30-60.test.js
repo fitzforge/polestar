@@ -1076,7 +1076,9 @@ test('forever/horde/40-50/04-tanaris.guide and 05-the-hinterlands.guide: final r
 	assert.deepEqual([done.map, Math.round(done.x), Math.round(done.y)], [1446, 67, 26], 'the escort points at Torta in the port');
 	const hin = goals('forever/horde/40-50/05-the-hinterlands.guide');
 	const kalaran = at(hin, 'accept 3441', is('accept', 3441));
-	for (const npc of [5846, 5844, 5854]) assert.ok(at(hin, `kill ${npc}`, (g) => g.t === 'kill' && g.npc === npc) < kalaran, `${npc} on the ride from Thorium Point to Velarok`);
+	const flaw = at(hin, 'accept 3442', is('accept', 3442));
+	for (const npc of [5846, 5844]) assert.ok(at(hin, `kill ${npc}`, (g) => g.t === 'kill' && g.npc === npc) < kalaran, `${npc} on the ride from Thorium Point to Velarok`);
+	assert.ok(at(hin, 'kill 5854', (g) => g.t === 'kill' && g.npc === 5854) > flaw, '5854 runs right after Flawless Flame so golems and Golem Oil share one rim loop');
 	assert.deepEqual(compiled(file).steps.filter((step) => step.along).map((step) => step.title), [], 'no "along the way" lists');
 	assert.ok(!compiled(file).steps.some((step) => /Kargath|next guide starts/.test(step.note || '')), 'no tip about Kargath or the next guide');
 });
@@ -1088,7 +1090,7 @@ test('forever/horde/40-50/05-the-hinterlands.guide: final review: no along lists
 	const file = 'forever/horde/40-50/05-the-hinterlands.guide';
 	assert.deepEqual(compiled(file).steps.filter((step) => step.along).map((step) => step.title), [], 'no "along the way" lists');
 	const list = goals(file);
-	assert.equal(list[at(list, 'kill 2926', (g) => g.t === 'kill' && g.npc === 2926)].s, list[at(list, 'kill 4466', (g) => g.t === 'kill' && g.npc === 4466)].s, 'stalkers and scalpers on the temples step');
+	assert.equal(list[at(list, 'kill 4466', (g) => g.t === 'kill' && g.npc === 4466)].s, list[at(list, 'kill 2926', (g) => g.t === 'kill' && g.npc === 2926)].s + 1, 'Shaol\'watha Vilebranch loop sits right beside the hills step (no along list)');
 	assert.ok(!compiled(file).steps.some((step) => /next guide starts/.test(step.note || '')), 'no next-guide tip');
 });
 
