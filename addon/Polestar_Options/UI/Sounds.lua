@@ -12,7 +12,7 @@ local L, Ref = ns.L, ns.Widgets.Ref
 if not ns.RegisterOptions then return end
 
 local NEW = "0.4.5"
-local SEARCH = "sound, sounds, chime, ping, alert, mute, quiet, silent, audio, "
+local SEARCH = "sound, sounds, chime, alert, mute, quiet, silent, audio, "
 
 local function soundsOff() return not ns.Get("ui.sounds") end
 
@@ -76,7 +76,7 @@ local ok, err = ns.RegisterOptions({
 		{ kind = "toggle", key = "ui.sounds", label = L["Polestar sounds"], new = NEW, wide = true,
 			search = SEARCH .. "all sounds, every sound, sound effects, mute polestar, turn off sounds",
 			help = L["Every sound Polestar plays. Off, none of them plays, whatever its own switch below says. The flight arcade's games keep their own sound switch."] },
-		H(sound({ key = "nav.arrivalSound", label = L["Arrival sound"], search = "arrival, waypoint, arrow, ding, map ping",
+		H(sound({ key = "nav.arrivalSound", label = L["Arrival sound"], search = "arrival, waypoint, arrow, ding",
 			help = L["A soft chime when you reach a waypoint."] })),
 		sound({ key = "behavior.whileHereSound", label = L["While you're here"], search = "while you're here, suggestion, new suggestion, ding",
 			help = L["A soft chime for each new suggestion (once when several come together), at the game's sound effects volume."] },

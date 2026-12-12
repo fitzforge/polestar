@@ -1797,7 +1797,8 @@ local function lit() for i, r in ipairs(D.Rows()) do if r.lit then return i end 
 
 // Typing in the search box opens a list right under it with the best settings as they type (Fitz, 0.3.8): each
 // row the setting's label, the words it matches lit, over where it lives (Page · Tab), at most eight in the search's
-// own score order, then "See all N results". The page on screen stays and the box keeps the keyboard.
+// own order (the best tier first, then the score), then "See all N results". The page on screen stays and the box
+// keeps the keyboard.
 #[test]
 fn typing_in_the_search_box_opens_a_dropdown_under_it_with_the_best_settings_in_score_order_while_the_page_stays() {
 	let out = run_mods(
@@ -1809,18 +1810,20 @@ fn typing_in_the_search_box_opens_a_dropdown_under_it_with_the_best_settings_in_
 		typed("minimap icon")
 		local list = PolestarOptionsMatches
 		local point, rel, relPoint = list:GetPoint(1)
-		-- The search's own results, the best first across their groups (one its section's on/off stops after an
-		-- equally good one that works), each as the setting that matched (an inline one on its row when it matched
-		-- better), once.
+		-- The search's own results, the best first across their groups (by tier, then score; one its section's on/off
+		-- stops after an equally good one that works), each as the setting that matched (an inline one on its row
+		-- when it matched better), once.
 		local groups, count = O.Search("minimap icon")
 		local flat = {}
 		for gi, g in ipairs(groups) do
 			for ci, c in ipairs(g.controls) do
 				local s = c.psVia or c
-				flat[#flat + 1] = { key = s.key or O.LabelOf(s), score = c.psScore, stopped = c.psStopped, at = gi * 1000 + ci }
+				flat[#flat + 1] = { key = s.key or O.LabelOf(s), tier = c.psTier, core = c.psCore, score = c.psScore, stopped = c.psStopped, at = gi * 1000 + ci }
 			end
 		end
 		table.sort(flat, function(a, b)
+			if a.tier ~= b.tier then return a.tier < b.tier end
+			if a.core ~= b.core then return a.core > b.core end
 			if a.score ~= b.score then return a.score > b.score end
 			if a.stopped ~= b.stopped then return not a.stopped end
 			return a.at < b.at
@@ -1908,7 +1911,8 @@ fn up_down_and_enter_or_a_click_on_a_row_open_the_setting_on_its_page_lit_and_cl
 }
 
 // "See all N results", the last row, opens the whole results page (as Enter does with no row lit): from the
-// keys (Up from no row lights it) or a click. One result: "See 1 result".
+// keys (Up from no row lights it) or a click. One result: "See 1 result". Related results (a 4-letter word's one
+// letter off: "size", "side") are counted apart: "See all 65 results · 2 related".
 #[test]
 fn see_all_the_dropdown_s_last_row_opens_the_whole_results_page_by_keys_or_a_click() {
 	let out = run_opts(
@@ -1921,13 +1925,13 @@ fn see_all_the_dropdown_s_last_row_opens_the_whole_results_page_by_keys_or_a_cli
 		local rows = D.Rows()
 		local up = { lit = lit(), n = #rows, last = rows[#rows].kind, text = rows[#rows].text }
 		press("ENTER")
-		local keys = { title = PolestarOptions.Title:GetText(), sub = PolestarOptions.Subtitle:GetText(), count = O.results.count, box = box():GetText(), shown = D.Shown() }
+		local keys = { title = PolestarOptions.Title:GetText(), sub = PolestarOptions.Subtitle:GetText(), count = O.results.count, related = O.results.related, box = box():GetText(), shown = D.Shown() }
 		O.Select("guide")
 		typed("glow")
 		rows = D.Rows()
 		local text = rows[#rows].text
 		rowButton(#rows):Click()
-		local mouse = { text = text, title = PolestarOptions.Title:GetText(), count = O.results.count, box = box():GetText(), shown = D.Shown() }
+		local mouse = { text = text, title = PolestarOptions.Title:GetText(), count = O.results.count, related = O.results.related, box = box():GetText(), shown = D.Shown() }
 		typed("sheen")
 		rows = D.Rows()
 		emit({ up = up, keys = keys, mouse = mouse, one = rows[#rows].text })"#
@@ -1938,11 +1942,20 @@ fn see_all_the_dropdown_s_last_row_opens_the_whole_results_page_by_keys_or_a_cli
 	);
 	assert_eq!(out["up"]["lit"], out["up"]["n"], "Up from no row lights the last one");
 	assert_eq!(out["up"]["last"], "all");
+	// The related ones after a middle dot, when there are any.
+	let tail = |v: &Value| match v["related"].as_u64().unwrap() {
+		0 => String::new(),
+		n => format!("  \u{b7}  {n} related"),
+	};
 	let count = out["keys"]["count"].as_u64().unwrap();
-	assert_eq!(out["up"]["text"], format!("See all {count} results").as_str());
-	assert_eq!(out["keys"], json!({ "title": "Search", "sub": format!("{count} settings match"), "count": count, "box": "size", "shown": false }));
+	let rel = tail(&out["keys"]);
+	assert_eq!(out["up"]["text"], format!("See all {count} results{rel}").as_str());
+	assert_eq!(out["keys"]["sub"], format!("{count} settings match{rel}").as_str());
+	assert_eq!(json!([&out["keys"]["title"], &out["keys"]["box"], &out["keys"]["shown"]]), json!(["Search", "size", false]));
 	let count = out["mouse"]["count"].as_u64().unwrap();
-	assert_eq!(out["mouse"], json!({ "text": format!("See all {count} results"), "title": "Search", "count": count, "box": "glow", "shown": false }));
+	let rel = tail(&out["mouse"]);
+	assert_eq!(out["mouse"]["text"], format!("See all {count} results{rel}").as_str());
+	assert_eq!(json!([&out["mouse"]["title"], &out["mouse"]["box"], &out["mouse"]["shown"]]), json!(["Search", "glow", false]));
 	assert_eq!(out["one"], "See 1 result");
 }
 

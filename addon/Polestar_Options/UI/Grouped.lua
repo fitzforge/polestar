@@ -411,12 +411,13 @@ end
 
 local search = O.Search
 
--- While a search is open, each group's hits (by group key).
+-- While a search is open, each group's hits (by group key), the related
+-- ones aside.
 local function searchHits(q, tree)
 	local hits = {}
 	local groups = search(q) or {}
 	for _, gr in ipairs(groups) do
-		for _, c in ipairs(gr.controls or {}) do
+		for _, c in ipairs(not gr.related and gr.controls or {}) do
 			local at = homeOf(c)
 			local g = at and groupOfPage(at.page, tree)
 			if g then hits[g.key] = (hits[g.key] or 0) + 1 end
@@ -438,7 +439,7 @@ end
 
 -- A search result's card is titled with where the setting lives here.
 function O.Search(q)
-	local groups, count, suggestions, page = search(q)
+	local groups, count, suggestions, page, related = search(q)
 	if G.On() and type(groups) == "table" then
 		for _, gr in ipairs(groups) do
 			local c = gr.controls and gr.controls[1]
@@ -446,7 +447,7 @@ function O.Search(q)
 			if at then gr.title = hitTitle(at) end
 		end
 	end
-	return groups, count, suggestions, page
+	return groups, count, suggestions, page, related
 end
 
 ---------------------------------------------------------------------------

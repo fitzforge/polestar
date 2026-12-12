@@ -5948,6 +5948,8 @@ L["Tab: %s"] = "Onglet : %s"
 L["Section: %s"] = "Section : %s"
 L["See 1 result"] = "Voir 1 résultat"
 L["See all %d results"] = "Voir les %d résultats"
+L["Related"] = "Similaires"
+L["%d related"] = "%d similaires"
 
 -- UI/GuideFrameHere.lua
 L["Right-click: show in quest log, or not now around here (twice: for the rest of this zone)."] = "Clic droit : afficher dans le journal des quêtes, ou pas maintenant dans ce secteur (deux fois : pour le reste de cette zone)."
