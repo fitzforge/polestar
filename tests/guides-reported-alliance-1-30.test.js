@@ -3967,3 +3967,20 @@ test('#4712: forever/alliance/06-wetlands.guide: Sylessa Duskwhisper is upstairs
 	assert.equal(notes.length, 2, 'her accept and hand-in');
 	for (const n of notes) assert.match(n, /upstairs in the building beside/, n);
 });
+
+
+// Northshire Abbey (Human): Brother Paxton's optional hand-in of the Nibbled-On Book (91741, #3012) stands 37 yd from
+// Marshal McBride, and sat between McBride's hand-in of Skirmish at Echo Ridge (21) and the two quests it leads to
+// (Report to Goldshire, The Adventurer): a walk to Paxton and back before the follow-ups. The seed (what the route
+// writer starts from) takes them first and hands the book in after; no data needed.
+test('forever/alliance/human/01-elwynn-forest.guide: the Abbey seed takes McBride\'s follow-ups before the walk to Brother Paxton (#3012)', () => {
+	const seed = fs.readFileSync(path.join(__dirname, '..', 'forge', 'seed', 'guides', 'forever', 'alliance', 'human', '01-elwynn-forest.guide'), 'utf8');
+	const lines = seed.split('\n').map((l) => l.trim().replace(/\s+--.*$/, ''));
+	const abbey = lines.findIndex((l, i) => l === 'turnin 21' && lines[i - 1] === 'turnin 6');
+	assert.ok(abbey > 0, 'the Abbey step hands in 6 and 21');
+	const step = [];
+	for (let i = abbey; i < lines.length && lines[i] !== ''; i++) step.push(lines[i]);
+	const at = (l) => step.indexOf(l);
+	assert.ok(at('accept 54') > at('turnin 21') && at('accept 96627') > at('turnin 21'), 'both follow-ups are taken');
+	assert.ok(at('turnin 91741 optional') > at('accept 54') && at('turnin 91741 optional') > at('accept 96627'), 'Paxton\'s hand-in comes after McBride\'s follow-ups');
+});
