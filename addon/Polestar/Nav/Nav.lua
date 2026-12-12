@@ -425,9 +425,11 @@ end
 -- step and waypoint changes, and points picked by hand or set by other
 -- addons, go on underneath and show again once it lets go (a picked point
 -- only while the step is the same, as always). `z`: the floor's height there,
--- optional (a corpse in a basement, #2106), so the walk ends on it. Returns
--- the held target, or nil for a bad point.
-function Nav.Hold(map, x, y, label, f, z)
+-- optional (a corpse in a basement, #2106), so the walk ends on it. `r`: how
+-- close is close enough, in yards, optional (Nav.DEFAULT_RADIUS; a ghost is
+-- within reach of its corpse from further off, QoL/Death.lua, #3013).
+-- Returns the held target, or nil for a bad point.
+function Nav.Hold(map, x, y, label, f, z, r)
 	map, x, y = tonumber(map), tonumber(x), tonumber(y)
 	if not (map and x and y) then return nil end
 	hold = {
@@ -435,7 +437,7 @@ function Nav.Hold(map, x, y, label, f, z)
 		z = type(z) == "number" and z or nil,
 		label = (label and label ~= "") and label or L["Waypoint"],
 		kind = "manual",
-		r = Nav.DEFAULT_RADIUS,
+		r = type(r) == "number" and r or Nav.DEFAULT_RADIUS,
 	}
 	apply(true)
 	return hold
