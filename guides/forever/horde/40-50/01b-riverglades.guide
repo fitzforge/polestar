@@ -107,7 +107,6 @@ step Rog'mar
   getfp "Rog'mar" npc 255993            -- Grakna, in the middle of the fort
   sethome "Rog'mar" npc 256675         -- Innkeeper Toka
   accept 95951                          -- Tan'jani: Fetch 'n' Fletch
-  accept 95033                          -- Tan'jani: On the Other Side, for Witch Doctor Uzer'i at Camp Mojache in the Feralas guide
 
 step Krom'rosh
   when onquest 95062
@@ -209,6 +208,7 @@ step Rog'mar
   tip Back to Rog'mar, where your Hearthstone is set: Tan'jani on the fort's west side first, then Krom'rosh, Gorg by the cook fire, Kreza and Neza on your way east through the fort.
   turnin 95951                          -- Tan'jani
   accept 95955                          -- Stick 'Em
+  accept 95033                          -- Tan'jani: On the Other Side (min level 40), for Witch Doctor Uzer'i at Camp Mojache in the Feralas guide
   turnin 93786                          -- Krom'rosh
   turnin 93787
   accept 94480                          -- A Gift From Our Enemies
@@ -739,8 +739,22 @@ step Lotwil Veriatus
 
 step Boss Tho'grun
   zone Badlands
-  tip Ride south from Kargath: Boss Tho'grun (41-42) camps at the foot of the ridge in the south-western Badlands. Watch for Malevolent Mirage (level 42 elite) wandering the nearby flats.
-  collect 4640 quest 782.1 @12.6,75.5 map 1418 -- Sign of the Earth, from Boss Tho'grun
+  tip Boss Tho'grun (41-42) does not stay in one spot: he walks a long loop across the southern Badlands with his guards, from Camp Boff in the west along the south to about 61,69, north to about 49,49 and back west. Follow his loop until you meet him; watch for Malevolent Mirage (level 42 elite), Anathemus (45, rare) and Zaricotl (55-56, rare) roaming the southern Badlands.
+  loop
+  goto 12.7,75.5
+  goto 20.1,78.5
+  goto 30.2,73.5
+  goto 41.6,72.2
+  goto 51.2,73.4
+  goto 61.4,69.3
+  goto 54.0,58.6
+  goto 48.8,48.7
+  goto 38.8,56.1
+  goto 31.5,58.7
+  goto 24.7,56.7
+  goto 18.2,60.8
+  goto 12.5,67.5
+  collect 4640 quest 782.1              -- Sign of the Earth, from Boss Tho'grun
 
 step Greater Rock Elementals
   when onquest 712

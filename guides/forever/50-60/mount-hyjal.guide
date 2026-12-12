@@ -373,6 +373,31 @@ step Rabine Saturna
   tip The letter from Darnassus is already with Rabine Saturna: take Wasteland from her, in her house in Nighthaven.
   accept 1124                           -- For Layo Starstrike in Silithus, on the next guide: keep it
 
+step Rabine Saturna
+  only Horde
+  when onquest 1123
+  zone Moonglade
+  tip Rabine Saturna's house stands in Nighthaven, a short walk from Dendrite: hand her Arch Druid Hamuul's letter from Thunder Bluff on the way to the flight master.
+  turnin 1123                           -- Rabine Saturna
+  accept 1124                           -- For Layo Starstrike in Silithus: keep it
+
+step Rabine Saturna
+  only Horde
+  when turnedin 1123
+  when available 1124
+  zone Moonglade
+  tip Arch Druid Hamuul's letter is already with Rabine Saturna: take Wasteland from her, in her house in Nighthaven.
+  accept 1124                           -- For Layo Starstrike in Silithus: keep it
+
+step Rabine Saturna: A Reliquary of Purity
+  only Horde
+  when !onquest 5527
+  when !turnedin 5527
+  when level>=56
+  zone Moonglade
+  tip Rabine offers A Reliquary of Purity from level 56 only after you have been inside Dire Maul once: if she does not offer it, carry on without it.
+  accept 5527 optional                  -- Worked in Southwind Village on 06-silithus
+
 step Fly to Everlook
   tip South to Moonglade's flight master (the Alliance's at the southern end of the valley, the Horde's at its south-western end) and fly to Everlook for Kaylaena's parts order.
   getfp "Moonglade" npc 10897 only Alliance  -- Sindrayl

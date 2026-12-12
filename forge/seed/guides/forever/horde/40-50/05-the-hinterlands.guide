@@ -453,7 +453,7 @@ step Chemist Fuely
 
 step Zeppelin to Grom'gol
   zone Tirisfal Glades
-  goto 60.6,58.8 "Zeppelin to Grom'gol"
+  goto 61.78,59.18 "Zeppelin to Grom'gol"
 
 step Grom'gol Base Camp
   zone Stranglethorn Vale

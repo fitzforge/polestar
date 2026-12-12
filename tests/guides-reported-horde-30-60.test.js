@@ -3749,7 +3749,7 @@ describe('horde-40-60 route rework', () => {
 		assert.ok(Math.abs(epl[annals].goal.x - 43.4) < 0.5 && Math.abs(epl[annals].goal.y - 70.0) < 0.5, 'Annals pinned to south-west town hall entrance');
 		const key = at(epl, 'collect 13140 (Blood Red Key)', (g) => g.t === 'collect' && g.item === 13140);
 		const redKeyAccept = at(epl, 'accept 5202', is('accept', 5202));
-		assert.ok(key < redKeyAccept && !epl[redKeyAccept].goal.optional, 'collects Blood Red Key on Shadow Hold clear and activates 5202-5385');
+		assert.ok(key < redKeyAccept && epl[key].goal.optional && !epl[redKeyAccept].goal.optional, 'collects Blood Red Key optionally on Shadow Hold clear and activates 5202-5385 when carried');
 
 		const f7 = goals('forever/horde/50-60/07-felwood.guide');
 		assert.ok(!f7.some(({ goal }) => goal.t === 'level'), 'no closing grind in 07-felwood');

@@ -84,7 +84,7 @@ step Donova Snowden
 step Donova Snowden: Strange Sources
   when available 4842
   zone Winterspring
-  accept 4842                         -- If you skipped Strange Sources on the Eastern Plaguelands guide's Everlook stop
+  accept 4842                         -- Strange Sources: Darkwhisper Gorge, on this guide's Frostwhisper pass
 
 step Winterfall Runners
   zone Winterspring
@@ -148,7 +148,7 @@ step Ice Thistle yetis
   when onquest 93406
   zone Winterspring
   tip On the ride north to Everlook, the Ice Thistle Yetis (55-56) in the hills south-east of the town carry Vizzie's Missing Mail: four pieces.
-  collect 258323 x4                   -- Missing Mail
+  collect 258323 x4 quest 93406       -- Missing Mail
 
 step Are We There, Yeti?
   when onquest 5163

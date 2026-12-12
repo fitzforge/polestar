@@ -2830,7 +2830,12 @@ test(`${ASHENVALE_HORDE}: Discord report: Sharptalon's Claw on the later pass, w
 	for (const claw of claws) {
 		assert.ok(mystral < list.indexOf(claw), 'after Mystral Lake');
 		assert.match([claw.step.note, claw.step.tip].flat().filter(Boolean).join(' '), /level 31/, 'the tip names her level');
+		assert.ok((claw.step.when || []).some((p) => p.k === 'level' && p.op === '>=' && p.n === 30), 'every Sharptalon hunt requires level>=30');
+		assert.ok((claw.step.when || []).some((p) => p.k === 'onquest' && p.neg && [].concat(p.q).includes(2)), 'hunt skipped when already carrying quest 2');
+		assert.ok((claw.step.when || []).some((p) => p.k === 'turnedin' && p.neg && [].concat(p.q).includes(2)), 'hunt skipped once quest 2 is turned in');
 	}
+	const turnin2 = list.filter(({ goal }) => is('turnin', 2)(goal));
+	assert.ok(turnin2.length >= 1 && turnin2.every(({ step }) => (step.when || []).some((p) => p.k === 'onquest' && !p.neg && [].concat(p.q).includes(2))), 'delivery stays available for characters already carrying quest 2');
 });
 
 

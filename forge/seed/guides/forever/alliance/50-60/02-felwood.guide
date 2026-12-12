@@ -248,10 +248,11 @@ step Everlook
 # ---------------------------------------------------------------- Feralas
 
 step Feathermoon Stronghold
-  zone Feralas
+  zone Winterspring
   tip From Everlook, fly south-west to Feathermoon Stronghold.
   goto 62.33,36.61 "Maethrya, the Alliance flight master"
   fly "Feathermoon"
+  zone Feralas
 
 step Feathermoon Stronghold
   when onquest 2943
@@ -343,7 +344,7 @@ step Boat to Feathermoon Stronghold
   when onquest 2942
   zone Feralas
   tip Ride south-west back to the Forgotten Coast dock and take the boat to Feathermoon Stronghold to turn in The Morrow Stone; the next guide flies straight out from Feathermoon.
-  goto 44.8,43.4 "Boat to Feathermoon Stronghold"
+  goto 43.3,42.7 "Boat to Feathermoon Stronghold"
 
 step Feathermoon Stronghold: The Morrow Stone
   when onquest 2942

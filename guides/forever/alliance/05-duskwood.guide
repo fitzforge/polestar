@@ -178,6 +178,7 @@ step Moonbrook
   accept 68
 
 step Back to Darkshire
+  zone Duskwood
   tip Hearth back to Darkshire if you bound at the Scarlet Raven Tavern on the first loop, or head back east along the road.
   turnin 101                              -- Madame Eva, inside
   turnin 262                              -- Madame Eva, inside
@@ -226,6 +227,7 @@ step Abercrombie
   accept 133
 
 step Ghoul Ribs
+  zone Duskwood
   loop
   tip Every ghoul of the Raven Hill Cemetery's north-eastern edge can drop a rib: Flesh Eaters and Bone Chewers (24-27) are the easier kills; Plague Spreaders (27-28) roam the same edge. Mor'Ladim, an elite, wanders the southern graves: keep away from him.
   tip Careful: A Rotted One casts Summon Flesh Eating Worms as it dies, which brings extra adds.
@@ -255,6 +257,7 @@ step Sven's Camp
   accept 323                              -- Sven Yorgen
 
 step Skeletal Raiders
+  zone Duskwood
   when level>=28
   loop
   tip From level 28: work the Skeletal Raiders, Healers and Warders on the northern graves of Raven Hill Cemetery, just east of Sven's camp.

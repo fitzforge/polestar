@@ -407,7 +407,7 @@ step The Cache of Explosives
   interact 2704 quest 633.1               -- Cache of Explosives
 
 step Waterlogged Envelope
-  tip In the river under the Arathi end of the span, a Waterlogged Envelope lies on the bottom: Sara Balloo in Ironforge, at the end of this guide, takes it.
+  tip Drop off the Thandol Span into the river under its Arathi end for the Waterlogged Envelope lying on the bottom (Sara Balloo in Ironforge takes it at the end of this guide). Careful: Dark Iron Saboteurs (28-29, elite) guard the bridge piers above — stay in the water and swim away from them.
   collect 4433 x1 @44.3,92.9 map 1417 -- Underwater
   accept 637
 

@@ -409,8 +409,8 @@ stub.login()
 stub.fire("QUEST_LOG_UPDATE")
 {HELPERS}
 E.SetGuide("forever/horde/02-the-barrens"); flush()
--- The Crossroads step's flight path (step 19) is the only thing between: skip it as he had it.
-for _ = 1, 3 do if E.GetLiveStep() < 23 then E.Skip(); flush() end end
+-- The Crossroads step's flight path (step 21) is the only thing between: skip it as he had it.
+for _ = 1, 3 do if E.GetLiveStep() < 25 then E.Skip(); flush() end end
 w.moveTo(1413, 55.08, 41.61); stub.advance(0.6); stub.advance(0.6)
 local v, x = E.GetWhileHere(), E.GetWaypoint()
 local c, px, py = Polestar.Compat.GetPlayerWorldPosition()
@@ -421,8 +421,8 @@ local function report()
 end
 emit({{ live = E.GetLiveStep(), arrow = x.stepIndex, arrowYards = wc == c and math.floor(((wx - px) ^ 2 + (wy - py) ^ 2) ^ 0.5) or false,
 	step = v and v.step or false, index = v and v.index or false, text = v and v.hereText or false, yards = v and v.yards or false,
-	zhevra = cands():find("29:1:work", 1, true) ~= nil, report = report() }})
--- At the oasis' north edge both show at once: the spores 30 yd off first, then the hooves (their step, 29, six
+	zhevra = cands():find("31:1:work", 1, true) ~= nil, report = report() }})
+-- At the oasis' north edge both show at once: the spores 30 yd off first, then the hooves (their step, 31, six
 -- steps on since the camp's group quests got steps of their own, is no longer among the route's next steps).
 w.moveTo(1413, 55.0, 40.5); stub.advance(0.6); stub.advance(0.6)
 emit(lines())
@@ -438,11 +438,11 @@ local function rowOf(step)
 	return nil
 end
 local before = chimes()
-E.DismissWhileHere(rowOf(37)); flush()
-local gone = rowOf(37) == nil
+E.DismissWhileHere(rowOf(39)); flush()
+local gone = rowOf(39) == nil
 w.moveTo(1413, 55.0, 38.7); stub.advance(0.6); stub.advance(121)
 w.moveTo(1413, 55.0, 40.5); stub.advance(0.6); stub.advance(0.6)
-emit({{ gone = gone, back = rowOf(37) ~= nil, chimed = chimes() > before }})
+emit({{ gone = gone, back = rowOf(39) ~= nil, chimed = chimes() > before }})
 -- Fitz on 0.3.5 at 60 yd: among four Zhevra Runners just north of the oasis, no line. Their camp there is an
 -- alternative spot (54.5,38, 59 yd across) 33 yd off; the nearest of the guide's picked spots is 94 yd off.
 Polestar.Set("behavior.whileHereRadius", 60); flush()
@@ -458,11 +458,11 @@ emit({{ here(), report() }})
 -- 393 yd: the row measured to a zone-wide area's edge. Now the row, the reach and the arrow use the spot's centre.
 Polestar.Set("behavior.whileHereRadius", 180); flush()
 local function zhevra()
-	for i, v in ipairs(E.GetWhileHereList()) do if v.step == 29 then return i, v end end
+	for i, v in ipairs(E.GetWhileHereList()) do if v.step == 31 then return i, v end end
 	return nil
 end
 local function nearest()
-	local goal = E.AlongGoal(29, 1)
+	local goal = E.AlongGoal(31, 1)
 	local c, px, py = Polestar.Compat.GetPlayerWorldPosition()
 	local best
 	for _, s in ipairs(goal.spots) do
@@ -490,10 +490,10 @@ emit({{ nearest = math.floor(nearest()), row = row, after = after and after.yard
 		loads.join("\n")
 	);
 	let out = emitted(&RunAddon { stubs: vec!["stub_world.lua"], before, addons: vec![Addon::name("Polestar")], script, ..Default::default() });
-	assert_eq!(out[0]["live"], 23, "the Razormane camp step is live");
-	assert_eq!(out[0]["arrow"], 23, "the arrow stays on the live step");
+	assert_eq!(out[0]["live"], 25, "the Razormane camp step is live");
+	assert_eq!(out[0]["arrow"], 25, "the arrow stays on the live step");
 	assert!(out[0]["arrowYards"].as_f64().unwrap() > 500.0, "the camp is far off: {}", out[0]);
-	assert_eq!(out[0]["step"], 37, "the spores' step, The Barrens: kill these as you meet them: {}", out[0]);
+	assert_eq!(out[0]["step"], 39, "the spores' step, The Barrens: kill these as you meet them: {}", out[0]);
 	assert_eq!(out[0]["text"], "Collect Fungal Spores from Laden Mushroom, 1 more", "{}", out[0]);
 	// 85 yd on the 0.4.2 data (70 on the 7,940-session recordings, 65 on the first 0.4.0 data, 55 before): players'
 	// learned spot for the spores at the oasis moved again, to 55.48,42.66 (22 people, 82 yd off), and now holds the
@@ -502,13 +502,13 @@ emit({{ nearest = math.floor(nearest()), row = row, after = after and after.yard
 	assert_eq!(out[0]["yards"], 85, "to the centre of the nearest mushroom spot at the oasis: {}", out[0]);
 	assert_eq!(out[0]["zhevra"], true, "the zhevra are a candidate too; the spores, found in fewer places, come first: {}", out[0]);
 	let shown = out[0]["report"].as_str().unwrap();
-	assert!(shown.starts_with("While here: Collect Fungal Spores from Laden Mushroom, 1 more · quest 848 · step ") && shown.contains("(guide 37) · 85 yd"), "{shown}");
+	assert!(shown.starts_with("While here: Collect Fungal Spores from Laden Mushroom, 1 more · quest 848 · step ") && shown.contains("(guide 39) · 85 yd"), "{shown}");
 	assert!(shown.contains(" · radius 180 yd · "), "{shown}");
 	let both = out[1].as_str().unwrap();
-	assert!(both.starts_with("37:3:") && both.split(' ').nth(1).is_some_and(|z| z.starts_with("29:1:")), "spores (nearer) then hooves at the oasis edge: {both}");
+	assert!(both.starts_with("39:3:") && both.split(' ').nth(1).is_some_and(|z| z.starts_with("31:1:")), "spores (nearer) then hooves at the oasis edge: {both}");
 	assert_eq!(out[2], json!({ "gone": true, "back": true, "chimed": true }), "dismissed, 120 yd off, back at the same pool after two minutes: {}", out[2]);
-	assert_eq!(out[3], json!("29:1 Collect Zhevra Hooves, 4 more 35"), "Fitz among the runners north of the oasis, their camp's centre 33 yd off");
-	assert_eq!(out[4], json!("29:1 Collect Zhevra Hooves, 4 more 0"), "at a runner camp the zhevra show");
+	assert_eq!(out[3], json!("31:1 Collect Zhevra Hooves, 4 more 35"), "Fitz among the runners north of the oasis, their camp's centre 33 yd off");
+	assert_eq!(out[4], json!("31:1 Collect Zhevra Hooves, 4 more 0"), "at a runner camp the zhevra show");
 	assert_eq!(out[5][0], json!("none"), "ready to hand in: no line");
 	let none = out[5][1].as_str().unwrap();
 	assert!(none.starts_with("While here: none · radius 60 yd · ") && none.contains("nearest quest 845, step ") && none.ends_with("out of radius"), "{none}");
@@ -516,7 +516,7 @@ emit({{ nearest = math.floor(nearest()), row = row, after = after and after.yard
 	assert!(camp["nearest"].as_f64().unwrap() > 180.0, "no Zhevra spot within 180 yd of the camp: {camp}");
 	assert_eq!(camp["shown"], false, "so no hooves row at the camp: {camp}");
 	let road = &out[7];
-	assert_eq!(road["step"], 29, "the arrow leads to the hooves: {road}");
+	assert_eq!(road["step"], 31, "the arrow leads to the hooves: {road}");
 	let (row, after, arrow) = (road["row"].as_f64().unwrap(), road["after"].as_f64().unwrap(), road["arrow"].as_f64().unwrap());
 	assert!((row - arrow).abs() <= 5.0 && (after - arrow).abs() <= 5.0, "the row and the arrow say the same yards: {road}");
 }
@@ -961,12 +961,11 @@ end
 stub.login()
 stub.fire("QUEST_LOG_UPDATE")
 {HELPERS}
-E.SetGuide("forever/horde/tauren/01-mulgore"); flush()
-stub.fire("QUEST_LOG_UPDATE"); flush()
-local steps = E.GetGuide().steps
+local steps = Polestar.Guides.Get("forever/horde/tauren/01-mulgore").steps
 local seer
 for i, st in ipairs(steps) do if not seer then for _, g in ipairs(st.goals) do if g.t == "turnin" and g.quest == 755 then seer = i end end end end
 for _, g in ipairs(steps[seer].goals) do if g.quest == 95805 then g.limit = {limit}; g.escort = {escort} end end
+E.SetGuide("forever/horde/tauren/01-mulgore"); flush()
 stub.fire("QUEST_LOG_UPDATE"); flush()
 local function mg(x, y) w.moveTo(1412, x, y); stub.advance(0.6); stub.advance(0.6) end
 local function state()
@@ -1081,8 +1080,8 @@ w.moveTo(1413, 56.64, 30.42); stub.advance(0.6); stub.advance(0.6)
 local rows = {{}}
 for _, v in ipairs(E.GetWhileHereList()) do rows[#rows + 1] = v.step .. ":" .. v.index .. " " .. v.hereText end
 local live = E.GetLiveStep()
--- The guide window's row for step 10's hand-in: the quest, no "at Thun'grim Firegaze" after it.
-local g4 = E.GetStepView(10).goals[1]
+-- The guide window's row for step 11's hand-in: the quest, no "at Thun'grim Firegaze" after it.
+local g4 = E.GetStepView(11).goals[1]
 local row4 = {{ verb = g4.verb, subject = g4.subject, detail = g4.detail or false }}
 w.moveTo(1413, 57.2, 30.35); stub.advance(0.6); stub.advance(0.6)
 w.calls = {{}}
@@ -1090,13 +1089,13 @@ w.questProgress(5878, 1502); flush()
 w.questDetail(5878, 1503); flush()
 local calls = {{}}
 for _, x in ipairs(w.calls) do if x[1] == "AcceptQuest" or x[1] == "GetQuestReward" then calls[#calls + 1] = x[1] .. " " .. tostring(x[2]) end end
-emit({{ live = live, rows = rows, row4 = row4, calls = table.concat(calls, ", "), after = E.GetLiveStep(), done = {{ E.GoalDone(10, 1), E.GoalDone(10, 2) }} }})
+emit({{ live = live, rows = rows, row4 = row4, calls = table.concat(calls, ", "), after = E.GetLiveStep(), done = {{ E.GoalDone(11, 1), E.GoalDone(11, 2) }} }})
 "#,
 		loads.join("\n")
 	);
 	let out = emitted(&RunAddon { stubs: vec!["stub_world.lua"], before, addons: vec![Addon::name("Polestar")], script, ..Default::default() }).remove(0);
 	assert_eq!(out["live"], 8, "the Crossroads step is live: {out}");
-	let visit = "10:1 Hand in “Thun'grim Firegaze” to them, then take “Forged Steel”: saves a trip back";
+	let visit = "11:1 Hand in “Thun'grim Firegaze” to them, then take “Forged Steel”: saves a trip back";
 	assert!(out["rows"].as_array().unwrap().iter().any(|r| r == visit), "{out}");
 	assert_eq!(out["calls"], "GetQuestReward 1502, AcceptQuest 1503", "{out}");
 	assert_eq!(out["after"], 8, "{out}");
@@ -1338,14 +1337,14 @@ fn barrens_walking_up_to_thork_the_disruption_ends_is_a_pick_up_line_with_auto_a
 		let Some(out) = thork("871", "", &THORK_TAKE.replace("AUTO", if auto { "true" } else { "false" })) else { return };
 		let take = format!("{}:", out["cross"]);
 		let is_take = |l: &Value| l.as_str().is_some_and(|l| l.starts_with(&take) && l.contains("Take “The Disruption Ends” from Thork: saves a trip back"));
-		assert_eq!(out["live"], 24, "the crates' step is live: {out}");
+		assert_eq!(out["live"], 26, "the crates' step is live: {out}");
 		assert!(!list(&out["far"]).iter().any(is_take), "450 yd east: no pick-up: {out}");
 		assert!(list(&out["near"]).iter().any(is_take), "at Thork, auto-accept {auto}: the pick-up line: {out}");
 		assert_eq!(out["arrow"], format!("{}:{}", out["cross"], 1), "a click points the arrow at Thork's accept: {out}");
 		let after = &out["after"];
 		assert_eq!(after["on872"], true, "taken: {out}");
 		assert!(!list(&after["rows"]).iter().any(is_take), "the line goes once it is taken: {out}");
-		assert_eq!(after["live"], 24, "the live step stays: {out}");
+		assert_eq!(after["live"], 26, "the live step stays: {out}");
 		assert_eq!(after["crossDone"], true, "the Thork step's accept reads done: {out}");
 		assert_eq!(after["handinDone"], false, "the hand-in stays where the guide has it: {out}");
 		assert!(out["handin"].as_u64().unwrap() > out["cross"].as_u64().unwrap() + 5, "{out}");

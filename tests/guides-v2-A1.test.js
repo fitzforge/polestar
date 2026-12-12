@@ -64,12 +64,16 @@ describe('routes-v2 Band A1 (Alliance 1-32)', () => {
 		assert.ok(kill.spots.every((s) => !s.alt && s.y < 85), '86585.1 stays clear of the Badlands pass Cave Hunters');
 	});
 
-	test('05-duskwood: Ghoul Ribs (58/133) and Proving Your Worth (323) loops stay clear of Felstrom, Morbent Fel, and Mor\'Ladim', { skip }, () => {
+	test('05-duskwood: Ghoul Ribs (58/133) and Proving Your Worth (323) loops compile on Duskwood (map 1431) and stay clear of Felstrom, Morbent Fel, and Mor\'Ladim', { skip }, () => {
 		const dw = goals('forever/alliance/05-duskwood.guide');
+		const ribs = dw[at(dw, 'collect 133', (g) => g.t === 'collect' && g.quest === 133)].goal;
+		assert.equal(ribs.map, 1431, '133 Ghoul Ribs compiles on Duskwood (1431), not Westfall (1436)');
 		const spreader = dw[at(dw, 'kill 58.1', (g) => g.t === 'kill' && g.quest === 58)].goal;
+		assert.equal(spreader.map, 1431, '58.1 Plague Spreader compiles on Duskwood (1431), not Westfall (1436)');
 		assert.ok(Array.isArray(spreader.spots) && spreader.spots.length >= 2 && spreader.spots.every((s) => !s.alt && s.x >= 23), '58.1 stays on the north-eastern cemetery edge');
 		for (const npc of [1110, 787, 785]) {
 			const g = dw[at(dw, `kill 323 npc ${npc}`, (x) => x.t === 'kill' && x.quest === 323 && x.npc === npc)].goal;
+			assert.equal(g.map, 1431, `323 npc ${npc} compiles on Duskwood (1431), not Westfall (1436)`);
 			assert.ok(Array.isArray(g.spots) && g.spots.length >= 2 && g.spots.every((s) => !s.alt && s.y <= 30.2), `323 npc ${npc} stays on the northern graves`);
 		}
 	});

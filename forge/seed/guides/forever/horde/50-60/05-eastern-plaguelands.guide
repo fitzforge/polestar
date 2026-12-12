@@ -259,7 +259,7 @@ step Pestilent Scar
   tip Careful: Eye of Naxxramas goes invisible when out of combat and calls Rockwing Gargoyles once a fight starts. Only 3 exist and they respawn every 15 min.
   collect 12956 quest 5181.1          -- Underwater
   equip 12846 -- Scourgestones drop only while you wear it
-  collect 12840 x20 -- Minion's Scourgestone
+  collect 12840 x20 optional -- Minion's Scourgestone (optional Argent Dawn rep while wearing the Commission)
 
 step Nathanos Blightcaller
   accept 6022
@@ -308,7 +308,7 @@ step Terrordale: Plague Termites
   use 15042 quest 5901.1 @21.0,30.36 map 1423 live
   collect 15043 quest 5901 @21.0,30.36 map 1423 live
   equip 12846 -- Scourgestones drop only while you wear it
-  collect 12841 x10 -- Invader's Scourgestone: Terrordale's undead drop them while you wear the Argent Dawn Commission
+  collect 12841 x10 optional -- Invader's Scourgestone: Terrordale's undead drop them while you wear the Argent Dawn Commission (optional)
   note Take the termites west to the Bulwark and clear Kirsta's Scarlets now so you hit 56+ before Plaguewood and Mercutio.
 
 # ---------------------------------------------------------------- Western Plaguelands: Kirsta & Northridge
@@ -544,7 +544,7 @@ step Arch Druid Hamuul Runetotem
   tip Hamuul is on Elder Rise.
   turnin 1000
   accept 1123
-  note Rabine Saturna is in Moonglade, later in this guide.
+  note Rabine Saturna is in Moonglade, on Mount Hyjal's Moonglade stop.
 
 # ---------------------------------------------------------------- Azshara Turn-in & Southern Felwood Shadow Hold (56+)
 
@@ -564,11 +564,11 @@ step Jediga: Andron's Payment
 
 step A Final Blow
   zone Felwood
-  tip Ride west out of Azshara into Felwood and north to Jaedenar's Shadow Hold. Moora, Salia and Shadow Lord Fel'dan (57) wait at the back of Shadow Hold, the cave in Jaedenar's north. Clear the tunnel as you go. Careful: the three bosses fight as a group: kill the nearby mobs first so you don't pull extra enemies. The Shadow Hold cultists also drop the Blood Red Key for Arko'narin's rescue on the way out. The cultists drop Corrupted Soul Shards only while you carry a Cenarion Beacon, which Maybess Riverbreeze hands out on request once Cleansing Felwood is done: without one, the shards are not there to get.
+  tip Ride west out of Azshara into Felwood and north to Jaedenar's Shadow Hold. Moora, Salia and Shadow Lord Fel'dan (57) wait at the back of Shadow Hold, the cave in Jaedenar's north. Clear the tunnel as you go. Careful: the three bosses fight as a group: kill the nearby mobs first so you don't pull extra enemies. The Shadow Hold cultists also occasionally drop the Blood Red Key (about once in thirty kills, optional) for Arko'narin's rescue on the way out: do not farm for it if it does not drop. The cultists drop Corrupted Soul Shards only while you carry a Cenarion Beacon, which Maybess Riverbreeze hands out on request once Cleansing Felwood is done: without one, the shards are not there to get.
   kill 9861 quest 5242.1              -- Below ground
   kill 9860 quest 5242.2              -- Below ground
   collect 13207 quest 5242.3          -- Below ground
-  collect 13140                       -- Blood Red Key
+  collect 13140 optional              -- Blood Red Key, if one drops while clearing Shadow Hold
   collect 11515 x6 optional           -- Corrupted Soul Shards from the cultists, for Maybess' Salve via Hunting
 
 step A Strange Red Key
@@ -619,7 +619,7 @@ step Jessir Moonbow: Trey Lightforge
 
 step Fly to Everlook
   zone Felwood
-  tip Ride north to Bloodvenom Post and fly east to Everlook for Felnok, Rilan Howard, Umi's horns and Strange Sources.
+  tip Ride north to Bloodvenom Post and fly east to Everlook for Felnok, Rilan Howard and Umi's horns before entering Mount Hyjal.
   goto 34.4,53.9 map 1448 "Bloodvenom Post flight master"
   fly "Everlook"
   zone Winterspring
@@ -629,11 +629,6 @@ step Felnok Steelspring
   tip In Everlook, Felnok Steelspring takes Tinkee's letter and sends you for Chillwind Horns beside Lake Kel'Theril.
   turnin 4808                         -- Felnok Steelspring
   accept 4809
-
-step Donova Snowden: Strange Sources
-  zone Winterspring
-  tip Ride west to Donova at Frostfire Hot Springs to pick up Strange Sources (Darkwhisper Gorge) on the way to the chimaeras.
-  accept 4842                         -- Strange Sources: Darkwhisper Gorge to the south
 
 step Chillwind chimaeras
   when onquest 4809
@@ -661,19 +656,8 @@ step Pristine Yeti Horns
   tip Ride south past Everlook to the yeti hills south-east of town for Umi's horns. Only Matriarchs and Patriarchs drop horns, and the Patriarchs reach 58: pull them one at a time.
   collect 12367 quest 977             -- Below ground
 
-step Darkwhisper Gorge
-  zone Winterspring
-  tip Ride south down Frostwhisper Gorge to the mouth of Darkwhisper Gorge to finish Strange Sources. The Frostmaul giants along the gorge are level 59-60 elites: stay mounted in the middle and ride straight back north once the objective ticks.
-  goto 59.8,74.2 "Darkwhisper Gorge"
-  complete 4842
-
 step Everlook
   zone Winterspring
   turnin 4809                         -- Felnok Steelspring
   turnin 977                          -- Umi Rumplesnicker
-
-step Donova Snowden: Strange Sources
-  zone Winterspring
-  tip Quick ride west to Donova at Frostfire Hot Springs to turn in Strange Sources, then return east to Everlook for Mount Hyjal.
-  turnin 4842
-  note Mount Hyjal is next: its way in starts right back in Everlook, followed by Felwood/Winterspring cleanup and Silithus.
+  note Mount Hyjal is next (its road starts right here in Everlook), followed by the Felwood and Winterspring sweep (including Donova's Strange Sources) and Silithus.

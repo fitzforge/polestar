@@ -648,7 +648,9 @@ step Magatha Grimtotem
 
 step Fly to Splintertree Post
   when turnedin 6383
+  when !onquest 2
   when !turnedin 2
+  when level>=30
   zone Thunder Bluff
   tip Now at level 30, fly to Splintertree Post to finish The Ashenvale Hunt (Sharptalon's Claw and The Hunt Completed, 5,500 XP together) before heading to Camp Taurajo.
   goto 46.7,49.9 "Thunder Bluff flight master"
@@ -657,11 +659,22 @@ step Fly to Splintertree Post
 
 step Sharptalon
   when turnedin 6383
+  when !onquest 2
   when !turnedin 2
+  when level>=30
   zone Ashenvale
   tip Sharptalon (level 31) prowls the woods south-east of the Warsong lumber camp, a short walk south of Splintertree Post. Pull her alone away from the Outrunners, loot her claw and accept Sharptalon's Claw.
   collect 16305 @75.0,70.1
   accept 2 item 16305
+
+step Fly to Splintertree Post: Sharptalon's Claw
+  when onquest 2
+  when !zone "Ashenvale"
+  zone Thunder Bluff
+  tip You already carry Sharptalon's Claw: fly to Splintertree Post to turn it in to Senani Thunderheart.
+  goto 46.7,49.9 "Thunder Bluff flight master"
+  fly "Splintertree Post"
+  zone Ashenvale
 
 step Splintertree Post
   when onquest 2

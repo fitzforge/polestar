@@ -221,7 +221,7 @@ step Smeed Scrabblescrew
 
 step Cork Gizelton: Bodyguard for Hire
   zone Desolace
-  tip Cork Gizelton's caravan leaves from north of Kolkar Village (along the main road around 60,38 to 66,37) and heads south past Kolkar Village to Smeed's camp. Join the escort if the caravan is waiting at its camp, then hand it in to Smeed.
+  tip Cork Gizelton's caravan makes a roughly hour-long loop through Desolace and offers Bodyguard for Hire only while paused at its northern camp (north of Kolkar Village, around 60,38 to 66,37) before heading south to Smeed's camp. Join the escort if the caravan is waiting there; otherwise skip this escort rather than waiting for the next loop.
   accept 5821 @66.5,37.3 map 1443     -- Cork Gizelton
   complete 5821 @67.2,56.6 map 1443   -- Escort Gizelton Caravan past Kolkar Centaur Village
   turnin 5821                         -- Smeed Scrabblescrew

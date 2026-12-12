@@ -1714,7 +1714,7 @@ test('Alliance Badlands: Lotwil\'s bracers, Lucien\'s crafted bracers and Murdal
 	// Level tidy (0.4.0): the Bracers of Rock Binding (Greater Rock Elementals 42-44) are left out at 39.
 	assert.ok(!goals(guide).some(({ goal }) => [712, 716].includes(goal.quest)), 'no Study of the Elements: Rock (712) or Lucien\'s trade (716)');
 	const skips = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8')).overrides.skip;
-	for (const q of [712, 716]) assert.ok(skips.some((e) => e.q === q), `route-fixes skips ${q}`);
+	assert.ok(skips.some((e) => e.q === 716), 'route-fixes skips 716');
 	const text = fs.readFileSync(path.join(OFFICIAL_DIR, guide), 'utf8');
 	assert.doesNotMatch(text, /Lotwil's next test needs crafted gear/);
 	assert.doesNotMatch(text, /The skeleton's next task, Murdaloc/);
@@ -2131,7 +2131,8 @@ test('Alliance 58-60: the Jaedenar key chain runs 5202-5203 on 03 and defers Rak
 	].map(([t, q]) => {
 		const i = g3.findIndex(({ goal }) => goal.t === t && (goal.quest === q || (t === 'collect' && goal.item === q)));
 		assert.ok(i >= 0, `${t} ${q} is in 03`);
-		assert.ok(!g3[i].goal.optional, `${t} ${q} is not optional`);
+		if (t === 'collect' && q === 13140) assert.equal(g3[i].goal.optional, true, 'collect 13140 (~3% drop) stays optional');
+		else assert.ok(!g3[i].goal.optional, `${t} ${q} is not optional`);
 		return i;
 	});
 	for (let k = 1; k < order3.length; k++) assert.ok(order3[k - 1] < order3[k], `step ${k} of the chain comes in order on 03`);
@@ -2791,7 +2792,8 @@ test('Alliance Arathi Highlands: the Shadowy Assassin never holds the Southshore
 	assert.ok(!list.some(({ goal }) => [523, 537].includes(goal.quest)), 'no Baron\'s Demise or Dark Council');
 	const rf = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8'));
 	assert.ok(rf.deliberate.optional.some((e) => e.q === 522), 'route-fixes deliberate.optional 522');
-	for (const q of [523, 537]) assert.ok(rf.overrides.skip.some((e) => e.q === q), `route-fixes skips ${q}`);
+	assert.ok(rf.overrides.skip.some((e) => e.q === 523), 'route-fixes skips 523');
+	assert.ok(rf.overrides.include.some((e) => e.q === 537 && e.faction === 'Alliance'), 'route-fixes records 537 moved to 40-50/02-badlands');
 });
 
 
@@ -2971,7 +2973,8 @@ test('Alliance level tidy 30-40: no solo quest sends players at mobs two levels 
 	const scrap = g('06-badlands').find(({ goal }) => goal.t === 'collect' && goal.quest === 733).goal;
 	assert.ok(scrap.x < 35, `06: the scrap from the Dustbelcher Ogres west of Agmond's End (${scrap.x},${scrap.y})`);
 	const rf = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8'));
-	for (const q of [1175, 523, 537, 551]) assert.ok(rf.overrides.skip.some((e) => e.q === q), `route-fixes skips ${q}`);
+	assert.ok(rf.overrides.skip.some((e) => e.q === 523), 'route-fixes skips 523');
+	for (const q of [1175, 537, 551]) assert.ok(rf.overrides.include.some((e) => e.q === q && e.faction === 'Alliance'), `route-fixes records ${q} re-included at safe level`);
 	assert.ok(rf.deliberate.group.some((e) => e.q === 665), 'Faldir\'s Cove is a group record');
 });
 
@@ -4292,5 +4295,17 @@ describe('alliance-50-60 route rework', () => {
 				assert.equal(st?.goals?.[0]?.location, "Marshal's Refuge", `${label}: flies to Marshal's Refuge`);
 			}
 		} finally { pack.dispose(); }
+	});
+
+	test('03-winterspring: Shadow Hold Corrupted Soul Shards (11515) and Blood Red Key (13140) stay optional and explain the Cenarion Beacon (#4551)', { skip }, () => {
+		const ws = goals('forever/alliance/50-60/03-winterspring.guide');
+		const shards = ws[at(ws, 'collect 11515 (Corrupted Soul Shard)', (g) => g.t === 'collect' && g.item === 11515)];
+		assert.equal(shards.goal.optional, true, 'Corrupted Soul Shards never hold the step without a Cenarion Beacon');
+		const key = ws[at(ws, 'collect 13140 (Blood Red Key)', (g) => g.t === 'collect' && g.item === 13140)];
+		assert.equal(key.goal.optional, true, 'Blood Red Key (~3% drop) stays optional');
+		const tip = [shards.step.tip, shards.step.note].flat().filter(Boolean).join(' ');
+		assert.match(tip, /Cenarion Beacon, which Arathandris Silversky hands out on request once Cleansing Felwood is done/, tip);
+		const accept5202 = ws[at(ws, 'accept 5202', is('accept', 5202))];
+		assert.ok((accept5202.step.when || []).some((p) => p.k === 'has' && p.item === 13140), 'accept 5202 gated on carrying Blood Red Key');
 	});
 });

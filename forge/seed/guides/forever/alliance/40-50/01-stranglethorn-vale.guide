@@ -816,6 +816,12 @@ step Roetten Stonehammer
   tip Roetten stands in the Reclaimers' hall by the Hall of Explorers.
   turnin 1467                         -- Roetten Stonehammer
 
+step Gerrig Bonegrip
+  when onquest 727
+  zone Ironforge
+  tip Gerrig Bonegrip stands in the Forlorn Cavern, west of the Mystic Ward.
+  turnin 727                          -- Gerrig Bonegrip: To Ironforge for Yagyin's Digest
+
 step Ironforge
   only Shaman
   zone Ironforge

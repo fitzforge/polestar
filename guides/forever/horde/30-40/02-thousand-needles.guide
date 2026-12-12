@@ -213,10 +213,14 @@ step Dorn Plainstalker
   tip Back across to Dorn's mesa north-east of the post. Dorn's next test, Rok'Alim the Pounder, is an elite: leave it.
   turnin 1150                         -- Dorn Plainstalker
 
+step Freewind Post: Family Tree
+  when level>=32
+  zone Thousand Needles
+  tip If you have reached level 32, Cliffwatcher Longhorn stands in the middle of the post on the way to the lift down to the canyon floor.
+  accept 5361                         -- Cliffwatcher Longhorn: for Nataka Longhorn in Desolace, on the second visit
+
 step Freewind Post
   zone Thousand Needles
-  tip Cliffwatcher Longhorn stands in the middle of the post, on the way to the lift down to the canyon floor.
-  accept 5361                         -- Cliffwatcher Longhorn: for Nataka Longhorn in Desolace, on the second visit
   vendor nearest
 
 # ---------------------------------------------------------------- The Shimmering Flats
@@ -319,27 +323,42 @@ step Extinguished Campfire
 
 step Thunder Axe Fortress
   zone Desolace
-  tip Head north from Ghost Walker Post to Thunder Axe Fortress. Work the Burning Blade Augurs (30-31) along the outer northern courtyard to fill the Burning Gem before each cultist dies; stay away from the red Hand of Iruxos Crystal inside the main hall, whose Demon Spirit (37) waits for the second Desolace visit. Keep killing outer Augurs and Reavers until a Flayed Demon Skin drops: it starts The Corrupter for Maurin Bonesplitter.
+  tip Head north from Ghost Walker Post to Thunder Axe Fortress. Work the Burning Blade Augurs (30-31) along the outer northern courtyard to fill the Burning Gem before each cultist dies; stay away from the red Hand of Iruxos Crystal inside the main hall, whose Demon Spirit (37) is skipped on this route. Outer Augurs and Reavers occasionally drop a Flayed Demon Skin (about 5%, optional) that starts The Corrupter for Maurin Bonesplitter: do not farm for it once your Burning Gem is full.
   use 6436 quest 1435.1 @54.8,23.5 map 1443
   collect 6435 quest 1435 @54.8,23.5 map 1443
-  collect 20310 x1 @54.8,23.5 map 1443 -- Flayed Demon Skin, from outer Burning Blade Augurs and Reavers
+  collect 20310 x1 @54.8,23.5 map 1443 optional -- Flayed Demon Skin, if one drops from outer Burning Blade Augurs and Reavers
+
+step Flayed Demon Skin
+  when has 20310
+  zone Desolace
+  tip Right-click the Flayed Demon Skin to start The Corrupter for Maurin Bonesplitter.
   accept 1480 item 20310
 
-step Ghost Walker Post: The Corrupter
+step Ghost Walker Post: The Burning of Spirits
   zone Desolace
-  tip Head south to Ghost Walker Post to hand in the Flayed Demon Skin and the Burning Gem to Maurin Bonesplitter before heading north-east to Sargeron: his follow-up wants a Shadowstalker Scalp from the Hatefury satyrs there.
+  tip Head south to Ghost Walker Post to hand the Burning Gem back to Maurin Bonesplitter before heading north-east to Sargeron.
   turnin 1435                         -- Maurin Bonesplitter
+
+step Ghost Walker Post: The Corrupter
+  when onquest 1480
+  zone Desolace
+  tip Hand the Flayed Demon Skin to Maurin Bonesplitter: his follow-up wants a Shadowstalker Scalp from the Hatefury satyrs at Sargeron, next.
   turnin 1480                         -- Maurin Bonesplitter
   accept 1481                         -- Maurin Bonesplitter: Shadowstalker Scalp at Sargeron, next
 
 step Sargeron
   zone Desolace
-  tip North-east along the northern hills to the satyrs' ruins of Sargeron. Stay inside the ruins, away from the higher beasts roaming the hills outside. Hatefury Shadowstalkers (32-33) walk unseen and drop the Shadowstalker Scalp for Maurin.
+  tip North-east along the northern hills to the satyrs' ruins of Sargeron. Stay inside the ruins, away from the higher beasts roaming the hills outside.
   tip Careful: Hatefury Rogues and Shadowstalkers use stealth, so they can join a fight without warning.
   kill 4670 quest 1434.1 @73.6,19.1 map 1443
   kill 4672 quest 1434.2 @74.7,19.9 map 1443
   kill 4673 quest 1434.3 @75.2,25.9 map 1443
   kill 4675 quest 1434.4 @76.8,25.6 map 1443
+
+step Sargeron: Shadowstalker Scalp
+  when onquest 1481
+  zone Desolace
+  tip Hatefury Shadowstalkers (32-33) walk unseen through the ruins and drop the Shadowstalker Scalp for Maurin.
   collect 6441 quest 1481 @75.7,26.6 map 1443 -- Shadowstalker Scalp, from Hatefury Shadowstalkers
 
 step Kormek's Hut
@@ -353,10 +372,14 @@ step Ghost Walker Post
   zone Desolace
   tip South-west down the road to the rise west of Ghost Walker Post. Felgur's Khan Dez'hepah and Centaur Bounty, Smeed's Kodo Roundup, and Gurda's totems wait for the second Desolace visit at about 36-37.
   turnin 1434                         -- Takata Steelblade
-  turnin 1481                         -- Maurin Bonesplitter
-  accept 1482                         -- Maurin Bonesplitter: Oracle Crystal from Slitherblade Oracles on the second Desolace visit
   accept 1436                         -- Takata Steelblade: for Keldran in Orgrimmar, next guide
   note Takata's next errand sends you after a demon lord with an elite guard: leave it.
+
+step Ghost Walker Post: The Corrupter hand-in
+  when onquest 1481
+  zone Desolace
+  turnin 1481                         -- Maurin Bonesplitter
+  accept 1482                         -- Maurin Bonesplitter: Oracle Crystal from Slitherblade Oracles on the second Desolace visit
 
 # ---------------------------------------------------------------- The west coast
 
@@ -415,4 +438,4 @@ step Shadowprey Village
   zone Desolace
   tip Hearth to Shadowprey (you bound it on the way in), or walk back south along the coast. The next guide flies straight from here to Orgrimmar (or Thunder Bluff for Druids).
   turnin 6142                         -- Mai'Lahii
-  note Taiga's Hand of Iruxos, Drulzegar's Other Fish to Fry and Desolace's other 36-40 quests wait for the second visit, at about 36-37.
+  note Drulzegar's Other Fish to Fry and Desolace's other 36-40 quests wait for the second visit, at about 36-37.

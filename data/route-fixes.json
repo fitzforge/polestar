@@ -13675,6 +13675,160 @@
 				],
 				"reason": "Message in a Bottle, part 2 (630, level 51, 7,350 XP): Princess Poobah offers it on the hand-in of part 1 (594), which the Horde 40-50/06 route takes on Jaguero Isle at 50-51; King Mukla (level 51, elite, with his gorillas; deliberate group size 2) stands on the same island. Offered as a group choice on that stop (`when group 630`, accept, the Shackle Key and the hand-in on one step). Players' recordings: 32 people took 630, King Mukla killed by 20 people on the island (about 37-41,76-86) (#4857).",
 				"issue": 4857
+			},
+			{
+				"q": 5845,
+				"faction": "Horde",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): 50-60/05-eastern-plaguelands runs the Plaguelands sweep at 56.5+ and returns to Tirion Fordring. [Supersedes prior skip: Horde 50-60 flow (2026-11-20): Of Lost Honor's symbol lies in the lake by Zul'Mashar, among Mossflayers of 57-59, in the far north-east; 50-60/05 gets it from Tirion only at the end of its Eastern Plaguelands loop, with the ride west to the Bulwark next, and the route doesn't come back. Of Love and Family (5846) follows it.]"
+			},
+			{
+				"q": 5846,
+				"faction": "Horde",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): follows Of Lost Honor (5845) on 50-60/05-eastern-plaguelands. [Supersedes prior skip: Horde 50-60 flow (2026-11-20): Of Love and Family follows Of Lost Honor (5845), left out on the Horde route.]"
+			},
+			{
+				"q": 4061,
+				"faction": "Horde",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): Burning Steppes moved from 50-60/01 (52-53) to 50-60/04-azshara's Eastern Kingdoms sweep at 54.5+, on-level for War Reavers (53-55). [Supersedes prior skip: Horde 50-60 level tidy (0.4.0): The Rise of the Machines' War Reavers are 53-55 among the Thaurissan dwarves (7 spawns 53+, a recorded death) at the route's only Burning Steppes pass (model 52-53): 3 levels over at a dangerous spot, and no later Burning Steppes visit on the Horde route. Offered to the team (no later band passes the Steppes).]"
+			},
+			{
+				"q": 4987,
+				"faction": "Horde",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): 50-60/05-eastern-plaguelands returns to Thunder Bluff right after the Plaguelands sweep, handing in Glyphed Oaken Branch to Nara Wildmane. [Supersedes prior skip: Horde 50-60 level tidy (0.4.0): The Wildlife Suffers Too part 2 (4985, Diseased Grizzlies 55-56) moved from the Felwood guide's Western Plaguelands start (53) to the Silithus guide's Writhing Haunt stop (about 59); Glyphed Oaken Branch, its follow-up for Nara Wildmane in Thunder Bluff, has no Thunder Bluff stop after that.]"
+			},
+			{
+				"q": 3564,
+				"faction": "Horde",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): 50-60/05-eastern-plaguelands lands at Valormok on the way into Felwood, giving Andron's Payment a zero-detour hand-in. [Supersedes prior skip: Horde 50-60 level tidy (0.4.0): Andron's Payment to Jediga goes back to Valormok, and Andron Gant's delivery (3542) is now handed in on the Azshara guide's Undercity stop, after its last Valormok visit; the route never returns to Azshara.]"
+			},
+			{
+				"q": 5821,
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): both factions explain the roughly hour-long southbound Gizelton caravan stop and the addon escort-skip choice so players never wait if the caravan is away. [Supersedes prior skip: Route critique, Horde: Bodyguard for Hire is offered only while the Gizelton caravan stops north of Kolkar Village, once per loop of about an hour through Desolace (Classic behaviour, to verify in game); the model counts a fixed escort with no wait, so the guide sends players to wait up to an hour for 2750 XP]"
+			},
+			{
+				"q": 4293,
+				"faction": "Horde",
+				"reason": "Lifted in the 1-60 route rework (2026-12-12) as originally planned: Horde now collects the Felwood slime samples on 50-60/02-felwood before testing and handing in at Undercity on 50-60/04-azshara. [Supersedes prior skip: c13 review, 35-60: A Sample of Slime... needs Felwood Slime Samples from the Felwood oozes, turned into Corrupted Felwood Samples at the Apothecarium's Testing Equipment; the world has only the Testing Equipment, so c13 accepts, does and hands it in within one Undercity stop at 52.3 (judge R5, Orc 50-60/01-un-goro-crater:394-399). v0.2.6 left it out for the same reason. Lift once the world carries the ooze step]"
+			},
+			{
+				"q": 4294,
+				"faction": "Horde",
+				"reason": "Lifted in the 1-60 route rework (2026-12-12) as originally planned: Horde now collects the Un'Goro slime samples on 50-60/01-un-goro-crater before testing and handing in at Undercity on 50-60/04-azshara. [Supersedes prior skip: c13 review, 35-60: ... and a Batch of Ooze needs Un'Goro Slime Samples from the Un'Goro oozes, turned into Pure Un'Goro Samples at the Apothecarium's Testing Equipment; the world has only the Testing Equipment, so c13 accepts and hands it in on the spot at 52.3, after Un'Goro was left (Orc 50-60/01-un-goro-crater:391-398). v0.2.6 left it out for the same reason. Lift once the world carries the ooze step]"
+			},
+			{
+				"q": 343,
+				"faction": "Alliance",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): accepted on 04-redridge-mountains and handed in on Stormwind's Cathedral/Keep pass without an extra detour. [Supersedes prior skip: Flow (2026-11-07, Alliance 20-30): Speaking of Fortitude (195 XP) sent the player from the Cathedral Square into Stormwind Keep's Royal Library and back out for one hand-in on the Stormwind stop at the end of 06-ashenvale; left out.]"
+			},
+			{
+				"q": 1361,
+				"faction": "Horde",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): 30-40/01-hillsbrad-foothills passes through the Crossroads on its route out, connecting cleanly to The Kolkar of Desolace (1362). [Supersedes prior skip: Horde 30-40 re-order (2026-11-07): Regthar Deathgate (640 XP) was handed in on a trip from Orgrimmar to the Crossroads and up to the Forgotten Pools at the end of the old Arathi guide; the new order passes the Crossroads by flight only, so it is left out with its follow-up The Kolkar of Desolace (1362).]"
+			},
+			{
+				"q": 712,
+				"faction": "Horde",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): deferred from 30-40 (39) to the Kargath exit of 40-50/01b-riverglades at 42+, on-level for Greater Rock Elementals (42-44). [Supersedes prior skip: Horde 30-40 audit (2026-11-09): Lotwil's third study wants 5 Bracers of Rock Binding from the Greater Rock Elementals (2736, level 42-44, 20%) in the Badlands' south-western gulches, 3-5 levels over the route at 39 and a walk out from Lotwil and back; it was optional.]"
+			},
+			{
+				"q": 2933,
+				"faction": "Horde",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): 40-50/05-the-hinterlands returns through Tarren Mill on its way to Undercity so Venom Bottles turns in with no extra flight. [Supersedes prior skip: Horde 40-50 route audit (0.4.0), agreed with the 50-60 slice: Venom Bottles (level 43, 3,600 XP) is taken from the bottles in the Hinterlands' troll villages at about 49 (40-50/05), after the route's only pass through Tarren Mill, where Apothecary Lydon takes it. The next Tarren Mill visit was a landing on 50-60/01's flight at about 52.4 made for this hand-in alone, at a fifth of its experience (9 levels over). Left out; 50-60/01 flies Kargath to the Undercity direct.]"
+			},
+			{
+				"q": 1175,
+				"faction": "Alliance",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): Alliance reaches Shimmering Flats on 30-40/03 at 34-35+, on-level for the Saltstone Gazers (34-35). [Supersedes prior skip: Alliance level tidy (0.4.0): A Bump in the Road needs six Saltstone Gazers (34-35), which hold the far south of the Shimmering Flats; players reach the Mirage Raceway at about 32-33 (30-40/03, recorded 25th percentile 33.0) and the route's next Raceway visit is at 45 (40-50/04), where the quest (level 33) is grey. Left out.]"
+			},
+			{
+				"q": 537,
+				"faction": "Alliance",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): moved from 30-40/05 (at 38) to 40-50/02-badlands at 43+, well above Nagaz (40) and his guards. [Supersedes prior skip: Alliance level tidy (0.4.0): Dark Council asks for Nagaz (40), who stands with Syndicate Enforcers (39-40) in north-west Alterac, on 30-40/05's Alterac trip at about 38; the 40-50 route's Southshore stop (02-badlands, about 43) would need a Stormpike-Maleb errand and a Crushridge trip of its own for about 4,500 XP. Left out, with Further Mysteries (525), which only leads to it.]"
+			},
+			{
+				"q": 525,
+				"faction": "Alliance",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): leads into Dark Council (537), which now runs safely on 40-50/02-badlands at 43+. [Supersedes prior skip: Alliance level tidy (0.4.0): Further Mysteries only sends Stormpike's reply to Magistrate Maleb for Dark Council (537), which is left out.]"
+			},
+			{
+				"q": 551,
+				"faction": "Alliance",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): moved from 30-40/05 (at 38) to 40-50/02-badlands at 43+, safe for the Syndicate camp beside Nagaz (40). [Supersedes prior skip: Alliance level tidy (0.4.0): the Ensorcelled Parchment lies in a worn wooden chest beside Nagaz (40) and his Syndicate guards in north-west Alterac, about two levels over players on 30-40/05's Alterac trip. Left out, with Stormpike's Deciphering (554).]"
+			},
+			{
+				"q": 554,
+				"faction": "Alliance",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): follows Ensorcelled Parchment (551), handed in to Prospector Stormpike on 40-50/02-badlands' Ironforge stop. [Supersedes prior skip: Alliance level tidy (0.4.0): Stormpike's Deciphering follows the Ensorcelled Parchment (551), which is left out.]"
+			},
+			{
+				"q": 3824,
+				"faction": "Alliance",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): Alliance now enters Burning Steppes on 50-60/01 at 54.3+ (previously 52-53), on-level for Gor'tesh (54) and surrounding Blackrock mobs. [Supersedes prior skip: Level tidy 0.4.0 (Alliance 50-60, minimum fixes: mobs two or more over the player block a solo step): Gor'tesh the Brute Lord (54) stands among the Blackrock Soldiers, Sorcerers, Slayers and Warlocks (55-57) at the foot of Blackrock Mountain, three to five over the 52-53 player of the Burning Steppes visit; the route makes no later Burning Steppes visit. Left out.]"
+			},
+			{
+				"q": 3825,
+				"faction": "Alliance",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): follows Gor'tesh the Brute Lord (3824) on 50-60/01-burning-steppes. [Supersedes prior skip: Level tidy 0.4.0 (Alliance 50-60, minimum fixes): Ogre Head On A Stick = Party follows Gor'tesh the Brute Lord (3824), left out.]"
+			},
+			{
+				"q": 4283,
+				"faction": "Alliance",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): Alliance visits Burning Steppes at 54.3+, where Ember Worgs (51-52), Slavering Ember Worgs (53-54), and Blackrock Worgs, Soldiers and Sorcerers (54-55) all safely drop Blackrock Medallions along a multi-spot loop. [Supersedes prior skip: Level tidy 0.4.0 (Alliance 50-60, minimum fixes): FIFTY! YEP! wants fifty Blackrock Medallions; below 53 only the seven Ember Worgs (51-52) drop them, so the work is the Blackrock orcs (55-58) at the foot of Blackrock Mountain, three to six over the 52-53 player. Left out.]"
+			},
+			{
+				"q": 4296,
+				"faction": "Alliance",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): Alliance visits Burning Steppes at 54.3+ (previously 52), with a warning for patrolling rare Thauris Balgarr (57). [Supersedes prior skip: Alliance 50-60 fix round 1 (0.4.0): Tablet of the Seven's tablet stands in the Dark Iron camp of the Ruins of Thaurissan with Thauris Balgarr (57), five over players on the Burning Steppes guide at about 52, and the route has no later Burning Steppes visit. Left out.]"
+			},
+			{
+				"q": 3562,
+				"faction": "Horde",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): Horde passes Valormok on 50-60/04-azshara after Thunder Bluff, giving Magatha's Payment a zero-detour hand-in. [Supersedes prior skip: Horde 50-60 flow (2026-11-20): Magatha's Payment to Jediga goes back to Valormok, which the route doesn't pass again after the delivery to Magatha (3518) on 50-60/03's Thunder Bluff stop.]"
+			},
+			{
+				"q": 553,
+				"faction": "Horde",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): deferred from 30-40/01 (30-31) to 30-40/05-arathi-highlands at 36-38, well above the 32-34 yetis. [Supersedes prior skip: Horde level tidy (2026-11-15), #1925: Helcular's Revenge part 2 (553, level 33) charges the Flame of Uzel among Giant and Mountain Yetis (32-34, in pairs) with Frostmaw (37) nearby at about 30-31 (recorded 25th percentile 30.8-30.9), and ends at Helcular's grave inside Southshore's graveyard, between level 55 guards. The only later Horde Hillsbrad visit (30-40/05, about 38) doesn't pass the caves or Southshore. Part 1 (552, the rod from the Foothill Caverns' 30-32 yetis) stays in 30-40/01.]"
+			},
+			{
+				"q": 507,
+				"faction": "Horde",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): deferred from 30-40/05 (38) to 40-50/05-the-hinterlands' Tarren Mill pass at 46+, safely above Perenolde (41). [Supersedes prior skip: Horde level tidy (2026-11-15): Lord Aliden Perenolde (507, level 42; Perenolde 41) at about 38 on 30-40/05 (recorded 25th percentile 38.5). Offered to the 40-50 slice for its Tarren Mill landing (40-50/05, about 47): declined, a long detour from the Hinterlands road for 20-60% of the XP. Left out with Taretha's Gift (508).]"
+			},
+			{
+				"q": 508,
+				"faction": "Horde",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): follows Lord Aliden Perenolde (507) on 40-50/05-the-hinterlands. [Supersedes prior skip: Horde level tidy (2026-11-15): Taretha's Gift follows Lord Aliden Perenolde (507): see its skip.]"
+			},
+			{
+				"q": 566,
+				"faction": "Horde",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): deferred from 30-40/05 (38) to 40-50/05-the-hinterlands' Tarren Mill pass at 46+, safely above Baron Vardus (40). [Supersedes prior skip: Horde level tidy (2026-11-15): WANTED: Baron Vardus (566, level 40; Vardus 40, among the Syndicate of Strahnbrad and the uplands) at about 38 on 30-40/05 (recorded 25th percentile 38.5, 2 deaths). Declined by the 40-50 slice for its Tarren Mill landing (about 47) as a detour for 40% XP. Left out.]"
+			},
+			{
+				"q": 98094,
+				"faction": "Horde",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): leads into Valuable Vantages (98095), which now runs safely on 30-40/01-hillsbrad-foothills at 31+. [Supersedes prior skip: Horde 0.4.0 audit: Scout Support only leads to Valuable Vantages (98095), left out below; on its own it is a walk to Deathstalker Masoj for 1,000 XP.]"
+			},
+			{
+				"q": 98095,
+				"faction": "Horde",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): Horde enters Hillsbrad at 31+ (previously 29.5), safely matching the Alterac ridge mobs (31-32) with safe coordinates. [Supersedes prior skip: Horde 0.4.0 audit: Valuable Vantages' western vial goes on the Alterac peak (38.6,94.8), where 33 of the 34 recorded players placed it, among Ferocious Yetis (31-32) and Mountain Lions and Hulking Mountain Lions (32-34): two to four levels over players at about 29.5 on 30-40/01, with 4 recorded deaths there. No later Horde guide passes the peak. Left out (2,000 XP); the walk to the three peaks and back to Masoj goes with it.]"
+			},
+			{
+				"q": 1187,
+				"faction": "Horde",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): 40-50/02-feralas and 40-50/03-dustwallow-marsh connect cleanly back through the Mirage Raceway on the way to Tanaris. [Supersedes prior skip: Fix round 2026-11-20: Razzeric's Tweaking (1187) asks for a Seaforium Booster from a crate in Dustwallow Marsh and goes back to Razzeric at the Mirage Raceway, which the Horde route does not pass after its Dustwallow visit (40-50/03); its follow-ups (1188, 1189) go with it. Goblin Sponsorship 1182, 1183 and 1186 are in the route (see include).]"
+			},
+			{
+				"q": 5163,
+				"faction": "Alliance",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): picked up on 50-60/04-western-plaguelands' Everlook stop (scaring Legacki there) and finished across 06-silithus' existing Gadgetzan, Marshal's Refuge and Everlook stops. [Supersedes prior skip: Alliance 50-60 rework (2026-12-11): Are We There, Yeti? part 3 (5163) requires an extra Silithus -> Everlook flyback for one turn-in (7,750 XP, well below the band XP/min average), so the chain stops cleanly at Pristine Yeti Horns (977) in Everlook.]"
+			},
+			{
+				"q": 4507,
+				"faction": "Alliance",
+				"reason": "Re-included in the 1-60 route rework (2026-12-12): 50-60/04-western-plaguelands runs a pre-Hyjal Un'Goro -> Gadgetzan -> Everlook -> Darnassus sweep at 56+, so Pawn Captures Queen and Calm Before the Storm (4508/4510) add no extra trips. [Supersedes prior skip: Alliance 50-60 rework (2026-12-11): Pawn Captures Queen (4507) -> Calm Before the Storm (4508/4510) adds a Slithering Scar detour and a second Gadgetzan visit after Silithus, so Pestlezugg's chain stops at Bungle in the Jungle (4496).]"
 			}
 		],
 		"skip": [
@@ -13721,39 +13875,9 @@
 				"issue": "-"
 			},
 			{
-				"q": 5845,
-				"faction": "Horde",
-				"reason": "Horde 50-60 flow (2026-11-20): Of Lost Honor's symbol lies in the lake by Zul'Mashar, among Mossflayers of 57-59, in the far north-east; 50-60/05 gets it from Tirion only at the end of its Eastern Plaguelands loop, with the ride west to the Bulwark next, and the route doesn't come back. Of Love and Family (5846) follows it.",
-				"issue": "-"
-			},
-			{
-				"q": 5846,
-				"faction": "Horde",
-				"reason": "Horde 50-60 flow (2026-11-20): Of Love and Family follows Of Lost Honor (5845), left out on the Horde route.",
-				"issue": "-"
-			},
-			{
 				"q": 6025,
 				"faction": "Horde",
 				"reason": "Horde 50-60 flow (2026-11-20): Unfinished Business part 3 is a look over Hearthglen from inside the town, whose Scarlets are 58-60 with stealth-detecting sentinels and an elite patrol; 50-60/05 stands at Kirsta at about 57 by the level model.",
-				"issue": "-"
-			},
-			{
-				"q": 4061,
-				"faction": "Horde",
-				"reason": "Horde 50-60 level tidy (0.4.0): The Rise of the Machines' War Reavers are 53-55 among the Thaurissan dwarves (7 spawns 53+, a recorded death) at the route's only Burning Steppes pass (model 52-53): 3 levels over at a dangerous spot, and no later Burning Steppes visit on the Horde route. Offered to the team (no later band passes the Steppes).",
-				"issue": "-"
-			},
-			{
-				"q": 4987,
-				"faction": "Horde",
-				"reason": "Horde 50-60 level tidy (0.4.0): The Wildlife Suffers Too part 2 (4985, Diseased Grizzlies 55-56) moved from the Felwood guide's Western Plaguelands start (53) to the Silithus guide's Writhing Haunt stop (about 59); Glyphed Oaken Branch, its follow-up for Nara Wildmane in Thunder Bluff, has no Thunder Bluff stop after that.",
-				"issue": "-"
-			},
-			{
-				"q": 3564,
-				"faction": "Horde",
-				"reason": "Horde 50-60 level tidy (0.4.0): Andron's Payment to Jediga goes back to Valormok, and Andron Gant's delivery (3542) is now handed in on the Azshara guide's Undercity stop, after its last Valormok visit; the route never returns to Azshara.",
 				"issue": "-"
 			},
 			{
@@ -13826,11 +13950,6 @@
 				"issue": ""
 			},
 			{
-				"q": 5821,
-				"reason": "Route critique, Horde: Bodyguard for Hire is offered only while the Gizelton caravan stops north of Kolkar Village, once per loop of about an hour through Desolace (Classic behaviour, to verify in game); the model counts a fixed escort with no wait, so the guide sends players to wait up to an hour for 2750 XP",
-				"issue": ""
-			},
-			{
 				"q": 5943,
 				"reason": "Route critique, Horde: Gizelton Caravan is offered only when the caravan leaves Gelkis Village on the same hourly loop (Classic behaviour, to verify in game); an average half-hour wait for 2850 XP at level 40",
 				"issue": ""
@@ -13873,16 +13992,6 @@
 				"issue": ""
 			},
 			{
-				"q": 4293,
-				"reason": "c13 review, 35-60: A Sample of Slime... needs Felwood Slime Samples from the Felwood oozes, turned into Corrupted Felwood Samples at the Apothecarium's Testing Equipment; the world has only the Testing Equipment, so c13 accepts, does and hands it in within one Undercity stop at 52.3 (judge R5, Orc 50-60/01-un-goro-crater:394-399). v0.2.6 left it out for the same reason. Lift once the world carries the ooze step",
-				"issue": ""
-			},
-			{
-				"q": 4294,
-				"reason": "c13 review, 35-60: ... and a Batch of Ooze needs Un'Goro Slime Samples from the Un'Goro oozes, turned into Pure Un'Goro Samples at the Apothecarium's Testing Equipment; the world has only the Testing Equipment, so c13 accepts and hands it in on the spot at 52.3, after Un'Goro was left (Orc 50-60/01-un-goro-crater:391-398). v0.2.6 left it out for the same reason. Lift once the world carries the ooze step",
-				"issue": ""
-			},
-			{
 				"q": 59,
 				"reason": "c14 review: Cloth and Leather Armor (210 XP) is offered by Marshal Dughan only once Deliver Thomas' Report is handed in at Goldshire, after the east is done, and goes back to Sara Timberlain at the Eastvale Logging Camp. In c14 it alone pinned a second walk across Elwynn (Goldshire -> Eastvale -> the Tower of Azora -> Goldshire, routes/Human.json order 153-161, 01-elwynn-forest:542-566) that the east's other hand-ins then filled",
 				"issue": ""
@@ -13908,12 +14017,6 @@
 				"faction": "Horde",
 				"reason": "Level fit (#977): Invader's Scourgestones (optional) drop from Eastern Plaguelands Scourge of 57 (ground a median 58) at the route's 52.4 (c19r Orc order, 50-60/01-un-goro-crater); no later visit fits while it pays full XP. The writer's level fit leaves it out on its own",
 				"issue": 977
-			},
-			{
-				"q": 343,
-				"faction": "Alliance",
-				"reason": "Flow (2026-11-07, Alliance 20-30): Speaking of Fortitude (195 XP) sent the player from the Cathedral Square into Stormwind Keep's Royal Library and back out for one hand-in on the Stormwind stop at the end of 06-ashenvale; left out.",
-				"issue": "-"
 			},
 			{
 				"q": 19,
@@ -13952,12 +14055,6 @@
 				"issue": "-"
 			},
 			{
-				"q": 1361,
-				"faction": "Horde",
-				"reason": "Horde 30-40 re-order (2026-11-07): Regthar Deathgate (640 XP) was handed in on a trip from Orgrimmar to the Crossroads and up to the Forgotten Pools at the end of the old Arathi guide; the new order passes the Crossroads by flight only, so it is left out with its follow-up The Kolkar of Desolace (1362).",
-				"issue": ""
-			},
-			{
 				"q": 5249,
 				"faction": "Alliance",
 				"reason": "Alliance 40-60 order (2026-11-08, #1228): To Winterspring! (from 53) was taken at the end of Felwood at about 52.7, so the route ground to 53 for a 580 XP walk; Wynd Nightchaser gives The Ruins of Kel'Theril without it.",
@@ -13967,12 +14064,6 @@
 				"q": 6543,
 				"faction": "Horde",
 				"reason": "Final route review (2026-11-08, Ashenvale 21): The Warsong Reports took a walk east of Night Run for the Outrider and a walk from Splintertree back to Kadrak at the Mor'shan Rampart after Thistlefur, about 3.3 km in all, for 1,800 XP. Measured with the calibrated level model: every Horde branch reaches 60 0.27-0.33 hours sooner without it (Ashenvale & Silverpine 27 minutes shorter, 8.5 more minutes of written top-up in Thousand Needles). Replaces the keep record from #278, which pinned how the bundle is opened, not that the quest is taken.",
-				"issue": "-"
-			},
-			{
-				"q": 712,
-				"faction": "Horde",
-				"reason": "Horde 30-40 audit (2026-11-09): Lotwil's third study wants 5 Bracers of Rock Binding from the Greater Rock Elementals (2736, level 42-44, 20%) in the Badlands' south-western gulches, 3-5 levels over the route at 39 and a walk out from Lotwil and back; it was optional.",
 				"issue": "-"
 			},
 			{
@@ -14027,42 +14118,6 @@
 				"issue": "#1984"
 			},
 			{
-				"q": 2933,
-				"faction": "Horde",
-				"reason": "Horde 40-50 route audit (0.4.0), agreed with the 50-60 slice: Venom Bottles (level 43, 3,600 XP) is taken from the bottles in the Hinterlands' troll villages at about 49 (40-50/05), after the route's only pass through Tarren Mill, where Apothecary Lydon takes it. The next Tarren Mill visit was a landing on 50-60/01's flight at about 52.4 made for this hand-in alone, at a fifth of its experience (9 levels over). Left out; 50-60/01 flies Kargath to the Undercity direct.",
-				"issue": "-"
-			},
-			{
-				"q": 1175,
-				"faction": "Alliance",
-				"reason": "Alliance level tidy (0.4.0): A Bump in the Road needs six Saltstone Gazers (34-35), which hold the far south of the Shimmering Flats; players reach the Mirage Raceway at about 32-33 (30-40/03, recorded 25th percentile 33.0) and the route's next Raceway visit is at 45 (40-50/04), where the quest (level 33) is grey. Left out.",
-				"issue": "-"
-			},
-			{
-				"q": 537,
-				"faction": "Alliance",
-				"reason": "Alliance level tidy (0.4.0): Dark Council asks for Nagaz (40), who stands with Syndicate Enforcers (39-40) in north-west Alterac, on 30-40/05's Alterac trip at about 38; the 40-50 route's Southshore stop (02-badlands, about 43) would need a Stormpike-Maleb errand and a Crushridge trip of its own for about 4,500 XP. Left out, with Further Mysteries (525), which only leads to it.",
-				"issue": "-"
-			},
-			{
-				"q": 525,
-				"faction": "Alliance",
-				"reason": "Alliance level tidy (0.4.0): Further Mysteries only sends Stormpike's reply to Magistrate Maleb for Dark Council (537), which is left out.",
-				"issue": "-"
-			},
-			{
-				"q": 551,
-				"faction": "Alliance",
-				"reason": "Alliance level tidy (0.4.0): the Ensorcelled Parchment lies in a worn wooden chest beside Nagaz (40) and his Syndicate guards in north-west Alterac, about two levels over players on 30-40/05's Alterac trip. Left out, with Stormpike's Deciphering (554).",
-				"issue": "-"
-			},
-			{
-				"q": 554,
-				"faction": "Alliance",
-				"reason": "Alliance level tidy (0.4.0): Stormpike's Deciphering follows the Ensorcelled Parchment (551), which is left out.",
-				"issue": "-"
-			},
-			{
 				"q": 523,
 				"faction": "Alliance",
 				"reason": "Alliance level tidy (0.4.0): Baron's Demise asks for Baron Vardus (40), who turns up in Strahnbrad's inn cellar or a Syndicate tent camp north of it, on 30-40/05's Alterac trip at about 38. Left out; Assassin's Contract (522), which leads to it, stays optional.",
@@ -14081,24 +14136,6 @@
 				"issue": "-"
 			},
 			{
-				"q": 3824,
-				"faction": "Alliance",
-				"reason": "Level tidy 0.4.0 (Alliance 50-60, minimum fixes: mobs two or more over the player block a solo step): Gor'tesh the Brute Lord (54) stands among the Blackrock Soldiers, Sorcerers, Slayers and Warlocks (55-57) at the foot of Blackrock Mountain, three to five over the 52-53 player of the Burning Steppes visit; the route makes no later Burning Steppes visit. Left out.",
-				"issue": "-"
-			},
-			{
-				"q": 3825,
-				"faction": "Alliance",
-				"reason": "Level tidy 0.4.0 (Alliance 50-60, minimum fixes): Ogre Head On A Stick = Party follows Gor'tesh the Brute Lord (3824), left out.",
-				"issue": "-"
-			},
-			{
-				"q": 4283,
-				"faction": "Alliance",
-				"reason": "Level tidy 0.4.0 (Alliance 50-60, minimum fixes): FIFTY! YEP! wants fifty Blackrock Medallions; below 53 only the seven Ember Worgs (51-52) drop them, so the work is the Blackrock orcs (55-58) at the foot of Blackrock Mountain, three to six over the 52-53 player. Left out.",
-				"issue": "-"
-			},
-			{
 				"q": 3381,
 				"faction": "Alliance",
 				"reason": "A Meeting with the Master is no longer a quest on Forever: Sanath Lim-yo's gossip teleports you to Archmage Xylem's tower for free, with no Undamaged Hippogryph Feathers asked (g4dz1n4's report, #2460, Dwarf Shaman 50 at Sanath on 0.3.7.2). The quest data's era rules mark it removed, and no recorded player took or handed it in. Left out; the Thunderhead Hippogryph top-up at Sanath's camp stays.",
@@ -14114,12 +14151,6 @@
 				"q": 7726,
 				"faction": "Alliance",
 				"reason": "Level tidy 0.4.0 (Alliance 40-60, minimum fixes): Refuel for the Zapping needs Fuel for the Zapping (7721), which the Feralas guide leaves out. Left out.",
-				"issue": "-"
-			},
-			{
-				"q": 4296,
-				"faction": "Alliance",
-				"reason": "Alliance 50-60 fix round 1 (0.4.0): Tablet of the Seven's tablet stands in the Dark Iron camp of the Ruins of Thaurissan with Thauris Balgarr (57), five over players on the Burning Steppes guide at about 52, and the route has no later Burning Steppes visit. Left out.",
 				"issue": "-"
 			},
 			{
@@ -14153,39 +14184,9 @@
 				"issue": "#2390"
 			},
 			{
-				"q": 3562,
-				"faction": "Horde",
-				"reason": "Horde 50-60 flow (2026-11-20): Magatha's Payment to Jediga goes back to Valormok, which the route doesn't pass again after the delivery to Magatha (3518) on 50-60/03's Thunder Bluff stop.",
-				"issue": "-"
-			},
-			{
-				"q": 553,
-				"faction": "Horde",
-				"reason": "Horde level tidy (2026-11-15), #1925: Helcular's Revenge part 2 (553, level 33) charges the Flame of Uzel among Giant and Mountain Yetis (32-34, in pairs) with Frostmaw (37) nearby at about 30-31 (recorded 25th percentile 30.8-30.9), and ends at Helcular's grave inside Southshore's graveyard, between level 55 guards. The only later Horde Hillsbrad visit (30-40/05, about 38) doesn't pass the caves or Southshore. Part 1 (552, the rod from the Foothill Caverns' 30-32 yetis) stays in 30-40/01.",
-				"issue": "#1925"
-			},
-			{
 				"q": 515,
 				"faction": "Horde",
 				"reason": "Horde level tidy (2026-11-15), agreed with the 12-30 slice: Elixir of Agony 509 and 513 now come in 30-40/01-hillsbrad-foothills, with 513 handed to Faranell on its last Undercity stop, so 515 could start only after Hillsbrad. It needs a Lesser Troll's Blood Elixir (Alchemy, no vendor) and the Hillsbrad coast again; left out with its group part (517) and 524.",
-				"issue": "-"
-			},
-			{
-				"q": 507,
-				"faction": "Horde",
-				"reason": "Horde level tidy (2026-11-15): Lord Aliden Perenolde (507, level 42; Perenolde 41) at about 38 on 30-40/05 (recorded 25th percentile 38.5). Offered to the 40-50 slice for its Tarren Mill landing (40-50/05, about 47): declined, a long detour from the Hinterlands road for 20-60% of the XP. Left out with Taretha's Gift (508).",
-				"issue": "-"
-			},
-			{
-				"q": 508,
-				"faction": "Horde",
-				"reason": "Horde level tidy (2026-11-15): Taretha's Gift follows Lord Aliden Perenolde (507): see its skip.",
-				"issue": "-"
-			},
-			{
-				"q": 566,
-				"faction": "Horde",
-				"reason": "Horde level tidy (2026-11-15): WANTED: Baron Vardus (566, level 40; Vardus 40, among the Syndicate of Strahnbrad and the uplands) at about 38 on 30-40/05 (recorded 25th percentile 38.5, 2 deaths). Declined by the 40-50 slice for its Tarren Mill landing (about 47) as a detour for 40% XP. Left out.",
 				"issue": "-"
 			},
 			{
@@ -14193,18 +14194,6 @@
 				"faction": "Horde",
 				"reason": "A Meeting with the Master is no longer a quest on Forever: Sanath Lim-yo's gossip teleports you to Archmage Xylem's tower for free, with no Undamaged Hippogryph Feathers asked (g4dz1n4's report, #2460). The quest data's era rules mark it removed, and no recorded player took or handed it in. Left out of the Horde Azshara guide (40-50/06) too.",
 				"issue": "#2460"
-			},
-			{
-				"q": 98094,
-				"faction": "Horde",
-				"reason": "Horde 0.4.0 audit: Scout Support only leads to Valuable Vantages (98095), left out below; on its own it is a walk to Deathstalker Masoj for 1,000 XP.",
-				"issue": "-"
-			},
-			{
-				"q": 98095,
-				"faction": "Horde",
-				"reason": "Horde 0.4.0 audit: Valuable Vantages' western vial goes on the Alterac peak (38.6,94.8), where 33 of the 34 recorded players placed it, among Ferocious Yetis (31-32) and Mountain Lions and Hulking Mountain Lions (32-34): two to four levels over players at about 29.5 on 30-40/01, with 4 recorded deaths there. No later Horde guide passes the peak. Left out (2,000 XP); the walk to the three peaks and back to Masoj goes with it.",
-				"issue": "-"
 			},
 			{
 				"q": 3506,
@@ -14216,12 +14205,6 @@
 				"q": 3507,
 				"faction": "Horde",
 				"reason": "Horde 0.4.0 audit: see 3506.",
-				"issue": "-"
-			},
-			{
-				"q": 1187,
-				"faction": "Horde",
-				"reason": "Fix round 2026-11-20: Razzeric's Tweaking (1187) asks for a Seaforium Booster from a crate in Dustwallow Marsh and goes back to Razzeric at the Mirage Raceway, which the Horde route does not pass after its Dustwallow visit (40-50/03); its follow-ups (1188, 1189) go with it. Goblin Sponsorship 1182, 1183 and 1186 are in the route (see include).",
 				"issue": "-"
 			},
 			{
@@ -14308,12 +14291,6 @@
 				"issue": "#3144"
 			},
 			{
-				"q": 5163,
-				"faction": "Alliance",
-				"reason": "Alliance 50-60 rework (2026-12-11): Are We There, Yeti? part 3 (5163) requires an extra Silithus -> Everlook flyback for one turn-in (7,750 XP, well below the band XP/min average), so the chain stops cleanly at Pristine Yeti Horns (977) in Everlook.",
-				"issue": "-"
-			},
-			{
 				"q": 5527,
 				"faction": "Alliance",
 				"reason": "Alliance 50-60 rework (2026-12-11): A Reliquary of Purity (5527) requires an extra Timbermaw -> Moonglade -> Timbermaw detour before Felwood just to accept it (6,600 XP for ~7.5 min extra travel), so it is left out.",
@@ -14323,12 +14300,6 @@
 				"q": 4441,
 				"faction": "Alliance",
 				"reason": "Alliance 50-60 rework (2026-12-11): Felbound Ancients (4441) and Purified! (4442) require an extra Darnassus -> Astranaar -> Emerald Sanctuary flyback at the end of 06-silithus (10,900 XP for ~12.2 min travel), so Eridan Bluewind's chain stops at Further Corruption (4906) and Flute of Xavaric (939).",
-				"issue": "-"
-			},
-			{
-				"q": 4507,
-				"faction": "Alliance",
-				"reason": "Alliance 50-60 rework (2026-12-11): Pawn Captures Queen (4507) -> Calm Before the Storm (4508/4510) adds a Slithering Scar detour and a second Gadgetzan visit after Silithus, so Pestlezugg's chain stops at Bungle in the Jungle (4496).",
 				"issue": "-"
 			},
 			{
@@ -19686,6 +19657,11 @@
 				"guide": "forever/horde/50-60/04-azshara",
 				"reason": "It needs 4 quests from 02-felwood/03-winterspring first (The Videre Elixir (3909), It's a Secret to Everybody (3908), It's a Secret to Everybody (3845), It's a Secret to Everybody (3844); about 16,550 XP of work at this visit's level): too long to bring back.",
 				"issue": "#2635"
+			},
+			{
+				"q": 979,
+				"guide": "forever/alliance/50-60/04-western-plaguelands",
+				"reason": "Late-pickup catch-up only: normal players turn in Moontouched Wildkin (978) and take Find Ranshalla (979) on 03-winterspring's Rut'theran Village stop; 04-western-plaguelands hands in 978 and offers 979 only when a character arrives with late-collected feathers."
 			}
 		]
 	}

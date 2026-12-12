@@ -252,7 +252,7 @@ step Twilight Base Camp
   when onquest 8318
   tip Collect twenty Encrypted Twilight Texts, ten for Bor Wildmane and ten for Ortell. The Twilight Base Camp holds only elementals: the texts drop from the Twilight's Hammer cultists of the Vanguard in the far south-west, the Post in the west and the Outpost west of Cenarion Hold. Take them from the Twilight Avengers and Geolords; leave the Flamereavers and Stonecallers (59-60).
   collect 20404 quest 8318.1
-  collect 20404 x20                   -- ten for each quest: Bor Wildmane takes his ten before Ortell
+  collect 20404 x20 optional          -- ten for each quest: Bor Wildmane takes his ten before Ortell
 
 step Twilight Base Camp
   collect 20404 quest 8323.1          -- The spare texts from the cultists
@@ -400,3 +400,26 @@ step Zilzibin Drumlore
 step Karus
   when onquest 4511
   turnin 4511
+
+step Fly to Everlook: Are We There, Yeti?
+  when complete 5163
+  zone Orgrimmar
+  tip Only if you carried Umi's third prank through Silithus: fly north to Everlook to hand it in to Umi Rumplesnicker.
+  fly "Everlook"
+  zone Winterspring
+
+step Umi Rumplesnicker
+  when complete 5163
+  zone Winterspring
+  turnin 5163                         -- Umi Rumplesnicker
+
+step Fly to Moonglade: A Reliquary of Purity
+  when complete 5527
+  tip Only if you picked up A Reliquary of Purity after visiting Dire Maul: fly north to Moonglade to return the reliquary to Rabine Saturna.
+  fly "Moonglade"
+  zone Moonglade
+
+step Rabine Saturna
+  when complete 5527
+  zone Moonglade
+  turnin 5527                         -- Rabine Saturna

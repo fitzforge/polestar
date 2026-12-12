@@ -148,9 +148,10 @@ step Moonglade
   goto 51.7,45.1 "Rabine Saturna"
 
 step Rabine Saturna
+  when level>=56
   zone Moonglade
   tip Take the Moonglade branch of Timbermaw Hold. Rabine is in Nighthaven.
-  tip Rabine offers A Reliquary of Purity only after you have been inside Dire Maul once: if he doesn't offer it, carry on without it.
+  tip Rabine offers A Reliquary of Purity from level 56 only after you have been inside Dire Maul once: if she does not offer it, carry on without it (you also pass her again at 58+ on Mount Hyjal's Moonglade stop).
   accept 5527 optional
 
 step Rabine Saturna
@@ -165,6 +166,11 @@ step Rabine Saturna: Wasteland
   when available 1124
   zone Moonglade
   accept 1124                         -- Rabine Saturna: catch-up if 1123 was handed in earlier
+
+step Faustron
+  zone Moonglade
+  tip Before leaving Moonglade, ride to the south-western edge of Lake Elune'ara and learn the flight path from Faustron so Mount Hyjal can fly straight back here.
+  getfp "Moonglade" npc 12740         -- Faustron
 
 step Winterspring
   zone Winterspring
@@ -188,7 +194,7 @@ step Frostfire Hot Springs: kill these as you meet them
   tip Pathfinders and Totemics share the furbolg camps around the hot springs. Kill Totemics first and save every Runecloth you loot for Meilosh.
   kill 7442 quest 5082.1
   kill 7441 quest 5082.3
-  collect 12771                       -- Empty Firewater Flask: about one Winterfall furbolg in ten carries one; keep killing them until it drops
+  collect 12771 @31.3,45.2 map 1452   -- Empty Firewater Flask: about one Winterfall furbolg in ten beside Donova carries one; keep killing them until it drops
   accept 5083
   collect 20742 optional              -- Winterfall Ritual Totem, a rare drop from the Winterfall furbolgs
   accept 8471 optional

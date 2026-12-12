@@ -297,7 +297,7 @@ step Morgan's Vigil
 step Dreadmaul Rock
   zone Burning Steppes
   tip Ride north from Morgan's Vigil to Dreadmaul Rock: the Firegut Ogres (50) and Ogre Mages (51) hold the near side and cave, with the Firegut Brutes (52-53) on the east side.
-  tip Careful: Firegut Brutes (52-53) and the Firegut chiefs Hahk'Zor and Gorgon'och (54) hold the east side of Dreadmaul Rock, and Escaped Core Hounds (level 60) roam the Steppes south and west of the rock: pull the ogres on the rock itself.
+  tip Careful: Firegut Brutes (52-53) and the Firegut chiefs Hahk'Zor and Gorgon'och (54) hold the east side of Dreadmaul Rock, and Escaped Core Hounds (level 60) and Volchan (60, rare) roam the Steppes around the rock: pull the ogres on the rock itself.
   kill 7033 quest 3823.2              -- Firegut Ogre
   kill 7034 quest 3823.1              -- Firegut Ogre Mage, below ground
   kill 7035 quest 3823.3              -- Firegut Brute
@@ -308,18 +308,21 @@ step Morgan's Vigil: Gor'tesh
   turnin 3823                         -- Oralius
   accept 3824                         -- Gor'tesh the Brute Lord
 
-step Eastern Steppes: FIFTY! YEP!
-  loop
-  zone Burning Steppes
-  tip Hunt Slavering Ember Worgs (54-55) along the eastern ridge between Morgan's Vigil and Dreadmaul Rock (68.2,61.0 to 72.4,46.9), clear of the Blackrock camps and higher Battlemasters to the north, for Oralius's fifty Blackrock Medallions.
-  goto 68.16,60.96 r 15
-  goto 72.44,46.88 r 15
-  collect 11467 quest 4283.1          -- Blackrock Medallion, from Slavering Ember Worgs along the eastern ridge
-
 step Gor'tesh the Brute Lord
   zone Burning Steppes
-  tip Ride west across the Burning Steppes to the ruins south of the Blackrock camp: Gor'tesh (54) stands among the Blackrock Slayers. Pull nearby Slayers first and watch for Gruklash (59, rare) patrolling the hills nearby.
+  tip Ride west across the Burning Steppes to the ruins south of the Blackrock camp: Gor'tesh (54) stands among the Blackrock Worgs, Soldiers and Sorcerers (54-55) — all of them drop Blackrock Medallions for FIFTY! YEP! as you clear around him. Pull nearby Slayers first and watch for Gruklash (59, rare) patrolling the hills nearby.
   collect 11080 quest 3824.1 @39.33,55.3 map 1428 -- Gor'tesh's Lopped Off Head
+
+step Burning Steppes: FIFTY! YEP!
+  loop
+  zone Burning Steppes
+  tip Finish Oralius's fifty Blackrock Medallions (80% drop) across the safe level 51-54 worgs: Slavering Ember Worgs (53-54) across the central plains (63.1,54.3 to 72.4,46.9) and Ember Worgs (51-52) east of Morgan's Vigil (84.1,60.6 to 89.3,50.7), well clear of the Blackrock camps to the north and Black Dragonflight drakes to the south-west and far east.
+  goto 63.05,54.34 r 20
+  goto 68.16,60.96 r 20
+  goto 72.44,46.88 r 20
+  goto 84.06,60.61 r 20
+  goto 89.34,50.65 r 20
+  collect 11467 quest 4283.1          -- Blackrock Medallion, from Ember Worgs and Slavering Ember Worgs across the southern and eastern Steppes
 
 # ---------------------------------------------------------------- Flame Crest and the Ruins of Thaurissan
 
@@ -396,9 +399,9 @@ step Dreadmaul Rock summit
 step Morgan's Vigil
   zone Burning Steppes
   tip Ride back south to Oralius at Morgan's Vigil, then fly straight north to Ironforge for the Plaguelands.
+  vendor nearest
   turnin 3825                         -- Oralius
   turnin 4283                         -- Oralius: FIFTY! YEP!
-  vendor nearest
 
 step Fly to Ironforge
   when !zone "Ironforge"

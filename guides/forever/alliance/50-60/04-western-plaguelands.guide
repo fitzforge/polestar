@@ -172,7 +172,7 @@ step Sorrow Hill: kill these as you meet them
   tip Careful: These undead notice you from far away, and other undead nearby join the fight when one is pulled.
   tip Careful: The Eye of Naxxramas (3 spawns, 15 min respawn) turns invisible when out of combat and calls in Rockwing Gargoyles once a fight starts.
   equip 12846 -- Scourgestones drop only while you wear it
-  collect 12840 x20 -- Minion's Scourgestone
+  collect 12840 x20 optional -- Minion's Scourgestone (optional Argent Dawn rep while wearing the Commission)
 
 step Marlene Redpath
   tip On the road east out of Chillwind Camp, Marlene Redpath's farmhouse stands on Sorrow Hill: her Little Pamela goes to the ghost in Darrowshire, the next stop.
@@ -221,7 +221,7 @@ step Mulgris Deepriver
 step The Writhing Haunt: kill these as you meet them
   zone Western Plaguelands
   equip 12846 -- Scourgestones drop only while you wear it
-  collect 12841 x10 -- Invader's Scourgestone: wear the Argent Dawn Commission while you kill
+  collect 12841 x10 optional -- Invader's Scourgestone: wear the Argent Dawn Commission while you kill (optional)
   kill 1817 quest 4984.1              -- Diseased Wolf
 
 step Mulgris Deepriver
@@ -678,8 +678,8 @@ step Torwa Pathfinder: Lar'korwi
 step Slithering Scar: Pawn Captures Queen
   when onquest 4507
   zone Un'Goro Crater
-  tip Ride south-west into the Slithering Scar hive to the egg chamber where the Gorishi Hive Queen (56) appears.
-  use 11833 quest 4507.1 @43.85,81.39 map 1449 -- Gorishi Queen Lure
+  tip Ride south-west into the Slithering Scar hive to the crystal chamber: triggering the lure beside the crystal calls out waves of Gorishi guards before the Gorishi Hive Queen (56) appears.
+  use 11833 quest 4507.1 @43.5,81.0 map 1449 -- Gorishi Queen Lure, at the crystal
   collect 11835 quest 4507.1 @43.85,81.39 map 1449 -- Gorishi Queen Brain
 
 step Marshal's Refuge: Linken's Adventure
@@ -844,7 +844,7 @@ step Frostfire Hot Springs: Threat of the Winterfall
   when onquest 5082
   zone Winterspring
   tip Clear the Winterfall camp beside Donova Snowden: any furbolg here can drop an Empty Firewater Flask for Donova, and Winterfall Ritual Totems for Kernda inside Timbermaw Hold if you are Neutral.
-  collect 12771                       -- Empty Firewater Flask
+  collect 12771 @31.3,45.2 map 1452   -- Empty Firewater Flask, from the Winterfall camp beside Donova
   accept 5083
   kill 7442 quest 5082.1              -- Winterfall Pathfinder
   kill 7440 quest 5082.2              -- Winterfall Den Watcher
@@ -939,16 +939,13 @@ step Donova Snowden: Winterfall Runners
   collect 12829 quest 5087.1 @27.9,34.5 map 1452
   turnin 5087
 
-step Shadow Hold: Rakaiah and A Final Blow
-  when onquest 5204,5242
+step Shadow Hold: Rakaiah
+  when onquest 5204
   zone Felwood
-  tip Ride back through Timbermaw Hold into Felwood and south into Shadow Hold: kill Rakaiah (56) beside Trey Lightforge's remains, then continue into the deepest chamber for Moora (52), Salia (54) and Shadow Lord Fel'dan (57). Clear nearby cultists first.
+  tip Ride back through Timbermaw Hold into Felwood and south into Shadow Hold: kill Rakaiah (56) beside Trey Lightforge's remains before continuing into the deepest chamber. Clear nearby cultists first.
   kill 9518 quest 5204.1 @38.3,50.5 map 1448 -- Rakaiah, below ground
   turnin 5204                         -- Remains of Trey Lightforge, below ground
   accept 5385
-  kill 9861 quest 5242.1              -- Moora, below ground
-  kill 9860 quest 5242.2              -- Salia, below ground
-  collect 13207 quest 5242.3          -- Shadow Lord Fel'dan; below ground
 
 step Remains of Trey Lightforge
   when turnedin 5204
@@ -956,11 +953,23 @@ step Remains of Trey Lightforge
   zone Felwood
   accept 5385                         -- Remains of Trey Lightforge, below ground
 
-step The Emerald Sanctuary
-  when onquest 5242,5385
+step Shadow Hold: A Final Blow
+  when onquest 5242
   zone Felwood
-  tip Hand in Felwood's Shadow Hold quests before clearing Jadefire Run.
+  tip Continue into Shadow Hold's deepest chamber for Moora (52), Salia (54) and Shadow Lord Fel'dan (57). Clear nearby cultists first.
+  kill 9861 quest 5242.1              -- Moora, below ground
+  kill 9860 quest 5242.2              -- Salia, below ground
+  collect 13207 quest 5242.3          -- Shadow Lord Fel'dan; below ground
+
+step The Emerald Sanctuary: Greta Mosshoof
+  when onquest 5242
+  zone Felwood
+  tip Hand in A Final Blow before clearing Jadefire Run.
   turnin 5242                         -- Greta Mosshoof
+
+step The Emerald Sanctuary: Jessir Moonbow
+  when onquest 5385
+  zone Felwood
   turnin 5385                         -- Jessir Moonbow
 
 step Jadefire Run
@@ -984,11 +993,25 @@ step The Emerald Sanctuary: Further Corruption
   accept 4441                         -- Felbound Ancients: fill the vial at the Temple of the Moon in Darnassus
 
 step Fly to Rut'theran Village
-  when onquest 4441,4508,4986
+  when onquest 978,4441,4508,4986
   zone Felwood
-  tip Ride south to Astranaar (or north to Talonbranch Glade) and fly to Rut'theran Village for your Darnassus turn-ins before hearthing straight back to Everlook for Mount Hyjal.
+  tip Ride south to Astranaar (or north to Talonbranch Glade) and fly to Rut'theran Village for your Darnassus turn-ins (and Erelas Ambersky if you collected Moontouched Feathers late), before flying back to Astranaar for Felbound Ancients (if you carry it) and returning to Everlook for Mount Hyjal.
   fly "Rut'theran Village"
   zone Teldrassil
+
+step Erelas Ambersky: Moontouched Wildkin
+  when complete 978
+  zone Teldrassil
+  tip If you picked up Moontouched Wildkin late, hand the feathers to Erelas Ambersky beside the flight master and take Find Ranshalla for Everlook's stop before Mount Hyjal.
+  turnin 978                          -- Erelas Ambersky
+  accept 979                          -- Find Ranshalla
+
+step Erelas Ambersky: Find Ranshalla (late catch-up)
+  when turnedin 978
+  when available 979
+  zone Teldrassil
+  tip Moontouched Wildkin is already handed in: take Find Ranshalla from Erelas Ambersky beside the flight master.
+  accept 979                          -- Find Ranshalla
 
 step Portal to Darnassus
   when onquest 4441,4508,4986
@@ -1036,3 +1059,17 @@ step Return to Everlook
   zone Winterspring
   tip Hearth back to Everlook (or fly from Rut'theran Village) to enter Mount Hyjal at 57.3+.
   goto 61.3,38.9 "Everlook"
+
+step Ranshalla (late catch-up)
+  when onquest 979
+  zone Winterspring
+  tip If you just handed Moontouched Wildkin to Erelas Ambersky at Rut'theran Village, ride south to Ranshalla's campfire at Mazthoril before Mount Hyjal. Her follow-up, Guardians of the Altar, is an optional cave escort into Owl Wing Thicket.
+  turnin 979                          -- Ranshalla
+  accept 4901 optional                -- Guardians of the Altar (optional cave escort)
+
+step Escort Ranshalla (late catch-up)
+  when onquest 4901
+  when !complete 4901
+  zone Winterspring
+  tip Escort Ranshalla into Owl Wing Thicket to light the five braziers at the Altar of Elune, then return north to Everlook for Mount Hyjal.
+  complete 4901 optional @64.85,63.73 map 1452 -- Escort Ranshalla to the Altar of Elune

@@ -103,7 +103,7 @@ describe('Alliance 52-60 (Band A4) route v2', () => {
 		}
 		const g3501 = list.filter(({ goal }) => goal.quest === 3501);
 		assert.ok(g3501.length > 0 && g3501.every(({ goal }) => goal.optional), '3501 Kum\'isha stays optional');
-		assert.match(bs.text, /goto 68\.16,60\.96 r 15[\s\S]*collect 11467 quest 4283\.1/, '4283.1 pinned to eastern ridge Slavering Ember Worgs');
+		assert.match(bs.text, /goto 63\.05,54\.34 r 20[\s\S]*goto 89\.34,50\.65 r 20[\s\S]*collect 11467 quest 4283\.1/, '4283.1 covers safe level 51-54 Ember Worgs and Slavering Ember Worgs across a multi-spot loop');
 		assert.match(bs.text, /goto 57\.32,41\.66 r 15[\s\S]*interact 153556 quest 3701\.1/, '3701.1 pinned to southern Ruins of Thaurissan');
 	});
 
@@ -133,6 +133,17 @@ describe('Alliance 52-60 (Band A4) route v2', () => {
 			'5903-6389 runs before 5542.3, 5781.1, and 6023.2');
 		const g5225 = list.filter(({ goal }) => goal.quest === 5225);
 		assert.ok(g5225.length > 0 && g5225.every(({ goal }) => goal.optional), '5225 Soulwrath cauldron stays optional');
+		assert.match(wpl.text, /use 11833 quest 4507\.1 @43\.5,81\.0 map 1449/, '4507.1 lure uses crystal spell-focus location');
+		assert.match(wpl.text, /step Erelas Ambersky: Moontouched Wildkin[\s\S]*turnin 978[\s\S]*accept 979/, 'late 978 pickup turns in at Rut\'theran Village and chains into 979');
+		assert.match(wpl.text, /step Ranshalla \(late catch-up\)[\s\S]*when onquest 979[\s\S]*turnin 979/, 'late 979 pickup can hand in to Ranshalla before Mount Hyjal');
+	});
+
+	test('02-felwood & 40-50/01-stv: Everlook boarding zone, Forgotten Coast dock, and Yagyin\'s Digest (727) delivery', () => {
+		const fw = readGuide('forever/alliance/50-60/02-felwood.guide');
+		assert.match(fw.text, /step Feathermoon Stronghold\s+zone Winterspring[\s\S]*goto 62\.33,36\.61[^\n]*\n\s*fly "Feathermoon"\s+zone Feralas/, 'Maethrya boarding pin stays in Winterspring before switching to Feralas');
+		assert.match(fw.text, /goto 43\.3,42\.7 "Boat to Feathermoon Stronghold"/, 'Forgotten Coast boat dock uses era dock coords');
+		const stv = readGuide('forever/alliance/40-50/01-stranglethorn-vale.guide');
+		assert.match(stv.text, /step Gerrig Bonegrip[\s\S]*when onquest 727[\s\S]*turnin 727/, 'Yagyin\'s Digest (727) has a reachable Ironforge turn-in');
 	});
 
 	test('06-silithus removes Horde-only 6606 and 3rd Azshara revisit, preserves #6008 fixes, and pins elites', () => {

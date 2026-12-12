@@ -311,10 +311,15 @@ step Felgur Twocuts: The Kolkar of Desolace
   zone Desolace
   turnin 1362                         -- Felgur Twocuts: The Kolkar of Desolace (hand in before taking Khan Dez'hepah)
 
+step Nataka Longhorn: Family Tree
+  when onquest 5361
+  zone Desolace
+  tip Nataka Longhorn stands up on the rise at Ghost Walker Post: hand her Cliffwatcher Longhorn's Family Tree if you took it at 32+.
+  turnin 5361                         -- Nataka Longhorn: Family Tree from Freewind Post
+
 step Ghost Walker Post
   zone Desolace
   tip East along the road to Ghost Walker Post. Nataka Longhorn stands up on the rise; Felgur Twocuts and Gurda Wildmane stand side by side in the post.
-  turnin 5361                         -- Nataka Longhorn: Family Tree from Freewind Post
   accept 5386                         -- Nataka Longhorn: Catch of the Day, picked up on the Shadowprey stop
   accept 1365                         -- Felgur Twocuts: Khan Dez'hepah at Kolkar Village, next
   accept 93225                        -- Gurda Wildmane: totems drop from the Magram centaurs on the southern loop
@@ -353,10 +358,15 @@ step Khan Dez'hepah
 
 step Sar'theris Strand
   zone Desolace
-  tip West to the coast at Sar'theris Strand: kill the Slitherblade Myrmidons, Naga and Sorceresses (34-36) along the beach (inland from the Deepstrider Searchers along the water), and Slitherblade Oracles (34-35) around the northern cove for Maurin's Oracle Crystal. Azore's Book of the Ancients (Lord Kragaru 38) waits until the end of the southern loop at 37+.
+  tip West to the coast at Sar'theris Strand: kill the Slitherblade Myrmidons, Naga and Sorceresses (34-36) along the beach (inland from the Deepstrider Searchers along the water).
   kill 4714 quest 6143.1
   kill 4711 quest 6143.2 @37.0,21.9 map 1443
   kill 4712 quest 6143.3
+
+step Sar'theris Strand: Oracle Crystal
+  when onquest 1482
+  zone Desolace
+  tip Slitherblade Oracles (34-35) around the northern cove drop the Oracle Crystal for Maurin Bonesplitter.
   collect 6442 quest 1482 @27.7,7.9 map 1443 -- Oracle Crystal, from Slitherblade Oracles
 
 step Shadowprey Village
@@ -368,13 +378,17 @@ step Shadowprey Village
 
 step Ghost Walker Post
   zone Desolace
-  tip East along the road to Ghost Walker Post to hand in Nataka, Maurin and Felgur's quests before looping south to the Kodo Graveyard.
+  tip East along the road to Ghost Walker Post to hand in Nataka and Felgur's quests before looping south to the Kodo Graveyard.
   turnin 5386                         -- Nataka Longhorn
+  turnin 1365                         -- Felgur Twocuts
+  accept 1366                         -- Felgur Twocuts: Centaur Bounty, from the Magram centaurs next
+
+step Ghost Walker Post: Oracle Crystal
+  when onquest 1482
+  zone Desolace
   turnin 1482                         -- Maurin Bonesplitter
   accept 1484                         -- Maurin Bonesplitter
   turnin 1484                         -- Takata Steelblade
-  turnin 1365                         -- Felgur Twocuts
-  accept 1366                         -- Felgur Twocuts: Centaur Bounty, from the Magram centaurs next
 
 step Ghost Walker Post: The Corrupter
   when turnedin 1482
@@ -408,7 +422,7 @@ step Kormek's Hut
 
 step Bodyguard for Hire
   zone Desolace
-  tip Just west of Kormek's Hut (60.3,38.2), Cork Gizelton's caravan leaves south past Kolkar Village to Scrabblescrew's Camp: escort it for Smeed Scrabblescrew.
+  tip Cork Gizelton's caravan makes a roughly hour-long loop through Desolace and offers Bodyguard for Hire only while paused at its northern camp (just west of Kormek's Hut around 60.3,38.2) before heading south past Kolkar Village to Scrabblescrew's Camp. Join the escort if the caravan is waiting there; otherwise skip this escort rather than waiting for the next loop.
   accept 5821                         -- Cork Gizelton
   complete 5821
   turnin 5821                         -- Smeed Scrabblescrew
@@ -471,7 +485,6 @@ step The Affray
   turnin 1719                         -- Klannoc Macleod: Berserker Stance
 
 step Fly to Orgrimmar
-  when !zone "Orgrimmar"
   tip Fly to Orgrimmar.
   fly "Orgrimmar"
   zone Orgrimmar
@@ -493,4 +506,4 @@ step Orgrimmar trainers
   zone Orgrimmar
   tip Train while you are in the city; everyone else trains in the Undercity, next.
   train class
-  note The next guide takes the Undercity zeppelin from the tower outside the main gate.
+  note The next guide takes the Grom'gol zeppelin from the tower outside the main gate.

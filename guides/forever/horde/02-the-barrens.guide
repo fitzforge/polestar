@@ -673,38 +673,9 @@ step Kolkar camp
   collect 15852 x5 quest 6128.2       -- Kodo Horn
   collect 2449 x5 quest 6128.1        -- Earthroot
 
-step The Barrens: kill these as you meet them
-  zone The Barrens
-  tip North to the Dry Hills: Serena Bloodfeather leads the Witchwing harpies in the hills to the west.
-  tip Careful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols.
-  collect 5055 quest 865.1 @44.7,14.3 -- Raptor Horns, if still open: Sunscale Scytheclaws prowl among the lions below Vrang's camp
-  collect 5067 quest 876.1
-
-step Chen's Empty Keg: lions and plainstriders
-  when onquest 821
-  zone The Barrens
-  tip Savannah Prowlers (14-15) and Ornery Plainstriders (16-17) roam the plains north-west of the Crossroads on the way to the Dry Hills: gather the tusks and kidneys here.
-  collect 4893 npc 3425 quest 821.1 @40.9,21.8 map 1413 -- Savannah Lion Tusk
-  collect 4894 npc 3245 quest 821.2 @44.5,14.5 map 1413 -- Plainstrider Kidney
-
-step Walton
-  tip Walton, the hermit, stands on the ridge behind Vrang's camp.
-  turnin 95495                        -- Walton
-  accept 95621
-
-step Trouble in the Valley
-  tip Corporal Adamore and his marines hold the wrecked caravan south of Walton. The marines are linked: pulling one calls the rest. Pull from the edge and run; they leash short, so you can thin the camp one at a time before tackling the Corporal.
-  collect 270151 quest 95621.1 @41.8,15.6
-
-step Walton
-  turnin 95621                        -- Walton
-  accept 95508
-  complete 95508                      -- Assist Walton: stay by him when Terry Longdrink and the Kul Tiras marines come up the ridge
-  turnin 95508
-
 step Wenikee Boltbucket
   zone The Barrens
-  tip East from Walton toward the Sludge Fen: Wenikee stands at the camp on the road north of the Crossroads.
+  tip North along the road from the Crossroads toward the Sludge Fen: Wenikee stands at her camp beside the road.
   turnin 3921
   accept 3922
 
@@ -737,9 +708,38 @@ step Boulder Lode Mine
 
 step Wenikee Boltbucket
   zone The Barrens
-  tip West from the mine to Wenikee's camp, then south down the road to the Crossroads.
+  tip West from the mine to Wenikee's camp, then west toward the Dry Hills for Walton and Serena Bloodfeather.
   turnin 3922
   accept 3923 only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock -- Keep it: Rilli Greasygob is in Orgrimmar's Valley of Honor, on the Orgrimmar trip at 20
+
+step Chen's Empty Keg: lions and plainstriders
+  when onquest 821
+  zone The Barrens
+  tip Savannah Prowlers (14-15) and Ornery Plainstriders (16-17) roam the plains west of Wenikee on the way to the Dry Hills: gather the tusks and kidneys here.
+  collect 4893 npc 3425 quest 821.1 @40.9,21.8 map 1413 -- Savannah Lion Tusk
+  collect 4894 npc 3245 quest 821.2 @44.5,14.5 map 1413 -- Plainstrider Kidney
+
+step Walton
+  tip Walton, the hermit, stands on the ridge behind Vrang's camp.
+  turnin 95495                        -- Walton
+  accept 95621
+
+step Trouble in the Valley
+  tip Corporal Adamore and his marines hold the wrecked caravan south of Walton. The marines are linked: pulling one calls the rest. Pull from the edge and run; they leash short, so you can thin the camp one at a time before tackling the Corporal.
+  collect 270151 quest 95621.1 @41.8,15.6
+
+step Walton
+  turnin 95621                        -- Walton
+  accept 95508
+  complete 95508                      -- Assist Walton: stay by him when Terry Longdrink and the Kul Tiras marines come up the ridge
+  turnin 95508
+
+step The Barrens: kill these as you meet them
+  zone The Barrens
+  tip West along the Dry Hills ridge from Walton: Serena Bloodfeather (level 20) leads the Witchwing harpies in the hills to the west.
+  tip Careful: The route in passes stealthed Harpy Ambushers and an elite harpy that patrols.
+  collect 5055 quest 865.1 @44.7,14.3 -- Raptor Horns, if still open: Sunscale Scytheclaws prowl among the lions below Vrang's camp
+  collect 5067 quest 876.1
 
 step the Crossroads
   zone The Barrens

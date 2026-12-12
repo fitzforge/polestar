@@ -212,7 +212,7 @@ step Western Pylon
 
 step Frenzied Pterrordax: kill these as you meet them
   zone Un'Goro Crater
-  tip The Frenzied Pterrordax fly over the western cliffs north of the pylon. Careful: the biggest are 54: pull them one at a time along the sparser northern slope.
+  tip The Frenzied Pterrordax fly over the western cliffs north of the pylon. Careful: the biggest are 54 (pull them one at a time along the sparser northern slope), and King Mosh (60, rare) roams the western floor below.
   kill 9167 quest 4501.2 @26.4,38.4 map 1449
 
 step Bloodpetal Trappers
