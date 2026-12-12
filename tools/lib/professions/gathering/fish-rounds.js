@@ -23,6 +23,7 @@ const FW = require('./fish-waters');
 const fishing = require('./fishing');
 const { RACE_GROUPS, raceCondition } = require('./groups');
 const { FACTIONS, money, zoneName, rankInfo, vendorSpawns, npcSpawn } = require('./common');
+const { bookRead } = require('../describe');
 
 // Fish that bite only in one season (Classic: Winter Squid in winter, Summer Bass in summer): never a
 // band's cooking, whatever the recordings of one month say.
@@ -285,10 +286,14 @@ function rankSteps(ctx, skill, rank, single = false) {
 	const sellers = FACTIONS.map((f) => npcSpawn(ctx, book.vendors[f][0]));
 	const same = book.vendors.Alliance[0] === book.vendors.Horde[0];
 	if (single) {
+		const read = bookRead(skill, rank);
 		const who = same ? `${sellers[0].name} sells it` : `${named(sellers.map((s) => s.name))} sell it`;
 		// Forever's Expert Cookbook asks no level (ItemSparse RequiredLevel 0); Expert Fishing asks 20.
 		const lv = skill === 'Fishing' ? info.minLevel : 1;
-		return [[`Read ${name}`, [lv > 1 ? `tip ${who}; it needs level ${lv}.` : `tip ${who}.`, ...(lv > 1 ? [`level ${lv}`] : []), `train ${skill} Expert "Buy and read ${name} (Expert ${skill})"`]]];
+		const buys = same
+			? [[`Buy ${name} · ${sellers[0].name}, ${zoneName(ctx, sellers[0].map)}`, [`when ${read.when}`, 'tip Sold there only, or at the Auction House.', `buy ${book.item} x1 nearest`, `auction ${book.item} x1`]]]
+			: sellers.map((s, i) => [`Buy ${name} · ${s.name}`, [`when ${read.when}`, `only ${FACTIONS[i]}`, `buy ${book.item} x1 npc ${s.id}`]]);
+		return [...buys, [`Read ${name}`, [lv > 1 ? `tip ${who}; it needs level ${lv}.` : `tip ${who}.`, read.label, ...(lv > 1 ? [`level ${lv}`] : []), `train ${skill} Expert "Read ${name} (Expert ${skill})"`]]];
 	}
 	const sold = same ? `${sellers[0].name} (${zoneName(ctx, sellers[0].map)}) sells it to both factions` : `sold by ${named(sellers.map((s, i) => `${s.name} (${zoneName(ctx, s.map)}) for the ${FACTIONS[i]}`))}`;
 	let tip = `Expert ${skill} (cap ${info.max}) is a book, not a trainer rank: ${name}${cost ? ` (${money(cost)})` : ''}, ${sold}. Buy it and read it; it needs skill ${info.minSkill} and level ${info.minLevel}.`;

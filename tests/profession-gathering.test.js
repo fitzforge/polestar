@@ -913,3 +913,40 @@ test('the gathering areas as data for the crafting guides: one entry per area an
 	assert.ok(briar.length > 0 && briar.every((l) => l.skill[0] >= 70), JSON.stringify(briar.map((l) => l.skill)));
 	for (const l of areas) assert.ok(l.rec.poly.length >= 3 && l.rec.value > 0 && l.rec.lap > 0 && l.rec.lvl >= 1 && l.rec.per === 'yield', JSON.stringify(l.rec.name));
 });
+
+test('Fishing + Cooking Expert ranks emit vendor Buy steps before labelled Read steps (#6086)', () => {
+	const { rankSteps } = require('../tools/lib/professions/gathering/fish-rounds');
+	const items = {
+		16072: { id: 16072, name: 'Expert Cookbook' },
+		16083: { id: 16083, name: 'Expert Fishing - The Bass and You' },
+	};
+	const npcs = {
+		2626: { id: 2626, name: 'Old Man Heming', spawns: { 1434: { f: 'e', pts: [[27.5, 77]] } } },
+		3955: { id: 3955, name: 'Shandrina', spawns: { 1440: { f: 'e', pts: [[49.6, 67]] } } },
+		12033: { id: 12033, name: 'Wulan', spawns: { 1443: { f: 'e', pts: [[26.2, 69.6]] } } },
+	};
+	const profs = {
+		Cooking: { ranks: [{ name: 'Expert', minSkill: 125, minLevel: 1, max: 225, book: { item: 16072, vendors: { Alliance: [3955], Horde: [12033] } } }] },
+		Fishing: { ranks: [{ name: 'Expert', minSkill: 125, minLevel: 20, max: 225, book: { item: 16083, vendors: { Alliance: [2626], Horde: [2626] } } }] },
+	};
+	const ctx = {
+		project: { point: (map, x, y) => ({ map, x, y }) },
+		data: {
+			item: (id) => items[id],
+			npc: (id) => npcs[id],
+			spawns: (kind, id) => (kind === 'npc' && npcs[id] ? Object.entries(npcs[id].spawns).map(([m, s]) => ({ map: Number(m), ...s })) : []),
+			eraFrame: () => true,
+			zone: (m) => ({ 1434: { name: 'Stranglethorn Vale' }, 1440: { name: 'Ashenvale' }, 1443: { name: 'Desolace' } }[m]),
+			professionNamed: (name) => profs[name],
+		},
+	};
+	assert.deepEqual(rankSteps(ctx, 'Cooking', 'Expert', true), [
+		['Buy Expert Cookbook · Shandrina', ['when !done read-expert-cooking', 'only Alliance', 'buy 16072 x1 npc 3955']],
+		['Buy Expert Cookbook · Wulan', ['when !done read-expert-cooking', 'only Horde', 'buy 16072 x1 npc 12033']],
+		['Read Expert Cookbook', ['tip Shandrina and Wulan sell it.', 'label read-expert-cooking', 'train Cooking Expert "Read Expert Cookbook (Expert Cooking)"']],
+	]);
+	assert.deepEqual(rankSteps(ctx, 'Fishing', 'Expert', true), [
+		['Buy Expert Fishing - The Bass and You · Old Man Heming, Stranglethorn Vale', ['when !done read-expert-fishing', 'tip Sold there only, or at the Auction House.', 'buy 16083 x1 nearest', 'auction 16083 x1']],
+		['Read Expert Fishing - The Bass and You', ['tip Old Man Heming sells it; it needs level 20.', 'label read-expert-fishing', 'level 20', 'train Fishing Expert "Read Expert Fishing - The Bass and You (Expert Fishing)"']],
+	]);
+});
