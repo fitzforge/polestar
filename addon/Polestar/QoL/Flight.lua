@@ -7,7 +7,9 @@
 -- is open and the window shows the live step (Flight.Take). The one opt-in
 -- exception is qol.flightAutoTake (off by default, #1621): the map that just
 -- opened takes the marked flight at once (Flight.AutoTake), unless Shift was
--- held at the flight master. Nothing else calls TakeTaxiNode. Paused with
+-- held at the flight master or the guide still needs items in the bank.
+-- The bank warning offers directions without changing the guide's step or
+-- taking away the player's own flight pick. Nothing else calls TakeTaxiNode. Paused with
 -- "No quest automation while paused" on (pause.automation, Core/Init.lua),
 -- neither the map's opening nor AutoTake acts until Polestar resumes (#2945):
 -- the player picks the taxi option and the flight, as with Shift.
@@ -448,17 +450,57 @@ local autoTried = false
 -- qol.flightAutoTake: the flight map that just opened takes the marked
 -- flight as the step key would (Flight.Take), once per open, unless Shift
 -- is or was held at the flight master, or the pause holds the automation.
--- True if taken.
+-- onOpen calls this only when no bank warning was shown. True if taken.
 function Flight.AutoTake()
 	if autoTried or not QoL.On("flightAutoTake") or shiftGossip or QoL.Shift() or automationPaused() then return false end
 	autoTried = true
 	return Flight.Take()
 end
 
--- The map's own work on opening: mark the node, then take the flight.
+local BANK_POPUP, BANK_NAMES_SHOWN = "POLESTAR_FLIGHT_BANK", 5
+
+-- Check even with the flight mark off: the player can pick a flight by hand.
+-- A separate trip (including the one to the bank) isn't this guide's flight.
+local function warnBankedItems()
+	local E, Nav = ns.Engine, ns.Nav
+	if ns.Hidden() or ns.PauseHides("nagging") or not (E and E.BankedQuestItems)
+		or (Nav and Nav.IsOverride and Nav.IsOverride()) then return false end
+	local items = E.BankedQuestItems()
+	if #items == 0 then return false end
+	local names = {}
+	for i = 1, math.min(#items, BANK_NAMES_SHOWN) do
+		names[i] = L["%d %s"]:format(items[i].count, items[i].name)
+	end
+	local list = table.concat(names, ", ")
+	if #items > #names then list = L["%s and %d more"]:format(list, #items - #names) end
+	local text = L["Your guide needs items from your bank before you fly: %s."]:format(list)
+	local nearby = Nav and Nav.nearby
+	if not ns.GamepadUI() and nearby and nearby.Go and StaticPopupDialogs and StaticPopup_Show then
+		StaticPopupDialogs[BANK_POPUP] = StaticPopupDialogs[BANK_POPUP] or {
+			text = "%s",
+			button1 = L["Go to bank"],
+			button2 = L["Not now"],
+			OnAccept = function()
+				if Flight.open and nearby.Go("bank") and CloseTaxiMap then CloseTaxiMap() end
+			end,
+			timeout = 0,
+			whileDead = false,
+			hideOnEscape = true,
+			preferredIndex = 3,
+		}
+		StaticPopup_Show(BANK_POPUP, text)
+	else
+		ns.Notice(text, L["Use /polestar near bank for directions."])
+	end
+	return true
+end
+
+-- The map's own work on opening: mark the node, then take the flight only
+-- when there isn't a warning. A manual flight is still the player's choice.
 local function onOpen()
+	if not Flight.open then return end
 	Flight.Highlight()
-	Flight.AutoTake()
+	if not warnBankedItems() then Flight.AutoTake() end
 end
 
 function Flight.Drawn() return drawnSlot end
@@ -471,6 +513,7 @@ ns.RegisterEvent("TAXIMAP_OPENED", function()
 end)
 ns.RegisterEvent("TAXIMAP_CLOSED", function()
 	Flight.destination, Flight.node, Flight.open = nil, nil, false
+	if StaticPopup_Hide and StaticPopupDialogs and StaticPopupDialogs[BANK_POPUP] then StaticPopup_Hide(BANK_POPUP) end
 	shiftGossip, autoTried = false, false
 	if mark then mark:Hide() end
 	hideLines()
