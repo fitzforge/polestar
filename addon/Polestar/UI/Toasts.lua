@@ -22,6 +22,7 @@
 --   UI.Toasts.Scale(kind), .Alpha(kind)
 --   UI.Toasts.Attach(kind, frame, { titles, bodies, accents, relayout(frame), hide, sandbox, noScale, inline, shared })
 --   UI.Toasts.ApplyLook(frame[, relayout])
+--   UI.Toasts.SkinTouch(frame)             the skin's card or toast hook again (a bare frame: its marks off)
 --   UI.Toasts.Enter(kind, frame, dy, dur[, fromAlpha[, alphaDur]])   its entrance (slide, fade or none)
 --   UI.Toasts.Leave(kind, frame, dy, dur, done)
 --   UI.Toasts.Place(kind, frame, own) -> true when the alert line placed it
@@ -193,9 +194,21 @@ function TS.ApplyLook(frame, relayout)
 		if frame:IsShown() and not Anim.IsRunning(frame, "alpha") then frame:SetAlpha(TS.Alpha(kind)) end
 	end
 	if relayout and t.relayout then t.relayout(frame) end
-	-- The skin in use's own touch, over Polestar's look (its card or toast hook).
-	local hook = CARDS[kind] and "card" or "toast"
-	if Theme.SkinHooks and Theme.SkinHooks(hook) then Theme.SkinHook(hook, frame, kind, skinParts(t)) end
+	TS.SkinTouch(frame)
+end
+
+-- The skin in use's own touch, over Polestar's look (its card or toast hook). A bare card (the heads-up card on
+-- super compact's goal bar, UI/ClassToast.lua) has no look for it to touch: the marks the skin drew come off with
+-- its ground, and are drawn again when the ground is back.
+function TS.SkinTouch(frame)
+	local t = frame.psToast
+	local hook = CARDS[t.kind] and "card" or "toast"
+	if not (Theme.SkinHooks and Theme.SkinHooks(hook)) then return end
+	if frame.psBare then
+		if frame.psSkin then Theme.SkinKit.bare(frame) end
+	else
+		Theme.SkinHook(hook, frame, t.kind, skinParts(t))
+	end
 end
 
 local function refresh(frame, relayout)

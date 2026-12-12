@@ -61,6 +61,7 @@ test('a hand-in-only step shows no goal pin: the arrow\'s target marker alone', 
 
 test('a While you\'re here hand-in line gets no mark on either map; a kill line still does', () => {
 	const out = run(`
+		Polestar.Set("behavior.whileHerePopups", true)
 		local lines = {
 			{ step = 3, index = 2, here = "turnin", hereText = "Turn in A Task Unfinished", map = 9000, x = 30, y = 30, appeared = 1 },
 		}

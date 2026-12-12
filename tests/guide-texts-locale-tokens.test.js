@@ -13,6 +13,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { filesUnder } = require('./helpers/files');
 
 const BASE = path.join(__dirname, '..', 'guides', 'locales');
 const ENTRY = /^\t\["((?:[^"\\]|\\.)*)"\] = "((?:[^"\\]|\\.)*)",?\s*$/;
@@ -24,15 +25,7 @@ const FUNCTION_WORDS = new Set([
 	'a', 'an', 'and', 'at', 'au', 'aux', 'da', 'das', 'de', 'der', 'des', 'die', 'do', 'du', 'e', 'el', 'en', 'for', 'in', 'la', 'le', 'les', 'mit', 'nach', 'o', 'of', 'on', 'the', 'to', 'um', 'uma', 'und', 'von', 'y',
 ]);
 
-function luaFiles(dir) {
-	const out = [];
-	for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-		const p = path.join(dir, e.name);
-		if (e.isDirectory()) out.push(...luaFiles(p));
-		else if (e.name.endsWith('.lua')) out.push(p);
-	}
-	return out;
-}
+const luaFiles = (dir) => filesUnder(dir, '.lua');
 
 function tokenCounts(s) {
 	const counts = new Map();

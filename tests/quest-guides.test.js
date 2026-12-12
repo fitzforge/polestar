@@ -249,3 +249,127 @@ emit({ ready = QG.Ready(), frames = frames, compiled = #compiled, large = large,
 	assert.deepEqual(list(out.unwanted), [], 'sources with no quest compiled');
 	assert.deepEqual(list(out.crowded), [], 'large sources compiled after another in the same frame');
 });
+
+test('gossip, greeting and quest detail titles show a larger high-contrast parchment mark and restore cleanly', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua', 'stub_quests.lua', 'stub_questlog.lua'],
+		before: `
+local ql = stub.questlog
+ql.quests[100] = { title = "Pre-quest", level = 10 }
+ql.quests[200] = { title = "A Very Long Quest Title That Wraps On Gossip", level = 12 }
+ql.quests[999] = { title = "Not In Any Guide", level = 15 }
+ql.log = { 100, 200, 999 }`,
+		addons: [{ name: 'Polestar', files: FILES }],
+		script: `${GUIDES}
+stub.login()
+local QG, E, ql = Polestar.QuestGuides, Polestar.Engine, stub.questlog
+QG.BuildNow()
+E.OpenTab("test/later", true)
+local tabs = E.GetTabs()
+for i = #tabs, 1, -1 do if tabs[i].guideId == "test/early" then E.CloseTab(i, true) end end
+
+-- Gossip: quest 100 is in open guide (sapphire), 200 is only in closed guide (umber), 999 has no mark.
+local gossip = ql.gossip({ { 100, level = 10 }, { 200, level = 12 }, { 999, level = 15 } })
+local gossipTexts = { gossip[1]:GetText(), gossip[2]:GetText(), gossip[3]:GetText() }
+
+-- Greeting: quest 100 open, 200 closed, 999 none.
+local greet = ql.greeting({ 100 }, { 200, 999 })
+local greetTexts = { greet[1]:GetText(), greet[2]:GetText(), greet[3]:GetText() }
+
+-- Quest detail (quest giver parchment): 100 marked, 200 marked, 999 unmarked.
+local detailOpen = ql.detail(100, false)
+local hover = QG.TitleHover()
+local hoverShownOpen = hover and hover:IsShown() or false
+if hover then stub.RunScript(hover, "OnEnter") end
+local hoverTipShown = GameTooltip:IsShown()
+local hoverTipLines = {}
+for i, l in ipairs(GameTooltip.lines or {}) do hoverTipLines[i] = l end
+if hover then stub.RunScript(hover, "OnLeave") end
+local hoverTipAfterLeave = GameTooltip:IsShown()
+
+local shownQuests = {}
+local origShowQuest = Polestar.UI.Picker.ShowQuest
+Polestar.UI.Picker.ShowQuest = function(id) shownQuests[#shownQuests + 1] = id return true end
+if hover then stub.RunScript(hover, "OnClick", "LeftButton") end
+
+local detailClosed = ql.detail(200, false)
+-- Non-title template leaves QuestInfoTitleHeader untouched.
+QuestInfo_Display(QUEST_TEMPLATE_MAP_REWARDS, QuestInfoFrame)
+local afterNoTitle = QuestInfoTitleHeader:GetText()
+local detailNone = ql.detail(999, false)
+local hoverShownNone = hover and hover:IsShown() or false
+-- Stone material uses dark-ground accent colour instead of parchment sapphire.
+ql.npcQuest = 100
+QuestInfo_Display(QUEST_TEMPLATE_DETAIL, QuestInfoFrame, nil, "Stone")
+local detailStone = QuestInfoTitleHeader:GetText()
+-- Back to parchment quest detail for restore test.
+local detailLog = ql.detail(100, true)
+
+-- Turning qol.questGuides off restores every title; turning it back on re-applies.
+Polestar.Set("qol.questGuides", false)
+local restored = { gossip[1]:GetText(), greet[1]:GetText(), QuestInfoTitleHeader:GetText() }
+local hoverShownOff = hover and hover:IsShown() or false
+if hover then stub.RunScript(hover, "OnClick", "LeftButton") end
+Polestar.Set("qol.questGuides", true)
+local reapplied = { gossip[1]:GetText(), greet[1]:GetText(), QuestInfoTitleHeader:GetText() }
+local hoverShownOn = hover and hover:IsShown() or false
+Polestar.UI.Picker.ShowQuest = origShowQuest
+
+emit({
+	gossip = gossipTexts,
+	greet = greetTexts,
+	detailOpen = detailOpen,
+	hoverShownOpen = hoverShownOpen,
+	hoverTipShown = hoverTipShown,
+	hoverTipLines = hoverTipLines,
+	hoverTipAfterLeave = hoverTipAfterLeave,
+	shownQuests = shownQuests,
+	detailClosed = detailClosed,
+	afterNoTitle = afterNoTitle,
+	detailNone = detailNone,
+	hoverShownNone = hoverShownNone,
+	detailStone = detailStone,
+	detailLog = detailLog,
+	restored = restored,
+	hoverShownOff = hoverShownOff,
+	reapplied = reapplied,
+	hoverShownOn = hoverShownOn,
+})`,
+	}).emitted;
+
+	const sapphire = /\|T[^|]*guides:16:16:0:0:64:64:0:64:0:64:20:76:173\|t$/;
+	const umber = /\|T[^|]*guides:16:16:0:0:64:64:0:64:0:64:73:63:53\|t$/;
+
+	assert.match(out.gossip[0], sapphire, 'open-guide gossip row gets 16px sapphire mark');
+	assert.match(out.gossip[1], umber, 'closed-guide long gossip row keeps 16px umber mark without dropping on wrap');
+	assert.doesNotMatch(out.gossip[2], /\|T/, 'non-guide gossip row stays unmarked');
+
+	assert.match(out.greet[0], sapphire, 'open-guide greeting row gets 16px sapphire mark');
+	assert.match(out.greet[1], umber, 'closed-guide greeting row gets 16px umber mark');
+	assert.doesNotMatch(out.greet[2], /\|T/, 'non-guide greeting row stays unmarked');
+
+	assert.match(out.detailOpen, sapphire, 'quest giver detail title gets 16px sapphire mark for open guide');
+	assert.equal(out.hoverShownOpen, true, 'detail title hover frame shows for a quest in a guide');
+	assert.equal(out.hoverTipShown, true, 'hovering the detail title shows GameTooltip');
+	assert.match(out.hoverTipLines.join('\n'), /Polestar guides/, 'detail title tooltip includes Polestar guides');
+	assert.match(out.hoverTipLines.join('\n'), /Later Zone/, 'detail title tooltip names the guide');
+	assert.equal(out.hoverTipAfterLeave, false, 'leaving the detail title hides the tooltip');
+	assert.deepEqual(out.shownQuests, [100], 'clicking the detail title opens Guides for that quest only while enabled');
+	assert.match(out.detailClosed, umber, 'quest giver detail title gets 16px umber mark for closed guide');
+	assert.equal(out.afterNoTitle, out.detailClosed, 'templates without QuestInfo_ShowTitle leave the title alone');
+	assert.doesNotMatch(out.detailNone, /\|T/, 'non-guide quest detail title stays unmarked');
+	assert.equal(out.hoverShownNone, false, 'detail title hover frame hides for a quest not in any guide');
+	assert.match(out.detailStone, /\|T[^|]*guides:16:16:/, 'stone material still gets 16px mark');
+	assert.doesNotMatch(out.detailStone, sapphire, 'stone material uses dark-ground accent colour instead of parchment sapphire');
+	assert.match(out.detailLog, sapphire, 'quest log detail title gets 16px sapphire mark');
+
+	assert.doesNotMatch(out.restored[0], /\|T/, 'gossip title restored when setting turns off');
+	assert.doesNotMatch(out.restored[1], /\|T/, 'greeting title restored when setting turns off');
+	assert.equal(out.restored[2], '[10] Pre-quest', 'detail title restored cleanly, keeping QuestLevels prefix');
+	assert.equal(out.hoverShownOff, false, 'detail title hover frame hides when setting turns off');
+
+	assert.match(out.reapplied[0], sapphire, 'gossip mark re-applied when setting turns back on');
+	assert.match(out.reapplied[1], sapphire, 'greeting mark re-applied when setting turns back on');
+	assert.match(out.reapplied[2], sapphire, 'detail title mark re-applied when setting turns back on');
+	assert.equal(out.hoverShownOn, true, 'detail title hover frame shows again when setting turns back on');
+});

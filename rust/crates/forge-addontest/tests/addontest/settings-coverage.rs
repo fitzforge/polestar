@@ -1,11 +1,12 @@
 //! Nothing a player could set is lost: every control of every release's settings window
 //! (settings-controls.json: 0.3.6's, then each later release's new ones; a release's list counts once this build is
 //! that release or later) is reachable in this one, and so is every control registered now, references included. A
-//! control is reachable when its page and tab are listed, its section shows (in one of its page's modes when it is
-//! a mode's own: a choice of a control on the same page), and opening its page puts its widget on screen: its row,
-//! its section's header switch, its inline extra, or its row in its cog's popup. The test client has every addon
-//! Polestar works with installed, a skin with variants and a layout, a guide with group quests, guides with steps for
-//! every dungeon in the route, and Shortest Path Forever, so no control waits on something missing. A few live in the
+//! control is reachable when its page is listed, its tab and its section show (in one of its page's modes when it is
+//! a mode's own: a choice of a control on the same page, a layout's card among them), and opening its page puts its
+//! widget on screen: its row, its section's header switch, its inline extra, or its row in its cog's popup. The test
+//! client has every addon Polestar works with installed, our skins' folder with the Atlas layout, a skin with variants
+//! and a layout, a guide with group quests, guides with steps for every dungeon in the route, and Shortest Path
+//! Forever, so no control waits on something missing. A few live in the
 //! window's own chrome (the Menu scale in its header): those are checked there. A later release's control whose
 //! setting this build does not register yet (its row placed ahead of it on purpose), or whose row this build holds
 //! back (its `needs` says no: "Dungeons in my route", 0.4.5's, while Core/Init.lua's dungeon route switch is off), is
@@ -23,6 +24,11 @@ const REACH: &str = r#"
 _G.ShortestPathForever = { API = { version = 1, Cancel = function() end, Navigate = function() end, NavigateRoute = function() end } }
 local T = Polestar.Theme
 T.IsEllesmere = function() return true end
+-- Our skins' folder (Polestar_Skins, on demand) loaded and installed as the release ships it: its TOC names the Atlas
+-- layout and its card, so Guide window > Essentials' Layout offers Atlas (the Atlas tab shows while it is the layout).
+assert(C_AddOns.LoadAddOn("Polestar_Skins"))
+stub.addons[#stub.addons + 1] = { name = "Polestar_Skins", title = "Polestar Skins" }
+stub.addonMeta["Polestar_Skins"] = { ["X-Polestar-Layout"] = "atlas", ["X-Polestar-Layout-Preset"] = "atlas = Atlas" }
 C_AddOns.IsAddOnLoaded = function() return true end
 if T.RegisterSkin then
 	assert(T.RegisterSkin("coverage", { name = "Coverage", addon = "Test_Coverage", preset = { ["ui.fontOutline"] = "thick" },
@@ -68,42 +74,65 @@ local CHROME = {
 		if text ~= "90%" then return "the header's Menu scale shows " .. tostring(text) end
 	end,
 }
--- A setting or section that only shows in a mode: a choice of one of the window's controls, or the other state of
--- one of its switches, that brings it on (its own page's first: the route lines' style; then any page's: the trail
--- dots on Map pins show while Route lines are off). -> restore() | nil
+-- A setting, section or tab that only shows in a mode: a choice of one of the window's controls, or the other state
+-- of one of its switches, that brings it on (its own page's first: the route lines' style; then any page's: the trail
+-- dots on Map pins show while Route lines are off). A row of layout cards (Guide window > Essentials > Layout)
+-- switches a layout as a switch would: its cards picked through it, and the settings they write put back after.
+-- -> restore() | nil
 local function modeFor(test, page)
 	for pass = 1, 2 do
 		for _, h in ipairs(homes) do
-			if (pass == 1) == (h.page == page) and h.key and (h.kind == "dropdown" or h.kind == "cards" or h.kind == "toggle") then
-				local was = Polestar.Get(h.key)
+			if (pass == 1) == (h.page == page) and (h.key or (h.switch and h.set and h.watch)) and (h.kind == "dropdown" or h.kind == "cards" or h.kind == "toggle") then
+				local keys = h.key and { [h.key] = true } or h.watch
+				local was = {}
+				for k in pairs(keys) do was[k] = Polestar.Get(k) end
+				local function put() for k in pairs(keys) do Polestar.Set(k, was[k]) end end
 				local values = {}
 				if h.kind == "toggle" then
-					values = { not was }
+					values = { not was[h.key] }
 				else
 					local list = h.choices
 					if type(list) == "function" then list = list() end
 					for _, ch in ipairs(list or {}) do values[#values + 1] = ch.value end
 				end
 				for _, v in ipairs(values) do
-					Polestar.Set(h.key, v)
-					if test() then return function() Polestar.Set(h.key, was) end end
+					if h.key then Polestar.Set(h.key, v) else h.set(v) end
+					if test() then return put end
 				end
-				Polestar.Set(h.key, was)
+				put()
 			end
 		end
 	end
+end
+-- Whether the page lists the tab now (a tab of a mode's sections alone shows in that mode: Guide window > Atlas).
+local function tabListed(key, tab)
+	for _, q in ipairs(O.Pages()) do
+		if q.key == key then
+			for _, t in ipairs(q.tabs) do if t == tab then return true end end
+			return #q.tabs == 0 and tab == ""
+		end
+	end
+	return false
 end
 local function shownIn(s) local ok, v = pcall(s.shown); return ok and v and true or false end
 function reach(c)
 	local p = c.page
 	local l = p and listed[p.key]
 	if not l then return "its page is not listed" end
-	if not (l.tabs[c.tab or ""] or (l.n == 0 and (c.tab or "") == "")) then return "its tab is not listed" end
-	local s = c.psSection
 	local restore
+	if not (l.tabs[c.tab or ""] or (l.n == 0 and (c.tab or "") == "")) then
+		restore = modeFor(function() return tabListed(p.key, c.tab or "") end, p)
+		if not restore then return "its tab is listed in no mode of its page" end
+	end
+	local s = c.psSection
 	if s and s.shown and not shownIn(s) then
-		restore = modeFor(function() return shownIn(s) end, p)
-		if not restore then return "its section shows in no mode of its page" end
+		local r0 = modeFor(function() return shownIn(s) end, p)
+		if not r0 then
+			if restore then restore() end
+			return "its section shows in no mode of its page"
+		end
+		local r1 = restore
+		restore = function() r0(); if r1 then r1() end end
 	end
 	local top = c
 	while rawget(top, "psOwner") do top = top.psOwner end

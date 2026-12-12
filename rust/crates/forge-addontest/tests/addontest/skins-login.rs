@@ -221,7 +221,8 @@ fn the_guide_window_s_paint_takes_away_a_big_window_s_title_bar_and_drag_strip()
 }
 
 // The same class in the settings window: the Guide window page's preview of the window and its presets' pictures
-// are painted as the guide window. Unmarked, a preset's picture wore a big window's metal, title bar and drag strip.
+// (copies of the window) are painted as the guide window. Unmarked, a preset's picture wore a big window's metal,
+// title bar and drag strip. The guide window's paint lays no kit pieces, so every painted frame counts.
 #[test]
 fn the_settings_window_s_guide_window_pictures_wear_no_big_window_frame_in_the_game_s_looks() {
 	for look in ["forever", "blizzard", "classic"] {
@@ -244,10 +245,10 @@ fn the_settings_window_s_guide_window_pictures_wear_no_big_window_frame_in_the_g
 					end
 					return false
 				end
-				-- Every frame inside the settings window painted as a window, and the big window pieces on any.
+				-- Every frame inside the settings window painted, and the big window pieces on any.
 				local windows, inside = 0, {{}}
 				for _, f in ipairs(stub.frames) do
-					if f ~= O and within(f, O) and f:IsVisible() and f.psSkin and f.psSkin.kit then
+					if f ~= O and within(f, O) and f:IsVisible() and f.psSkin then
 						if rawget(f, "psGuide") then windows = windows + 1 end
 						local big = bigShown(f)
 						if big ~= "" then inside[#inside + 1] = big end

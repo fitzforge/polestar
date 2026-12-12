@@ -103,10 +103,10 @@ pub const DATA_KEYS: &[(&str, &[&str])] = &[
 	("Gear/FLB.lua", &["Bear", "Survival (melee)"]),
 ];
 
-/// The spec labels of Gear/Weights.lua (`label = "..."` in a spec row), shown through L[spec.label].
+/// The spec labels of Gear/Gear.lua (or legacy Gear/Weights.lua) (`label = "..."` in a spec row), shown through L[spec.label].
 fn spec_labels(addon_dir: &Path) -> Vec<String> {
 	static RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"\{\s*key\s*=\s*"[^"]+",\s*label\s*=\s*"((?:[^"\\]|\\.)*)""#).unwrap());
-	let Ok(src) = std::fs::read_to_string(addon_dir.join("Gear/Weights.lua")) else { return Vec::new() };
+	let Ok(src) = std::fs::read_to_string(addon_dir.join("Gear/Gear.lua")).or_else(|_| std::fs::read_to_string(addon_dir.join("Gear/Weights.lua"))) else { return Vec::new() };
 	RE.captures_iter(&src).map(|m| m[1].to_string()).collect()
 }
 
@@ -213,7 +213,7 @@ pub fn extract_keys(root: &Path, addon_dir: &Path) -> Result<Keys, String> {
 		}
 	}
 	for key in spec_labels(addon_dir) {
-		keys.add(key, data("Gear/Weights.lua"));
+		keys.add(key, data("Gear/Gear.lua"));
 	}
 	for key in talent_specs(addon_dir) {
 		keys.add(key, data("Talents/Builds.lua"));

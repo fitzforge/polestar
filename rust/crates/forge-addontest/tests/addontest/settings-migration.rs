@@ -109,7 +109,7 @@ emit({ count = n, wrong = check("after login"), unknown = unknown, profile = Pol
 	let wrong = list(&out["wrong"]);
 	assert!(wrong.is_empty(), "{} settings lost their saved value:\n{}", wrong.len(), wrong.join("\n"));
 	let retired = crate::settings_coverage::retired();
-	let unknown: Vec<String> = list(&out["unknown"]).into_iter().filter(|k| !retired.contains(k)).collect();
+	let unknown: Vec<String> = list(&out["unknown"]).into_iter().filter(|k| !retired.contains(k) && !retired.iter().any(|r| r.starts_with(&format!("{k}.")))).collect();
 	assert!(unknown.is_empty(), "{} settings are no longer settings of this Polestar (retired without a migration):\n{}", unknown.len(), unknown.join("\n"));
 	assert_eq!(out["profile"], "Default", "the settings saved before profiles are the profile Default, where they are");
 	assert_eq!(out["moved"], false, "nothing moved into another profile");

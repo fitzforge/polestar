@@ -74,8 +74,8 @@ return {
 	-- {item:3499} Burnished Gold Key · {npc:2428} Jailor Marlgen
 	["{item:3499}, from {npc:2428}"] = "{item:3499}, von {npc:2428}",
 	-- {npc:2238} Tog'thar
-	["{npc:2238}'s ball and chain, beside the jailors"] = "",
-	["Drull's ball and chain, on the way back west"] = "",
+	["{npc:2238}'s ball and chain, beside the jailors"] = "Kugel und Kette von {npc:2238}, bei den Kerkermeistern",
+	["Drull's ball and chain, on the way back west"] = "Drulls Kugel und Kette, auf dem Rückweg nach Westen",
 	-- {item:5620} Vial of Innocent Blood
 	-- plural, as words: Syndicate Shadow Mages = {npc:2244} Syndicate Shadow Mage
 	["{item:5620}, from the Syndicate Shadow Mages"] = "{item:5620}, von den Schattenmagiern des Syndikats",

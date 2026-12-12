@@ -45,7 +45,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		local r = CreateFrame("Frame", nil, parent)
 		r:SetHeight(ROW)
 		r.Icon = W.Tex(r, "ARTWORK")
-		r.Text = W.Text(r, "goal", "text")
+		-- One line: the window's own string (outlined on the world, where super compact sets the place over the goal).
+		r.Text = GF.Text(r, "goal", "text")
+		r.Text:SetWordWrap(false)
 		r.Right = W.Text(r, "number", "text")
 		r.Right:SetJustifyH("RIGHT")
 		r.Bar = W.Tex(r, "ARTWORK", nil, "accent")
@@ -78,6 +80,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		r.Icon:SetTexture(Theme.Media(media))
 		W.Color(r.Icon, token)
 	end
+	local function readyText(m) return col("warning", format(L["Level %d: come back at %d"], m.level, m.floor)) end
+	-- What the step does (the brief's phase), after the place in super compact.
+	local PHASE = { pickup = L["Picking up quests"], handin = L["Handing in quests"], enter = L["Go to the dungeon"],
+		before = L["Quests before the run"] }
 
 	---------------------------------------------------------------------------
 	-- brief
@@ -117,7 +123,15 @@ ns.UI.GuideFrame.Part(function(GF)
 		layout = function(f, m, width, mode)
 			local compact = mode == "compact"
 			f.Art:SetShown(not compact)
-			if compact then return place(f.Line, f, 0, width) end
+			if compact then
+				-- Super compact: on the place's line, over the goal, the level warning ("ready" leaves its own line),
+				-- else what the step does ("Picking up quests").
+				local mini = GF.StarInRow()
+				local ready = mini and GF.RegionModel("ready")
+				local say = ready and readyText(ready) or (mini and PHASE[m.phase] and col("textDim", PHASE[m.phase]))
+				f.Line.Text:SetText(say and (m.name .. "  \194\183  " .. say) or m.name)
+				return place(f.Line, f, 0, width)
+			end
 			f.Line:Hide()
 			local a = f.Art
 			if f.psW ~= width then
@@ -150,11 +164,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		model = model("ready"),
 		paint = function(f, m)
 			glyph(f.Level, "icon-level", "warning")
-			f.Level.Text:SetText(col("warning", format(L["Level %d: come back at %d"], m.level, m.floor)))
+			f.Level.Text:SetText(readyText(m))
 			f.Level.Right:SetText("")
 			hook(f.Level, m, { kind = "ready", done = false })
 		end,
 		layout = function(f, m, width)
+			if GF.StarInRow() and GF.RegionShown("brief") then return 0 end
 			return place(f.Level, f, 0, width)
 		end,
 	})

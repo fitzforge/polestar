@@ -17,6 +17,7 @@ const { needs } = require('./helpers/data');
 const { compileSources, OFFICIAL_DIR } = require('../tools/lib/dsl/project');
 const { loadData } = require('../tools/lib/dsl/data');
 const { DATA } = require('../tools/lib/paths');
+const { filesUnder } = require('./helpers/files');
 
 const skip = needs('quests.json', 'npcs.json', 'objects.json', 'map-frames.json');
 
@@ -67,12 +68,7 @@ function yards(a, b) {
 	return Math.hypot(((a.x - b.x) / 100) * w, ((a.y - b.y) / 100) * h);
 }
 
-function guideFiles(dir) {
-	return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-		const p = path.join(dir, e.name);
-		return e.isDirectory() ? guideFiles(p) : e.name.endsWith('.guide') ? [p] : [];
-	});
-}
+const guideFiles = (dir) => filesUnder(dir, '.guide');
 
 // The goal Walk.FollowsGoto finds before goal k of step s: the last located one, past goals at its own spot.
 function wayIn(steps, s, k) {

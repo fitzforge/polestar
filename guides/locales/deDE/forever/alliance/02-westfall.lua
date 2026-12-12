@@ -137,7 +137,7 @@ return {
 	-- {npc:491} Quartermaster Lewis · {zone:1453} Stormwind
 	["{npc:491}, inside: back from {zone:1453}"] = "{npc:491}, drinnen: zurück aus {zone:1453}",
 	-- {npc:8931} Innkeeper Heather · {npc:878} Scout Galiaan
-	["{npc:8931}, beside {npc:878}: the walks back from the farms"] = "",
+	["{npc:8931}, beside {npc:878}: the walks back from the farms"] = "{npc:8931}, neben {npc:878}: die Wege zurück von den Farmen",
 	-- {npc:253092} Alba Fairmoon · {npc:878} Scout Galiaan
 	["{npc:253092}, beside {npc:878}"] = "{npc:253092}, neben {npc:878}",
 

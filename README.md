@@ -771,6 +771,12 @@ its source is in [apps/client](apps/client).
 - **Go anywhere.** Shift-click the world map or the minimap and the arrow
   takes you there, routed like any goal; Alt-click works over map icons.
   Click the spot again to let it go.
+- **Follow the game's waypoint.** Turn this on under Guide > Arrow & routes >
+  Getting around to route to the pin you place with Ctrl-click on the world
+  map. Move the pin to change course or remove it to return to the guide.
+  This also works when an addon sets the game's waypoint. In OpenMap, choose
+  **Use the game's own map pin** for a single temporary pin. With map clicks
+  enabled, Ctrl-click on the minimap also plans a temporary trip.
 - **Nearby services.** `/polestar near repair` (trainer, a profession,
   class, weapon, reagents, vendor, food, general, arrows, bullets, ranged,
   innkeeper, bank, mailbox, auction, flight, stable, battlemaster) points

@@ -888,6 +888,20 @@ fn wear_uses_the_clients_required_level_when_itemdb_is_out_of_date() {
 		before: r#"
 		stub.qol.level = 37
 		UnitClass = function() return "Warlock", "WARLOCK", 9 end
+		ForeverLevelingBiS_API = {
+			version = 2,
+			OnChanged = function() end,
+			ScoreItem = function(item)
+				local id = type(item) == "number" and item or tonumber(tostring(item):match("item:(%d+)"))
+				if id == 5608 then return 100 end
+				if id == 4491 then return 50 end
+			end,
+			GetGain = function(item)
+				local id = type(item) == "number" and item or tonumber(tostring(item):match("item:(%d+)"))
+				if id == 5608 then return 100 end
+				if id == 4491 then return 50 end
+			end,
+		}
 		"#
 		.into(),
 		login: true,

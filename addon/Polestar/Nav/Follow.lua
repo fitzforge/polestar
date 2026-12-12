@@ -765,8 +765,19 @@ function Follow.Step(xs, ys, zs, left, n, S, px, py, stop, join, sight, hill, re
 		-- line fails at each step, and the arrow stood on the player's feet): the
 		-- corridor's stands, and the player on the next point, the piece after it
 		-- takes over (in Ban'ethil Barrow Den's hairpin the arrow swung between the
-		-- two, the player walking back and forth past the point).
-		local rel = start - far > REACH and want and want > next + 0.5 and REACH_RELEASE or REACH
+		-- two, the player walking back and forth past the point). On a level curved
+		-- wall (same floor from here to the corridor's aim, not a doubled-back
+		-- hairpin), release REACH_RELEASE yards early so corners ease smoothly;
+		-- never cut early across stairs or a floor change (Undercity's Magic
+		-- Quarter ramp).
+		local level = true
+		if z or marks then
+			for j = idx, qSeg + 1 do
+				local zj = zs[j]
+				if (z and zj and abs(zj - z) >= FLOOR_STEP) or (marks and marks[j]) then level = false break end
+			end
+		end
+		local rel = level and start - far > REACH and want and want > next + 0.5 and REACH_RELEASE or REACH
 		local w2 = want and (wx - px) ^ 2 + (wy - py) ^ 2
 		if w2 and w2 > rel * rel then
 			S.reachHeld = want

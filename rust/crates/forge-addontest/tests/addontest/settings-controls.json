@@ -5,7 +5,11 @@
   "qol.trainAll": { "release": "0.3.7.1", "why": "0.3.7.1 removed trainer bulk purchases (Train All); a saved value is ignored and Polestar never buys at a trainer", "to": null },
   "qol.trainAllButton": { "release": "0.3.7.1", "why": "0.3.7.1 removed trainer bulk purchases (Train All button)", "to": null },
   "maps.flightArcade": { "release": "0.4.3", "why": "0.4.3 replaced Freedoom Arcade's offer on flights with the flight game picker (arcade.game); a profile that had the offer off offers no game", "to": "arcade.game" },
-  "ui.pickerFaction": { "release": "0.4.0", "why": "0.4.0 removed the guide menu's faction filter (#2462): the menu lists the character's own side only; a saved value is ignored", "to": null }
+  "ui.pickerFaction": { "release": "0.4.0", "why": "0.4.0 removed the guide menu's faction filter (#2462): the menu lists the character's own side only; a saved value is ignored", "to": null },
+  "gear.spec.WARRIOR": { "release": "0.5.0", "why": "0.5.0 removed Polestar's built-in stat weights; install ForeverLevelingBiS for automatic gear upgrade advice", "to": "gear.enabled" },
+  "gear.useBags": { "release": "0.5.0", "why": "0.5.0 removed Polestar's built-in scoring engine and bag-item weapon pairing; ForeverLevelingBiS handles weapon checks directly", "to": "gear.enabled" },
+  "label:Adjust weights": { "release": "0.5.0", "why": "0.5.0 removed Polestar's built-in stat weights and weight adjustment editor; install ForeverLevelingBiS for gear upgrade advice", "to": "gear.enabled" },
+  "label:Manage custom weights": { "release": "0.5.0", "why": "0.5.0 removed Polestar's built-in Pawn scale importer and custom weights editor; install ForeverLevelingBiS for gear upgrade advice", "to": "gear.enabled" }
  },
  "0.3.6": [
   {
@@ -3835,7 +3839,7 @@
    "kind": "button",
    "label": "Apply Coverage's layout",
    "at": [
-    "Theme > Colour > Skin & accent"
+    "Theme > Skin > Skin"
    ]
   },
   {
@@ -3917,9 +3921,9 @@
    "label": "Presets",
    "at": [
     "Guide window > Essentials > Presets",
-    "Map pins > Essentials > Presets",
+    "Map pins > Pins > Presets",
     "Route lines > Route > Sparkles",
-    "Buttons > Essentials > Presets",
+    "Buttons > Action buttons > Presets",
     "Alerts & toasts > Essentials > Presets",
     "Trackers > Essentials > Presets"
    ]
@@ -3953,7 +3957,7 @@
    "kind": "button",
    "label": "Undo layout",
    "at": [
-    "Theme > Colour > Skin & accent"
+    "Theme > Skin > Skin"
    ]
   },
   {
@@ -3961,7 +3965,7 @@
    "kind": "cards",
    "label": "Variant",
    "at": [
-    "Theme > Colour > Skin & accent"
+    "Theme > Skin > Skin"
    ]
   },
   {
