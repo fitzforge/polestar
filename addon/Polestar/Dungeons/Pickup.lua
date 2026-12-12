@@ -2275,6 +2275,16 @@ function Dungeons.RunXP(n)
 	return format("%d", h)
 end
 
+-- A bring goal (the Soul Shard for Dreadsteed of Xoroth) has no pin.
+-- Keep it in the guide, but only plan travel between known places.
+local function workEnds(goals)
+	local first, last
+	for _, g in ipairs(goals) do
+		if located(g) then first, last = first or g, g end
+	end
+	return first, last
+end
+
 -- Whether the work's places put it over the pick-up detour: none in the
 -- entrance's zone, and the trip there from the entrance and back over
 -- PICKUP_DETOUR minutes.
@@ -2282,7 +2292,8 @@ local function farWork(goals, e)
 	if not located(e) then return false end
 	for _, g in ipairs(goals) do if g.map == e.map then return false end end
 	local travel = LK().Travel
-	local a, b = goals[1], goals[#goals]
+	local a, b = workEnds(goals)
+	if not a then return false end
 	local there, back = travel(e, a), travel(b, e)
 	return there ~= nil and back ~= nil and there + back > Dungeons.PICKUP_DETOUR * 60
 end
@@ -2326,12 +2337,12 @@ function Dungeons.OutsideWork(plan)
 			for _, id in ipairs(r.preAny or {}) do if open[id] and not done(id) then ready = false end end
 			if ready then
 				seen[r.id] = true
-				local step = Lk.QuestStep(r, here)
+				local step = Lk.QuestStep(r, here, { inside = Dungeons.InsideEntrance })
 				local n, of = 1, #t.pre
 				if line then
 					for i, q in ipairs(line.quests) do if q.id == r.id then n, of = i, line.total - 1 end end
 				end
-				out[#out + 1] = { quest = r.id, title = ns.Compat.GetQuestTitle(r.id) or r.title, rec = r, goals = step and step.goals or {},
+				out[#out + 1] = { quest = r.id, title = ns.Compat.GetQuestTitle(r.id) or r.title, rec = r, goals = step and step.goals or {}, note = step and step.note,
 					chain = { n = n, of = math.max(n, of) }, opens = t.quest.id }
 			end
 		end
@@ -2461,9 +2472,9 @@ local function stopsOf(plan, from, outside)
 	for _, t in ipairs(plan.fetch or {}) do giverStop(t.giver, {}, t) end
 	for _, w in ipairs(outside or {}) do
 		if not w.chain then
-			local a, b = w.goals[1], w.goals[#w.goals]
+			local a, b = workEnds(w.goals)
 			local s = add({ key = "w" .. w.quest, rec = w.rec, work = w, deps = {},
-				inP = { map = a.map, x = a.x, y = a.y, f = a.f }, outP = { map = b.map, x = b.x, y = b.y, f = b.f } })
+				inP = a, outP = b })
 			depend(s, byKey[takeKey[w.quest] or ""])
 		end
 	end
@@ -2685,7 +2696,7 @@ local function splitStops(whole, from)
 				accepts = s.accepts, log = takes, deps = {} })
 		else
 			local r = s.rec
-			local step = Lk.QuestStep(r, s.inP or from)
+			local step = Lk.QuestStep(r, s.inP or from, { inside = Dungeons.InsideEntrance })
 			local goals = step and step.goals or {}
 			local acc, turn = goals[1], goals[#goals]
 			local split = #goals >= 2 and acc.t == "accept" and turn.t == "turnin" and located(turn) and not timed(r.id)

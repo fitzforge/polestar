@@ -110,7 +110,7 @@ fn one_row_per_pack_ours_first_credits_count_website_source_and_each_status() {
 		emit({ rows = rows, title = PolestarOptions.Title:GetText() })"#);
 	let rows = out["rows"].as_array().unwrap();
 	let by = |a: &str| rows.iter().find(|r| r["addon"] == a).cloned().unwrap_or(Value::Null);
-	assert_eq!(out["title"], "Community guides");
+	assert_eq!(out["title"], "Add-ons \u{203a} Community guides");
 	let addons: Vec<&str> = rows.iter().map(|r| r["addon"].as_str().unwrap()).collect();
 	assert_eq!(addons, vec!["Polestar_Guides", "Crash", "Dung", "EmptyAddon", "Future", "JoeAddon", "Old", "Probs", "Off"]);
 	assert_eq!(
@@ -370,7 +370,7 @@ fn suggest_guides_from_lists_polestar_and_packs_with_leveling_guides_toggling_pa
 #[test]
 fn the_navigation_dot_shows_while_a_pack_has_problems_and_goes_with_them() {
 	let out = run(r#"
-		UI.ShowOptions("guide")
+		UI.ShowOptions("guidepacks")
 		local with = navDot()
 		emit({ with = with })"#);
 	assert_eq!(out["with"], true);
@@ -382,7 +382,7 @@ fn the_navigation_dot_shows_while_a_pack_has_problems_and_goes_with_them() {
 			assert(Polestar.RegisterPack({ addon = "Polestar_Guides", id = "guides", format = 1, title = "Polestar Guides", author = "Polestar", version = "1", license = "GPL-3.0" }))
 			assert(Polestar.RegisterGuide({ id = "forever/a", pack = "guides", title = "A", steps = { { goals = { { t = "level", level = 2 } } } } }))
 			stub.login()
-			Polestar.UI.ShowOptions("guide")
+			Polestar.UI.ShowOptions("guidepacks")
 			local dot
 			for _, b in ipairs(PolestarOptions.navButtons) do if b:IsShown() and b.psKey == "guidepacks" then dot = rawget(b, "Dot") ~= nil and b.Dot:IsShown() end end
 			emit({ dot = dot, problems = Polestar.Guides.ProblemCount() })"#
@@ -397,7 +397,7 @@ fn polestar_packs_opens_the_page() {
 	let out = run(r#"
 		SlashCmdList.POLESTAR("packs")
 		emit({ shown = PolestarOptions:IsShown(), title = PolestarOptions.Title:GetText() })"#);
-	assert_eq!(out, json!({ "shown": true, "title": "Community guides" }));
+	assert_eq!(out, json!({ "shown": true, "title": "Add-ons \u{203a} Community guides" }));
 }
 
 #[test]

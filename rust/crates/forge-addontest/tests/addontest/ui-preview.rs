@@ -20,11 +20,13 @@ local function shown(key, tab)
 	local host = O.view and rawget(O.view, "PreviewHost")
 	return host and host:IsShown() and host.Frame or nil, host
 end
--- Every Look page's tabs, { page key, tab }.
+-- Every Look page's tabs that carry a live preview band, { page key, tab }.
+-- Theme (palette swatch cards) and Guide window (full-width layout cards) do not pin a preview band.
+local NO_PREVIEW = { theme = true, guidewindow = true }
 local function lookTabs()
 	local list = {}
 	for _, p in ipairs(O.Pages()) do
-		if p.group == "look" then
+		if p.group == "look" and not NO_PREVIEW[p.key] then
 			for _, tab in ipairs(p.tabs) do list[#list + 1] = { p.key, tab } end
 		end
 	end
@@ -54,7 +56,7 @@ fn every_look_tab_s_preview_is_a_band() {
 					pages[p.key] = true
 				elseif f then
 					others[#others + 1] = where
-				elseif p.group == "look" then
+				elseif p.group == "look" and not NO_PREVIEW[p.key] then
 					missing[#missing + 1] = where
 				end
 			end
@@ -65,7 +67,7 @@ fn every_look_tab_s_preview_is_a_band() {
 		emit({ pages = keys, missing = table.concat(missing, ", "), others = table.concat(others, ", ") })"#);
 	assert_eq!(out["missing"], "", "a Look tab without a band");
 	assert_eq!(out["others"], "", "a preview that is not a Look tab's band");
-	assert_eq!(out["pages"], json!(["alerts", "arrow", "buttons", "guidewindow", "mappins", "routelines", "theme", "trackers"]));
+	assert_eq!(out["pages"], json!(["alerts", "arrow", "buttons", "mappins", "routelines", "trackers"]));
 }
 
 // No chrome over a band: on no Look tab a "Preview" label, a Live mark or a backdrop chip. The old stage's backdrop
@@ -100,7 +102,9 @@ fn no_look_tab_has_a_preview_label_a_live_mark_or_a_backdrop_chip_and_the_old_ba
 fn the_guide_window_band_crops_a_window_taller_than_its_room_and_fades_it_out_at_its_foot() {
 	let out = run(r#"
 		Polestar.Set("ui.upcoming", 3)
-		local gw = shown("guidewindow")
+		local gw = UI.GuideWindowPreview(UIParent)
+		gw:Show()
+		gw:Layout(560, 260)
 		gw:Focus("guideWindow.tabHeight")
 		local top = gw.Scene.Fade:IsShown()
 		gw:Focus("guideWindow.progressHeight")
@@ -115,9 +119,11 @@ fn the_guide_window_band_crops_a_window_taller_than_its_room_and_fades_it_out_at
 // is scaled down to fit, to 60%).
 #[test]
 fn every_band_is_as_tall_as_its_element_and_its_parts_and_never_over_55_percent() {
-	let out = run(r#"
+	let out = run_script(format!(
+		"PolestarDB.optionsLayout = \"classic\"\n{HELPERS}\n{}",
+		r#"
 		-- The window draws at 0.92 (W.SETTINGS_SCALE_BASE): 1141 tall is the most the 1080-pixel screen holds, room
-		-- for every band but Theme's at its real size.
+		-- for every band at its real size.
 		Polestar.Set("ui.optionsSize", { 1680, 1141 })
 		stub.advance(0.2)
 		O.Relayout()
@@ -133,9 +139,10 @@ fn every_band_is_as_tall_as_its_element_and_its_parts_and_never_over_55_percent(
 			f:Layout(f.psWidth, f.psRoom)
 			out[#out + 1] = { at = at[1] .. "/" .. at[2], h = f:GetHeight(), want = want, slot = host:GetHeight(), cap = math.floor(room * 0.55), fit = f.psFit }
 		end
-		emit(out)"#);
+		emit(out)"#
+	));
 	let bands = out.as_array().unwrap();
-	assert!(bands.len() >= 25, "every Look tab: {out}");
+	assert!(bands.len() >= 18, "every previewed Look tab: {out}");
 	for b in bands {
 		let (at, h, want) = (b["at"].as_str().unwrap(), b["h"].as_f64().unwrap(), b["want"].as_f64().unwrap());
 		assert!((h - want).abs() <= 1.0, "{at}: {h} tall, its parts make {want}: {b}");
@@ -155,7 +162,9 @@ fn every_band_is_as_tall_as_its_element_and_its_parts_and_never_over_55_percent(
 // strings (its hint, labels, dropdown and Play) 12 px or larger.
 #[test]
 fn a_band_holds_its_element_alone_at_its_real_size_centred_its_strings_12_px_or_larger() {
-	let out = run(r#"
+	let out = run_script(format!(
+		"PolestarDB.optionsLayout = \"classic\"\n{HELPERS}\n{}",
+		r#"
 		local out = {}
 		local function walk(fr, seen)
 			for _, c in ipairs({ fr:GetChildren() }) do
@@ -193,9 +202,10 @@ fn a_band_holds_its_element_alone_at_its_real_size_centred_its_strings_12_px_or_
 			end
 			out[where] = o
 		end
-		emit(out)"#);
+		emit(out)"#
+	));
 	let all = out.as_object().unwrap();
-	assert!(all.len() >= 25, "every Look tab: {out}");
+	assert!(all.len() >= 18, "every previewed Look tab: {out}");
 	for (k, o) in all {
 		assert_eq!(o["mob"], false, "{k}: no mob");
 		if !k.starts_with("mappins/") && !k.starts_with("routelines/") {
@@ -215,18 +225,23 @@ fn a_band_holds_its_element_alone_at_its_real_size_centred_its_strings_12_px_or_
 // at their real size.
 #[test]
 fn theme_s_three_fit_the_default_window_at_90_to_95_percent_without_a_fit_note_and_a_wide_one_draws_them_whole() {
-	let out = run(r#"
+	let out = run_script(format!(
+		"PolestarDB.optionsLayout = \"classic\"\n{HELPERS}\n{}",
+		r#"
 		local function whole(fr)
 			local _, _, _, x, y = fr:GetPoint(1)
 			return x == math.floor(x) and y == math.floor(y)
 		end
-		local f = shown("theme", "Skin")
+		Polestar.RegisterOptions({ page = "Theme preview test", key = "themepreviewtest", order = 91, tab = "Skin", section = "S",
+			preview = UI.ThemePreview, controls = { { kind = "toggle", key = "nav.arrow", label = "Arrow" } } })
+		local f = shown("themepreviewtest", "Skin")
 		local default = { fit = f.psFit, hint = f.Hint:IsShown() and f.Hint:GetText() or false, whole = whole(f.Heads) and whole(f.Toast) }
 		Polestar.Set("ui.optionsSize", { 1800, 1141 })
 		stub.advance(0.2)
 		O.Relayout()
-		f = shown("theme", "Skin")
-		emit({ default = default, wide = { fit = f.psFit, note = f.Hint:IsShown() and f.Hint:GetText():find("to fit", 1, true) ~= nil } })"#);
+		f = shown("themepreviewtest", "Skin")
+		emit({ default = default, wide = { fit = f.psFit, note = f.Hint:IsShown() and f.Hint:GetText():find("to fit", 1, true) ~= nil } })"#
+	));
 	let fit = out["default"]["fit"].as_f64().unwrap();
 	assert!((0.90..=0.95).contains(&fit), "{out}");
 	assert_eq!(out["default"]["hint"], json!("Click a part of the preview to find its settings."), "{out}");
@@ -287,7 +302,7 @@ fn every_look_page_setting_lights_a_part_of_its_tab_s_preview() {
 		local LEVELING = { ["behavior.trainReminder"] = true, ["qol.levelUpSpells"] = true, ["qol.oldRanks"] = true, ["qol.ridingReminder"] = true }
 		local dark, seen = {}, 0
 		for _, p in ipairs(O.Pages()) do
-			if p.group == "look" then
+			if p.group == "look" and not NO_PREVIEW[p.key] then
 				for _, tab in ipairs(p.tabs) do
 					local _, host = shown(p.key, tab)
 					local map = host and rawget(host, "psByKey") or {}
@@ -310,7 +325,7 @@ fn every_look_page_setting_lights_a_part_of_its_tab_s_preview() {
 		end
 		table.sort(dark)
 		emit({ dark = table.concat(dark, "\n"), seen = seen })"#);
-	assert!(out["seen"].as_f64().unwrap() > 300.0, "every Look page's rows walked: {}", out["seen"]);
+	assert!(out["seen"].as_f64().unwrap() > 150.0, "every previewed Look page's rows walked: {}", out["seen"]);
 	assert_eq!(out["dark"], "", "settings that light nothing on their preview:\n{}", out["dark"].as_str().unwrap_or_default());
 }
 
@@ -322,9 +337,15 @@ fn every_look_page_setting_lights_a_part_of_its_tab_s_preview() {
 // that are on. A part the accent does not paint, or one the crop left out, stays dark.
 #[test]
 fn the_accent_row_lights_every_surface_the_accent_paints_in_the_scene_and_in_the_settings_window() {
-	let out = run(r#"
-		local f, host = shown("theme", "Colour")
-		local rows = O.Controls("theme", "Colour")
+	let out = run_script(format!(
+		"PolestarDB.optionsLayout = \"classic\"\n{HELPERS}\n{}",
+		r#"
+		Polestar.RegisterOptions({ page = "Accent preview test", key = "accentpreviewtest", order = 92, tab = "Colour", section = "Accent",
+			preview = UI.ThemePreview, controls = { { kind = "color", key = "ui.accent", label = "Accent" }, { kind = "toggle", key = "ui.classAccent", label = "Class colour" } } })
+		Polestar.RegisterOptions({ page = "Accent preview test", key = "accentpreviewtest", tab = "Other", section = "Other",
+			controls = { { kind = "toggle", key = "nav.arrow", label = "Arrow" } } })
+		local f, host = shown("accentpreviewtest", "Colour")
+		local rows = O.Controls("accentpreviewtest", "Colour")
 		stub.RunScript(rows["ui.accent"], "OnEnter")
 		local lit = {}
 		for _, rec in ipairs(host.psByKey["ui.accent"] or {}) do
@@ -377,7 +398,8 @@ fn the_accent_row_lights_every_surface_the_accent_paints_in_the_scene_and_in_the
 			end
 		end
 		emit({ scene = scene, window = { emblem = lit[win.Emblem] == true, row = row, tab = tabs, otherTabs = others,
-			fills = fills > 0, tracks = tracks > 0 } })"#);
+			fills = fills > 0, tracks = tracks > 0 } })"#
+	));
 	assert_eq!(out["scene"], json!({ "tab": true, "goal": true, "progress": true, "stripe": true, "primaries": true, "timer": true, "dark": true }), "the scene's accent parts");
 	assert_eq!(out["window"], json!({ "emblem": true, "row": true, "tab": 1, "otherTabs": 0, "fills": true, "tracks": true }), "the settings window's own accent parts");
 }
@@ -438,7 +460,7 @@ fn the_hearthstone_s_two_buttons_sit_side_by_side_each_lights_its_own_and_a_sear
 	assert_eq!(out["lights"], json!({ "hearth": true, "hearthNotTravel": true, "travel": true, "travelNotHearth": true }));
 	for q in ["hearth", "HS", "hearthstone"] {
 		let s = &out["search"][q];
-		assert_eq!(s["title"], "Questing  \u{b7}  Buttons  \u{b7}  Action buttons", "{q}: their home: {s}");
+		assert_eq!(s["title"], "Questing \u{203a} Buttons", "{q}: their home: {s}");
 		let keys = s["keys"].as_str().unwrap();
 		assert!(keys.contains("qol.hearthButton") && keys.contains("nav.castPrompt"), "{q}: both in it: {keys}");
 	}
@@ -473,8 +495,10 @@ fn a_search_for_the_text_under_the_arrow_finds_label_lines() {
 // one that row's setting draws, the band and its slot taking that element's height.
 #[test]
 fn the_trackers_essentials_band_picks_each_tracker_the_journey_and_the_level_mark() {
-	let out = run(r#"
-		local f, host = shown("trackers", "Essentials")
+	let out = run_script(format!(
+		"PolestarDB.optionsLayout = \"classic\"\n{HELPERS}\n{}",
+		r#"
+		local f, host = shown("trackers", "Presets")
 		local labels = {}
 		for _, c in ipairs(f.psPick.choices) do labels[#labels + 1] = c.label end
 		local function showing()
@@ -485,15 +509,13 @@ fn the_trackers_essentials_band_picks_each_tracker_the_journey_and_the_level_mar
 			return table.concat(on, " ")
 		end
 		local first = { pick = f.psPick.get(), on = showing() }
-		local rows = O.Controls("trackers", "Essentials")
-		local function hover(key)
-			stub.RunScript(rows[key], "OnEnter")
+		local function focus(key)
+			f:Focus(key)
 			stub.advance(0.1)
-			local r = { pick = f.psPick.get(), on = showing(), slot = math.abs(host:GetHeight() - f:GetHeight()) <= 0.5 }
-			stub.RunScript(rows[key], "OnLeave")
-			return r
+			return { pick = f.psPick.get(), on = showing(), slot = math.abs(host:GetHeight() - f:GetHeight()) <= 0.5 }
 		end
-		emit({ labels = labels, first = first, journey = hover("nav.journeySteps"), mark = hover("qol.xpTargetMark") })"#);
+		emit({ labels = labels, first = first, journey = focus("nav.journeySteps"), mark = focus("qol.xpTargetMark") })"#
+	));
 	assert_eq!(out["labels"], json!(["Flight timer", "Instance tracker", "Party panel", "Dungeon tracker", "Journey", "Level mark"]));
 	assert_eq!(out["first"], json!({ "pick": "flight", "on": "flight" }));
 	assert_eq!(out["journey"], json!({ "pick": "journey", "on": "journey", "slot": true }), "{out}");
@@ -550,7 +572,9 @@ fn a_band_lays_itself_out_again_at_once_on_its_settings_while_shown_and_on_its_n
 // caption and by how much it shrank; one that fits at full size, its caption (here a function's) alone under it.
 #[test]
 fn a_registered_frame_taller_than_its_room_is_shown_whole_smaller_and_its_line_says_so() {
-	let out = run(r#"
+	let out = run_script(format!(
+		"PolestarDB.optionsLayout = \"classic\"\n{HELPERS}\n{}",
+		r#"
 		local laid = {}
 		local function preview(height, caption)
 			return function(host)
@@ -574,7 +598,8 @@ fn a_registered_frame_taller_than_its_room_is_shown_whole_smaller_and_its_line_s
 		local tall = { scale = f:GetScale(), slot = host:GetHeight(), cap = math.floor(room * 0.55), size = size,
 			line = host.Line:IsShown() and host.Line:GetText() or false, again = #laid >= 2 and laid[#laid] > laid[#laid - 1] }
 		local s, short = shown("previewtest", "Short")
-		emit({ tall = tall, short = { scale = s:GetScale(), slot = short:GetHeight(), line = short.Line:IsShown() and short.Line:GetText() or false } })"#);
+		emit({ tall = tall, short = { scale = s:GetScale(), slot = short:GetHeight(), line = short.Line:IsShown() and short.Line:GetText() or false } })"#
+	));
 	let tall = &out["tall"];
 	let scale = tall["scale"].as_f64().unwrap();
 	assert!(scale < 1.0 && scale > 0.0, "shown smaller: {tall}");

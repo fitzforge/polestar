@@ -870,3 +870,88 @@ stub.world.onQuest(11); stub.world.onQuest(12); stub.world.onQuest(13)"#;
 	assert_eq!(out["live"], false);
 	assert!(!out["done"].as_array().is_some_and(|l| l.iter().any(|x| x.as_str().is_some_and(|s| s.starts_with("GUIDE_END")))), "no second end: {}", out["done"]);
 }
+
+// #6179: taking an unstarted accept from the end of a leveling guide ahead of the live step — on a `when group`
+// step, via a "While you're here" pickup, or while earlier quests of the guide are still open in the log — must
+// not auto-complete the guide. Once the player actually plays to that step, the guide ends normally.
+#[test]
+fn taking_a_late_guide_accept_ahead_via_group_while_here_or_with_active_quests_does_not_end_the_guide_6179() {
+	// 1. Last step is a `when group` accept (like Calder Gray at the end of Hillsbrad): accepting it early does
+	// not end the guide; finishing the earlier steps and reaching the end does.
+	let group_end = run(Run {
+		next: NEXT,
+		saved: None,
+		script: r#"
+			Polestar.Set("behavior.groupQuests", "do")
+			Polestar.RegisterGuide({ id = "test/groupend", pack = "test", title = "Group End", faction = "Horde", minLevel = 1, maxLevel = 12, zone = 1411, next = "test/barrens",
+				steps = {
+					{ goals = { { t = "accept", quest = 410, title = "First", map = 1411, x = 50, y = 50 } } },
+					{ goals = { { t = "turnin", quest = 410, title = "First", map = 1411, x = 50, y = 50 } } },
+					{ title = "Group pickup", when = { { k = "group", q = 411 } }, goals = { { t = "accept", quest = 411, title = "Group Carry", map = 1411, x = 60, y = 60 } } },
+				} })
+			E.SetGuide("test/groupend"); flush(); takeLog()
+			w.accept(411, { 1 }); flush()
+			local early = { live = E.GetLiveStep() or false, ended = E.GuideEnded("test/groupend"), log = takeLog() }
+			w.accept(410, {}); flush(); w.turnIn(410); flush()
+			emit({ early = early, after = { live = E.GetLiveStep() or false, ended = E.GuideEnded("test/groupend"), log = takeLog() } })"#,
+	});
+	assert_eq!(group_end["early"], json!({ "live": 1, "ended": false, "log": {} }), "early group accept must not end guide: {group_end}");
+	assert_eq!(group_end["after"]["live"], false, "guide ends once earlier steps finish: {group_end}");
+	assert_eq!(group_end["after"]["log"], json!(["GUIDE_COMPLETED test/groupend", "GUIDE_END test/groupend next=test/barrens choose=nil"]));
+
+	// 2. Last step is a normal carryover accept (like Loch Modan's Argos Nightwhisper or Silverpine's Zor
+	// Lonetree): accepting it early while carrying an earlier quest of the guide does not end the guide.
+	let active_carry = run(Run {
+		next: NEXT,
+		saved: None,
+		script: r#"
+			Polestar.RegisterGuide({ id = "test/carryopen", pack = "test", title = "Carry Open", faction = "Horde", minLevel = 1, maxLevel = 12, zone = 1411, next = "test/barrens",
+				steps = {
+					{ goals = { { t = "accept", quest = 420, title = "Active", map = 1411, x = 50, y = 50 } } },
+					{ goals = { { t = "kill", target = "Boar", npc = 3098, count = 4, quest = 420, oi = 1, map = 1411, x = 55, y = 55 } } },
+					{ goals = { { t = "turnin", quest = 420, title = "Active", map = 1411, x = 50, y = 50 } } },
+					{ goals = { { t = "accept", quest = 421, title = "Carry Next", map = 1411, x = 70, y = 70 } } },
+				} })
+			E.SetGuide("test/carryopen"); flush(); takeLog()
+			w.accept(420, { { required = 4, fulfilled = 1 } }); flush(); takeLog()
+			w.accept(421, { 1 }); flush()
+			local early = { live = E.GetLiveStep() or false, ended = E.GuideEnded("test/carryopen"), log = takeLog() }
+			w.finish(420); flush(); w.turnIn(420); flush()
+			emit({ early = early, after = { live = E.GetLiveStep() or false, log = takeLog() } })"#,
+	});
+	assert_eq!(active_carry["early"], json!({ "live": 2, "ended": false, "log": {} }), "early carryover accept with active work must not end guide: {active_carry}");
+	assert_eq!(active_carry["after"]["live"], false, "guide ends once active quest finishes: {active_carry}");
+
+	// 3. Even with no earlier quests in the log yet, accepting the last step's carryover quest when "While you're
+	// here" offers it as a pickup must not auto-complete the guide.
+	let wh_pickup = run(Run {
+		next: NEXT,
+		saved: None,
+		script: r#"
+			Polestar.Set("behavior.whileHere", true)
+			Polestar.Set("behavior.whileHereTurnins", true)
+			Polestar.RegisterGuide({ id = "test/whcarry", pack = "test", title = "WH Carry", faction = "Horde", minLevel = 1, maxLevel = 12, zone = 1411, next = "test/barrens",
+				steps = {
+					{ goals = { { t = "accept", quest = 430, title = "Start", npc = 9430, npcName = "Giver A", map = 1411, x = 20, y = 20 } } },
+					{ goals = { { t = "turnin", quest = 430, title = "Start", npc = 9430, npcName = "Giver A", map = 1411, x = 20, y = 20 } } },
+					{ goals = { { t = "accept", quest = 431, title = "Carry Pickup", npc = 9431, npcName = "Giver B", map = 1411, x = 52, y = 43 } } },
+				} })
+			E.SetGuide("test/whcarry"); flush(); takeLog()
+			-- Standing beside Giver B at 52,43: While you're here offers 431.
+			stub.advance(1.5)
+			local line = E.GetWhileHere()
+			w.accept(431, { 1 }); flush()
+			-- A subsequent update after WhileHere clears the taken line must still not end the guide.
+			stub.advance(2)
+			emit({
+				offered = line and line.quest or false,
+				live = E.GetLiveStep() or false,
+				ended = E.GuideEnded("test/whcarry"),
+				log = takeLog(),
+			})"#,
+	});
+	assert_eq!(wh_pickup["offered"], 431, "While you're here offered the pickup: {wh_pickup}");
+	assert_eq!(wh_pickup["live"], 1, "taking a While you're here pickup must not end the guide: {wh_pickup}");
+	assert_eq!(wh_pickup["ended"], false, "guide must not be ended: {wh_pickup}");
+	assert_eq!(wh_pickup["log"], json!({}), "no GUIDE_END or GUIDE_COMPLETED fired: {wh_pickup}");
+}

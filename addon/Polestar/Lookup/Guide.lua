@@ -1774,7 +1774,7 @@ ns.OnInit(function()
 	for _, gid in ipairs(ids) do
 		local kind, id = Lookup.ParseGuideId(gid)
 		if kind and (planners[kind] or enabled()) and C and not ns.Guides.Get(gid) and C.Load() then
-			local missingPosition = kind == "pickup" and not ns.PlayerPoint()
+			local missingPosition = (kind == "pickup" or kind == "pickups") and not ns.PlayerPoint()
 			local def = Lookup.BuildGuide(kind, id)
 			if def and def.id == gid and register(def) and missingPosition then pickups[gid] = def end
 		end

@@ -491,7 +491,6 @@ local SPECS = {
 	-- Every setting of the guide window lives on this page; its first row links to what Polestar does while you
 	-- play (Guide). The first Look page: players size the window before they reskin.
 	{ page = PAGE, key = "guidewindow", icon = "window", order = 20, group = "look", tab = L["Window"], section = L["Window"],
-		preview = buildPreview,
 		subtitle = L["The guide window's frame, bars, step card, tips and progress bar."],
 		link = { text = L["Dynamic Questing and pause:"], page = "guide", tab = L["While you play"],
 			to = L["Guiding"] .. " \226\128\186 " .. L["Guide"] },
@@ -547,7 +546,7 @@ local SPECS = {
 			search = "padding, margin, inset, edge, room, tight, roomy, inner padding" },
 	} },
 	-- Compact, the smaller window, a tab of its own after Parts.
-	{ page = PAGE, tab = L["Compact"], after = L["Parts"], tabIcon = "compact", section = L["Compact"], preview = buildPreview, controls = {
+	{ page = PAGE, tab = L["Compact"], after = L["Parts"], tabIcon = "compact", section = L["Compact"], controls = {
 		{ kind = "toggle", key = "ui.compact", label = L["Compact window"], help = L["Only the header and the current step's goals."],
 			search = "minimal, small, smaller window, simple, mini nav, compact mode" },
 		{ kind = "toggle", key = "ui.compactParty", label = L["Party line in compact mode"], child = true, new = "0.4.5",
@@ -640,6 +639,7 @@ local SPECS = {
 			needs = function() return ns.SetHideKeepsArrow ~= nil end,
 			get = function() return ns.HideKeepsArrow() end, set = function(on) ns.SetHideKeepsArrow(on) end },
 		{ kind = "toggle", key = "ui.lockHud", label = L["Lock arrow and buttons"],
+			search = "lock, lock hud, lock arrow, lock buttons, prevent drag, freeze, stop moving",
 			help = L["Stops stray drags on the arrow, the action buttons and the flight and instance timers. Shift-drag still moves them."] },
 		{ kind = "toggle", key = "ui.chatMessages", label = L["Chat messages"],
 			help = L["Lines in chat about what Polestar did for you, such as \"Choose a reward to finish the turn-in\" or upgraded action buttons. Errors and command replies always show."],
@@ -682,7 +682,7 @@ local SPECS = {
 	} },
 
 	-- Parts, top to bottom as the window stacks them.
-	{ page = PAGE, tab = L["Parts"], section = L["Bars"], preview = buildPreview, controls = {
+	{ page = PAGE, tab = L["Parts"], section = L["Bars"], controls = {
 		{ kind = "toggle", key = "guideWindow.tabs", label = L["Tabs"], new = NEW,
 			help = L["The tabs of the open guides above the step bar. Off: the step bar names the guide, and the guide menu switches guides."],
 			search = "tabs, tab bar, header, strip, hide tabs, guides",
@@ -768,7 +768,7 @@ local SPECS = {
 				local info = id and T.LayoutInfo and T.LayoutInfo(id)
 				return not (info and info.defaults and info.defaults["guideWindow.foldDone"] ~= nil)
 			end,
-			offWhy = L["Polestar's layout always folds finished goals into one line. Pick a layout that keeps them, such as Atlas, under Essentials > Layout."],
+			offWhy = L["Polestar's layout always folds finished goals into one line. Pick a layout that keeps them, such as Atlas, under Layout."],
 			help = L["Finished goals fold into one \"N done\" line, as in compact mode, instead of staying in place."],
 			search = "fold, done goals, finished goals, completed objectives, compact, collapse, hide done, atlas" },
 		{ kind = "slider", key = "guideWindow.lastSteps", label = L["Steps before"], min = 0, max = 5, step = 1, format = "%d", new = NEW,
@@ -839,7 +839,7 @@ local SPECS = {
 				local info = id and T.LayoutInfo and T.LayoutInfo(id)
 				return not (info and info.defaults and info.defaults["guideWindow.journeyStyle"])
 			end,
-			offWhy = L["Polestar's layout draws the Journey under the step. Pick a layout with more Journey styles, such as Atlas, under Essentials > Layout."],
+			offWhy = L["Polestar's layout draws the Journey under the step. Pick a layout with more Journey styles, such as Atlas, under Layout."],
 			help = L["Where the travel route shows while you travel: under the step, in a card under the window, folded to the leg you are on, as nodes on the timeline, or as chips in the window's foot."],
 			search = "journey, travel, route, legs, flight, boat, folded, chips, timeline, under the window",
 			choices = {
@@ -864,7 +864,7 @@ local SPECS = {
 				local info = id and T.LayoutInfo and T.LayoutInfo(id)
 				return not (info and info.defaults and info.defaults["guideWindow.optional"] ~= nil)
 			end,
-			offWhy = L["Polestar's layout shows optional goals in the step. Pick a layout with cards, such as Atlas, under Essentials > Layout."],
+			offWhy = L["Polestar's layout shows optional goals in the step. Pick a layout with cards, such as Atlas, under Layout."],
 			help = L["The step's optional goals on a card of their own (Atlas). Off, they stay in the step's rows."],
 			search = "optional, optional goals, bonus, card, hide optional, popups" },
 		{ kind = "toggle", key = "guideWindow.alongTheWay", label = L["Along the way"], new = "0.4.5",
@@ -881,7 +881,7 @@ local SPECS = {
 				local info = id and T.LayoutInfo and T.LayoutInfo(id)
 				return not (info and info.defaults and info.defaults["guideWindow.cardsPlace"])
 			end,
-			offWhy = L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, under Essentials > Layout."],
+			offWhy = L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, under Layout."],
 			help = L["Where the cards round the window stand (Optional, While you're here, Along the way, notices): above the window or below it."],
 			search = "cards, popups, notices, optional, while you're here, along the way, above, below, under the window",
 			choices = {
@@ -1075,23 +1075,20 @@ if O and O.PresetCards and O.Ref then
 			tag = L["Alpha"], tagTip = L["Alpha: super compact is new and may still change."],
 			help = L["Only what to do now: the step's goals and While you're here, in one slim bar with no tabs, step bar or progress bar. The gear opens the window's menu; drag the window anywhere to move it."] }
 	end
-	local ESSENTIALS = L["Essentials"]
+	local LAYOUT_TAB = L["Layout"]
 	local list = {
-		{ page = PAGE, tab = ESSENTIALS, lead = true, section = L["Layout"], preview = buildPreview,
+		{ page = PAGE, tab = LAYOUT_TAB, lead = true, section = L["Layout"],
 			controls = {
 				O.PresetCards({ label = L["Layout"], presets = LAYOUTS, layouts = { draw = drawLayoutCard }, snapshots = false,
 					help = L["How the window is put together. Your mode, skin and settings stay as they are; a layout you leave gives the window back as it was."] }),
 				O.PresetCards({ label = L["Mode"], presets = MODES,
 					help = L["How much of the window shows, in any layout. Right-click goes back to Full."],
-					search = "mode, full, compact, super compact, minimal, smaller window, smallest, one line" }),
+					search = "mode, full, compact, super compact, minimal, smaller window, smallest, one line, transparent" }),
 			} },
-		{ page = PAGE, tab = ESSENTIALS, section = L["Saved setups"], controls = { O.SetupCards({ draw = drawSetupCard }) } },
-		{ page = PAGE, tab = ESSENTIALS, section = L["Window"], jump = { tab = L["Window"], section = L["Window"] },
-			controls = { R("slider", "ui.scale"), R("slider", "ui.width"), R("slider", "ui.guideTextSize"), R("slider", "guideWindow.bgOpacity"),
-				R("dropdown", "ui.combat"), R("dropdown", "ui.instance") } },
+		{ page = PAGE, tab = LAYOUT_TAB, section = L["Saved setups"], controls = { O.SetupCards({ draw = drawSetupCard }) } },
 	}
 	for _, spec in ipairs(list) do SPECS[#SPECS + 1] = spec end
-	-- Atlas, right after Essentials and only while Atlas is the layout: the
+	-- Atlas, right after Layout and only while Atlas is the layout: the
 	-- settings only it (or a layout like it) offers, each a reference to its
 	-- row on Parts.
 	local function atlasOn()
@@ -1099,7 +1096,7 @@ if O and O.PresetCards and O.Ref then
 		return T and T.LayoutId and T.LayoutId() == "atlas" or false
 	end
 	local ATLAS = L["Atlas"]
-	SPECS[#SPECS + 1] = { page = PAGE, tab = ATLAS, after = ESSENTIALS, tabIcon = "layers", section = L["Cards"], shown = atlasOn, preview = buildPreview,
+	SPECS[#SPECS + 1] = { page = PAGE, tab = ATLAS, after = LAYOUT_TAB, tabIcon = "layers", section = L["Cards"], shown = atlasOn,
 		jump = { tab = L["Parts"], section = L["Panels & cards"] },
 		controls = { R("dropdown", "guideWindow.cardsPlace"), R("toggle", "guideWindow.optional"), R("toggle", "guideWindow.whileHere"),
 			R("toggle", "guideWindow.alongTheWay"), R("toggle", "guideWindow.party") } }

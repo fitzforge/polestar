@@ -76,11 +76,13 @@ function walk(script) {
 				for _, p in ipairs(g.pages) do
 					local tabs = G.Tabs(p)
 					for i, t in ipairs(tabs) do
-						local r = { page = p.key, tab = t.name }
-						rows[#rows + 1] = r
-						local function go() G.Select(p.key, t.name) end
-						go()
-						${script}
+						if t.preview then
+							local r = { page = p.key, tab = t.name }
+							rows[#rows + 1] = r
+							local function go() G.Select(p.key, t.name) end
+							go()
+							${script}
+						end
 					end
 				end
 			end end
@@ -128,7 +130,7 @@ test('every Look tab keeps its preview in the side panel, at its width and heigh
 		Polestar.Set("ui.optionsSize", { 1500, 900 }); G.Relayout()
 		G.SetPreviewHidden(true); G.SetPreviewHidden(false); r.toggle = state()`);
 	const pages = new Set(rows.map((r) => r.page));
-	assert.deepEqual([...pages], ['guidewindow', 'theme', 'arrow', 'mappins', 'routelines', 'buttons', 'alerts', 'trackers']);
+	assert.deepEqual([...pages], ['arrow', 'mappins', 'routelines', 'buttons', 'alerts', 'trackers']);
 	assert.ok(rows.length >= pages.size * 2, 'every Look page has its tabs');
 	assert.ok(rows.filter((r) => r.again !== '-').length === rows.length, 'every Look tab shows a band');
 	assert.deepEqual(failures(rows, STEPS), []);

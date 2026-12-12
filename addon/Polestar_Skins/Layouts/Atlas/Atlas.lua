@@ -2688,10 +2688,6 @@ local function rowBack(row, keepFont)
 		row.Text:SetMaxLines(2)
 		own._single = nil
 	end
-	if row.Check then
-		row.Check:SetAlpha(1)
-		row.Check:Enable()
-	end
 end
 onLeave(function(parts)
 	for _, row in ipairs(parts.rows or {}) do
@@ -2786,8 +2782,7 @@ local function goalRow(row, goal, info)
 	row.Sub:Show()
 end
 
--- The count in a column on the right. The tick stays laid out (its room
--- keeps the column clear) but unseen and off.
+-- The count in a column on the right, in place of the tick.
 local COUNT = "|c%x%x%x%x%x%x%x%x(%d+/%d+)|r"
 -- Core leaves a lone 0/1 to the tick; with the tick gone it goes in the
 -- column too ("Kill X for X's Skull" would show nothing).
@@ -2805,17 +2800,10 @@ local function countColumn(row, goal, info)
 	row.psRightMin = nil
 	if own.count then own.count:Hide() end
 	-- Super compact (ui.minimal) has no header to tick a goal from: Polestar's tick stays, its count in the text.
-	if Core.setting("ui.minimal") then
-		if row.Check then
-			row.Check:SetAlpha(1)
-			row.Check:Enable()
-		end
-		return
-	end
-	if row.Check and row.Check:IsShown() then
-		row.Check:SetAlpha(0)
-		row.Check:Disable()
-	end
+	if Core.setting("ui.minimal") then return end
+	-- Hide the button itself so a change in opacity cannot put it over the
+	-- count (#6158). Core restores each goal's tick when it paints the row.
+	if row.Check then row.Check:Hide() end
 	local text = row.Text:GetText() or ""
 	local count = text:match(COUNT) or text:match("%s(%d+/%d+)%s*$")
 	if count then

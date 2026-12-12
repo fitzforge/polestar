@@ -288,10 +288,18 @@ local builtinSkin = measure(function() P.Set("ui.skin", "classic") end)
 local sameFontSkin = measure(function() P.Set("ui.skin", "forever") end)
 local compactPreset = measure(function() presetsCtrl.set("compact") end)
 
+O.Select("mappins")
+PolestarDB.optionsPreviewHidden = false
+O.Grouped.Relayout()
+stub.advance(0.2)
+local previewAtlasOn = measure(function() T.SetLayout("atlas") end)
+local previewAtlasOff = measure(function() T.SetLayout(nil) end)
+local previewSkin = measure(function() P.Set("ui.skin", "hearth") end)
+
 O.Select("theme")
 stub.advance(0.2)
 local themeAtlasOn = measure(function() T.SetLayout("atlas") end)
-local themeSkin = measure(function() P.Set("ui.skin", "hearth") end)
+local themeSkin = measure(function() P.Set("ui.skin", "forever") end)
 
 emit({
 	cardCount = cardCount,
@@ -301,6 +309,9 @@ emit({
 	builtinSkin = builtinSkin,
 	sameFontSkin = sameFontSkin,
 	compactPreset = compactPreset,
+	previewAtlasOn = previewAtlasOn,
+	previewAtlasOff = previewAtlasOff,
+	previewSkin = previewSkin,
 	themeAtlasOn = themeAtlasOn,
 	themeSkin = themeSkin,
 	finalLayout = T.LayoutId(),
@@ -309,34 +320,33 @@ emit({
 	}).emitted;
 
 	assert.ok(out.cardCount >= 4, `guideWindow page has preset cards (${out.cardCount})`);
-	// SetLayout("atlas") and SetLayout(nil) on GuideWindow page: 1 refresh, 1 band layout, 1 redraw per card.
+	// SetLayout("atlas") and SetLayout(nil) on GuideWindow page: 1 refresh, 1 redraw per card.
 	assert.equal(out.atlasOn.refreshes, 1, 'SetLayout("atlas") runs Theme.Refresh once');
-	assert.equal(out.atlasOn.bandLayouts, 1, `SetLayout("atlas") lays out Preview band once (was 18, got ${out.atlasOn.bandLayouts})`);
 	assert.equal(out.atlasOn.presetValues, out.cardCount, `SetLayout("atlas") redraws each preset card once (was 68, got ${out.atlasOn.presetValues})`);
 	assert.equal(out.atlasOff.refreshes, 1, 'SetLayout(nil) runs Theme.Refresh once');
-	assert.equal(out.atlasOff.bandLayouts, 1, `SetLayout(nil) lays out Preview band once (was 17, got ${out.atlasOff.bandLayouts})`);
 	assert.equal(out.atlasOff.presetValues, out.cardCount, `SetLayout(nil) redraws each preset card once (was 68, got ${out.atlasOff.presetValues})`);
-	// First-time lazy skin load ("atlas"): 1 refresh, 1 band layout, 1 redraw per card.
+	// First-time lazy skin load ("atlas"): 1 refresh, 1 redraw per card.
 	assert.equal(out.lazySkin.refreshes, 1, 'first-time lazy skin switch runs Theme.Refresh once (was 2)');
-	assert.equal(out.lazySkin.bandLayouts, 1, 'first-time lazy skin switch lays out Preview band once');
 	assert.equal(out.lazySkin.presetValues, out.cardCount, 'first-time lazy skin switch redraws each preset card once (was 12)');
-	// Built-in skin switch ("classic", font change may resize sidebar once) + same-font skin switch ("forever"):
+	// Built-in skin switch ("classic") + same-font skin switch ("forever"):
 	assert.equal(out.builtinSkin.refreshes, 1, 'built-in skin switch runs Theme.Refresh once');
-	assert.ok(out.builtinSkin.bandLayouts <= 2, 'font-changing skin switch lays out Preview band at most twice');
 	assert.equal(out.builtinSkin.presetValues, out.cardCount, 'built-in skin switch redraws each preset card once (was 8)');
 	assert.equal(out.sameFontSkin.refreshes, 1, 'same-font skin switch runs Theme.Refresh once');
-	assert.equal(out.sameFontSkin.bandLayouts, 1, 'same-font skin switch lays out Preview band once');
 	assert.equal(out.sameFontSkin.presetValues, out.cardCount, 'same-font skin switch redraws each preset card once (was 8)');
-	// Preset click ("compact"): 1 band layout, 1 redraw per card, zero unrelated subsystem wakes.
-	assert.equal(out.compactPreset.bandLayouts, 1, 'preset switch lays out Preview band once (was 2)');
+	// Preset click ("compact"): 1 redraw per card, zero unrelated subsystem wakes.
 	assert.equal(out.compactPreset.presetValues, out.cardCount, 'preset switch redraws each preset card once (was 8)');
 	assert.equal(out.compactPreset.unrelated, 0, 'preset switch does not wake Alts/Gear/Materials');
 	assert.ok(out.compactPreset.gfRenders <= 2, `preset switch coalesces GuideFrame renders (was 5, got ${out.compactPreset.gfRenders})`);
-	// Theme page: SetLayout("atlas") and ui.skin -> "hearth" each run 1 band layout and 1 Theme.Refresh.
+	// Page with live Preview band (Map pins): SetLayout and ui.skin each lay out Preview band once and run Theme.Refresh once.
+	assert.equal(out.previewAtlasOn.refreshes, 1, 'Map pins SetLayout("atlas") runs Theme.Refresh once');
+	assert.equal(out.previewAtlasOn.bandLayouts, 1, `Map pins SetLayout("atlas") lays out Preview band once (was 18, got ${out.previewAtlasOn.bandLayouts})`);
+	assert.equal(out.previewAtlasOff.refreshes, 1, 'Map pins SetLayout(nil) runs Theme.Refresh once');
+	assert.equal(out.previewAtlasOff.bandLayouts, 1, `Map pins SetLayout(nil) lays out Preview band once (was 17, got ${out.previewAtlasOff.bandLayouts})`);
+	assert.equal(out.previewSkin.refreshes, 1, 'Map pins skin switch runs Theme.Refresh once');
+	assert.equal(out.previewSkin.bandLayouts, 1, `Map pins skin switch lays out Preview band once (got ${out.previewSkin.bandLayouts})`);
+	// Theme page: SetLayout("atlas") and ui.skin -> "forever" each run 1 Theme.Refresh.
 	assert.equal(out.themeAtlasOn.refreshes, 1);
-	assert.equal(out.themeAtlasOn.bandLayouts, 1, 'Theme page SetLayout("atlas") lays out Preview band once (was 17)');
 	assert.equal(out.themeSkin.refreshes, 1);
-	assert.equal(out.themeSkin.bandLayouts, 1);
 	assert.equal(out.finalLayout, 'atlas');
-	assert.equal(out.finalSkin, 'hearth');
+	assert.equal(out.finalSkin, 'forever');
 });

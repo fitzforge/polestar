@@ -141,20 +141,20 @@ test('the switch lays the open window out in groups and back, with the same rows
 		emit({ nav = nav, on = on, look = look, changed = changed, titles = titles, back = back,
 			stepped = stepped, steppedTab = steppedTab.name, jumped = jumped,
 			off = { layout = PolestarDB.optionsLayout or false, title = O.frame.Title:GetText() } })`);
-	assert.deepEqual(out.nav, ['b:guiding', 'guide', 'questing', 'map', 'groundtrail', 'discovery', 'b:qol', 'b:groupfinder', 'b:look', 'b:setup', 'b:addons', 'about', 'thanks', 'profile'],
-		'six groups, Guiding open on its pages, then About, Guiding Stars and the profile at the foot');
+	assert.deepEqual(out.nav, ['b:guiding', 'guide', 'questing', 'map', 'groundtrail', 'discovery', 'b:qol', 'b:groupfinder', 'b:look', 'b:setup', 'b:addons', 'action:install', 'about', 'thanks', 'profile'],
+		'six groups, Guiding open on its pages, then Install, About, Guiding Stars and the profile at the foot');
 	assert.equal(out.on.layout, 'grouped', 'the choice is saved for the account');
 	assert.equal(out.on.title, 'Guiding › Guide', 'the Guide page stays on screen');
 	assert.ok(out.on.rows > 0 && out.look.rows > 0, 'the pages show their rows');
-	assert.equal(out.look.title, 'Look › Guide window', "a group opens on its first page");
+	assert.equal(out.look.title, 'Look › Theme', "a group opens on its first page");
 	assert.ok(out.changed.includes('nav.arrowScale'), 'Changed lists the row off its default');
 	assert.ok(out.titles.length > 0 && out.titles.every((t) => t.split(' › ').length >= 2), 'search results say where each lives here');
 	assert.ok(out.titles.some((t) => t.startsWith('Alerts & toasts › ')), `by page and tab: ${out.titles.join(' | ')}`);
 	assert.equal(out.back, 'Look › Arrow', 'closing the search comes back to the page it left');
-	assert.equal(out.stepped, 'Look › Theme', "RB runs on from Guide window's last tab into Theme");
-	assert.equal(out.steppedTab, 'Skin');
+	assert.equal(out.stepped, 'Look › Arrow', "RB runs on from Guide window's last tab into Arrow");
+	assert.equal(out.steppedTab, 'Look');
 	assert.deepEqual(out.jumped, { title: 'Look › Guide window', tab: 'Window', shown: true }, "a jump to a setting opens its page's tab on its row");
-	assert.deepEqual(out.off, { layout: false, title: 'Guide window' }, 'switched off, the classic page on screen is back');
+	assert.deepEqual(out.off, { layout: 'classic', title: 'Guide window' }, 'switched off, the classic page on screen is back');
 });
 
 // A reference whose home section's switch is off says so on its section,
@@ -301,7 +301,7 @@ test('the sidebar opens the group shown on its pages, and a page picked there is
 		emit({ lookOpen = lookOpen, lookPages = lookPages, second = second, lit = lit, band = band,
 			shown = p.key, title = O.frame.Title:GetText(), guidingOpen = guidingOpen, guidingPages = guidingPages })`);
 	assert.deepEqual(out.lookOpen, ['b:look'], 'Look is open');
-	assert.deepEqual(out.lookPages.slice(0, 3), ['guidewindow', 'theme', 'arrow'], 'with its pages, and no other group\'s');
+	assert.deepEqual(out.lookPages.slice(0, 3), ['theme', 'guidewindow', 'arrow'], 'with its pages, and no other group\'s');
 	assert.ok(!out.lookPages.includes('guide'));
 	assert.equal(out.lit, out.second, 'the page clicked is lit in the sidebar');
 	assert.equal(out.band, out.second);
@@ -346,8 +346,8 @@ test('pinned settings sit under the tree, with the profile last', () => {
 		G.Pin("nav.arrowScale", false)
 		emit({ empty = empty, pinned = pinned, saved = saved or false, went = went, after = PolestarDB.optionsPins[1] or false })`);
 	const L = { pinned: 'h:Pinned', hint: 'h:Pin a setting with the flag on its row.' };
-	assert.deepEqual(out.empty, ['b:guiding', 'b:qol', 'b:groupfinder', 'b:look', 'b:setup', 'b:addons', L.pinned, L.hint, 'fill', 'about', 'thanks', 'profile:Default'], 'with none pinned the heading says how');
-	assert.deepEqual(out.pinned.slice(6), [L.pinned, 'pin:nav.arrowScale', 'fill', 'about', 'thanks', 'profile:Default'], 'a pinned setting under its heading');
+	assert.deepEqual(out.empty, ['b:guiding', 'b:qol', 'b:groupfinder', 'b:look', 'b:setup', 'b:addons', L.pinned, L.hint, 'fill', 'action:install', 'about', 'thanks', 'profile:Default'], 'with none pinned the heading says how');
+	assert.deepEqual(out.pinned.slice(6), [L.pinned, 'pin:nav.arrowScale', 'fill', 'action:install', 'about', 'thanks', 'profile:Default'], 'a pinned setting under its heading');
 	assert.equal(out.saved, 'nav.arrowScale', 'saved for the account');
 	assert.equal(out.went, 'Look › Arrow', "its sidebar row goes to the setting's page");
 	assert.equal(out.after, false, 'and unpins');
@@ -421,14 +421,14 @@ test('the Preview panel stands only beside a page with a live preview, and its b
 			local b = G.PreviewButton()
 			names[key] = (b and b:IsShown()) and b.Label:GetText() or false
 		end
-		O.Select("guidewindow")
+		O.Select("arrow")
 		local narrowed = O.frame.BodyWidth
 		local b = G.PreviewButton()
 		local shownTip = b.psTip
 		stub.RunScript(b, "OnClick")
 		emit({ names = names, hidden = PolestarDB.optionsPreviewHidden or false, shownTip = shownTip, hiddenTip = b.psTip,
 			still = b:IsShown(), grew = O.frame.BodyWidth > narrowed })`);
-	assert.deepEqual(out.names, { guide: false, guidewindow: 'Preview', arrow: 'Preview', theme: 'Preview', profiles: false });
+	assert.deepEqual(out.names, { guide: false, guidewindow: false, arrow: 'Preview', theme: false, profiles: false });
 	assert.equal(out.shownTip, 'Hide preview');
 	assert.equal(out.hidden, true, 'hidden, saved for the account');
 	assert.equal(out.hiddenTip, 'Show preview', 'the button stays, to show it again');
@@ -439,7 +439,7 @@ test('the Preview panel stands only beside a page with a live preview, and its b
 		local G = O.Grouped
 		Polestar.Set("ui.optionsSize", { 860, 800 })
 		Polestar.UI.ShowOptions()
-		O.Select("guidewindow")
+		O.Select("arrow")
 		local b = G.PreviewButton()
 		local tip = b.psTip
 		stub.RunScript(b, "OnClick")
@@ -459,27 +459,30 @@ test('Move frames is in ··· and opens unlock mode; the new page shows no foot
 		for _, side in ipairs({ "left", "right" }) do
 			for _, b in ipairs(f.footerButtons[side]) do if b:IsShown() then foot[#foot + 1] = b.Label:GetText() end end
 		end
-		local item = O.Grouped.MenuItems()[1]
+		local items = O.Grouped.MenuItems()
+		local item = items[2]
 		item.onClick()
 		local M = Polestar.Movers
 		local unlocked, away = M.IsUnlocked(), not f:IsShown()
 		M.Lock()
-		emit({ foot = #foot, footer = f.Footer:IsShown(), text = item.text, header = f.MoveButton:IsShown(), unlocked = unlocked,
+		emit({ foot = #foot, footer = f.Footer:IsShown(), install = items[1].text, text = item.text, header = f.MoveButton:IsShown(), unlocked = unlocked,
 			away = away, back = f:IsShown(), title = f.Title:GetText() })`);
 	assert.equal(out.foot, 0, 'no footer button shows');
 	assert.equal(out.footer, false);
+	assert.equal(out.install, 'Install wizard');
 	assert.equal(out.text, 'Move frames');
 	assert.equal(out.header, false, 'not a header button on the new page');
 	assert.equal(out.unlocked, true, 'unlock mode is on');
 	assert.equal(out.away, true, 'the window steps aside');
 	assert.equal(out.back, true, 'and comes back when it ends');
-	assert.equal(out.title, 'Look › Guide window', 'on the page it left');
+	assert.equal(out.title, 'Look › Theme', 'on the page it left');
 });
 
 // The stub has no layout (GetLeft is 0), so the placement is read from the anchors:
 // each header tool is anchored RIGHT to the one on its right.
 test('the switch reads "New settings page" and stands where each page puts it', () => {
 	const [out, again] = run(`
+		PolestarDB.optionsLayout = "classic"
 		Polestar.UI.ShowOptions("guide")
 		local f, G = O.frame, O.Grouped
 		local sw, scale = G.Switch(), f.HeaderTools
@@ -564,28 +567,28 @@ test('a reference waiting on a switch in another tab shows the dependency line a
 		local pinsLg = pinsCard and rawget(pinsCard, "Legend")
 		local pins = { note = pinsCard and rawget(pinsCard, "OffNote") and pinsCard.OffNote:IsShown() or false,
 			pill = pinsLg and pinsLg.Pill and pinsLg.Pill:IsShown() or false, line = lineFor("nav.upcomingPins") ~= nil }
-		-- A section with no switch of its own (a card whose own header holds
-		-- the switch folds while it is off, the line with it): Trackers ›
-		-- Essentials' time format waits on the flight timer's switch.
-		Polestar.Set("maps.flightTimer", false)
-		O.Select("trackers", L["Essentials"])
-		local line = lineFor("maps.flightTimer")
+		-- A section with no switch of its own waiting on a switch in another
+		-- tab/page: Buttons › Action buttons › Text holds qol.targetPlate, which
+		-- waits on qol.targetButton (home on Guiding › Questing › Buttons).
+		Polestar.Set("qol.targetButton", false)
+		O.Select("buttons", L["Action buttons"])
+		local line = lineFor("qol.targetButton")
 		local went, tab
 		if line then
 			line.onClick()
 			went = O.frame.Title:GetText()
 			tab = select(2, G.Current()).name
 		end
-		Polestar.Set("maps.flightTimer", true)
-		O.Select("trackers", L["Essentials"])
+		Polestar.Set("qol.targetButton", true)
+		O.Select("buttons", L["Action buttons"])
 		local still = false
 		for c, w in pairs(O.view.cache) do if w:IsShown() and c == line then still = true end end
 		emit({ own = own, line = line and line.button or false, went = went or false, tab = tab or false, still = still, pins = pins })`);
 	assert.deepEqual(out.pins, { note: true, pill: true, line: false }, 'Numbered pins folds to its pill and line, no dependency line');
 	assert.equal(out.own, false, "no line where the card's own header holds the switch");
-	assert.equal(out.line, 'Look › Trackers', "the line's button names the switch's group and page");
-	assert.equal(out.went, 'Look › Trackers', 'and goes there');
-	assert.equal(out.tab, 'Travel', "on the switch's tab");
+	assert.equal(out.line, 'Guiding › Questing', "the line's button names the switch's group and page");
+	assert.equal(out.went, 'Guiding › Questing', 'and goes there');
+	assert.equal(out.tab, 'Buttons', "on the switch's tab");
 	assert.equal(out.still, false, 'with the switch on, the line is gone');
 });
 

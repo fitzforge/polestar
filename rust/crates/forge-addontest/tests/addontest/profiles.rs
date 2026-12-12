@@ -682,7 +682,12 @@ fn the_profiles_tab_shows_a_card_per_profile_a_click_selects_and_use_switches_ne
 	let out = run_page(
 		r#"local first = PV.Shown()
 		local tabs = {}
-		for _, b in ipairs(PolestarOptions.tabButtons) do if b:IsShown() then tabs[#tabs + 1] = b.Label:GetText() end end
+		local ft = rawget(PolestarOptions, "FolderTabs")
+		if ft and ft:IsShown() then
+			for _, b in ipairs(ft.buttons or {}) do if b:IsShown() then tabs[#tabs + 1] = b.psTip or b.Label:GetText() end end
+		else
+			for _, b in ipairs(PolestarOptions.tabButtons) do if b:IsShown() then tabs[#tabs + 1] = b.Label:GetText() end end
+		end
 		-- Settings window v2: section cards, 36px one-line rows, help in the tooltip only.
 		local layout = { tabs = tabs, cards = { v.ListCard.Title:GetText(), v.CharCard.Title:GetText(), v.SelCard.Title:GetText() },
 			heights = { v.Profile:GetHeight(), v.ForChar:GetHeight(), v.UsedBy:GetHeight(), v.Changed:GetHeight() },

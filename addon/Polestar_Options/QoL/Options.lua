@@ -268,14 +268,7 @@ register(QUESTING, L["Quests"], L["Quest items"], {
 		search = "auction house, ah, auctioneer, buy, materials, shopping list, quest items, reagents" },
 })
 
--- References to the questing helpers' rows on Questing and Game, on Quality of Life's Quests tab.
-register(QOL, L["Quests"], L["Faster questing"], {
-	Ref("toggle", "behavior.autoAccept"), Ref("toggle", "behavior.autoTurnin"), Ref("toggle", "qol.skipGossip"),
-})
-register(QOL, L["Quests"], L["Rewards, buttons and tracker"], {
-	Ref("toggle", "qol.rewardAutoPick"), Ref("toggle", "qol.rewardEquip"), Ref("toggle", "qol.itemButton"),
-	Ref("toggle", "qol.questLoot", { child = true }), Ref("toggle", "qol.stepInteract"), Ref("toggle", "qol.instanceTrack"),
-})
+-- (QoL > Quests duplicate tab removed: all questing toggles live cleanly on Guiding > Questing.)
 
 -- Tooltips: a reference to every setting that adds a line to a game tooltip,
 -- by what the tooltip is of, each with the link to its home (`essentials`,
@@ -416,6 +409,7 @@ register(QOL, L["Vendors"], L["Merchants"], {
 local function restockSlider(kind, label, step, help)
 	local R = QoL.Restock
 	return { kind = "slider", label = label, min = 0, max = R.LIMITS[kind], step = step,
+		search = "restock, buy, vendor, supplies, water, drinks, food, arrows, bullets, ammo, consumables",
 		format = function(v) return v > 0 and tostring(math.floor(v + 0.5)) or L["Off"] end,
 		get = function() return R.Get(kind) end, set = function(v) R.Set(kind, v) end,
 		disabled = function() return not QoL.On("restock") end, help = help }

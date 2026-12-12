@@ -664,12 +664,14 @@ local function wellClick(self, button)
 end
 
 local function buildDetails()
-	local d = CreateFrame("Frame", nil, root)
+	local host = (shell and shell.Main) or root
+	local d = CreateFrame("Frame", nil, host)
 	details = d
 	LK.details = d
-	d:SetPoint("TOPRIGHT", root, "TOPRIGHT", 0, 0)
-	d:SetPoint("BOTTOMRIGHT", root, "BOTTOMRIGHT", 0, 0)
+	d:SetPoint("TOPRIGHT", host, "TOPRIGHT", 0, 0)
+	d:SetPoint("BOTTOMRIGHT", host, "BOTTOMRIGHT", 0, 0)
 	d:SetWidth(DETAIL_W)
+	if shell and shell.Content then d:SetFrameLevel(shell.Content:GetFrameLevel() + 6) end
 	d:EnableMouse(true)
 	W.Fill(d, "pane")
 	local rule = W.Divider(d, true)
@@ -680,6 +682,32 @@ local function buildDetails()
 	d.Art.psZoom = 1.5
 	d.Art:SetPoint("TOPLEFT", d, "TOPLEFT", 0, 0)
 	ns.DragWindow(d.Art, shell)
+	d.Scrim = W.Pill(d.Art.Over, 36, 32)
+	function d.FitScrim()
+		local p = d.Scrim
+		local alone = Theme.Kit() ~= nil
+		local hasScale = rawget(d, "psScaleHere") and true or false
+		if alone and not hasScale then
+			p:Hide()
+			return
+		end
+		p:Show()
+		p:SetWidth(alone and 36 or (36 + (hasScale and 32 or 0)))
+		p:ClearAllPoints()
+		if shell and shell.Close and not alone then
+			p:SetPoint("TOPRIGHT", shell.Close, "TOPRIGHT", 4, 2)
+		elseif shell and rawget(shell, "HeaderTools") then
+			p:SetPoint("TOPRIGHT", shell.HeaderTools, "TOPRIGHT", 4, 2)
+		else
+			p:SetPoint("TOPRIGHT", d.Art, "TOPRIGHT", -8, -10)
+		end
+	end
+	W.Painter(d.Scrim, function(p)
+		local r, g, b = Theme.Color("scrim")
+		p:SetColor(r, g, b, 0.6)
+		d.FitScrim()
+	end)
+	d.Scrim:SetFrameLevel(d.Art.Over:GetFrameLevel())
 	-- The icon in a dark well with a hairline in the quality colour, the
 	-- name beside it and a muted line under the name.
 	d.Well = CreateFrame("Frame", nil, d.Art.Over)
@@ -1786,16 +1814,15 @@ function LK.Build(parent, hub)
 	root = CreateFrame("Frame", nil, parent)
 	root:SetAllPoints(parent)
 	LK.root = root
-	-- The results take what the details leave of the section's width.
-	local w = parent:GetWidth() or 0
-	if w <= 0 then w = hub:GetWidth() - (hub.psRail or 0) - (hub.psSidebar or SH.sidebar) - 2 end
-	MID_W = floor(w - DETAIL_W)
+	-- The results take what the details leave of the hub's main width.
+	local totalW = hub:GetWidth() - (hub.psRail or 0) - (hub.psSidebar or SH.sidebar) - 2
+	MID_W = floor(totalW - DETAIL_W)
 	results = W.Scroll(root)
 	-- Rows are drawn for what is in view: scrolling draws the rest.
 	results:HookScript("OnMouseWheel", function() paintVisible() end)
 	results:HookScript("OnVerticalScroll", function() paintVisible() end)
 	results:SetPoint("TOPLEFT", root, "TOPLEFT", 0, -4)
-	results:SetPoint("BOTTOMRIGHT", root, "BOTTOMRIGHT", -(DETAIL_W + 4), 4)
+	results:SetPoint("BOTTOMRIGHT", root, "BOTTOMRIGHT", -4, 4)
 	LK.results = results
 	-- The emblem engraving, behind an empty list only.
 	root.Watermark = root:CreateTexture(nil, "BACKGROUND", nil, -4)
@@ -1815,7 +1842,10 @@ function LK.Build(parent, hub)
 	root.CodexLine:SetPoint("LEFT", hub.TabRow, "LEFT", SH.pad, 0)
 	root.CodexLine:SetWidth(MID_W - SH.pad * 2)
 	-- It belongs to this section: other sections' tab rows stay theirs.
-	root:SetScript("OnShow", function() root.CodexLine:Show() end)
+	root:SetScript("OnShow", function()
+		root.CodexLine:Show()
+		if details then details:Show() end
+	end)
 	-- Leaving the section, not Polestar hiding (its layer hides the hub with
 	-- the section still open: a search running goes on). The hub leaves a
 	-- section by hiding the section's frame, `parent`, not this one: with
@@ -1825,8 +1855,10 @@ function LK.Build(parent, hub)
 		if self:IsShown() and parent:IsShown() then return end
 		cancelPending()
 		root.CodexLine:Hide()
+		if details then details:Hide() end
 	end)
 	buildDetails()
+	if details then details:SetShown(parent:IsShown()) end
 	return root
 end
 
@@ -1854,6 +1886,7 @@ end
 if UI.RegisterSection then
 	UI.RegisterSection({
 		key = "Lookup", label = L["Lookup"], icon = "search", order = 20,
+		detailWidth = DETAIL_W, detailPane = function() return details end,
 		build = LK.Build, render = sectionRender,
 		nav = LK.Nav, onNav = LK.SetKind,
 		search = onSearch, enter = onEnter, step = LK.Step,

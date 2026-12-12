@@ -7,20 +7,21 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const { runAddon } = require('./helpers/lua');
 
-const run = (layout) => runAddon({
+const run = (layout, { transparent = false, total = 10 } = {}) => runAddon({
 	stubs: ['stub_world.lua', 'stub_party.lua', 'stub_groupfinder.lua'],
 	addons: ['Polestar', { name: 'Polestar_Skins', files: ['Skins/Atlas/Atlas.lua', 'Layouts/Atlas/Atlas.lua'] }],
 	login: true,
 	script: `
+${transparent ? 'Polestar.Set("ui.style", "transparent"); Polestar.Set("guideWindow.checkSize", 1.5)' : ''}
 local w = stub.world
 w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
 w.moveTo(1429, 48.5, 42.5)
-w.accept(7, { { text = "Kobold Vermin slain: 0/10", required = 10 } }, "Kobold Camp Cleanup")
+w.accept(7, { { text = "Kobold Vermin slain: 0/${total}", required = ${total} } }, "Kobold Camp Cleanup")
 stub.advance(1)
 ${layout ? `Polestar.Theme.SetLayout("${layout}"); stub.advance(1)` : ''}
 Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
 Polestar.RegisterGuide({ id = "test/kobolds", pack = "test", title = "Kobolds", minLevel = 1, maxLevel = 10, steps = {
-	{ title = "Kobolds", goals = { { t = "kill", quest = 7, oi = 1, target = "Kobold Vermin", count = 10, map = 1429, x = 47, y = 35 } } },
+	{ title = "Kobolds", goals = { { t = "kill", quest = 7, oi = 1, target = "Kobold Vermin", count = ${total}, map = 1429, x = 47, y = 35 } } },
 } })
 Polestar.Engine.SetGuide("test/kobolds")
 Polestar.Set("groupFinder.enabled", true)
@@ -49,7 +50,7 @@ for _, r in ipairs(Polestar.Theme.GuideParts().rows or {}) do
 			cr = 320 - x - r.Text:GetWidth()
 			cw, text = 0, (r.Text:GetText() or ""):match("(%d+/%d+)")
 		end
-		emit({ finder = f ~= nil and f:IsShown(), count = text, skin = count ~= nil and count == r.psSkinCount,
+		emit({ tick = r.Check:IsShown(), finder = f ~= nil and f:IsShown(), count = text, skin = count ~= nil and count == r.psSkinCount,
 			finderLeft = inset(f, "TOPRIGHT") + f:GetWidth(), finderRight = inset(f, "TOPRIGHT"), countLeft = cr + cw, countRight = cr })
 	end
 end`,
@@ -68,4 +69,11 @@ test('Atlas: the Group Finder button stands clear of the count at the row\'s edg
 	assert.equal(out.finder, true);
 	assert.equal(out.skin, true, 'Atlas\'s own count column');
 	assert.ok(out.finderRight - out.countLeft >= 4, JSON.stringify(out));
+});
+
+test('Atlas hides the checkbox behind the count even with a larger tick in transparent mode (#6158)', () => {
+	const out = run('atlas', { transparent: true, total: 1 });
+	assert.equal(out.skin, true);
+	assert.equal(out.count, '0/1');
+	assert.equal(out.tick, false);
 });

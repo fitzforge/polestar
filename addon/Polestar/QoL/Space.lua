@@ -77,11 +77,14 @@ local function candidate(info, bag, slot)
 	if not info or info.isLocked or not info.itemID then return false end
 	local Marks = QoL.Marks
 	if Marks.Protected(info.itemID) then return false end
+	local Q = ns.QuestDB
+	if Client.SlotStartsQuest(bag, slot) then return false end -- the game says it begins a quest
+	if Q and Q.IsItemNeeded and Q.IsItemNeeded(info.itemID) then return false end -- a quest still needs it (#6014)
 	if Client.SlotQuest(bag, slot) then -- a quest's item or a quest starter (#1557)
-		local Q = ns.QuestDB
-		if Client.SlotStartsQuest(bag, slot) then return false end -- the game says it begins a quest
 		return Q and Q.IsDeletableLeftover and Q.IsDeletableLeftover(info.itemID) and "leftover" or false -- a leftover (#4272)
 	end
+	local E = ns.Engine
+	if not Marks.Junk(info.itemID) and E and E.ItemGuides and E.ItemGuides(info.itemID) then return false end
 	if info.quality == Client.QUALITY_POOR then return true end
 	return Marks.Junk(info.itemID) and info.quality ~= nil and info.quality <= Client.QUALITY_COMMON
 end

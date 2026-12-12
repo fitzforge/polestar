@@ -58,13 +58,12 @@ fn login_profiles_resets_a_right_click_and_an_import_never_write_the_game_s_shar
 		P.Switch(P.List()[1])
 		r = row()
 		local reset = false
-		for _, side in ipairs({ "left", "right" }) do
-			for _, b in ipairs(PolestarOptions.footerButtons[side]) do
-				if b:IsShown() and b.Label:GetText() == "Reset page" then
-					b:Click()
-					PolestarModal.Box.Action:Click()
-					reset = true
-				end
+		for _, item in ipairs(O.Grouped and O.Grouped.MenuItems() or {}) do
+			if item.text and item.text:find("Reset this page", 1, true) then
+				item.onClick()
+				PolestarModal.Box.Action:Click()
+				reset = true
+				break
 			end
 		end
 		Polestar.ResetSettings()
@@ -135,6 +134,6 @@ fn a_search_for_its_words_lands_on_its_section_first() {
 	);
 	for q in ["sharpen", "image quality", "blurry", "render scale", "fsr"] {
 		assert_eq!(out[q][1], LABEL, "{q}: {out}");
-		assert!(out[q][0].as_str().unwrap().starts_with("Quality of Life  \u{b7}  Game"), "{q}: {out}");
+		assert!(out[q][0].as_str().unwrap().starts_with("Quality of Life \u{203a} Game"), "{q}: {out}");
 	}
 }

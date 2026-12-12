@@ -6724,6 +6724,40 @@ function Own.movedIn(id)
 	return set
 end
 
+-- Whether step is gated on a group quest (`when group`, not negated).
+function Own.isGroupStep(step)
+	for _, p in ipairs(step and step.when or NONE) do
+		if p.k == "group" and not p.neg then return true end
+	end
+	return false
+end
+
+-- The earliest applicable non-skipped step with an open non-accept quest goal
+-- for a quest offered by this guide (at or before that step) that the player
+-- is actively carrying in the quest log, or nil. Used so an unstarted accept
+-- picked up early further on never outranks active work still open before it
+-- (#6179).
+function Own.firstOpenCarried(offered, moved, added)
+	local steps, C, sk = guide.steps, Compat(), skippedFor(guide.id)
+	local accepts = not offered and layoutOf(guide).accepts or nil
+	for e, step in ipairs(steps) do
+		if not step.only and not (sk and sk[e]) and stepApplies(step) then
+			for g, goal in ipairs(step.goals) do
+				local q = goal.quest
+				local offeredAt = offered and offered[q] or (accepts and accepts[q] and accepts[q][1].s)
+				if q and goal.t ~= "accept" and not goal.only and not goal.optional and isQuestGoal(goal)
+					and goalApplies(goal) and not Own.goalSkipped(e, g) and not unavailableFor(goal)
+					and (goal.direct or (offeredAt and offeredAt <= e and not (moved and moved[q])))
+					and not (added and Own.goalMoved(added, e, goal))
+					and C.IsOnQuest(q) and not Own.questSkipped(q) and not Own.ownDone(e, g, goal) then
+					return e
+				end
+			end
+		end
+	end
+	return nil
+end
+
 -- The last step with quest progress in the live quest log, or 0: a done quest
 -- goal, or an objective with some progress. The route has demonstrably got
 -- that far. Class and race steps and goals (`only`) and optional goals are no
@@ -6752,31 +6786,50 @@ local function anchorStep(added, fromTab)
 	-- so Tincho's old-route progress put him there again. A player who went
 	-- that way in this guide keeps its passed travel and training in the save
 	-- (CharState().manual), so a reload does not send them back.
-	local offered = {}
+	local offered, usedInGuide, hasWork = {}, {}, false
 	for s, step in ipairs(steps) do
 		for _, goal in ipairs(step.goals) do
-			if goal.t == "accept" and goal.quest and not offered[goal.quest] then offered[goal.quest] = s end
+			if goal.quest then
+				if goal.t == "accept" then
+					if not offered[goal.quest] then offered[goal.quest] = s end
+				elseif isQuestGoal(goal) then
+					usedInGuide[goal.quest] = true
+					hasWork = true
+				end
+			end
 		end
 	end
 	local moved = not fromTab and Own.movedIn(guide.id) or NONE
-	local function progress(s)
+	local firstOpenCarried = Own.firstOpenCarried(offered, moved, added)
+	local function progress(s, inSaved)
 		local step = steps[s]
 		if step.only then return false end
+		local groupStep = Own.isGroupStep(step)
 		for g, goal in ipairs(step.goals) do
 			if not goal.only and not goal.optional and isQuestGoal(goal) and goalApplies(goal)
 				and (goal.direct or (goal.quest and offered[goal.quest] and offered[goal.quest] <= s and not moved[goal.quest]))
 				and not (added and Own.goalMoved(added, s, goal)) then
 				local done, cur = Own.ownDone(s, g, goal)
-				if done or (goal.oi and (cur or 0) > 0) then return true end
+				if done or (goal.oi and (cur or 0) > 0) then
+					-- An accept of a quest merely in the log (not turned in yet) is no
+					-- proof the player passed earlier steps when the quest is only carried
+					-- to a later guide, belongs to a group-quest step, or sits ahead of
+					-- open work for a quest of this guide already in the log (#6179).
+					local earlyAccept = goal.t == "accept" and not questDone(goal.quest)
+						and ((hasWork and not usedInGuide[goal.quest])
+							or groupStep
+							or (not inSaved and firstOpenCarried and s > firstOpenCarried))
+					if not earlyAccept then return true end
+				end
 			end
 		end
 		return false
 	end
 	for _, s in ipairs(fromTab and Own.savedOrder() or NONE) do
-		if progress(s) then return s end
+		if progress(s, true) then return s end
 	end
 	for s = #steps, 1, -1 do
-		if progress(s) then return s end
+		if progress(s, false) then return s end
 	end
 	return 0
 end
@@ -6929,6 +6982,20 @@ function Own.catchUp(anchor, level)
 	if anchor <= 1 then return out, why end
 	local C = Compat()
 	local steps = guide.steps
+	-- A quest in the log whose work step is still at or ahead of the anchor is
+	-- not behind the player (its accept only came earlier in the hub, #6179).
+	local workAhead = {}
+	for s = anchor, #steps do
+		if stepApplies(steps[s]) then
+			for g, goal in ipairs(steps[s].goals) do
+				local q = goal.quest
+				if q and goal.t ~= "accept" and goal.t ~= "turnin" and not goal.optional and isQuestGoal(goal)
+					and goalApplies(goal) and C.IsOnQuest(q) and not Own.ownDone(s, g, goal) then
+					workAhead[q] = true
+				end
+			end
+		end
+	end
 	-- Accepts behind the anchor paying less than full XP: open, or in the log and not done.
 	local cand, list = {}, {}
 	for s = 1, anchor - 1 do
@@ -6938,7 +7005,7 @@ function Own.catchUp(anchor, level)
 				if (goal.t == "accept" or goal.direct) and q and not cand[q] and not goal.optional and Guides.Matches(goal.only, player)
 					and not questDone(q) and Own.payShare(goal.qlvl, level) < 1 then
 					local onQuest = C.IsOnQuest(q)
-					if (onQuest and not C.IsQuestReadyForTurnIn(q)) or (not onQuest and not Own.greyOut(goal.qlvl, level)) then
+					if (onQuest and not workAhead[q] and not C.IsQuestReadyForTurnIn(q)) or (not onQuest and not Own.greyOut(goal.qlvl, level)) then
 						cand[q] = true
 						list[#list + 1] = goal
 					end
@@ -7273,13 +7340,16 @@ local function place()
 			-- Soft goals this step passes: all of them behind the progress or
 			-- with every quest done; travel to a quest left out or through a
 			-- guide passed whole; the rest only in a guide passed for the
-			-- player, for the session.
+			-- player, for the session. Profession training (every race's first
+			-- guide's Learn Cooking) passes only in a guide passed for the
+			-- player, for the session: never stored as learned (#6081).
 			local behind = (s < anchor and leadsToDone(s)) or allDone
 			local now = not behind and through
 			for g, goal in ipairs(goals) do
 				local t = goal.t
 				-- An item a later hand-in still asks for is no stop on the way (Own.owedToHandIn, #5055).
 				local soft = ((t ~= "task" and isManual(goal)) or latchable(goal) or isBagCount(goal)) and not Own.owedToHandIn(s, g, goal, out)
+					or (through and t == "train" and isProfessionTrain(goal))
 				-- What an update added holds nothing (Own.passAdded passes it).
 				if open(s, g, goal) and not gated(goal)
 					and not (soft and (behind or now or ((s < lastOut or whole) and travel(t))))
@@ -7295,7 +7365,7 @@ local function place()
 						local why = gated(goal)
 						if why then
 							unavailable[goal.quest] = { reason = why, accept = goal }
-						elseif now and not travel(goal.t) then
+						elseif (now and not travel(goal.t)) or (goal.t == "train" and isProfessionTrain(goal)) then
 							local n = Own.passedNow[guide.id] or {}
 							Own.passedNow[guide.id] = n
 							n[Own.key(s, g)] = true
@@ -11785,13 +11855,38 @@ function Own.laterWorkDone(s, g)
 	return false
 end
 
+-- Whether every required applicable non-note goal of step s is an accept whose
+-- quest is still not turned in (merely held in the log).
+function Own.onlyOpenAccepts(s)
+	local goals, any = guide.steps[s].goals, false
+	for _, goal in ipairs(goals) do
+		if not goal.optional and goal.t ~= "note" and goalApplies(goal) then
+			any = true
+			if goal.t ~= "accept" or not goal.quest or questDone(goal.quest) then return false end
+		end
+	end
+	return any
+end
+
 -- Whether step s, the last one, is done out of turn (see above).
 function Own.endDoneAhead(s)
 	if not stepDone(s) then return false end
-	local goals = guide.steps[s].goals
+	local step = guide.steps[s]
+	-- A group-quest step (`when group`, like Calder Gray's Thundering Hearts at
+	-- the end of Hillsbrad) is optional group work, like a class/race step: done
+	-- ahead of the live step, it never ends the guide (#6179).
+	if Own.isGroupStep(step) then return false end
+	local goals = step.goals
 	for g = 1, #goals do
 		local goal = goals[g]
 		if not goal.optional and goalApplies(goal) and not checked(s, g) and Own.byPresence(goal) and not Own.laterWorkDone(s, g) then return false end
+	end
+	-- Picking up an unstarted accept from the end of the guide while earlier
+	-- quests of this guide still have open work in the log never ends the guide
+	-- ahead of the live step (#6179).
+	if Own.onlyOpenAccepts(s) then
+		local first = Own.firstOpenCarried(nil, NONE, nil)
+		if first and first < s then return false end
 	end
 	return true
 end
@@ -12943,7 +13038,7 @@ local function resetLoaded(id, auto)
 	Own.skipQueue[id] = nil
 	autoChain, sawIncomplete, placing = auto and true or false, false, GetTime() + PLACE_SECONDS
 	Own.opened[id] = true
-	Own.endOpen[id], Own.lastOpen[id] = nil, nil -- seen afresh once placed (Own.noteEnd)
+	Own.endOpen[id], Own.lastOpen[id], Own.aheadTaken[id] = nil, nil, nil -- seen afresh once placed (Own.noteEnd)
 	tabsDirty = true
 end
 
@@ -13243,6 +13338,21 @@ end
 
 Own.endOpen = {} -- guideId -> true: seen unfinished once placed, this session
 Own.lastOpen = {} -- guideId -> { [step] = true }: every last step (Own.lastWork) seen open, once placed, this session
+Own.aheadTaken = {} -- guideId -> { [step] = true }: steps accepted ahead via auto-accept (Own.aheadWants)
+
+-- Whether step s's pickup was offered by "While you're here" or taken ahead by
+-- auto-accept (Own.aheadWants): taking such an accept ahead of the live step
+-- never ends the guide (#6179).
+function Own.hereAcceptAhead(s)
+	local taken = guide and Own.aheadTaken[guide.id]
+	if taken and taken[s] then return true end
+	local on = Own.hereOn
+	for i = 1, Own.hereOnN or 0 do
+		local e = on[i]
+		if e and e.kind == "take" and e.s == s then return true end
+	end
+	return false
+end
 
 -- Step s of guide id, the last one, seen open (Own.lastOpen).
 function Own.sawOpen(id, s)
@@ -13359,6 +13469,10 @@ function Own.endReached()
 	local holds = Own.endHolds(last)
 	if ends[id] then return holds end
 	if not holds or not Own.wasOpen(id, last) then return false end
+	if last ~= current and Own.onlyOpenAccepts(last) and Own.hereAcceptAhead(last) then
+		if Own.lastOpen[id] then Own.lastOpen[id][last] = nil end
+		return false
+	end
 	if computed == last and (Own.levelHold() == computed or Own.partyHold(computed)) then return false end
 	if not Own.endAsks(guide) then ends[id] = true end
 	return true
@@ -13401,6 +13515,7 @@ function Own.noteEnd()
 		-- steps of only optional goals or notes are offered, not the end
 		-- (Own.lastWork).
 		local waits = last ~= nil and computed > last and Own.lastWork(computed - 1, false, true) ~= nil
+		if not holds and Own.aheadTaken[id] then Own.aheadTaken[id][last] = nil end
 		if waits or not holds then Own.sawOpen(id, last) end
 		return
 	elseif not asks or ends[id] or not Own.endOpen[id] then
@@ -14327,7 +14442,7 @@ function Engine.OpenTab(id, activate, auto)
 	-- Finished or passed earlier this session, it may finish and chain again.
 	completedFired[id] = nil
 	Own.opened[id] = true
-	Own.endOpen[id], Own.lastOpen[id] = nil, nil -- seen afresh once placed (Own.noteEnd)
+	Own.endOpen[id], Own.lastOpen[id], Own.aheadTaken[id] = nil, nil, nil -- seen afresh once placed (Own.noteEnd)
 	tabs[#tabs + 1] = tab
 	local index = #tabs
 	tabsDirty = true
@@ -14364,7 +14479,7 @@ function Engine.ReloadTab(id)
 	tabs[index] = { guide = g, passedUpTo = 0, autoChain = false, sawIncomplete = false, placing = GetTime() + PLACE_SECONDS }
 	completedFired[id] = nil
 	Own.opened[id] = true
-	Own.endOpen[id], Own.lastOpen[id] = nil, nil
+	Own.endOpen[id], Own.lastOpen[id], Own.aheadTaken[id] = nil, nil, nil
 	-- The old tab's state goes with it: nothing of it is written back.
 	loaded = nil
 	useActive()
@@ -18061,6 +18176,12 @@ function Own.aheadWants(q)
 					if not ok then return false, ("%s (step %d)"):format(why, i) end
 					local room = Own.logRoom()
 					if room < 1 then return false, ("log full (room %d, step %d)"):format(room, i) end
+					local taken = Own.aheadTaken[guide.id]
+					if not taken then
+						taken = {}
+						Own.aheadTaken[guide.id] = taken
+					end
+					taken[i] = true
 					return true
 				end
 			end
@@ -22784,7 +22905,7 @@ function Engine.ResetProgress(everything)
 	end
 	state.guideEnds[id] = nil
 	state.guideDone[id], state.guideMarked[id], state.guidePassed[id] = nil, nil, nil
-	Own.endOpen[id], Own.lastOpen[id] = nil, nil
+	Own.endOpen[id], Own.lastOpen[id], Own.aheadTaken[id] = nil, nil, nil
 	pin, pinDone, aim, passedUpTo, placing = nil, nil, nil, 0, GetTime() + PLACE_SECONDS
 	for _, p in pairs(Own.sectionPlans) do
 		p.memo = {}
@@ -23889,7 +24010,7 @@ function Engine.ReplaceSteps(id, steps)
 		s.shapes[id] = nil
 		checkShape(g) -- stamps the new shape: nothing left to map
 	end
-	Own.passedNow[id], Own.skipQueue[id], Own.endOpen[id], Own.lastOpen[id] = nil, nil, nil, nil
+	Own.passedNow[id], Own.skipQueue[id], Own.endOpen[id], Own.lastOpen[id], Own.aheadTaken[id] = nil, nil, nil, nil, nil
 	if not i then return true end
 	local t = tabs[i]
 	if mapped then
