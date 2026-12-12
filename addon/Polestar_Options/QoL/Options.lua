@@ -85,7 +85,7 @@ function C.rewardAutoPick()
 end
 function C.rewardEquip()
 	return { kind = "toggle", key = "qol.rewardEquip", label = L["Wear reward upgrades"],
-		help = L["Puts on what a turn-in gives when it is an upgrade for your spec (with Gear advice on), once it reaches your bags and you are out of combat. Hold Shift at the turn-in to skip."],
+		help = L["Puts on what a turn-in gives when ForeverLevelingBiS calls it an upgrade (with Gear advice on), once it reaches your bags and you are out of combat. Hold Shift at the turn-in to skip."],
 		search = "auto equip, equip upgrades, wear gear, put on" }
 end
 function C.hideQuestTracker()
@@ -227,12 +227,12 @@ register(QUESTING, L["Buttons"], L["Targeting"], {
 -- Questing > Rewards & gear: the reward panel, and gear offered after a kill, a chest or a merchant.
 register(QUESTING, L["Rewards & gear"], L["Quest rewards"], {
 	{ kind = "toggle", key = "qol.rewardHighlight", label = L["Mark quest rewards"],
-		help = L["On the reward choices, a green arrow marks each upgrade for your spec (with Gear advice on), a thin frame in your accent colour the one to take, and a coin the one that sells for most."],
+		help = L["On the reward choices, a green arrow marks each ForeverLevelingBiS upgrade (with Gear advice on), a thin frame in your accent colour the one to take, and a coin the one that sells for most."],
 		search = "highlight reward, best reward, vendor price, upgrade" },
 	C.rewardAutoPick(),
 	C.rewardEquip(),
 	{ kind = "toggle", key = "qol.wearOffer", label = L["Offer gear upgrades"],
-		help = L["When gear from a kill, a chest or a merchant is an upgrade for your spec (with Gear advice on), the guide window offers to put it on. Nothing goes on until you press Wear it; Not this one stops it asking about that item."],
+		help = L["When gear from a kill, a chest or a merchant is a ForeverLevelingBiS upgrade (with Gear advice on), the guide window offers to put it on. Nothing goes on until you press Wear it; Not this one stops it asking about that item."],
 		search = "equip upgrades, loot upgrade, wear gear" },
 })
 

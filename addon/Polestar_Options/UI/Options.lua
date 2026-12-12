@@ -221,6 +221,8 @@ local function add(spec, builtin)
 	-- shown() -> false hides the section's whole card (a mode's settings while
 	-- another mode is on); worked out again as settings change.
 	if spec.shown then s.shown = spec.shown end
+	-- note: a muted line under the card's header (string or function() -> text | nil).
+	if spec.note then s.note = spec.note end
 	for _, c in ipairs(spec.controls or {}) do
 		place(c)
 		-- A child depends on the setting before it that is none.
@@ -1673,6 +1675,7 @@ local function shownSig(t)
 	local sig = ""
 	for _, s in ipairs(t and t.sections or {}) do
 		if s.shown then sig = sig .. (sectionShown(s) and "1" or "0") end
+		if type(s.note) == "function" then sig = sig .. "|" .. tostring(s.note() or "") end
 		for _, c in ipairs(s.controls or {}) do
 			if rawget(c, "psKids") then sig = sig .. (kidsOpen(c) and "+" or "-") end
 		end
@@ -2531,6 +2534,18 @@ local function layoutSections(view, groups, y, opts)
 			noteH = Note.place(card, Note.of(card, "HelpNote"), t.help, width, (opts and opts.gutter or 0) + (legend and W.LEGEND.ROOM or 0))
 		elseif rawget(card, "HelpNote") then
 			card.HelpNote:Hide()
+		end
+		-- A section's own status/info note (s.note: string or function() -> text | nil).
+		local secNote = not folded and not lone and not view.psSearch and s and s.note
+		if secNote then
+			local text = type(secNote) == "function" and secNote() or secNote
+			if type(text) == "string" and text ~= "" then
+				noteH = Note.place(card, Note.of(card, "SectionNote"), text, width, (opts and opts.gutter or 0) + (legend and W.LEGEND.ROOM or 0))
+			elseif rawget(card, "SectionNote") then
+				card.SectionNote:Hide()
+			end
+		elseif rawget(card, "SectionNote") then
+			card.SectionNote:Hide()
 		end
 		card.More:SetShown(header and not view.psSearch and s ~= nil and s.jump ~= nil)
 		card.Move:SetShown(header and not view.psSearch and s ~= nil and s.move ~= nil and ns.Movers ~= nil and ns.Movers.Unlock ~= nil)

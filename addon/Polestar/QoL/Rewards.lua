@@ -57,6 +57,7 @@ local function gear()
 	local G = ns.Gear
 	if not (G and G.IsUpgrade) then return nil end
 	if G.IsEnabled and not G.IsEnabled() then return nil end
+	if G.CanScore and not G.CanScore() then return nil end
 	return G
 end
 
@@ -280,7 +281,7 @@ local function scoredTip(self)
 	local G = ns.Gear
 	local W = ns.Widgets
 	local text = G and G.ScoredFor and G.ScoredFor()
-	if text and W and W.Tooltip then W.Tooltip(self, "ANCHOR_TOP", text, { L["Click: choose the stat weights"] }) end
+	if text and W and W.Tooltip then W.Tooltip(self, "ANCHOR_TOP", text, { L["Click: open Gear advice settings"] }) end
 end
 
 -- Made under the rewards frame it first shows on (listed in hide-all.rs's

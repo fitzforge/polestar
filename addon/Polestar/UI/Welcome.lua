@@ -24,10 +24,7 @@
 --      found in Lookup, #3701); a line on what the next pages do;
 --   2. questing: quest automation (behavior.autoAccept and autoTurnin as one
 --      switch), grey quests (behavior.skipGrey) and the guide at login
---      (behavior.autoSelectGuide), each with its description inline; then
---      the stat weights the gear advice scores rewards with
---      (gear.spec.<CLASS>: Automatic or one of the class's specs) as option
---      cards, while Gear knows the class;
+--      (behavior.autoSelectGuide), each with its description inline;
 --   3. targeting (with QoL loaded): a stage with the real target list
 --      centred in it (Buttons.NewListFaces with faces: the Polestar mark, a
 --      row per name with its face, count and drop) or, with Simple target
@@ -88,8 +85,7 @@
 --
 -- Per account: PolestarDB.welcomeSeen, the account has had its Install. The
 -- settings are the account's (the profile in use), so a later character
--- shown it at login gets the welcome, the choices that are its own (the
--- stat weights, kept per class) and the last page. The page set is fixed
+-- shown it at login gets the welcome and the last page. The page set is fixed
 -- when a showing starts. Any close (Skip install, Finish, Start guide,
 -- Browse guides, the ✕, Escape) sets both flags. The beta notice's old flag
 -- (betaNoticeSeen) is dropped.
@@ -1469,37 +1465,9 @@ PAGES[#PAGES + 1] = {
 
 -- 2. Questing ----------------------------------------------------------------
 
--- Gear advice's stat weights for the character's class (gear.spec.<CLASS>,
--- Gear/Weights.lua): kept per class, so a later character of another class
--- has its own. -> class, its entry | nil (no Gear, the class not known yet)
-local function gearClass()
-	local G = ns.Gear
-	local class = G and G.Client and G.Client.PlayerClass and G.Client.PlayerClass()
-	local meta = class and G.CLASSES and G.CLASSES[class]
-	if meta and meta.specs and #meta.specs > 0 and ns.GetDefault("gear.spec." .. class) ~= nil then return class, meta end
-	return nil
-end
-
--- Automatic (the talent tree with the most points), the class's specs, and
--- a custom scale (Settings, Gear advice) while one is in use.
-local function gearChoices()
-	local class, meta = gearClass()
-	if not class then return {} end
-	local out = { { value = "auto", name = L["Automatic (talents)"] } }
-	for _, spec in ipairs(meta.specs) do out[#out + 1] = { value = spec.key, name = L[spec.label] } end
-	local cur = ns.Get("gear.spec." .. class)
-	local id = type(cur) == "string" and cur:match("^custom:(.+)$")
-	local Scales = id and ns.Gear.Scales
-	for _, scale in ipairs(Scales and Scales.List and Scales.List(class) or {}) do
-		if tostring(scale.id) == id then out[#out + 1] = { value = cur, name = (L["Custom: %s"]):format(scale.name) } end
-	end
-	return out
-end
-
 PAGES[#PAGES + 1] = {
 	key = "questing",
-	-- A later character: its stat weights alone (skipped in Lite Mode).
-	shown = function() return full or (not (ns.LiteMode and ns.LiteMode()) and gearClass() ~= nil) end,
+	shown = function() return full end,
 	build = function(P)
 		compactHero(P.Hero, L["Questing"], L["How Polestar helps with your quests."], true)
 		local p = P.Body
@@ -1510,17 +1478,6 @@ PAGES[#PAGES + 1] = {
 			L["Leaves out grey quests, and quests behind you that pay less than full XP when going back for them costs more time than they give. A quest still paying full XP stays, and so does one a later quest needs. The guide window says what it left out."])
 		F.AutoGuide = toggleRow(p, L["Load a guide for me when I log in"], "behavior.autoSelectGuide",
 			L["Opens the suggested guide when no tab is open."])
-		F.Gear = optionGroup(p, { title = L["Stat weights"],
-			note = L["Gear advice scores quest rewards with them: it names the one to take and marks upgrades. Automatic follows your talents."],
-			get = function()
-				local class = gearClass()
-				return class and ns.Get("gear.spec." .. class)
-			end,
-			set = function(v)
-				local class = gearClass()
-				if class then ns.Set("gear.spec." .. class, v) end
-			end,
-			choices = gearChoices })
 		p.Keep = keepLine(p)
 	end,
 	layout = function(P)
@@ -1533,9 +1490,7 @@ PAGES[#PAGES + 1] = {
 			if not full then return false end
 			if lite and row == F.AutoQuest then return false end
 			return true
-		end)
-		local gear = not lite and gearClass() ~= nil
-		y = layGroup(F.Gear, (gear and y > 0) and y + 16 or y, gear) + 14
+		end) + 14
 		place(p.Keep, 0, y)
 		return heroH, y + p.Keep:GetStringHeight()
 	end,

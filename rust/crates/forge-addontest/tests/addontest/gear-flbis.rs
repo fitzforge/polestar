@@ -119,10 +119,14 @@ fn run(script: &str) -> Vec<Value> {
 }
 
 #[test]
-fn without_forever_leveling_bis_gear_advice_is_polestar_s_own() {
+fn without_forever_leveling_bis_no_scoring_runs_and_vendor_sell_price_still_picks() {
 	let out = run(r#"
-		emit({ installed = G.FLB.Installed(), version = G.FLB.Version() or false, uses = G.UsesFLB(1), arrows = arrows(),
-			tip = tip(HELM), spec = { G.GetSpec() }, flbis = G.GetWeightsInfo().source == "flbis" })
+		g.defineItem("item:9002", { equipLoc = "INVTYPE_HEAD", classID = 4, subclassID = 3, minLevel = 20, sellPrice = 1500 })
+		g.defineItem("item:9004", { equipLoc = "INVTYPE_HEAD", classID = 4, subclassID = 1, minLevel = 15, sellPrice = 4200 })
+		local list, pick, best, pending, byValue = G.RankChoices({ "item:9002", "item:9004" })
+		emit({ installed = G.FLB.Installed(), version = G.FLB.Version() or false, uses = G.UsesFLB(1), canScore = G.CanScore(),
+			arrows = arrows(), tip = tip(HELM), spec = G.GetSpec() or false, weights = G.GetWeights() or false,
+			pick = pick, best = best or false, pending = pending, byValue = byValue })
 		-- Something else under that name: no API.
 		ForeverLevelingBiS_API = 42
 		G.Invalidate("spec")
@@ -132,36 +136,37 @@ fn without_forever_leveling_bis_gear_advice_is_polestar_s_own() {
 	assert_eq!(o["installed"], false);
 	assert_eq!(o["version"], false);
 	assert_eq!(o["uses"], false);
-	assert_eq!(o["arrows"], json!([1, 4]), "Polestar's own: the better helm and the cloak for the empty slot");
-	assert_eq!(o["tip"][1], "Scored for Arms · Dungeon until you spend talent points");
-	assert_eq!(o["spec"], json!(["arms", "Arms", "default"]));
-	assert_eq!(o["flbis"], false);
-	assert_eq!(out[1], json!({ "installed": false, "version": false, "arrows": [1, 4] }));
+	assert_eq!(o["canScore"], false);
+	assert_eq!(o["arrows"], json!({}), "no bag arrows without ForeverLevelingBiS");
+	assert_eq!(o["tip"], json!({}), "no tooltip lines without ForeverLevelingBiS");
+	assert_eq!(o["spec"], false);
+	assert_eq!(o["weights"], false);
+	assert_eq!(o["pick"], 2, "highest vendor sell price wins");
+	assert_eq!(o["best"], false);
+	assert_eq!(o["pending"], false);
+	assert_eq!(o["byValue"], true);
+	assert_eq!(out[1], json!({ "installed": false, "version": false, "arrows": {} }));
 }
 
 #[test]
-fn version_1_its_bag_arrows_decide_its_no_included_and_the_rest_stays_polestar_s() {
+fn version_1_its_bag_arrows_decide_its_no_included_and_no_scoring_runs() {
 	let out = run(r#"
-		local own = tip(HELM)
 		api(1)
 		-- Its answers: no for the better helm (its Bag upgrades switch off, say), yes for the cloth cap and the cloak.
 		up[9002], up[9004], up[9040] = false, true, true
 		emit({ version = G.FLB.Version(), uses = G.UsesFLB(1), scores = G.UsesFLB(2), arrows = arrows(),
-			same = table.concat(tip(HELM), "|") == table.concat(own, "|"), scored = tip(HELM)[2] })
+			tip = tip(HELM) })
 		-- Its answers change and it says so: the arrows follow, once a frame.
 		up[9002] = true
 		for _, f in ipairs(listeners) do f() end
 		stub.advance(0.3)
 		emit({ arrows = arrows(), listeners = #listeners })
-		-- Off in Settings, or a spec chosen in Stat weights: Polestar's own again.
+		-- Off in Settings: no arrows.
 		Polestar.Set("gear.useFlbis", false)
 		local off = arrows()
 		Polestar.Set("gear.useFlbis", true)
-		Polestar.Set("gear.spec.WARRIOR", "arms")
-		local chosen = arrows()
-		Polestar.Set("gear.spec.WARRIOR", "auto")
-		emit({ off = off, chosen = chosen, back = arrows() })
-		-- An IsUpgrade that errors: Polestar's own, and no error.
+		emit({ off = off, back = arrows() })
+		-- An IsUpgrade that errors: no arrows, and no error.
 		ForeverLevelingBiS_API.IsUpgrade = function() error("changed") end
 		emit({ arrows = arrows() })
 		-- No version field is version 1: version 2's functions are not asked, whatever the table holds.
@@ -171,19 +176,18 @@ fn version_1_its_bag_arrows_decide_its_no_included_and_the_rest_stays_polestar_s
 		G.Invalidate("flbis")
 		local from = #asked
 		local line = tip(HELM)
-		emit({ version = G.FLB.Version(), scores = G.UsesFLB(2), same = table.concat(line, "|") == table.concat(own, "|"),
+		emit({ version = G.FLB.Version(), scores = G.UsesFLB(2), tip = line,
 			gain = wasAsked("GetGain", from), score = wasAsked("ScoreItem", from) })
 	"#);
 	assert_eq!(out[0]["version"], 1);
 	assert_eq!(out[0]["uses"], true);
 	assert_eq!(out[0]["scores"], false, "version 1 has no scores");
 	assert_eq!(out[0]["arrows"], json!([2, 4]), "its arrows: the cap and the cloak, not the helm it says no to");
-	assert_eq!(out[0]["same"], true, "the tooltip's numbers stay Polestar's");
-	assert_eq!(out[0]["scored"], "Scored for Arms · Dungeon until you spend talent points");
+	assert_eq!(out[0]["tip"], json!({}), "version 1 has no tooltip scoring");
 	assert_eq!(out[1], json!({ "arrows": [1, 2, 4], "listeners": 1 }), "one listener, and the arrows follow its change");
-	assert_eq!(out[2], json!({ "off": [1, 4], "chosen": [1, 4], "back": [1, 2, 4] }));
-	assert_eq!(out[3], json!({ "arrows": [1, 4] }));
-	assert_eq!(out[4], json!({ "version": 1, "scores": false, "same": true, "gain": false, "score": false }));
+	assert_eq!(out[2], json!({ "off": {}, "back": [1, 2, 4] }));
+	assert_eq!(out[3], json!({ "arrows": {} }));
+	assert_eq!(out[4], json!({ "version": 1, "scores": false, "tip": {}, "gain": false, "score": false }));
 }
 
 #[test]
@@ -277,8 +281,8 @@ fn version_2_its_gains_scores_weights_and_spec_decide_while_stat_weights_is_auto
 	assert_eq!(out[1], json!({ "spec": ["arms", "Arms", "flbis"], "scored": "Scored by Forever Leveling BiS (Arms)", "asked": true }));
 	assert_eq!(out[2], json!({ "info": { "source": "flbis", "note": "My leveling set", "profile": true, "from": 1, "upTo": 60 } }));
 	assert_eq!(out[3]["setup"], json!(["fury", true]), "an unknown weapon setup: its default");
-	assert_eq!(out[3]["spec"], json!(["arms", "Arms", "default"]), "an unknown spec: Polestar's own pick");
-	assert_eq!(out[3]["scored"], "Scored by Forever Leveling BiS (Arms)");
+	assert_eq!(out[3]["spec"], json!({}), "an unknown spec: nil");
+	assert_eq!(out[3]["scored"], "Scored by Forever Leveling BiS");
 	assert_eq!(out[3]["asked"], true, "its weights for its own main spec");
 }
 
@@ -397,66 +401,50 @@ w.race, w.raceName, w.raceID, w.faction = "Tauren", "Tauren", 6, "Horde""#,
 }
 
 #[test]
-fn version_2_a_spec_or_custom_weights_chosen_in_polestar_or_the_setting_off_keep_polestar_s_own() {
+fn version_2_turning_off_use_flbis_disables_scoring_and_turning_it_back_on_restores_it() {
 	let out = run(r#"
-		local own = { tip(HELM), G.ScoreItem(HELM) }
 		api(2)
 		score[9001], score[9002], gain[9002], spec = 80, 86.1, 6.1, { "fury", "dualwield", "WARRIOR" }
-		local function now() return { tip = tip(HELM), score = G.ScoreItem(HELM), spec = (G.GetSpec()) } end
-		Polestar.Set("gear.spec.WARRIOR", "protection")
-		local chosen = now()
-		Polestar.Set("gear.spec.WARRIOR", "auto")
-		local _, sc = G.Scales.Import('( Pawn: v1: "Mine": Strength=1, Stamina=1 )', "WARRIOR")
-		Polestar.Set("gear.spec.WARRIOR", "custom:" .. sc.scale.id)
-		local custom = now()
-		Polestar.Set("gear.spec.WARRIOR", "auto")
+		local function now() return { tip = tip(HELM), score = G.ScoreItem(HELM) or false, spec = (G.GetSpec()) or false } end
 		Polestar.Set("gear.useFlbis", false)
 		local off = now()
 		Polestar.Set("gear.useFlbis", true)
-		emit({ own = own, chosen = chosen, custom = custom, off = off, again = now() })
+		emit({ off = off, again = now() })
 	"#);
 	let o = &out[0];
-	assert_eq!(o["chosen"]["spec"], "protection");
-	assert_eq!(o["chosen"]["tip"][1], "Scored for Protection (tank) · Dungeon, as chosen in Settings");
-	assert_ne!(o["chosen"]["score"], 86.1, "Polestar's own score for the chosen spec");
-	assert_eq!(o["custom"]["tip"][1], "Scored with your custom weights: Mine");
-	assert_ne!(o["custom"]["score"], 86.1);
-	assert_eq!(o["off"]["tip"], o["own"][0], "off in Settings: Polestar's own");
-	assert_eq!(o["off"]["score"], o["own"][1]);
+	assert_eq!(o["off"], json!({ "tip": {}, "score": false, "spec": false }), "off in Settings: no scoring");
 	assert_eq!(o["again"]["tip"], json!(["Polestar | +6.1 (+8%) upgrade · Head", "Scored by Forever Leveling BiS (Fury)"]));
 	assert_eq!(o["again"]["score"], 86.1);
 }
 
 #[test]
-fn version_2_answers_that_error_or_make_no_sense_leave_polestar_s_own_and_raise_no_error() {
+fn version_2_answers_that_error_or_make_no_sense_leave_no_broken_advice_and_raise_no_error() {
 	let out = run(r#"
-		local own = { tip(HELM), G.ScoreItem(HELM), G.GetWeights().str }
 		local t = api(2)
 		local junk = { "lots", 0 / 0, math.huge, -math.huge, { pct = 21, score = 9 }, true }
-		local same = {}
+		local clean = {}
 		for i, v in ipairs(junk) do
 			gain[9002], score[9002], score[9001], spec, weights = v, v, v, { v, v, v }, (type(v) == "table" and v or nil)
 			G.Invalidate("flbis")
-			same[i] = tip(HELM)[1] == own[1][1] and G.ScoreItem(HELM) == own[2] and (G.GetSpec()) == "arms"
-				and G.GetWeights().str == own[3]
+			clean[i] = #tip(HELM) == 0 and G.ScoreItem(HELM) == nil and G.GetSpec() == nil and G.GetWeights() == nil
 		end
 		for _, name in ipairs({ "GetGain", "ScoreItem", "GetSpec", "GetWeights", "IsUpgrade" }) do
 			t[name] = function() error("changed") end
 		end
 		G.Invalidate("flbis")
-		emit({ same = same, tip = tip(HELM)[1] == own[1][1], score = G.ScoreItem(HELM) == own[2], str = G.GetWeights().str == own[3],
+		emit({ clean = clean, tip = #tip(HELM) == 0, score = G.ScoreItem(HELM) == nil, weights = G.GetWeights() == nil,
 			arrows = arrows() })
-		-- A gain with no scores to set it against: its gain alone; another class's spec: none.
+		-- A gain with no scores to set it against: its gain alone; another class's spec: nil.
 		t.GetGain = function() return 6.1 end
 		t.ScoreItem = function() return nil end
 		t.GetSpec = function() return "frost", "held", "MAGE" end
 		G.Invalidate("flbis")
-		emit({ tip = tip(HELM)[1], spec = (G.GetSpec()) })
+		emit({ tip = tip(HELM)[1], spec = G.GetSpec() or false })
 	"#);
-	assert_eq!(out[0]["same"], json!([true, true, true, true, true, true]), "answers of no kind it gives");
+	assert_eq!(out[0]["clean"], json!([true, true, true, true, true, true]), "answers of no kind it gives leave clean nil results");
 	assert_eq!(out[0]["tip"], true);
 	assert_eq!(out[0]["score"], true);
-	assert_eq!(out[0]["str"], true);
-	assert_eq!(out[0]["arrows"], json!([1, 4]));
-	assert_eq!(out[1], json!({ "tip": "Polestar | +6.1 upgrade · Head", "spec": "arms" }));
+	assert_eq!(out[0]["weights"], true);
+	assert_eq!(out[0]["arrows"], json!({}));
+	assert_eq!(out[1], json!({ "tip": "Polestar | +6.1 upgrade · Head", "spec": false }));
 }

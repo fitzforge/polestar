@@ -1,8 +1,8 @@
 -- env: world stub_gear.lua
--- The Questing page's gear advice (Gear/*.lua, UI/GearPick.lua, UI/GearScales.lua) and the step item's glow in
--- the bags (QoL/BagGlow.lua) on the whole addon against stub_gear.lua's items, bags and tooltips, as gear.rs,
--- gear-bags.rs, gear-upgrades.rs and qol-bagglow.rs play them: a level 22 Troll Warrior in the 9001 helm with a
--- better helm, a cloth cap, a plate helm for later, a cloak and better helms in the bags, a guide step
+-- The Questing page's gear advice (Gear/*.lua, UI/GearPick.lua) and the step item's glow in
+-- the bags (QoL/BagGlow.lua) on the whole addon against stub_gear.lua's items, bags and tooltips
+-- with a ForeverLevelingBiS v2 mock API: a level 22 Troll Warrior in the 9001 helm with a better
+-- helm, a cloth cap, a plate helm for later, a cloak and better helms in the bags, a guide step
 -- handing in a quest whose rewards include a helm, then one using an item in the bags.
 local w, g, G, GF
 local function arrow(button)
@@ -18,7 +18,7 @@ local function arrows()
 	for slot = 1, 16 do if arrow(g.bagButton(0, slot)) then out[#out + 1] = slot end end
 	return table.concat(out, ",")
 end
--- The tooltip's gear lines: the upgrade line or the pick, and the weights they were scored with.
+-- The tooltip's gear lines: the upgrade line or the pick, and what scored it.
 local function tip(link)
 	local out = {}
 	for _, l in ipairs(g.showTooltip(GameTooltip, link)) do
@@ -49,6 +49,33 @@ local function glowing()
 	end
 	return table.concat(out, ",")
 end
+local function idOf(item)
+	if type(item) == "number" then return item end
+	return tonumber(tostring(item):match("item:(%d+)"))
+end
+local SCORES = {
+	[9001] = 80, [9002] = 100, [9004] = 40, [9005] = 130, [9006] = 120, [9007] = 101.5,
+	[9040] = 10, [9101] = 110, [9102] = 50, [9103] = 105,
+}
+local function installFLB()
+	stub.addonsLoaded.ForeverLevelingBiS = true
+	ForeverLevelingBiS_API = {
+		version = 2,
+		IsUpgrade = function() return true end,
+		OnChanged = function() end,
+		GetSpec = function() return "arms", "twohand", "WARRIOR" end,
+		ScoreItem = function(item) return SCORES[idOf(item)] end,
+		GetGain = function(item)
+			local id = idOf(item)
+			local s = SCORES[id]
+			if not s or id == 9005 then return nil end
+			if id == 9040 then return s end
+			local worn = GetInventoryItemLink("player", 1)
+			local ws = worn and SCORES[idOf(worn)] or 0
+			return s - ws
+		end,
+	}
+end
 return {
 	setup = function()
 		w, g, G, GF = stub.world, stub.gear, Polestar.Gear, Polestar.UI.GuideFrame
@@ -65,9 +92,6 @@ return {
 			[9101] = "1 25 20 2 4 3 str10 sta6 armor180",
 			[9102] = "1 25 20 2 4 1 int10 spi6 armor40",
 			[9103] = "1 25 20 2 4 3 str10 sta6 armor180",
-			[9106] = "13 25 20 2 2 4 str5 dmin20 dmax30 speed2000",
-			[9110] = "17 25 20 2 2 1 str12 dmin50 dmax70 speed3300",
-			[9111] = "14 25 20 2 4 6 sta4 armor600",
 		})
 		Polestar.ItemDB.RegisterLeveling({ source = "test" }, {
 			names = { [9101] = "Militia Helm", [9102] = "Scholar Cap", [9103] = "Twin Helm" },
@@ -75,6 +99,7 @@ return {
 			quests = { [5001] = "20 15 1 12 0 0 0|9101,9102,9103||Alliance Choice" },
 			npcs = {}, zones = { [12] = "Elwynn Forest" },
 		})
+		installFLB()
 		G.RefreshPlayer()
 		wear(1, "item:9001")
 		g.bag(0, 1, "item:9002"); g.bag(0, 2, "item:9004"); g.bag(0, 3, "item:9005"); g.bag(0, 4, "item:9040"); g.bag(0, 6, "item:9006")
@@ -97,43 +122,17 @@ return {
 		["gear.bagArrows"] = arrows,
 		["gear.hideForPawn"] = { prepare = function() stub.addonsLoaded.Pawn = true end, probe = arrows,
 			cleanup = function() stub.addonsLoaded.Pawn = nil end },
-		-- The better helm's tooltip: how much better than the worn one.
 		["gear.tooltip"] = function() return tip("item:9002") end,
-		["gear.spec.WARRIOR"] = { value = "protection", probe = function() return tip("item:9002") end },
-		["gear.mode.WARRIOR"] = { value = "questing", probe = function() return tip("item:9002") end },
-		-- Forever Leveling BiS installed (a stub of its API, version 2): its gain and "Scored by" on the better helm.
-		["gear.useFlbis"] = {
-			prepare = function()
-				stub.addonsLoaded.ForeverLevelingBiS = true
-				ForeverLevelingBiS_API = { version = 2, IsUpgrade = function() return true end, OnChanged = function() end,
-					GetGain = function(link) return link:find("item:9002") and 37.4 or nil end }
-				G.Invalidate("spec")
-			end,
-			probe = function() return tip("item:9002") end,
-			cleanup = function() ForeverLevelingBiS_API, stub.addonsLoaded.ForeverLevelingBiS = nil, nil; G.Invalidate("spec") end },
-		["Questing:Manage custom weights"] = { press = true,
-			prepare = function() local f = Polestar.UI.ScalesView.frame; if f then f:Hide() end end,
-			probe = function() local f = Polestar.UI.ScalesView.frame; return f ~= nil and f:IsShown() and true or false end,
-			cleanup = function() local f = Polestar.UI.ScalesView.frame; if f then f:Hide() end end },
-		-- Adjust weights (#1538): its window, on the spec in use.
-		["Questing:Adjust weights"] = { press = true,
-			prepare = function() local f = Polestar.UI.AdjustView.frame; if f then f:Hide() end end,
-			probe = function() local f = Polestar.UI.AdjustView.frame; return f ~= nil and f:IsShown() and true or false end,
-			cleanup = function() local f = Polestar.UI.AdjustView.frame; if f then f:Hide() end end },
+		["gear.useFlbis"] = function() return tip("item:9002") end,
 		["gear.rewards"] = function() return pick() end,
-		-- A reward choice's tooltip, the Scholar Cap worn: the pick to take.
 		["gear.pickTooltip"] = { prepare = function() wear(1, "item:9102") end, cleanup = function() wear(1, "item:9001") end, probe = function()
 			local lines = g.showTooltip(GameTooltip, "item:9101")
 			for _, l in ipairs(lines) do if l:find("pick") then return l end end
 			return false
 		end },
-		-- The better helm worn: one a little better still (one stamina) is called an upgrade, or not under the threshold.
+		-- The better helm worn: 9007 (+1.5%) is an upgrade at 1% threshold, not at 10%.
 		["gear.minUpgrade"] = { prepare = function() wear(1, "item:9002"); g.bag(0, 9, "item:9007") end,
 			cleanup = function() wear(1, "item:9001"); g.bag(0, 9, nil) end, probe = arrows },
-		-- A two-hander worn: a one-hander's tooltip, paired with the shield in the bags or not.
-		["gear.useBags"] = { prepare = function() wear(16, "item:9110"); g.bag(0, 8, "item:9111") end,
-			cleanup = function() g.equip(16, nil); g.bag(0, 8, nil); G.Invalidate("equipment") end,
-			probe = function() G.Invalidate("bags"); return tip("item:9106") end },
 		-- The use step's item in the bags glows.
 		["qol.bagGlow"] = { prepare = function() Polestar.Engine.Goto(2); stub.advance(0.3) end,
 			cleanup = function() Polestar.Engine.Goto(1); stub.advance(0.3) end, probe = glowing },

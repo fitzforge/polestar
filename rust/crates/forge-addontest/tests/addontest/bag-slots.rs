@@ -32,6 +32,7 @@ end
 
 const VERDICTS: &str = r#"
 local G, Q = Polestar.Gear, Polestar.QuestDB
+G.UsesFLB = function() return true end
 G.IsUpgrade = function(link) return link == "item:9002" end
 G.FillsEmptySlot = function() return false end
 Q.IsRunning = function() return true end

@@ -15,9 +15,35 @@ const ITEMS: &str = r#"{
 	[9040] = "16 20 15 2 4 1 sta3",
 }"#;
 
-// A level 30 Troll Warrior wearing the 9001 helm. In the bags: 9002 (a better helm, +62%), 9004 (a cloth cap, a
-// downgrade), 9005 (plate: an upgrade only at level 40) and 9040 (a cloak for the empty back slot).
+// A level 30 Troll Warrior wearing the 9001 helm, with ForeverLevelingBiS v2 installed.
+// In the bags: 9002 (a better helm), 9004 (a cloth cap, a downgrade), 9005 (plate: level 40)
+// and 9040 (a cloak for the empty back slot).
 const BAGS: &str = r#"
+local function idOf(item)
+	if type(item) == "number" then return item end
+	return tonumber(tostring(item):match("item:(%d+)"))
+end
+local flbScores = {
+	[9001] = 80, [9002] = 100, [9004] = 40, [9005] = 130, [9006] = 120, [9040] = 10,
+	[8001] = 0, [8002] = -5, [8003] = 0, [8005] = 10, [8101] = 5, [5387] = 15,
+}
+ForeverLevelingBiS_API = {
+	version = 2,
+	OnChanged = function() end,
+	ScoreItem = function(item) return flbScores[idOf(item)] end,
+	GetGain = function(item)
+		local id = idOf(item)
+		local s = flbScores[id]
+		if not s or id == 9005 or id == 8003 or id == 8101 then return nil end
+		if id == 9040 or id == 5387 then return s end
+		if id == 8001 or id == 8002 then
+			local w = GetInventoryItemLink("player", 9)
+			return s - (w and flbScores[idOf(w)] or 0)
+		end
+		local w = GetInventoryItemLink("player", 1)
+		return s - (w and flbScores[idOf(w)] or 0)
+	end,
+}
 g.equip(1, "item:9001")
 g.bag(0, 1, "item:9002"); g.bag(0, 2, "item:9004"); g.bag(0, 3, "item:9005"); g.bag(0, 4, "item:9040")
 "#;
@@ -472,11 +498,28 @@ w.race, w.raceName, w.raceID, w.faction = \"Troll\", \"Troll\", 8, \"Horde\""
 }
 
 #[test]
-fn no_arrow_on_gear_a_quest_in_the_log_hands_over_back_when_the_quest_leaves_the_log_issue_5269() {
-	let out = run_quests(
+fn without_forever_leveling_bis_no_bag_arrows_show_and_no_errors_occur() {
+	let out = run(
 		r#"
 		g.equip(1, "item:9001")
-		g.bag(0, 1, "item:9002"); g.bag(0, 2, "item:5387")
+		g.bag(0, 1, "item:9002"); g.bag(0, 2, "item:9040")
+		g.openBag(0)
+		emit({ on = G.Bags.IsOn(), arrows = arrows(0), up = G.Bags.IsUpgrade("item:9002") })
+	"#,
+		"",
+	)
+	.remove(0);
+	assert_eq!(out, json!({ "on": false, "arrows": {}, "up": false }));
+}
+
+#[test]
+fn no_arrow_on_gear_a_quest_in_the_log_hands_over_back_when_the_quest_leaves_the_log_issue_5269() {
+	let out = run_quests(
+		&[
+			BAGS,
+			r#"
+		g.equip(1, "item:9001")
+		g.bag(0, 1, "item:9002"); g.bag(0, 2, "item:5387"); g.bag(0, 3, nil); g.bag(0, 4, nil)
 		w.accept(993); w.accept(9100)
 		g.openBag(0); stub.advance(0.25)
 		emit(arrows(0))
@@ -488,6 +531,8 @@ fn no_arrow_on_gear_a_quest_in_the_log_hands_over_back_when_the_quest_leaves_the
 		w.accept(993); stub.advance(0.25)
 		emit(arrows(0))
 	"#,
+		]
+		.concat(),
 	);
 	assert_eq!(out[0], json!([1, 2]), "before the quest database loads: the helm and the cloak for the empty back slot");
 	assert_eq!(out[1], json!([true, false, true]), "the shipped record hands over the cloak; the test quest only asks for the helm");
