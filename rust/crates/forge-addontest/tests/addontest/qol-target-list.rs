@@ -2592,28 +2592,15 @@ fn target_list_kill_and_collect_pair_shows_multi_badge_and_arrow_first_stays_lea
 
 		emit({ killCollect = killCollect, promoted = promoted, npcFirst = npcFirst })
 	"#);
-	assert_eq!(
-		out[0]["killCollect"],
-		json!([
-			["Magram Windchaser", "×2 · Centaur Ear"],
-			["Magram Guardian", "Centaur Ear"],
-		]),
-		"a mob crediting a kill + collect pair shows ×2 with its item"
-	);
+	assert_eq!(out[0]["killCollect"], json!([["Magram Windchaser", "×2 · Centaur Ear"], ["Magram Guardian", "Centaur Ear"],]), "a mob crediting a kill + collect pair shows ×2 with its item");
 	assert_eq!(
 		out[0]["promoted"],
-		json!([
-			["Desert Wolf", ""],
-			["Magram Windchaser", "×2 · Centaur Ear + Carved Centaur Totem"],
-		]),
+		json!([["Desert Wolf", ""], ["Magram Windchaser", "×2 · Centaur Ear + Carved Centaur Totem"],]),
 		"an arrowFirst-promoted goal stays ahead of later-goal shared mobs"
 	);
 	assert_eq!(
 		out[0]["npcFirst"],
-		json!([
-			["Sentinel Tysha Moonblade", ""],
-			["Magram Windchaser", "×2 · Centaur Ear + Carved Centaur Totem"],
-		]),
+		json!([["Sentinel Tysha Moonblade", ""], ["Magram Windchaser", "×2 · Centaur Ear + Carved Centaur Totem"],]),
 		"the arrow's NPC goal stays ahead of later-goal shared mobs"
 	);
 }
