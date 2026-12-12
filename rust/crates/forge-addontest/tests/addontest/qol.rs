@@ -4428,6 +4428,45 @@ fn buying_the_50g_cap_also_weighs_the_whole_visit_of_three_20g_goals_at_one_merc
 	assert_eq!(out[2], true);
 }
 
+#[test]
+fn merchant_buy_list_shows_open_buy_goals_and_buys_on_demand_when_auto_buy_is_off() {
+	let out = run(&[
+		GOODS,
+		r#"
+		set("buyGoals", false)
+		q.money = 1000
+		q.addItem(0, 1, 20, 1)
+		q.step({
+			{ t = "buy", item = 20, count = 3, itemName = "Soothing Spices" },
+			{ t = "buy", item = 21, count = 1, itemName = "Bronze Tube" },
+			{ t = "buy", item = 23, count = 1, itemName = "Flagon of Mead" },
+		})
+		q.openMerchant()
+		local before = Polestar.QoL.Buy.MerchantList()
+		emit({ #before, before[1].id, before[1].need, before[1].cost, before[2].id, before[2].need, before[2].cost })
+		emit(#bought())
+		Polestar.QoL.Buy.BuyItem(20)
+		local mid = Polestar.QoL.Buy.MerchantList()
+		emit({ #mid, mid[1].id })
+		Polestar.QoL.Buy.BuyAll()
+		emit(#Polestar.QoL.Buy.MerchantList())
+		stub.advance(1)
+		emit(bought())
+		emit(q.money)
+		q.closeMerchant()
+		emit(#Polestar.QoL.Buy.MerchantList())
+	"#,
+	]
+	.concat());
+	assert_eq!(out[0], json!([2, 20, 2, 80, 23, 1, 80]), "lists open buy goals sold by this merchant");
+	assert_eq!(out[1], 0, "auto-buy off spends nothing on open");
+	assert_eq!(out[2], json!([1, 23]), "buying one item removes it from the remaining list");
+	assert_eq!(out[3], 0, "BuyAll clears the remaining list");
+	assert_eq!(out[4], json!(["2x2", "3x1"]), "exact merchant purchases issued");
+	assert_eq!(out[5], 1000 - 160);
+	assert_eq!(out[6], 0, "closing merchant clears list");
+}
+
 // ---------------------------------------------------------------------------
 // Class trainer
 // ---------------------------------------------------------------------------
