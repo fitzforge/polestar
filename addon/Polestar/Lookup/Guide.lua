@@ -280,6 +280,35 @@ local function soloSource(kind, rec, chance)
 	return chance == nil or chance >= REAL_CHANCE
 end
 
+-- A rare that gives an item at the best chance of its sources with a known
+-- spawn gives way to the common ones when one of them gives it COMMON_CHANCE
+-- percent of the time or more (the 5% of compiled guides' rare_leads in
+-- resolve.rs, #3578; its widespread and hostility tests are not made here):
+-- the common mobs are where it is farmed, the rare is up at one spot now and
+-- then (#5568: Old Grizzlegut before the Ironfur bears for Rhapsody's Ironfur
+-- Livers). -> whether itemSpot and itemFrom leave the rares out
+local COMMON_CHANCE = 5
+
+local function rareGivesWay(item)
+	local C = Codex()
+	local top, topRare, common = -1, false, false
+	for _, src in ipairs(item.sources or {}) do
+		local rec, kind
+		if src.type == "drop" and src.npc then
+			rec, kind = C.Npc(src.npc), "npc"
+		elseif src.type == "object" and src.object then
+			rec, kind = C.Object(src.object), "object"
+		end
+		if rec and rec.spawns and #rec.spawns > 0 then
+			local chance = src.chance or 0
+			local rare = kind == "npc" and rec.rare and true or false
+			if chance > top then top, topRare = chance, rare end
+			if not rare and chance >= COMMON_CHANCE and soloSource(kind, rec, src.chance) then common = true end
+		end
+	end
+	return topRare and common
+end
+
 -- Where to collect a quest item: the nearest spawn of its best drop or object
 -- source (of those that need no group, when there are any: soloSource); else,
 -- with `inside` (see questStep), where its best source without
@@ -298,6 +327,7 @@ local function itemSpot(itemId, from, inside, direct, need)
 	need = math.max(1, tonumber(need) or 1)
 	-- best[1]: the best placed source that needs no group; best[2]: the best of all.
 	local best, placed, placedChance, placedName = {}, nil, nil, nil
+	local noRare = rareGivesWay(item)
 	for _, src in ipairs(item.sources or {}) do
 		local rec, kind, id
 		if src.type == "drop" and src.npc then
@@ -305,6 +335,8 @@ local function itemSpot(itemId, from, inside, direct, need)
 		elseif src.type == "object" and src.object then
 			rec, kind, id = C.Object(src.object), "object", src.object
 		end
+		-- A rare the common droppers stand in for (rareGivesWay) is no source here.
+		if noRare and kind == "npc" and rec and rec.rare then rec, kind = nil, nil end
 		local chance = src.chance or 0
 		if rec and rec.spawns and #rec.spawns > 0 then
 			local yield = chance * math.min(#rec.spawns, need)
@@ -358,6 +390,7 @@ local function itemFrom(goal, itemId)
 	local item = C.Item(itemId)
 	if not item then return goal end
 	local located, solo = {}, {}
+	local noRare = rareGivesWay(item)
 	for _, src in ipairs(item.sources or {}) do
 		local kind, rec
 		if src.type == "drop" and src.npc then
@@ -365,7 +398,7 @@ local function itemFrom(goal, itemId)
 		elseif src.type == "object" and src.object then
 			kind, rec = "object", C.Object(src.object)
 		end
-		if rec and rec.name and rec.spawns and #rec.spawns > 0 then
+		if rec and rec.name and rec.spawns and #rec.spawns > 0 and not (noRare and kind == "npc" and rec.rare) then
 			local s = { kind = kind, id = src.npc or src.object, rec = rec, chance = src.chance or 0 }
 			located[#located + 1] = s
 			if soloSource(kind, rec, src.chance) then solo[#solo + 1] = s end

@@ -2853,6 +2853,76 @@ emit(out)"#);
 	assert_eq!((out["x"].as_f64(), out["y"].as_f64()), (Some(41.0), Some(41.0)), "{out}");
 }
 
+// #5568 (Mandorina, Night Elf Rogue 52, Sunken Temple's pick-up guide): Rhapsody's Kalimdor Kocktail's step said
+// "Kill Old Grizzlegut (rare) for Ironfur Liver" and led to the rare's one spot, while the Ironfur Bears around
+// Feralas drop the livers too. The Codex of 0.4.4.2 lists the liver from Old Grizzlegut at 100%, Ironfur Patriarch
+// at 42.15%, Grizzled Ironfur Bear at 31.58% and Ironfur Bear at 27.11%. A Lookup step leaves a rare that tops an
+// item's droppers for the normal mobs when one of them drops it 5% of the time or more (the 5% of compiled guides'
+// rare_leads, #3578). Here the rare stands beside the giver and the three bears farther off, at those chances.
+#[test]
+fn a_lookup_step_collects_its_item_from_normal_mobs_before_a_rare_that_drops_it_more_often_5568() {
+	let (codex, inputs) = fixture_parts();
+	let mut c = codex.clone();
+	let mut i = inputs.clone();
+	let npc = |id: i32, name: &str, faction: Value, rare: bool, x: i32, y: i32| {
+		json!({
+			"id": id, "name": name, "level": 11, "levelMax": null, "faction": faction, "rare": rare, "elite": false, "boss": false,
+			"instance": null, "roles": [], "spawns": [{ "map": 1421, "x": x, "y": y, "f": "e" }],
+		})
+	};
+	c["npcs"]["90630"] = npc(90630, "Rhapsody Shindigger", json!("H"), false, 40, 40);
+	c["npcs"]["90633"] = npc(90633, "Old Grizzlegut", Value::Null, true, 41, 41);
+	c["npcs"]["90634"] = npc(90634, "Ironfur Bear", Value::Null, false, 55, 10);
+	c["npcs"]["90635"] = npc(90635, "Grizzled Ironfur Bear", Value::Null, false, 56, 11);
+	c["npcs"]["90636"] = npc(90636, "Ironfur Patriarch", Value::Null, false, 57, 12);
+	let drop = |npc: i32, chance: f64| json!({ "type": "drop", "npc": npc, "chance": chance });
+	c["items"]["90640"] = json!({ "id": 90640, "name": "Ironfur Liver", "quality": 1, "kind": "item", "spell": null, "reqLevel": null,
+		"sources": [drop(90633, 100.0), drop(90636, 42.15), drop(90635, 31.58), drop(90634, 27.11)] });
+	let quest = |id: i32, title: &str, pre: &[i32], objectives: Value| {
+		json!({
+			"id": id, "title": title, "level": 14, "minLevel": 10, "faction": "H", "races": null, "classes": null,
+			"start": { "npc": [90630], "object": [], "item": [] }, "end": { "npc": [90630], "object": [] },
+			"objectives": objectives, "pre": pre, "zone": 1421, "rewards": [], "choices": [], "preAny": [],
+		})
+	};
+	c["quests"]["90631"] = quest(90631, "Kalimdor Kocktail", &[], json!([{ "type": "item", "id": 90640, "count": 3, "text": "Ironfur Liver" }]));
+	c["quests"]["90632"] = quest(90632, "The Dungeon Quest", &[90631], json!([{ "type": "kill", "id": 90641, "count": 1, "text": "Boss" }]));
+	i["forever"]["quests"]["90632"] = json!({ "area": 209 });
+	let script = k(r#"
+local E = Polestar.Engine
+D.PickUp("{KEY}")
+local g = E.GetGuide()
+local out = {}
+for s, step in ipairs(g.steps) do
+	for gi, goal in ipairs(step.goals) do
+		if goal.t == "collect" and goal.quest == 90631 then
+			local v = E.GetStepView(s).goals[gi]
+			out = { from = goal.from or false, also = goal.fromAlso or false, rank = goal.fromRank or false,
+				x = goal.x or false, y = goal.y or false, text = v.text }
+		end
+	end
+end
+emit(out)"#);
+	let out = run(&pack_of(&c, &i), &script, Opts { cls: "MAGE", ..Default::default() }).remove(0);
+	assert_eq!(json!([out["from"], out["also"], out["rank"]]), json!([false, false, false]), "three normal mobs under 50% name none; the rare beside the giver is left out: {out}");
+	assert_eq!((out["x"].as_f64(), out["y"].as_f64()), (Some(57.0), Some(12.0)), "at the spawn of the bear with the best chance: {out}");
+	assert_eq!(out["text"], "Collect Ironfur Liver", "{out}");
+
+	// Two normal mobs: both are named.
+	let mut two = c.clone();
+	two["items"]["90640"]["sources"] = json!([drop(90633, 100.0), drop(90634, 27.11), drop(90635, 20.0)]);
+	let out = run(&pack_of(&two, &i), &script, Opts { cls: "MAGE", ..Default::default() }).remove(0);
+	assert_eq!(json!([out["from"], out["also"], out["rank"]]), json!(["Ironfur Bear", "Grizzled Ironfur Bear", false]), "{out}");
+	assert_eq!((out["x"].as_f64(), out["y"].as_f64()), (Some(55.0), Some(10.0)), "at the Ironfur Bear's spawn: {out}");
+
+	// The normal mobs drop it under 5% of the time: the rare is still where it is had.
+	let mut scarce = c.clone();
+	scarce["items"]["90640"]["sources"] = json!([drop(90633, 100.0), drop(90636, 3.0), drop(90634, 2.0), drop(90635, 1.0)]);
+	let out = run(&pack_of(&scarce, &i), &script, Opts { cls: "MAGE", ..Default::default() }).remove(0);
+	assert_eq!(json!([out["from"], out["rank"]]), json!(["Old Grizzlegut", 4]), "{out}");
+	assert_eq!((out["x"].as_f64(), out["y"].as_f64()), (Some(41.0), Some(41.0)), "{out}");
+}
+
 // #2241 (Bennistrov, Night Elf Druid 46, Uldaman's pick-up guide): its step "Pozzik" said to accept Indurium Ore
 // (1192), which Forever hands in at one talk and never puts in the log (quests.json `direct`, a repeatable): Pozzik
 // takes the four ores and pays at once, so there is nothing to pick up. Such a page quest carries `direct` from the
