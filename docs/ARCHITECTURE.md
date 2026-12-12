@@ -13347,12 +13347,20 @@ Polestar.Alts.IsCurrent(entry), Polestar.Alts.MaxLevel(), Polestar.Alts.Enabled(
   good values. `ALTS_UPDATED` follows a write. `alts.enabled` (default on)
   off: no events registered, no writes; saved entries are still listed, and
   can be forgotten.
-- **Rested XP.** `ProjectRested` uses Classic's rules as named constants
-  (`REST_PER_8H`, `AWAY_FACTOR`, `REST_CAP`); Forever's rates are unverified,
-  so an alt's figure is an estimate.
-- **Section.** One `Button` row per character (so the gamepad can focus it),
-  sorted by `alts.sort` (the hub tabs: Last played, Most rested, Level); the
-  sidebar has an entry per character, which selects and scrolls to its row; the instance count, in the subtitle, is `Maps.GetInstanceStatus()`.
+- **Rested XP.** `ProjectRested` uses Forever's measured rules as named constants
+  (`REST_PER_8H`, `AWAY_FACTOR`, `REST_CAP`, Well Rested's ranks); an alt's
+  figure is an estimate. `RestInfo` gives the page rested XP against the
+  character's own cap, the gain per 8 hours and the time to full.
+- **Section.** The hub tabs are views (`alts.view`: Cards, List, Leveling);
+  the sort menu at the tab row's right and List's Lvl, Rested and Last played
+  headers set `alts.sort` (Last played, Most rested, Level). Cards and List
+  are `Button` rows (so the gamepad can focus them) under a summary strip
+  (characters, fully rested, full within two days, account gold); rested
+  reads as % of a level against the cap, with a gauge on Cards and a tooltip
+  on both. The sidebar has an entry per character, which selects it and
+  scrolls to its card or line, or on Leveling ticks it, pages the chart to
+  its levels and fades the others (`LV.Focus`); the instance count, in the
+  subtitle, is `Maps.GetInstanceStatus()`.
   Forget uses `W.Confirm`. `SHOW_ALTS` opens it (`/pole alts`).
 
 ## Toolchain (Node ≥ 24, zero npm dependencies)

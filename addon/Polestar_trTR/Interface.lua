@@ -539,6 +539,7 @@ L["1 earlier level saved: /polestar xp all"] = "1 önceki seviye kayıtlı: /pol
 L["%d earlier levels saved: /polestar xp all"] = "%d önceki seviye kayıtlı: /polestar xp all"
 L["No finished level saved yet: each level is saved when you reach the next."] = "Henüz tamamlanmış seviye kaydı yok: her seviye, bir sonrakine ulaştığında kaydedilir."
 L["%d levels: %s, %s, %s"] = "%d seviye: %s, %s, %s"
+-- L["Level %d in %s, %s, %s."] = ""
 
 -- Rares/Toast.lua
 L["Dismiss"] = "Kapat"
@@ -981,6 +982,11 @@ L["Passed"] = "Geçildi"
 L["Passed: 1 of its quests not done"] = "Geçildi: görevlerinden 1'i yapılmadı"
 L["Passed: %d of its quests not done"] = "Geçildi: görevlerinden %d tanesi yapılmadı"
 L["Then: %s"] = "Sonra: %s"
+-- L["All in hand"] = ""
+-- L["%d to gather"] = ""
+-- L["about %s"] = ""
+-- L["about %s (%d of %d priced)"] = ""
+-- L["Materials"] = ""
 
 -- UI/Report.lua
 L["skipped"] = "atlandı"
@@ -1815,6 +1821,8 @@ L["Waits 200 ms before each automatic quest accept, turn-in and reward pick, so 
 -- L["Switch to Full Mode"] = ""
 -- L["switch between Lite Mode and Full Mode"] = ""
 -- L["Full or Lite mode, and the language Polestar shows."] = ""
+-- L["Show the way with the game's marker"] = ""
+-- L["Sets the game's own waypoint where the arrow leads, the flight master or the dock first on a journey, and shows the game's marker for it in the world, with its distance, in the arrow's place. Where the game can't put a waypoint, or tracks something else, the arrow is back. A map pin you set is never replaced."] = ""
 
 -- UI/Dungeons.lua
 L["Ready to turn in"] = "Teslime hazır"
@@ -2213,6 +2221,8 @@ L["While the route's next leg is your Hearthstone, a teleport or an item, a butt
 L["Lists the quests in your log the route doesn't need: those it never hands in, and grey ones that no longer give XP. Each has an Abandon button that asks first. The guide window's menu has it too while there are any."] = "Günlüğündeki, rotanın ihtiyaç duymadığı görevleri listeler: hiç teslim etmediklerini ve artık XP vermeyen gri görevleri. Her birinin önce onay soran bir İptal Et düğmesi vardır. Böyle görevler varken rehber penceresinin menüsünde de bulunur."
 L["One-Hand"] = "Tek el"
 L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = "Teslim edebileceğin tamamlanmış görevlerden gelecek XP'yi oyunun XP çubuğunda ve ipucunda gösterir. Hangi görevlerin sayılacağını seçmek için çubuğa sağ tıkla."
+-- L["Disenchanting on item tooltips"] = ""
+-- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
 
 -- Rares/View.lua, Rares/Options.lua
 L["Seen"] = "Görülenler"
@@ -3716,9 +3726,6 @@ L["Last played"] = "Son oynanan"
 L["Most rested"] = "En dinlenmiş"
 L["None yet"] = "Henüz yok"
 L["Gold"] = "Altın"
-L["Fully rested (%s levels)"] = "Tamamen dinlenmiş (%s seviye)"
-L["+%d%% · not at an inn, slower"] = "+%%%d · handa değil, daha yavaş"
-L["+%s rested"] = "+%s dinlenmiş"
 L["Playing"] = "Oynuyor"
 L["Level %d %s %s"] = "%d. seviye %s %s"
 L["Playing now"] = "Şu an oynuyor"
