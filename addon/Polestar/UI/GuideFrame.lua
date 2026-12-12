@@ -3852,6 +3852,9 @@ GF.Part(function(GF)
 				model.offRoute = P and P.OffRoute and P.OffRoute() or false
 			end
 			local off = model.offRoute
+			if GF.offRouteClosed and (not off or #off < GF.offRouteClosed) then
+				GF.offRouteClosed = (off and #off >= GF.OFF_ROUTE_NUDGE) and #off or nil
+			end
 			if off and #off >= GF.OFF_ROUTE_NUDGE and #off > (GF.offRouteClosed or 0) then
 				local l = addLine("offRoute", "cross", "textMuted", string.format(L["%d quests aren't part of your route"], #off), nil, L["Clean up quest log (%d)"]:format(#off), false)
 				l.psRoom = off
@@ -5031,10 +5034,18 @@ GF.Part(function(GF)
 		ns.On("PARTY_PROGRESS", whenReady(GF.Update))
 		-- The finished quests to hand in elsewhere changed off the step (RoutePlan, #3568): the row follows.
 		ns.On("CARRIED_CHANGED", whenReady(GF.Update))
-		-- A finished guide's card counts the quests in the log (GF.EndQuestLines):
-		-- one taken, handed in or abandoned paints it afresh. Only on that card.
+		-- A finished guide's card counts the quests in the log (GF.EndQuestLines),
+		-- and a step's off-route line counts them via RoutePlan.OffRoute: one
+		-- taken, handed in or abandoned clears the cached list and paints it
+		-- afresh.
 		ns.On("QUEST_LOG_REFRESH", function()
-			if state == "complete" and F and F:IsShown() and ns.IsLoggedIn() then GF.Render() end
+			model.offRoute = nil
+			if not (F and F:IsShown() and ns.IsLoggedIn()) then return end
+			if state == "complete" then
+				GF.Render()
+			elseif state == "steps" and GF.live and GF.On("leftOut") and GF.On("questLogNotices") then
+				GF.UpdateSoon()
+			end
 		end)
 		-- Into or out of the zone of the guide the complete page offers next: its heading follows ("You're in
 		-- Mount Hyjal", #4836). Only on that page, and only when the answer changed.
