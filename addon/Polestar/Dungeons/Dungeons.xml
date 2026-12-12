@@ -9,4 +9,5 @@
 	<Script file="ArtFiles.lua"/>
 	<Script file="Art.lua"/>
 	<Script file="Run.lua"/>
+	<Script file="WeeklyRoutes.lua"/>
 </Ui>

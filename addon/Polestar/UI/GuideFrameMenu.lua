@@ -152,7 +152,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not lite and UI.ShowGoTo then
 			add({ text = L["Go to\226\128\166"], icon = "search", onClick = function() UI.ShowGoTo() end })
 		end
-		if hasGuide and UI.StepList and not inHeader("AllSteps") then
+		if kind == "weekly" then
+			add({ text = L["End Game"], icon = "icon-achieve", onClick = function() UI.EndGame.Show(ns.Weekly.Focus()) end })
+		elseif hasGuide and UI.StepList and not inHeader("AllSteps") then
 			add({ text = L["All steps"], icon = "layers", checked = UI.StepList.On() or nil, onClick = function() UI.StepList.Toggle() end })
 		end
 		group()
@@ -162,7 +164,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		end
 		group()
 		-- No step on screen (a finished guide): nothing to skip, as with the navigator's Skip.
-		if not inHeader("Skip") then
+		if kind == "weekly" and not inHeader("Skip") then
+			add({ text = L["Skip this week"], icon = "skip", disabled = not ns.Weekly.CanSkip(), onClick = function() GF.SkipStep() end })
+		elseif not inHeader("Skip") then
 			add({ text = L["Skip this step"], icon = "skip", disabled = not (hasGuide and E.GetStepIndex and E.GetStepIndex()), onClick = function() GF.SkipStep() end })
 		end
 		group()
@@ -222,12 +226,12 @@ ns.UI.GuideFrame.Part(function(GF)
 		if type(PolestarRecorder_Command) == "function" then
 			add({ text = L["Recorder window"], icon = "record", onClick = function() PolestarRecorder_Command("ui") end })
 		end
-		-- Each group's rows A to Z; the resets after them keep their order (the milder first).
+		-- Sort each group A to Z. Append the resets below, milder first.
 		sortGroups(items, 1, #items)
 		group()
 		-- Two resets (#4111): from the last quest progress on (Reset guide
 		-- progress, as it always was), and everything.
-		for _, reset in ipairs({
+		for _, reset in ipairs(kind == "weekly" and {} or {
 			{ text = L["Reset guide progress"], tip = L["Clears your manual check-offs and skipped steps in this guide from your last quest progress on. The guide stays where your quests put you."] },
 			{ text = L["Reset everything"], everything = true, tip = L["Clears every check-off, skipped step and saved step in this guide, also those before your last quest progress. The guide starts at the first quest you can take."] },
 		}) do

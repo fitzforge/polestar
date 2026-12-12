@@ -37,4 +37,6 @@
 	<Script file="Update.lua"/>
 	<Script file="Perf.lua"/>
 	<Script file="KindDungeon.lua"/>
+	<Script file="Weekly.lua"/>
+	<Script file="WeeklyGuide.lua"/>
 </Ui>

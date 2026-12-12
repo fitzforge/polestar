@@ -91,7 +91,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		if self.psExperimental then lines[#lines + 1] = { L["Experimental"], Theme.Color("experimental") } end
 		local t = (tabsOf(Engine(), true) or {})[self.psIndex]
 		local total = t and (t.total or t.stepCount)
-		if t and t.done and total and total > 0 then lines[#lines + 1] = string.format(L["%d of %d steps done"], t.done, total) end
+		if t and ns.Weekly and t.guideId == ns.Weekly.GUIDE_ID then
+			lines[#lines + 1] = ns.Weekly.ResetText()
+		elseif t and t.done and total and total > 0 then lines[#lines + 1] = string.format(L["%d of %d steps done"], t.done, total) end
 		lines[#lines + 1] = { L["Right-click for tab options"], Theme.Accent() }
 		if (anchor or "ANCHOR_TOP") == "ANCHOR_TOP" then
 			tipAbove(self, self.psTitle or "", lines)
