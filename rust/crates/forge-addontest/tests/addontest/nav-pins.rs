@@ -15,16 +15,21 @@ local function at(wx, wy, extra)
 	return p
 end
 local function frames(layer) return #Pins.GetMinimapFrames(layer) end
+-- On the minimap: a frame on it or on its face (Pins.MinimapFace), which holds the pins, the trail and the areas.
+local function onMinimap(f)
+	local p = f.parent
+	return p ~= nil and (p == Minimap or p == Pins.FACE.frame)
+end
 -- Count SetPoint calls on minimap pin frames.
 local setPoints = 0
 local origSetPoint = stub.Methods.SetPoint
 stub.Methods.SetPoint = function(self, ...)
-	if self.parent == Minimap then setPoints = setPoints + 1 end
+	if onMinimap(self) then setPoints = setPoints + 1 end
 	return origSetPoint(self, ...)
 end
 local function minimapFrameCount()
 	local n = 0
-	for _, f in ipairs(stub.frames) do if f.parent == Minimap then n = n + 1 end end
+	for _, f in ipairs(stub.frames) do if onMinimap(f) then n = n + 1 end end
 	return n
 end
 "#;
@@ -152,7 +157,7 @@ fn a_500_pin_layer_costs_nothing_per_frame_while_the_player_stands_still() {
 		setPoints = 0
 		local updates = 0
 		for _, f in ipairs(stub.frames) do
-			if f.parent == Minimap and f.scripts.OnUpdate then updates = updates + 1 end
+			if onMinimap(f) and f.scripts.OnUpdate then updates = updates + 1 end
 		end
 		stub.advance(3)                                  -- stand still for 3 s
 		r.stillSetPoints = setPoints

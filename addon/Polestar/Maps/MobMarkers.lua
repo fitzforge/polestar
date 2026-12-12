@@ -969,12 +969,13 @@ local function drawMinimap()
 				for _, m in ipairs(cg[cellKey(cx, cy)] or NONE) do
 					local dn, dw = m[1] - px, m[2] - py
 					if dn > -radius and dn < radius and dw > -radius and dw < radius and not off(m[7], m[10]) then
-						local x, y, past = Pins.Project(dn, dw, facing, radius, half, facing ~= nil, square, lim)
+						local x, y, past = Pins.Project(dn, dw, facing, radius, half, facing ~= nil, square,
+							lim - Pins.FACE.cropX, lim - Pins.FACE.cropY)
 						if not past then
 							n = n + 1
 							local f = mmDots[n]
 							if not f then
-								f = newDot(Minimap)
+								f = newDot(Pins.MinimapFace())
 								f:SetFrameLevel(Minimap:GetFrameLevel() + 5)
 								mmDots[n] = f
 							end
