@@ -1052,7 +1052,9 @@ add({ page = L["General"], key = "language", icon = "icon-talk", order = 63, gro
 -- Install and the update notices: Setup > Profiles' Install & updates card, where a first install and
 -- troubleshooting look (UI/Profiles.lua draws the card; the page's own registration there).
 add({ page = L["Profiles"], key = "profiles", icon = "layers", order = 64, group = "setup", tab = L["Profiles"],
-	section = L["Install & updates"], controls = { INSTALL, UPDATE } }, true)
+	section = L["Install & updates"], controls = { INSTALL, { kind = "toggle", key = "ui.installForAlts", label = L["Show Install on new characters"],
+		help = L["Show the shorter Install on each new character after the account has been set up. You can always open Install yourself."],
+		search = "install, setup, wizard, alt, character, welcome, onboarding" }, UPDATE } }, true)
 
 -- Page keys from before the pages were regrouped (and older section names)
 -- reach the page, and the tab, that holds those settings now. A page's own
