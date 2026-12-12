@@ -2,7 +2,7 @@
 guide forever/alliance/30-40/02-desolace
 title Desolace
 faction Alliance
-levels 34-35
+levels 35-36
 zone Desolace
 next forever/alliance/30-40/04b-stranglethorn-vale
 
@@ -32,8 +32,96 @@ next forever/alliance/30-40/04b-stranglethorn-vale
 # the jungle back to Booty Bay at the end of 30-40/04b (about 8 minutes on foot) goes by Hearthstone; players who bound
 # here walked it, with the stone ready. This guide's own walks back to Nijel's Point take 3 minutes or less, too short for
 # the Hearthstone to pay. 30-40/06b binds Nijel's Point for the south loop.
+# Since 2026-12-11: Strange Alliance (1382, north-west edge of Magram Village -> Uthek the Wise in Gelkis Village) and
+# Raid on the Kolkar (1384, Crude Charms gathered on the Kolkar Village step and handed in on 30-40/06b-desolace) run
+# here for extra mid-30s XP.
+
+# ---------------------------------------------------------------- Eastern Ashenvale (on the way from Ratchet)
+
+step Forest Song
+  when turnedin 1011
+  zone Ashenvale
+  tip Head north from the Barrens border to Forest Song, in eastern Ashenvale: Kayneth Stillwind stands at the western edge of the camp and Maseara Autumnmoon beside him.
+  accept 1012                         -- Kayneth Stillwind: Insane Druids, at Dor'Danil Barrow Den just south
+
+step Maseara Autumnmoon
+  when turnedin 98417
+  zone Ashenvale
+  accept 98418                        -- Maseara Autumnmoon: Shared Fury, at Xavian just west
+
+step Xavian: Branch of Cenarius & Shared Fury
+  when turnedin 1021
+  zone Ashenvale
+  tip West into the satyr camp of Xavian: Anilia stands at its centre. Geltharis (32) holds the Branch of Cenarius in the north of the camp, right among the Xavian satyrs (28-30).
+  accept 1031                         -- Anilia: The Branch of Cenarius
+  collect 5461 quest 1031 @78.0,42.4 map 1440 -- Branch of Cenarius, from Geltharis
+
+step Xavian satyrs
+  when onquest 98418
+  zone Ashenvale
+  kill 3754 quest 98418.1             -- Xavian Betrayer
+  kill 3755 quest 98418.2             -- Xavian Felsworn
+  kill 3757 quest 98418.3             -- Xavian Hellcaller
+  kill 3752 quest 98418.4             -- Xavian Rogue
+
+step Dor'Danil Barrow Den
+  when onquest 1012
+  zone Ashenvale
+  tip South from Xavian to Dor'Danil Barrow Den: the three corrupted druids (32) hold the caverns inside.
+  kill 3940 quest 1012.1 @77.2,74.0 map 1440 -- Taneel Darkwood
+  kill 3941 quest 1012.2 @78.0,72.7 map 1440 -- Uthil Mooncall
+  kill 3942 quest 1012.3 @75.1,74.2 map 1440 -- Mavoris Cloudsbreak
+
+step Forest Song: turn-ins
+  when complete 1012
+  zone Ashenvale
+  turnin 1012                         -- Kayneth Stillwind
+
+step Maseara Autumnmoon: turn-in
+  when complete 98418
+  zone Ashenvale
+  turnin 98418                        -- Maseara Autumnmoon
+
+step Illiyana
+  when complete 1031
+  zone Ashenvale
+  tip Follow the road west past Astranaar to Illiyana's camp west of Silverwind Refuge to hand in the Branch of Cenarius and take Satyr Slaying!.
+  turnin 1031                         -- Illiyana
+  accept 1032                         -- Satyr Slaying!: Felmusk satyrs at Night Run along the road east
+
+step Night Run: Satyr Slaying!
+  when onquest 1032
+  zone Ashenvale
+  tip Head back east to Night Run south of the road for sixteen Satyr Horns from the Felmusk satyrs (25-27), then return to Illiyana.
+  collect 5481 quest 1032 @66.5,55.0 map 1440 -- Satyr Horns
+  turnin 1032                         -- Illiyana
+
+step Delgren the Purifier: The Tower of Althalaxx
+  when onquest 981
+  zone Ashenvale
+  tip Quick stop north-west at Maestra's Post to hand The Tower of Althalaxx back to Delgren the Purifier.
+  turnin 981                          -- Delgren the Purifier
 
 # ---------------------------------------------------------------- Getting there
+
+step Heartswood
+  only Warlock
+  zone Ashenvale
+  tip The Heartswood is a glowing tree north of the road to Maestra's Post, in the hills north-west of Astranaar. For What Is Love?, the Wooden Figurine lies in a house among the trees north of Maestra's Post (26.6,22.0): the Unlit Torch on the table outside lights at a campfire, and on the archaeologist's cart it draws the figure in the house away from the figurine upstairs. The road west leads on to Stonetalon.
+  collect 6912 quest 1738.1               -- Heartswood
+  use 190307 quest 65602.1 optional
+  use 190308 quest 65602.1 optional
+  collect 190309 quest 65602.1 optional   -- Wooden Figurine, north of Maestra's Post
+
+step Reclaiming the Charred Vale
+  when onquest 1057
+  zone Stonetalon Mountains
+  tip Follow the road west past Sun Rock Retreat (Horde) into the Charred Vale: clear six each of the Bloodfury Harpies, Ambushers, Slayers and Roguefeathers (23-26), then head north to Stonetalon Peak to hand in before heading south into Desolace.
+  kill 4022 quest 1057.1 @31.8,64.0 map 1442 -- Bloodfury Harpy
+  kill 4025 quest 1057.2 @31.8,64.0 map 1442 -- Bloodfury Ambusher
+  kill 4024 quest 1057.3 @32.0,69.5 map 1442 -- Bloodfury Slayer
+  kill 4023 quest 1057.4 @32.0,69.5 map 1442 -- Bloodfury Roguefeather
+  turnin 1057                         -- Keeper Albagorm, Stonetalon Peak
 
 step Nijel's Point
   zone Desolace
@@ -70,6 +158,7 @@ step Nijel's Point
   accept 97284                        -- Vahlarriel Demonslayer: the Burning Blade in Thunder Axe Fortress, where her search leads
   accept 1387                         -- Corporal Melkins: the Kolkar are at the end of this guide
   accept 93224                        -- Captain Pentigast, beside Corporal Melkins
+  accept 1382                         -- Captain Pentigast: Strange Alliance, kill Magram centaurs to reach Friendly with Gelkis
 
 # ---------------------------------------------------------------- Thunder Axe Fortress
 
@@ -130,6 +219,13 @@ step Smeed Scrabblescrew
   tip Smeed's camp is on the road south of Kolkar Village, by the Kodo Graveyard.
   accept 5561
 
+step Cork Gizelton: Bodyguard for Hire
+  zone Desolace
+  tip Cork Gizelton's caravan leaves from north of Kolkar Village (along the main road around 60,38 to 66,37) and heads south past Kolkar Village to Smeed's camp. Join the escort if the caravan is waiting at its camp, then hand it in to Smeed.
+  accept 5821 @66.5,37.3 map 1443     -- Cork Gizelton
+  complete 5821 @67.2,56.6 map 1443   -- Escort Gizelton Caravan past Kolkar Centaur Village
+  turnin 5821                         -- Smeed Scrabblescrew
+
 step Kodo Bones
   tip West into the Kodo Graveyard first: Bibbly's Kodo Bones lie among the skeletons on its western side. Just north of them an Extinguished Campfire starts Highway Robbery, also for Bibbly.
   collect 13703 quest 5501 @47.5,58.5 map 1443 -- Kodo Bone, among the skeletons
@@ -148,15 +244,27 @@ step Kodo Graveyard: hides and venom
 step Smeed Scrabblescrew
   turnin 5561
 
+step Magram Village north-west edge
+  zone Desolace
+  tip South-east from Smeed's camp to the north-western edge of Magram Village: kill Magram Scouts, Outrunners and Wranglers (32-34) until you reach Friendly with the Gelkis centaurs. Careful: Magram Guardians (39-41) and Necromancers (42-43) hold the deeper village to the south-east: stay on the north-west edge.
+  complete 1382 @66.5,69.1 map 1443 era -- Strange Alliance: Friendly with Gelkis
+
+step Gelkis Village
+  zone Desolace
+  tip West across southern Desolace to Gelkis Village: Uthek the Wise stands at its centre. Take Raid on the Kolkar for the Kolkar Village stop next; Uthek takes it back on the south loop (30-40/06b).
+  turnin 1382                         -- Uthek the Wise
+  accept 1384                         -- Uthek the Wise: Crude Charms from the Kolkar next, turnin on 30-40/06b
+
 # ---------------------------------------------------------------- The Kolkar
 
 step Kolkar Village
-  tip North-east from Smeed's camp to Kolkar Village, on the way back to Nijel's Point: every Kolkar drops Centaur Ears for Corporal Melkins and Carved Centaur Totems for Captain Pentigast. The Magram south-east of Smeed's camp drop them too, but their village holds Necromancers (42-43) and Guardians (39-41): stay with the Kolkar (30-35).
+  tip North-east to Kolkar Village on the way back to Nijel's Point: every Kolkar drops Centaur Ears for Corporal Melkins, Carved Centaur Totems for Captain Pentigast and Crude Charms for Uthek the Wise. The Magram south-east of Smeed's camp drop ears and totems too, but their village holds Necromancers (42-43) and Guardians (39-41): stay with the Kolkar (30-35).
   loop
   goto 71.5,45.5 map 1443 era r 110
   goto 71.7,41.6 map 1443 era r 120
   collect 6067 quest 1387 -- Centaur Ear
   collect 254432 quest 93224.1 -- Carved Centaur Totem
+  collect 6079 quest 1384 -- Crude Charm
 
 step Kormek's Hut
   tip North-west from Kolkar Village back along the road to Nijel's Point: Bibbly waits at Kormek's Hut. He sends you after the robber to Booty Bay, where the next guide ends: keep it.

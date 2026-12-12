@@ -2,10 +2,10 @@
 guide forever/alliance/30-40/05-arathi-highlands
 title Swamp of Sorrows, Hillsbrad Foothills, Alterac Mountains & Arathi Highlands
 faction Alliance
-levels 36-38
+levels 37-39
 zone Arathi Highlands
-next forever/alliance/30-40/06-badlands
-pitch Swamp of Sorrows first, then north to Southshore, Alterac and Arathi. For characters of 36 to 38. Faldir's Cove, where the naga and the professor's water elementals are 38-40, is a group stop: skip it if you are alone.
+next forever/alliance/30-40/06b-desolace
+pitch Swamp of Sorrows first, then north to Southshore, Alterac and Arathi. For characters of 37 to 39.
 
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
@@ -25,9 +25,19 @@ pitch Swamp of Sorrows first, then north to Southshore, Alterac and Arathi. For 
 # Since the 0.3.7 audit: Refuge Pointe's hand-ins come on the walk from Go'Shek Farm to the Stone of West Binding, and the
 # Swamp of Sorrows ends Harborage, then Watcher Biggs, on the road out.
 # Left out: A Meal Served Cold (212): its 30-minute limit can't last from Stormwind to the Cold Eye Basilisks in Stranglethorn and back.
-
-# The Caravan Road (2026-11-20 round): the Scythe of Elune's mound (1043) is on the Swamp of Sorrows leg on the way
-# north, and Jonathan Carevin takes it in Darkshire before the flight to Stormwind.
+#
+# City of Dalaran (`when dungeon "City of Dalaran"`, dungeons in the route): for a character who runs it, the Image
+# of Archmage Modera's Starving Arcane and Heart of Disruption (92457, 92458, after An Alarming Request, 92432) are
+# taken where 92432 is handed in, at about 37, and the run follows at once through the sewer grate in Dalaran's
+# western wall, 30 yards from her camp (8.8,59.5, where players' recordings go in; Heart of Disruption brings the
+# Sewer Key); Modera takes both back in the same camp (`when complete`). Left out: A Green Sample and Power
+# Overwhelming (92456, 92489: Shylamiir and High Sorcerer Andromath in Stormwind, whose next visit comes after
+# Dalaran), Friend of the Kirin Tor (92459: 270 XP for a walk to Archmage Celindra) and Unstable Magic (96603,
+# level 60).
+# Since 2026-12-11: Encroaching Wildlife's Swamp Jaguars (1396.3) pin near Watcher Biggs away from Molt Thorn (42), and
+# Noble Deaths (512) pins to Strahnbrad's western Syndicate Sentries away from Narillasanz (44); Blessed Arm (322) turns
+# in to Grimand Elmore beside the Dwarven District tram; A King's Tribute (689 -> 700, Alterac Granite on the road north
+# out of Southshore) turns in on the Ironforge stop.
 
 # ---------------------------------------------------------------- Swamp of Sorrows
 
@@ -36,15 +46,9 @@ step Fly to Darkshire
   zone Duskwood
   sethome "Darkshire" npc 6790            -- Innkeeper Trelayne, Scarlet Raven Tavern: the way back from the Swamp of Sorrows
 
-step The Scythe of Elune
-  when onquest 1043
-  zone Duskwood
-  tip South from Darkshire to the Tranquil Gardens Cemetery, on the way to Deadwind Pass: the mound of dirt by the Nightbane worgen (29-31) holds the evidence Jonathan Carevin wants.
-  complete 1043 @73.5,79.1            -- the Mound of Dirt
-
 step Swamp of Sorrows
   zone Swamp of Sorrows
-  goto 26.7,59.8 "Swamp of Sorrows"
+  goto 26.7,59.8 "Watcher Biggs"
 
 step Watcher Biggs
   zone Swamp of Sorrows
@@ -57,7 +61,7 @@ step The western swamp
   tip Young crocolisks, Sorrow Spinners and Swamp Jaguars all roam the swamp around the road.
   kill 1084 quest 1396.1              -- Young Sawtooth Crocolisk
   kill 858 quest 1396.2               -- Sorrow Spinner
-  kill 767 quest 1396.3               -- Swamp Jaguar
+  kill 767 quest 1396.3 @26.3,60.7 map 1435 era -- Swamp Jaguar, around Watcher Biggs away from Molt Thorn (42)
 
 step Watcher Biggs
   turnin 1396
@@ -110,13 +114,7 @@ step Watcher Biggs
 step Duskwood
   zone Duskwood
   tip Back west through Deadwind Pass to Darkshire.
-  goto 77.6,44.4 "Duskwood"
-
-step Jonathan Carevin
-  when complete 1043
-  zone Duskwood
-  turnin 1043                         -- Jonathan Carevin, in Darkshire
-  note His next errand goes to Darnassus, off this route: leave it.
+  goto 77.6,44.4 "Darkshire"
 
 # ---------------------------------------------------------------- Stormwind
 
@@ -161,6 +159,12 @@ step Stormwind
 
 # ---------------------------------------------------------------- Southshore
 
+step Grimand Elmore
+  when onquest 322
+  zone Stormwind City
+  tip Grimand Elmore works at the forge in the Dwarven District, right beside the Deeprun Tram.
+  turnin 322                          -- Grimand Elmore: Blessed Arm
+
 step Tram to Ironforge
   zone Stormwind City
   goto 64.5,7.5 "Tram to Ironforge"
@@ -195,25 +199,139 @@ step Alterac Mountains
 
 step Syndicate camp
   zone Alterac Mountains
-  tip North out of Southshore to the Syndicate camp on the Alterac border, west of Tarren Mill (Horde): its Footpads and Thieves are the Syndicate Maleb wants, and the documents lie in the camp. Then back to the road and east to Arathi.
+  tip North out of Southshore to the Syndicate camp on the Alterac border, west of Tarren Mill (Horde): its Footpads and Thieves are the Syndicate Maleb wants, and the documents lie in the camp. Then head back down to Southshore to hand them in and pick up the Strahnbrad signet rings before sweeping Alterac Mountains.
   tip Careful: a few Syndicate Wizards (34-35) stand among the tents and cast from range: pull them one at a time.
   kill 2240 quest 505.1               -- Syndicate Footpad
   kill 2241 quest 505.2               -- Syndicate Thief
   accept 510 object 1738              -- Syndicate Documents
   accept 511 object 1738
 
+step Southshore: Syndicate hand-in
+  zone Hillsbrad Foothills
+  tip Back south to Southshore: Magistrate Henry Maleb and Loremaster Dibbs in the town hall take the Syndicate camp's quests and send you north into Alterac Mountains.
+  turnin 505                          -- Magistrate Henry Maleb, inside
+  turnin 510
+  accept 512                          -- Magistrate Henry Maleb: the signet rings are in Strahnbrad
+  turnin 511                          -- Loremaster Dibbs
+  accept 514                          -- For Prospector Stormpike in Ironforge, at the end of this guide
+
+step Alterac Mountains
+  zone Alterac Mountains
+  goto 45.0,77.2 "Gavin's Naze"
+
+step Alterac Granite
+  when onquest 689
+  zone Hillsbrad Foothills
+  tip Just south-west of Gavin's Naze, on the way up from Southshore: gather five slabs of Alterac Granite for Grand Mason Marblesten in Ironforge.
+  collect 4521 quest 689 @43.1,26.4 map 1424 era -- Alterac Granite
+
+# ---------------------------------------------------------------- Alterac Mountains
+
+step Gavin's Naze
+  zone Alterac Mountains
+  tip Follow the road north out of Southshore into the mountains. Mountain lions roam the slopes; the Syndicate in Strahnbrad wear the signet rings.
+  kill 2407 quest 564.2 @44.2,76.7 map 1416 -- Hulking Mountain Lion
+  kill 2406 quest 564.1 @32.1,82.8 map 1416 -- Mountain Lion
+
+step Ruins of Alterac: kill these as you meet them
+  zone Alterac Mountains
+  tip The tomes lie in the ruined keep west of Strahnbrad; Argus Shadow Mages hold the ruins.
+  tip Careful: Crushridge Warmongers call nearby allies within 15 yd once they fall below half health.
+  tip The Crushridge Maulers, Mages, Enforcers and Warmongers (36-39) are elite; the Crushridge Ogres and Brutes (34-35) are not and carry the tomes too: pull one at a time, or group up.
+  collect 3658 quest 540.1            -- Recovered Tome: Crushridge ogres
+  collect 3659 quest 540.2            -- Worn Leather Book: the Weathered Bookcase, beside Muckrake (40, elite): get it with a group, or abandon Preserving Knowledge; inside
+
+step Ruins of Alterac: kill these as you meet them
+  when group 543
+  tip These are elite mobs: grouping up is encouraged, look for people to do it with. Grel'borg the Miser is a level 40 elite: most classes solo it at level 42, but you may need help. Skip it if you are alone: the route has you grind the XP back.
+  tip Grel'borg walks from the arrow north-east through the ruins to about 40,47 and back: if he isn't at the arrow, follow his path.
+  collect 3684 quest 543.1 @35.6,54.4 map 1416
+
+step Strahnbrad: kill these as you meet them
+  zone Alterac Mountains
+  tip Careful: Syndicate Spies and Assassins can be stealthed. Assassins also poison you.
+  tip Careful: Baron Vardus (40) turns up in one spot at a time: the cellar of Strahnbrad's inn, or one of the Syndicate tent camps north of the village. Leave him be.
+  collect 3505 quest 512 @57.3,31.0 map 1416 era -- Alterac Signet Ring, from Syndicate Sentries in Strahnbrad away from Narillasanz (44)
+
+step Crushridge ogres
+  tip The Crushridge ogres hold the hills north of Strahnbrad. Careful: Nagaz (40) stands far to the north-west by a worn wooden chest, with Syndicate guards: stay with the ogres.
+  tip The Crushridge Maulers, Mages, Enforcers and Warmongers (36-39) are elite; the Crushridge Ogres and Brutes (34-35) are not and drop the knucklebones too: pull one at a time, or group up.
+  collect 2843 quest 500              -- Dirty Knucklebones
+
+step Silverpine Forest
+  zone Silverpine Forest
+  goto 68.6,45.2 "Dalaran"
+
+step Dalaran
+  tip South-west to the Kirin Tor camp on the lake shore west of Dalaran, just over the border into Silverpine Forest: the Image of Archmage Modera stands there. Archmage Ansirem stands south-east of it, by the dome.
+  zone Silverpine Forest
+  zone Alterac Mountains
+  turnin 92432 "An Alarming Request"  -- Image of Archmage Modera
+  turnin 602                          -- Archmage Ansirem Runeweaver
+  accept 603                          -- For Catelyn the Blade in Booty Bay: keep it
+
+step Image of Archmage Modera
+  when dungeon "City of Dalaran"
+  zone Silverpine Forest
+  tip For your City of Dalaran run, next: the Image of Archmage Modera wants the arcane remnants in the city thinned out and a mote from the heart of the disruption. Heart of Disruption brings the Dalaran Sewer Key, which opens the grate.
+  accept 92457                        -- Image of Archmage Modera
+  accept 92458
+
+step City of Dalaran
+  when dungeon "City of Dalaran"
+  when onquest 92457,92458
+  zone Alterac Mountains
+  tip The City of Dalaran is a dungeon for a group of five at about level 28 to 33: at your level it goes quickly. Its way in is the sewer grate in the city's western wall, by the lake, 30 yards from Modera's camp.
+  tip Inside: the Seeking Remnants, Saturated Remnants and Mana Echoes are Modera's Starving Arcane; the Arcane Mote for Heart of Disruption drops inside too.
+  enter "City of Dalaran" @8.8,59.5 live
+  complete 92457 @8.8,59.5 live       -- Starving Arcane: the remnants and echoes, inside
+  complete 92458 @8.8,59.5 live       -- Heart of Disruption: the Arcane Mote, inside
+
+step Image of Archmage Modera
+  when dungeon "City of Dalaran"
+  when complete 92457
+  zone Silverpine Forest
+  tip Back out of the grate to Modera's camp on the lake shore.
+  turnin 92457                        -- Image of Archmage Modera
+
+step Image of Archmage Modera
+  when dungeon "City of Dalaran"
+  when complete 92458
+  zone Silverpine Forest
+  turnin 92458                        -- Image of Archmage Modera
+
+step Hillsbrad Foothills
+  zone Hillsbrad Foothills
+  goto 48.1,59.1 "Southshore"
+
+step Southshore: Alterac hand-in
+  zone Hillsbrad Foothills
+  turnin 512                          -- Magistrate Henry Maleb, inside
+  turnin 500                          -- Marshal Redpath
+  turnin 540 optional                 -- Loremaster Dibbs
+  accept 542 optional                 -- For Milton Sheaf in Stormwind: keep it
+  turnin 564                          -- Darren Malvew
+
+step Bartolo Ginsetti
+  when complete 565
+  tip Bartolo stands between the flight master and the inn; Micha Yance beside him sells Fine Thread if you have none.
+  buy 2321 x1 npc 2381 optional       -- Fine Thread, from Micha Yance
+  turnin 565
+
 step Arathi Highlands
   zone Arathi Highlands
-  goto 45.8,47.6 "Arathi Highlands"
+  tip Follow the road east from Southshore over Thoradin's Wall into the Arathi Highlands to Refuge Pointe.
+  goto 45.8,47.6 "Refuge Pointe"
 
 # ---------------------------------------------------------------- Refuge Pointe
 
 step Refuge Pointe
   zone Arathi Highlands
-  tip From the Syndicate camp, follow the road east over Thoradin's Wall to Refuge Pointe.
+  tip From Thoradin's Wall, follow the road east to Refuge Pointe.
   getfp "Refuge Pointe"
   turnin 634                          -- Captain Nials: Rhag Garmason's plea, from the Wetlands
   accept 681
+  accept 95315                        -- Captain Nials: The Riverglades Report, for Demar Brant in Riverglades (keep it)
   turnin 690                          -- Skuerto
   accept 691                          -- Apprentice Kryten
 
@@ -244,17 +362,13 @@ step Drywhisker Gorge: kill these as you meet them
 step Iridescent Shards
   tip The shards lie at the far end of Drywhisker Gorge.
   turnin 642                          -- Below ground
-
-step Iridescent Shards
-  when group 651
-  tip Stones of Binding is a group quest at this level: three Cresting Exiles (38-39) guard the Stone of East Binding and attack together. Grouping up is encouraged, look for people to do it with. Skip it if you are alone.
-  accept 651
+  accept 651                          -- Stones of Binding: three elemental keys across the Highlands
 
 step Witherbark Village
-  tip South from Drywhisker Gorge, past Go'Shek Farm, through Witherbark Village to the far end of the valley: the Shadow Hunters there drop the knife, and the trolls packed around them give most of the tusks. Then the Witch Doctors among the huts for the pouches, on the way back out towards Quae. Careful: Witherbark Goliaths (35, elite) walk the far end with the Shadow Hunters: pull the Hunters out to you one at a time, away from the Goliaths.
-  collect 5040 quest 691.3            -- Shadow Hunter Knife; below ground
-  collect 4503 quest 691.1 @68.3,80.6 map 1417 era -- Witherbark Tusk
+  tip South from Drywhisker Gorge, past Go'Shek Farm, into the northern huts of Witherbark Village first for the Axe Throwers and Witch Doctors (32-34, high tusk and pouch drop rates), then south into the cave for the Shadow Hunter Knife. Careful: Witherbark Goliaths (35, elite) and Zalas Witherbark (40, rare) walk the southern end: pull Shadow Hunters out one at a time.
+  collect 4503 quest 691.1 @66.0,68.0 map 1417 era -- Witherbark Tusk, from the northern village
   collect 4522 quest 691.2 @66.0,70.0 map 1417 era -- Witherbark Medicine Pouch
+  collect 5040 quest 691.3            -- Shadow Hunter Knife; below ground
 
 # ---------------------------------------------------------------- Go'Shek Farm
 
@@ -278,7 +392,7 @@ step Forsaken Courier
   collect 4482 quest 658              -- Sealed Folder
 
 step Circle of Outer Binding
-  when group 651
+  tip Pull the Thundering Exiles (38-39) one at a time away from the center stone before clicking it.
   collect 4485 quest 651.3            -- Thundering Key: Stone of Outer Binding
 
 step Quae and Kinelory
@@ -298,9 +412,7 @@ step Quae
   accept 661                          -- For Phin Odelic in Southshore
 
 step Stones of Binding
-  when group 651
-  tip From Quae's camp, a short way north-east to the Stone of East Binding, by the shards' hill north of Go'Shek Farm. The Stone of Inner Binding, where the three keys go, stands west of Refuge Pointe.
-  tip Careful: Each center stone is guarded by around three elementals near level 39 that attack together if you click the stone without clearing them: Burning Exiles at West, Thundering Exiles at Outer, Cresting Exiles at East.
+  tip From Quae's camp, a short way north-east to the Stone of East Binding, by the shards' hill north of Go'Shek Farm. Clear the Cresting Exiles (38-39) around the center stone one at a time before clicking it.
   collect 4484 quest 651.2            -- Cresting Key: Stone of East Binding
 
 step Refuge Pointe
@@ -311,64 +423,18 @@ step Refuge Pointe
   vendor nearest
 
 step Circle of West Binding
-  when group 651
+  tip Clear the Burning Exiles (38-39) around the Stone of West Binding one at a time, then hand all three keys in at the Stone of Inner Binding west of Refuge Pointe.
   collect 4483 quest 651.1            -- Burning Key: Stone of West Binding
   turnin 651                          -- Stone of Inner Binding
 
-# ---------------------------------------------------------------- Faldir's Cove (group)
-
-step Faldir's Cove
-  when group 665
-  tip A group stop: two level 40 water elementals ambush Professor Phizzlethorpe's escort, and the Daggerspine naga in the reef are 38-40, with Sorceresses among them. Grouping up is encouraged, look for people to do it with. Skip it if you are alone.
-  tip South along the west coast to the goblins' cove; Lolo keeps watch on the rocks above it.
-  accept 663                          -- Lolo the Lookout
-  turnin 663                          -- Shakes O'Breen
-  accept 662                          -- First Mate Nilzlix
-  accept 664                          -- Captain Steelgut
-  accept 665                          -- Professor Phizzlethorpe
-
-step Phizzlethorpe
-  when group 665
-  tip Escort the professor to the beach north of the cove and guard him while he works; naga attack in waves.
-  tip Careful: The ambush is two level 40 water elementals, and they are immune to frost. If the fight happens inside the cave, the professor joins in instead of working and further elementals keep appearing; holding the elementals at the cave entrance, away from him, lets him finish with only the first two to deal with.
-  goto 33.9,80.6
-  complete 665
-
-step Doctor Draxlegauge
-  when group 665
-  turnin 665
-  accept 666
-
-step The Drowned Reef: kill these as you meet them
-  when group 665
-  zone Arathi Highlands
-  tip The two wrecks lie in the bay west of the cove. The charts and logs are inside them; the gems lie on the sea floor around them. Daggerspine naga swim the whole bay.
-  tip Careful: the charts and logs lie deep inside the wrecks: watch your breath bar and come up between them; a water breathing potion makes it easy.
-  kill 2595 quest 664.1               -- Daggerspine Raider, underwater
-  collect 4492 quest 666              -- Elven Gem; underwater
-  kill 2596 quest 664.2               -- Daggerspine Sorceress, underwater
-  collect 4489 quest 662.2            -- Maiden's Folly Log; underwater
-  collect 4487 quest 662.1            -- Maiden's Folly Charts; underwater
-  collect 4490 quest 662.4            -- Spirit of Silverpine Log; underwater
-  collect 4488 quest 662.3            -- Spirit of Silverpine Charts; underwater
-
-step Faldir's Cove
-  when group 665
-  turnin 662                          -- First Mate Nilzlix
-  turnin 664                          -- Captain Steelgut
-  turnin 666                          -- Doctor Draxlegauge
-  accept 668
-  turnin 668                          -- Shakes O'Breen
-  accept 669                          -- For Fleet Master Seahorn in Booty Bay: keep it
-
 step Kor'gresh Coldrage
   tip South-east through the hills: Kor'gresh, an ogre mage, holds the cave at the southern end of the Witherbark valley.
-  tip Careful: Kor'gresh is level 39, a caster, one or two over you here: clear the cave mouth first, then pull him alone at full health.
+  tip Careful: Kor'gresh is level 39, a caster: clear the cave mouth first, then pull him alone at full health.
   collect 4525 quest 693              -- Trelane's Wand of Invocation; below ground
 
 step Foggy MacKreel
   zone Arathi Highlands
-  tip South-west from Kor'gresh's cave to the Thandol Span: Foggy MacKreel stands on a broken section of the bridge. The jump down to him from its north end needs a speed boost: Sprint, Travel Form, Aspect of the Cheetah, Ghost Wolf, or a Swiftness Potion for any class. Without one, skip this step: a missed jump costs 5 to 10 minutes. MacKreel's Moonshine must reach Brewmeister Bilger in Southshore within 15 minutes: go straight back to Refuge Pointe and fly to Southshore.
+  tip South-west from Kor'gresh's cave to the Thandol Span: Foggy MacKreel stands on a broken section of the bridge. The jump down to him from its north end needs a speed boost: Sprint, Travel Form, Aspect of the Cheetah, Ghost Wolf, or a Swiftness Potion for any class. Without one, skip this step: a missed jump costs 5 to 10 minutes. MacKreel's Moonshine must reach Brewmeister Bilger in Southshore within 15 minutes: go straight back to Refuge Pointe, hand Kor'gresh's wand to Skuerto on the way to the flight master, and fly to Southshore.
   accept 647
 
 step Skuerto
@@ -380,87 +446,13 @@ step Fly to Southshore
   fly "Southshore"
   zone Hillsbrad Foothills
 
-step Brewmeister Bilger
-  zone Hillsbrad Foothills
-  tip Off the flight, straight to the Southshore inn. Then Magistrate Henry Maleb and Loremaster Dibbs, in the town hall, take the Syndicate camp's quests and send you north to Strahnbrad.
-  turnin 647                          -- Brewmeister Bilger, below ground
-  turnin 505                          -- Magistrate Henry Maleb, inside
-  turnin 510
-  accept 512                          -- Magistrate Henry Maleb: the signet rings are in Strahnbrad
-  turnin 511                          -- Loremaster Dibbs
-  accept 514                          -- For Prospector Stormpike in Ironforge, at the end of this guide
-
-step Alterac Mountains
-  zone Alterac Mountains
-  goto 45.0,77.2 "Alterac Mountains"
-
-# ---------------------------------------------------------------- Alterac Mountains
-
-step Gavin's Naze
-  zone Alterac Mountains
-  tip Follow the road north out of Southshore into the mountains. Mountain lions roam the slopes; the Syndicate in Strahnbrad wear the signet rings.
-  kill 2407 quest 564.2 @44.2,76.7 map 1416 -- Hulking Mountain Lion
-  kill 2406 quest 564.1 @32.1,82.8 map 1416 -- Mountain Lion
-
-step Ruins of Alterac: kill these as you meet them
-  zone Alterac Mountains
-  tip The tomes lie in the ruined keep west of Strahnbrad; Argus Shadow Mages hold the ruins.
-  tip Careful: Crushridge Warmongers call nearby allies within 15 yd once they fall below half health.
-  tip The Crushridge Maulers, Mages, Enforcers and Warmongers (36-39) are elite; the Crushridge Ogres and Brutes (34-35) are not and carry the tomes too: pull one at a time, or group up.
-  collect 3658 quest 540.1            -- Recovered Tome: Crushridge ogres
-  collect 3659 quest 540.2            -- Worn Leather Book: the Weathered Bookcase, beside Muckrake (40, elite): get it with a group, or abandon Preserving Knowledge; inside
-
-step Ruins of Alterac: kill these as you meet them
-  when group 543
-  tip These are elite mobs: grouping up is encouraged, look for people to do it with. Grel'borg the Miser is a level 40 elite: most classes solo it at level 42, but you may need help. Skip it if you are alone: the route has you grind the XP back.
-  tip Grel'borg walks from the arrow north-east through the ruins to about 40,47 and back: if he isn't at the arrow, follow his path.
-  collect 3684 quest 543.1 @35.6,54.4 map 1416
-
-step Strahnbrad: kill these as you meet them
-  zone Alterac Mountains
-  tip Careful: Syndicate Spies and Assassins can be stealthed. Assassins also poison you.
-  tip Careful: Baron Vardus (40) turns up in one spot at a time: the cellar of Strahnbrad's inn, or one of the Syndicate tent camps north of the village. Leave him be.
-  collect 3505 quest 512              -- Alterac Signet Ring
-
-step Crushridge ogres
-  tip The Crushridge ogres hold the hills north of Strahnbrad. Careful: Nagaz (40) stands far to the north-west by a worn wooden chest, with Syndicate guards: stay with the ogres.
-  tip The Crushridge Maulers, Mages, Enforcers and Warmongers (36-39) are elite; the Crushridge Ogres and Brutes (34-35) are not and drop the knucklebones too: pull one at a time, or group up.
-  collect 2843 quest 500              -- Dirty Knucklebones
-
-step Silverpine Forest
-  zone Silverpine Forest
-  goto 68.6,45.2 "Silverpine Forest"
-
-step Dalaran
-  tip South-west to the Kirin Tor camp on the lake shore west of Dalaran, just over the border into Silverpine Forest: the Image of Archmage Modera stands there. Archmage Ansirem stands south-east of it, by the dome.
-  zone Silverpine Forest
-  zone Alterac Mountains
-  turnin 92432 "An Alarming Request"  -- Image of Archmage Modera
-  turnin 602                          -- Archmage Ansirem Runeweaver
-  accept 603                          -- For Catelyn the Blade in Booty Bay: keep it
-
-step Hillsbrad Foothills
-  zone Hillsbrad Foothills
-  goto 48.1,59.1 "Hillsbrad Foothills"
-
-# ---------------------------------------------------------------- Southshore
-
 step Southshore
   zone Hillsbrad Foothills
-  turnin 512                          -- Magistrate Henry Maleb, inside
-  turnin 500                          -- Marshal Redpath
+  tip Off the flight, straight to the Southshore inn for Bilger, then Phin Odelic outside.
+  turnin 647                          -- Brewmeister Bilger, below ground
   turnin 661                          -- Phin Odelic
-  turnin 540 optional -- Loremaster Dibbs
-  accept 542 optional -- For Milton Sheaf in Stormwind: keep it
-  turnin 564                          -- Darren Malvew
 
-step Bartolo Ginsetti
-  when complete 565
-  tip Bartolo stands between the flight master and the inn; Micha Yance beside him sells Fine Thread if you have none.
-  buy 2321 x1 npc 2381 optional       -- Fine Thread, from Micha Yance
-  turnin 565
-
-# ---------------------------------------------------------------- Loch Modan
+# ---------------------------------------------------------------- Ironforge
 
 step Ironforge
   zone Ironforge
@@ -469,30 +461,24 @@ step Ironforge
 step Ironforge
   zone Ironforge
   turnin 514                          -- Prospector Stormpike, Hall of Explorers
-  accept 707                          -- Prospector Stormpike: for Prospector Ironband in Loch Modan, next
+  accept 525                          -- Prospector Stormpike: Further Mysteries, for Magistrate Henry Maleb in Southshore (40-50/02-badlands, keep it)
+  accept 707                          -- Prospector Stormpike: for Prospector Ironband in Loch Modan (30-40/06-badlands)
   train class only Warrior,Paladin,Hunter,Rogue,Priest,Shaman,Mage,Warlock
 
-step Fly to Thelsamar
-  when taxi "Thelsamar"
+step Grand Mason Marblesten
+  when complete 689
   zone Ironforge
-  goto 55.9,47.9 "Ironforge flight master"
-  fly "Thelsamar"
-  zone Loch Modan
+  tip Grand Mason Marblesten stands in the Commons, near the Mystic Ward entrance.
+  turnin 689                          -- Grand Mason Marblesten
+  accept 700                          -- For King Magni Bronzebeard, next door in the High Seat
 
-step Loch Modan
-  when !taxi "Thelsamar"
-  zone Loch Modan
-  tip From Ironforge take the tunnel east through Dun Morogh into Loch Modan and follow the road to Thelsamar.
-  goto 37.1,49.4 "Loch Modan"
+step Grand Mason Marblesten
+  when available 700
+  zone Ironforge
+  tip Grand Mason Marblesten stands in the Commons, near the Mystic Ward entrance.
+  accept 700                          -- For King Magni Bronzebeard, next door in the High Seat
 
-step Thelsamar
-  zone Loch Modan
-  tip Leave the Riverglades for about level 41: its Western Front has elite patrols. After Stranglethorn, the Riverglades guide takes you from Ironforge to Lakeshire, then through Blackrock Pass.
-  getfp "Thelsamar"
-  sethome "Stoutlager Inn"
-  accept 2500                         -- Ghak Healtouch, below ground
-
-step Prospector Ironband
-  turnin 707
-  tip South-east along the loch to the dig site.
-  accept 738                          -- Prospector Ironband
+step King Magni Bronzebeard
+  when onquest 700
+  zone Ironforge
+  turnin 700                          -- King Magni Bronzebeard, High Seat

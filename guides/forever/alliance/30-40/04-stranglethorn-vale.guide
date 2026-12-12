@@ -2,9 +2,9 @@
 guide forever/alliance/30-40/04-stranglethorn-vale
 title Stranglethorn Vale
 faction Alliance
-levels 33-34
+levels 32-34
 zone Stranglethorn Vale
-next forever/alliance/30-40/02-desolace
+next forever/alliance/30-40/03-ashenvale
 
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
@@ -32,53 +32,105 @@ next forever/alliance/30-40/02-desolace
 # Doctors of 36-37, three over players here (fix round 1, 0.4.0). Kebok's and the crate's quests are taken on this loop.
 # Route review 0.4.3: Kebok's Hostile Takeover (213) is taken, worked and handed in on 40-50/01-stranglethorn-vale at about
 # 41: Venture Co. Agents (39) walk among Lake Nazferiti's Geologists, three over players on 04b's loop.
-# The Caravan Road (2026-11-20 round): Passage to Booty Bay (1040) goes in on the Booty Bay arrival, which gives The
-# Caravan Road (1041) for the Darkshire landing of 04b; Goblin Sponsorship's Booty Bay part (1180, 1181) is handed in there too.
+# Goblin Sponsorship's Booty Bay part (1180, 1181) is handed in on arrival.
+# Since 2026-12-11: Bad Medicine's Jungle Remedy (204.1) is pinned to the west edge of Kurzen's Compound (away from the
+# eastern 35-36 camp); The Savage Coast (605, 578) runs before the Elder Stranglethorn Tigers (187) so players meet the
+# 34-35 tigers at 34+; Stormwind's turn-ins (322 -> 05-arathi-highlands beside the tram, 1078 -> 04b-stranglethorn-vale)
+# and class training (04b-stranglethorn-vale) move off this Stormwind Harbor transit stop.
 
-step Boat to Booty Bay
+# Since 2026-12-11 (routes v2): moved before 30-40/03-ashenvale to stay in Eastern Kingdoms from Hillsbrad's Stormwind
+# exit and lift Thousand Needles / Menethil Harbor (+1.1 lvl). Runs The Legend of Stalvan finale (74-98) from Stormwind
+# through Eastvale and Darkshire, then sweeps Rebel Camp and Nesingwary's early hunts on the way south to Booty Bay,
+# followed by the north loop (elder tigers, raptors, river crocolisks, Kurzen's Compound west edge, Rebel Camp turn-ins,
+# then the Savage Coast before hearthing to Booty Bay), removing the level 33.2 grind hold and the Stormwind-to-Auberdine
+# transit. Goblin Sponsorship (1180, 1181) and Hemet Nesingwary (5762) move to 30-40/04b; Warlock Heartswood moves to 30-40/02.
+
+step Sealed Crate
+  when turnedin 72
+  when !turnedin 74
+  zone Stormwind City
+  tip The Sealed Crate stands in the Canal District (where you finished the previous Legend of Stalvan clue): take the trail east to Marshal Haggard at Eastvale Logging Camp.
+  accept 74 object 1561               -- Sealed Crate
+
+step Eastvale Logging Camp
+  when onquest 74
+  zone Elwynn Forest
+  tip Follow the road east out of Stormwind to Eastvale Logging Camp: Marshal Haggard stands south of the camp, and his chest sits right beside him.
+  turnin 74                           -- Marshal Haggard
+  accept 75
+  collect 921 quest 75 @85.6,69.6 map 1429 -- A Faded Journal Page, from Marshal Haggard's Chest
+  turnin 75
+  accept 78                           -- For Tavernkeep Smitts in Darkshire
+
+step Fly to Darkshire from Lakeshire
+  when onquest 78
+  when !zone "Duskwood"
   when !zone "Stranglethorn Vale"
-  zone The Barrens
-  tip The boat from Ratchet's dock crosses to Booty Bay, on Stranglethorn's southern cape.
-  goto 63.4,38.5 "Boat to Booty Bay"
+  zone Redridge Mountains
+  tip Follow the road east into Redridge Mountains to Lakeshire and fly south-west to Darkshire.
+  goto 30.6,59.4 "Lakeshire flight master"
+  fly "Darkshire"
+  zone Duskwood
 
-# ---------------------------------------------------------------- Booty Bay
+step Fly to Darkshire
+  when !zone "Stranglethorn Vale"
+  when !zone "Duskwood"
+  zone Stormwind City
+  tip From Stormwind, fly to Darkshire and head south into Stranglethorn Vale.
+  goto 66.3,62.1 "Stormwind flight master"
+  fly "Darkshire"
+  zone Duskwood
 
-step Booty Bay
+step Darkshire: The Legend of Stalvan
+  when onquest 78
+  zone Duskwood
+  tip Tavernkeep Smitts waits in the Scarlet Raven Tavern, Commander Althea Ebonlocke outside the town hall, and Clerk Daltry inside it.
+  turnin 78                           -- Tavernkeep Smitts
+  accept 79
+  turnin 79                           -- Commander Althea Ebonlocke
+  accept 80
+  turnin 80                           -- Clerk Daltry
+  accept 97
+  turnin 97                           -- Commander Althea Ebonlocke
+  accept 98                           -- Stalvan Mistmantle waits in Manor Mistmantle, just north of Darkshire
+
+step Manor Mistmantle
+  when onquest 98
+  zone Duskwood
+  tip Just north of Darkshire, Stalvan Mistmantle (32) paces outside the manor on the hill. Approach from the south road and pull him out to you, away from the high-level prowlers north of the manor.
+  collect 3629 quest 98 @77.0,38.0 map 1431 -- Mistmantle Family Ring, from Stalvan Mistmantle
+
+step Madame Eva
+  when complete 98
+  zone Duskwood
+  tip Back south into Darkshire to hand the ring to Madame Eva, then follow the road south into Stranglethorn Vale.
+  turnin 98                           -- Madame Eva
+
+step Stranglethorn Vale
+  when !zone "Stranglethorn Vale"
   zone Stranglethorn Vale
-  tip Wharfmaster Lozgil stands on the dock where the boat lands. Bind your hearthstone at the inn: it is your way back here from the north of the jungle at the end of this loop, and again at the end of the second loop, after Desolace.
-  turnin 1180                         -- Wharfmaster Lozgil, on the dock
-  accept 1181                         -- Wharfmaster Lozgil: for Baron Revilgaz, upstairs in the tavern
-  turnin 1040                         -- Caravaneer Ruzzgot, on the dock
-  accept 1041                         -- Caravaneer Ruzzgot: for Clerk Daltry in Darkshire, where the second Stranglethorn loop starts
-  getfp "Booty Bay"
-  accept 575                          -- Drizzlik, by the bank; inside
-  accept 605                          -- Crank Fizzlebub, inside
-  sethome "Booty Bay"                 -- Innkeeper Skindle, The Salty Sailor Tavern; upstairs
-  turnin 98463 optional               -- Nixxrax Fillamug, in the Salty Sailor Tavern; upstairs
-  accept 198                          -- Krazek, in the tavern; upstairs: Private Thorsen is at the Rebel Camp, on the way
-  accept 201                          -- Krazek: Nesingwary's camp, on the way
-  accept 616                          -- Krazek
-  accept 189                          -- Kebok, in the tavern
-  vendor nearest
-  turnin 616                          -- Baron Revilgaz, upstairs in the tavern
-  accept 578
-  turnin 1181                         -- Baron Revilgaz
-  note The Baron's next errand sends you into the Venture Co. house at Lake Nazferiti, among Venture Co. Agents (39): leave it.
+  goto 40.8,4.2 "Into Stranglethorn Vale"
 
-step North to Nesingwary's Expedition
+# ---------------------------------------------------------------- Rebel Camp & Nesingwary
+
+step Rebel Camp
   zone Stranglethorn Vale
-  tip Follow the main road north the length of the jungle, past the Grom'gol turn-off, to the hunters' camp just west of the road.
-  goto 35.7,10.5 "Nesingwary's Expedition"
+  tip Take the road south from Duskwood; the Rebel Camp sits in the hills just west of the road. Take the quests here first, then work Nesingwary's early hunts just south before clearing Kurzen's Compound.
+  tip Private Thorsen offers Jungle Secrets only while he is out of the camp: about every half hour he walks down the path to the road, where two Kurzen's Agents ambush him. Help him kill them and take the quest at once, before he walks back up. He isn't there? Leave it: the guide passes Bookie Herod, which follows from it, as well.
+  accept 215 @40.3,8.4 optional       -- Private Thorsen, at the foot of the path
+  turnin 215                          -- Lieutenant Doren, in the hut
+  accept 200                          -- Lieutenant Doren: Bookie Herod's records lie at the edge of Kurzen's Compound
+  accept 210                          -- Corporal Kaleb: for Krazek in Booty Bay, on the way south
+  accept 203                          -- Sergeant Yohwa
+  accept 204
 
 # ---------------------------------------------------------------- Nesingwary's Expedition
 
 step Nesingwary's Expedition
   zone Stranglethorn Vale
-  tip The hunters' tents stand just west of the road. Krazek's Investigate the Camp only asks you to look around it.
-  complete 201 @35.65,10.59           -- Investigate the Camp: just look around the hunters' camp
+  tip South along the road; the hunters' tents stand just west of it.
   accept 583                          -- Barnil Stonepot
   turnin 583                          -- Hemet Nesingwary
-  turnin 5762                         -- Hemet Nesingwary, from Thousand Needles
   accept 194
   accept 185                          -- Ajeck Rouack
   accept 190                          -- Sir S. J. Erlgadin
@@ -87,10 +139,6 @@ step Nesingwary's Expedition
 step Young tigers and panthers
   tip Both roam the grass around the camp and along the road north.
   kill 681 quest 185                  -- Young Stranglethorn Tiger
-
-step River crocolisks
-  tip River Crocolisks (30-31) swim the river right beside Nesingwary's camp and up toward the Rebel Camp.
-  collect 4053 quest 575              -- Large River Crocolisk Skin
 
 step Nesingwary's Expedition
   turnin 185                          -- Ajeck Rouack
@@ -109,63 +157,55 @@ step Stranglethorn Tigers
 
 step Ajeck Rouack
   turnin 186
-  accept 187                          -- The elder tigers come later, on the way back from the Rebel Camp
+  accept 187                          -- The elder tigers come on the loop north from Booty Bay
 
-# ---------------------------------------------------------------- Nesingwary's hunts
-
-step Panthers, raptors and elder tigers
-  tip Back south past Nesingwary: Panthers and Stranglethorn Raptors run in the clearings west of the camp toward the coast; the elder tigers hold the hills south-west.
+step Panthers and looted crate
+  tip Panthers run in the clearings west of the camp toward the coast; the looted crate lies at the edge of the trees there.
   kill 736 quest 191                  -- Panther
-  accept 635 optional                 -- Gluggle (37, rare) on the coast west of camp drops the Pendant of Myzrael: four levels over you, leave him unless you are grouped
-  accept 97328 @31.5,12.8 map 1434    -- Thoroughly Scavenged Supplies, a looted crate west of Nesingwary's camp: the Stolen Shipments lie in the Bloodscalp ruins on the coast, for the second Stranglethorn loop
+  accept 635 optional                 -- Gluggle (37, rare) on the coast west of camp drops the Pendant of Myzrael: leave him unless you are grouped
+  accept 97328 @31.5,12.8 map 1434    -- Thoroughly Scavenged Supplies, a looted crate west of Nesingwary's camp: for the second Stranglethorn loop
 
 step Sir S. J. Erlgadin
-  tip Back east to Nesingwary's camp on the way north to the Rebel Camp.
   turnin 191
   accept 192                          -- keep it: the Shadowmaw Panthers (37-38) wait for the 40-50 Stranglethorn guide
 
-# ---------------------------------------------------------------- Rebel Camp
+# ---------------------------------------------------------------- Booty Bay
 
-step Rebel Camp
-  tip Take the road north; the camp sits in the hills to the west.
-  tip Private Thorsen offers Jungle Secrets only while he is out of the camp: about every half hour he walks down the path to the road, where two Kurzen's Agents ambush him. Help him kill them and take the quest at once, before he walks back up. He isn't there? Leave it: the guide passes Bookie Herod, which follows from it, as well.
-  tip Private Thorsen spends most of his time at the top of the Rebel Camp's path, by the huts, and now and then walks down it to the road and back (about eight minutes). If he isn't at the arrow, look along that path.
-  accept 215 @40.3,8.4 optional       -- Private Thorsen, at the foot of the path
-  turnin 198 @38.0,3.4                -- Private Thorsen: at the top of the path by the huts, or on his walk down it
-  turnin 215                          -- Lieutenant Doren, in the hut
-  accept 200                          -- Lieutenant Doren: Bookie Herod's records lie at the edge of Kurzen's Compound, next
-  accept 210                          -- Corporal Kaleb: for Krazek in Booty Bay, later in this guide
-  accept 203                          -- Sergeant Yohwa
-  accept 204
-
-step Kurzen's Compound: kill these as you meet them
+step Booty Bay
   zone Stranglethorn Vale
-  tip The Kurzen rebels hold the camp east of the Rebel Camp; work its outer edge, where Jungle Fighters and Medicine Men stand, and loot the supply crates by the tents. Bookie Herod's records lie in a hut on the compound's west side. Careful: Kurzen Elites and Witch Doctors (36) hold the compound's eastern half, by the cave: stay on its west side.
-  turnin 200                          -- Bookie Herod's Records, in the hut
-  accept 328                          -- The strongbox is deeper in, by the cave: on the northern loop (04b)
-  collect 2633 quest 204.1            -- Jungle Remedy
-  kill 937 quest 203                  -- Kurzen Jungle Fighter
-  collect 2634 quest 204.2            -- Venom Fern Extract, from a Kurzen Supplies crate
+  tip Follow the main road south the length of the jungle to Booty Bay. Bind your hearthstone at the inn: it is your way back here from the north of the jungle at the end of this loop, and again at the end of the second loop, after Desolace.
+  getfp "Booty Bay"
+  accept 575                          -- Drizzlik, by the bank; inside
+  accept 605                          -- Crank Fizzlebub, inside
+  sethome "Booty Bay"                 -- Innkeeper Skindle, The Salty Sailor Tavern; upstairs
+  turnin 98463 optional               -- Nixxrax Fillamug, in the Salty Sailor Tavern; upstairs
+  turnin 210                          -- Krazek, upstairs: from Corporal Kaleb
+  accept 198                          -- Krazek: for Private Thorsen at the Rebel Camp, at the end of this loop
+  accept 201                          -- Krazek: Nesingwary's camp, on the way back north
+  accept 616                          -- Krazek
+  accept 189                          -- Kebok, in the tavern: for the second Stranglethorn loop
+  vendor nearest
+  turnin 616                          -- Baron Revilgaz, upstairs in the tavern
+  accept 578
+  note The Baron's next errand sends you into the Venture Co. house at Lake Nazferiti, among Venture Co. Agents (39): leave it.
 
-step Level 33.2
-  when level<33.2
-  tip The elder tigers next are 34-35: short of 33.2? Keep on the Kurzen Jungle Fighters and Medicine Men around the compound's outer edge until level 33.2. Or, with a group, run the Scarlet Monastery dungeon (Library) instead.
-  goto 44.6,10.0 map 1434 "Kurzen Jungle Fighter"
-  level 33.2 grind 937                 -- grind on Kurzen Jungle Fighter
-
-step Rebel Camp
-  turnin 203                          -- Sergeant Yohwa
-  turnin 204
+# ---------------------------------------------------------------- North Loop & Savage Coast
 
 step Stranglethorn Vale: kill these as you meet them
   zone Stranglethorn Vale
+  tip Head north out of Booty Bay into the hills south-west of Nesingwary's camp for the elder tigers and raptors.
   tip Careful: Troll camps are close to the tiger area, and trolls can join a fight if you pull carelessly.
   tip Careful: The raptor nest has young raptors that join the fight when you attack the adults.
   kill 1085 quest 187                 -- Elder Stranglethorn Tiger
   kill 685 quest 194                  -- Stranglethorn Raptor
 
+step River crocolisks
+  tip River Crocolisks (30-31) swim the river right beside Nesingwary's camp.
+  collect 4053 quest 575              -- Large River Crocolisk Skin
+
 step Nesingwary's Expedition
-  tip Barnil collects the Green Hills of Stranglethorn: the pages drop from almost every humanoid in the jungle. Turn the pages into chapters as you go.
+  tip Krazek's Investigate the Camp only asks you to look around the hunters' tents. Barnil collects the Green Hills of Stranglethorn: turn pages into chapters as you go.
+  complete 201 @35.65,10.59           -- Investigate the Camp: just look around the hunters' camp
   accept 339 optional
   accept 340 optional
   accept 341 optional
@@ -175,87 +215,43 @@ step Nesingwary's Expedition
   turnin 194                          -- Hemet Nesingwary
   accept 195                          -- keep it: the Lashtail Raptors come on the second loop (04b), around Sin'Dall's hill
 
+step Kurzen's Compound: kill these as you meet them
+  zone Stranglethorn Vale
+  tip North-east to Kurzen's Compound: work its outer west edge, where Jungle Fighters and Medicine Men stand, and loot the supply crates by the tents. Bookie Herod's records lie in a hut on the compound's west side. Careful: Kurzen Elites and Witch Doctors (36) hold the compound's eastern half, by the cave: stay on its west side.
+  turnin 200                          -- Bookie Herod's Records, in the hut
+  accept 328                          -- The strongbox is deeper in, by the cave: on the second loop (04b)
+  collect 2633 quest 204.1 @44.1,9.4 map 1434 era -- Jungle Remedy, from Kurzen Medicine Men on the west edge
+  kill 937 quest 203                  -- Kurzen Jungle Fighter
+  collect 2634 quest 204.2            -- Venom Fern Extract, from a Kurzen Supplies crate
+
+step Rebel Camp
+  tip Private Thorsen spends most of his time at the top of the Rebel Camp's path, by the huts, and now and then walks down it to the road and back (about eight minutes). If he isn't at the arrow, look along that path.
+  turnin 198 @38.0,3.4                -- Private Thorsen: at the top of the path by the huts, or on his walk down it
+  turnin 203                          -- Sergeant Yohwa
+  turnin 204
+
 step The Savage Coast
   zone Stranglethorn Vale
-  tip From Nesingwary's camp head west to the Crystalvein Mine near the coast; the Crystal Spine Basilisks around it drop the shards.
-  tip The haunted island lies just off the coast south-west of the mine: just reach its edge. Careful: its Lesser Water Elementals are 36-37: don't stay. The Bloodscalp ruins of Zul'Kunda to the north wait for the second Stranglethorn loop.
+  tip Follow the northern jungle south-west from Rebel Camp to the Savage Coast: the Crystal Spine Basilisks around the Crystalvein Mine drop the shards, and the haunted island lies just off the coast south-west of the mine (just reach its edge). Careful: its Lesser Water Elementals are 36-37: don't stay.
   collect 3918 quest 605 @24.2,17.7 map 1434 -- Singing Crystal Shard
   complete 578 @21.9,22.4             -- The haunted island
 
 step Booty Bay
   tip Hearth back to Booty Bay.
   turnin 575                          -- Drizzlik, inside
-  accept 577                          -- Drizzlik: the Snapjaw Crocolisks, on the northern loop
+  accept 577                          -- Drizzlik: the Snapjaw Crocolisks, on the second loop
   turnin 605                          -- Crank Fizzlebub, inside
   turnin 201                          -- Krazek, upstairs
-  turnin 210                          -- Krazek, from Corporal Kaleb
   note Kebok's Bloodscalp ears wait for the second Stranglethorn loop: keep the quest.
   turnin 578                          -- Baron Revilgaz, upstairs in the tavern
-  accept 601                          -- Baron Revilgaz: the water elementals rise around the haunted island, on the northern loop
+  accept 601                          -- Baron Revilgaz: the water elementals rise around the haunted island, on the second loop
 
 # ---------------------------------------------------------------- Stormwind
 
 step Fly to Stormwind
+  when !zone "Stormwind City"
   zone Stranglethorn Vale
   goto 27.5,77.7 "Booty Bay flight master"
   fly "Stormwind"
   zone Stormwind City
-
-step Grimand Elmore
-  turnin 322
-
-step Collin Mauren
-  when complete 1078
-  tip Collin Mauren is in the Slaughtered Lamb, in the Mage Quarter.
-  turnin 1078
-
-step Class training
-  zone Stormwind City
-  tip Your level 34 ranks: the class trainers stand around the Trade District, Old Town, the Cathedral and the Mage Quarter; Sheldras Moontree, the druid trainer, stands north-west of the Mage Quarter. Shamans train in Ironforge, later in 30-40.
-  train class only Warrior,Paladin,Hunter,Rogue,Priest,Mage,Warlock,Druid
-
-step Boat to Auberdine
-  zone Stormwind City
-  goto 22.71,56.69 "Boat to Auberdine" live
-
-# ---------------------------------------------------------------- To Desolace
-
-step Fly to Stonetalon Peak
-  when taxi "Stonetalon Peak"
-  only Warrior,Paladin,Hunter,Rogue,Priest,Shaman,Mage,Druid
-  zone Darkshore
-  tip You know the Stonetalon Peak flight: it lands closer to Desolace than Astranaar does. From the peak, follow the road south through the mountains to the Charred Vale.
-  goto 36.4,45.6 "Auberdine flight master"
-  fly "Stonetalon Peak"
-  zone Stonetalon Mountains
-
-step Fly to Astranaar
-  when !taxi "Stonetalon Peak"
-  zone Darkshore
-  goto 36.4,45.6 "Auberdine flight master"
-  fly "Astranaar"
-  zone Ashenvale
-
-step Fly to Astranaar
-  when taxi "Stonetalon Peak"
-  only Warlock
-  zone Darkshore
-  tip Warlocks fly to Astranaar for the Heartswood, on the way west.
-  goto 36.4,45.6 "Auberdine flight master"
-  fly "Astranaar"
-  zone Ashenvale
-
-step Heartswood
-  only Warlock
-  zone Ashenvale
-  tip The Heartswood is a glowing tree north of the road to Maestra's Post, in the hills north-west of Astranaar. For What Is Love?, the Wooden Figurine lies in a house among the trees north of Maestra's Post (26.6,22.0): the Unlit Torch on the table outside lights at a campfire, and on the archaeologist's cart it draws the figure in the house away from the figurine upstairs. The road west leads on to Stonetalon.
-  collect 6912 quest 1738.1               -- Heartswood
-  use 190307 quest 65602.1 optional
-  use 190308 quest 65602.1 optional
-  collect 190309 quest 65602.1 optional   -- Wooden Figurine, north of Maestra's Post
-
-step Stonetalon Mountains
-  when !zone "Desolace"
-  zone Stonetalon Mountains
-  goto 30.0,76.5 "The road to Nijel's Point"
 

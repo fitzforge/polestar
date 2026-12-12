@@ -126,6 +126,9 @@ step Stormwind
   train class only Warrior,Paladin,Hunter,Rogue,Priest,Mage,Warlock,Druid -- Your new spells
   vendor nearest optional
   collect 4371 x1 @61.2,71.3 map 1453 live optional -- Bronze Tube: the Auction House, for Look to the Stars in Darkshire
+  accept 343                                  -- Brother Kristoff, Cathedral Square: Speaking of Fortitude
+  turnin 343                                  -- Milton Sheaf, Stormwind Keep's Royal Library
+  accept 344                                  -- Milton Sheaf: for Brother Paxton in Northshire Abbey on your way east
 
 step Woo Ping
   only Warrior
@@ -162,6 +165,13 @@ step Half Pendant of Aquatic Endurance
 step Elwynn Forest
   zone Elwynn Forest
   goto 65.2,69.7 "The Tower of Azora"
+
+step Brother Paxton
+  when onquest 344
+  zone Elwynn Forest
+  tip Quick stop north in Northshire Abbey to hand Milton Sheaf's message to Brother Paxton before heading east to Redridge.
+  turnin 344                                  -- Brother Paxton, inside Northshire Abbey
+  accept 345                                  -- Ink Supplies: for Foreman Oslow in Lakeshire
 
 step Theocritus
   accept 94                           -- On the top floor
@@ -265,16 +275,9 @@ step The Hushed Bank: kill these as you meet them
   collect 2251 x6                         -- Gooey Spider Leg: keep the ones these spiders drop, for Chef Grual in Darkshire
 
 step Abercrombie
-  tip The hermit's shack stands in the woods north-east of the Raven Hill Cemetery.
+  tip The hermit's shack stands in the woods north-east of the Raven Hill Cemetery. Leave the cemetery's ghouls and skeletons for the next Duskwood guide.
   turnin 165
   accept 148
-
-step Raven Hill Cemetery: kill these as you meet them
-  zone Duskwood
-  tip The cemetery lies north of the village. Skeletal Horrors and Skeletal Fiends (23-25) walk its southern half and carry the fingers; for the fangs, Flesh Eaters (24-25) drop the most, so leave the Bone Chewers, Plague Spreaders and Fetid Corpses (26-30) further in alone. Mor'Ladim, an elite, wanders the graves: keep away from him.
-  tip Careful: Eliza, a level 31 elite, rises from her grave at the cemetery's north end: keep away from it.
-  collect 1129 quest 101                  -- Ghoul Fang
-  collect 2378 quest 101                  -- Skeleton Finger
 
 # ---------------------------------------------------------------- Back east
 
@@ -299,7 +302,6 @@ step Darkshire
   accept 173                              -- Calor, by the town hall
 
 step Madame Eva
-  turnin 101                              -- Madame Eva, inside
   turnin 148
   accept 149
   vendor nearest optional
@@ -328,6 +330,8 @@ step Lakeshire
   accept 20                                   -- Marshal Marris, at the north end of the bridge
   accept 98387
   accept 98386                                -- Foreman Oslow, beside him
+  turnin 345                                  -- Foreman Oslow: Ink Supplies
+  accept 347                                  -- Foreman Oslow: Rethban Ore, in Rethban Caverns north-west of town
   turnin 150                                  -- Dockmaster Baren
   accept 91                                   -- Bailiff Conacher, in the town hall
   accept 180                                  -- The Wanted poster by the inn
@@ -340,6 +344,12 @@ step Bellygrub
 step Martie Jainrose
   tip Martie's garden is at the west end of town.
   turnin 34
+
+step Rethban Caverns
+  when onquest 347
+  zone Redridge Mountains
+  tip Follow the road north-west from Martie's garden into Rethban Caverns: the Redridge gnolls (20-21) inside drop Rethban Ore.
+  collect 2798 quest 347 @19.3,24.8 map 1433 era -- Rethban Ore
 
 step Lakeshire
   tip Back east through town from Martie's garden: two Wanted posters hang on the town hall doorway.

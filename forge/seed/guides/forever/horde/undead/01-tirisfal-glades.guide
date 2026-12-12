@@ -197,49 +197,59 @@ step Eleanor Shackleton
 
 step Camping 101: First Aid
   when skill "First Aid" 1
+  when !knows 1230117
   tip Nurse Neela takes it once your First Aid skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97955                        -- Eleanor: for Nurse Neela
 
 step Camping 101: Enchanting
   when skill Enchanting 1
+  when !knows 1230643
   tip Vance Undergloom takes it once your Enchanting skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97953                        -- Eleanor: for Vance Undergloom
 
 step Camping 101: Herbalism
   when skill Herbalism 1
+  when !knows 1229705
   tip Faruza takes it once your Herbalism skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97957                        -- Eleanor: for Faruza
 
 step Camping 101: Alchemy
   when skill Alchemy 1
+  when !knows 1230564
   tip Carolai Anise takes it once your Alchemy skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97951                        -- Eleanor: for Carolai Anise
 
 step Camping 101: Skinning
   when skill Skinning 1
+  when !knows 1229517
   tip Rand Rhobart takes it once your Skinning skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97960                        -- Eleanor: for Rand Rhobart
 
 step Camping 101: Leatherworking
   when skill Leatherworking 1
+  when !knows 1229432
   tip Shelene Rhobart takes it once your Leatherworking skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97958                        -- Eleanor: for Shelene Rhobart
 
 step Camping 101: Tailoring
   when skill Tailoring 1
+  when !knows 1229504
   tip Bowen Brisboise takes it once your Tailoring skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97961                        -- Eleanor: for Bowen Brisboise
 
 step Camping 101: Mining
   when skill Mining 1
+  when !knows 1230161
   accept 97959                        -- Eleanor: for Brom Killian
 
 step Camping 101: Blacksmithing
   when skill Blacksmithing 1
+  when !knows 1230171
   accept 97952                        -- Eleanor: for Basil Frye
 
 step Camping 101: Engineering
   when skill Engineering 1
+  when !knows 1230656
   accept 97954                        -- Eleanor: for Graham Van Talen
 
 step Camping 101: Fishing
@@ -295,6 +305,7 @@ step Gallows' End Tavern
 
 step The cellar stairs
   when onquest 407
+  keep door the Zealot is in the cellar under the inn: the stairs down first
   tip The Captured Scarlet Zealot is in the cellar under the inn's north end. The stairs down start at the west side of that end: go down them, then turn east to him.
   goto 61.66,51.50 "The cellar stairs"
 
@@ -382,7 +393,7 @@ step Crusader's Outpost
   tip Scarlet Warriors guard the outpost north-west of the pumpkin fields. Bareth Dawnstone is held inside: talk to him and stay with him until he is out.
   tip Careful: Scarlet Warriors are level 6-7 and not elite. Once their health falls to 15% they run off to bring help, so more of them may join the fight.
   kill 1535 quest 427.1
-  accept 99144                        -- Bareth Dawnstone, on the top floor
+  accept 99144 @31.8,45.9             -- Bareth Dawnstone, on the top floor
   goto 32.0,46.3 "Crusader's Outpost" -- Escort Bareth out of the outpost
   complete 99144
 
@@ -498,6 +509,7 @@ step Brill
   accept 1478 only Warlock            -- Ageron Kargal: Carendin Halgar in the Undercity takes it
   train class
   turnin 355                          -- Magistrate Sevren, in the town hall
+  accept 408                          -- Magistrate Sevren: Agamand Family Crypt, on the way to Leonid
   accept 96895                        -- Deathguard Terrence, if you were below 10 on the last Brill visit
 
 # ---------------------------------------------------------------- Class errands
@@ -528,7 +540,7 @@ step Anastasia Hartwell
 step Back to Tirisfal Glades
   only Warlock,Mage
   zone Tirisfal Glades
-  goto 51.7,67.6 "Tirisfal Glades"
+  goto 51.7,67.6 "The Scarlet camp"
 
 # ---------------------------------------------------------------- The Scarlet camp
 
@@ -563,6 +575,7 @@ step Balnir Farmstead: kill these as you meet them
   tip Follow the road east past the cult's farm. Bleeding Horrors and Wandering Spirits haunt the graves on the east side of the farmstead, where the Tomb Weed grows: Linnea wants eight of each.
   tip The Scarlet Friars camp just north-east of the graves; Captain Vachon stands among them.
   tip The spiders lurk in the woods at the far east end of the glades.
+  tip Careful: Riptear (13) is elite and prowls west and north of the Scarlet Friars' camp: watch for him before you pull.
   kill 1529 quest 356.1
   kill 1532 quest 356.2
   collect 286204 quest 99142.1
@@ -604,6 +617,13 @@ step Clyde Kellen
   turnin 97956                        -- Clyde Kellen, east of Brill: Camping 101: Fishing
 
 # ---------------------------------------------------------------- Leonid, then on to the Barrens
+
+step The Family Crypt
+  zone Tirisfal Glades
+  tip On the way north-west past Agamand Mills toward Leonid: enter the Family Crypt north of the mills. Clear the Wailing and Rotting Ancestors (9-11) on the way in, then defeat Captain Dargol (13) inside for his skull.
+  kill 1534 quest 408.1
+  kill 1530 quest 408.2
+  collect 3082 quest 408.3            -- Dargol's Skull
 
 step Leonid Barthalomew the Revered
   tip North-west from Brill past Agamand Mills to the Whispering Forest. Leonid stands just north of Hilda's camp.
@@ -677,16 +697,16 @@ step The Undercity
   use 6284 @86.6,27.1 only Warlock    -- Runes of Summoning
   kill 5676 quest 1471.1 only Warlock
   turnin 1471 only Warlock            -- Carendin Halgar: Summon Voidwalker
-  accept 5658 only Priest             -- Aelthalyste
-  turnin 5658 only Priest             -- Aelthalyste: Touch of Weakness
+  turnin 5658 direct only Priest -- Aelthalyste: Touch of Weakness
   turnin 1882 only Mage choose 9514 7507 -- Anastasia Hartwell: The Balnir Farmstead
 
 step Back to Tirisfal Glades
   only Warlock,Priest,Mage
   zone Tirisfal Glades
-  goto 59.4,52.2 "Tirisfal Glades"
+  goto 59.4,52.2 "Brill"
 
 step Brill
   zone Tirisfal Glades
   turnin 95314                        -- Carolai Anise, inside
+  turnin 408                          -- Magistrate Sevren, in the town hall
   note The next guide walks south from Brill into Silverpine Forest.

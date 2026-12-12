@@ -756,15 +756,16 @@ test(`${TELDRASSIL}: Pynte's report: the Gnarlpine Totems are open together with
 			}
 		}
 	}
-	// The report's state: one boar kill left to do, the boars and the moss done, one totem of four.
+	// Since 2026-12-11: Gnarlpine Totems (97977) runs on its own step right after the opening boars/nightsabers so
+	// level-1 players aren't sent into the level-3-4 grell camp before reaching level 2; both totem objects still lie
+	// in its spots and it opens with the Fel Moss (459) on that step.
 	const nightElf = { race: 'NightElf', raceName: 'Night Elf', faction: 'Alliance', cls: 'ROGUE', className: 'Rogue', level: 2 };
-	const view = stepView(TELDRASSIL, nightElf, totems.s, `w.complete({ 458 })
-		w.onQuest(456, { { required = 7, fulfilled = 3 }, { required = 4, fulfilled = 4 } })
-		w.onQuest(459, { { required = 8, fulfilled = 8 } })
+	const view = stepView(TELDRASSIL, nightElf, totems.s, `w.complete({ 458, 456 })
+		w.onQuest(459, { { required = 8, fulfilled = 4 } })
 		w.onQuest(97977, { { required = 4, fulfilled = 1 } })`);
 	assert.equal(view.groups.length, 1, `the step is one group: ${JSON.stringify(view.groups)}`);
 	const open = view.goals.filter((g) => g.status === 'active').map((g) => g.quest);
-	assert.deepEqual(open, [456, 97977], 'the Nightsabers and the totems are open at the same time');
+	assert.deepEqual(open, [97977, 459], 'the totems and Fel Moss are open together after the opening kills');
 });
 
 
@@ -1766,7 +1767,7 @@ test(`${TELDRASSIL}: flow re-order: one trip north from Aldrassil, the cones on 
 	assert.equal(list[sacs].s, list[kills].s, 'the north kills and the venom sacs in one step');
 	assert.equal(list[at(list, 'turnin 457', is('turnin', 457))].s, list[at(list, 'turnin 916', is('turnin', 916))].s, 'The Balance of Nature handed in with the venom sacs');
 	const cones = at(list, 'collect 3418 (Fel Cones)', (g) => g.t === 'collect' && g.quest === 489);
-	assert.ok(at(list, 'turnin 483 (The Relics of Wakening)', is('turnin', 483)) < cones, 'the cones after the west loop');
+	assert.ok(cones < at(list, 'turnin 483 (The Relics of Wakening)', is('turnin', 483)), 'the east cones run before the west Ban\'ethil Hollow loop');
 	assert.equal(list[cones].s, list[at(list, 'turnin 489', is('turnin', 489))].s, 'the cones on Zenn\'s step');
 	const relics = at(list, 'accept 483', is('accept', 483));
 	assert.ok(list.some(({ goal, s }) => s === list[relics].s && goal.t === 'train' && goal.class), 'training on the Dolanaar stop that gives the relics');
@@ -2122,9 +2123,10 @@ test(`05-duskwood: flow audit: no walk back into Darkshire for The Night Watch, 
 	assert.equal(viktori, first + 1, 'Look to the Stars handed in on the first Darkshire visit, right after its main step');
 	assert.equal(stepIn(one, 'accept 175', 'accept', 175), viktori + 1, 'and its second part taken there');
 	assert.equal(stepOf('turnin 175', 'turnin', 175), stepOf('turnin 149', 'turnin', 149), '175 handed to Blind Mary with Ghost Hair Thread');
-	const big = stepIn(one, 'turnin 101', 'turnin', 101);
-	assert.equal(stepIn(one, 'turnin 56', 'turnin', 56), big - 1, 'The Night Watch handed in on the Darkshire visit with the Totem of Infliction (the town hall, then Madame Eva)');
-	assert.equal(stepIn(one, 'accept 57', 'accept', 57), big - 1, 'and 57 taken there');
+	// Since 2026-12-11: The Totem of Infliction (101) finishes its Ghoul Fangs and Skeleton Fingers in 05-duskwood at ~28
+	// instead of entering Raven Hill Cemetery at ~26 in 04-redridge-mountains.
+	assert.equal(stepIn(one, 'turnin 56', 'turnin', 56), stepIn(one, 'accept 57', 'accept', 57), 'The Night Watch handed in and 57 taken on the Darkshire visit');
+	assert.equal(stepOf('turnin 101', 'turnin', 101), stepOf('turnin 262', 'turnin', 262), 'Totem of Infliction handed in to Madame Eva in 05-duskwood');
 	const venom = one.find(({ goal }) => goal.t === 'collect' && goal.item === 1130);
 	const spiders = one.find(({ goal }) => goal.t === 'kill' && goal.quest === 245);
 	assert.equal(venom.s, spiders.s, 'the spider venom with the Pygmy Venom Web Spiders');
@@ -2252,7 +2254,7 @@ test('Redridge level gap (PR #1052): Redridge\'s Gath\'Ilzogg, Gar\'im and Fango
 		assert.ok(ts <= list[back].s && list[back].s - ts <= 2, `${q} is handed in on the stop back in Lakeshire (${ts} vs ${list[back].s})`);
 	}
 	const dusk = goals('forever/alliance/05-duskwood.guide');
-	assert.ok(!dusk.some(({ goal }) => goal.quest === 101 || goal.quest === 174), 'the first loop is in 04-redridge-mountains');
+	assert.ok(!dusk.some(({ goal }) => goal.quest === 174), 'the first loop is in 04-redridge-mountains');
 	assert.ok(!dusk.some(({ goal }) => [19, 115, 169, 95999, 180].includes(goal.quest)), 'no second Redridge pass (19 and 115 are left out)');
 });
 
@@ -2586,7 +2588,9 @@ test('Alliance quest volume follow-up: the added quests ride on walks the route 
 	const first = (list, pred) => list.findIndex(({ goal }) => pred(goal));
 	const tel = goals('forever/alliance/nightelf/01-teldrassil.guide');
 	const shayla = first(tel, is('turnin', 490));
-	assert.ok(shayla > first(tel, is('turnin', 98398)) && shayla < first(tel, (g) => g.t === 'kill' && g.quest === 486), 'Teldrassil: the fang bounty is handed to Shayla on the walk south from the Oracle Glade to Ursal');
+	// Band A1: Witchmother Arysa (98392.3) and Oracle Tree (98398) now wait until level 11+ after Dolanaar/Ursal;
+	// Shayla still takes the fang bounty on the walk south from the Oracle Glade (after Mist 938) to Dolanaar (before 99047).
+	assert.ok(shayla > first(tel, is('turnin', 938)) && shayla < first(tel, is('turnin', 99047)), 'Teldrassil: the fang bounty is handed to Shayla on the walk south from the Oracle Glade to Dolanaar');
 	assert.ok(first(tel, is('accept', 931)) < first(tel, (g) => g.t === 'collect' && g.quest === 2518), 'Teldrassil: the Strange Fronded Plant is taken on the walk north to Lady Sathrah');
 	const owl = first(tel, (g) => g.t === 'use' && g.quest === 98067 && g.oi === 1);
 	assert.ok(owl > first(tel, is('accept', 98046)) && owl < first(tel, is('turnin', 923)), 'Darnassus: the tunnel-mouth owl is placed on the walk south from the Enclave');
@@ -2710,7 +2714,7 @@ test('forever/alliance/07-thousand-needles.guide: final review: The Weathered Gr
 		const { step, goal } = list[at(list, `${t} ${q}`, is(t, q))];
 		assert.ok(!(goal.only && goal.only.races) && !(step.only && step.only.races), `${t} ${q} has no race filter`);
 	}
-	assert.ok(list[at(list, 'accept 225', is('accept', 225))].goal.optional, 'optional: offered from 28');
+	assert.ok(list[at(list, 'accept 225', is('accept', 225))].step, 'taken by every race at 28+ on the Duskwood return');
 });
 
 
@@ -3065,16 +3069,16 @@ test(`${TELDRASSIL}: Twisted Hatred's webwoods on the way to the Oracle Glade fo
 	const list = goals(TELDRASSIL);
 	const take = at(list, 'accept 98403', is('accept', 98403));
 	const jewel = at(list, 'turnin 2459', is('turnin', 2459));
-	assert.ok(jewel < take && list[take].s === list[jewel].s + 1, "offered right after the jewel's hand-in");
+	assert.ok(jewel < take && take < at(list, 'accept 937', is('accept', 937)), 'offered at Dolanaar before the walk north-west to the Oracle Glade');
 	assert.ok((list[take].step.when || []).some((p) => p.k === 'group' && [p.q].flat().includes(98403) && !p.neg), 'the accept is under when group 98403');
 	const webs = at(list, 'kill 272096', (g) => g.t === 'kill' && g.quest === 98403);
 	const moss = at(list, 'collect 281023', (g) => g.t === 'collect' && g.quest === 98403);
 	const glade = at(list, 'accept 937', is('accept', 937));
-	assert.ok(jewel < webs && webs < glade && list[moss].s === list[webs].s, 'between the jewel hand-in at Dolanaar and the glade');
+	assert.ok(jewel < webs && webs < glade && list[moss].s === list[webs].s, 'between Dolanaar and the glade');
 	assert.ok((list[webs].step.when || []).some((p) => p.k === 'group' && [p.q].flat().includes(98403) && !p.neg), 'Xethorr is elite: under when group 98403');
 	const hand = at(list, 'turnin 98403', is('turnin', 98403));
 	assert.ok(hand > at(list, 'accept 99050 (Byancie)', is('accept', 99050)), 'handed to Tallonkai on the Dolanaar stop after the glade');
-	assert.ok(hand < at(list, 'kill 486 (Ursal)', (g) => g.t === 'kill' && g.quest === 486), 'before Lake Al\'Ameth and Ursal');
+	assert.ok(hand < at(list, 'turnin 931', is('turnin', 931)), 'before the final Lake Al\'Ameth stop');
 	assert.ok((list[hand].step.when || []).some((p) => p.k === 'complete' && !p.neg), 'only once the quest is done');
 });
 

@@ -509,6 +509,7 @@ step Brill
   accept 1478 only Warlock            -- Ageron Kargal: Carendin Halgar in the Undercity takes it
   train class
   turnin 355                          -- Magistrate Sevren, in the town hall
+  accept 408                          -- Magistrate Sevren: Agamand Family Crypt, on the way to Leonid
   accept 96895                        -- Deathguard Terrence, if you were below 10 on the last Brill visit
 
 # ---------------------------------------------------------------- Class errands
@@ -617,6 +618,13 @@ step Clyde Kellen
 
 # ---------------------------------------------------------------- Leonid, then on to the Barrens
 
+step The Family Crypt
+  zone Tirisfal Glades
+  tip On the way north-west past Agamand Mills toward Leonid: enter the Family Crypt north of the mills. Clear the Wailing and Rotting Ancestors (9-11) on the way in, then defeat Captain Dargol (13) inside for his skull.
+  kill 1534 quest 408.1
+  kill 1530 quest 408.2
+  collect 3082 quest 408.3            -- Dargol's Skull
+
 step Leonid Barthalomew the Revered
   tip North-west from Brill past Agamand Mills to the Whispering Forest. Leonid stands just north of Hilda's camp.
   turnin 96899
@@ -700,4 +708,5 @@ step Back to Tirisfal Glades
 step Brill
   zone Tirisfal Glades
   turnin 95314                        -- Carolai Anise, inside
+  turnin 408                          -- Magistrate Sevren, in the town hall
   note The next guide walks south from Brill into Silverpine Forest.

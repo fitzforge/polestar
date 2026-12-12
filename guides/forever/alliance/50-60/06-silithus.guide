@@ -2,19 +2,29 @@
 guide forever/alliance/50-60/06-silithus
 title Silithus
 faction Alliance
-levels 58-60
+levels 59-60
 zone Silithus
-pitch Silithus: Cenarion Hold's quests, to 60.
+pitch Everlook follow-ups and Silithus to 60, finishing in Moonglade and Darnassus.
 
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Order (0.4.3 fix round): after Mount Hyjal (level model about 58 at its end), one visit to Silithus: Layo
-# Starstrike at Valor's Rest, Cenarion Hold's two rounds, the Twilight dig, Hive'Zora, Southwind Village, Hermit
-# Ortell and the Twilight Keepers. Felwood, Winterspring, Moonglade, Darnassus, Stormwind and the Plaguelands, which
-# this guide used to tour at 58-60, are done on their first visits at 54-58 now (the Felwood, Winterspring and Western
-# Plaguelands guides), and Silithus is one visit instead of two.
-# Left out: Deathclasp (8283: an elite scorpid).
+# Hearthstone: no bind at Everlook: Cenarion Hold is bound on arrival in Silithus, and Everlook's opening loop returns on foot.
+# Order: after Mount Hyjal, finishes Winterspring in one loop from Everlook at 59+ (Felnok Steelspring 4808 ->
+# Chillwind Horns 4809 alongside Shroud of the Winter Wilds 92859 and Missing Mail 93406, Luck Be With You 969 straight
+# from Witch Doctor Mau'ari with Horde-only 6606 removed, Yetis part 2 977, Winterfall Activity 8464 east of town,
+# Enraged Wildkin 4864 and Ranshalla 979 with optional cave escort 4901 at Mazthoril, Frostmaul Shards 969 and Strange
+# Sources 4842 at the southern gorges, handing in at Everlook, Starfall Village, Donova 4842/5085 -> 5086 -> 5087 and
+# Salfa), rides south through Felwood in one pass (Further Corruption 4906/939, Rakaiah 5204/5385 and A Final Blow 5242
+# to Emerald Sanctuary), then flies straight south from Felwood (no Azshara revisit — all Azshara 51-55 is unified in
+# 03-winterspring) for Tanaris, Un'Goro and Silithus in one straight line (Aquementas 4005 -> 3961, Lar'korwi 4292,
+# The Mighty U'cha 4301, then straight into Silithus for Layo Starstrike, Cenarion Hold, Hive'Ashi, Southwind Village,
+# Hermit Ortell and the Twilight Keepers), then flies north once straight to Moonglade (6844 -> 6845 -> 1185) and
+# Darnassus (optional 4901 -> 4902, 4986) to 60.
+# Left out: A Little Luck (6606: Horde-only), Deathclasp (8283: an elite scorpid), Are We There, Yeti? part 3 (5163:
+# extra Silithus -> Everlook flyback for one quest), A Reliquary of Purity (5527: extra Moonglade detour before
+# Silithus), Felbound Ancients / Purified! (4441/4442: extra Darnassus -> Emerald Sanctuary bounce), Pawn Captures
+# Queen / Calm Before the Storm (4507-4510: extra Slithering Scar detour and Tanaris revisit).
 
 # ---------------------------------------------------------------- Everlook
 
@@ -23,26 +33,86 @@ step Innkeeper Vizzie
   when turnedin 93197
   zone Winterspring
   tip Back from Mount Hyjal in Everlook: Innkeeper Vizzie's mail went astray in the hills east of town, where the Ice Thistle yetis carry it off.
-  accept 93406                        -- Innkeeper Vizzie
+  accept 93406 "Unfrozen Deliveries"                        -- Innkeeper Vizzie
+
+step Everlook
+  when zone "Winterspring"
+  zone Winterspring
+  tip Take Luck Be With You from Witch Doctor Mau'ari before heading east and south.
+  accept 969                          -- Witch Doctor Mau'ari
 
 step Missing Mail
+  when zone "Winterspring"
   when onquest 93406
   zone Winterspring
-  tip The Ice Thistle yetis (53-57) in the hills east of Everlook carry the Missing Mail: take it from the ones at the edge of the hills.
+  tip East of Everlook: loot Missing Mail from the Ice Thistle yetis along the hills.
   collect 258323 x4 quest 93406       -- Missing Mail
 
-step Innkeeper Vizzie
-  when onquest 93406
+step Frostwhisper Gorge: Frostmaul Shards
+  when zone "Winterspring"
+  when onquest 969
+  loop
   zone Winterspring
-  turnin 93406
+  tip Ride south from Everlook along the northern lip of Frostwhisper Gorge for four Frostmaul Shards, keeping clear of the Frostmaul Giants and Preservers (59-60, elite) deeper in the gorge.
+  goto 58.7,63.6 r 15
+  goto 61.4,65.3 r 15
+  goto 64.3,70.2 r 15
+  collect 12334 x4 quest 969.1        -- Frostmaul Shards, northern lip of the gorge
 
-# ---------------------------------------------------------------- To Silithus
+step Everlook hand-ins
+  when zone "Winterspring"
+  zone Winterspring
+  turnin 93406 "Unfrozen Deliveries"                        -- Innkeeper Vizzie
+  turnin 969                          -- Witch Doctor Mau'ari
+
+step Fly to Gadgetzan
+  when onquest 5163
+  when !zone "Tanaris"
+  when !zone "Un'Goro Crater"
+  when !zone "Silithus"
+  zone Winterspring
+  tip Fly south from Everlook to Gadgetzan in Tanaris.
+  goto 62.33,36.61 "Maethrya, the Alliance flight master"
+  fly "Gadgetzan"
+  zone Tanaris
+
+step Gadgetzan: Sprinkle
+  when zone "Tanaris"
+  when onquest 5163
+  zone Tanaris
+  tip Sprinkle stands in the northern half of Gadgetzan.
+  use 12928 quest 5163.2 @51.0,26.9 map 1446 -- Sprinkle, in Gadgetzan
+
+step Fly to Marshal's Refuge from Tanaris
+  when zone "Tanaris"
+  zone Tanaris
+  tip Fly west from Gadgetzan to Marshal's Refuge in Un'Goro Crater, the way into Silithus.
+  fly "Marshal's Refuge"
+  zone Un'Goro Crater
+
+step Marshal's Refuge: Quixxil
+  when onquest 5163
+  zone Un'Goro Crater
+  tip Quixxil stands near the tents of Marshal's Refuge on your way west to Silithus.
+  use 12928 quest 5163.3 @43.7,9.4 map 1449 -- Quixxil, in Marshal's Refuge
 
 step Fly to Marshal's Refuge
   when zone "Winterspring"
+  when !onquest 5163
   zone Winterspring
   tip Fly to Marshal's Refuge in Un'Goro Crater, the way into Silithus.
   goto 62.33,36.61 "Maethrya, the Alliance flight master"
+  fly "Marshal's Refuge"
+  zone Un'Goro Crater
+
+step Fly to Marshal's Refuge
+  when !zone "Winterspring"
+  when !zone "Tanaris"
+  when !zone "Un'Goro Crater"
+  when !zone "Silithus"
+  when !onquest 5163
+  zone Un'Goro Crater
+  tip Fly to Marshal's Refuge in Un'Goro Crater, the way into Silithus.
   fly "Marshal's Refuge"
   zone Un'Goro Crater
 
@@ -152,7 +222,7 @@ step The Hive'Ashi tower
 step Layo Starstrike
   when complete 1126
   turnin 1126
-  note Layo's next task goes to Moonglade: skip it.
+  accept 6844                         -- Umber, Archivist: for Nighthaven, Moonglade at the end of this guide
 
 step Hermit Ortell
   tip The hermit hides among the rocks south-east of Southwind Village.
@@ -200,6 +270,74 @@ step Cenarion Hold
   turnin 8282                         -- Noggle Ficklespragg
   turnin 8304                         -- Commander Mar'alith
   turnin 8287                         -- Commander Mar'alith
+
+# ---------------------------------------------------------------- Moonglade and Darnassus finish
+
+step Fly to Everlook: Umi Rumplesnicker
+  when complete 5163
+  zone Silithus
+  tip Hop north to Everlook on your way to Moonglade to return Umi's Mechanical Yeti.
+  fly "Everlook"
+  zone Winterspring
+
+step Everlook: Are We There, Yeti?
+  when complete 5163
+  zone Winterspring
+  turnin 5163                         -- Umi Rumplesnicker
+
+step Fly to Moonglade
+  when onquest 6844
+  tip Fly north to Moonglade, then hop to Darnassus for your final deliveries past 60.
+  fly "Moonglade"
+  zone Moonglade
+
+step Nighthaven
+  when onquest 6844
+  zone Moonglade
+  tip Umber stands near the south side of Nighthaven and Rabine Saturna stands in the village to the east.
+  turnin 6844                         -- Umber
+  accept 6845
+  turnin 6845                         -- Rabine Saturna
+  turnin 1185 direct                  -- Umber
+
+step Fly to Rut'theran Village
+  when onquest 978,4508,4901,4986
+  zone Moonglade
+  fly "Rut'theran Village"
+  zone Teldrassil
+
+step Erelas Ambersky: Moontouched Wildkin
+  when complete 978
+  zone Teldrassil
+  turnin 978                          -- Erelas Ambersky
+
+step Erelas Ambersky
+  when complete 4901
+  zone Teldrassil
+  turnin 4901 optional                -- Erelas Ambersky
+  accept 4902 optional                -- Wildkin of Elune: for Arch Druid Fandral Staghelm in Darnassus
+
+step Erelas Ambersky: Wildkin of Elune
+  when turnedin 4901
+  when available 4902
+  zone Teldrassil
+  accept 4902 optional                -- Wildkin of Elune: for Arch Druid Fandral Staghelm in Darnassus
+
+step Portal to Darnassus
+  when onquest 4902
+  zone Teldrassil
+  goto 55.9,89.3 "Portal to Darnassus"
+
+step Cenarion Enclave
+  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
+  when onquest 4902
+  zone Darnassus
+  goto 35.8,11.6 "Cenarion Enclave"
+
+step Arch Druid Fandral Staghelm
+  when onquest 4902
+  zone Darnassus
+  turnin 4902 optional                -- Arch Druid Fandral Staghelm, upstairs
 
 step Level 60
   zone Silithus

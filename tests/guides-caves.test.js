@@ -42,7 +42,7 @@ const CASES = [
 	})),
 	{
 		// Meta (#3996): the arrow led onto Dreadmaul Rock above Krom'Grul, who stands inside its caves.
-		guide: 'forever/horde/50-60/01-un-goro-crater.guide',
+		guide: 'forever/horde/50-60/04-azshara.guide',
 		target: (g) => g.t === 'collect' && g.item === 11058, // Sha'ni's Nose-Ring, from Krom'Grul
 		mouth: { map: 1428, x: 82.7, y: 38.9 }, // where the reporter went in, read with /polestar where
 		tip: /caves and mine tunnels of Dreadmaul Rock/,
@@ -189,7 +189,7 @@ const SPOTS = [
 	{
 		// gidi_ (#4352): the Incendosaurs' camps are in the tunnels under Searing Gorge, their centres 19 to 26 yd from
 		// the nearest spawn: each takes the nearest within its own radius.
-		guide: 'forever/horde/40-50/04-tanaris.guide',
+		guide: 'forever/horde/40-50/05-the-hinterlands.guide',
 		target: (g) => g.t === 'kill' && g.npc === 9318,
 		z: [136.1, 151.4, 166.3, 168.1],
 	},
@@ -197,7 +197,7 @@ const SPOTS = [
 		// gidi_ (#4363): Harbinger Balthazad walks round the Undercity's Trade Quarter; his spots take his one spawn's
 		// height, not the ruins' above, and his point the floor players stand on there (a goal-heights.json record: the
 		// spawn's -57.1 falls between the point's two floors, -62 and -52).
-		guide: 'forever/horde/50-60/01-un-goro-crater.guide',
+		guide: 'forever/horde/50-60/04-azshara.guide',
 		target: (g) => g.t === 'accept' && g.npc === 10879,
 		z: [-57.1, -57.1, -57.1],
 		point: -62,
@@ -208,7 +208,9 @@ for (const c of SPOTS) {
 	test(`${c.guide}: every spawn spot of the goal carries its floor's height (${c.z.join(', ')})`, { skip }, () => {
 		const goal = compiled(c.guide).steps.flatMap((step) => step.goals).find(c.target);
 		assert.ok(goal, 'the target goal is in the guide');
-		assert.deepEqual((goal.spots || []).map((s) => s.z), c.z, JSON.stringify(goal.spots));
+		// Compare sorted heights so the tour's approach direction (north-to-south vs south-to-north) does not fail the floor-height check.
+		const sorted = (arr) => [...arr].sort((a, b) => a - b);
+		assert.deepEqual(sorted((goal.spots || []).map((s) => s.z)), sorted(c.z), JSON.stringify(goal.spots));
 		if (c.point !== undefined) assert.equal(goal.z, c.point, JSON.stringify(goal));
 	});
 }

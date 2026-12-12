@@ -9,7 +9,9 @@ next forever/alliance/07-thousand-needles
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Added here: Daily Delivery (469: Einar Stonegrip by Howin to James Halloran); Velinde Starsong, Velinde's Effects and The Barrens Port (1037-1039: Melyria at the end of the Ashenvale trip, then a Rut'theran hop from Auberdine to Thyn'tel Bladeweaver in Darnassus before the boat; 1039 goes to Ratchet in 30-40).
+# Added here: Daily Delivery (469: Einar Stonegrip by Howin to James Halloran), Slowing the Orc Advance (86757: Shandrina
+# at Silverwind Refuge, worked on the southern border Horde Grunts and Scouts east of Ran Bloodtooth). Left out: Velinde Starsong (1037-1039)
+# and the Caravan Road chain, which required an Auberdine -> Rut'theran -> Darnassus -> Auberdine ping-pong for 1,200 XP.
 # Hand-ins for quests carried from an older route (0.3.4's Darkshore before the 0.3.5 re-order, or a
 # guide left early): Therylune's Escape (945), Trek to Ashenvale (990), The Tower of Althalaxx (967) and
 # Expanding Horizons (97914) on the stops this guide already makes at their enders, each only while
@@ -275,13 +277,16 @@ step Whelgar's Excavation Site
 
 step Whelgar's Excavation Site: kill these as you meet them
   zone Wetlands
-  tip The relics lie in the dig itself. Sarltooth, a big Razormaw, prowls the raptor valley just west of it.
-  tip Goaz Warders (elite, 32) stand among the relics and the Loose Soil: work around them; don't pull them.
+  loop
+  tip The relics lie along the outer northern and western edges of the dig. Sarltooth, a big Razormaw, prowls the raptor valley just west of it.
+  tip Goaz Warders (elite, 32) stand among the relics and the Loose Soil: stick to the outer edges and work around them; don't pull them.
+  goto 33.9,46.5
+  goto 32.2,50.8
   collect 2658 quest 299                  -- Ados Fragment
   collect 2659 quest 299                  -- Modr Fragment
   collect 2660 quest 299                  -- Golm Fragment
   collect 2661 quest 299                  -- Neru Fragment: the Loose Soil
-  collect 3638 quest 296                  -- Sarltooth's Talon
+  collect 3638 quest 296 @33.26,51.51 map 1437 era -- Sarltooth's Talon
 
 step Ormer and Whelgar
   turnin 296                              -- Ormer Ironbraid
@@ -362,6 +367,15 @@ step Dragonmaw Gates: kill these as you meet them
   collect 280103 quest 98245.1            -- Razormaw Incisor
   collect 280132 quest 98246.1 @69.2,32.7 -- Perfect Razormaw Egg
 
+step The Algaz Gauntlet
+  when onquest 455
+  zone Wetlands
+  tip Before heading north to Dun Modr, swing south-west to the Dun Algaz pass for Dragonmaw Scouts and Grunts (19-21), then hand in to Valstag Ironjaw along the road.
+  kill 2103 quest 455.1 @47.8,75.8 map 1437 -- Dragonmaw Scout
+  kill 2102 quest 455.2 @47.5,75.5 map 1437 -- Dragonmaw Grunt
+  complete 455 @53.7,70.3 map 1437        -- Traverse Dun Algaz
+  turnin 455                              -- Valstag Ironjaw
+
 step Longbraid the Grim
   when onquest 472
   tip North-west to the road and north along it to Dun Modr. Longbraid the Grim and Rhag Garmason stand together in the dwarves' camp on the east side of the road; the Dark Iron ruins west of it are full of elites: keep to the road.
@@ -369,7 +383,8 @@ step Longbraid the Grim
   turnin 472                              -- Longbraid the Grim
 
 step Dun Modr
-  tip Rhag Garmason stands beside Longbraid in the dwarves' camp at Dun Modr, east of the road; keep out of the Dark Iron ruins west of it, where Modr (32, elite) walks.
+  tip Rhag Garmason and Ashlan Stonesmirk stand beside Longbraid in the dwarves' camp at Dun Modr, east of the road; keep out of the Dark Iron ruins west of it, where Modr (32, elite) walks.
+  turnin 161                              -- Ashlan Stonesmirk, from Chief Engineer Hinderweir VII in Loch Modan
   accept 631                              -- Rhag Garmason
 
 step Ebenezer Rustlocke
@@ -393,8 +408,8 @@ step The Cache of Explosives
 
 step Waterlogged Envelope
   tip In the river under the Arathi end of the span, a Waterlogged Envelope lies on the bottom: Sara Balloo in Ironforge, at the end of this guide, takes it.
-  collect 4433 x1 optional @44.3,92.9 map 1417 -- Underwater
-  accept 637 optional
+  collect 4433 x1 @44.3,92.9 map 1417 -- Underwater
+  accept 637
 
 step Rhag Garmason again
   zone Wetlands
@@ -712,6 +727,11 @@ step Mystral Lake
   collect 5455 quest 1016 @49.6,71.3      -- Kill the elementals for 5 Intact Elemental Bracers, then use the Divining Scroll
   turnin 1016
 
+step Shandrina
+  zone Ashenvale
+  tip Shandrina stands at Silverwind Refuge on the east shore of Mystral Lake, on the road down to Krolg.
+  accept 86757                        -- Shandrina: Slowing the Orc Advance, Horde Grunts and Scouts south-east of Krolg
+
 step Krolg
   tip Krolg, a furbolg untouched by the corruption, sits south of the road below Mystral Lake. He only speaks to a furbolg, and Dartol's Rod of Transformation makes you one.
   use 5462 @50.8,75.0 map 1440
@@ -724,17 +744,30 @@ step Ran Bloodtooth
   kill 3932 quest 1045.1              -- Bloodtooth Guard
   collect 5388 quest 1045.2           -- Ran Bloodtooth's Skull, from Ran Bloodtooth
 
+step Warsong border camp
+  zone Ashenvale
+  tip Follow the southern woods east from Ran Bloodtooth: Horde Grunts (29-30) and Horde Scouts (26-28) patrol the southern approach to the Barrens border and drop the swords and daggers.
+  loop
+  goto 71.7,80.5 map 1440 era r 100
+  goto 70.9,82.0 map 1440 era r 100
+  collect 279505 quest 86757.1 -- Jagged Orcish Sword, from Horde Grunts
+  collect 279507 quest 86757.2 -- Curved Orcish Dagger, from Horde Scouts
+
 step Krolg
   turnin 1045
   accept 1046
   complete 1046
+
+step Shandrina
+  zone Ashenvale
+  tip North past Mystral Lake to Shandrina at Silverwind Refuge, then west along the southern hills to the Shrine of Aessina.
+  turnin 86757                        -- Shandrina
 
 # ---------------------------------------------------------------- The western posts, then Astranaar
 
 step Melyria and Illiyana
   tip West from Krolg along the southern hills to the Shrine of Aessina: Melyria and Illiyana stand together by it.
   turnin 1022                         -- Sentinel Melyria Frostshadow
-  accept 1037                         -- Sentinel Melyria Frostshadow: for Thyn'tel Bladeweaver in Darnassus, a hop from Auberdine on the way to the boat
 
 step Illiyana
   when complete 1031
@@ -761,6 +794,7 @@ step Delgren the Purifier
 step Delgren the Purifier
   tip North to Maestra's Post.
   turnin 1140
+  accept 1167                             -- For Balthule Shadowstrike north of Auberdine, right off your flight back
 
 step Dal Bloodclaw
   when !turnedin 1054
@@ -780,45 +814,20 @@ step Fly to Auberdine
   fly "Auberdine"
   zone Darkshore
 
-# ---------------------------------------------------------------- Darnassus: Velinde Starsong
-
-step Fly to Rut'theran Village
+step Balthule Shadowstrike
+  when onquest 1167
   zone Darkshore
-  when onquest 1037
-  tip From Auberdine's flight master, a short flight over the water to Rut'theran Village.
-  goto 36.4,45.6 "Auberdine flight master"
-  fly "Rut'theran Village"
+  tip Head north-east up the road from Auberdine to Balthule Shadowstrike outside the Tower of Althalaxx.
+  turnin 1167                             -- Balthule Shadowstrike
+  accept 1143                             -- Athrikus Narassin stands inside the tower right beside him
 
-step Into Darnassus
-  zone Darnassus
-  when onquest 1037
-  tip Through the pink portal at Rut'theran Village, up into Darnassus.
-  goto 85.7,35.9 "Into Darnassus"
-
-step Thyn'tel Bladeweaver
-  zone Darnassus
-  when onquest 1037
-  tip Thyn'tel Bladeweaver stands on the Warrior's Terrace in the north of the city; Velinde's Locker is in the south of it.
-  turnin 1037                         -- Thyn'tel Bladeweaver
-  accept 1038
-
-step Velinde's Locker
-  zone Darnassus
-  when onquest 1038
-  collect 5520 quest 1038             -- Velinde's Journal, in Velinde's Locker
-
-step Thyn'tel Bladeweaver
-  zone Darnassus
-  when complete 1038
-  turnin 1038                         -- Thyn'tel Bladeweaver
-  accept 1039                         -- Thyn'tel Bladeweaver: for Wharfmaster Dizzywig in Ratchet, on your Dustwallow Marsh trip at about 33 (30-40)
-
-step Fly to Auberdine
-  zone Darnassus
-  when zone "Darnassus"
-  tip Back through the portal to Rut'theran Village and fly to Auberdine for the boat.
-  fly "Auberdine"
+step The Tower of Althalaxx
+  when onquest 1143
   zone Darkshore
+  tip Clear into the Tower of Althalaxx for Athrikus Narassin (31) and take his head back to Balthule outside.
+  collect 5383 quest 1143 @56.0,26.3 map 1439 -- Athrikus Narassin's Head
+  turnin 1143                             -- Balthule Shadowstrike
+  accept 981                              -- For Delgren the Purifier at Maestra's Post on your next Ashenvale visit: keep it
 
 # ---------------------------------------------------------------- Menethil Harbor
 
@@ -871,6 +880,14 @@ step King Magni Bronzebeard
   when onquest 683
   tip King Magni Bronzebeard holds court in the High Seat.
   turnin 683
+  accept 686                          -- King Magni Bronzebeard: for Grand Mason Marblesten, next door in Ironforge
+
+step Grand Mason Marblesten
+  zone Ironforge
+  when onquest 686
+  tip Grand Mason Marblesten stands in the Commons, near the Mystic Ward entrance: his Alterac Granite lies on the road out of Southshore in the Arathi Highlands guide.
+  turnin 686
+  accept 689                          -- Grand Mason Marblesten: keep it for the Alterac Mountains trip in 30-40/05
 
 step Tram to Stormwind
   zone Ironforge

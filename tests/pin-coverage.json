@@ -709,6 +709,10 @@
 			"title": "Wrong location",
 			"why": "closed as completed after the 0.4.0 regression audit (2026-11-16) with no test naming it; not yet checked: pin it or say why nothing can be checked"
 		},
+		"2754": {
+			"title": "Cursor indicator missing in \"What went wrong?\"",
+			"why": "NOT-A-FIX: toniles checked it in game on 0.4.3.1 (the caret shows while typing and a click places it), and the pull request held for it (#2886) closed unmerged; the report box's caret and scrolling work came with #1905, pinned in tests/ui-report.test.js; no change made for this report"
+		},
 		"2807": {
 			"title": "Feature: see what the recordings say about kill time by class, mob level and elites",
 			"why": "PINNED (pr-test): an enhancement, built by #2798 (forge sim fights); its tests are still present: rust/crates/forge/tests/fights.rs (a_sample_is_the_seconds_between_two_kills_less_the_walk, kills_that_are_no_solo_fight_are_left_out, the_fit_gives_back_the_terms_the_players_were_made_from)"
@@ -749,6 +753,10 @@
 			"title": "Navigation is wrong, need to run up higher for the quest NPC to turn in the q...",
 			"why": "HOLDS (data): data-only, the turn-in goal sits at Jereman's (267158) own spot from the data, 41.65,45.92 on map 2482, where players' recordings show the quest handed in; nothing in the guide or code changed for it"
 		},
+		"3638": {
+			"title": "Polestar Client - Doubled message after updating",
+			"why": "HOLDS (client): the Polestar Client's Update all message (apps/client/src-tauri/src/manager.rs, community.rs, #3953), outside the addon's and forge's tests; the Client has no test harness for its messages"
+		},
 		"3749": {
 			"title": "next: a post-merge gate fails (077242403b)",
 			"why": "NOT-A-FIX: an automatic post-merge gates report on next (next-gates.yml), closed by the workflow once every gate passed again; the failures it reported were fixed in their own pull requests, and the gates themselves are the check"
@@ -765,6 +773,10 @@
 			"title": "thorium plated dagger",
 			"why": "HOLDS (data): data-only, forever-db/corrections/items.json takes the Dark Iron Kidnapper (15692) off Thorium Plated Dagger's (10551) droppers (#4010), from players' recordings; it reaches the step through the data build and shows in the release's data diff"
 		},
+		"3995": {
+			"title": "Pathing issue",
+			"why": "HOLDS (nav): fixed in the walking maps (#5163, #5619: the walls duskwood-stv-ridge-east and duskwood-stv-ridge-north in rust/crates/forge-nav/src/pack/joins.json); held by the nav eval pathing case duskwood-rebel-camp-3995 (tools/lib/nav/eval/pathing.json), which runs on the walking maps, not in the test suites"
+		},
 		"4054": {
 			"title": "Bug: Delivering Closure doesn't give me the arrow route",
 			"why": "HOLDS (data): data-only, forever-db/corrections/quests.json starts Delivering Closure (94893) at Demar Brant (257558) in Farholde Keep, as 32 recorded players took it (#4160); it reaches the step through the data build and shows in the release's data diff"
@@ -772,6 +784,10 @@
 		"4141": {
 			"title": "Process 0.4.4: Drop the per-PR Release data job; data suites run per data PR and at freeze",
 			"why": "NOT-A-FIX: a CI process change (#4156: the Release data job runs for data changes and at freeze, not on every pull request); workflows are not covered by the test suites"
+		},
+		"4170": {
+			"title": "The Ancient Egg: the route still flies to Hammerfall; the walking maps don't join Jintha'Alor's side of the Hinterlands to Revantusk's",
+			"why": "HOLDS (nav): fixed in the walking maps (#5554, #5619: the joins hinterlands-jinthaalor-path-ramp and hinterlands-jinthaalor-path-terrace in rust/crates/forge-nav/src/pack/joins.json, the path up to Jintha'Alor from Revantusk Village); no pathing case holds it yet, and the walking maps are not in the test suites"
 		},
 		"4234": {
 			"title": "CI: the public data has no travel.json, so the travel tests skip or pass as known on every pull request",
@@ -785,6 +801,10 @@
 			"title": "Faster way",
 			"why": "HOLDS (nav): fixed by 0.4.4.2's walking maps, checked on them from the report's spot in Razor Hill (z 28): the walk goes straight up the hill to the tower door and up its stairs to Furl Scornbrow (180 yd), where players' recordings go; no pathing case holds it yet, and the walking maps are not in the test suites"
 		},
+		"4340": {
+			"title": "Awkward/unclear phrasing",
+			"why": "HOLDS (text): the While you're here off-route tooltip's wording (addon/Polestar/Core/Engine.lua:18269 and the nine translations, 54d7c2f0c1); a wording change has no behaviour to pin"
+		},
 		"4354": {
 			"title": "English text in russian version",
 			"why": "HOLDS (guide text): the Russian translation of the Darkshore steps' underwater Thresher Eyes note, in both Alliance Darkshore guides and the addon's texts (#5166); guide text, with nothing for a test to check beyond the translation checks (forge i18n check)"
@@ -796,6 +816,10 @@
 		"4372": {
 			"title": "next: a post-merge gate fails (f4f346aa25)",
 			"why": "NOT-A-FIX: an automatic post-merge gates report on next (next-gates.yml), closed by the workflow once every gate passed again; the failures it reported were fixed in their own pull requests, and the gates themselves are the check"
+		},
+		"4373": {
+			"title": "Krol'dok Stronghold wrong location",
+			"why": "HOLDS (data): data/codex/entrances.json kroldok-stronghold at 37.5,38.2, the cave on the hill, from players' recordings (25 people walking in), where the pick-up leads"
 		},
 		"4378": {
 			"title": "Pathing issue : tries to make me climb that un-climable mountain",
@@ -813,13 +837,37 @@
 			"title": "Wrong path for the gorishi hive",
 			"why": "HOLDS (nav): fixed by the next release's walking maps, checked on them from the cave entrance in the south of Un'Goro (50,80): the walk goes in and down to the mound at 48,85 (232 yd, no wall crossed), within about 35 yd of the way players' recordings take through the tunnels; no pathing case holds it yet, and the walking maps are not in the test suites"
 		},
+		"4481": {
+			"title": "Thunder Lizard Tail",
+			"why": "HOLDS (guide): the Cooking guide's default way no longer asks for Thunder Lizard Tails; the step (guides/forever/professions/cooking.guide:469) runs only on the meat way (when way meat) and gathers from the nearest herds (nearest gather)"
+		},
 		"4510": {
 			"title": "Feature: Show Quest Item Drop Rates on Enemy Tooltips",
 			"why": "NOT-A-FIX: closed by its requester, who found the feature already there; no change made"
 		},
+		"4513": {
+			"title": "Second half of trial of the sea lion doesn't start",
+			"why": "HOLDS (guide): guides/forever/class/druid/aquatic-form.guide:103 and :167 join the two halves at the Shrine of Remulos (use 15883 quest 272.1 / 30.1 @36.0,41.4) before the hand-in"
+		},
+		"4564": {
+			"title": "i took directions for the quest \"The Ancient Egg\" and it had me take the boat",
+			"why": "HOLDS (nav): fixed in the walking maps (#5554, #5619: the joins hinterlands-jinthaalor-path-ramp and hinterlands-jinthaalor-path-terrace in rust/crates/forge-nav/src/pack/joins.json, the path up to Jintha'Alor from Revantusk Village), the same fix as #4170: the route no longer sends players to Hammerfall for The Ancient Egg; no pathing case holds it yet, and the walking maps are not in the test suites"
+		},
 		"4566": {
 			"title": "Weird pathing",
 			"why": "HOLDS (nav): fixed by the next release's walking maps, checked on them from the report's spot (48.94,29.96): the walk to the Talonbranch Glade flight master is 1,693 yd against the 1,511 yd players' recordings take, measured flat, no longer far round the pond; no pathing case holds it yet, and the walking maps are not in the test suites"
+		},
+		"4569": {
+			"title": "Buy Pattern: Azure Silk Cloak In Dalaran",
+			"why": "HOLDS (data): forever-db/corrections/npcs.json gives Norvin Alderman the Alliance side (players' recordings: 7 people, all Alliance), so the Tailoring guide no longer offers him to the Horde"
+		},
+		"4580": {
+			"title": "Lar'Korwi quest",
+			"why": "HOLDS (guide): the Lar'korwi step has a use row for each item: Torwa's Pouch, the Preserved Threshadon Meat and the Preserved Pheromone Mixture (guides/forever/alliance/50-60/03-winterspring.guide:288-290, guides/forever/horde/50-60/06-silithus.guide:329-331)"
+		},
+		"4636": {
+			"title": "blood tinged skies \"dreams\" questline",
+			"why": "HOLDS (data): forever-db/corrections/quests.json starts Demon Dogs, Blood Tinged Skies and Carrion Grubbage with Tirion Fordring at his house (npc 1855), not Lord Tirion Fordring in Hearthglen (recordings: 25 accepts at the house)"
 		},
 		"4661": {
 			"title": "Wailing Caverns Quests Location - Nalpak",
@@ -869,6 +917,10 @@
 			"title": "Trisfal Glades Alliance Repair suggestion",
 			"why": "HOLDS (data): data-only, forever-db/corrections/npcs.json marks Argent Quartermaster Hasana (10856) at the Bulwark as Horde from an in-game check (#5457), so Nearby's repair row no longer offers her to Alliance players; it reaches Nearby through the data build and shows in the release's data diff"
 		},
+		"5353": {
+			"title": "Wrong step: 38-39 Swamp of Sorrows, step 27",
+			"why": "NOT-A-FIX: closed by its reporter without the report at the wrong spot that was asked for; no change made"
+		},
 		"5355": {
 			"title": "Wrong path to the Undercity Apothecary",
 			"why": "HOLDS (nav): fixed in the walking maps (#5492 in #5520: the drop undercity-apothecarium-drop in rust/crates/forge-nav/src/pack/joins.json, 30 of 31 recorded players); held by the nav eval pathing case uc-apothecarium-faranell-5355 (tools/lib/nav/eval/pathing.json), which runs on the walking maps, not in the test suites"
@@ -885,85 +937,33 @@
 			"title": "Bug: I cannot ask Deathguard Kristof for his report, since he has none.",
 			"why": "NOT-A-FIX: closed by its reporter, who had misread the quest's dialog; no change made"
 		},
-		"5628": {
-			"title": "Bug: Problème de pathfinding avec les ascensseurs",
-			"why": "NOT-A-FIX: closed by its reporter a minute after filing it, with no comment; no change made"
-		},
-		"3995": {
-			"title": "Pathing issue",
-			"why": "HOLDS (nav): fixed in the walking maps (#5163, #5619: the walls duskwood-stv-ridge-east and duskwood-stv-ridge-north in rust/crates/forge-nav/src/pack/joins.json); held by the nav eval pathing case duskwood-rebel-camp-3995 (tools/lib/nav/eval/pathing.json), which runs on the walking maps, not in the test suites"
-		},
-		"4170": {
-			"title": "The Ancient Egg: the route still flies to Hammerfall; the walking maps don't join Jintha'Alor's side of the Hinterlands to Revantusk's",
-			"why": "HOLDS (nav): fixed in the walking maps (#5554, #5619: the joins hinterlands-jinthaalor-path-ramp and hinterlands-jinthaalor-path-terrace in rust/crates/forge-nav/src/pack/joins.json, the path up to Jintha'Alor from Revantusk Village); no pathing case holds it yet, and the walking maps are not in the test suites"
-		},
-		"4564": {
-			"title": "i took directions for the quest \"The Ancient Egg\" and it had me take the boat",
-			"why": "HOLDS (nav): fixed in the walking maps (#5554, #5619: the joins hinterlands-jinthaalor-path-ramp and hinterlands-jinthaalor-path-terrace in rust/crates/forge-nav/src/pack/joins.json, the path up to Jintha'Alor from Revantusk Village), the same fix as #4170: the route no longer sends players to Hammerfall for The Ancient Egg; no pathing case holds it yet, and the walking maps are not in the test suites"
-		},
-		"5353": {
-			"title": "Wrong step: 38-39 Swamp of Sorrows, step 27",
-			"why": "NOT-A-FIX: closed by its reporter without the report at the wrong spot that was asked for; no change made"
-		},
 		"5556": {
 			"title": "Feature: Optional boss checklist in All Objectives",
 			"why": "NOT-A-FIX: a feature proposal (a boss checklist in the All Objectives tracker) its author asked about before opening a pull request, then closed with no pull request; no change made"
 		},
+		"5628": {
+			"title": "Bug: Problème de pathfinding avec les ascensseurs",
+			"why": "NOT-A-FIX: closed by its reporter a minute after filing it, with no comment; no change made"
+		},
 		"5795": {
 			"title": "Bug: Guide complete page says \"Your level 23\" -- the correct word here is the contraction: \"You're\"",
 			"why": "NOT-A-FIX: closed by its reporter less than a minute after filing; no change made"
-		},
-		"2754": {
-			"title": "Cursor indicator missing in \"What went wrong?\"",
-			"why": "NOT-A-FIX: toniles checked it in game on 0.4.3.1 (the caret shows while typing and a click places it), and the pull request held for it (#2886) closed unmerged; the report box's caret and scrolling work came with #1905, pinned in tests/ui-report.test.js; no change made for this report"
-		},
-		"3638": {
-			"title": "Polestar Client - Doubled message after updating",
-			"why": "HOLDS (client): the Polestar Client's Update all message (apps/client/src-tauri/src/manager.rs, community.rs, #3953), outside the addon's and forge's tests; the Client has no test harness for its messages"
-		},
-		"4340": {
-			"title": "Awkward/unclear phrasing",
-			"why": "HOLDS (text): the While you're here off-route tooltip's wording (addon/Polestar/Core/Engine.lua:18269 and the nine translations, 54d7c2f0c1); a wording change has no behaviour to pin"
-		},
-		"4373": {
-			"title": "Krol'dok Stronghold wrong location",
-			"why": "HOLDS (data): data/codex/entrances.json kroldok-stronghold at 37.5,38.2, the cave on the hill, from players' recordings (25 people walking in), where the pick-up leads"
-		},
-		"4481": {
-			"title": "Thunder Lizard Tail",
-			"why": "HOLDS (guide): the Cooking guide's default way no longer asks for Thunder Lizard Tails; the step (guides/forever/professions/cooking.guide:469) runs only on the meat way (when way meat) and gathers from the nearest herds (nearest gather)"
-		},
-		"4513": {
-			"title": "Second half of trial of the sea lion doesn't start",
-			"why": "HOLDS (guide): guides/forever/class/druid/aquatic-form.guide:103 and :167 join the two halves at the Shrine of Remulos (use 15883 quest 272.1 / 30.1 @36.0,41.4) before the hand-in"
-		},
-		"4569": {
-			"title": "Buy Pattern: Azure Silk Cloak In Dalaran",
-			"why": "HOLDS (data): forever-db/corrections/npcs.json gives Norvin Alderman the Alliance side (players' recordings: 7 people, all Alliance), so the Tailoring guide no longer offers him to the Horde"
-		},
-		"4580": {
-			"title": "Lar'Korwi quest",
-			"why": "HOLDS (guide): the Lar'korwi step has a use row for each item: Torwa's Pouch, the Preserved Threshadon Meat and the Preserved Pheromone Mixture (guides/forever/alliance/50-60/03-winterspring.guide:288-290, guides/forever/horde/50-60/06-silithus.guide:329-331)"
-		},
-		"4636": {
-			"title": "blood tinged skies \"dreams\" questline",
-			"why": "HOLDS (data): forever-db/corrections/quests.json starts Demon Dogs, Blood Tinged Skies and Carrion Grubbage with Tirion Fordring at his house (npc 1855), not Lord Tirion Fordring in Hearthglen (recordings: 25 accepts at the house)"
 		}
 	},
 	"records": {
 		"data/guide-fixes.json fixes 1175-needles-rokalim-back-west": "no guide has quest 1151 (0.4.0)",
-		"data/guide-fixes.json fixes 1333-tear-of-the-moons-twinbraid": "no guide has quest 857 (0.4.0)",
 		"data/guide-fixes.json fixes 1791-sweep-andorhal-araj-accept": "no guide has quest 105 (2026-11-20: Alas, Andorhal left out of the Horde route; its prerequisite 5098 is taken in 50-60/02, so a character starting at 05 never gets it)",
 		"data/guide-fixes.json fixes 1791-sweep-andorhal-araj-shard": "no guide has quest 105 (2026-11-20: Alas, Andorhal left out of the Horde route; its prerequisite 5098 is taken in 50-60/02, so a character starting at 05 never gets it)",
-		"data/guide-fixes.json fixes 1999-feralas-level-45-before-rage-scar": "no guide has quest 7733 (0.4.0)",
 		"data/guide-fixes.json fixes 1999-feralas-pristine-yeti-hide-from-45": "no guide has quest 7735 (0.4.0)",
-		"data/guide-fixes.json fixes 1999-feralas-rage-scar-heads-up": "no guide has quest 7733 (0.4.0)",
-		"data/guide-fixes.json fixes horde-4060-accept-rise-of-the-machines-52": "no guide has quest 4061 (0.4.0)",
+		"data/guide-fixes.json fixes 2448-tanaris-rhapsody-ride-onquest": "no guide has quest 1452 (2026-12-11 route rework: Rhapsody's Kalimdor Kocktail skipped on Alliance 40-50 after cutting the early Hinterlands detour)",
+		"data/guide-fixes.json fixes 3983-shadowprey-drulzegar-first": "no guide has quest 5381 (2026-12-11 route rework: Hand of Iruxos skipped on Horde 30-40/04 so the route stays on-level)",
+		"data/guide-fixes.json fixes a50-stormwind-hop-from-56": "no guide has quest 6182 (2026-12-11 route rework: mid-Plaguelands Stormwind round trip 6182-6184 cut from Alliance 50-60/04-western-plaguelands)",
+		"data/guide-fixes.json fixes horde-3040-portals-of-the-legion-hand": "no guide has quest 5581 (2026-12-11 route rework: Portals of the Legion skipped on Horde 30-40/04 so the route stays on-level)",
+		"data/guide-fixes.json fixes no-instructions-04-dustwallow-marsh-portals-of-the-legion": "no guide has quest 5581 (2026-12-11 route rework: Portals of the Legion skipped on Horde 30-40/04 so the route stays on-level)",
+		"data/guide-fixes.json fixes portals-of-the-legion-hand-of-iruxos": "no guide has quest 5581 (2026-12-11 route rework: Portals of the Legion skipped on Horde 30-40/04 so the route stays on-level)",
 		"data/guide-fixes.json fixes redridge-second-pass-115-tip": "no guide has quest 115 (0.4.0)",
-		"data/guide-fixes.json fixes silithus-rutheran-by-air": "no guide has quest 4901 (2026-11-20: Guardians of the Altar needs Find Ranshalla (979), which Erelas gives only after Wildkin of Elune (978); 978 is handed to him on 50-60/04's Rut'theran stop, after the Winterspring loop, so Ranshalla is behind the Alliance route)",
-		"data/places.json places 1414-hillsbrad-vial-north": "no guide has quest 98095 (0.4.0)",
-		"data/places.json places 1414-hillsbrad-vial-south": "no guide has quest 98095 (0.4.0)",
-		"data/places.json places 1414-hillsbrad-vial-west": "no guide has quest 98095 (0.4.0)",
+		"data/guide-fixes.json fixes silithus-ratchet-from-marshals-refuge": "no guide has quest 4502 (2026-12-11 route rework: Volcanic Activity skipped in 50-60)",
+		"data/places.json places 4863-sweep-blightcaller-uncovered": "no guide has quest 6185 (2026-12-11 route rework: The Eastern Plagues 6185 skipped on Alliance 50-60 after cutting the Stormwind round trip)",
 		"data/route-fixes.json deliberate.group q=105": "no guide has quest 105 (2026-11-20: Alas, Andorhal left out of the Horde route; the group record keeps why if it comes back)",
 		"data/route-fixes.json deliberate.group q=1380": "no guide has quest 1380 (0.4.0)",
 		"data/route-fixes.json deliberate.group q=304": "no guide has quest 304 (0.4.0)",
@@ -976,56 +976,50 @@
 		"data/route-fixes.json deliberate.optional q=515": "no guide has quest 515 (0.4.0)",
 		"data/route-fixes.json deliberate.optional q=517": "no guide has quest 517 (0.4.0)",
 		"data/route-fixes.json deliberate.optional q=524": "no guide has quest 524 (0.4.0)",
-		"data/route-fixes.json deliberate.optional q=712": "no guide has quest 712 (0.4.0)",
+		"data/route-fixes.json deliberate.pairs a=task 5381 b=task 6143 Horde": "no guide has quest 5381 (2026-12-11 route rework: Hand of Iruxos skipped on Horde 30-40/04)",
+		"data/route-fixes.json deliberate.pairs a=task 5581 b=task 6134 Horde": "no guide has quest 5581 (2026-12-11 route rework: Portals of the Legion skipped on Horde 30-40/04)",
 		"data/route-fixes.json deliberate.pairs a=turnin 1150 b=accept 1151 Horde": "no guide has quest 1151 (0.4.0)",
+		"data/route-fixes.json deliberate.pairs a=turnin 1239 b=accept 5581 Horde": "no guide has quest 5581 (2026-12-11 route rework: Portals of the Legion skipped on Horde 30-40/04)",
+		"data/route-fixes.json deliberate.pairs a=turnin 1323 b=accept 5381 Horde": "no guide has quest 5381 (2026-12-11 route rework: Hand of Iruxos skipped on Horde 30-40/04)",
+		"data/route-fixes.json deliberate.pairs a=turnin 1323 b=task 5381 Horde": "no guide has quest 5381 (2026-12-11 route rework: Hand of Iruxos skipped on Horde 30-40/04)",
 		"data/route-fixes.json deliberate.pairs a=turnin 356 b=accept 99156": "no guide has quest 99156 (0.4.0)",
-		"data/route-fixes.json deliberate.pairs a=turnin 4449 b=turnin 782": "no guide has quest 782 (0.4.0)",
 		"data/route-fixes.json deliberate.pairs a=turnin 4504 b=accept 5801 Alliance": "no guide has quest 5801 (2026-11-20: Fire Plume Forged needs Mold Rhymes With... (5538, from Arbington in the Western Plaguelands, minimum 55), and the Alliance route's last Tanaris stop (50-60/03, about 53.5) now comes before the Plaguelands guide)",
 		"data/route-fixes.json deliberate.pairs a=turnin 5206 b=task 6133 Horde": "no guide has quest 5206 (2026-11-20: the Alliance 50-60 redraw left it out and the Horde route skips it)",
-		"data/route-fixes.json deliberate.pairs a=turnin 528 b=accept 98094": "no guide has quest 98094 (0.4.0)",
-		"data/route-fixes.json deliberate.pairs a=turnin 5904 b=task 6023 Alliance": "no guide has quest 5904 (2026-11-20: A Plague Upon Thee's Termite Barrel goes to the Northridge lumber mill, which 50-60/04's Plaguelands sweep works before Dumah's last Chillwind stop offers it; left out rather than a ride back north for 2,800 XP before the flight out)",
+		"data/route-fixes.json deliberate.pairs a=turnin 5581 b=accept 503 Horde": "no guide has quest 5581 (2026-12-11 route rework: Portals of the Legion skipped on Horde 30-40/04)",
+		"data/route-fixes.json deliberate.pairs a=turnin 5581 b=accept 545 Horde": "no guide has quest 5581 (2026-12-11 route rework: Portals of the Legion skipped on Horde 30-40/04)",
+		"data/route-fixes.json deliberate.pairs a=turnin 5581 b=accept 557 Horde": "no guide has quest 5581 (2026-12-11 route rework: Portals of the Legion skipped on Horde 30-40/04)",
+		"data/route-fixes.json deliberate.pairs a=turnin 5581 b=task 533 Horde": "no guide has quest 5581 (2026-12-11 route rework: Portals of the Legion skipped on Horde 30-40/04)",
+		"data/route-fixes.json deliberate.pairs a=turnin 5581 b=task 544 Horde": "no guide has quest 5581 (2026-12-11 route rework: Portals of the Legion skipped on Horde 30-40/04)",
+		"data/route-fixes.json deliberate.pairs a=turnin 5581 b=task 556 Horde": "no guide has quest 5581 (2026-12-11 route rework: Portals of the Legion skipped on Horde 30-40/04)",
+		"data/route-fixes.json deliberate.pairs a=turnin 5581 b=task 676 Horde": "no guide has quest 5581 (2026-12-11 route rework: Portals of the Legion skipped on Horde 30-40/04)",
+		"data/route-fixes.json deliberate.pairs a=turnin 5581 b=task 93680 Horde": "no guide has quest 5581 (2026-12-11 route rework: Portals of the Legion skipped on Horde 30-40/04)",
 		"data/route-fixes.json deliberate.pairs a=turnin 92910 b=accept 92911": "no guide has quest 92911 (0.4.0)",
-		"data/route-fixes.json deliberate.pairs a=turnin 98094 b=task 509 Horde": "no guide has quest 98094 (0.4.0)",
 		"data/route-fixes.json deliberate.pairs a=turnin 98291 b=accept 98297": "no guide has quest 98291, 98297 (0.4.0)",
-		"data/route-fixes.json deliberate.pairs a=turnin 98417 b=accept 98418": "no guide has quest 98418 (0.4.0)",
 		"data/route-fixes.json deliberate.pairs a=turnin 99 b=accept 98298": "no guide has quest 99, 98298 (0.4.0)",
-		"data/route-fixes.json deliberate.stay s=turnin 7733": "no guide has quest 7733 (0.4.0)",
-		"data/route-fixes.json overrides.include q=5846": "no guide has quest 5846 (2026-11-20: neither route takes it since the 0.4.2 route round: the Alliance 50-60 redraw left it out and the Horde route skips it)",
-		"data/route-fixes.json overrides.pairs a=task 529 b=turnin 98095 Horde": "no guide has quest 98095 (0.4.0)",
+		"data/route-fixes.json deliberate.together a=task 2821 b=task 1452 Alliance": "no guide has quest 1452 (2026-12-11 route rework: Rhapsody's Kalimdor Kocktail skipped on Alliance 40-50 after cutting the early Hinterlands detour)",
+		"data/route-fixes.json overrides.pairs a=accept 4507 b=accept 4324 Horde": "no guide has quest 4324 (2026-12-11 route rework: Yuka Screwspigot skipped on Horde)",
 		"data/route-fixes.json overrides.pairs a=turnin 228 b=accept 583 Alliance": "no guide has quest 228 (0.4.0)",
 		"data/route-fixes.json overrides.pairs a=turnin 231 b=accept 583 Alliance": "no guide has quest 231 (0.4.0)",
 		"data/route-fixes.json overrides.pairs a=turnin 253 b=accept 583 Alliance": "no guide has quest 253 (0.4.0)",
-		"data/route-fixes.json overrides.pairs a=turnin 3763 b=accept 1395 Alliance": "no guide has quest 1395 (2026-11-20: Supplies for Nethergarde left out: its crate from Darkshire runs for an hour and no Alliance guide rides from Darkshire to Nethergarde any more since the Swamp of Sorrows leg ends at Nethergarde at about 41)",
 		"data/route-fixes.json overrides.pairs a=turnin 4261 b=turnin 4496 Alliance": "no guide has quest 4261 (2026-11-20: Arei's escort (Ancient Spirit) ends at Kayneth Stillwind in Forest Song, south of 50-60/03's Felwood pass, which goes north from the Emerald Sanctuary to Timbermaw and Winterspring)",
 		"data/route-fixes.json overrides.pairs a=turnin 5542 b=task 6024": "no guide has quest 6024 (2026-11-20: the Alliance 50-60 redraw left it out and the Horde route skips it)",
-		"data/route-fixes.json overrides.pairs a=turnin 857 b=turnin 4542 Horde": "no guide has quest 857 (0.4.0)",
-		"data/route-fixes.json overrides.pairs a=turnin 857 b=turnin 5881 Horde": "no guide has quest 857 (0.4.0)",
-		"data/route-fixes.json overrides.pairs a=turnin 96259 b=accept 857 Horde": "no guide has quest 857 (0.4.0)",
+		"data/route-fixes.json overrides.skip q=1065 Horde": "no guide has quest 1065 (2026-12-11 route rework: Journey to Tarren Mill skipped on Horde 1-40 after moving 1063-1064 turn-ins to 04-the-barrens; skip keeps a build from taking it back)",
 		"data/route-fixes.json overrides.skip q=115 Alliance": "no guide has quest 115 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=1151 Horde": "no guide has quest 1151 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=1187 Horde": "no guide has quest 1187 (2026-11-20: left out, the Horde route does not pass the Mirage Raceway after Dustwallow)",
 		"data/route-fixes.json overrides.skip q=1282 Alliance": "no guide has quest 1282 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=1288 Alliance": "no guide has quest 1288 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=1361 Horde": "no guide has quest 1361 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=1395 Alliance": "no guide has quest 1395 (2026-11-20: the skip record keeps why Supplies for Nethergarde is left out: an hour's crate from Darkshire and no Darkshire to Nethergarde ride left in the Alliance route)",
+		"data/route-fixes.json overrides.skip q=1452 Alliance": "no guide has quest 1452 (2026-12-11 route rework: Rhapsody's Kalimdor Kocktail skipped on Alliance 40-50; skip keeps a build from taking it back)",
+		"data/route-fixes.json overrides.skip q=1469 Alliance": "no guide has quest 1469 (2026-12-11 route rework: Rhapsody's Tale skipped with 1452 on Alliance 40-50; skip keeps a build from taking it back)",
 		"data/route-fixes.json overrides.skip q=19 Alliance": "no guide has quest 19 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=212 Alliance": "no guide has quest 212 (0.4.0)",
+		"data/route-fixes.json overrides.skip q=2521 Alliance": "no guide has quest 2521 (2026-12-02, #4597: the old To Serve Kum'isha left the Burning Steppes guide, Kum'isha never gives it; the skip keeps a build from taking it back)",
 		"data/route-fixes.json overrides.skip q=3301 Horde": "no guide has quest 3301 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=3381 Alliance": "no guide has quest 3381 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=3381 Horde": "no guide has quest 3381 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=343 Alliance": "no guide has quest 343 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=3504 Horde": "no guide has quest 3504 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=3562 Horde": "no guide has quest 3562 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=3564 Horde": "no guide has quest 3564 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=372": "no guide has quest 372 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=4061 Horde": "no guide has quest 4061 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=4293": "no guide has quest 4293 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=4294": "no guide has quest 4294 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=443 Horde": "no guide has quest 443 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=4973": "no guide has quest 4973 (2026-11-20, #3001: the repeatable second Counting Out Time left the Alliance route; the skip keeps a build from taking it back)",
-		"data/route-fixes.json overrides.skip q=4987 Horde": "no guide has quest 4987 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=507 Horde": "no guide has quest 507 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=508 Horde": "no guide has quest 508 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=5088 Horde": "no guide has quest 5088 (2026-11-20: left out, a trip back to Darkcloud Pinnacle for one quest)",
 		"data/route-fixes.json overrides.skip q=515 Horde": "no guide has quest 515 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=5206 Horde": "no guide has quest 5206 (2026-11-20: the Alliance 50-60 redraw left it out too)",
@@ -1033,37 +1027,25 @@
 		"data/route-fixes.json overrides.skip q=5221": "no guide has quest 5221 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=5224": "no guide has quest 5224 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=523 Alliance": "no guide has quest 523 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=525 Alliance": "no guide has quest 525 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=537 Alliance": "no guide has quest 537 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=551 Alliance": "no guide has quest 551 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=553 Horde": "no guide has quest 553 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=554 Alliance": "no guide has quest 554 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=5601 Alliance": "no guide has quest 5601 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=566 Horde": "no guide has quest 566 (0.4.0)",
+		"data/route-fixes.json overrides.skip q=5381 Horde": "no guide has quest 5381 (2026-12-11 route rework: Hand of Iruxos skipped on Horde 30-40/04; skip keeps a build from taking it back)",
+		"data/route-fixes.json overrides.skip q=5581 Horde": "no guide has quest 5581 (2026-12-11 route rework: Portals of the Legion skipped on Horde 30-40/04; skip keeps a build from taking it back)",
 		"data/route-fixes.json overrides.skip q=5721": "no guide has quest 5721 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=5821": "no guide has quest 5821 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=5846 Horde": "no guide has quest 5846 (2026-11-20: the Alliance 50-60 redraw left it out too)",
 		"data/route-fixes.json overrides.skip q=5941 Horde": "no guide has quest 5941 (2026-11-20: the Alliance 50-60 redraw left it out too)",
 		"data/route-fixes.json overrides.skip q=5943": "no guide has quest 5943 (0.4.0)",
+		"data/route-fixes.json overrides.skip q=5601 Alliance": "no guide has quest 5601 (both factions skip Sister Pamela so Little Pamela 5142 stays open)",
 		"data/route-fixes.json overrides.skip q=6024 Horde": "no guide has quest 6024 (2026-11-20: the Alliance 50-60 redraw left it out too)",
+		"data/route-fixes.json overrides.skip q=6185 Alliance": "no guide has quest 6185 (2026-12-11 route rework: The Eastern Plagues skipped on Alliance 50-60; skip keeps a build from taking it back)",
 		"data/route-fixes.json overrides.skip q=620": "no guide has quest 620 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=6384 Horde": "no guide has quest 6384 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=652": "no guide has quest 652 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=6543 Horde": "no guide has quest 6543 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=671 Horde": "no guide has quest 671 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=712 Horde": "no guide has quest 712 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=716 Horde": "no guide has quest 716 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=7492 Horde": "no guide has quest 7492 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=7733 Alliance": "no guide has quest 7733 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=7735 Alliance": "no guide has quest 7735 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=78132": "no guide has quest 78132 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=78133": "no guide has quest 78133 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=78134": "no guide has quest 78134 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=857 Horde": "no guide has quest 857 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=91904 Horde": "no guide has quest 91904 (2026-11-20, #3265: as 91899)",
-		"data/route-fixes.json overrides.skip q=98094 Horde": "no guide has quest 98094 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=98095 Horde": "no guide has quest 98095 (0.4.0)",
-		"data/route-fixes.json overrides.skip q=2521 Alliance": "no guide has quest 2521 (2026-12-02, #4597: the old To Serve Kum'isha left the Burning Steppes guide, Kum'isha never gives it; the skip keeps a build from taking it back)",
 		"data/route-fixes.json overrides.skip q=98240 Alliance": "no guide has quest 98240 (2026-11-23, #3782: Crimson Crate Delivery left out, Halloran stops offering it once Razormaw Needling is done; the skip keeps a build from taking it back)",
 		"data/route-fixes.json overrides.skip q=98297": "no guide has quest 98297 (0.4.0)",
 		"data/route-fixes.json overrides.skip q=98298": "no guide has quest 98298 (0.4.0)",

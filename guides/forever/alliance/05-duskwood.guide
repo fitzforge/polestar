@@ -48,9 +48,13 @@ next forever/alliance/06-wetlands
 #   same ghouls drop.
 # - Proving Your Worth (323, Skeletal Raiders 27-28, Healers 26-27, Warders
 #   28-29 just east of Sven's camp) is worked on the spot from level 28
-#   (`when level>=28`), and Seeking Wisdom (269) goes to Bishop Farthing on the
-#   Stormwind walk: his The Doomed Fleet (270) opens Lightforge Iron in Menethil
-#   on 06-wetlands. Below 28 it waits for the Duskwood return.
+#   (`when level>=28`) on the northern graves away from Mor'Ladim's southern
+#   patrol, and Seeking Wisdom (269) goes to Bishop Farthing on the Stormwind
+#   walk: his The Doomed Fleet (270) opens Lightforge Iron in Menethil on
+#   06-wetlands. Below 28 it waits for the Duskwood return. The Totem of
+#   Infliction (101) finishes its Ghoul Fangs and Skeleton Fingers here at about
+#   28 on Flesh Eaters (24-25) and Skeletal Fiends/Horrors (23-25), instead of
+#   at about 26 in 04-redridge-mountains.
 # - Wolves at Our Heels (226) is turned in on the second visit to Sven's camp
 #   (Lars stands beside Sven) instead of walking back west for it.
 # - Hearthstone: the second loop's Moonbrook footlocker is followed by the
@@ -117,8 +121,9 @@ step Blind Mary
   accept 177                              -- Mary's Looking Glass: the Insane Ghoul, in the crypt of the cemetery just below
 
 step Tranquil Gardens Cemetery
-  tip The Insane Ghoul (26) hides in the small crypt by the Tranquil Gardens Cemetery, south of Darkshire; the glass is inside.
+  tip The Insane Ghoul (26) hides in the small crypt by the Tranquil Gardens Cemetery, south of Darkshire; the glass is inside. The Skeletal Warriors, Mages and Horrors (20-24) outside drop Skeleton Fingers for The Totem of Infliction.
   collect 1946 quest 177                  -- Mary's Looking Glass; inside
+  collect 2378 quest 101 @81.0,61.7 map 1431 era -- Skeleton Finger, from the Tranquil Gardens skeletons
   collect 2794 optional                   -- An Old History Book: a rare drop from Duskwood's mobs
   accept 337 optional
 
@@ -140,7 +145,8 @@ step Abercrombie
 
 step Raven Hill Cemetery: kill these as you meet them
   zone Duskwood
-  tip On the way west to Sven: Skeletal Fiends and Skeletal Horrors walk the cemetery's southern half, north of Raven Hill. Mor'Ladim, an elite, wanders the graves: keep away from him.
+  tip On the way west to Sven: Flesh Eaters (24-25) prowl the cemetery's eastern edge for Ghoul Fangs, and Skeletal Fiends and Skeletal Horrors (23-25) walk the southern half north of Raven Hill for The Night Watch. Mor'Ladim (35, elite) wanders the western graves: keep away from him.
+  collect 1129 quest 101 @23.8,39.2 map 1431 era -- Ghoul Fang, from the Flesh Eaters on the eastern edge
   kill 531 quest 57                       -- Skeletal Fiend
   kill 202 quest 57                       -- Skeletal Horror
 
@@ -173,6 +179,7 @@ step Moonbrook
 
 step Back to Darkshire
   tip Hearth back to Darkshire if you bound at the Scarlet Raven Tavern on the first loop, or head back east along the road.
+  turnin 101                              -- Madame Eva, inside
   turnin 262                              -- Madame Eva, inside
   accept 265
   turnin 265                              -- Clerk Daltry, in the town hall
@@ -219,9 +226,12 @@ step Abercrombie
   accept 133
 
 step Ghoul Ribs
-  tip Every ghoul of the Raven Hill Cemetery's northern half can drop a rib: Flesh Eaters and Bone Chewers (24-27) are the easier kills; Plague Spreaders and Brain Eaters (27-29) drop them too. Mor'Ladim, an elite, wanders the graves: keep away from him.
+  loop
+  tip Every ghoul of the Raven Hill Cemetery's north-eastern edge can drop a rib: Flesh Eaters and Bone Chewers (24-27) are the easier kills; Plague Spreaders (27-28) roam the same edge. Mor'Ladim, an elite, wanders the southern graves: keep away from him.
   tip Careful: A Rotted One casts Summon Flesh Eating Worms as it dies, which brings extra adds.
   tip Careful: Lord Malathrom (31) and Commander Felstrom (32), both rares, haunt the cemetery's north and west, and Morbent Fel (32, elite) keeps to the house at its western edge: leave them be.
+  goto 23.6,36.7
+  goto 24.1,36.1
   collect 884 quest 133
   kill 604 quest 58                       -- Plague Spreader, for The Night Watch
 
@@ -246,12 +256,15 @@ step Sven's Camp
 
 step Skeletal Raiders
   when level>=28
-  tip From level 28: the Skeletal Raiders, Healers and Warders stand in the west part of the Raven Hill Cemetery, just east of Sven's camp.
+  loop
+  tip From level 28: work the Skeletal Raiders, Healers and Warders on the northern graves of Raven Hill Cemetery, just east of Sven's camp.
   tip Careful: The Warders are 28-29 and the skeletons stand close together: pull one at a time.
-  tip Careful: Mor'Ladim, an elite (35), wanders these graves too, and Commander Felstrom (32, rare) haunts the west part: keep away from both.
-  kill 1110 quest 323                     -- Skeletal Raider
-  kill 787 quest 323                      -- Skeletal Healer
-  kill 785 quest 323                      -- Skeletal Warder
+  tip Careful: Mor'Ladim, an elite (35), wanders the southern graves, and Commander Felstrom (32, rare) haunts the west part: watch for both.
+  goto 16.8,29.85
+  goto 16.8,28.6
+  kill 1110 quest 323                     -- Skeletal Raider (northern graves)
+  kill 787 quest 323                      -- Skeletal Healer (northern graves)
+  kill 785 quest 323                      -- Skeletal Warder (northern graves)
 
 step Sven Yorgen
   when level>=28
@@ -319,6 +332,24 @@ step Caretaker Folsom
   turnin 70                               -- Caretaker Folsom
   accept 72
   turnin 72                               -- Sealed Crate, beside him
+
+step Brother Paxton: Rethban Ore
+  when complete 347
+  zone Elwynn Forest
+  tip Quick stop north in Northshire Abbey to hand the Rethban Ore to Brother Paxton before heading into Stormwind.
+  turnin 347                              -- Brother Paxton, inside Northshire Abbey
+  accept 346                              -- Return to Kristoff, in Stormwind's Cathedral Square
+
+step Brother Paxton: Return to Kristoff
+  when turnedin 347
+  when available 346
+  zone Elwynn Forest
+  accept 346                              -- Return to Kristoff: catch-up if 347 was handed in before this guide
+
+step Brother Kristoff: Return to Kristoff
+  when onquest 346
+  zone Stormwind City
+  turnin 346                              -- Brother Kristoff, Cathedral Square
 
 step Bishop Farthing
   zone Stormwind City

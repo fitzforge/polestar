@@ -2,7 +2,7 @@
 // Player-reported guide fixes for Forever-specific zones (Zephras Isle, Riverglades, Shen'dralas, Mount Hyjal, experimental).
 // Shared helpers: tests/helpers/guides-reported.js.
 
-const { test } = require('node:test');
+const { describe, test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
@@ -502,7 +502,7 @@ test('forever/alliance/40-50/05-the-hinterlands.guide: final review: Loch Modan 
 	assert.ok(sb('turnin 739', is('turnin', 739)) < sb('urns', (g) => g.t === 'collect' && g.quest === 704), 'Ironband, then the dig');
 	assert.equal(sb('urns', (g) => g.t === 'collect' && g.quest === 704), sb('mushrooms', (g) => g.t === 'collect' && g.quest === 17), 'urns and mushrooms in one step');
 	assert.ok(sb('turnin 704', is('turnin', 704)) < sb('turnin 17', is('turnin', 17)), 'Ironband on the way back, then Ghak');
-	assert.ok(sb('turnin 17', is('turnin', 17)) < sb('fly Southshore', (g) => g.t === 'fly' && /Southshore/.test(g.location || '')), 'before the flight out');
+	assert.ok(sb('turnin 17', is('turnin', 17)) < sb('fly Menethil Harbor', (g) => g.t === 'fly' && /Menethil Harbor/.test(g.location || '')), 'before the flight out');
 	const list = goals('forever/alliance/40-50/05-the-hinterlands.guide');
 	assert.ok(!list.some(({ goal }) => [17, 739, 704].includes(goal.quest)), 'no second Loch Modan loop');
 	assert.ok(list.some(({ goal }) => goal.t === 'sethome' && /Ironforge/.test(goal.location || goal.label || JSON.stringify(goal))), 'the hearth for the Searing Gorge guide (Ironforge since the 0.4.0 audit)');
@@ -554,16 +554,12 @@ test(`${ZEPHRAS_ALLIANCE}: the Vulgara bounty is handed in on the Shen'dar stop,
 // the basilisks, 42.46 in Dustwallow) sat before nothing in the jungle that needed them; they are one top-up to 44.4 on
 // the Riverglades' first Eastsea camp (buccaneers and musketeers 41-43), right before the second wave (43-45). The
 // reviewer's point holds: no grind block before Booty Bay.
-test('Alliance 42-44: the solo top-up for the skipped Nesingwary hunts is one Riverglades top-up before the pirates\' second wave (reviewer: the grind block before Booty Bay)', { skip }, () => {
+test('Alliance 42-44: no grind block in Stranglethorn or Riverglades, and pirates\' second wave runs after the Western Front', { skip }, () => {
 	const g = goals('forever/alliance/40-50/01-stranglethorn-vale.guide');
 	assert.ok(!g.some(({ goal }) => goal.t === 'level'), 'no grind block in Stranglethorn');
 	const rg = goals('forever/alliance/40-50/01b-riverglades.guide');
-	const tops = rg.map((e, i) => ({ ...e, i })).filter(({ goal }) => goal.t === 'level');
-	assert.equal(tops.length, 1, 'one top-up in the Riverglades');
-	const [top] = tops;
-	assert.ok(top.goal.level >= 44 && top.goal.grind === 257901, 'to 44.4 on the Eastsea Buccaneers (41-42)');
-	assert.ok(top.i < at(rg, 'kill 257915', (x) => x.t === 'kill' && x.npc === 257915), 'right before the second wave');
-	assert.ok(!(top.step.when || []).some((p) => p.k === 'group'), 'for anyone short of it');
+	assert.ok(!rg.some(({ goal }) => goal.t === 'level'), 'no level-44 grind block in Riverglades');
+	assert.ok(at(rg, 'turnin 94889', is('turnin', 94889)) < at(rg, 'kill 257915', (x) => x.t === 'kill' && x.npc === 257915), 'second wave runs after the Western Front');
 });
 
 
@@ -660,8 +656,8 @@ test('Alliance route: Stranglethorn -> Riverglades -> Badlands & Hinterlands -> 
 	const G = path.join(__dirname, '..', 'guides', 'forever');
 	const head = (rel) => fs.readFileSync(path.join(G, rel), 'utf8').split('\n# ')[0];
 	const nexts = (rel) => head(rel).split('\n').filter((l) => l.startsWith('next ')).map((l) => l.slice(5).trim());
-	assert.deepEqual(nexts('alliance/30-40/06-badlands.guide'), ['forever/alliance/30-40/06b-desolace']);
-	assert.deepEqual(nexts('alliance/40-50/01-stranglethorn-vale.guide'), ['forever/alliance/40-50/01b-riverglades']);
+	assert.deepEqual(nexts('alliance/40-50/01-stranglethorn-vale.guide'), ['forever/alliance/30-40/06-badlands']);
+	assert.deepEqual(nexts('alliance/30-40/06-badlands.guide'), ['forever/alliance/40-50/01b-riverglades']);
 	assert.deepEqual(nexts('alliance/40-50/01b-riverglades.guide'), ['forever/alliance/40-50/02-badlands']);
 	assert.deepEqual(nexts('alliance/40-50/02-badlands.guide'), ['forever/40-50/shendralas']);
 	assert.ok(nexts('40-50/shendralas.guide').includes('forever/alliance/40-50/03-feralas'));
@@ -845,7 +841,7 @@ test('Mount Hyjal: in both routes before the Silithus guides, no route choice fo
 	const nexts = (rel) => head(rel).split('\n').filter((l) => l.startsWith('next ')).map((l) => l.slice(5).trim());
 	assert.deepEqual(nexts('alliance/50-60/04-western-plaguelands.guide'), ['forever/50-60/mount-hyjal']);
 	assert.deepEqual(nexts('horde/50-60/05-eastern-plaguelands.guide'), ['forever/50-60/mount-hyjal']);
-	assert.deepEqual(nexts('50-60/mount-hyjal.guide').sort(), ['forever/alliance/50-60/06-silithus', 'forever/horde/50-60/06-silithus']);
+	assert.deepEqual(nexts('50-60/mount-hyjal.guide').sort(), ['forever/alliance/50-60/06-silithus', 'forever/horde/50-60/07-felwood']);
 	const hy = head('50-60/mount-hyjal.guide');
 	assert.ok(!/^faction /m.test(hy), 'one guide for both factions');
 	assert.match(hy, /^levels \d+-\d+ Alliance$/m);
@@ -1005,8 +1001,8 @@ for (const [guide, item, quest, oi, verb] of [
 	['forever/horde/40-50/06-azshara.guide', 9530, 3062, 1, 'use'], // Dark Heart: the Horn of Hatetalon calls Edana
 	['forever/alliance/50-60/04-western-plaguelands.guide', 15042, 5903, 1, 'use'], // A Plague Upon Thee: the termite jar
 	['forever/horde/50-60/05-eastern-plaguelands.guide', 15042, 5901, 1, 'use'],
-	['forever/alliance/50-60/01-burning-steppes.guide', 10445, 3449, 1, 'use'], // Arcane Runes: the Drawing Kit at each rune
-	['forever/alliance/50-60/01-burning-steppes.guide', 10445, 3449, 4, 'use'],
+	['forever/alliance/50-60/03-winterspring.guide', 10445, 3449, 1, 'use'], // Arcane Runes: the Drawing Kit at each rune
+	['forever/alliance/50-60/03-winterspring.guide', 10445, 3449, 4, 'use'],
 	['forever/alliance/nightelf/02-darkshore.guide', 7586, 2118, 1, 'use'], // Plagued Lands: Tharnariun's Hope
 	['forever/alliance/03-darkshore-return.guide', 5251, 944, 1, 'use'], // The Master's Glaive: the Phial of Scrying
 	['forever/alliance/06-ashenvale.guide', 5456, 1016, 1, 'use'], // Elemental Bracers: the Divining Scroll
@@ -1024,10 +1020,10 @@ for (const [guide, item, quest, oi, verb] of [
 	['forever/horde/undead/01-tirisfal-glades.guide', 16333, 6395, 1, 'use'], // Marla's Last Wish: the remains at the grave
 	['forever/horde/07-ashenvale.guide', 12942, 5151, 1, 'use'], // Hypercapacitor Gizmo: the panther cage key
 	['forever/alliance/50-60/03-winterspring.guide', 12891, 5245, 1, 'use'], // Troubled Spirits of Kel'Theril: Jaron's Pick at each fragment
-	['forever/horde/30-40/04-dustwallow-marsh.guide', 14547, 5581, 1, 'use'], // Portals of the Legion: the Hand of Iruxos
+	// Portals of the Legion (5581) is skipped in Horde 30-40/04 in v2 (Demon Spirit 37, over-level).
 	['forever/horde/50-60/06-silithus.guide', 11570, 4292, 1, 'use'], // The Bait for Lar'korwi: the pheromone mixture on the meat
 	['forever/horde/04-the-barrens.guide', 5638, 1086, 1, 'use'], // The Flying Machine Airport: the Toxic Fogger
-	['forever/horde/50-60/01-un-goro-crater.guide', 12807, 5096, 1, 'use'], // Scarlet Diversions: the banner by the tent
+	['forever/horde/50-60/04-azshara.guide', 12807, 5096, 1, 'use'], // Scarlet Diversions: the banner by the tent
 	['forever/alliance/03-darkshore.guide', 15844, 6122, 1, 'use'], // The Principal Source: the sampler at the falls
 	['forever/alliance/50-60/03-winterspring.guide', 12906, 5165, 4, 'use'], // Dousing the Flames of Protection: the water at each brazier
 	['forever/alliance/40-50/06-searing-gorge.guide', 10515, 3463, 1, 'use'], // Set Them Ablaze!: the torch at each brazier
@@ -1066,7 +1062,7 @@ for (const [guide, item, quest, oi, verb] of [
 	['forever/class/shaman/darkreaver.guide', 18746, 8258, 1, 'use'], // the Divination Scryer
 	['forever/horde/30-40/02-thousand-needles.guide', 6436, 1435, 1, 'use'], // the Burning Gem on a cultist
 	['forever/horde/40-50/05-the-hinterlands.guide', 19036, 7843, 1, 'use'], // the message by Aerie Peak's well
-	['forever/horde/50-60/02-felwood.guide', 249390, 91500, 1, 'use'], // An Explosive Gambit: the seals at a crystal
+	['forever/horde/50-60/04-azshara.guide', 249390, 91500, 1, 'use'], // An Explosive Gambit: the seals at a crystal
 	['forever/reputation/centaur-clans.guide', 254870, 92873, 1, 'use'], // Proof of Concept: the necromancy staff
 	['forever/reputation/timbermaw-hold.guide', 21144, 8481, 1, 'use'], // The Root of All Evil: the torch
 ]) {
@@ -1081,7 +1077,7 @@ for (const [guide, item, quest, oi, verb] of [
 
 // #3172 (Yunra, 0.4.1.1): Admiral Lamora walks the middle ship's top deck and her loot chest is below deck (players'
 // recordings: 40 of 40 Lamora's Loot ticks indoors); both sides' steps said the chest stands beside her.
-for (const guide of ['forever/alliance/40-50/01b-riverglades.guide', 'forever/horde/40-50/01b-riverglades.guide']) {
+for (const guide of ['forever/alliance/40-50/01b-riverglades.guide', 'forever/horde/40-50/05-the-hinterlands.guide']) {
 	test(`${guide}: Lamora's loot chest is below deck (#3172)`, { skip }, () => {
 		const list = goals(guide);
 		const { step } = list[at(list, 'Lamora\'s Loot', (g) => g.quest === 95124 && g.oi === 2)];
@@ -1307,8 +1303,8 @@ test('#3822 Claire\'s cave: the arrow goes to the cave entrance before her accep
 // #3731 (gidi_): each charge is planted on board one of the three pirate ships, but every line read "Use Remote
 // Explosive Charge". Each line names its ship, on both factions' Riverglades.
 test('#3731 See Ya, Scallywags!: each charge line names its ship', { skip }, () => {
-	for (const side of ['alliance', 'horde']) {
-		const list = goals(`forever/${side}/40-50/01b-riverglades.guide`).filter(({ goal }) => goal.t === 'use' && goal.quest === 95165);
+	for (const [side, guide] of [['alliance', 'forever/alliance/40-50/01b-riverglades.guide'], ['horde', 'forever/horde/40-50/05-the-hinterlands.guide']]) {
+		const list = goals(guide).filter(({ goal }) => goal.t === 'use' && goal.quest === 95165);
 		assert.deepEqual(
 			list.map(({ goal }) => [goal.oi, (goal.text || '').match(/on the (\w+) ship/)?.[1]]),
 			[[3, 'southern'], [2, 'middle'], [1, 'northern']],
@@ -1440,4 +1436,64 @@ test("forever/50-60/mount-hyjal.guide: Petsq's report: the owl feathers step say
 		const text = [step.note, step.tip].flat().filter(Boolean).join(' ');
 		assert.match(text, /Hyjal Owls[^.:]*\bdrop\b/, `${quest}: the step says the owls drop the feather: "${text}"`);
 	}
+});
+
+
+describe('shared-zones: Mount Hyjal and Shen\'dralas', () => {
+	test('forever/50-60/mount-hyjal.guide: Barkskin Breakout (91698) and Open Season (91696) run in Deadwood Den before Barkskin Burrow', { skip }, () => {
+		const list = goals('forever/50-60/mount-hyjal.guide');
+		const deadwood = at(list, 'kill 93826', (g) => g.t === 'kill' && g.quest === 93826);
+		const a91698 = at(list, 'accept 91698', is('accept', 91698));
+		const key = at(list, 'collect 272936', (g) => g.t === 'collect' && g.item === 272936 && g.quest === 91698);
+		const t91698 = at(list, 'turnin 91698', is('turnin', 91698));
+		const a91696 = at(list, 'accept 91696', is('accept', 91696));
+		const c91696 = at(list, 'complete 91696', is('complete', 91696));
+		const t91696 = at(list, 'turnin 91696', is('turnin', 91696));
+		const t93826 = at(list, 'turnin 93826', is('turnin', 93826));
+		assert.ok(deadwood < a91698 && a91698 < key && key < t91698 && t91698 < a91696 && a91696 < c91696 && c91696 < t91696);
+		assert.equal(list[t91696].s, list[t93826].s, 'Open Season hands in at Barkskin Burrow with the other burrow turn-ins');
+	});
+
+	test('forever/50-60/mount-hyjal.guide: Blind Vengeance (97010) follows Maerion\'s Misery and detonates at the Horde Mage Tower', { skip }, () => {
+		const list = goals('forever/50-60/mount-hyjal.guide');
+		const t97009 = at(list, 'turnin 97009', is('turnin', 97009));
+		const a97010 = at(list, 'accept 97010', is('accept', 97010));
+		const u97010 = at(list, 'use 276145 for 97010', (g) => g.t === 'use' && g.item === 276145 && g.quest === 97010);
+		const t97010 = at(list, 'turnin 97010', is('turnin', 97010));
+		assert.ok(t97009 < a97010 && a97010 < u97010 && u97010 < t97010);
+		assert.ok(Math.abs(list[u97010].goal.x - 53.5) < 0.3 && Math.abs(list[u97010].goal.y - 33.4) < 0.3, 'detonates at the Horde Mage Tower');
+	});
+
+	test('forever/50-60/mount-hyjal.guide: Cleansing Winds (92017) runs solo and unlocks Arch Absolution (96302)', { skip }, () => {
+		const list = goals('forever/50-60/mount-hyjal.guide');
+		const a92017 = at(list, 'accept 92017', is('accept', 92017));
+		const t92017 = at(list, 'turnin 92017', is('turnin', 92017));
+		const a96302 = at(list, 'accept 96302', is('accept', 96302));
+		const c96302 = at(list, 'complete 96302', is('complete', 96302));
+		const t96302 = at(list, 'turnin 96302', is('turnin', 96302));
+		assert.ok(a92017 < t92017 && t92017 < a96302 && a96302 < c96302 && c96302 < t96302);
+		for (const idx of [a92017, t92017, a96302, c96302, t96302]) {
+			assert.ok(!(list[idx].step.when || []).some((p) => p.k === 'group'), `step "${list[idx].step.title}" is solo, not group`);
+		}
+		assert.ok(Math.abs(list[c96302].goal.x - 70.7) < 0.3 && Math.abs(list[c96302].goal.y - 40.5) < 0.3, 'Arch Absolution at Archimonde\'s remains');
+	});
+
+	test('forever/50-60/mount-hyjal.guide: binds at Summit of Eternity and returns to Tiala Whitemane without a hearth goal', { skip }, () => {
+		const list = goals('forever/50-60/mount-hyjal.guide');
+		const bind = at(list, 'sethome Summit of Eternity', (g) => g.t === 'sethome' && g.location === 'Summit of Eternity');
+		const tiala = at(list, 'turnin 90647', is('turnin', 90647));
+		assert.ok(bind < tiala, 'binds at Summit of Eternity before returning to Tiala Whitemane');
+		assert.ok(!list.some(({ goal }) => goal.t === 'hearth'), 'no hearth goal (0.3.3 rule: the arrow decides)');
+	});
+
+	test('forever/40-50/shendralas.guide: collects Partially Digested Collar (93568) optionally from Prowlers before Liranne', { skip }, () => {
+		const list = goals('forever/40-50/shendralas.guide');
+		const t93016 = at(list, 'turnin 93016', is('turnin', 93016));
+		const collar = at(list, 'collect 259461', (g) => g.t === 'collect' && g.item === 259461 && g.npc === 255207);
+		const a93568 = at(list, 'accept 93568', is('accept', 93568));
+		const t93568 = at(list, 'turnin 93568', is('turnin', 93568));
+		assert.ok(t93016 < collar && collar < a93568 && a93568 < t93568, 'history lesson -> collect collar -> Liranne accept+turnin');
+		assert.ok(list[collar].goal.optional && !list[t93568].goal.optional, 'chance-based collar collect stays optional; Liranne turnin holds once carried');
+		assert.ok((list[a93568].step.when || []).some((p) => p.k === 'has' && !p.neg && p.item === 259461), 'Liranne shows only while carrying the collar');
+	});
 });

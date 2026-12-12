@@ -280,7 +280,7 @@
 			{ "node": "tests/guides-reported-horde-30-60.test.js", "test": "Horde Dustwallow (#3656): Mudsprocket's three Wyrmbog quests ride with the Dragonmurk" }
 		] },
 		"3722": { "tests": [
-			{ "node": "tests/guides-reported-alliance-30-60.test.js", "test": "Culling the Competition: linked surface camps are a group choice, the Slag Pit the Taskmasters' last stop (#3722); solo daggers come from the furnaces" }
+			{ "node": "tests/guides-reported-alliance-30-60.test.js", "test": "Culling the Competition: Slag Pit is the Taskmasters' last stop (#3722); solo daggers come from the furnaces" }
 		] },
 		"3676": { "tests": [
 			{ "node": "tests/data-corrections.test.js", "test": "Biting the Hand (94963) is an escort (#3676)" }
@@ -763,7 +763,7 @@
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol.rs", "test": "target_button_every_open_goal_gets_a_name_one_goal_s_many_mobs_do_not_crowd_out_the_rest_571" }
 		] },
 		"575": { "tests": [
-			{ "node": "tests/guides-reported-horde-30-60.test.js", "test": "forever/horde/30-40/04-dustwallow-marsh.guide: Syrael's report (#575): the ghost-o-plasm points at the Valley of Bones, after Melizza" },
+			{ "node": "tests/guides-reported-horde-30-60.test.js", "test": "forever/horde/30-40/04-dustwallow-marsh.guide: Syrael's report (#575): Melizza runs on-level and over-level 6134 is skipped at 34.8" },
 			{ "seed": "forever/horde/30-40/04-dustwallow-marsh.guide: Syrael's report (#575): the ghost-o-plasm points at the Valley of Bones, after Melizza" }
 		] },
 		"576": { "tests": [
@@ -1347,7 +1347,7 @@
 			{ "node": "tests/data-corrections.test.js", "test": "the Image of Archmage Modera stands only at the Kirin Tor camp in Silverpine (#1410, #1572)" }
 		] },
 		"1575": { "tests": [
-			{ "node": "tests/guides-reported-horde-30-60.test.js", "test": "Tincho on Discord (#1575), Maazias (#1925): Helcular's flames and grave are not on the Horde route" },
+			{ "node": "tests/guides-reported-horde-30-60.test.js", "test": "Tincho on Discord (#1575), Maazias (#1925): Helcular's flames stay out of 29-31 Hillsbrad and run on-level at 37+ in 05-arathi" },
 			{ "node": "tests/guides-reported-horde-30-60.test.js", "test": "Danger at the spot (#1575, #1695): the Syndicate missives fallback comes when the Syndicate are under you" },
 			{ "node": "tests/guides-reported-routes.test.js", "test": "Danger at the spot (#1575): the steps players died at among elites say so, in every leveling guide holding the goal" },
 			{ "node": "tests/guides-reported-routes.test.js", "test": "Danger at the spot (#1575): goals an item several mobs drop point at the ones at the route's level, not a camp 4+ levels over (#1695's pattern)" }
@@ -1400,7 +1400,7 @@
 			{ "cargo": "forge-guide", "target": "guide", "file": "rust/crates/forge-guide/tests/guide/dsl_resolve.rs", "test": "a_use_of_the_item_a_quest_hands_over_and_a_kill_of_its_objective_name_every_creature_it_credits_1614" }
 		] },
 		"1616": { "tests": [
-			{ "node": "tests/guides-reported-horde-30-60.test.js", "test": "Desolace: Centaur Bounty: each spot of the Centaur Ear collect names its own camp's centaurs (#1616)" },
+			{ "node": "tests/guides-reported-horde-30-60.test.js", "test": "Desolace: Centaur Bounty: pinned to the Valley of Spears away from Mulara (#1616)" },
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine.rs", "test": "spotindexof_gives_the_spot_the_arrow_takes_else_the_nearest_and_changes_nothing_1616" },
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/qol.rs", "test": "target_button_names_the_mobs_at_the_spot_the_arrow_takes_when_a_collect_s_spots_hold_other_camps_1616" },
 			{ "cargo": "forge-guide", "target": "guide", "file": "rust/crates/forge-guide/tests/guide/dsl_resolve.rs", "test": "a_collect_whose_spots_hold_more_sources_than_its_point_names_lists_each_spots_own_1616" }
@@ -1615,7 +1615,7 @@
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/dungeons-pickup.rs", "test": "a_waiting_quest_s_line_is_plain_text_marked_accent_never_a_colour_code_the_window_prints_1993" }
 		] },
 		"1999": { "tests": [
-			{ "node": "tests/guides-reported-alliance-30-60.test.js", "test": "Bennistrov's report (#1999): Feralas never sends you to the Rage Scar yetis" }
+			{ "node": "tests/guides-reported-alliance-30-60.test.js", "test": "Bennistrov's report (#1999): Feralas never grinds on Rage Scar yetis and keeps Improved Quality (7733) on outer 46-47 yetis after 46+" }
 		] },
 		"2014": { "tests": [
 			{ "node": "tests/data-corrections.test.js", "test": "Henrig Lonebrow's Journal lies where players loot it now, its old spot gone (#2014)" }
@@ -1640,7 +1640,7 @@
 			{ "node": "tests/guides-reported-alliance-1-30.test.js", "test": "forever/alliance/03-loch-modan.guide: the flight to Ironforge goes by the Ironforge flight path, the tunnel walk for the rest (#1508, #1518)" }
 		] },
 		"2207": { "tests": [
-			{ "node": "tests/guides-reported-alliance-30-60.test.js", "test": "Bennistrov's and Visur's report (#2207): the Dunemaul grind says why, and grinds on the safer ogres" }
+			{ "node": "tests/guides-reported-alliance-30-60.test.js", "test": "Bennistrov's and Visur's report (#2207): Dunemaul Compound has no 47.06 grind and points to the safer Ogres" }
 		] },
 		"2243": { "tests": [
 			{ "node": "tests/guides-reported-alliance-1-30.test.js", "test": "${REDRIDGE}: Acrylic's report (#2243): Look to the Stars is a step of its own, only with a Bronze Tube; the chain drops out without one" }
@@ -2071,7 +2071,7 @@
 		] },
 		"3980": { "tests": [
 			{ "node": "tests/data-corrections.test.js", "test": "A Reliquary of Purity opens at Rabine Saturna only after a Dire Maul visit (#3104, #3270)" },
-			{ "node": "tests/guides-reported-horde-30-60.test.js", "test": "Horde Eastern Plaguelands: Rabine's A Reliquary of Purity is optional and says it needs a Dire Maul visit (#3104)" }
+			{ "node": "tests/guides-reported-horde-30-60.test.js", "test": "Horde 50-60/04-azshara: Rabine's A Reliquary of Purity is optional and says it needs a Dire Maul visit (#3104)" }
 		] },
 		"3063": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/ui-dungeons.rs", "test": "the_heads_up_s_button_picks_up_every_quest_the_game_gives_now_not_one_held_back_to_a_level_under_its_own_3063" }
@@ -2084,7 +2084,7 @@
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/engine-empty-stop.rs", "test": "t_4013_asdmasa_on_the_shipped_alterac_passes_the_walk_to_strahnbrad" }
 		] },
 		"4095": { "tests": [
-			{ "node": "tests/guides-reported-horde-30-60.test.js", "test": "forever/horde/50-60/03-winterspring.guide: Gripps's report: Corrupted Sabers' complete leads back to Winna Hazzard, not the moonwell (#4095)" },
+			{ "node": "tests/guides-reported-horde-30-60.test.js", "test": "forever/horde/50-60/02-felwood.guide: Gripps's report: Corrupted Sabers' complete leads back to Winna Hazzard, not the moonwell (#4095)" },
 			{ "node": "tests/guides-reported-alliance-1-30.test.js", "test": "forever/alliance/03-darkshore-return.guide: The Master's Glaive's complete leads into the crater, not to the pelts (#4095)" }
 		] },
 		"4124": { "tests": [
@@ -2111,7 +2111,7 @@
 			{ "node": "tests/guides-caves.test.js", "test": "Meta (#3996): the arrow led onto Dreadmaul Rock above Krom'Grul, who stands inside its caves" }
 		] },
 		"5818": { "tests": [
-			{ "node": "tests/guides-reported-horde-30-60.test.js", "test": "forever/horde/30-40/02-thousand-needles.guide: Fitz's report: the Invader arrow points at the Rustmaul hive entrance (#5818)" }
+			{ "node": "tests/guides-reported-horde-30-60.test.js", "test": "forever/horde/30-40/04-dustwallow-marsh.guide: Fitz's report: the Invader arrow points at the Rustmaul hive entrance (#5818)" }
 		] },
 		"5061": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/free-mode.rs", "test": "the_zone_hint_leaves_out_quests_never_seen_on_forever_5061" }

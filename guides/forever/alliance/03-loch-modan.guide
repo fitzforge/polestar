@@ -46,7 +46,7 @@ next forever/alliance/03-darkshore-return
 # (1788) at the Cathedral of Light on its last Stormwind stop, at about 20-21 instead of 04's Elwynn road and
 # 05's Stormwind stop at about 26 (those steps stay for a Paladin still carrying the quests).
 # Left out:
-# A Dark Threat Looms (161) goes on to Ashlan Stonesmirk at Whelgar's dig, three levels later.
+# A Dark Threat Looms (161) is taken from Chief Engineer Hinderweir VII and handed to Ashlan Stonesmirk in Dun Modr on 06-wetlands.
 # Mountaineer Stormpike's Task and Stormpike's Order (1339, 1338): Kadrell's breadcrumb, and
 # the route reaches Stormpike from the north first (Filthy Paws, 307, has no prerequisite).
 # The tunnel post's trogg chain (224, 237, 263, 217): sixty trogg kills and four trips between
@@ -106,6 +106,12 @@ step Mountaineer Stormpike
   when onquest 353
   turnin 353                                  -- Mountaineer Stormpike: Grimand Elmore's package
 
+step Mountaineer Rockgar
+  when level>=19
+  zone Loch Modan
+  tip Mountaineer Rockgar stands right at Algaz Station: take The Algaz Gauntlet for your Wetlands return.
+  accept 455                                  -- Mountaineer Rockgar: worked on the Wetlands guide's Dun Algaz pass
+
 step Silver Stream Mine
   only Human,NightElf,Skyborne
   tip East along the hills to the mine: the Miners' League crates sit in its tunnels among the Tunnel Rat kobolds.
@@ -126,6 +132,7 @@ step The Suspicious Barrel
 
 step Stonewrought Dam
   turnin 199                                  -- Chief Engineer Hinderweir VII
+  accept 161                                  -- Chief Engineer Hinderweir VII: for Ashlan Stonesmirk in Dun Modr, on the Wetlands visit
 
 # ---------------------------------------------------------------- Thelsamar
 
@@ -157,6 +164,16 @@ step The dig site
 step Ironband's Excavation
   turnin 297                                  -- Magmar Fellhew
   turnin 86613                                -- Prospector Ironband
+
+step Bingles' Missing Supplies
+  zone Loch Modan
+  tip Stop by Bingles Blastenheimer on the east shore of the loch: his four toolboxes lie on the small islands just west in the water.
+  accept 2038                                 -- Bingles Blastenheimer
+  collect 7343 quest 2038.1 @48.7,30.0 map 1432 era -- Bingles' Wrench
+  collect 7345 quest 2038.2 @48.4,20.7 map 1432 era -- Bingles' Screwdriver
+  collect 7346 quest 2038.3 @51.7,24.1 map 1432 era -- Bingles' Hammer
+  collect 7376 quest 2038.4 @54.2,26.6 map 1432 era -- Bingles' Blastencapper
+  turnin 2038                                 -- Bingles Blastenheimer
 
 # ---------------------------------------------------------------- The Farstrider Lodge
 
@@ -200,11 +217,14 @@ step Thelsamar
   getfp "Thelsamar" npc 1572
 
 step Mountaineer Ylva
+  loop
   tip South of Thelsamar, Ylva lies dead in the mouth of a trogg cave. Take her banner, raise it beside her and hold the spot: troggs come in waves from both sides, then Headsplitter.
-  tip Careful: Stonevault Cave Hunters (36, elite) hold the pass just south of Ylva, toward the Badlands: stay by the banner and don't chase troggs south.
+  tip Careful: Stonevault Cave Hunters (36, elite) patrol the Badlands pass just south of Ylva: stand north of the banner and pull Headsplitter north away from the pass.
   accept 86585                                -- Mountaineer Ylva
-  use 253247 quest 86585.1 @31.7,86.3         -- Banner of Ironforge: raise it beside Ylva, then hold the spot until Headsplitter comes
-  kill 269185 quest 86585                     -- Headsplitter
+  use 253247 quest 86585.1 @31.3,85.3 map 1432 era -- Banner of Ironforge: raise it north of Ylva, then hold the spot until Headsplitter comes
+  goto 30.9,83.6
+  goto 30.3,81.2
+  kill 269185 quest 86585                     -- Headsplitter, pulled north away from the pass
 
 # Captain Rugelfuss stands inside Algaz Station, the dwarven bunker by the tunnel; the walking maps
 # have no way into it, so this goto is its door on the south-east side, where players' recordings
@@ -437,8 +457,14 @@ step Westfall Lighthouse
   when turnedin 65
   tip South-west from Moonbrook to the lighthouse on the point: Captain Grayson waits on its steps. Old Murk-Eye walks the beach and the shallows north-east of it among the murlocs: pull him away from the Oracles.
   accept 104                                  -- Captain Grayson
+  accept 152                                  -- Captain Grayson: clear the murlocs along the beach while hunting Old Murk-Eye
   collect 3636 quest 104 @33.7,83.9 map 1436 live -- Scale of Old Murk-Eye: Old Murk-Eye, on the beach north-east of the lighthouse
+  kill 126 quest 152.1                        -- Murloc Coastrunner
+  kill 171 quest 152.2                        -- Murloc Warrior
+  kill 127 quest 152.3                        -- Murloc Tidehunter
+  kill 517 quest 152.4                        -- Murloc Oracle
   turnin 104                                  -- Captain Grayson
+  turnin 152                                  -- Captain Grayson
 
 step Captain Grayson
   when turnedin 65

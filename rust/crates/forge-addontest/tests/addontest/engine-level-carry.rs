@@ -287,12 +287,15 @@ Polestar.Set("behavior.autoAccept", false)
 E.SetGuide("{FW}"); stub.advance(0.25)
 stub.fire("QUEST_LOG_UPDATE"); stub.advance(11)
 local g = E.GetGuide()
-local at
+local at, erelas
 for i, step in ipairs(g.steps) do
 	if step.title == "Rut'theran Village" and E.Applies(i) and not at then at = i end
+	for _, goal in ipairs(step.goals) do
+		if goal.t == "accept" and goal.quest == 978 then erelas = i end
+	end
 end
 local sk = {{}}
-for i = 1, at - 1 do sk[i] = true end
+for i = 1, erelas - 1 do if i ~= at then sk[i] = true end end
 Polestar.CharState().skipped["{FW}"] = sk
 stub.fire("QUEST_LOG_UPDATE"); stub.advance(1)
 local r = {{ at = E.GetLiveStep() == at }}
@@ -304,7 +307,7 @@ local ends = {{}}
 for _, q in ipairs(E.WaitingQuests(g.id)) do ends[#ends + 1] = q.quest end
 r.ends = ends
 -- The rest of Felwood done; the guide-end window's Start.
-for i = at + 1, #g.steps do sk[i] = true end
+for i = erelas + 1, #g.steps do sk[i] = true end
 stub.fire("QUEST_LOG_UPDATE"); stub.advance(1)
 r.started = E.StartNext("{FW}"); stub.advance(1)
 g = E.GetGuide()

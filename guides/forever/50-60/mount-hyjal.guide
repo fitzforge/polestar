@@ -1,12 +1,12 @@
 guide forever/50-60/mount-hyjal
 title Mount Hyjal
-levels 56-58 Alliance
-levels 56-58 Horde
+levels 57-59 Alliance
+levels 57-59 Horde
 zone Mount Hyjal
 coords live
 why About 100 quests in Forever's new endgame zone, 57 to 59, then on to Silithus.
 keywords mount hyjal, hyjal, tainted foothills, felblood scar, ketharas, moonglade, barkskin burrow, elderwild, mourning's rest, cradle of tranquility, shrine of aviana, dae'gun, summit of eternity, nordrassil
-next forever/horde/50-60/06-silithus
+next forever/horde/50-60/07-felwood
 next forever/alliance/50-60/06-silithus
 
 # Mount Hyjal for both factions (2026-11-12; in both routes since 0.4.3). Hand-written. Quests, givers, enders,
@@ -15,17 +15,25 @@ next forever/alliance/50-60/06-silithus
 # first Alliance player (levels 57 to 60), then Alliance players who followed this guide and Horde players who quested
 # through the zone (levels 55 to 60, 2026-11). The Horde steps (Thark Gorax, the Western Post, Elderwild's Zet'gan,
 # Ortak Lomgok and Kal'tinzan, Faustron's Moonglade flight path, Thisalee's hand-in) follow the Horde recordings.
-# On both routes it comes before the faction's Silithus guide (50-60/06), at about 56 (Alliance) and 56.3 (Horde) by
-# the level model. Alliance: after the Western & Eastern Plaguelands guide (50-60/04, which ends in Menethil Harbor on
-# the boat to Theramore); Horde: after the Eastern Plaguelands guide (50-60/05, which ends at Everlook in Winterspring).
-# Both fly to Everlook, ride in through Darkwhisper Gorge and leave from the Summit of Eternity by the flight to
-# Everlook; the Silithus guides pick up from there (the Alliance's with Everlook's errands, the Horde's with the flight
-# from Everlook to Gadgetzan).
+# On both routes it comes around level 57.5, leaving from the Summit of Eternity by the flight to Everlook, where each
+# faction's next guide picks up (Alliance: 50-60/06 Silithus; Horde: 50-60/06 on Wave 1, then 50-60/07 Felwood once
+# 07-felwood chains into 06-silithus). Alliance arrives after the Western & Eastern Plaguelands guide (50-60/04); Horde
+# after the Eastern Plaguelands guide (50-60/05, which ends at Everlook in Winterspring). Both fly to Everlook and ride
+# in through Darkwhisper Gorge.
 # Order: the way in from Everlook through Darkwhisper Gorge (binding the Hearthstone there), Ketharas the hermit
 # and his first errands by the road, the Tainted Foothills in one loop (Kaylaena's workshop, the ancients' outpost
-# and its flight path, the fields south and the shrub field), Ketharas again, the outpost, Felblood Scar (the
-# Curious Crow and Felflick), Velician, then Ketharas's errand to Moonglade (by Bluebell's flight, or through Everlook
-# where the Hearthstone is bound) with the parts order from Everlook on the way back.
+# and its flight path, the fields south and the shrub field), Ketharas again, the outpost, Felblood Scar (Curious Crow,
+# Felflick, pinecones, Velician and slime ooze first, then the warlocks and Ashen workstations in one pass north), then
+# Ketharas's errand to Moonglade (by Bluebell's flight, or through Everlook where the Hearthstone is bound) with the
+# parts order from Everlook on the way back.
+# Malorne's Retreat (Alliance: Branch Out, Tree Free, Supply Drop, Contents Under Pressure) runs on the second pass by
+# Barkskin Burrow in part 3 (right on the road east from the burrow into the Cradle): Tree Branch (254501) is an
+# inanimate level-60 quest prop on the cliff edge north of Fenwick, and players' recordings show every death there
+# (18 deaths) was falling off that cliff rather than combat. Moving it to part 3 puts Alliance past level 59 there and
+# both steps warn about the sheer drop.
+# Mourning's Rest steps pin Fleshflay Raveners (92449.2 / 95026.2), Sun-Bleached Bones (96957.1), Drop of Stolen Life
+# (92317.1) and the Final Death bone pile (92591.1 / 92592.1) strictly to the clean western ruins and bone pile, clear
+# of the patrolling level 61 Death Wailers and Spectral Frostwyrms.
 # Offered only after another quest is handed in (the recordings): Violence Into
 # Verdure after Seeds for a New Season, The Bounty of Nature after Hope for Hatchlings, Rites of Respect after The
 # Bounty of Nature, Ancient Allies after Rites of Respect; Bark Bite after Leaves to Ligatures; The Dying Ancients
@@ -52,7 +60,7 @@ next forever/alliance/50-60/06-silithus
 step Into Mount Hyjal
   when !zone "Mount Hyjal"
   tip New in Forever: this guide follows what players did on Mount Hyjal. If a step is wrong, tell us on Polestar's Discord or GitHub and name the step.
-  tip Mount Hyjal lies south of Winterspring. Fly to Everlook (from Theramore on the Alliance route; the Horde route already ends there), bind your Hearthstone at the inn (partway through this guide Ketharas sends you to Moonglade, and the way there starts in Everlook), then ride south down the road through Frostwhisper Gorge and on through Darkwhisper Gorge, which leads up into Mount Hyjal.
+  tip Mount Hyjal lies south of Winterspring. Fly to Everlook (both routes already end there), bind your Hearthstone at the inn (partway through this guide Ketharas sends you to Moonglade, and the way there starts in Everlook), then ride south down the road through Frostwhisper Gorge and on through Darkwhisper Gorge, which leads up into Mount Hyjal.
   tip Careful: elites stand along the whole way in. Frostmaul Giants and Preservers (59-60) flank the road through Frostwhisper Gorge, and Hederine Slayers, Initiates and Manastalkers (57-58) line Darkwhisper Gorge from its mouth to the zone line, with Lady Hederine (61) on its east side. Follow the arrows' line at full speed, never stop or fight on the way, and don't turn off it.
   fly "Everlook" only Alliance
   fly "Everlook" only Horde
@@ -238,6 +246,27 @@ step Slime ooze as you go
   tip Careful: Awakened Fel Ash Slimes (elites, 58) ooze among the slimes: leave them be.
   collect 273008 x8 quest 95380.1       -- Fel-Slime Ooze
 
+step Prickly pinecones
+  tip The pinecones lie under the healthy trees on the scar's south-western rim, west of the Curious Crow.
+  collect 273304 x10 quest 96262.1 @40.0,83.5  -- Prickly Pinecone
+
+step Velician
+  tip West across the slope from the pinecones: Velician waits alone.
+  accept 96321                          -- The Dying God
+
+step Finish the slime ooze
+  when !has 273008 x8
+  tip The slimes are thickest in the scar's south-western corner, on your way back east to the Curious Crow.
+  collect 273008 x8 quest 95380.1 @44.5,83.5  -- Fel-Slime Ooze
+
+step The Curious Crow
+  label crow-ooze
+  turnin 95380
+  turnin 96262
+  accept 95316                          -- The Experimental Method
+  turnin 96321
+  accept 96131                          -- An Oldstone But An Old Friend
+
 step Felflick
   turnin 95319 @49.3,77.1
   accept 95378 @49.3,77.1               -- The Hydra's Head
@@ -250,6 +279,15 @@ step The warlocks
   collect 273292 quest 95378.2          -- Bones of Dazka Shadowsleep
   collect 273290 quest 95378.3          -- Bones of Frezzlie Popwhiz
   kill 260440 quest 95379.1             -- Brashann Grimdark
+
+step The Ashen workstations
+  tip While you are in the Ashen camp, destroy the four workstations before heading back south to Felflick.
+  goto 42.5,73.1 "Slime Workstation"
+  goto 44.3,68.3 "Alchemy Workstation"
+  goto 46.6,68.0 "Disease Workstation"
+  goto 49.6,69.6 "Vessel Workstation"
+  use 273323 @42.5,73.1
+  complete 95316
 
 step Felflick
   turnin 95378 @49.3,77.1
@@ -268,10 +306,6 @@ step Amalgamated Marrow
   accept 96255                          -- Bone Pile
   kill 264306 quest 96255.1             -- Awakened Fel Ash Slime
 
-step Prickly pinecones
-  tip The pinecones lie under the healthy trees just south of the bone pile, on the scar's south-western rim, and a few east of the Crow.
-  collect 273304 x10 quest 96262.1 @40.0,83.5  -- Prickly Pinecone
-
 step Felflick
   when onquest 96255
   when complete 96255
@@ -279,41 +313,14 @@ step Felflick
   accept 96322 @49.3,77.1               -- A Revenge Now Bitter
   complete 96322 @49.3,77.2             -- Felflick: decide his fate
 
-step Finish the slime ooze
-  when !has 273008 x8
-  tip The slimes are thickest in the scar's south-western corner.
-  collect 273008 x8 quest 95380.1 @44.5,83.5  -- Fel-Slime Ooze
-
-step The Curious Crow
-  label crow-ooze
-  turnin 95380
-  turnin 96262
-  accept 95316                          -- The Experimental Method
-
-step The Curious Crow
-  when onquest 96322
-  turnin 96322
-
-step The Ashen workstations
-  goto 42.5,73.1 "Slime Workstation"
-  goto 44.3,68.3 "Alchemy Workstation"
-  goto 46.6,68.0 "Disease Workstation"
-  goto 49.6,69.6 "Vessel Workstation"
-  use 273323 @42.5,73.1
-  complete 95316
-
 step The Curious Crow
   turnin 95316
   accept 91881 only Alliance            -- The Western Post: for Sefira Everbright in Elderwild, later in this guide; keep it
   accept 94782 only Horde               -- The Western Post: for Zet'gan in Elderwild, later in this guide; keep it
 
-step Velician
-  tip West across the slope from the scar: Velician waits alone.
-  accept 96321                          -- The Dying God
-
 step The Curious Crow
-  turnin 96321
-  accept 96131                          -- An Oldstone But An Old Friend
+  when onquest 96322
+  turnin 96322
 
 step Ketharas
   tip East across the foothills to the Hermit's Abode.
@@ -430,9 +437,10 @@ step Ketharas
 #   an elite spirit, Last Wishes 96561) come back to Mount Hyjal.
 # - Ewe Wandered Off (96674): six sheep led back to Mirt one at a time, for little experience (the recorded
 #   player dropped it once and took six minutes over it later).
-# - The Horde's crafting deliveries (90854, 92433, 95769, 97119).
-# - Open Season (91696) and Barkskin Breakout (91698): not recorded, and the data has no hand-in for the first.
-# - The Horde's Sawyer errands (97001, 97006, 97007): the data has no giver or hand-in for them.
+# - The Horde's crafting deliveries (90854, 92433, 95769, 97119) and Alliance's (91564, 92189, 92433).
+# - The Barkskin Burrow Neutral/Friendly reputation quests (93828, 93830, 93832, 93833, 93834, 95107, 95108, 95273,
+#   96666): only a handful of players reached Neutral/Friendly to run them.
+# - The Horde's Sawyer errands (97001, 97006, 97007): 97001 sends you back to Undercity; 97006/97007 lack data.
 # Horde (0.4.3): Head Scratcher (92446) is a group choice: he is a level 60 elite in our data (eight Horde players in
 # the recordings handed his claws in at 57-58). Kal'tinzan's flags (91794) come from Dae'gun in part 3 and go back to
 # Elderwild on a Horde-only ride at the end, with Tribal Colors (96998).
@@ -452,24 +460,6 @@ step The Curious Crow
   tip West across the foothills, past the ancients' outpost, to the Curious Crow at the southern end of Felblood Scar.
   turnin 96930                          -- Curious Crow
   accept 96931                          -- Heading Up the Mountain: for the Cradle of Tranquility, later in this guide
-
-step Malorne's Retreat
-  only Alliance
-  tip West along the southern slopes to Malorne's Retreat: Fenwick Togglespring, a gnome test pilot, hangs tangled up in a tree. A sturdy branch lies just south of him.
-  accept 92702                          -- Branch Out
-  collect 274617 quest 92702.1 @24.9,77.5  -- Sturdy Tree Branch
-  turnin 92702
-  accept 92064                          -- Tree Free
-  kill 254501 quest 92064.1             -- Tree Branch, above Fenwick's head
-  turnin 92064
-  accept 96559                          -- Supply Drop
-
-step Fenwick's survival pack
-  only Alliance
-  tip His pack fell just north of the tree. Its safety lock takes half a minute to discharge between the two hand-ins.
-  turnin 96559                          -- Personal Survival Pack
-  accept 93383                          -- Contents Under Pressure
-  turnin 93383
 
 step Brerufa
   tip North-west to Barkskin Burrow, the furbolgs' den in the hillside: Brerufa waits just north of its mouth. The Barkskin furbolgs show as hostile until your standing with them improves, but none of them attacked in the recording: the Deadwood furbolgs in the camps around are the ones to fight. Brerufa offers more only once this first quest is handed in.
@@ -592,16 +582,22 @@ step Examine the unmarked grave
   tip At the northern end of Mourning's Rest: something has dug up the grave. The Fleshflay Raveners around it carry what was taken.
   accept 90702                          -- Disturbed Grave
 
-step Mourning's Rest
-  tip The Scourge hold the ruins of Mourning's Rest, east of Elderwild: Fleshflay Raveners and Forgotten Soldiers everywhere, Eternal Sentries among them.
-  tip Careful: Death Wailers (61, rare elites) drift over Mourning's Rest: keep out of their way.
-  tip Careful: Grimroot, the elite treant (level 60), walks the slopes on the way in. He leaves you alone unless you hit him: give him room.
-  kill 249247 x3 quest 92449.1 only Alliance  -- Forgotten Soldier
+step Mourning's Rest: Fleshflay Raveners
+  tip The Scourge hold the ruins of Mourning's Rest, east of Elderwild. Pull the Fleshflay Raveners along the western edge of the ruins, staying well clear of the patrolling Scourge Reanimators, Death Wailers and Spectral Frostwyrms further east.
+  tip Careful: Death Wailers (61, rare elites) drift over Mourning's Rest and Grimroot (level 60, elite) walks the slopes west of it: give both room.
+  loop
+  goto 21.68,61.34 r 10
+  goto 22.09,53.44 r 10
   kill 249228 x12 quest 92449.2 only Alliance  -- Fleshflay Ravener
-  kill 249247 x3 quest 95026.1 only Horde
   kill 249228 x12 quest 95026.2 only Horde
-  collect 273322 x8 quest 90865.1       -- Watcher's Eye
   collect 273642 quest 90702.1 only Alliance  -- Ring of the Fallen Soldier
+
+step Mourning's Rest: Soldiers and Watchers
+  tip Forgotten Soldiers and Eternal Sentries hold the northern and western ruins: pull them one at a time along the western edge.
+  tip Careful: Death Wailers (61, rare elites) drift over Mourning's Rest: keep out of their way.
+  kill 249247 x3 quest 92449.1 only Alliance  -- Forgotten Soldier
+  kill 249247 x3 quest 95026.1 only Horde
+  collect 273322 x8 quest 90865.1       -- Watcher's Eye
 
 step Final Death
   only Alliance
@@ -609,7 +605,10 @@ step Final Death
   when level>=58
   tip Burn the bone pile at the south-eastern end of Mourning's Rest with the Survivor's Torch: the Scourge Reanimator that answers carries the amulet.
   tip Careful: the Scourge Reanimator is level 59-60: burn the bone pile last, at full health, with the ruins around it cleared.
-  collect 268573 quest 92591.1 @28.0,57.7  -- Reanimator's Amulet
+  loop
+  goto 28.0,57.7 r 6
+  goto 27.95,57.65 r 6
+  collect 268573 quest 92591.1          -- Reanimator's Amulet
 
 step Final Death
   only Alliance
@@ -617,7 +616,10 @@ step Final Death
   when level<58
   when group 92591
   tip A group choice below level 58: the Scourge Reanimator that answers the burnt bone pile is level 59-60. Grouping up is advised; alone, this guide comes back past the pile later.
-  collect 268573 quest 92591.1 @28.0,57.7  -- Reanimator's Amulet
+  loop
+  goto 28.0,57.7 r 6
+  goto 27.95,57.65 r 6
+  collect 268573 quest 92591.1          -- Reanimator's Amulet
 
 step Eluneth and the veteran
   tip Back to Eluneth, then the ghostly Veteran of the Third War on your way west. He doesn't keep to one spot: players have met him anywhere in Mourning's Rest from its western edge (20,60) north-east to about 25,51, so if he isn't at the arrow, look along that line.
@@ -771,9 +773,12 @@ step Marrosis
 
 step Bones and stolen life
   when onquest 96957
-  tip The sun-bleached bones lie all over Mourning's Rest; the Fleshflay Raveners there carry the drop of stolen life.
+  tip The sun-bleached bones lie along the western ruins of Mourning's Rest; the Fleshflay Raveners beside them carry the drop of stolen life. Work the western edge to keep clear of the flying level-61 patrols.
   tip Careful: Death Wailers (61, rare elites) drift over Mourning's Rest: keep out of their way. Spectral Frostwyrms (61, elites) circle over the meadows around it: keep out from under them.
-  collect 275927 x20 quest 96957.1 @25.4,53.5  -- Sun-Bleached Bone
+  loop
+  goto 22.90,54.65 r 10
+  goto 22.09,53.44 r 10
+  collect 275927 x20 quest 96957.1      -- Sun-Bleached Bone
   collect 272973 quest 92317.1          -- Drop of Stolen Life
 
 step Final Death
@@ -781,8 +786,11 @@ step Final Death
   when level>=58
   tip Burn the bone pile at the south-eastern end of Mourning's Rest with the Survivor's Torch: the Scourge Reanimator that answers carries the amulet. The hand-in waits for the ride back to Elderwild at the end of this guide.
   tip Careful: the Scourge Reanimator is level 59-60: burn the bone pile last, at full health, with the ruins around it cleared.
-  collect 268573 quest 92591.1 only Alliance @28.0,57.7  -- Reanimator's Amulet
-  collect 268573 quest 92592.1 only Horde @28.0,57.7
+  loop
+  goto 28.0,57.7 r 6
+  goto 27.95,57.65 r 6
+  collect 268573 quest 92591.1 only Alliance  -- Reanimator's Amulet
+  collect 268573 quest 92592.1 only Horde
 
 step Final Death
   only Alliance
@@ -790,7 +798,10 @@ step Final Death
   when level<58
   when group 92591
   tip A group choice below level 58: the Scourge Reanimator that answers the burnt bone pile is level 59-60. Grouping up is advised. The hand-in waits for the ride back to Elderwild at the end of this guide.
-  collect 268573 quest 92591.1 @28.0,57.7  -- Reanimator's Amulet
+  loop
+  goto 28.0,57.7 r 6
+  goto 27.95,57.65 r 6
+  collect 268573 quest 92591.1          -- Reanimator's Amulet
 
 step Final Death
   only Horde
@@ -798,7 +809,10 @@ step Final Death
   when level<58
   when group 92592
   tip A group choice below level 58: the Scourge Reanimator that answers the burnt bone pile is level 59-60. Grouping up is advised. Zet'gan takes the amulet on the ride back to Elderwild at the end of this guide.
-  collect 268573 quest 92592.1 @28.0,57.7  -- Reanimator's Amulet
+  loop
+  goto 28.0,57.7 r 6
+  goto 27.95,57.65 r 6
+  collect 268573 quest 92592.1          -- Reanimator's Amulet
 
 step Marrosis
   when onquest 96957
@@ -843,15 +857,27 @@ step Shalla'kal and Galvinquam
 # hand-in. The Shrine's Spear of the Skylord,
 # Highfeather Helper and Tarnished Treasures were offered before Taking to New Heights and Past Wing and Claw were
 # handed in (the windows in the recording): the breadcrumbs do not gate them.
+# Added from recordings (2026-12):
+# - Barkskin Breakout (91698) and Open Season (91696): 23 and 22 recorded players completed them solo around levels
+#   57.7-59.5 (0 abandons on Open Season; Deadwood Warden is level 58 non-elite, Brerufa takes the hand-in at Barkskin
+#   Burrow right after the Deadwood camps).
+# - Blind Vengeance (97010): 57 recorded players completed it solo around levels 58.5-59.8 (1 abandon) after Maerion's
+#   Misery; throws an Explosive Runeshard from the top of the Horde Mage Tower (53.5,33.4) on the way to Mazzogore.
+# - Cleansing Winds (92017, 51 recorded turn-ins) moved out of the Blackthorne group choice: Mountain Squallclimbers and
+#   Wildbreath Chimaeroks are level 58 non-elites on the slopes south and west of the camps, unlocking Arch Absolution
+#   (96302, 44 recorded turn-ins, 0 abandons, non-combat incense at Archimonde's remains 70.7,40.5).
 # Left out on purpose:
-# - Yashiro's Windwalk (96983): its Doomguard Xarkul is an elite (level 61); the recorded player dropped it.
+# - Yashiro's Windwalk (96983): its Doomguard Xarkul is an elite (level 61); high abandon rate in recordings.
 # - Gathering Storm (96494) and A Shaw Deal (96529): the first sends you to the Summit's far end and back to
 #   Johun, the second to Stormwind.
-# - Blind Vengeance (97010), the Summit's level 60 chain after Paying Back the Pact (Ve'han's Fall 92833 with an
-#   elite, Summit Sentries 93127, A Thorny Solution 93547, Challenger of the Gods 93521, Work Well Done 93848,
-#   Return to Jereman 99670), Marn's and Thisalee's Well of Eternity quests (92016, 96301, 96302, 96303),
-#   Blackthorne Blackout (93422, an elite courier), Drum Up Trouble (92329) and Bait the Beast (93444, both with
-#   Ghansurok, an elite chimaera): not recorded yet.
+# - Rootwork (92016): Well of Eternity edge at 74.4,36.5 is patrolled by level 60 elite Blackthorne Couriers.
+# - Power Wash (96301): follows Bait the Beast (93444), which kills the level 61 elite chimaera Ghansurok.
+# - Memory Mist (96303): follows the group choice Cult Closure (93584).
+# - The Summit's level 60 follow-ups behind the Blackthorne group choices: Ve'han's Fall (92833, inside the Blackthorne
+#   elite camp, after 92169) and its hand-ins Work Well Done (93848) and Return to Jereman (99670); Summit Sentries
+#   (93127) and A Thorny Solution (93547, both after group 93407); Challenger of the Gods (93521, bookshelf inside Ve'han's
+#   elite camp); Blackthorne Blackout (93422, level 60 elite courier); Drum Up Trouble (92329) and Bait the Beast (93444,
+#   both with Ghansurok, a level 61 elite chimaera).
 # - The Horde's Wrap Return (96999) is optional: Tai'tasi takes it in Sen'jin Village, Durotar, off this route.
 # Drawing Down the Malevolent (96003): Bethra'zel and Mazzogore are level 60 elites until Elaena's eye drains them;
 # drained, recorded players killed each of them.
@@ -908,11 +934,40 @@ step Head Scratcher
   tip Head Scratcher is elite (level 60 in our data): grouping up is advised. Put Zet'gan's rabbit carcass down in the woods at the camps' eastern end, where the Horde players in our recordings fought him, and take his claws.
   collect 251781 quest 92446.1 @35.4,71.3  -- Head Scratcher's Scratchers
 
+step Deadwood Den
+  tip North-west into Deadwood Den to the caged Barkskin Matriarch: take Barkskin Breakout, kill a Deadwood Warden (level 58) nearby for the key, free her and escort her out of the den.
+  tip Careful: stay on the upper path north of the den's bottom pond, where a level 59 elite Murkborn Elemental patrols.
+  accept 91698                          -- Barkskin Matriarch: Barkskin Breakout
+  collect 272936 quest 91698.1 @31.1,57.4  -- Deadwood Key, from Deadwood Warden
+  turnin 91698                          -- Barkskin Matriarch
+  accept 91696                          -- Open Season
+  complete 91696 @30.9,58.1             -- escort the Barkskin Matriarch out of Deadwood Den
+
 step Barkskin Burrow
-  tip Into the burrow for the elders, Suma and Thobon.
+  tip Back to Brerufa outside the burrow's mouth for Open Season, then inside to the elders, Suma and Thobon.
+  turnin 91696                          -- Brerufa
   turnin 93826                          -- Elder Pinespeaker
   turnin 93825                          -- Suma Mossmane
   turnin 93827 @20.6,78.8               -- Thobon Sapclaw
+
+step Malorne's Retreat
+  only Alliance
+  tip East from Barkskin Burrow on the way back toward the Cradle: Fenwick Togglespring, a gnome test pilot, hangs tangled up in a tree. A sturdy branch lies just south of him.
+  tip Careful: Fenwick's tree overhangs a sheer cliff drop to the north: stay on the south side of the tree when swinging at the branch so you do not fall off the ledge.
+  accept 92702                          -- Branch Out
+  collect 274617 quest 92702.1 @24.9,77.5  -- Sturdy Tree Branch
+  turnin 92702
+  accept 92064                          -- Tree Free
+  kill 254501 quest 92064.1             -- Tree Branch, above Fenwick's head
+  turnin 92064
+  accept 96559                          -- Supply Drop
+
+step Fenwick's survival pack
+  only Alliance
+  tip His pack fell at the bottom of the cliff just north of the tree: ride around down the slope rather than jumping off the ledge. Its safety lock takes half a minute to discharge between the two hand-ins.
+  turnin 96559                          -- Personal Survival Pack
+  accept 93383                          -- Contents Under Pressure
+  turnin 93383
 
 step Galvinquam Leafsyre
   tip North-east into the Cradle of Tranquility: Galvinquam rests in the ruins south of Shalla'kal, on your way.
@@ -948,7 +1003,7 @@ step Renalard
 
 step Dae'gun
   tip Work west back through Dae'gun: the Felguard Sentinels and Defiling Hounds are everywhere, the hounds carry the essence, and the Horde base's rubble (wire, scrap and dung) lies all over it. Light the two bonfires on your way, scout the Horde tower in the middle, take Azgalor's ashes west of the tower, and pick up the abandoned supplies, a few just north-west of Renalard and the rest in the western half: Renalard's tuft of fur, used on a demon, distracts it while you take them.
-  tip Horde: the demons here also drop the Scraps of Horde Heraldry for Kal'tinzan, the old Horde Flag stands in the camp north of the south bonfire, and the Troll Remains at the camp's eastern edge start Tribal Colors.
+  tip Horde: the demons here also drop the Scraps of Horde Heraldry for Kal'tinzan, the old Horde Flag stands in the camp north of the south bonfire (pull the Felguard Sentinels around it one at a time), and the Troll Remains at the camp's eastern edge start Tribal Colors.
   tip Careful: Legion Hulks (60, rare elites) stomp through Dae'gun's camps: give them room. Jezerelle the Swaying (61, rare) walks the camp north of the south bonfire: keep away from her.
   tip Careful: Doomguards (elites, 58-59) stand among the demons, and Doomguard Xarkul (elite, 61) walks the camp: pull the hounds and sentinels to you, away from them.
   kill 249229 x12 quest 95793.1         -- Felguard Sentinel
@@ -994,6 +1049,13 @@ step Maerion Thaelemaches
   tip Careful: Legion Hulks (60, rare elites) stomp through Dae'gun's camps, and Doomguard Xarkul, an elite (level 61), walks this corner: give them room.
   collect 276100 x12 quest 97009.1      -- Felhound Spike
   turnin 97009
+  accept 97010                          -- Blind Vengeance
+
+step Blind Vengeance
+  when onquest 97010
+  tip South-west to the Horde Mage Tower, on the way to Mazzogore: climb to the top floor to signal the attack.
+  tip Careful: Doomguards (elites, 58-59) patrol the ground around the tower's base: slip inside cleanly.
+  use 276145 quest 97010.1 @53.45,33.34  -- Explosive Runeshards detonated
 
 step Mazzogore
   when onquest 96003
@@ -1006,6 +1068,12 @@ step Elaena Moonwhisper
   turnin 96003
   accept 96025                          -- As the Crow Flies: for Thisalee Crow at the Summit
 
+step Maerion Thaelemaches
+  when onquest 97010
+  when complete 97010
+  tip East back across Dae'gun to Maerion Thaelemaches before heading south to Renalard.
+  turnin 97010
+
 step Renalard
   when onquest 96971
   tip South-east to Renalard.
@@ -1015,6 +1083,7 @@ step The Summit of Eternity
   tip East up to the Summit of Eternity, the druids' camp. Fayran Elthas, the flight master, stands at its north end; Marn Euhorn, Toron Rockhoof and Thisalee Crow along the path south; Tiala Whitemane indoors next to Thisalee; Sebelia, the innkeeper, at the south-east end.
   getfp "Summit of Eternity" @68.7,44.1  -- Fayran Elthas, at the flight point
   turnin 96991                          -- Marn Euhorn
+  accept 92017                          -- Marn Euhorn: Cleansing Winds
   accept 93197                          -- Sebelia: Mending Communications: for Innkeeper Vizzie in Everlook, at the end
   sethome "Summit of Eternity" npc 243815  -- Sebelia
 
@@ -1031,7 +1100,6 @@ step As the Crow Flies
 step The Summit's Blackthorne quests
   when group 93584
   tip A group stop: the Blackthorne camps north-east of the Summit hold elite Outrunners, Priests and a Courier (60) as often as the Cultists and Adepts, with Ve'han Talongrasp (60, elite) in the middle and Ghansurok (61, elite) on the ridge. Grouping up is encouraged, look for people to do it with. Skip these if you are alone.
-  accept 92017                          -- Marn Euhorn: Cleansing Winds
   accept 92533                          -- Toron Rockhoof: Twisted Tools
   accept 93584                          -- Thisalee Crow: Cult Closure
   accept 93407                          -- Tiala Whitemane: A Thorn in the Paw
@@ -1117,13 +1185,9 @@ step Zet'gan
   when complete 92446
   turnin 92446                          -- Head Scratcher's claws
 
-step Up to the Summit of Eternity
-  tip Back up to the Summit of Eternity: Bluebell, at the ancients' outpost, flies there, and your Hearthstone is bound there.
-  fly "Summit of Eternity"
-
 step Tiala Whitemane
   when onquest 90647
-  tip Indoors at the Summit, next to Thisalee Crow.
+  tip Back up to the Summit of Eternity: Tiala Whitemane waits indoors next to Thisalee Crow.
   turnin 90647
 
 step Thisalee Crow
@@ -1131,6 +1195,29 @@ step Thisalee Crow
   tip Thisalee Crow, next to Tiala at the Summit.
   turnin 91688 only Alliance
   turnin 95248 only Horde
+
+step Cleansing Winds
+  when onquest 92017
+  tip Hunt Mountain Squallclimbers (level 58) on the slopes east of the Summit camp and Wildbreath Chimaeroks (level 58) west and south-west of the Blackthorne camps, staying clear of the Blackthorne cultists and their elites to the north.
+  loop
+  goto 76.6,46.6
+  goto 65.8,40.9
+  collect 274287 x5 quest 92017.1 @76.6,46.6  -- Grand Hippogryph Feather
+  collect 274288 x3 quest 92017.2       -- Oily Chimaera Hair
+
+step Marn Euhorn
+  when onquest 92017
+  turnin 92017
+  accept 96302                          -- Arch Absolution
+
+step Arch Absolution
+  when onquest 96302
+  tip Ride north-east to Archimonde's remains and let Marn's incense ward the air around them, keeping west of the Blackthorne elites.
+  complete 96302 @70.7,40.5
+
+step Marn Euhorn
+  when onquest 96302
+  turnin 96302
 
 step Tiala Whitemane
   when group 93584
@@ -1140,7 +1227,7 @@ step The Blackthorne camps
   when group 93584
   when onquest 92169
   tip The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). Ve'han Talongrasp, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.
-  tip Tiala's staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us.
+  tip Tiala's staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff, and the thorn seeds lie in the woods there.
   use 267079 quest 92169.2 @75.9,35.4
   complete 92169 @75.9,35.4             -- Paying Back the Pact
   kill 249551 x10 quest 93584.1         -- Blackthorne Cultist
@@ -1148,21 +1235,17 @@ step The Blackthorne camps
   collect 273832 quest 92533.1          -- Wicked Ritualist's Kris
   collect 273828 quest 92533.2          -- Recoiling Gnarlybark Staff
   collect 263227 x18 quest 93407.1 @74.3,40.2  -- Thorn Seed
-  collect 274287 x5 quest 92017.1       -- Grand Hippogryph Feather
-  collect 274288 x3 quest 92017.2       -- Oily Chimaera Hair
 
 step The Blackthorne camps
   when group 93584
   when !onquest 92169
   tip The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). Ve'han Talongrasp, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.
-  tip The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us.
+  tip The Cultists carry the kris and the Adepts the staff, and the thorn seeds lie in the woods there.
   kill 249551 x10 quest 93584.1         -- Blackthorne Cultist
   kill 264570 x10 quest 93584.2         -- Blackthorne Adept
   collect 273832 quest 92533.1          -- Wicked Ritualist's Kris
   collect 273828 quest 92533.2          -- Recoiling Gnarlybark Staff
   collect 263227 x18 quest 93407.1 @74.3,40.2  -- Thorn Seed
-  collect 274287 x5 quest 92017.1       -- Grand Hippogryph Feather
-  collect 274288 x3 quest 92017.2       -- Oily Chimaera Hair
 
 step Tiala Whitemane
   when group 93584
@@ -1174,7 +1257,6 @@ step The Summit of Eternity
   turnin 93584                          -- Thisalee Crow
   turnin 92533                          -- Toron Rockhoof
   turnin 93407                          -- Tiala Whitemane
-  turnin 92017                          -- Marn Euhorn
 
 step Fly to Everlook
   tip Fayran Elthas flies you to Everlook.

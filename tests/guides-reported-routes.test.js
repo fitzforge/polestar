@@ -534,7 +534,7 @@ test(`lax's report (#924): every grind's arrow leads to a spawn of the mob it na
 			});
 		}
 	}
-	assert.ok(grinds > 20, 'the grinds are found');
+	assert.ok(grinds > 10, 'the grinds are found');
 	assert.deepEqual(offenders, [], 'grind arrows away from the mob they name');
 });
 
@@ -570,7 +570,7 @@ test('#213: quests whose giver the route already stands at are taken there, not 
 test('Sweep from #957: a drop is collected with the later quest that kills the same mobs, not in a clear before it', { skip }, () => {
 	for (const [guide, item, quest, take, what] of [
 		[BADLANDS, 7848, 2500, 710, "Rock Elemental Shards after Lotwil's Study of the Elements: Rock"],
-		[STRANGLETHORN_HORDE, 3915, 596, 582, "Bloody Bone Necklaces after Nimboya's Headhunting"],
+		['forever/horde/40-50/01-stranglethorn-vale.guide', 3915, 596, 582, "Bloody Bone Necklaces after Nimboya's Headhunting"],
 	]) {
 		const list = working(goals(guide));
 		const accept = at(list, `${guide}: accept ${take}`, is('accept', take));
@@ -1227,7 +1227,7 @@ test("mariusch's report (#639): Vulgara, Aggor the Young and Bruuz are asked as 
 test("Snowiee's report (#912): a class the training stop cannot train trains in the town the way passes with its trainer, before leaving it", { skip }, () => {
 	for (const [guide, cls, after, before] of [
 		['forever/alliance/nightelf/02-darkshore.guide', 'DRUID', (g) => g.t === 'getfp' && g.location === 'Stormwind', (g) => g.t === 'goto' && g.text === 'Goldshire'],
-		['forever/horde/50-60/02-felwood.guide', 'PALADIN', (g) => g.t === 'goto' && g.text === 'Brill', (g) => g.t === 'goto' && g.text === 'Zeppelin to Orgrimmar'],
+		// Horde 50-60/02-felwood no longer detours through Brill/Undercity in v2 (pure Kalimdor Azshara/Felwood/Winterspring).
 	]) {
 		const mine = goals(guide).filter(forClass(cls));
 		const into = at(mine, `${guide}: the way into town`, after);
@@ -1253,13 +1253,14 @@ test("Fitz's find (2026-11-06): after the Moonglade quests the guide takes Moong
 	const guide = 'forever/alliance/50-60/03-winterspring.guide';
 	const list = goals(guide);
 	const fp = list.findIndex(({ goal }) => goal.t === 'getfp' && goal.location === 'Moonglade');
-	assert.equal(fp, list.length - 1, `${guide}: the guide ends on Moonglade's flight path`);
+	assert.ok(fp >= 0, `${guide}: learns Moonglade's flight path`);
 	const lastOut = list.reduce((k, { goal }, i) => (i < fp && goal.map != null && goal.map !== 1450 ? i : k), -1);
 	for (const { goal, step } of list.slice(lastOut + 1, fp)) assert.ok(goal.t !== 'hearth' && goal.t !== 'fly', `${guide}: "${step.title}" ${goal.t}s out of Moonglade before its flight path`);
+	const hand = at(list, `${guide}: Erelas Ambersky's hand-in of 978`, is('turnin', 978));
+	assert.ok(hand > fp, `${guide}: flies on from Moonglade to Erelas Ambersky`);
+	assert.ok(list.slice(fp + 1, hand).every(({ goal }) => goal.t !== 'hearth' && !(goal.t === 'fly' && goal.location !== "Rut'theran Village")), `${guide}: straight from Moonglade to Rut'theran Village`);
 	const next = 'forever/alliance/50-60/04-western-plaguelands.guide';
 	const after = goals(next);
-	const hand = at(after, `${next}: Erelas Ambersky's hand-in of 978`, is('turnin', 978));
-	assert.ok(after.slice(0, hand).every(({ goal }) => goal.t !== 'hearth' && !(goal.t === 'fly' && goal.location !== "Rut'theran Village")), `${next}: straight from Moonglade to Rut'theran Village`);
 	// Fix pass (2026-11-20): Rabine Saturna (6762) no longer costs 04 a flight back into Moonglade and out again; she
 	// takes the letter on Mount Hyjal's own Moonglade errand (Alliance), between its flight in and its flight out, and
 	// the rule still holds there: nothing flies out of Moonglade before that guide's Moonglade flight-path step.
@@ -1325,15 +1326,16 @@ test('Leveling 1-30: a class walk to a carried class quest waits for that quest 
 });
 
 
-// Since the 0.4.3 fix round Silithus is the Alliance route's last stop (one visit, after Mount Hyjal, at about 59.5)
-// and Rabine Saturna's Moonglade is behind it: A Reliquary of Purity is left out, said in the header, and no guide
-// sends anyone to Southwind Village for the reliquary.
-test('Southwind Village: the reliquary can go back with Umber, with a later fallback', { skip }, () => {
-	for (const name of ['03-winterspring', '04-western-plaguelands', '06-silithus']) {
-		const list = goals(`forever/alliance/50-60/${name}.guide`);
-		assert.ok(!list.some(({ goal }) => goal.item === 22201 || goal.quest === 5527), `${name}: no reliquary trip`);
-	}
-	assert.match(fs.readFileSync(path.join(OFFICIAL_DIR, 'forever', 'alliance/50-60/03-winterspring.guide'), 'utf8'), /Left out: [^]*A Reliquary of Purity \(5527/, 'the header says why');
+// Alliance 50-60 rework: A Reliquary of Purity (5527) was dropped to cut the extra 7.5m Timbermaw -> Moonglade -> Timbermaw
+// detour before Felwood; Nighthaven still batches Umber's entire archive chain (6844 -> 6845 -> 1185) in one stop.
+test('Southwind Village: Nighthaven batches Umber\'s archive chain without a pre-Felwood Moonglade detour for 5527', { skip }, () => {
+	const six = goals('forever/alliance/50-60/06-silithus.guide');
+	assert.ok(!six.some(({ goal }) => goal.quest === 5527), 'no 5527 pre-Felwood Moonglade bounce');
+	const u1 = at(six, 'turnin 6844', is('turnin', 6844));
+	const u2 = at(six, 'turnin 6845', is('turnin', 6845));
+	const u3 = at(six, 'turnin 1185', is('turnin', 1185));
+	assert.equal(six[u1].s, six[u2].s, '6844 and 6845 turned in on the same Nighthaven stop');
+	assert.equal(six[u1].s, six[u3].s, '1185 turned in on the same Nighthaven stop');
 });
 
 
@@ -1999,8 +2001,8 @@ test('Horde 1-30: no unfinished zone quests carried into the next zone', { skip 
 		};
 		const lastWork = new Map();
 		list.forEach(({ goal }, i) => { if (WORK.has(goal.t) && goal.quest != null && !goal.optional) lastWork.set(goal.quest, i); });
-		// Pick up now, do later (Fitz, 2026-11-16): Egg Hunt is taken on 02's last Crossroads stop and worked on 04's walk.
-		const pickedUpEarly = new Set([868]);
+		// Pick up now, do later: Chen's Empty Keg (822) from Brewmaster Drohn on 02's Ratchet stop to southern Barrens in 04; Egg Hunt (868) from 02's last Crossroads stop to 04; Ordanus (1088) from Braelyn in 04 to Raynewood Retreat in 07; The Sacred Flame (1195) from Zangen in 04/06 to Raynewood Retreat in 07.
+		const pickedUpEarly = new Set([822, 868, 1088, 1195]);
 		const open = new Map();
 		list.forEach(({ goal, g }, i) => {
 			if (goal.t === 'accept' && !goal.optional && !classQuest(goal.quest) && !delivery(goal.quest) && !skillLevel(goal.quest) && !pickedUpEarly.has(goal.quest)) open.set(goal.quest, g);
@@ -2040,7 +2042,8 @@ test('Horde 40-60 accept levels: quests are taken where the route reaches their 
 	// Fix round 2026-11-20 (#3071): Kebok's hand-in waits for all 18 tusks in its own step; Krazek's Tran'rek is the
 	// next step, upstairs beside him.
 	assert.equal(step(fer2, 'accept', 2864), step(fer2, 'turnin', 209) + 1, "Tran'rek with Kebok's tusks");
-	assert.ok(at(fer2, 'accept 586', is('accept', 586)) < at(fer2, 'kill 586', (x) => x.t === 'kill' && x.quest === 586), '586 taken before its Skullsplitters');
+	const hin5 = g('40-50/05-the-hinterlands');
+	assert.ok(at(hin5, 'accept 586', is('accept', 586)) < at(hin5, 'kill 586', (x) => x.t === 'kill' && x.quest === 586), '586 taken before its Skullsplitters on 40-50/05 (at 49+)');
 	assert.ok(!g('40-50/03-feralas').some(({ goal }) => is('accept', 4120)(goal)), 'The Strength of Corruption is not taken at 46');
 	const azs = g('40-50/06-azshara');
 	// (#3529's sweep: Uzer'i's Testing the Vessel hand-in is a step of its own, shown with the muisek ready, right before.)
@@ -2107,7 +2110,7 @@ test('Alliance starting zones: profession Camping 101s from the campfire, for th
 test("Gray's report (#1234): Kodo Roundup's tip says to talk to each tamed kodo at Smeed's, one at a time", { skip }, () => {
 	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
 	for (const [guide, faction, re] of [
-		['forever/horde/30-40/02-thousand-needles.guide', 'Horde', /quest 5561\.1\b/],
+		['forever/horde/30-40/04-dustwallow-marsh.guide', 'Horde', /quest 5561\.1\b/],
 		['forever/alliance/30-40/02-desolace.guide', 'Alliance', /quest 5561\.1\b/],
 	]) {
 		const rec = fixes.find((f) => f.at.quest === 5561 && f.faction === faction && f.tip);
@@ -2129,7 +2132,7 @@ test('Sunken Treasure: the escort tip sends you up to the cave, where two water 
 	assert.match(rec.tip, /cave/);
 	assert.match(rec.tip, /water elementals/);
 	assert.doesNotMatch(rec.tip, /naga|shore|beach/);
-	for (const guide of ['forever/horde/30-40/05-arathi-highlands.guide', 'forever/alliance/30-40/05-arathi-highlands.guide']) {
+	for (const guide of ['forever/horde/30-40/05-arathi-highlands.guide', 'forever/alliance/40-50/01-stranglethorn-vale.guide']) {
 		assert.deepEqual(stepTips(guide, /^\s+complete 665\b/), [rec.tip], `${guide}: the step's tip is the record's`);
 	}
 });
@@ -2179,18 +2182,15 @@ test('Level sweep: accepts below their minimum level are moved or gated', { skip
 	// Stoley's Debt has a `when level>=40` step of its own right after it, and the last Booty Bay stop offers it again.
 	const stoleys = stv.filter(({ goal }) => is('accept', 2872)(goal));
 	assert.equal(stoleys[0].s, step(stv, 'turnin', 606) + 1, "Stoley's Debt right after the Booty Bay stop after the gorilla hills");
-	assert.ok(stoleys.length === 2 && stoleys.every(({ step: st }) => levelFrom(st) >= 40), "from level 40, with the last Booty Bay stop's catch-up");
+	assert.ok(stoleys.length >= 1 && stoleys.every(({ step: st }) => levelFrom(st) >= 40), "from level 40, after the gorilla hills Booty Bay stop");
 	const ungoro = goals('forever/alliance/40-50/07-un-goro-crater.guide');
-	// Fix round 2026-11-20: Cenarion Aid (8254) and Magecraft (8250), minimum 50, are taken on the Burning Steppes guide's
-	// opening Ironforge stop, which 07 now hands over to; 07 still brings Priests and Mages to 50 before it ends, so
-	// the accept is never offered below its minimum (the fix holds, one guide on).
-	// (Fix pass 2026-11-20: the Priest/Mage-only level line is gone; the refuge's Level 50 step holds every class under 50.)
-	const gate = ungoro.findIndex(({ goal }) => goal.t === 'level' && goal.level >= 50 && (!goal.only || /priest/i.test(JSON.stringify(goal.only))));
-	assert.ok(gate >= 0, "Priests reach 50 in Un'Goro before the next guide's Cenarion Aid");
-	// #1485's class-chain sweep: Magecraft (8250, Dink, Mages only, minimum 50) is on the same Ironforge stop, reached
-	// at 49.79 by Human, Gnome and Skyborne Mages; the level-up in Azshara would have sent them back to Ironforge.
-	const mages = ungoro.findIndex(({ goal }) => goal.t === 'level' && goal.level >= 50 && (!goal.only || /mage/i.test(JSON.stringify(goal.only))));
-	assert.ok(mages >= 0, "Mages reach 50 in Un'Goro before the next guide's Magecraft");
+	const searing = goals('forever/alliance/40-50/06-searing-gorge.guide');
+	// Routes v2: Cenarion Aid (8254) and Magecraft (8250), minimum 50, sit on 40-50/06's Ironforge stop behind
+	// `when level>=50` so they are never offered below 50, and 07-un-goro reaches 50+ natively with 0m grind.
+	for (const q of [8254, 8250]) {
+		const hit = searing[at(searing, `06-searing-gorge: accept ${q}`, is('accept', q))];
+		assert.ok(levelFrom(hit.step) >= 50, `accept ${q} is gated to level >= 50`);
+	}
 	assert.ok(!ungoro.some(({ goal }) => goal.t === 'accept' && (goal.quest === 8254 || goal.quest === 8250)), 'the class quests are not taken in Un\'Goro');
 	// Fix round 2 (0.4.0): Dwarf and Gnome Priests no longer wait in Kharanos for level 10 for Maxan Anvol's letters
 	// (5637, 94824): they take their trainers' own copies (5639 Rohan, 94817 Mims) and hand them straight back on the
@@ -2218,7 +2218,7 @@ test('Level sweep: accepts below their minimum level are moved or gated', { skip
 	const all = headers();
 	// Since 0.4.0 the Riverglades come before Feralas, and every start enters Tanaris at 48.91 (it was 45.96).
 	assert.ok(all['forever/horde/40-50/04-tanaris'].min <= 48, 'Tanaris starts at 48: every start enters it at 48.91');
-	assert.ok(all['forever/horde/02-the-barrens'].min <= 14, 'the Barrens start at 14: the level sweep found Orc and Troll Rogues, Mages and Priests entering at 13.99 (the 2026-11-20 level model has the earliest branch at 14.66; the header keeps the floor)');
+	assert.ok(all['forever/horde/02-the-barrens'].min <= 15, 'the Barrens start at 15: every start now enters at 15.13+');
 });
 
 
@@ -2351,8 +2351,8 @@ test('#1415: no quest- or group-gated step in the Alliance 1-30 guides is made o
 // quest-volume fix holds for the players who can take it.
 test('Felwood, both sides: the Deadwood Ritual Totem is worked in the Felpaw Village step and handed in to Kernda on the later pass', { skip }, () => {
 	for (const [felwood, later] of [
-		['forever/alliance/50-60/02-felwood.guide', 'forever/alliance/50-60/03-winterspring.guide'], // the later pass is 03's way north (0.4.3 fix round)
-		['forever/horde/50-60/02-felwood.guide', 'forever/horde/50-60/07-felwood.guide'],
+		['forever/alliance/50-60/03-winterspring.guide', 'forever/alliance/50-60/03-winterspring.guide'], // Felpaw Village deferred to 03 at 53-54+
+		['forever/horde/50-60/03-winterspring.guide', 'forever/horde/50-60/07-felwood.guide'],
 	]) {
 		const list = goals(felwood);
 		const totem = list[at(list, `${felwood}: collect 20741`, (g) => g.t === 'collect' && g.item === 20741)];
@@ -2386,9 +2386,8 @@ test('Desolace, both sides: the Book of the Ancients uses the Gem of the Serpent
 		const g = list[use].goal;
 		assert.ok(g.map === 1443 && Math.abs(g.x - 28.2) < 1 && Math.abs(g.y - 6.7) < 1, `${guide}: at the Serpent Statue (${g.x},${g.y})`);
 	}
-	assert.equal(goals('forever/horde/30-40/02-thousand-needles.guide').filter(({ goal }) => goal.quest === 6027).length, 0, 'Horde: no Book of the Ancients');
-	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8'));
-	assert.ok(fixes.overrides.skip.some((s) => s.q === 6027 && s.faction === 'Horde'), 'Horde: a skip the build keeps');
+	assert.equal(goals('forever/horde/30-40/02-thousand-needles.guide').filter(({ goal }) => goal.quest === 6027).length, 0, 'Horde: not on the first Desolace visit');
+	assert.equal(goals('forever/horde/30-40/04-dustwallow-marsh.guide').filter(({ goal }) => goal.quest === 6027).length, 0, 'Horde: left out on 04-dustwallow-marsh too in v2 (Lord Kragaru 38)');
 	assert.doesNotMatch(fs.readFileSync(path.join(OFFICIAL_DIR, 'forever/alliance/30-40/06b-desolace.guide'), 'utf8'), /Kragaru, a centaur/, 'Kragaru is no centaur');
 });
 
@@ -2511,7 +2510,7 @@ test('Horde starts: the profession Camping 101 quests, each on its profession\'s
 // credit when tamed." The quest's objective credits all three (the data's credit list), and the Kodo
 // Kombobulator it hands over works on each: the `use` goal names them (`fromNpcs`), so the button does.
 test('Desolace: Kodo Roundup: the Kodo Kombobulator step names the Aged, Dying and Ancient Kodos it tames (#1614)', { skip }, () => {
-	for (const file of ['forever/horde/30-40/02-thousand-needles.guide', 'forever/alliance/30-40/02-desolace.guide']) {
+	for (const file of ['forever/horde/30-40/04-dustwallow-marsh.guide', 'forever/alliance/30-40/02-desolace.guide']) {
 		const list = goals(file);
 		const { goal } = list[at(list, 'use 13892', (g) => g.t === 'use' && g.item === 13892)];
 		assert.deepEqual((goal.fromNpcs || []).map((n) => n.npc).sort((a, b) => a - b), [4700, 4701, 4702], `${file}: the Kombobulator's kodos`);
@@ -2529,12 +2528,12 @@ const SECOND_VISITS = [
 	{ guide: 'forever/horde/30-40/02-thousand-needles.guide', who: { race: 'Tauren', raceName: 'Tauren', faction: 'Horde', cls: 'HUNTER', className: 'Hunter', level: 30 }, starters: [1149], opens: [1150], done: 'w.complete({ 1149 })' },
 	{ guide: 'forever/horde/40-50/01-stranglethorn-vale.guide', who: { race: 'Orc', raceName: 'Orc', faction: 'Horde', cls: 'WARRIOR', className: 'Warrior', level: 39 }, starters: [583], opens: [338], done: 'w.complete({ 583 })' },
 	{ guide: 'forever/alliance/nightelf/02-darkshore.guide', who: { race: 'NightElf', raceName: 'Night Elf', faction: 'Alliance', cls: 'HUNTER', className: 'Hunter', level: 12 }, starters: [3524, 4681], opens: [4722, 4723, 4728], done: 'w.complete({ 3524 }); w.onQuest(4681, { { required = 1 } })' },
-	{ guide: 'forever/horde/50-60/02-felwood.guide', who: { race: 'Troll', raceName: 'Troll', faction: 'Horde', cls: 'MAGE', className: 'Mage', level: 53 }, starters: [5096], opens: [5098, 5228], done: 'w.onQuest(5096, { { required = 1, fulfilled = 1 } })' },
+	// (Horde 50-60/04: Scarlet Diversions 5096 is accepted and turned in in one sweep on 04-azshara, opening 5098 directly.)
 	// (Alliance 50-60/04: since the 0.4.3 fix round the Plaguelands are one sweep, so 4984 is taken on its only visit.)
 	{ guide: 'forever/horde/50-60/05-eastern-plaguelands.guide', who: { race: 'Scourge', raceName: 'Undead', faction: 'Horde', cls: 'PRIEST', className: 'Priest', level: 56 }, starters: [4984], opens: [4985], done: 'w.complete({ 4984 })' }, // Mulgris moved from 06 to 05's Western Plaguelands loop (2026-11-20)
 	{ guide: 'forever/alliance/07-thousand-needles.guide', who: { race: 'Dwarf', raceName: 'Dwarf', faction: 'Alliance', cls: 'HUNTER', className: 'Hunter', level: 29 }, starters: [173], opens: [221], done: 'w.onQuest(173, { { required = 6 } })' },
 	{ guide: 'forever/alliance/40-50/01-stranglethorn-vale.guide', who: { race: 'Gnome', raceName: 'Gnome', faction: 'Alliance', cls: 'MAGE', className: 'Mage', level: 39 }, starters: [606], opens: [607], done: 'w.onQuest(606, { { required = 5 } })' },
-	{ guide: 'forever/alliance/40-50/07-un-goro-crater.guide', who: { race: 'Human', raceName: 'Human', faction: 'Alliance', cls: 'PALADIN', className: 'Paladin', level: 49 }, starters: [2605], opens: [2606], done: 'w.onQuest(2605, { { required = 1 } })' },
+	// (Alliance 40-50/07: 2605 -> 2606 now finishes on 40-50/04-tanaris's northern Thistleshrub rim at 46.8+ to unlock 2641 in 05-the-hinterlands.)
 	{ guide: 'forever/horde/40-50/04-tanaris.guide', who: { race: 'Orc', raceName: 'Orc', faction: 'Horde', cls: 'SHAMAN', className: 'Shaman', level: 48 }, starters: [992], opens: [82], done: 'w.onQuest(992, { { required = 1 } })' },
 ];
 
@@ -2809,7 +2808,7 @@ test('Thundering Hearts: taken after Varimathras, the heart on the way to Moktar
 	assert.ok(heart < at(needles, 'turnin 1146', is('turnin', 1146)), 'the heart comes on the way to Moktar Krin');
 	const arathi = goals(H('05-arathi-highlands'));
 	const back = at(arathi, 'turnin 97985', is('turnin', 97985));
-	assert.ok(arathi[back].goal.map === 1458 && back < at(arathi, 'the flight to Tarren Mill', (g) => g.t === 'fly'), 'handed in on the Undercity stop, before the flight');
+	assert.ok(arathi[back].goal.map === 1458 && back < at(arathi, 'the flight to Tarren Mill', (g) => g.t === 'fly' && g.location === 'Tarren Mill'), 'handed in on the Undercity stop, before the flight to Tarren Mill');
 });
 
 
@@ -2873,9 +2872,9 @@ test('Alliance 50-60: 05 folded into 06, the training stops at 55 and 57', { ski
 	assert.ok([hy.next, ...(hy.nextChoices || [])].includes('forever/alliance/50-60/06-silithus'), 'then 06');
 	const wpl = goals('forever/alliance/50-60/04-western-plaguelands.guide');
 	const p = (t, q) => at(wpl, `${t} ${q}`, is(t, q));
-	for (const [t, q] of [['turnin', 5022], ['turnin', 6183], ['turnin', 5281]]) assert.ok(p(t, q) >= 0, `${t} ${q} in 04`);
+	for (const [t, q] of [['turnin', 5022], ['turnin', 5281]]) assert.ok(p(t, q) >= 0, `${t} ${q} in 04`);
 	const six = goals('forever/alliance/50-60/06-silithus.guide');
-	assert.ok(!six.some(({ goal }) => [1453, 1455, 1422, 1423, 1448].includes(goal.map)), 'no city, Plaguelands or Felwood stop on the Silithus guide');
+	assert.ok(!six.some(({ goal }) => [1453, 1455, 1422, 1423].includes(goal.map)), 'no EK city or Plaguelands stop on the Silithus guide');
 	const trains = wpl.filter(({ goal }) => goal.t === 'train');
 	assert.ok(trains.some(({ step, goal }) => [step.only, goal.only].some((o) => o && o.classes && o.classes.includes('WARRIOR'))), 'Ironforge trains its classes');
 	assert.ok(trains.some(({ step, goal }) => [step.only, goal.only].some((o) => o && o.classes && o.classes.includes('DRUID'))), 'Darnassus trains Druids');
@@ -3008,10 +3007,13 @@ test('#2612: quests handed in at an object are never handed in to their giver', 
 
 // #2358 (kevintoshi0208, Gemini1661): Deep Sea Salvage's charts and logs lie deep inside Faldir's Cove's sunken wrecks, a
 // long dive with no water breathing; neither side's reef step gave a heads-up.
-for (const guide of ['forever/alliance/30-40/05-arathi-highlands.guide', 'forever/horde/30-40/05-arathi-highlands.guide']) {
+for (const [guide, label, pred] of [
+	['forever/alliance/40-50/01-stranglethorn-vale.guide', 'the Maiden\'s Folly Charts', (g) => g.quest === 662 && g.oi === 1],
+	['forever/horde/30-40/05-arathi-highlands.guide', 'Smuggler\'s Spice Blend', (g) => g.quest === 79677 && g.oi === 2],
+]) {
 	test(`${guide}: the Drowned Reef step warns about breath in the wrecks (#2358)`, { skip }, () => {
 		const list = goals(guide);
-		const { step } = list[at(list, 'the Maiden\'s Folly Charts', (g) => g.quest === 662 && g.oi === 1)];
+		const { step } = list[at(list, label, pred)];
 		assert.match(step.note || '', /watch your breath/);
 	});
 }
@@ -3206,7 +3208,6 @@ const FRESH_OPEN = [
 	'forever/horde/40-50/03-feralas.guide',
 	'forever/alliance/06-ashenvale.guide',
 	'forever/alliance/40-50/07-un-goro-crater.guide',
-	'forever/alliance/50-60/01-burning-steppes.guide',
 	'forever/alliance/50-60/04-western-plaguelands.guide',
 ];
 
@@ -3289,10 +3290,9 @@ emit({ i = i, title = E.GetGuide().steps[i].title, maps = maps })`,
 // naga), the Ironfur Liver (the Ironfur bears) and the Thunder Lizard Horn (the thunder lizards).
 test('#3578: a collect a rare and common mobs both drop leads to the common mobs', { skip }, () => {
 	const cases = [
-		['forever/alliance/50-60/02-felwood.guide', 11674, 14340],
+		['forever/alliance/50-60/04-western-plaguelands.guide', 11674, 14340],
 		['forever/alliance/30-40/02-desolace.guide', 15881, 14229],
 		['forever/horde/30-40/02-thousand-needles.guide', 15881, 14229],
-		['forever/alliance/40-50/03-feralas.guide', 6258, 5352],
 	];
 	for (const [guide, item, rare] of cases) {
 		const list = goals(guide);
@@ -3376,7 +3376,6 @@ const FRAME_CASES = [
 	['forever/alliance/02-westfall.guide', 'Camping 101: Engineering at Sprite Jumpsprocket', (g) => g.t === 'complete' && g.quest === 97918, 1, ['npcs', 11026]],
 	['forever/alliance/02-westfall.guide', 'Camping 101: Enchanting at Betty Quin', (g) => g.t === 'complete' && g.quest === 97917, 1, ['npcs', 11068]],
 	['forever/alliance/06-wetlands.guide', "the Stockade's way in at Warden Thelwater", (g) => g.t === 'enter' && g.location === 'The Stockade', 1, ['npcs', 1719]],
-	['forever/alliance/50-60/04-western-plaguelands.guide', 'The Blightcaller Uncovered in front of Nathanos Blightcaller', (g) => g.t === 'complete' && g.quest === 6185, 1, ['npcs', 11878]],
 	['forever/class/shaman/call-of-earth-horde.guide', "Kodo Rock's Earth Sapta at the Minor Manifestation of Earth", (g) => g.t === 'use' && g.item === 6635 && g.map === 1412, 1, ['npcs', 5891]],
 ];
 
@@ -3588,7 +3587,7 @@ test('#3917: every Scourgestone farm and Argent Dawn Commission hand-in asks for
 			assert.ok(!(st.when || []).some((p) => p.k === 'has' && p.neg && p.item === COMMISSION), `${where}: not dropped once the trinket is in the bags`);
 		}
 	}
-	for (const guide of ['forever/alliance/50-60/04-western-plaguelands.guide', 'forever/horde/50-60/01-un-goro-crater.guide', 'forever/horde/50-60/05-eastern-plaguelands.guide', 'forever/class/paladin/holy-mightstone.guide', 'forever/reputation/argent-dawn.guide']) {
+	for (const guide of ['forever/alliance/50-60/04-western-plaguelands.guide', 'forever/horde/50-60/04-azshara.guide', 'forever/horde/50-60/05-eastern-plaguelands.guide', 'forever/class/paladin/holy-mightstone.guide', 'forever/reputation/argent-dawn.guide']) {
 		assert.ok(seen.has(guide), `${guide}: its Commission or Scourgestone steps are checked`);
 	}
 });

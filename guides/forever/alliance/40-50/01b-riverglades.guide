@@ -2,7 +2,7 @@
 guide forever/alliance/40-50/01b-riverglades
 title Riverglades
 faction Alliance
-levels 41-45
+levels 42-45
 zone Riverglades
 coords live
 why About 90 quests in Forever's new zone, from Farholde Keep: the level for its port and Western Front.
@@ -90,21 +90,6 @@ step Cedric Dalton
   when complete 94679
   turnin 94679
 
-step Gelinda Coppergleam
-  tip South-west past Southern Watch: Gelinda Coppergleam, a prospector, has camped by the Cinderscale dragonkin's hollow.
-  accept 95792                          -- Clear 'em Out
-  accept 95934                          -- Proof of Profit
-
-step The Cinderscale hollow
-  tip The whelps nest all over the hollow; the warriors (level 41-42) guard its back, by the Cubic Draconia. Scaldaron, a rare elite drake, can be up here too: leave him be unless you have a group.
-  kill 262473 x8 quest 95792.1 @30.0,72.2  -- Cinderscale Whelp
-  kill 262477 x4 quest 95792.2 @29.6,73.1  -- Cinderscale Warrior
-  collect 271611 quest 95934.1          -- Cubic Draconia
-
-step Gelinda Coppergleam
-  turnin 95792
-  turnin 95934
-
 step Holmsby farm
   tip Back past Southern Watch and south to the Holmsbys' farm by the river.
   accept 94999                          -- Eleanor Holmsby: Eyes for the Watchman
@@ -130,6 +115,21 @@ step Robbie Holmsby
 step Watcher Fredericks
   tip Watcher Fredericks keeps the west end of Southern Watch.
   turnin 94999
+
+step Gelinda Coppergleam
+  tip South-west past Southern Watch: Gelinda Coppergleam, a prospector, has camped by the Cinderscale dragonkin's hollow.
+  accept 95792                          -- Clear 'em Out
+  accept 95934                          -- Proof of Profit
+
+step The Cinderscale hollow
+  tip The whelps nest all over the hollow; the warriors (level 41-42) guard its back, by the Cubic Draconia. Scaldaron, a rare elite drake, can be up here too: leave him be unless you have a group.
+  kill 262473 x8 quest 95792.1 @30.0,72.2  -- Cinderscale Whelp
+  kill 262477 x4 quest 95792.2 @29.6,73.1  -- Cinderscale Warrior
+  collect 271611 quest 95934.1          -- Cubic Draconia
+
+step Gelinda Coppergleam
+  turnin 95792
+  turnin 95934
 
 step Turner's Logging Camp
   tip North up the road to the lumber camp.
@@ -161,6 +161,8 @@ step Farholde Keep
   accept 95943                          -- Bertrand Ironbrow: Foreman's Plight
   accept 95156                          -- Ember Bladewhisper: Stuff 'Em and Stick 'Em
   turnin 95148                          -- Demar Brant, in the keep
+  turnin 95315                          -- Demar Brant: The Riverglades Report, from Arathi Highlands
+  turnin 94929                          -- Demar Brant: Deliver the Second Shipment, from Swamp of Sorrows
   accept 94613                          -- My Kingdom for a Horse
   accept 94877                          -- Saving Sunnyglade: for later in this guide
   accept 94881                          -- Ashe Amberhall: Curious Trinkets, for later in this guide
@@ -299,7 +301,8 @@ step The Twilight cult
   collect 267073 x20 quest 94961.1      -- Twilight Finger Bone
   collect 266425 x25 quest 94881.1      -- Twilight Charm
   collect 266148 x5                     -- Farmers' Mementos, from the Twilight Raiders: one for each grave
-  accept 94885 optional                 -- Field Marshal's Log: only if a cultist dropped the log
+  collect 266427 x1                     -- Field Marshal's Log, from the Sunnyglade cultists
+  accept 94885 item 266427              -- Field Marshal's Log: for Demar Brant in Farholde Keep
 
 step Loose Soil
   when has 266148
@@ -372,8 +375,10 @@ step Farholde Keep
   turnin 94877                          -- Demar Brant
   accept 95329                          -- Out in the Field: for Watcher Cornelius at Terral's Watch, keep it
   turnin 95066
+  turnin 94885                          -- Demar Brant: Field Marshal's Log
+  accept 94887                          -- Saving Marshal Ryan: for the Western Front later in this guide
   accept 94886                          -- The Western Front: for later in this guide
-  accept 96081 optional                 -- Brother Lowley: twenty Mageweave Cloth, from Sunnyglade's cultists and the pirates; hand it in when you are back
+  accept 96081                          -- Brother Lowley: twenty Mageweave Cloth, from Sunnyglade's cultists and the pirates; hand it in when you are back
 
 step Tessa Dawnbright
   tip Tessa Dawnbright stands west of the inn, by the orchard: the apples hang on the trees around it.
@@ -409,6 +414,7 @@ step Sleebo Fizzlespout
 step Powderfuse Port
   tip East down the road to Powderfuse Port, the goblins' harbour. Friz Frazzlespark keeps a stall at the west end of the docks. Gray Dawnbright, Innkeeper Zizplink and Fimbo Greasemitz are at the inn. Zizplink's drink needs three things the port's traders sell: the chum from Gritta Chumwater, the degreaser and the old poison from Kor'gar and Krikshank, by Friz's stall.
   turnin 94928                          -- Friz Frazzlespark
+  turnin 94841                          -- Friz Frazzlespark: Lost Shipping Crate, from Nijel's Point
   accept 95288                          -- Smuggler's Paradise
   accept 95059                          -- Frazzlespark's Crate: for Demar Brant in Farholde Keep, keep it
   turnin 95961                          -- Gray Dawnbright
@@ -479,20 +485,19 @@ step Wharfmaster Whizzbuzz
 
 # Polestar Experimental, Riverglades for the Alliance, part 3 of 4 (2026-11-12). Hand-written from players'
 # recordings of the zone and Forever's quest data for titles, levels, objectives and places.
-# Order: from Powderfuse Port, the Eastsea pirates' second wave (levels 43-45) and Captain Bentcoin's camp; the port;
-# the pirates' ships and Admiral Lamora on the north-eastern cliffs; Argo's mushrooms on the ridge west of them;
-# Dunston Willis in Bolder'ok; south to the port again; the wildflowers west of it; Farholde Keep, where Sunnyglade's
-# and the port's errands are handed in.
+# Order: from Powderfuse Port, Argo's mushrooms and Mature Paletusks on the ridge; Dunston Willis in Bolder'ok; south to
+# the port again for Argo's Monstrous Threshadon; the wildflowers west of it; Farholde Keep, Terral's Watch, Turner's
+# Logging Camp and the Western Front (levels 42-45); then east to the Eastsea pirates' second wave (43-45), Captain
+# Bentcoin, the pirates' ships and Admiral Lamora (45) once you are 44; hearth to Farholde Keep, Stormwind for
+# Delivering Closure and class training, and fly to Thelsamar.
 # Offered only after another quest is handed in (players' recordings): Smuggler's Bargain after Smuggler's Special;
 # See Ya, Scallywags! and Admiral Lamora after the second wave's first two; The Monster Surfaces after It Takes Guts;
 # Dunston Checks Out after In Need of Relief; The Western Front and A Small Favor after Ashe Amberhall's two
 # Sunnyglade quests; Out in the Field after Saving Sunnyglade; Saving Marshal Ryan after Field Marshal's Log;
 # Brother Lowley's next jobs after Wound Dressings.
-# Left out on purpose:
-# - Shipping and Handling (95296) and I Know a Guy (95295): Friz's errands end in Tanaris and Booty Bay, and the
-#   second one sends you back here.
-# - From Port to Port (95219): Friz's cask goes to Feathermoon Stronghold in Feralas, three guides on, for 330
-#   experience.
+# Friz's deliveries taken here for later guides: From Port to Port (95219, Feathermoon Stronghold in 40-50/03) and
+# Shipping and Handling (95296, Steamwheedle Port -> Gadgetzan chain in 40-50/04); the return-to-Riverglades finale
+# (95472) is left out.
 
 step Beast Entrails as you go
   along until argo
@@ -501,41 +506,8 @@ step Beast Entrails as you go
   tip Careful: Old Rot-Chum (elite, 42), Komuk (a Horde elite, 45) and Ghostmaw (elite, 42) range over the zone's wilds: take your beasts away from them.
   collect 268632 x15 quest 95261.1      -- Beast Entrails
 
-step Level 44 on the Eastsea pirates
-  when level<44
-  tip Before the second wave: its raiders (44-45), bombardiers (43-44) and Admiral Lamora's ships after them (45) are more than a level over you below 44. Top up on the first camp's buccaneers and musketeers (41-43) at its south-west end, away from the port. Gul'gash, a rare elite of level 49, roams these cliffs: if you see him, keep well away. Or, with a group, run the Uldaman dungeon instead.
-  goto 82.5,42.5 map 2548 "Eastsea Buccaneer"
-  level 44 grind 257901                 -- grind on Eastsea Buccaneer
-
-step The pirates' second wave
-  tip North along the coast from the port: the Eastsea raiders and bombardiers have dug in on the slopes west of the buccaneers' camp, among their powder kegs. They stand close together: pull them one at a time. Gul'gash, a rare elite of level 49, roams these cliffs and the beach below: if you see him, keep well away.
-  kill 257915 x8 quest 95122.1          -- Eastsea Raider
-  kill 257916 x8 quest 95122.2 @79.1,33.8  -- Eastsea Bombardier
-  collect 268346 x5 quest 95123.1       -- Eastsea Powder Keg
-
-step Captain Bentcoin
-  tip East along the cliffs to the far end of the pirates' camp: Captain Bentcoin waits by the water, Captain Haynes beside him.
-  turnin 95293                          -- Captain Bentcoin
-  accept 95294                          -- Captain Haynes: Smuggler's Bargain
-
-step Powderfuse Port
-  tip Back to the port.
-  turnin 95122                          -- Wharfmaster Whizzbuzz
-  turnin 95123
-  accept 95165                          -- See Ya, Scallywags!
-  accept 95124                          -- Admiral Lamora
-  turnin 95294                          -- Friz Frazzlespark
-
-step The pirates' ships
-  tip Out to the pirates' cliffs once more. Plant Whizzbuzz's charges on the three ships moored below the camp, south to north. Admiral Lamora (level 45) walks the middle ship's top deck; her loot chest is below deck. Keep an eye out for Gul'gash on the way.
-  use 268505 quest 95165.3 @90.9,39.5 "Plant a Remote Explosive Charge on the southern ship" -- on board, at the arrow
-  kill 257861 quest 95124.1             -- Admiral Lamora
-  collect 268506 quest 95124.2          -- Lamora's Loot
-  use 268505 quest 95165.2 @90.6,29.6 "Plant a Remote Explosive Charge on the middle ship" -- on board, at the arrow
-  use 268505 quest 95165.1 @88.3,25.8 "Plant a Remote Explosive Charge on the northern ship" -- on board, at the arrow
-
 step Rotflesh Mushrooms
-  tip West from the northern ship, up the ridge: the Rotflesh Mushrooms grow among the rocks, close to the Twilight ogres' camp. The Mature Paletusks on the ridge give entrails too.
+  tip North-west up the ridge from the port: the Rotflesh Mushrooms grow among the rocks, close to the Twilight ogres' camp. The Mature Paletusks on the ridge give entrails too.
   collect 268664 x8 quest 95261.2       -- Rotflesh Mushroom
 
 step Bolder'ok
@@ -556,16 +528,14 @@ step Dunston Willis
 
 step Finish the Beast Entrails
   when !has 268632 x15
-  tip South-east out of the hills towards the port: the shore crawlers on the beach north of the docks are the quickest entrails. Gul'gash wanders down to this beach too.
-  collect 268632 x15 quest 95261.1 @78.7,49.8  -- Beast Entrails
+  tip South-east back over the mushroom ridge towards the port: the Mature Paletusks (37-39) on the ridge finish the entrails safely away from the port's bruisers and Gul'gash on the beach.
+  collect 268632 x15 quest 95261.1 @73.1,34.0  -- Beast Entrails
 
 step Powderfuse Port
   label argo
   tip Down to the port.
-  turnin 95165                          -- Wharfmaster Whizzbuzz
-  turnin 95124
   turnin 95261                          -- Argo Brinewhistle
-  accept 95267 optional                 -- The Monster Surfaces: a big beast in the shallows south-west of the port, near Old Rot-Chum, the elite
+  accept 95267                          -- The Monster Surfaces: a level 42 threshadon in the shallows south-west of the port; keep clear of Old Rot-Chum, the elite
 
 step The Monster Surfaces
   when onquest 95267
@@ -584,11 +554,6 @@ step The meadows
 step Farholde Keep
   tip South-west across the plains to Farholde Keep: Demar Brant in the keep at the east end.
   turnin 95059                          -- Demar Brant
-
-step Demar Brant
-  when onquest 94885
-  turnin 94885
-  accept 94887                          -- Saving Marshal Ryan: for later in this guide
 
 step Ashe Amberhall
   when onquest 94884
@@ -628,7 +593,7 @@ step Wheatley
 # Order: Farholde Keep's errands for the west; Terral's Watch (with Sister Rowland's phial on the way for players who
 # took Brother Lowley's jobs); Turner's Logging Camp; Gelinda Coppergleam's Cinderscale hollow south-west of Southern
 # Watch (levels 39-42); Sergeant Riftan's camp below Twilight's Shroud and the Twilight cult's camps and ogre mine
-# (levels 41-44); the hearth to Farholde Keep; Stormwind for Marshal Ryan's crest and the class trainer; then the
+# (levels 42-45); the hearth to Farholde Keep; Stormwind for Marshal Ryan's crest and the class trainer; then the
 # flight to Thelsamar, where the Badlands & Hinterlands guide starts.
 # Class trainers: none in the Riverglades. Everyone trains in Stormwind on the way out (shamans fly to Ironforge, as
 # Stormwind has no shaman trainer).
@@ -678,13 +643,11 @@ step Sergeant Riftan
   accept 94889                          -- Carving a Path
   accept 96015                          -- A Miner Problem
 
-step The Twilight camps
-  tip The cult's camps fill the valley north and west of Riftan. Free the captive Farholde Scouts as you find them, and kill a Twilight Thrall for Ashe: her soulstone takes it. Twilight Enforcers (elites, level 45) patrol through the camps: watch where they walk before each pull. Overlord Kilgar and Executioner Morg (elites, 46) hold the fortress at the valley's head: pull the cultists away from them.
-  kill 256795 x8 quest 94889.1          -- Twilight Fanatic
-  kill 256797 x8 quest 94889.2          -- Twilight Corrupter
-  kill 256799 x8 quest 94889.3          -- Twilight Champion
-  complete 94888 @27.7,41.5             -- free five captive Farholde Scouts
-  complete 94907 @26.6,47.8             -- kill a Twilight Thrall
+step The ogre mine
+  tip North of the camps the cult works ogre miners (42-43) in a mine, driven by the Twilight Subjugators (41-42). Do the mine first before the tougher Twilight camps.
+  tip Careful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in, and pull the miners and Subjugators back out to you.
+  kill 260995 x5 quest 96015.1          -- Ogre Miner
+  kill 260996 x5 quest 96015.2          -- Twilight Subjugator
 
 step Marshal Ryan
   when onquest 94887
@@ -694,16 +657,20 @@ step Marshal Ryan
   turnin 94887
   accept 94892                          -- Dying Wish: for Demar Brant in Farholde Keep
 
-step The ogre mine
-  tip North of the camps the cult works ogre miners in a mine, driven by the Twilight Subjugators.
-  tip Careful: Twilight Enforcers (elites, level 45) walk past the mine's mouth on their way through the camps. Wait for one to pass before you go in, and pull the miners and Subjugators back out to you.
-  kill 260995 x5 quest 96015.1          -- Ogre Miner
-  kill 260996 x5 quest 96015.2          -- Twilight Subjugator
+step Sergeant Riftan
+  turnin 96015
+
+step The Twilight camps
+  tip The cult's camps fill the valley north and west of Riftan. Work the eastern and southern camp edges first so you stay clear of the patrolling elites. Free the captive Farholde Scouts in the southern camp, and kill a Twilight Thrall for Ashe: her soulstone takes it. Twilight Enforcers (elites, level 45) patrol through the camps: watch where they walk before each pull. Overlord Kilgar and Executioner Morg (elites, 46) hold the fortress at the valley's head: stay south of them.
+  kill 256795 x8 quest 94889.1 @32.2,49.7 map 2548 -- Twilight Fanatic
+  kill 256797 x8 quest 94889.2 @32.7,46.6 map 2548 -- Twilight Corrupter
+  kill 256799 x8 quest 94889.3 @33.4,46.5 map 2548 -- Twilight Champion
+  complete 94888 @27.2,46.7             -- free five captive Farholde Scouts in the southern camp
+  complete 94907 @27.6,48.0             -- kill a Twilight Thrall
 
 step Sergeant Riftan
   turnin 94888
   turnin 94889
-  turnin 96015
 
 step Bring Me His Head
   when group 94890
@@ -713,13 +680,44 @@ step Bring Me His Head
   turnin 94890
   accept 94891                          -- News to Farholde: for Ashe Amberhall
 
-step Back to Farholde Keep
-  tip The hearthstone is bound at Farholde Keep's inn.
-  zone Riverglades
-  goto 63.0,83.0 "Farholde Keep"
+step The pirates' second wave
+  tip Ride east across the plains to the Eastsea pirates' cliffs north of Powderfuse Port: the Eastsea raiders (44-45) and bombardiers (43-44) have dug in on the slopes west of the buccaneers' camp, among their powder kegs. Pull them one at a time. Gul'gash, a rare elite of level 49, roams these cliffs and the beach below: if you see him, keep well away.
+  kill 257915 x8 quest 95122.1 @79.1,33.8 -- Eastsea Raider
+  kill 257916 x8 quest 95122.2 @79.1,33.8 -- Eastsea Bombardier
+  collect 268346 x5 quest 95123.1       -- Eastsea Powder Keg
+
+step Captain Bentcoin
+  tip East along the cliffs to the far end of the pirates' camp: Captain Bentcoin waits by the water, Captain Haynes beside him.
+  turnin 95293                          -- Captain Bentcoin
+  accept 95294                          -- Captain Haynes: Smuggler's Bargain
+
+step Powderfuse Port
+  tip Back to the port. Take Wharfmaster Whizzbuzz's ship jobs, and Friz's deliveries for Feathermoon and Tanaris.
+  turnin 95122                          -- Wharfmaster Whizzbuzz
+  turnin 95123
+  accept 95165                          -- See Ya, Scallywags!
+  accept 95124                          -- Admiral Lamora
+  turnin 95294                          -- Friz Frazzlespark
+  accept 95219                          -- From Port to Port: for Feathermoon Stronghold, keep it
+  accept 95295                          -- I Know a Guy: for Caravaneer Ruzzgot in Booty Bay on 40-50/05, keep it
+  accept 95296                          -- Shipping and Handling: for Steamwheedle Port in Tanaris, keep it
+
+step The pirates' ships
+  tip Out to the pirates' cliffs once more. Plant Whizzbuzz's charges on the three ships moored below the camp, south to north. Admiral Lamora (level 45) walks the middle ship's top deck; her loot chest is below deck. Keep an eye out for Gul'gash on the way.
+  use 268505 quest 95165.3 @90.9,39.5 "Plant a Remote Explosive Charge on the southern ship" -- on board, at the arrow
+  kill 257861 quest 95124.1             -- Admiral Lamora
+  collect 268506 quest 95124.2          -- Lamora's Loot
+  use 268505 quest 95165.2 @90.6,29.6 "Plant a Remote Explosive Charge on the middle ship" -- on board, at the arrow
+  use 268505 quest 95165.1 @88.3,25.8 "Plant a Remote Explosive Charge on the northern ship" -- on board, at the arrow
+
+step Powderfuse Port
+  tip Down to the port to hand in Whizzbuzz's ship jobs, then head back to Farholde Keep (your Hearthstone is set at Farholde Keep's inn).
+  turnin 95165                          -- Wharfmaster Whizzbuzz
+  turnin 95124
 
 step Farholde Keep
-  tip From the inn: Bertrand Ironbrow on the way in, then Demar Brant and Ashe Amberhall in the keep.
+  zone Riverglades
+  tip Your Hearthstone is set at Farholde Keep's inn: hearth back to the inn, then turn in to Bertrand Ironbrow on the way in and Demar Brant and Ashe Amberhall in the keep.
   turnin 96009                          -- Bertrand Ironbrow
   turnin 94907                          -- Ashe Amberhall
 

@@ -126,6 +126,9 @@ step Stormwind
   train class only Warrior,Paladin,Hunter,Rogue,Priest,Mage,Warlock,Druid -- Your new spells
   vendor nearest optional
   collect 4371 x1 @61.2,71.3 map 1453 live optional -- Bronze Tube: the Auction House, for Look to the Stars in Darkshire
+  accept 343                                  -- Brother Kristoff, Cathedral Square: Speaking of Fortitude
+  turnin 343                                  -- Milton Sheaf, Stormwind Keep's Royal Library
+  accept 344                                  -- Milton Sheaf: for Brother Paxton in Northshire Abbey on your way east
 
 step Woo Ping
   only Warrior
@@ -161,7 +164,14 @@ step Half Pendant of Aquatic Endurance
 
 step Elwynn Forest
   zone Elwynn Forest
-  goto 65.2,69.7 "Elwynn Forest"
+  goto 65.2,69.7 "The Tower of Azora"
+
+step Brother Paxton
+  when onquest 344
+  zone Elwynn Forest
+  tip Quick stop north in Northshire Abbey to hand Milton Sheaf's message to Brother Paxton before heading east to Redridge.
+  turnin 344                                  -- Brother Paxton, inside Northshire Abbey
+  accept 345                                  -- Ink Supplies: for Foreman Oslow in Lakeshire
 
 step Theocritus
   accept 94                           -- On the top floor
@@ -193,7 +203,7 @@ step Three Corners
 
 step Duskwood
   zone Duskwood
-  goto 75.8,45.3 "Duskwood"
+  goto 75.8,45.3 "Darkshire"
 
 # ---------------------------------------------------------------- Darkshire
 
@@ -220,6 +230,12 @@ step Viktori Prism'Antras
 step Viktori Prism'Antras
   when turnedin 174
   accept 175                              -- For Blind Mary, on the hill south-east of town
+
+step Councilman Millstipe
+  when dungeon "The Stockade"
+  zone Duskwood
+  tip For your Stockade run, in Stormwind at about 29: Councilman Millstipe is in the town hall. Keep it until then.
+  accept 377                              -- Councilman Millstipe
 
 # ---------------------------------------------------------------- Tranquil Gardens
 
@@ -251,25 +267,17 @@ step Sven's Camp
 
 step The Hushed Bank: kill these as you meet them
   zone Duskwood
-  tip Rabid Dire Wolves roam the woods around the cemetery and Abercrombie, Starving Dire Wolves the hills north-east of him. Pygmy Venom Web Spiders crawl east of the cemetery and drop the venom. Every ghoul of the cemetery's northern half can drop a fang.
-  tip Careful: Wolves and other spider types share the area along the Westfall border, so you can easily pull several mobs at once.
+  tip Rabid Dire Wolves roam the woods around the cemetery and Abercrombie, Starving Dire Wolves the hills north-east of him. Pygmy Venom Web Spiders are the small spiders, and few: most crawl along the Hushed Bank west of Raven Hill, fewer up north towards Sven's camp; they drop the venom too. Every ghoul of the cemetery's northern half can drop a fang. Wolves and the bigger spiders share the Westfall border, so pull with care.
   kill 565 quest 226                      -- Rabid Dire Wolf
   kill 213 quest 226                      -- Starving Dire Wolf
-  kill 539 quest 245                      -- Pygmy Venom Web Spider
+  kill 539 quest 245 @10.6,55.4 map 1431 era -- Pygmy Venom Web Spider
   collect 1130 quest 101                  -- Vial of Spider Venom: Pygmy Venom Web Spiders, Venom Web Spiders and Green Recluses
   collect 2251 x6                         -- Gooey Spider Leg: keep the ones these spiders drop, for Chef Grual in Darkshire
 
 step Abercrombie
-  tip The hermit's shack stands in the woods north-east of the Raven Hill Cemetery.
+  tip The hermit's shack stands in the woods north-east of the Raven Hill Cemetery. Leave the cemetery's ghouls and skeletons for the next Duskwood guide.
   turnin 165
   accept 148
-
-step Raven Hill Cemetery: kill these as you meet them
-  zone Duskwood
-  tip The cemetery lies north of the village. Skeletal Horrors and Skeletal Fiends (23-25) walk its southern half and carry the fingers; for the fangs, Flesh Eaters (24-25) drop the most, so leave the Bone Chewers, Plague Spreaders and Fetid Corpses (26-30) further in alone. Mor'Ladim, an elite, wanders the graves: keep away from him.
-  tip Careful: Eliza, a level 31 elite, rises from her grave at the cemetery's north end: keep away from it.
-  collect 1129 quest 101                  -- Ghoul Fang
-  collect 2378 quest 101                  -- Skeleton Finger
 
 # ---------------------------------------------------------------- Back east
 
@@ -294,7 +302,6 @@ step Darkshire
   accept 173                              -- Calor, by the town hall
 
 step Madame Eva
-  turnin 101                              -- Madame Eva, inside
   turnin 148
   accept 149
   vendor nearest optional
@@ -303,7 +310,7 @@ step Redridge Mountains
   when !zone "Redridge Mountains"
   zone Redridge Mountains
   tip Back north along the road from Darkshire to Three Corners.
-  goto 15.3,71.5 "Redridge Mountains"
+  goto 15.3,71.5 "Lakeridge Highway"
 
 step Lakeridge Highway
   tip Follow the road along the south shore of Lake Everstill to the gryphon master. Guard Howe stands by the road next to her.
@@ -323,6 +330,8 @@ step Lakeshire
   accept 20                                   -- Marshal Marris, at the north end of the bridge
   accept 98387
   accept 98386                                -- Foreman Oslow, beside him
+  turnin 345                                  -- Foreman Oslow: Ink Supplies
+  accept 347                                  -- Foreman Oslow: Rethban Ore, in Rethban Caverns north-west of town
   turnin 150                                  -- Dockmaster Baren
   accept 91                                   -- Bailiff Conacher, in the town hall
   accept 180                                  -- The Wanted poster by the inn
@@ -335,6 +344,12 @@ step Bellygrub
 step Martie Jainrose
   tip Martie's garden is at the west end of town.
   turnin 34
+
+step Rethban Caverns
+  when onquest 347
+  zone Redridge Mountains
+  tip Follow the road north-west from Martie's garden into Rethban Caverns: the Redridge gnolls (20-21) inside drop Rethban Ore.
+  collect 2798 quest 347 @19.3,24.8 map 1433 era -- Rethban Ore
 
 step Lakeshire
   tip Back east through town from Martie's garden: two Wanted posters hang on the town hall doorway.

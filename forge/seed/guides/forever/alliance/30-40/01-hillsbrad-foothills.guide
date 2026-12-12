@@ -2,9 +2,9 @@
 guide forever/alliance/30-40/01-hillsbrad-foothills
 title Wetlands & Hillsbrad Foothills
 faction Alliance
-levels 31-32
+levels 32-33
 zone Wetlands
-next forever/alliance/30-40/03-ashenvale
+next forever/alliance/30-40/04-stranglethorn-vale
 
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
@@ -23,11 +23,16 @@ next forever/alliance/30-40/03-ashenvale
 # stand beside Rhag, so both are asked on arrival, before the escort and Modr, and the Dark Irons killed in the ruins
 # count from the first one (#3871).
 # MacKreel's Moonshine (647) is taken in 05-arathi-highlands: its 15-minute limit does not last the walk to Menethil and the boat (#1319).
+# Excavation Site: Wetlands (run in 06-wetlands): Rethiel takes Horrors in the Highland (95646) on this guide's Wetlands
+# loop, and Prospector Whelgar the Titan Relic's Lost Relic Carry (95810) and High Explorer Magellas Prehistoric Prism
+# (98824) for whoever still carries them (`when complete`/`when onquest`).
 # Level tidy (0.4.0): Lifting the Curse (290), The Eye of Paleth (292) and Cleansing the Eye (293) moved off the first
 # Wetlands visit; since the 2026-11-20 round 06-wetlands takes 290 on its first Menethil stop and works it from 29, and
 # this guide's Menethil and Stormwind lines for them (293 to Archbishop Benedictus) are catch-ups. The Syndicate camp (Syndicate Assassins 505, 510, 511) is worked in 05-arathi-highlands at
 # about 37: its Thieves are 33-34 and its Wizards 34-35, two and three levels over players here. Magistrate Maleb's quest is
-# taken on this Southshore stop, where the route already passes him, and carried to that trip.
+# Since 2026-12-11: Brewer's Trade (98071, Southshore -> Dun Garok) and Hillsbrad's Hoard (98059) are core zero-combat
+# Hillsbrad errands (both confirmed solo in players' recordings), and Ironforge -> Stormwind uses the Deeprun Tram
+# instead of flying.
 
 step Angerfang Encampment
   when onquest 465,474
@@ -90,8 +95,9 @@ step Rethiel the Greenwarden
 # ---------------------------------------------------------------- Dun Modr
 
 step Dun Modr
-  tip North along the road to Dun Modr. Longbraid the Grim and Rhag Garmason stand together in the dwarves' camp on the east side of the road; the Dark Iron ruins west of it are full of elites.
+  tip North along the road to Dun Modr. Longbraid the Grim, Ashlan Stonesmirk and Rhag Garmason stand together in the dwarves' camp on the east side of the road; the Dark Iron ruins west of it are full of elites.
   turnin 472                              -- Longbraid the Grim
+  turnin 161 optional                     -- Ashlan Stonesmirk, if you still carry it from Loch Modan
   accept 631                          -- Rhag Garmason
 
 step Motley Garmason
@@ -168,6 +174,12 @@ step Rhag Garmason again
 step The Green Belt
   turnin 98245                        -- Howin Kindfeather
 
+step Rethiel the Greenwarden
+  when dungeon "Excavation Site: Wetlands"
+  when complete 95646
+  tip The root core from your Excavation Site: Wetlands run: Rethiel stands by the river, just east of Howin.
+  turnin 95646                        -- Rethiel the Greenwarden
+
 step Howin Kindfeather
   when complete 98246
   turnin 98246                        -- Trying Times: the eggs
@@ -192,6 +204,20 @@ step Prospector Whelgar
   when group 98310
   turnin 98310                        -- Below ground
   accept 98313                        -- For Historian Karnik in Ironforge, at the end of this guide
+
+step Prospector Whelgar
+  when dungeon "Excavation Site: Wetlands"
+  when onquest 95810
+  tip The Titan Relic from your Excavation Site: Wetlands run: Prospector Whelgar is below ground in his dig, south of the road west.
+  turnin 95810                        -- Prospector Whelgar, below ground
+  accept 98824                        -- Prospector Whelgar: for High Explorer Magellas in Ironforge, at the end of this guide
+
+step Prospector Whelgar
+  when dungeon "Excavation Site: Wetlands"
+  when turnedin 95810
+  when available 98824
+  tip The Titan Relic is already with Prospector Whelgar: take Prehistoric Prism from him, below ground in his dig, south of the road west.
+  accept 98824                        -- Prospector Whelgar: for High Explorer Magellas in Ironforge, at the end of this guide
 
 step Menethil Harbor
   when onquest 98223
@@ -255,6 +281,7 @@ step Southshore
   turnin 98219 npc 2228               -- Lieutenant Farren Orinelle, inside
   accept 536                          -- Lieutenant Farren Orinelle
   sethome "Southshore" npc 2352       -- Innkeeper Anderson
+  accept 98071                        -- Brewmeister Bilger, in the inn: Dun Garok lies just east of the naga shore
   accept 98463 optional               -- Barkeep Kelly, in the inn: for Booty Bay (the Stranglethorn Vale guide)
   accept 555                          -- Chef Jessen, upstairs
   accept 564                          -- Darren Malvew: the lions come later
@@ -298,9 +325,16 @@ step Daggerspine naga
   kill 2369 quest 562.1               -- Daggerspine Shorehunter
   kill 2371 quest 562.2               -- Daggerspine Siren
 
+step Dun Garok
+  zone Hillsbrad Foothills
+  tip East from the naga shore to the Alliance dwarves' fortress at Dun Garok: deliver the Fallrook Varietal and pick up the Sack of Homebrew Hops inside.
+  use 279390 quest 98071.1 @72.0,80.5 map 1424 -- Fallrook Varietal
+  collect 279389 quest 98071.2 @72.0,80.5 map 1424 -- Sack of Homebrew Hops
+
 step Farren
   turnin 562                          -- Inside
   accept 563                          -- A report for Stormwind Keep; inside
+  turnin 98071                        -- Brewmeister Bilger, in the same inn
 
 step Southshore
   buy 3713 x1 npc 2381                -- Soothing Spices, from Micha Yance
@@ -309,7 +343,7 @@ step Southshore
   zone Hillsbrad Foothills
   tip Captain McManus stands north-west of the flight master, on the way north to the yeti cave.
   tip Hillsbrad's Hoard: Captain McManus hands you a Sealed Company Request for the Hillsbrad council, in the farms west of Southshore.
-  accept 98059 optional               -- Captain McManus
+  accept 98059                        -- Captain McManus
 
 step Yeti cave
   when onquest 565
@@ -340,7 +374,7 @@ step Snapjaws
 step Southshore
   buy 3713 x1 npc 2381                -- Soothing Spices, from Micha Yance
   turnin 555                          -- Chef Jessen, upstairs
-  turnin 98059 optional               -- Captain McManus
+  turnin 98059                        -- Captain McManus
 
 step Fly to Ironforge
   zone Hillsbrad Foothills
@@ -356,6 +390,12 @@ step Hall of Explorers
   accept 1453                         -- Roetten Stonehammer
   train class only Warrior,Paladin,Hunter,Rogue,Priest,Shaman,Mage,Warlock -- Level 30 and 32 spells
 
+step High Explorer Magellas
+  when dungeon "Excavation Site: Wetlands"
+  when onquest 98824
+  zone Ironforge
+  turnin 98824                        -- High Explorer Magellas, Hall of Explorers
+
 step Historian Karnik
   when onquest 98313
   turnin 98313                        -- Historian Karnik, Hall of Explorers
@@ -368,11 +408,16 @@ step Sara Balloo
 step King Magni Bronzebeard
   when onquest 683
   turnin 683
+  accept 686                          -- King Magni Bronzebeard: for Grand Mason Marblesten, next door in Ironforge
 
-step Fly to Stormwind
+step Grand Mason Marblesten
+  when onquest 686
+  turnin 686
+  accept 689                          -- Grand Mason Marblesten: for Alterac Mountains in 30-40/05
+
+step Tram to Stormwind
   zone Ironforge
-  goto 55.9,47.9 "Ironforge flight master"
-  fly "Stormwind"
+  goto 78.0,51.4 "Tram to Stormwind"
 
 # ---------------------------------------------------------------- Stormwind
 
