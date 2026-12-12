@@ -33,3 +33,5 @@ When the Rust builder gained the teleport an NPC casts (Sanath Lim-yo up Archmag
 When the Rust builder gained Nyrill's teleport down Archmage Xylem's tower (his repeatable quest Return Trip, spell 12520 via 12521, from the tower's top to beside Sanath Lim-yo; #4457), expected/TravelData.lua and travel.json gained that portal from the Rust builder (FORGE_GOLDEN_BLESS; the slice's transit.json already held spell 12520's target); nothing else changed. The JS builder does not know it.
 
 When the class teleports' landings gained their height (classic-db spell_target_position z, rounded to 0.1: Teleport: Stormwind lands in the Wizard's Sanctum's chamber, which no walking map has; #4992), expected/TravelData.lua and travel.json gained each landing's z and the teleports comment's height from the Rust builder (FORGE_GOLDEN_BLESS; the slice's transit.json already held the heights); nothing else changed. The JS builder does not know it.
+
+The Thandol Span Rowboat adds its crossings to the Arathi coast and back in `expected/TravelData.lua` and `expected/travel.json`. Both portal landings come from the No Honor Among Thieves recording.
