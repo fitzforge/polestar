@@ -14,7 +14,7 @@
 --
 -- Proximity and safety:
 --   - Auto-group requires the same zone (whatever `sameZoneOnly` says) and a
---     measured distance within AUTO_GROUP_YARDS (200 yd) from a fresh private
+--     measured distance within AUTO_GROUP_YARDS (350 yd) from a fresh private
 --     position handshake (`P`, whispered to that matched player only, never on
 --     the public channel). Unknown, stale, or old-protocol peers stay manual.
 --   - Distance is re-checked at invite and at PARTY_INVITE_REQUEST, asking
@@ -41,7 +41,7 @@ local Group = {}
 ns.Group = Group
 
 local MAX_PARTY = 5
-local AUTO_GROUP_YARDS = 200 -- max measured distance (yd) for auto-group, same zone only
+local AUTO_GROUP_YARDS = 350 -- max measured distance (yd) for auto-group, same zone only
 local POS_TTL = 10           -- seconds a whispered handshake position stays fresh
 local PROBE_GAP = 5          -- seconds between position probes to the same player
 local POS_REPLY_GAP = 3      -- seconds between position replies to the same player
@@ -240,7 +240,7 @@ end
 -- our search's quests, is dropped.
 function Group.OnRequest(sender, m)
 	if not (ns.Get("autoGroup") and ns.Get("enabled") and ns.Session.Active()) then return end
-	if IsInInstance and IsInInstance() then return end
+	if (IsInInstance and IsInInstance()) or (ns.OnTaxi and ns.OnTaxi()) then return end
 	local shared = false
 	for _, q in ipairs(m.quests or {}) do
 		if ns.Session.Has(q.id) then shared = true break end
@@ -305,7 +305,7 @@ end
 -- Private auto-group position handshake ("P", whisper only).
 function Group.OnPosition(sender, m)
 	if not (ns.Get("enabled") and ns.Get("autoGroup") and ns.Session.Active()) then return end
-	if IsInInstance and IsInInstance() then return end
+	if (IsInInstance and IsInInstance()) or (ns.OnTaxi and ns.OnTaxi()) then return end
 	local e = ns.Matcher.Get(sender)
 	if not (e and e.sid == m.sid and sharesSearch(e)) then return end
 	ns.Matcher.SetPosition(sender, m)
