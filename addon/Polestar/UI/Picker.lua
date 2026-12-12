@@ -2708,7 +2708,7 @@ function P.StepSection(delta)
 	local lite = ns.LiteMode and ns.LiteMode()
 	local visible = {}
 	for _, s in ipairs(sections) do
-		if not lite or allowedInLite(s) then visible[#visible + 1] = s end
+		if not s.unlisted and (not lite or allowedInLite(s)) then visible[#visible + 1] = s end
 	end
 	local cur = P.Section()
 	for i, s in ipairs(visible) do
@@ -2780,7 +2780,7 @@ function P.RailItems()
 	local lite = ns.LiteMode and ns.LiteMode()
 	local items = {}
 	for _, s in ipairs(sections) do
-		if not s.foot and (not lite or allowedInLite(s)) then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
+		if not s.unlisted and not s.foot and (not lite or allowedInLite(s)) then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
 	end
 	return items
 end

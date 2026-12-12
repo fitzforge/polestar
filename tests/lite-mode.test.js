@@ -116,10 +116,14 @@ test('Lite Mode gates automation, hooks, gear, questdb, group finder, rares, tal
 	assert.equal(out.buttonsShown, false, 'QoL action buttons hidden in Lite Mode');
 });
 
-test('Lite Mode keeps Guides, Dungeons and Attunements in Picker rail while hiding Lookup/Talents/Rares/Characters and stripping header/QuickSettings QoL', () => {
+test('Lite Mode keeps Guides, Dungeons, Attunements and End Game, with fewer header and QuickSettings controls', () => {
 	const [out] = run(`
 		local P = Polestar.UI.Picker
 		local fullRail = #P.RailItems()
+		local fullKeys = {}
+		for _, it in ipairs(P.RailItems()) do fullKeys[it.key] = true end
+		Polestar.Talents.Show()
+		local talentPlan = P.Section()
 		Polestar.SetLiteMode(true)
 		local liteRail = P.RailItems()
 		local liteKeys = {}
@@ -147,6 +151,8 @@ test('Lite Mode keeps Guides, Dungeons and Attunements in Picker rail while hidi
 		local step1 = P.Section()
 		P.StepSection(1)
 		local step2 = P.Section()
+		P.StepSection(1)
+		local step3 = P.Section()
 
 		-- Switching to Lite Mode preserves Dungeons/Attunements, resets Lookup to Guides
 		Polestar.SetLiteMode(false)
@@ -177,6 +183,7 @@ test('Lite Mode keeps Guides, Dungeons and Attunements in Picker rail while hidi
 
 		emit({
 			fullRail = fullRail,
+			fullKeys = fullKeys, talentPlan = talentPlan,
 			liteKeys = liteKeys,
 			activeAfterLookup = activeAfterLookup,
 			activeAfterRares = activeAfterRares,
@@ -186,7 +193,7 @@ test('Lite Mode keeps Guides, Dungeons and Attunements in Picker rail while hidi
 			activeDungeonsSpec = activeDungeonsSpec,
 			activeAttunements = activeAttunements,
 			activeAttunementsSpec = activeAttunementsSpec,
-			step1 = step1, step2 = step2,
+			step1 = step1, step2 = step2, step3 = step3,
 			keptDungeonsOnFlip = keptDungeonsOnFlip,
 			resetLookupOnFlip = resetLookupOnFlip,
 			headerHidden = headerHidden,
@@ -194,8 +201,11 @@ test('Lite Mode keeps Guides, Dungeons and Attunements in Picker rail while hidi
 			qsArrow = qsArrow, qsRoute = qsRoute,
 		})
 	`);
-	assert.ok(out.fullRail > 3, 'Full Mode has extra hub sections beyond Lite Mode');
-	assert.deepEqual(out.liteKeys, ['Guides', 'Dungeons', 'Attunements'], 'Lite Mode keeps Guides, Dungeons and Attunements in the hub rail');
+	assert.ok(out.fullRail > 4, 'Full Mode has extra hub sections beyond Lite Mode');
+	assert.equal(out.fullKeys.EndGame, true);
+	assert.equal(out.fullKeys.Talents, undefined);
+	assert.equal(out.talentPlan, 'Talents', 'The talent plan is still reachable directly');
+	assert.deepEqual(out.liteKeys, ['Guides', 'Dungeons', 'Attunements', 'EndGame'], 'Lite Mode keeps End Game beside Attunements');
 	assert.equal(out.activeAfterLookup, 'Guides', 'ShowSection("Lookup") redirects to Guides in Lite Mode');
 	assert.equal(out.activeAfterRares, 'Guides', 'ShowSection("Rares") redirects to Guides in Lite Mode');
 	assert.equal(out.activeAfterTalents, 'Guides', 'ShowSection("Talents") redirects to Guides in Lite Mode');
@@ -206,6 +216,7 @@ test('Lite Mode keeps Guides, Dungeons and Attunements in Picker rail while hidi
 	assert.equal(out.activeAttunementsSpec, 'Attunements', 'ActiveSection returns Attunements spec in Lite Mode');
 	assert.equal(out.step1, 'Dungeons', 'StepSection(1) from Guides lands on Dungeons in Lite Mode');
 	assert.equal(out.step2, 'Attunements', 'StepSection(1) from Dungeons lands on Attunements in Lite Mode');
+	assert.equal(out.step3, 'EndGame');
 	assert.equal(out.keptDungeonsOnFlip, 'Dungeons', 'Switching to Lite Mode keeps Dungeons open');
 	assert.equal(out.resetLookupOnFlip, 'Guides', 'Switching to Lite Mode resets Lookup back to Guides');
 	assert.equal(out.headerHidden, true, 'Lookup, Nearby and HandIn header buttons hidden in Lite Mode');
@@ -383,7 +394,7 @@ test('Settings exposes Mode on Setup > General, trims non-Lite pages/sections in
 			})`,
 	}).emitted;
 	assert.equal(out.modePage, 'language', 'options mode alias opens Setup > General');
-	assert.equal(out.hasModeCards, true, 'Mode comparison cards rendered on Setup > General');
+	assert.equal(out.hasModeCards, true, 'Mode cards rendered on Setup > General');
 	assert.equal(out.fullHasQol, true);
 	for (const hidden of ['questing', 'qualityoflife', 'groupfinder', 'groundtrail', 'alerts', 'trackers', 'buttons']) {
 		assert.equal(out.litePages[hidden], undefined, `${hidden} page hidden in Lite Mode`);

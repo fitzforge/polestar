@@ -2588,6 +2588,10 @@ GuideKinds.KINDS = {
 	exploration = { parts = { pace = false } },
 	misc = { parts = { pace = false } },
 	handin = { parts = { pace = false } },
+	weekly = {
+		parts = { xp = false, pace = false, progress = false, whileHereQuests = false, stillToDo = false },
+		menu = { free = false, handins = false, questLog = false },
+	},
 }
 -- Parts a kind shows only when it says so.
 GuideKinds.OFF_BY_DEFAULT = { skillBar = true }
@@ -2602,7 +2606,10 @@ GuideKinds.BY_CATEGORY = {
 function GuideKinds.Of(def)
 	if type(def) == "string" then def = Guides.Get(def) end
 	if type(def) ~= "table" then return "leveling" end
-	if GuideKinds.KINDS[def.kind] then return def.kind end
+	-- The Weekly view reads this character's activities, not a pack's steps.
+	if def.kind == "weekly" then
+		if ns.Weekly and def.id == ns.Weekly.GUIDE_ID then return "weekly" end
+	elseif GuideKinds.KINDS[def.kind] then return def.kind end
 	if def.category == nil then return "leveling" end
 	return GuideKinds.BY_CATEGORY[def.category] or "misc"
 end

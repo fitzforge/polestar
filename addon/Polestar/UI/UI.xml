@@ -21,6 +21,7 @@
 	<Script file="GuideFrameWindow.lua"/>
 	<Script file="GuideFrameStatus.lua"/>
 	<Script file="GuideFrameKindDungeon.lua"/>
+	<Script file="GuideFrameWeekly.lua"/>
 	<Script file="StepList.lua"/>
 	<Script file="QuickSettings.lua"/>
 	<Script file="Launcher.lua"/>
@@ -47,6 +48,7 @@
 	<Script file="Lookup.lua"/>
 	<Script file="Dungeons.lua"/>
 	<Script file="Attunements.lua"/>
+	<Script file="EndGame.lua"/>
 	<Script file="FreeMode.lua"/>
 	<Script file="RouteChoice.lua"/>
 	<Script file="GuideEnd.lua"/>

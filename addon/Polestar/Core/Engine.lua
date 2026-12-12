@@ -947,7 +947,7 @@ end
 -- the quest's level (CharState().levelWaits: quest id -> { level, guide }),
 -- kept by quest id over a reload or a pack update. The same guide comes back
 -- for one on the level-up (computeCurrent: the first open step); when the
--- guide ends first, the guides after it take it where their route passes its
+-- guide ends first, later guides pick it up as they pass its
 -- giver (Own.feederPlan's `carry` chains) instead of dropping it with what
 -- follows. Noted as the route moves past the accept (Own.noteWaits), or past
 -- a `when level>=N` step that takes it (Own.waitsOf); forgotten once the
@@ -5093,7 +5093,7 @@ local function skillRank(goal)
 	return rank
 end
 
--- Live-frame percent of an explore goal (Era coordinates converted once).
+-- Live-frame percent of an explore goal (map Era coordinates once).
 local livePos = setmetatable({}, { __mode = "k" })
 local function liveXY(goal)
 	if not goal.f then return goal.x, goal.y end
@@ -21854,6 +21854,7 @@ end
 -- skipped step. What the skip stored besides the step (Own.skipStore) goes
 -- with its undo.
 function Engine.Skip()
+	if guide and ns.Weekly and guide.id == ns.Weekly.GUIDE_ID then return ns.Weekly.SkipActive() end
 	if not (guide and current) then return nil end
 	refreshPlayer()
 	placing = nil
@@ -22247,6 +22248,7 @@ function Engine.ToggleGoal(stepIndex, goalIndex)
 	local step = guide.steps[stepIndex]
 	local goal = step and step.goals[goalIndex]
 	if not goal or goal.t == "note" then return false end
+	if ns.Weekly and guide.id == ns.Weekly.GUIDE_ID then return ns.Weekly.ToggleActive() end
 	refreshPlayer()
 	-- A `spec` goal is the player's pick of a specialisation (Own.specState), kept per character for its group:
 	-- picked, or, picked already, cleared; never once the character knows a spell of the group.

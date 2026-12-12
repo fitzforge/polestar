@@ -424,7 +424,7 @@ ns.On("TALENTS_UPDATED", function() if root and root:IsVisible() then repaint() 
 
 if UI.RegisterSection then
 	UI.RegisterSection({
-		key = "Talents", label = L["Talents"], icon = "icon-learn", order = 40,
+		key = "Talents", unlisted = true, label = L["Talents"], icon = "icon-learn", order = 40,
 		build = TV.Build, render = TV.Render,
 		nav = TV.Nav, onNav = TV.SetTab,
 	})

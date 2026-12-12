@@ -2868,6 +2868,7 @@ GF.Part(function(GF)
 	end
 
 	local function navigatorFor(guide, index)
+		local weekly = guide and ns.Weekly and guide.id == ns.Weekly.GUIDE_ID
 		local E = Engine()
 		if guide then
 			-- While the catch-up shows the guides passed whole, the count and title
@@ -2888,14 +2889,14 @@ GF.Part(function(GF)
 		end
 		W.SetIconState(nav.Prev, false, guide ~= nil)
 		W.SetIconState(nav.Next, false, guide ~= nil and index ~= nil)
-		GF.PaintSkip(guide ~= nil, guide ~= nil and index ~= nil)
+		GF.PaintSkip(guide ~= nil, guide ~= nil and index ~= nil and (not weekly or ns.Weekly.CanSkip()))
 		nav.Report:SetShown(guide ~= nil and GF.On("reportButton"))
 		local SL = UI.StepList
-		nav.AllSteps:SetShown(guide ~= nil and SL ~= nil and GF.On("allStepsButton"))
+		nav.AllSteps:SetShown(guide ~= nil and not weekly and SL ~= nil and GF.On("allStepsButton"))
 		W.SetIconState(nav.AllSteps, SL and SL.On() or false, true)
 		anchorSkip()
 		-- No guide: no steps to walk; the navigator names the addon instead.
-		nav.Steps:SetShown(guide ~= nil and GF.On("stepCount"))
+		nav.Steps:SetShown(guide ~= nil and not weekly and GF.On("stepCount"))
 		nav.Title:ClearAllPoints()
 		if guide and nav.Steps:IsShown() then
 			nav.Title:SetPoint("LEFT", nav.Steps, "RIGHT", 8, 0)
