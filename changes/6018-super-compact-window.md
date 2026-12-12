@@ -43,3 +43,7 @@ section: players
   back at 17"); the goal's detail lines move to its tooltip. Over the level
   floor the line says what the step does ("The Hall of Thanes · Picking up
   quests").
+- In super compact and the Transparent style the guide window's buttons
+  are plain glyphs in every look, without the WoW Forever, Blizzard or
+  Classic button art; super compact also leaves a look's title art, tab
+  strip and lit-goal art off the bare bar.
