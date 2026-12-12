@@ -87,10 +87,14 @@ fn run(saved: Option<&str>, pre: &str, script: &str) -> Value {
 }
 
 fn run_files(saved: Option<&str>, pre: &str, script: &str, files: &[&str]) -> Value {
+	run_addons(saved, pre, script, vec![Addon::files("Polestar", files)])
+}
+
+fn run_addons(saved: Option<&str>, pre: &str, script: &str, addons: Vec<Addon>) -> Value {
 	emitted(&RunAddon {
 		stubs: vec!["stub_world.lua"],
 		before: WORLD.into(),
-		addons: vec![Addon::files("Polestar", files)],
+		addons,
 		saved: saved.map(|s| ("Polestar".to_string(), s.to_string())).into_iter().collect(),
 		script: [TEST_PACK, TEST_SOURCE, GUIDES, EVENTS, pre, "stub.login()", script].join("\n"),
 		..Default::default()
@@ -669,4 +673,31 @@ fn on_a_flight_the_banner_s_trainer_is_priced_once_and_picked_for_the_landing_zo
 	assert_eq!(out["flying"], 0, "route plans for the banner's trainer during a flight: {out}");
 	assert_eq!(out["kept"], true, "{out}");
 	assert!(out["landPlans"].as_u64().unwrap() > 0, "the landing zone is not priced: {out}");
+}
+
+// #6115: A Horde Hunter in Grom'gol Base Camp (Stranglethorn Vale) using Nearby Services -> Class trainer
+// was routed to Ormak Grimshot in Orgrimmar because Kragg (1404) was missing from RegisterClassTrainers.
+#[test]
+fn horde_hunter_in_stranglethorn_vale_routes_to_kragg_not_orgrimmar_6115() {
+	let out = run_addons(
+		None,
+		r#"local w = stub.world
+		w.addMap(1434, { name = "Stranglethorn Vale", c = 0, left = 2220.833, right = -4160.417, top = -11168.75, bottom = -15422.916 })
+		w.race, w.raceName, w.faction, w.class = "Orc", "Orc", "Horde", "HUNTER"
+		w.level = 42
+		w.moveTo(1434, 31.27, 28.85)"#,
+		r#"local t = Polestar.Engine.NearestClassTrainer()
+		local place = Polestar.Nav and Polestar.Nav.nearby and Polestar.Nav.nearby.Find("class")
+		emit({
+			trainer = t and t.npc or false,
+			trainerName = t and t.npcName or false,
+			nearby = place and place.id or false,
+			nearbyName = place and place.name or false,
+		})"#,
+		vec![Addon::name("Polestar")],
+	);
+	assert_eq!(out["trainer"], 1404, "{out}");
+	assert_eq!(out["trainerName"], "Kragg", "{out}");
+	assert_eq!(out["nearby"], 1404, "{out}");
+	assert_eq!(out["nearbyName"], "Kragg", "{out}");
 }

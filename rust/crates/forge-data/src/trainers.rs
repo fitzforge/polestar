@@ -229,6 +229,7 @@ const CURATED: &[(&str, &str, i64)] = &[
 	("DRUID", "Lotheluum Starbreeze", 2521),
 	("DRUID", "Naeluna Swiftmend", 2521),
 	("WARLOCK", "Strahad Farsan", 1413),
+	("HUNTER", "Kragg", 1434),
 ];
 
 const CLASS_FILES: [&str; 9] = ["WARRIOR", "PALADIN", "HUNTER", "ROGUE", "PRIEST", "SHAMAN", "MAGE", "WARLOCK", "DRUID"];

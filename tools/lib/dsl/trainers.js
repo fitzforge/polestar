@@ -34,6 +34,7 @@ const MULGORE = 1412;
 const TIRISFAL = 1420;
 const ZEPHRAS = 2521;
 const BARRENS = 1413;
+const STRANGLETHORN = 1434;
 
 // [classFile, name, uiMapID]
 const CURATED = [
@@ -271,6 +272,8 @@ const CURATED = [
 	['DRUID', 'Naeluna Swiftmend', ZEPHRAS],
 	// Trainers with no <… Trainer> tag, seen training in the game.
 	['WARLOCK', 'Strahad Farsan', BARRENS],
+	// Out-of-capital trainers.
+	['HUNTER', 'Kragg', STRANGLETHORN],
 ];
 
 function nameKey(s) {
