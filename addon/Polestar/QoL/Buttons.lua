@@ -1880,6 +1880,12 @@ local function arrowFirst(from)
 	return false
 end
 
+-- A creature to use a quest item on before looting an object. Keep these
+-- separate from droppers so they never affect farming or loot estimates.
+TL.collectTargets = {
+	[4726] = { item = 12283, npc = 7047, name = "Black Broodling" }, -- Draco-Incarcinatrix (#6172)
+}
+
 -- The mobs of one open kill, collect or use goal (view gv, raw rg) into the
 -- goal newGoal started last. qdb: Polestar.QuestDB when it is loaded.
 local function addGoalNames(gv, rg, qdb)
@@ -1909,6 +1915,11 @@ local function addGoalNames(gv, rg, qdb)
 	end
 	-- The item a row shows, in the client's language where Polestar.Names has it.
 	TL.item = (N and N.Item and N.Item(gv.item or rg.item)) or gv.itemName or rg.itemName
+	local target = TL.collectTargets[gv.quest or rg.quest]
+	if target and target.item == (gv.item or rg.item) then
+		addName((N and N.Npc(target.npc)) or target.name, target.npc)
+		return
+	end
 	-- The mobs the arrow leads to come first: the farm spot the engine
 	-- chose (`collect … nearest`), then the guide's own sources for this
 	-- point (`fromNpcs`). The item's droppers follow, and stand alone for
