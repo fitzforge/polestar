@@ -2021,6 +2021,7 @@ L["Press to equip it."] = "Appuyez pour l'équiper."
 -- L["Click again for the next name."] = ""
 -- L["Click to target it."] = ""
 -- L["Right-click for its settings."] = ""
+-- L["×%d objectives"] = ""
 
 -- QoL/XP.lua
 L["Level %d"] = "Niveau %d"
@@ -6110,6 +6111,7 @@ L["Escort: %s"] = "Escorte : %s"
 L["Do it"] = "La faire"
 L["Nearest first"] = "La plus proche d'abord"
 L["Most XP a minute first"] = "Le plus de XP par minute d'abord"
+-- L["You have %s: %s more to go."] = ""
 
 -- Core/Pause.lua
 L["Press %s to resume, or open the guide window."] = "Appuyez sur %s pour reprendre, ou ouvrez la fenêtre du guide."
@@ -6728,6 +6730,9 @@ L["Show this guide's node spawns"] = "Afficher les points d'apparition de ce gui
 -- L["Open the shopping list"] = ""
 -- L["about %s from %s"] = ""
 -- L["%s more, about %s from %s"] = ""
+-- L["Needs 1 bag slot (bags are full)"] = ""
+-- L["Needs %d bag slots (bags are full)"] = ""
+-- L["Needs %d bag slots (%d free)"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Près de %s, %s"
@@ -7180,18 +7185,6 @@ L["Change it later with %s"] = "Modifiable plus tard avec %s"
 -- GroupFinder/Door.lua
 -- L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = ""
 
--- GroupFinder/Comm.lua
--- L["Searching is paused while on a flight path."] = ""
--- L["That quest is not open in your quest log."] = ""
--- L["No quest to group for on your current step."] = ""
-
--- GroupFinder/UI/Panel.lua
--- L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = ""
--- L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
--- L["Current step: %s"] = ""
--- L["No one found yet. Players who search for your current quest later show up here."] = ""
-
 -- Alts/Leveling.lua
 -- L["Time"] = ""
 -- L["Kills"] = ""
@@ -7209,6 +7202,18 @@ L["Change it later with %s"] = "Modifiable plus tard avec %s"
 -- L["* partial: the tracker started partway through that level; a paler bar."] = ""
 -- L["Total time counts each character's saved levels from its first."] = ""
 -- L["%d kills · %d quests"] = ""
+
+-- GroupFinder/Comm.lua
+-- L["Searching is paused while on a flight path."] = ""
+-- L["That quest is not open in your quest log."] = ""
+-- L["No quest to group for on your current step."] = ""
+
+-- GroupFinder/UI/Panel.lua
+-- L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = ""
+-- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = ""
+-- L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
+-- L["Current step: %s"] = ""
+-- L["No one found yet. Players who search for your current quest later show up here."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Retour à %s"

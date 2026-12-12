@@ -7,6 +7,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { filesUnder } = require('./helpers/files');
 
 const ADDON = path.join(__dirname, '..', 'addon');
 const GAME_OWN = [
@@ -16,13 +17,7 @@ const GAME_OWN = [
 	'Options button',
 ];
 
-function luaFiles(dir) {
-	return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-		const p = path.join(dir, e.name);
-		if (e.isDirectory()) return luaFiles(p);
-		return e.name.endsWith('.lua') && !/^(Interface|Texts|Guides)\.lua$/.test(e.name) ? [p] : [];
-	});
-}
+const luaFiles = (dir) => filesUnder(dir, '.lua', /^(Interface|Texts|Guides)\.lua$/);
 
 test('no player-facing string names the window "Options"', () => {
 	const found = [];

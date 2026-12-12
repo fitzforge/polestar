@@ -37,6 +37,17 @@ pub fn kind_of(text: &str) -> Kind {
 	}
 }
 
+/// Parse a step condition with the guide lexer's comment and keyword rules.
+pub(crate) fn when_line(text: &str) -> Option<forge_guide::js::V> {
+	let line: Vec<u16> = text.encode_utf16().collect();
+	let lex = forge_guide::lexer::lex_units(&line);
+	let [head, predicate, ..] = lex.tokens.as_slice() else { return None };
+	if lex.error.is_some() || head.quoted || !head.text.eq_ignore_ascii_case("when") || !text.starts_with([' ', '\t']) {
+		return None;
+	}
+	forge_guide::when::parse_when(&String::from_utf16_lossy(&line[predicate.start..lex.end])).ok()
+}
+
 /// A step line: 1-based line `n` of guide `file` (its index in the chain), the zone it is read in.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Line {

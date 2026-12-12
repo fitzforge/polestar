@@ -3393,6 +3393,7 @@ L["Targets any of: %s"] = "Şunlardan herhangi birini hedefler: %s"
 L["Click again for the next name."] = "Sonraki isim için yeniden tıkla."
 L["Click to target it."] = "Hedef almak için tıkla."
 L["Right-click for its settings."] = "Ayarları için sağ tıkla."
+-- L["×%d objectives"] = ""
 
 -- Core/Import.lua
 L["Imported"] = "İçe aktarılanlar"
@@ -5179,6 +5180,7 @@ L["Escort: %s"] = "Eskort: %s"
 L["Do it"] = "Yap"
 L["Nearest first"] = "Önce en yakın"
 L["Most XP a minute first"] = "Önce dakikada en çok XP"
+-- L["You have %s: %s more to go."] = ""
 
 -- Core/Pause.lua
 L["Press %s to resume, or open the guide window."] = "Devam etmek için %s tuşuna bas ya da rehber penceresini aç."
@@ -5808,6 +5810,9 @@ L["Show this guide's node spawns"] = "Bu rehberin kaynak doğma noktalarını g�
 L["Open the shopping list"] = "Alışveriş listesini aç"
 -- L["about %s from %s"] = ""
 -- L["%s more, about %s from %s"] = ""
+-- L["Needs 1 bag slot (bags are full)"] = ""
+-- L["Needs %d bag slots (bags are full)"] = ""
+-- L["Needs %d bag slots (%d free)"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "%s, %s yakınları"
@@ -6275,18 +6280,6 @@ L["Every sound Polestar plays, each with its own switch."] = "Polestar'ın çald
 -- GroupFinder/Door.lua
 -- L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = ""
 
--- GroupFinder/Comm.lua
--- L["Searching is paused while on a flight path."] = ""
--- L["That quest is not open in your quest log."] = ""
--- L["No quest to group for on your current step."] = ""
-
--- GroupFinder/UI/Panel.lua
--- L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = ""
--- L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
--- L["Current step: %s"] = ""
--- L["No one found yet. Players who search for your current quest later show up here."] = ""
-
 -- Gear/Weights.lua
 -- L["Feral (Bear)"] = ""
 
@@ -6307,6 +6300,18 @@ L["Every sound Polestar plays, each with its own switch."] = "Polestar'ın çald
 -- L["* partial: the tracker started partway through that level; a paler bar."] = ""
 -- L["Total time counts each character's saved levels from its first."] = ""
 -- L["%d kills · %d quests"] = ""
+
+-- GroupFinder/Comm.lua
+-- L["Searching is paused while on a flight path."] = ""
+-- L["That quest is not open in your quest log."] = ""
+-- L["No quest to group for on your current step."] = ""
+
+-- GroupFinder/UI/Panel.lua
+-- L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = ""
+-- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = ""
+-- L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
+-- L["Current step: %s"] = ""
+-- L["No one found yet. Players who search for your current quest later show up here."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["The guides window only. Click to pick a size; right-click to reset."] = "Yalnızca rehberler penceresi. Boyut seçmek için tıkla; sıfırlamak için sağ tıkla."

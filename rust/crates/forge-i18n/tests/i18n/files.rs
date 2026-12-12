@@ -1,5 +1,4 @@
-//! The keys, the format check, sync's edits, the file reader and the glossary (the tooling half of
-//! tests/i18n.test.js).
+//! The keys, the format check, sync's edits, the file reader and the glossary.
 
 use crate::{mini_addon, root, write};
 use forge_guide::i18n_files::{new_locale_text, parse_locale_text, read_locale_files, update_locale_text, RETIRED};

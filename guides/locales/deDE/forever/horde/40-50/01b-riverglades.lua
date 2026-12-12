@@ -315,7 +315,7 @@ return {
 	-- Step 66: Powderfuse Port
 	-- {area:16727} Powderfuse Port · {npc:255897} Friz Frazzlespark · {npc:259962} Fimbo Greasemitz
 	-- was: ["South-east down out of the hills to {area:16727}, the goblins' harbour on the coast. {npc:255897} keeps a stall at the west end of the docks, {npc:259962} cooks by the inn, and {npc:259961} works the north pier."] = "Nach Südosten aus den Hügeln hinab nach {area:16727}, dem Hafen der Goblins an der Küste. {npc:255897} hat einen Stand am Westende der Docks, {npc:259962} kocht beim Gasthaus und {npc:259961} arbeitet am Nordpier."
-	["South-east down out of the hills to {area:16727}, the goblins' harbour on the coast. {npc:255897} keeps a stall at the west end of the docks. {npc:259962} cooks by the inn."] = "",
+	["South-east down out of the hills to {area:16727}, the goblins' harbour on the coast. {npc:255897} keeps a stall at the west end of the docks. {npc:259962} cooks by the inn."] = "Von den Hügeln nach Südosten hinunter zu {area:16727}, dem Hafen der Goblins an der Küste. {npc:255897} hat einen Stand am Westende der Docks. {npc:259962} kocht beim Gasthaus.",
 	-- {object:628948} WANTED! (no name in this language: may be words) · {npc:260235} Trapclaw
 	["The {object:628948} poster by the inn: {npc:260235}"] = "Das Plakat {object:628948} beim Gasthaus: {npc:260235}",
 
@@ -326,9 +326,9 @@ return {
 	["The {object:628948} poster by the inn"] = "Das Plakat {object:628948} beim Gasthaus",
 
 	-- Step 68: The north pier
-	["The north pier"] = "",
+	["The north pier"] = "Der nördliche Pier",
 	-- {npc:259961} Wharfmaster Whizzbuzz
-	["Find {npc:259961} on the north pier."] = "",
+	["Find {npc:259961} on the north pier."] = "Finde {npc:259961} am nördlichen Pier.",
 
 	-- Step 69: Wharfmaster Whizzbuzz
 	-- {npc:259961} Wharfmaster Whizzbuzz · {item:277974} Twice Reordered Package

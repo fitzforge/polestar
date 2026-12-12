@@ -1737,6 +1737,7 @@ L["Press to equip it."] = "Pulsa para equiparla."
 -- L["Click to target it."] = ""
 -- L["Right-click for its settings."] = ""
 L["Click to disenchant it."] = "Haz clic para desencantarlo."
+-- L["×%d objectives"] = ""
 
 -- QoL/Buy.lua
 L["Left %d %s (%s) for you to buy."] = "Quedan %d %s (%s) para que los compres tú."
@@ -5987,6 +5988,7 @@ L["Do it"] = "Hacerla"
 L["You are past this class quest's levels."] = "Ya superaste los niveles de esta misión de clase."
 L["Nearest first"] = "La más cercana primero"
 L["Most XP a minute first"] = "Más PE por minuto primero"
+-- L["You have %s: %s more to go."] = ""
 
 -- Core/Pause.lua
 L["Press %s to resume, or open the guide window."] = "Presiona %s para reanudar, o abre la ventana de la guía."
@@ -6605,6 +6607,9 @@ L["Show this guide's node spawns"] = "Mostrar los puntos de aparición de esta g
 -- L["Open the shopping list"] = ""
 -- L["about %s from %s"] = ""
 -- L["%s more, about %s from %s"] = ""
+-- L["Needs 1 bag slot (bags are full)"] = ""
+-- L["Needs %d bag slots (bags are full)"] = ""
+-- L["Needs %d bag slots (%d free)"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Cerca de %s, %s"
@@ -6796,10 +6801,6 @@ L["Change it later with %s"] = "Cámbialo después con %s"
 -- L["Search a place, service or NPC ranked by travel time and point the arrow there"] = ""
 
 -- Quests/GroupFinder.lua
--- L["After your search, with a player in your zone within 350 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = ""
--- L["When another player searches for a quest on your current step.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
--- L["Starts the search for the quest on your current step."] = ""
 L["Spanish"] = "Español"
 L["Italian"] = "Italiano"
 L["Portuguese"] = "Portugués"
@@ -6866,6 +6867,10 @@ L["Say"] = "Decir"
 L["Yell"] = "Gritar"
 L["The group finder: players on your quests who run Polestar, found and grouped with by a click.\n\nOn: you can search, and the finder joins its channel. The channel is hidden from your chat but public: anyone can join it, and your searches (name, level, class, zone and quests) can be read there.\nOff: it sends nothing and answers no one.\n\nDefault: on.\n\nCommands: /polestar finder (the panel), search, stop, announce, test (checks the channel), debug."] = "El buscador de grupos: jugadores en tus misiones que usan Polestar, encontrados y agrupados con un clic.\n\nActivado: puedes buscar y el buscador se une a su canal. El canal está oculto en tu chat pero es público: cualquiera puede unirse y tus búsquedas (nombre, nivel, clase, zona y misiones) pueden leerse ahí.\nDesactivado: no envía nada ni responde a nadie.\n\nPredeterminado: activado.\n\nComandos: /polestar finder (el panel), search, stop, announce, test (revisa el canal), debug."
 L["Same zone only"] = "Solo misma zona"
+-- L["After your search, with a player in your zone within 350 yards who shares a quest with you. Both players need it on.\n\nWith Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards.\n\nOn: the finder invites them, or accepts their invitation, without a click.\nOff: you choose in the list (Whisper, Invite).\n\nDefault: off."] = ""
+-- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards).\n\nOn: players in other zones are hidden from the list.\nOff: players in other zones still appear in the list for a manual invite.\n\nDefault: on."] = ""
+-- L["When another player searches for a quest on your current step.\n\nOn: the finder answers them with a hidden whisper (name, level, class, language, group size and shared quests with progress counts, never your position), without a click, so you appear on their list.\nOff: you only meet the players who search at the same time as you.\n\nDefault: on."] = ""
+-- L["Starts the search for the quest on your current step."] = ""
 
 -- UI/TrainerPanel.lua
 -- L["Lower rank kept on your bars"] = ""
@@ -7057,18 +7062,6 @@ L["Same zone only"] = "Solo misma zona"
 -- GroupFinder/Door.lua
 -- L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = ""
 
--- GroupFinder/Comm.lua
--- L["Searching is paused while on a flight path."] = ""
--- L["That quest is not open in your quest log."] = ""
--- L["No quest to group for on your current step."] = ""
-
--- GroupFinder/UI/Panel.lua
--- L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = ""
--- L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
--- L["Current step: %s"] = ""
--- L["No one found yet. Players who search for your current quest later show up here."] = ""
-
 -- Alts/Leveling.lua
 -- L["Time"] = ""
 -- L["Kills"] = ""
@@ -7086,6 +7079,18 @@ L["Same zone only"] = "Solo misma zona"
 -- L["* partial: the tracker started partway through that level; a paler bar."] = ""
 -- L["Total time counts each character's saved levels from its first."] = ""
 -- L["%d kills · %d quests"] = ""
+
+-- GroupFinder/Comm.lua
+-- L["Searching is paused while on a flight path."] = ""
+-- L["That quest is not open in your quest log."] = ""
+-- L["No quest to group for on your current step."] = ""
+
+-- GroupFinder/UI/Panel.lua
+-- L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = ""
+-- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = ""
+-- L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
+-- L["Current step: %s"] = ""
+-- L["No one found yet. Players who search for your current quest later show up here."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Volver a %s"

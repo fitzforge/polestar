@@ -2015,6 +2015,7 @@ L["Targets any of: %s"] = "選取以下任一目標：%s"
 L["Click again for the next name."] = "再點一次切換下一個名字。"
 L["Click to target it."] = "點擊以選取它。"
 L["Right-click for its settings."] = "右鍵點擊開啟其設定。"
+-- L["×%d objectives"] = ""
 
 -- QoL/XP.lua
 L["Level %d"] = "等級 %d"
@@ -6104,6 +6105,7 @@ L["Escort: %s"] = "護送：%s"
 L["Do it"] = "去做"
 L["Nearest first"] = "最近的優先"
 L["Most XP a minute first"] = "每分鐘經驗最多的優先"
+-- L["You have %s: %s more to go."] = ""
 
 -- Core/Pause.lua
 L["Press %s to resume, or open the guide window."] = "按 %s 恢復，或打開指南視窗。"
@@ -6722,6 +6724,9 @@ L["Show this guide's node spawns"] = "顯示此指南的重生點"
 L["Open the shopping list"] = "開啟購物清單"
 -- L["about %s from %s"] = ""
 -- L["%s more, about %s from %s"] = ""
+-- L["Needs 1 bag slot (bags are full)"] = ""
+-- L["Needs %d bag slots (bags are full)"] = ""
+-- L["Needs %d bag slots (%d free)"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "%2$s，%1$s附近"
@@ -7174,18 +7179,6 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- GroupFinder/Door.lua
 -- L["Group Finder is off in Lite Mode. Use /polestar full to switch back to Full Mode."] = ""
 
--- GroupFinder/Comm.lua
--- L["Searching is paused while on a flight path."] = ""
--- L["That quest is not open in your quest log."] = ""
--- L["No quest to group for on your current step."] = ""
-
--- GroupFinder/UI/Panel.lua
--- L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = ""
--- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = ""
--- L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
--- L["Current step: %s"] = ""
--- L["No one found yet. Players who search for your current quest later show up here."] = ""
-
 -- Alts/Leveling.lua
 -- L["Time"] = ""
 -- L["Kills"] = ""
@@ -7203,6 +7196,18 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["* partial: the tracker started partway through that level; a paler bar."] = ""
 -- L["Total time counts each character's saved levels from its first."] = ""
 -- L["%d kills · %d quests"] = ""
+
+-- GroupFinder/Comm.lua
+-- L["Searching is paused while on a flight path."] = ""
+-- L["That quest is not open in your quest log."] = ""
+-- L["No quest to group for on your current step."] = ""
+
+-- GroupFinder/UI/Panel.lua
+-- L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] = ""
+-- L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] = ""
+-- L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] = ""
+-- L["Current step: %s"] = ""
+-- L["No one found yet. Players who search for your current quest later show up here."] = ""
 
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "返回%s"

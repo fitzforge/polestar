@@ -75,7 +75,7 @@ return {
 	-- {npc:2497} Nimboya
 	["{npc:2497}: for Arathi, later on the route"] = "{npc:2497}: für das Arathihochland, später auf der Route",
 	-- {npc:5814} Innkeeper Thulbek
-	["{npc:5814}, by the flight master"] = "",
+	["{npc:5814}, by the flight master"] = "{npc:5814}, beim Flugmeister",
 
 	-- Step 11: Nesingwary's camp
 	["Nesingwary's camp"] = "Lager von Nesingwary",
