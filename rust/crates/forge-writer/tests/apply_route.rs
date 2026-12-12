@@ -96,6 +96,7 @@ fn run(c: &Case, area_at: Option<&dyn SubzoneOf>) -> Run {
 		objects: serde_json::from_value(c.objects.clone()).unwrap(),
 		items: serde_json::from_value(c.items.clone()).unwrap(),
 		zones: serde_json::from_value(c.zones.clone()).unwrap(),
+		..Data::default()
 	};
 	let frames = MapFrames::from_json(c.frames.to_string().as_bytes()).unwrap();
 	let borders = c.crossings.as_ref().and_then(forge_writer::borders::Borders::of);
