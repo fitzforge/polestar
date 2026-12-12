@@ -45,8 +45,6 @@ local function stepsAhead(v)
 	if (tonumber(v) or 0) <= 0 then return L["Auto"] end
 	return tostring(floor(v + 0.5))
 end
--- Guidance options with no effect while Shortest Path Forever guides (Nav/Handoff.lua).
-local function H(c) return Nav.HandoffOption and Nav.HandoffOption(c) or c end
 local function numbersOff() return not ns.Get("nav.stepNumbers") end
 local function glowOff() return ns.Get("nav.targetGlow") == false end
 local function trailShown() return ns.Get("nav.trailDots") and not ns.Get("nav.routeLines") end

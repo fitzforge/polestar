@@ -716,7 +716,15 @@ ns.UI.GuideFrame.Part(function(GF)
 					bodyParts[#bodyParts + 1] = L["10% off at Honored"]
 				end
 				-- Balance: in gold, as the prices are.
-				bodyParts[#bodyParts + 1] = string.format(L["You have %s."], gold(floor(copper / 10000)))
+				-- Short of the price: say how much more it takes, so the banner
+				-- does not read "you can learn to ride" over a purse that cannot.
+				local have = floor(copper / 10000)
+				local price = n.cost and floor(n.cost / 10000) or (n.tier == 1 and 100 or 1000)
+				if canAfford then
+					bodyParts[#bodyParts + 1] = string.format(L["You have %s."], gold(have))
+				else
+					bodyParts[#bodyParts + 1] = string.format(L["You have %s: %s more to go."], gold(have), gold(price - have))
+				end
 				body = table.concat(bodyParts, DOT)
 			end
 			banner.Text:SetText(title .. "\n" .. body)

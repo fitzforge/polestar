@@ -3,7 +3,7 @@
 //! hearths the route is not bound for, travel lines per audience, riding words).
 
 use crate::apply::{faction_races, line_only, qkey, quest_of, ALL_RACES, CLASSES};
-use crate::guide::{is_goal, Key, Step};
+use crate::guide::{is_goal, when_line, Key, Step};
 use crate::input::{Data, ItemT, Order, OrderT, World};
 use crate::jsre::{head, head_ws, is_step, split_comment, starts_nonspace, trim, trim_end};
 use crate::re;
@@ -3228,7 +3228,7 @@ pub fn prereq_order(files: &mut [String], data: &Data, route_q: &FxHashSet<u32>,
 			else {
 				continue;
 			};
-			// (The quest's lines in this guide, each with its step's title, `only` and zone.)
+			// (Take conditions that hold across guides. The last piece out takes the tips and images.)
 			let mut block: Vec<String> = Vec::new();
 			let mut last_step: Option<usize> = None;
 			for x in k..lines.len() {
@@ -3242,7 +3242,30 @@ pub fn prereq_order(files: &mut [String], data: &Data, route_q: &FxHashSet<u32>,
 					}
 					block.push(lines[s].clone());
 					let e = (s + 1..lines.len()).find(|&y| is_step(&lines[y]) || starts_nonspace(&lines[y])).unwrap_or(lines.len());
-					block.extend(lines[s + 1..e].iter().filter(|l| matches!(head_ws(l), Some("only" | "zone"))).cloned());
+					let body = &lines[s + 1..e];
+					let keywords: Vec<_> = body.iter().map(|l| forge_guide::lexer::lex_line(l).tokens.first().filter(|t| !t.quoted).map(|t| t.text.to_lowercase())).collect();
+					let own_zone = keywords.iter().any(|word| word.as_deref() == Some("zone"));
+					let whole = (s + 1..e).zip(&keywords).all(|(y, word)| {
+						if is_goal(&lines[y]) {
+							take.contains(&y) || (y >= k && refs(&lines[y], q))
+						} else {
+							!word.as_deref().is_some_and(|verb| forge_guide::parse::VERBS.contains(&verb))
+						}
+					});
+					block.extend(
+						body.iter()
+							.zip(&keywords)
+							.filter(|(l, word)| {
+								matches!(word.as_deref(), Some("only" | "zone"))
+									|| (whole && matches!(word.as_deref(), Some("tip" | "image")))
+									|| when_line(l).is_some_and(|p| match p.get("k").as_str() {
+										Some("done" | "way") => false,
+										Some("subzone") => own_zone,
+										_ => true,
+									})
+							})
+							.map(|(l, _)| l.clone()),
+					);
 					last_step = Some(s);
 				}
 				block.push(lines[x].clone());
@@ -3903,6 +3926,68 @@ mod tests {
 		assert!(!files[0].contains("1511") && files[1].find("accept 1511").unwrap() > files[1].find("turnin 1510").unwrap(), "{files:#?}");
 		// (Its hand-in already in that guide before the prerequisite's goes after its accept, with its step's `when`.)
 		assert!(files[1].find("step Far\n  when onquest 1511\n  turnin 1511").unwrap() > files[1].find("accept 1511").unwrap(), "{files:#?}");
+	}
+
+	#[test]
+	fn cross_guide_group_steps_keep_their_conditions() {
+		let mut data = Data::default();
+		data.quests.insert(99052, serde_json::from_value(serde_json::json!({ "pre": [99051] })).unwrap());
+		let mut files = vec![
+			"step Camp\n  when group 99052\n  tip At camp.\n  accept 99052\n  accept 2\n\nstep Aggor\n  when group 99052\n  tip Aggor is elite.\n  collect 286009 quest 99052.1".to_string(),
+			"step Hand in\n  turnin 99051".to_string(),
+		];
+		prereq_order(&mut files, &data, &FxHashSet::default(), &|_, _| true);
+		assert!(files[0].contains("when group 99052\n  tip At camp.\n  accept 2"), "{}", files[0]);
+		assert!(files[1].contains("step Camp\n  when group 99052\n  accept 99052"), "{}", files[1]);
+		assert!(files[1].contains("step Aggor\n  when group 99052\n  tip Aggor is elite.\n  collect 286009 quest 99052.1"), "{}", files[1]);
+	}
+
+	#[test]
+	fn cross_guide_moves_omit_guide_local_conditions() {
+		let mut data = Data::default();
+		data.quests.insert(99052, serde_json::from_value(serde_json::json!({ "pre": [99051] })).unwrap());
+		for (label, zone) in [("", ""), ("  label camp\n", "  zone map 1411\n"), ("", "  Zone\tmap 1411 # explicit\n")] {
+			let mut files = vec![
+				format!("guide t/a\ntitle A\nlevels 1-10\nzone map 1411\n\nstep Source camp\n  label camp\n  way camp \"Camp\" item 286009\n  level 2\n\nstep Aggor\n{zone}  when done camp\n  when !Done camp # source camp\n  when way camp\n  when !way camp\n  When !subzone \"Camp\"\n  when group 99052\n  when OnQuest 99052\n  accept 99052 \"Aggor the Young\""),
+				format!("guide t/b\ntitle B\nlevels 1-10\nzone map 1413\n\nstep Other camp\n{label}  turnin 99051 \"The prerequisite\""),
+			];
+			prereq_order(&mut files, &data, &FxHashSet::default(), &|_, _| true);
+			let mut diag = forge_guide::diag::Diagnostics::new();
+			let ast = forge_guide::parse::parse_guide(&files[1], "b.guide", &mut diag);
+			let empty = forge_guide::data::Data::empty();
+			forge_guide::resolve::resolve_guide(&ast, &empty, &mut diag, None, None);
+			assert!(!diag.has_errors(), "{:?}", diag.errors());
+			let steps = ast.get("steps").items();
+			let kinds: Vec<_> = steps.last().unwrap().get("when").items().iter().map(|p| p.get("k").to_js_string()).collect();
+			let expected: &[&str] = if zone.is_empty() { &["group", "onquest"] } else { &["subzone", "group", "onquest"] };
+			assert_eq!(kinds, expected, "{}", files[1]);
+			if !zone.is_empty() {
+				assert!(files[1].contains(zone), "{}", files[1]);
+			}
+		}
+	}
+
+	#[test]
+	fn cross_guide_moves_keep_notes_on_the_last_piece_to_leave() {
+		let mut data = Data::default();
+		data.quests.insert(1510, serde_json::from_value(serde_json::json!({ "pre": [1509] })).unwrap());
+		data.quests.insert(1511, serde_json::from_value(serde_json::json!({ "pre": [1510] })).unwrap());
+		let mut files = vec!["step Camp\n  tip At camp.\n  image camp.tga\n  accept 1510\n  turnin 1510\n  accept 1511".to_string(), "step Hand in\n  turnin 1509".to_string()];
+		prereq_order(&mut files, &data, &FxHashSet::default(), &|_, _| true);
+		assert!(!files[0].contains("step Camp"), "{}", files[0]);
+		assert!(files[1].contains("step Camp\n  tip At camp.\n  image camp.tga\n  accept 1511"), "{}", files[1]);
+		assert_eq!(files[1].matches("tip At camp.").count(), 1, "{}", files[1]);
+	}
+
+	#[test]
+	fn cross_guide_moves_leave_tips_with_other_parser_goals() {
+		let mut data = Data::default();
+		data.quests.insert(1510, serde_json::from_value(serde_json::json!({ "pre": [1509] })).unwrap());
+		for goal in ["cast 17", "Collect 999 x1"] {
+			let mut files = vec![format!("step Camp\n  tip At camp.\n  image camp.tga\n  accept 1510\n  {goal}"), "step Hand in\n  turnin 1509".to_string()];
+			prereq_order(&mut files, &data, &FxHashSet::default(), &|_, _| true);
+			assert!(files[1].contains("step Camp\n  accept 1510"), "{}", files[1]);
+		}
 	}
 
 	#[test]

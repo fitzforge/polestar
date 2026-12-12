@@ -202,8 +202,9 @@ function ns.Upper(s)
 	return (s:upper():gsub("([\192-\223])([\128-\191])", upperChar))
 end
 
--- The interface's translations made with AI (tools/lib/i18n/locales.js,
--- status "ai"; tests/i18n.test.js keeps the two lists equal).
+-- The interface's translations made with AI (rust/crates/forge-guide/src/locales.rs,
+-- status "ai"; the forge-i18n test the_lua_list_of_ai_made_locales_is_locales_rs
+-- keeps the two lists equal).
 ns.AI_LOCALES = { koKR = true, ptBR = true, ruRU = true, trTR = true, zhCN = true, zhTW = true }
 
 -- True when Polestar shows an AI-made translation: the language it shows

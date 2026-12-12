@@ -87,8 +87,7 @@ function DB.Eligible(bag, slot, rank)
 	local Cm = C()
 	local quality = info.quality or Cm.GetItemQuality(id)
 	if quality ~= 2 then return nil, "quality" end
-	local class = Cm.ItemKind(id)
-	if class ~= 2 and class ~= 4 then return nil, "kind" end
+	if not QoL.DisenchantKind(id) then return nil, "kind" end
 	local link = info.hyperlink
 	local level = Cm.ItemLevel(type(link) == "string" and link or id)
 	local bind = Cm.ItemBinding(id)

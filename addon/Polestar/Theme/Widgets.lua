@@ -1253,13 +1253,6 @@ local function refreshList(list)
 	for i = 1, #list do list[i]:Refresh() end
 end
 
--- The same when every setting may have changed (a profile switched, a page
--- or section reset): the rows that show now, the rest as they show.
-local function refreshListShown(list)
-	if not list then return end
-	for i = 1, #list do W.RefreshShown(list[i]) end
-end
-
 -- A row hidden when every row refreshes waits for its next showing (its
 -- page, tab or window opened again) and refreshes then.
 local function refreshStale(control)
@@ -3260,7 +3253,7 @@ end
 -- The label's column and the gap to its control; under BESIDE.MIN the half
 -- keeps the right-aligned layout. One table each, for the main chunk's
 -- locals budget.
-local BESIDE = { COL = 196, MIN = 120, GAP = 10, xs = {}, taken = {}, none = {} }
+local BESIDE = { COL = 196, WIDE = 248, WIDE_FROM = 560, MIN = 120, GAP = 10, xs = {}, taken = {}, none = {} }
 -- The extras' columns right of the zone, left to right, and their widths.
 local COLUMNS = { order = { "swatch", "switch", "cog", "move" },
 	w = { swatch = COMPACT_CHIP, switch = TOGGLE_W + 8, cog = COMPACT_CHIP, move = COMPACT_CHIP } }
@@ -3334,7 +3327,11 @@ function W.LayoutCompact(row, width)
 	-- (#4312): trim its label column by the same amount so its slider or
 	-- control lines up with the unindented rows above and below it.
 	local indent = rawget(row, "psIndent") or 0
-	local labelW = min(BESIDE.COL - indent, width - 2 * HALF_PAD - BESIDE.GAP - past)
+	-- A wide half (the settings window's two columns at its usual size) gives
+	-- its label more room: at 196 px the longer names wrapped to two cramped
+	-- lines while the control stood in a half more than half empty.
+	local col = width >= BESIDE.WIDE_FROM and BESIDE.WIDE or BESIDE.COL
+	local labelW = min(col - indent, width - 2 * HALF_PAD - BESIDE.GAP - past)
 	local info = rawget(row, "Info")
 	local lw
 	if row.psAligned and labelW >= 1 and labelW + indent >= BESIDE.MIN then
@@ -4884,6 +4881,12 @@ function W.ScaleSetting(path)
 	return min(SCALE_HI, max(SCALE_LO, v))
 end
 
+-- Extra room the close button keeps on its left for the gamepad's B chip
+-- (UI/Gamepad.lua sets Close.psPadRoom): the tools stand clear of it.
+function W.CloseRoom(f)
+	return tonumber(rawget(f.Close, "psPadRoom")) or 0
+end
+
 function W.HeaderScale(f, path, label, tip)
 	local head = f.Header
 	local t = CreateFrame("Frame", nil, head)
@@ -4940,11 +4943,11 @@ function W.HeaderScale(f, path, label, tip)
 			for _, w in ipairs(rawget(f, "psHeadTools") or {}) do
 				if rawget(w, "psHeadAfterScale") and w:IsShown() then
 					w:ClearAllPoints()
-					w:SetPoint("RIGHT", prev, "LEFT", -14, 0)
+					w:SetPoint("RIGHT", prev, "LEFT", -(14 + (prev == f.Close and W.CloseRoom(f) or 0)), 0)
 					afterN, prev = afterN + 1, w
 				end
 			end
-			t:SetPoint("RIGHT", prev, "LEFT", -14, 0)
+			t:SetPoint("RIGHT", prev, "LEFT", -(14 + (prev == f.Close and W.CloseRoom(f) or 0)), 0)
 		else
 			t:SetPoint("TOPRIGHT", head, "TOPRIGHT", -SHELL.pad, -16)
 		end
@@ -4958,7 +4961,7 @@ function W.HeaderScale(f, path, label, tip)
 				if left then
 					w:SetPoint("RIGHT", left, "LEFT", -(rawget(w, "psHeadGap") or 16), 0)
 				elseif f.Close:IsShown() and inHeader then
-					w:SetPoint("RIGHT", f.Close, "LEFT", -14, 0)
+					w:SetPoint("RIGHT", f.Close, "LEFT", -(14 + W.CloseRoom(f)), 0)
 				else
 					w:SetPoint("RIGHT", head, "TOPRIGHT", -SHELL.pad, -26)
 				end
@@ -4973,7 +4976,7 @@ function W.HeaderScale(f, path, label, tip)
 			if gives then search:SetWidth(own) end
 			local edge = 16
 			for _, w in ipairs(f.psHeadTools) do if w:IsShown() then edge = edge + (afterScale(w) and 14 or (rawget(w, "psHeadGap") or 16)) + w:GetWidth() end end
-			edge = edge + (t:IsShown() and t:GetWidth() or 0) + ((f.Close:IsShown() and inHeader) and (12 + 28 + 14) or (SHELL.pad + 16))
+			edge = edge + (t:IsShown() and t:GetWidth() or 0) + ((f.Close:IsShown() and inHeader) and (12 + 28 + 14 + W.CloseRoom(f)) or (SHELL.pad + 16))
 			local mainW = tonumber(rawget(f, "psMainW")) or head:GetWidth()
 			local need = math.ceil(textWidth(f.Title))
 			if gives then
@@ -5154,11 +5157,11 @@ function W.HeaderScaleButton(f, path, label, tip, textPath, textLabel)
 		-- Paired with the close button (the star's gap); in the game's looks the
 		-- frame's own close stands where the hidden one would, so the same place.
 		if inHeader then
-			t:SetPoint("RIGHT", f.Close, "LEFT", -4, 0)
+			t:SetPoint("RIGHT", f.Close, "LEFT", -(4 + W.CloseRoom(f)), 0)
 		else
 			t:SetPoint("TOPRIGHT", head, "TOPRIGHT", -12, -12)
 		end
-		f.Title:SetPoint("TOPRIGHT", head, "TOPRIGHT", -(12 + 28 + 4 + 28 + 16), -32)
+		f.Title:SetPoint("TOPRIGHT", head, "TOPRIGHT", -(12 + 28 + 4 + 28 + 16 + W.CloseRoom(f)), -32)
 	end
 	return t
 end

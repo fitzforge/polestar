@@ -129,7 +129,7 @@ for your language from
   set twice, or a translation whose formats differ from the English. Missing
   translations are fine. CI runs it (`npm run i18n:check` runs it too), and the forge-i18n tests
   (`cargo test -p forge-i18n` in rust/) run the same checks.
-- `forge i18n status` prints the table of languages.
+- `forge i18n status` prints the table of languages (`npm run i18n:status` runs it too).
 - `forge i18n keys` lists every key with the files and lines
   that use it.
 - `forge i18n import <locale> <file.lua>...` merges
