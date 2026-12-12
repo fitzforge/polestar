@@ -144,3 +144,15 @@ test('quest frame rewards: the turn-in wins over the accept', () => {
 	assert.deepEqual(d.quests[7].rewards, { items: [2575], choices: [2577], money: 75 });
 	assert.deepEqual(Object.keys(d.quests[7]).slice(-5), ['xp', 'rewards', 'skill', 'event', 'source']);
 });
+
+test('a small sample does not add a new dropper when known droppers exist (#6113)', () => {
+	const d = db();
+	const stray = session('stray.json', [
+		slain(9, { npcName: 'Stray Wolf', npcLvl: 6 }),
+		drop({ npc: 9 }, [50]),
+	]);
+	applyRecordings(d, [stray], { liveMaps: { has: () => false } });
+	assert.equal(d.items[50].drops.npc[9], undefined);
+	assert.equal(d.items[50].drops.npc[3], 45.5);
+	assert.equal(d.items[50].drops.npc[4], 80);
+});
