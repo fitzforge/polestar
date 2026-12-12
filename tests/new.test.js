@@ -140,7 +140,18 @@ test('with an origin URL the workflow and dev container install Polestar from it
 	assert.match(dc.image, /node:24/);
 	assert.ok(dc.postCreateCommand.includes(REPO) && /lua5\.1/.test(dc.postCreateCommand) && /npm link/.test(dc.postCreateCommand));
 	// Never fetch from community web sites (quest XP) or read a web quest list cache from a runner or Codespace.
-	for (const text of [wf, dc.postCreateCommand]) assert.deepEqual(text.match(/forge data build[^\n"&]*/g).map((s) => s.trim()), ['forge data build --no-web-xp --no-web-zones']);
+	// Forever's own quests, NPCs and items come from QuestieDB's Forever store.
+	const build = (text) => text.match(/forge data build[^\n&]*/g).map((s) => s.trim());
+	assert.deepEqual(build(wf), ['forge data build --no-web-xp --no-web-zones --questie "$RUNNER_TEMP/questiedb/QuestieDB"']);
+	assert.deepEqual(build(dc.postCreateCommand), ['forge data build --no-web-xp --no-web-zones --questie "$HOME/questiedb/QuestieDB"']);
+	// Its release zip, pinned by version and SHA-256 (the same in both), checked before it is unpacked.
+	const pin = (text) => text.match(/https:\/\/github\.com\/Questie\/QuestieDB\/releases\/download\/v[\d.]+\/QuestieDB-[\d.]+-Forever\.zip|\b[0-9a-f]{64}\b/g);
+	assert.equal(pin(wf).length, 2);
+	assert.deepEqual(pin(dc.postCreateCommand), pin(wf));
+	for (const text of [wf, dc.postCreateCommand]) {
+		const [get, sum, unpack] = ['https://github.com/Questie/', 'sha256sum -c -', 'unzip -q'].map((s) => text.indexOf(s));
+		assert.ok(get >= 0 && get < sum && sum < unpack, 'the zip is checked before it is unpacked');
+	}
 	assert.doesNotMatch(a.stdout, /skipped/);
 
 	const without = path.join(tmp(), 'p');

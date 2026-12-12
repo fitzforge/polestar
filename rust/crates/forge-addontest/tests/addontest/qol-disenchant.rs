@@ -12,7 +12,7 @@ use serde_json::{json, Value};
 // names (a German one for Strange Dust); the others are not cached, so the English fallback shows.
 const ITEMS: &str = r#"
 local w = stub.world
-local function item(id, name, class, quality, ilvl) w.itemInfo[id] = { name = name, classID = class, quality = quality, ilvl = ilvl, subclassID = 0 } end
+local function item(id, name, class, quality, ilvl, equipLoc) w.itemInfo[id] = { name = name, classID = class, quality = quality, ilvl = ilvl, subclassID = 0, equipLoc = equipLoc } end
 item(9001, "Test Green Vest", 4, 2, 12)
 item(9002, "Test Green Sword", 2, 2, 12)
 item(9003, "Test Blue Helm", 4, 3, 27)
@@ -25,6 +25,8 @@ item(9009, "Test Green Wand", 2, 2, 3)
 item(9010, "Test Green Greaves", 4, 2, 23)
 item(9011, "Test Green Hammer", 2, 2, 53)
 item(9012, "Test Blue Dagger", 2, 3, 14)
+item(9013, "Test Green Shirt", 4, 2, 20, "INVTYPE_BODY")
+item(9014, "Test Blue Tabard", 4, 3, 30, "INVTYPE_TABARD")
 item(10940, "Seltsamer Staub", 7, 1, 1)
 "#;
 
@@ -40,7 +42,7 @@ local function lines(id)
 	end
 	return table.concat(out, "\n")
 end
-local ids = { 9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9010, 9011, 9012 }
+local ids = { 9001, 9002, 9003, 9004, 9005, 9006, 9007, 9008, 9009, 9010, 9011, 9012, 9013, 9014 }
 local function all()
 	local out = {}
 	for _, id in ipairs(ids) do out[tostring(id)] = lines(id) end
@@ -86,8 +88,9 @@ fn an_enchanter_sees_what_a_green_or_blue_weapon_or_armour_disenchants_into_and_
 	// A band whose second result is the 15% one, and a weapon band whose other result is dust.
 	assert_eq!(with["9010"], "Disenchants into: 4\u{2013}6 Seltsamer Staub (or 1\u{2013}2 Lesser Astral Essence)");
 	assert_eq!(with["9011"], "Disenchants into: 1\u{2013}2 Lesser Eternal Essence (or 2\u{2013}5 Dream Dust)");
-	// No line: grey, white and epic items, a gem, an item level past the bands (3 is below the first band).
-	for id in ["9004", "9005", "9006", "9007", "9009"] {
+	// No line: grey, white and epic items, a gem, an item level past the bands (3 is below the first band), and a
+	// green shirt and a blue tabard, armour that Disenchant does not take (#5935).
+	for id in ["9004", "9005", "9006", "9007", "9009", "9013", "9014"] {
 		assert_eq!(with[id], "", "item {id}: nothing to say");
 	}
 	assert_eq!(with["9008"], "Disenchants into: 2\u{2013}5 Illusion Dust (or 2\u{2013}3 Greater Eternal Essence)", "the top band");
@@ -152,4 +155,40 @@ emit({ seen = seen, tip = { tr, tg, tb }, own = { cr, cg, cb } })
 	assert_eq!(out["seen"].as_array().map(Vec::len), Some(1), "one disenchant line: {out}");
 	assert_eq!(out["seen"][0], out["tip"], "the tooltip's lifted ink: {out}");
 	assert_ne!(out["tip"], out["own"], "Vellum's own dim ink, which would not read there: {out}");
+}
+
+#[test]
+fn turning_off_disenchant_tooltip_hides_the_line() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: ITEMS.into(),
+		addons: vec![Addon::name("Polestar")],
+		login: true,
+		script: r#"
+local P = Polestar
+stub.world.learnSkill(333, "Enchanting", 1, 75)
+local function line()
+	GameTooltip:SetOwner(UIParent, "ANCHOR_NONE")
+	GameTooltip:ClearLines()
+	P.Hooks.OnItemTooltip(GameTooltip, { id = 9001 })
+	for _, l in ipairs(GameTooltip.lines) do
+		if l:find("Disenchants into", 1, true) then return l end
+	end
+	return ""
+end
+local on = line()
+P.Set("qol.disenchantTooltip", false)
+local off = line()
+P.Set("qol.disenchantTooltip", true)
+local back = line()
+emit({ default = P.GetDefault("qol.disenchantTooltip"), on = on, off = off, back = back })
+"#
+		.into(),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out["default"], true);
+	assert_eq!(out["on"], "Disenchants into: 1\u{2013}2 Seltsamer Staub (or 1\u{2013}2 Lesser Magic Essence)");
+	assert_eq!(out["off"], "", "hidden when qol.disenchantTooltip is off");
+	assert_eq!(out["back"], out["on"], "restored when turned back on");
 }

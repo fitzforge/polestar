@@ -3815,11 +3815,16 @@ GF.Part(function(GF)
 		-- waits for under it.
 		-- A train step (its trainer, and maybe the level it needs) is the train's one row whatever the card would show
 		-- for it: "Reach level 10" over the trainer's line, the level's "✓ 1 done" beside the trainer, or the trainer
-		-- alone (the level it needs goes beside the place, below).
+		-- alone (the level it needs goes beside the place, below). Never a trainer the character's faction does not use
+		-- (#5944: `train ... only Horde` beside the Alliance one, an Alliance character's row said Undercity).
 		local profession = E.GuideKind and E.GuideKind() == "profession"
 		local trainGoal, others = nil, 0
 		for _, gv in ipairs(view.goals) do
-			if gv.t == "train" then trainGoal = gv elseif gv.t ~= "level" and gv.t ~= "note" then others = others + 1 end
+			if gv.t == "train" then
+				if gv.status ~= "na" then trainGoal = gv end
+			elseif gv.t ~= "level" and gv.t ~= "note" then
+				others = others + 1
+			end
 		end
 		local trainStep = profession and not titled and trainGoal and others == 0 and n >= 1 and rows[1].psGoal and person:IsShown()
 		if trainStep then
@@ -3989,7 +3994,21 @@ GF.Part(function(GF)
 
 	-- Render, then a skin's own (Skin API 2, hooks.guideRender(view, parts)):
 	-- the step on screen, nil when there is none.
+	-- GF.Update on the next frame (STEP_UPDATED), once however often it is asked.
+	local updateDue = false
+	local function updateNow()
+		if not updateDue then return end
+		updateDue = false
+		if F and F:IsShown() and ns.IsLoggedIn() then GF.Update() end
+	end
+	function GF.UpdateSoon()
+		if updateDue then return end
+		updateDue = true
+		ns.After(0, updateNow)
+	end
+
 	function GF.Render()
+		updateDue = false
 		render()
 		if F then GF.Hook("guideRender", state == "steps" and view or nil, GF.SkinParts()) end
 	end
@@ -4016,7 +4035,10 @@ GF.Part(function(GF)
 		GF.FillHere(E)
 		GF.Layout()
 		GF.PaintProgress(true)
-		followCurrent(false)
+		-- The step list in place of the card leaves the goals area unmeasured
+		-- (Layout lays out the card only): nothing to scroll to, and the rows
+		-- it just rebuilt have no heights yet.
+		if not (UI.StepList and UI.StepList.On and UI.StepList.On()) then followCurrent(false) end
 	end
 
 	-- The card again from the view it shows: a summary line opened or closed,
@@ -4908,7 +4930,10 @@ GF.Part(function(GF)
 			GF.Render()
 		end))
 		ns.On("STEP_CHANGED", whenReady(GF.Render))
-		ns.On("STEP_UPDATED", whenReady(GF.Update))
+		-- A kill or a loot: the Engine's evaluation and the window's update shared
+		-- that frame (#5789), so the update follows in the next one, once for any
+		-- number of updates in a frame. A render first (STEP_CHANGED) draws it all.
+		ns.On("STEP_UPDATED", whenReady(GF.UpdateSoon))
 		-- Not when every auction list reads as it did (`same`): a step change
 		-- judges them again, and they mostly read the same (a card refill each).
 		ns.On("AUCTION_BUYS_CHANGED", whenReady(function(arrived, same)

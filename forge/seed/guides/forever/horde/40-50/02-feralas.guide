@@ -9,6 +9,8 @@ pitch Stranglethorn Vale and Stonard first, then Tanaris and Feralas.
 # visits 33-38, levels 42.5-44: Tanaris, Feralas, then the way back east.
 # Checked by lint, not play-tested on Forever yet. Era + known Forever quests
 # only.
+# Hearthstone (#4524): bound at Camp Mojache for the Feralas stays. Grom'gol's Stranglethorn errands are one stay; the
+# route passes it again only for flights and, with its flight path, the zeppelin to the Undercity, never hearthing back.
 #
 # Flow: Misty Reed Post (where the previous guide ends) -> fly Stonard to
 # Grom'gol -> zeppelin to Orgrimmar (training, riding; Druids and Paladins:
@@ -378,10 +380,24 @@ step Stonard
 
 step Fly to the Undercity
   zone Swamp of Sorrows
-  tip From Stonard's flight master, fly to the Undercity (by way of Kargath): Apothecary Zinge's errands and your Undercity training, then the zeppelin from the towers outside the city to Orgrimmar.
+  when !taxi "Grom'gol"
+  tip From Stonard's flight master, fly to the Undercity: Apothecary Zinge's errands and your Undercity training, then the zeppelin from the towers outside the city to Orgrimmar.
   goto 46.1,54.7 "Stonard flight master"
   fly "Undercity"
   zone Undercity
+
+step Fly to Grom'gol for the Undercity zeppelin
+  zone Swamp of Sorrows
+  when taxi "Grom'gol"
+  tip From Stonard's flight master, fly to Grom'gol and take the zeppelin from its tower to the Undercity: a few minutes quicker than the long flight to the Undercity. Then Apothecary Zinge's errands and your Undercity training, and the zeppelin from the towers outside the city to Orgrimmar.
+  goto 46.1,54.7 "Stonard flight master"
+  fly "Grom'gol"
+  zone Stranglethorn Vale
+
+step Zeppelin to the Undercity
+  zone Stranglethorn Vale
+  when taxi "Grom'gol"
+  goto 31.5,29.4 "Zeppelin to the Undercity"
 
 step Apothecary Zinge
   zone Undercity

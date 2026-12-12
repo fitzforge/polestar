@@ -1120,23 +1120,28 @@ W.Capsule, W.Pill = capsule, capsule
 -- A small labelled capsule: level ranges, races, states. kind: "neutral" |
 -- "accent" | "success" | "warning" (the release stage) | "dungeon" (group
 -- content) | "experimental" (one of Polestar's experimental guides: its own
--- purple, the `experimental` token of every look).
+-- purple, the `experimental` token of every look). scale: its height,
+-- padding and text against the usual chip's (a tight row: 0.75).
 W.CHIP_H = 20
-function W.Chip(parent)
+function W.Chip(parent, scale)
 	local c = CreateFrame("Frame", nil, parent)
-	c:SetHeight(W.CHIP_H)
-	c.Bg = capsule(c, 40, W.CHIP_H)
+	c.psScale = scale or 1
+	local h = W.CHIP_H * c.psScale
+	c:SetHeight(h)
+	c.Bg = capsule(c, 40, h)
 	c.Bg:SetAllPoints(c)
 	c.Text = W.Text(c, "caption", "textDim")
+	if scale then Theme.SetFontScale(c.Text, scale) end
 	c.Text:SetPoint("CENTER", c, "CENTER", 0, 0)
 	return c
 end
 
 function W.SetChip(c, text, kind)
 	c.Text:SetText(text)
-	local w = floor(c.Text:GetStringWidth() + 18 + 0.5)
+	local k = c.psScale or 1
+	local w = floor(c.Text:GetStringWidth() + 18 * k + 0.5)
 	c:SetWidth(w)
-	c.Bg:SetSize(w, W.CHIP_H)
+	c.Bg:SetSize(w, W.CHIP_H * k)
 	if kind == "accent" then
 		local r, g, b = Theme.Accent()
 		c.Bg:SetColor(r, g, b, 0.16)
@@ -3172,7 +3177,7 @@ end
 -- The label's column and the gap to its control; under BESIDE.MIN the half
 -- keeps the right-aligned layout. One table each, for the main chunk's
 -- locals budget.
-local BESIDE = { COL = 196, MIN = 120, GAP = 10, xs = {}, taken = {}, none = {} }
+local BESIDE = { COL = 196, WIDE = 248, WIDE_FROM = 560, MIN = 120, GAP = 10, xs = {}, taken = {}, none = {} }
 -- The extras' columns right of the zone, left to right, and their widths.
 local COLUMNS = { order = { "swatch", "switch", "cog", "move" },
 	w = { swatch = COMPACT_CHIP, switch = TOGGLE_W + 8, cog = COMPACT_CHIP, move = COMPACT_CHIP } }
@@ -3246,7 +3251,11 @@ function W.LayoutCompact(row, width)
 	-- (#4312): trim its label column by the same amount so its slider or
 	-- control lines up with the unindented rows above and below it.
 	local indent = rawget(row, "psIndent") or 0
-	local labelW = min(BESIDE.COL - indent, width - 2 * HALF_PAD - BESIDE.GAP - past)
+	-- A wide half (the settings window's two columns at its usual size) gives
+	-- its label more room: at 196 px the longer names wrapped to two cramped
+	-- lines while the control stood in a half more than half empty.
+	local col = width >= BESIDE.WIDE_FROM and BESIDE.WIDE or BESIDE.COL
+	local labelW = min(col - indent, width - 2 * HALF_PAD - BESIDE.GAP - past)
 	local info = rawget(row, "Info")
 	local lw
 	if row.psAligned and labelW >= 1 and labelW + indent >= BESIDE.MIN then
@@ -5123,6 +5132,12 @@ end
 -- opts.house: the window draws in Polestar's own look whatever the skin
 -- (the settings window, #5976; Theme.HouseScope): its caller builds it in
 -- Theme.DrawHouse.
+function W.ShellLiteStamp(f)
+	local stamp = f and rawget(f, "LiteStamp")
+	if not stamp then return end
+	stamp:SetShown((ns.LiteMode and ns.LiteMode() and not rawget(f, "psNavRail")) and true or false)
+end
+
 function W.Shell(name, opts)
 	opts = opts or {}
 	local RAIL = opts.rail and SHELL.rail or 0
@@ -5218,6 +5233,38 @@ function W.Shell(name, opts)
 	f.Tagline = W.Text(side, "small", "textDim")
 	f.Tagline:SetPoint("TOPLEFT", side, "TOPLEFT", textX, -(WORD_TOP + 30))
 	f.Tagline:SetText(opts.tagline or L["A community project"])
+	-- Angled "LITE MODE" stamp near the wordmark, shown only while Lite Mode is
+	-- active (100 % hidden in Full Mode, or while the sidebar is folded to icons).
+	-- Clicking opens Setup > General where the Full / Lite cards live.
+	local liteStamp = CreateFrame("Button", nil, side)
+	liteStamp:SetSize(74, 37)
+	liteStamp:SetFrameLevel(side:GetFrameLevel() + 5)
+	if railFrame then
+		liteStamp:SetPoint("LEFT", f.Wordmark, "TOPLEFT", 132, -13)
+	else
+		liteStamp:SetPoint("LEFT", f.Wordmark, "TOPLEFT", 88, -41)
+	end
+	liteStamp.Art = W.Tex(liteStamp, "ARTWORK", "lite-stamp", "accent")
+	liteStamp.Art:SetAllPoints(liteStamp)
+	liteStamp.Glow = W.Tex(liteStamp, "BACKGROUND", "glow")
+	liteStamp.Glow:SetPoint("TOPLEFT", liteStamp, "TOPLEFT", -10, 6)
+	liteStamp.Glow:SetPoint("BOTTOMRIGHT", liteStamp, "BOTTOMRIGHT", 10, -6)
+	W.Painter(liteStamp.Glow, function(t) local r, g, b = Theme.Accent(); t:SetVertexColor(r, g, b, 0.22) end)
+	liteStamp.Glow:Hide()
+	liteStamp:SetScript("OnEnter", function(self)
+		self.Glow:Show()
+		W.Tooltip(self, "ANCHOR_RIGHT", L["Lite Mode"], { L["Lite Mode is active. Click to switch to Full Mode."] })
+	end)
+	liteStamp:SetScript("OnLeave", function(self)
+		self.Glow:Hide()
+		W.HideTooltip(self)
+	end)
+	liteStamp:SetScript("OnClick", ns.Hook("click Shell LiteStamp", function()
+		if ns.UI and ns.UI.ShowOptions then ns.UI.ShowOptions("language") else ns.Fire("SHOW_OPTIONS", "language") end
+	end))
+	f.LiteStamp = liteStamp
+	W.ShellLiteStamp(f)
+	ns.On("MODE_CHANGED", function() W.ShellLiteStamp(f) end)
 	if opts.headerSearch then
 		-- The search is in the header (below); the navigation starts under
 		-- the band, a hairline over it.

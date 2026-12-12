@@ -1,4 +1,5 @@
 <Ui xmlns="http://www.blizzard.com/wow/ui/">
 	<Script file="Snapshot.lua"/>
 	<Script file="View.lua"/>
+	<Script file="Leveling.lua"/>
 </Ui>

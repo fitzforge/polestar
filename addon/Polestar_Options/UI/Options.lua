@@ -531,6 +531,8 @@ local BUILTIN = {
 			search = "boat, zeppelin, tram, ship, transport, schedule" },
 	} },
 	{ page = GUIDE, tab = L["Arrow & routes"], section = L["Other waypoints"], controls = {
+		H({ kind = "toggle", key = "nav.gameMarker", label = L["Show the way with the game's marker"], help = L["Sets the game's own waypoint where the arrow leads, the flight master or the dock first on a journey, and shows the game's marker for it in the world, with its distance, in the arrow's place. Where the game can't put a waypoint, or tracks something else, the arrow is back. A map pin you set is never replaced."],
+			search = "waypoint, marker, in-world, native, supertrack, navigation, beacon, hide arrow" }),
 		H({ kind = "toggle", key = "nav.blizzardWaypoint", label = L["Blizzard waypoint"], help = L["Also set the game's own map pin and tracking."], search = "map pin, waypoint, user waypoint, supertrack" }),
 		H({ kind = "toggle", key = "nav.arrowToFollower", label = L["Let a following addon show the way"], help = L["Hides Polestar's arrow while another addon shows Polestar's target itself, as Naowh Forever's Waypoint Pin does with Follow Polestar on. That addon also sets the game's map pin then."],
 			search = "naowh, waypoint pin, navigator bar, hide arrow, follow polestar" }),
@@ -908,16 +910,16 @@ local function buildAbout(view)
 	whyText:SetText(table.concat(paras, "\n\n"))
 	local whyClose = W.Text(view, "title", "text")
 	whyClose:SetText(L["Open source and free is the future."])
-	local cmdH, cmdText = block(L["Commands"], hex .. "/polestar|r   " .. L["show or hide the guide window"] .. "\n"
-		.. hex .. "/polestar guides|r   " .. L["choose a guide"] .. "\n"
-		.. hex .. "/polestar next, prev, skip|r   " .. L["move through steps"] .. "\n"
-		.. hex .. "/polestar install|r   " .. L["set Polestar up again, a page at a time"] .. "\n"
-		.. hex .. "/polestar lite, full|r   " .. L["switch between Lite Mode and Full Mode"] .. "\n"
-		.. hex .. "/polestar report|r   " .. L["report a problem with a step on the Polestar Discord"] .. "\n"
-		.. hex .. "/polestar arcade|r   " .. L["play Freedoom Arcade by petllama"] .. "\n"
-		.. hex .. "/polestar jewels|r   " .. L["play Sky Jewels by RikyZ90"] .. "\n"
-		.. hex .. "/polestar tetris|r   " .. L["play Tetris by beemerwt"] .. "\n"
-		.. hex .. "/polestar help|r   " .. L["every command"])
+	local cmdH, cmdText = block(L["Commands"], hex .. "/polestar|r  \226\128\148  " .. L["show or hide the guide window"] .. "\n"
+		.. hex .. "/polestar guides|r  \226\128\148  " .. L["choose a guide"] .. "\n"
+		.. hex .. "/polestar next, prev, skip|r  \226\128\148  " .. L["move through steps"] .. "\n"
+		.. hex .. "/polestar install|r  \226\128\148  " .. L["set Polestar up again, a page at a time"] .. "\n"
+		.. hex .. "/polestar lite, full|r  \226\128\148  " .. L["switch between Lite Mode and Full Mode"] .. "\n"
+		.. hex .. "/polestar report|r  \226\128\148  " .. L["report a problem with a step on the Polestar Discord"] .. "\n"
+		.. hex .. "/polestar arcade|r  \226\128\148  " .. L["play Freedoom Arcade by petllama"] .. "\n"
+		.. hex .. "/polestar jewels|r  \226\128\148  " .. L["play Sky Jewels by RikyZ90"] .. "\n"
+		.. hex .. "/polestar tetris|r  \226\128\148  " .. L["play Tetris by beemerwt"] .. "\n"
+		.. hex .. "/polestar help|r  \226\128\148  " .. L["every command"])
 	-- Install (UI/Welcome.lua) and what's new, first under the hero: the
 	-- setup a new character gets, again whenever the player wants it.
 	local install = W.ActionTile(view, "palette", L["Install"],
