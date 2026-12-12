@@ -14,6 +14,7 @@
 
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
+const crypto = require('node:crypto');
 const fs = require('node:fs');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
@@ -23,6 +24,21 @@ const ROOT = path.join(__dirname, '..');
 const PATHS = ['addon', 'guides', 'docs', 'skills', 'tools', 'rust', 'tests', 'services', 'apps', 'forever-db', '.github', 'README.md', 'CONTRIBUTING.md', 'CHANGELOG.md', 'changes', 'THIRD_PARTY.md', 'LICENSE-EXCEPTION.md', 'AGENTS.md'];
 const RULES = loadRules();
 const NAMES = RULES.hashed.filter((g) => g.id === 'product-name');
+
+// Reading every token of the tree is most of this test's time, and two tests
+// read the same files for different groups of names: scan each text once for
+// all the `tree` groups and hand each test its own groups' hits (the same hits
+// in the same order as scanning for them alone).
+const TREE_HASHED = RULES.hashed.filter((g) => g.scope === 'tree');
+const scanned = new Map();
+function sharedHashedHits(text, groups) {
+	if (!groups.every((g) => TREE_HASHED.includes(g))) return hashedHits(text, groups);
+	const key = crypto.hash('sha1', text);
+	let all = scanned.get(key);
+	if (!all) scanned.set(key, (all = hashedHits(text, TREE_HASHED)));
+	const ids = new Set(groups.map((g) => g.id));
+	return all.filter((h) => ids.has(h.rule));
+}
 
 // A text file's entry, or null for a binary one (a NUL byte).
 function textFile(file) {
@@ -69,7 +85,7 @@ test('no other guide product is named', () => {
 	assert.ok(files.length > 20, `expected the addon, docs and template files, got ${files.length}`);
 	const found = [];
 	for (const { file, text } of files.filter((f) => !GAME_NAMES.test(f.file))) {
-		for (const { index } of hashedHits(text, NAMES)) found.push(`${rel(file)}:${lineAt(text, index)}: product-name`);
+		for (const { index } of sharedHashedHits(text, NAMES)) found.push(`${rel(file)}:${lineAt(text, index)}: product-name`);
 	}
 	assert.deepEqual(found, []);
 });
@@ -86,7 +102,7 @@ function trackedFiles() {
 // above) -> "path:line: rule".
 function treeHits(files) {
 	const out = [];
-	const set = { hashed: RULES.hashed.filter((g) => g.id !== 'product-name'), rules: RULES.rules, allow: RULES.allow };
+	const set = { hashed: RULES.hashed.filter((g) => g.id !== 'product-name'), rules: RULES.rules, allow: RULES.allow, hashedHits: sharedHashedHits };
 	for (const { file, text } of files) {
 		for (const h of hits(text, set, ['tree'], rel(file))) out.push(`${rel(file)}:${lineAt(text, h.index)}: ${h.rule}`);
 	}

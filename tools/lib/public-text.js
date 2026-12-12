@@ -37,29 +37,89 @@ function loadRules(file = RULES_FILE) {
 	return { hashed: raw.hashed || [], rules: raw.rules || [], allow: raw.allow || [] };
 }
 
-// Tokens repeat endlessly across a tree: hash each distinct one once.
-const tokenHash = new Map();
-const hashOf = (t) => {
-	let h = tokenHash.get(t);
-	if (h === undefined) tokenHash.set(t, (h = sha256(t)));
-	return h;
-};
+// Tokens repeat endlessly across a tree: hash each distinct one once. The cache
+// is found by a cheap number computed while the characters are read, so a
+// repeated token costs no substring; an entry holds its token and the answer
+// is used only when the token is the very one asked about (a clash falls back
+// to hashing it again).
+const tokenCache = new Map();
+function hashToken(lower, s, e, key) {
+	const hit = tokenCache.get(key);
+	if (hit !== undefined && hit.token.length === e - s && lower.startsWith(hit.token, s)) return hit.hash;
+	const token = lower.slice(s, e);
+	const hash = sha256(token);
+	if (hit === undefined) tokenCache.set(key, { token, hash });
+	return hash;
+}
+
+// The [start, end) of each run of over 40 base64 characters ([A-Za-z0-9+/=]:
+// an embedded image, packed data) in text, flat: start, end, start, end...
+// A plain loop over the character codes: the regular expression for it tried
+// every position inside a run.
+function packedRuns(text) {
+	const out = [];
+	const n = text.length;
+	let runStart = -1;
+	for (let i = 0; i <= n; i++) {
+		const c = i < n ? text.charCodeAt(i) : 0;
+		if ((c >= 97 && c <= 122) || (c >= 65 && c <= 90) || (c >= 48 && c <= 57) || c === 43 || c === 47 || c === 61) {
+			if (runStart < 0) runStart = i;
+		} else if (runStart >= 0) {
+			if (i - runStart >= 41) out.push(runStart, i);
+			runStart = -1;
+		}
+	}
+	return out;
+}
+
+// The lower-case alphanumeric tokens of text, as parallel arrays: where each
+// starts and ends (in the lower-cased text) and its hash. A token over 40
+// characters, or inside a packed run, is never a name: no hash (null).
+let starts = new Int32Array(0);
+let ends = new Int32Array(0);
+let hashes = [];
+function scanTokens(text) {
+	const packed = packedRuns(text);
+	const lower = text.toLowerCase();
+	const n = lower.length;
+	// Reused between calls (a token takes two characters at least with its
+	// separator, so n / 2 + 1 places are enough); the result is read before the
+	// next call.
+	const room = (n >> 1) + 1;
+	if (starts.length < room) {
+		starts = new Int32Array(room);
+		ends = new Int32Array(room);
+		hashes = new Array(room).fill(null);
+	}
+	let count = 0;
+	let p = 0;
+	let i = 0;
+	while (i < n) {
+		let c = lower.charCodeAt(i);
+		if (!((c >= 97 && c <= 122) || (c >= 48 && c <= 57))) { i++; continue; }
+		const s = i;
+		let key = c;
+		for (i++; i < n; i++) {
+			c = lower.charCodeAt(i);
+			if (!((c >= 97 && c <= 122) || (c >= 48 && c <= 57))) break;
+			key = (Math.imul(key, 31) + c) & 0x3fffffff;
+		}
+		while (p < packed.length && packed[p + 1] <= s) p += 2;
+		const inPacked = p < packed.length && packed[p] <= s;
+		starts[count] = s;
+		ends[count] = i;
+		hashes[count++] = i - s <= 40 && !inPacked ? hashToken(lower, s, i, key) : null;
+	}
+	return { starts, ends, hashes, count };
+}
 
 // The lower-case alphanumeric tokens of text, each { token, index, hash, sep }
-// (sep: the characters between it and the next token). A token over 40
-// characters, or inside a run of over 40 base64 characters (an embedded image,
-// packed data), is never a name: no hash.
+// (sep: the characters between it and the next token).
 function tokens(text) {
-	const packed = [...text.matchAll(/[A-Za-z0-9+/=]{41,}/g)].map((m) => [m.index, m.index + m[0].length]);
-	const out = [];
-	let p = 0;
+	const { starts, ends, hashes, count } = scanTokens(text);
 	const lower = text.toLowerCase();
-	for (const m of lower.matchAll(/[a-z0-9]+/g)) {
-		while (p < packed.length && packed[p][1] <= m.index) p++;
-		const inPacked = p < packed.length && packed[p][0] <= m.index;
-		if (out.length) out[out.length - 1].sep = text.slice(out[out.length - 1].index + out[out.length - 1].token.length, m.index);
-		out.push({ token: m[0], index: m.index, hash: m[0].length <= 40 && !inPacked ? hashOf(m[0]) : null, sep: '' });
-	}
+	const out = [];
+	for (let k = 0; k < count; k++) out.push({ token: lower.slice(starts[k], ends[k]), index: starts[k], hash: hashes[k], sep: k + 1 < count ? text.slice(ends[k], starts[k + 1]) : '' });
 	return out;
 }
 
@@ -70,36 +130,57 @@ const JOIN = /^(?:[ \-_./]|\s*\n\s*)$/;
 // Where text holds a phrase of a hashed group -> [{ rule, index }]: its
 // tokens, one after another, hash to the phrase's.
 function hashedHits(text, groups) {
-	const out = [];
-	if (!groups.length) return out;
-	const toks = tokens(text);
-	for (const g of groups) {
-		const byFirst = new Map();
+	if (!groups.length) return [];
+	// Every phrase of every group by its first token's hash: one look-up per
+	// token, however many groups there are.
+	const byFirst = new Map();
+	groups.forEach((g, gi) => {
 		for (const p of g.phrases) {
 			if (!byFirst.has(p[0])) byFirst.set(p[0], []);
-			byFirst.get(p[0]).push(p);
+			byFirst.get(p[0]).push({ gi, p });
 		}
-		toks.forEach((t, i) => {
-			for (const p of byFirst.get(t.hash) || []) {
-				if (p.every((h, k) => toks[i + k] && toks[i + k].hash === h && (k === 0 || JOIN.test(toks[i + k - 1].sep)))) out.push({ rule: g.id, index: t.index });
+	});
+	const { starts, ends, hashes, count } = scanTokens(text);
+	const perGroup = groups.map(() => []);
+	for (let i = 0; i < count; i++) {
+		const h = hashes[i];
+		if (h === null) continue;
+		const cands = byFirst.get(h);
+		if (!cands) continue;
+		for (const { gi, p } of cands) {
+			let ok = true;
+			for (let k = 0; k < p.length; k++) {
+				if (i + k >= count || hashes[i + k] !== p[k] || (k > 0 && !JOIN.test(text.slice(ends[i + k - 1], starts[i + k])))) { ok = false; break; }
 			}
-		});
+			if (ok) perGroup[gi].push({ rule: groups[gi].id, index: starts[i] });
+		}
 	}
-	return out;
+	return perGroup.flat();
+}
+
+// A rule's regular expression, compiled once (matchAll works on a copy, and
+// the flag-less ones are only tested, so sharing them is safe).
+const regexes = new Map();
+function compiled(source, flags) {
+	const key = `${flags}/${source}`;
+	let re = regexes.get(key);
+	if (!re) regexes.set(key, (re = new RegExp(source, flags)));
+	return re;
 }
 
 // Where text breaks the rules of `scopes` -> [{ rule, index }] in text order.
-// `file` (a repository-relative path with forward slashes) lets the rules'
+// `find` (default hashedHits) lets a caller that holds one text to several
+// checks share the token scan between them. `file` (a repository-relative path with forward slashes) lets the rules'
 // `allow` entries pass their phrase in the files they name; without a file
 // (a message, a branch name, a pull request) nothing is allowed.
-function hits(text, { hashed, rules, allow = [] }, scopes = MESSAGE_SCOPES, file = null) {
-	let out = hashedHits(text, hashed.filter((g) => scopes.includes(g.scope)));
+function hits(text, { hashed, rules, allow = [], hashedHits: find = hashedHits }, scopes = MESSAGE_SCOPES, file = null) {
+	let out = find(text, hashed.filter((g) => scopes.includes(g.scope)));
 	for (const r of rules) {
 		if (!scopes.includes(r.scope)) continue;
-		for (const m of text.matchAll(new RegExp(r.re, 'gi'))) out.push({ rule: r.id, index: m.index });
+		for (const m of text.matchAll(compiled(r.re, 'gi'))) out.push({ rule: r.id, index: m.index });
 	}
 	for (const a of allow) {
-		if (file == null || !a.files.some((f) => new RegExp(f).test(file))) continue;
+		if (file == null || !a.files.some((f) => compiled(f, '').test(file))) continue;
 		const spans = [...text.matchAll(new RegExp(a.phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g'))].map((m) => [m.index, m.index + m[0].length]);
 		out = out.filter((h) => !a.rules.includes(h.rule) || !spans.some(([s, e]) => h.index >= s && h.index < e));
 	}
