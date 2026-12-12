@@ -661,6 +661,29 @@ function Compat.GetLogQuests(only, out)
 	return out
 end
 
+function Compat.GetLogQuestGroups()
+	local zones, tags, QL, cur = {}, {}, C_QuestLog, nil
+	if not (QL and QL.GetNumQuestLogEntries and QL.GetInfo) then return zones, tags end
+	for i = 1, readable(QL.GetNumQuestLogEntries()) or 0 do
+		local info = readable(QL.GetInfo(i))
+		if info then
+			if readable(info.isHeader) then
+				local t = readable(info.title)
+				if type(t) == "string" and t ~= "" then cur = t end
+			elseif not readable(info.isHidden) then
+				local q = readable(info.questID)
+				if type(q) == "number" and q > 0 then
+					if cur then zones[q] = cur end
+					local tag = QL.GetQuestTagInfo and readable(QL.GetQuestTagInfo(q))
+					local name = tag and readable(tag.tagName)
+					if type(name) == "string" and name ~= "" then tags[q] = name end
+				end
+			end
+		end
+	end
+	return zones, tags
+end
+
 -- Whether a quest in the log runs its timer now: one with time allowed
 -- (C_QuestLog.GetTimeAllowed, the quest log's clock; the old GetQuestTimers
 -- where the client has it) that is neither ready to hand in nor failed.
