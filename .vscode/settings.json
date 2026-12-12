@@ -1,0 +1,10 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        "command": true,
+        "/^node --version$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "pacman": true
+    }
+}

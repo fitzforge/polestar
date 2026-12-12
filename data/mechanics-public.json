@@ -976,6 +976,18 @@
 			],
 			"note": "What the Wind Carries (6566, the Horde's Onyxia chain): its one objective, Thrall's Tale, is met by listening to Thrall. Source: the game's quest text ('Listen to Thrall'); Forever's quest data places the objective at Thrall in Grommash Hold."
 		},
+		"5862": {
+			"steps": [
+				{
+					"n": 1,
+					"action": "talk",
+					"target": { "type": "npc", "id": 11872 },
+					"fact": "Talk to Myranda the Hag and choose the gossip option to apply the Scarlet Disguise.",
+					"confidence": "high"
+				}
+			],
+			"note": "Scarlet Subterfuge (5862): apply the Scarlet Disguise through Myranda the Hag's gossip option before continuing. Source: the player's report of the in-game quest flow."
+		},
 		"6570": {
 			"steps": [
 				{
