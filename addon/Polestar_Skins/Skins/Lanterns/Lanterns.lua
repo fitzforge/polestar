@@ -284,37 +284,44 @@ local function roundFrame(token)
 	end
 end
 
+local function syncPill(frame, set, rim)
+	local h = frame:GetHeight() or 0
+	local w = h > 0 and math.max(4, h / 2) or 10
+	set[1]:SetWidth(w)
+	set[2]:SetWidth(w)
+	if rim then
+		local rimH = h > 0 and (h / 32) or 1
+		set[3]:SetHeight(rimH)
+		set[4]:SetHeight(rimH)
+	end
+end
+
 -- A pill on `frame` (a capsule as tall as the frame), fill or rim.
 local function pill(frame, kit, key, rim, layer, sub)
 	local own = kit.store(frame)
 	local set = own[key]
 	if not set then
 		set = {}
-		local h = frame:GetHeight() or 0
-		local w = h > 0 and math.max(4, math.floor(h / 2)) or 10
 		local l = frame:CreateTexture(nil, layer, nil, sub)
 		l:SetTexture(HOME .. (rim and "cap-rim" or "cap"))
 		l:SetPoint("TOPLEFT", frame, "TOPLEFT", 0, 0)
 		l:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", 0, 0)
-		l:SetWidth(w)
 		local r = frame:CreateTexture(nil, layer, nil, sub)
 		r:SetTexture(HOME .. (rim and "cap-rim" or "cap"))
 		r:SetTexCoord(1, 0, 0, 1)
 		r:SetPoint("TOPRIGHT", frame, "TOPRIGHT", 0, 0)
 		r:SetPoint("BOTTOMRIGHT", frame, "BOTTOMRIGHT", 0, 0)
-		r:SetWidth(w)
 		set[1], set[2] = l, r
-		local function mid(p1, p2, y)
+		local function mid(p1, p2)
 			local t = frame:CreateTexture(nil, layer, nil, sub)
 			t:SetTexture(WHITE)
 			t:SetPoint(p1, l, p1 == "TOPLEFT" and "TOPRIGHT" or "BOTTOMRIGHT", 0, 0)
 			t:SetPoint(p2, r, p2 == "TOPRIGHT" and "TOPLEFT" or "BOTTOMLEFT", 0, 0)
-			if y then t:SetHeight(1) end
 			set[#set + 1] = t
 		end
 		if rim then
-			mid("TOPLEFT", "TOPRIGHT", 1)
-			mid("BOTTOMLEFT", "BOTTOMRIGHT", 1)
+			mid("TOPLEFT", "TOPRIGHT")
+			mid("BOTTOMLEFT", "BOTTOMRIGHT")
 		else
 			local t = frame:CreateTexture(nil, layer, nil, sub)
 			t:SetTexture(WHITE)
@@ -322,8 +329,14 @@ local function pill(frame, kit, key, rim, layer, sub)
 			t:SetPoint("BOTTOMRIGHT", r, "BOTTOMLEFT", 0, 0)
 			set[3] = t
 		end
+		if frame.HookScript then
+			frame:HookScript("OnSizeChanged", function()
+				syncPill(frame, set, rim)
+			end)
+		end
 		own[key] = set
 	end
+	syncPill(frame, set, rim)
 	return set
 end
 
