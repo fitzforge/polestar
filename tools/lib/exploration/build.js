@@ -82,12 +82,15 @@ function laterTip(goals) {
 
 function exploreLine(ctx, v, o) {
 	const note = o.notes.length ? ` -- ${o.notes.join('; ')}` : '';
-	return `  explore ${o.x},${o.y} ${quote(P.areaLabel(o))}${ctx.live.has(v.map) ? ' live' : ''}${note}`;
+	const { x, y } = o.discoveryPoint || o;
+	return `  explore ${x},${y} ${quote(P.areaLabel(o))}${ctx.live.has(v.map) ? ' live' : ''}${note}`;
 }
 
 function renderGuide(ctx, guide, blocks) {
 	const cont = continentId(ctx, guide.continent);
-	const count = new Set(blocks.flatMap((b) => b.visits.flatMap((v) => v.steps.flat().map((o) => o.overlay)))).size;
+	const visits = blocks.flatMap((b) => b.visits);
+	const count = new Set(visits.flatMap((v) => v.steps.flat().map((o) => o.overlay))).size;
+	const hasRecordedPoints = visits.some((v) => [...v.steps.flat(), ...v.later].some((o) => o.discoveryPoint));
 	const L = [];
 	L.push(header('guide', 'exploration build', "the client's map tables, data/forever and tools/lib/exploration/spec.js"));
 	L.push(`guide ${ID_PREFIX}${guide.id}`);
@@ -100,7 +103,9 @@ function renderGuide(ctx, guide, blocks) {
 	L.push('');
 	const intro = [
 		`Every discoverable area of ${guide.zonesSummary} (${count} map overlays), for both factions.`,
-		"Each `explore` point is the centre of the area's map overlay hit rect in the Forever client's tables",
+		hasRecordedPoints
+			? "An `explore` point uses a recorded discovery location where one is specified in data/exploration-points.json, otherwise the centre of the area's map overlay hit rect in the Forever client's tables"
+			: "Each `explore` point is the centre of the area's map overlay hit rect in the Forever client's tables",
 		`(WorldMapOverlay, UiMapXMapArt, UiMap, AreaTable via wago.tools, build ${ctx.build}), in the map's live frame`,
 		'(written `live` where Forever moved the map or added it, else the Era frame it equals); area levels are',
 		'AreaTable.ExplorationLevel; flight masters come from data/forever/travel.json. Zone order and travel lines are',
