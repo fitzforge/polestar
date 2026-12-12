@@ -8,7 +8,25 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const os = require('node:os');
 const path = require('node:path');
-const { flagGoal, flagGrind, compare, threatTo, readCensus, solo, sweep, GATE_MARGIN, CENSUS_MIN, KINDS } = require('../tools/lib/danger');
+const {
+	flagGoal,
+	flagGrind,
+	compare,
+	threatTo,
+	readCensus,
+	censusFromSummary,
+	mobTopOf,
+	overVerified,
+	baselineEvidenceOk,
+	solo,
+	sweep,
+	GATE_MARGIN,
+	CENSUS_MIN,
+	OVER_MIN_PEOPLE,
+	OVER_MAX_DEATH_RATE,
+	KINDS,
+} = require('../tools/lib/danger');
+const { evidence, indexRecordings } = require('../tools/danger-gate');
 
 const ROOT = path.join(__dirname, '..');
 const DATA = path.join(ROOT, 'data', 'forever');
@@ -182,14 +200,162 @@ test('the committed baseline: every row is a known kind with its guide, goal, re
 		assert.equal(r.key, `${r.guide}|${r.goal}|${r.kind}`, `${r.key}: key is guide|goal|kind`);
 		assert.ok(r.reason && r.reason.length > 10, `${r.key}: a reason`);
 		assert.ok(r.evidence && r.evidence.length > 5, `${r.key}: evidence`);
+		assert.ok(baselineEvidenceOk(r), `${r.key}: over/target evidence must be backed by recordings or census-cleared (got "${r.evidence}")`);
 	}
 });
 
-test('a `when group` step is no solo player\'s, its `!group` way is (#2816)', () => {
+test('a `when group` or `when dungeon` step is no solo player\'s, its `!group`/`!dungeon` way is (#2816)', () => {
 	assert.equal(solo({ goals: [] }), true);
 	assert.equal(solo({ when: [{ k: 'group', q: 87491 }], goals: [] }), false);
 	assert.equal(solo({ when: [{ k: 'group', q: 87491, neg: true }], goals: [] }), true);
+	assert.equal(solo({ when: [{ k: 'dungeon', name: 'The Deadmines' }], goals: [] }), false);
+	assert.equal(solo({ when: [{ k: 'dungeon', name: 'The Deadmines', neg: true }], goals: [] }), true);
 	assert.equal(solo({ when: [{ k: 'level', op: '>=', n: 30 }], goals: [] }), true);
+});
+
+test('target flags required non-elite quest mobs at min >= floor(level) + 2 without top-roll noise', () => {
+	const testNpcs = {
+		101: { name: 'Firegut Brute', level: 52, levelMax: 53, rank: 0 },
+		102: { name: 'Firegut Ogre Mage', level: 51, levelMax: 52, rank: 0 },
+		103: { name: 'Firegut Ogre', level: 50, levelMax: 52, rank: 0 },
+		104: { name: 'Frenzied Black Drake', level: 54, rank: 1 },
+		105: { name: 'Volchan', level: 60, rank: 2 },
+		106: { name: 'War Reaver', level: 53, levelMax: 55, rank: 0 },
+	};
+	const bruteKill = { t: 'kill', quest: 3823, oi: 3, npc: 101 };
+	// Level 50.2 and 50.9 both have floor(level) = 50 -> min 52 >= 52 triggers target with margin 1 (>= GATE_MARGIN).
+	for (const lv of [50.0, 50.2, 50.9]) {
+		const flags = flagGoal({ goal: bruteKill, level: lv, near: [], npcs: testNpcs });
+		assert.equal(flags.length, 1, `level ${lv}`);
+		assert.equal(flags[0].kind, 'target');
+		assert.equal(flags[0].margin, 1);
+		assert.equal(compare([{ key: 'g|kill 3823.3|target', kind: 'target', margin: flags[0].margin }], []).fail.length, 1);
+	}
+	// Once the player hits 51.0, min 52 is only +1: no target flag.
+	assert.deepEqual(flagGoal({ goal: bruteKill, level: 51.0, near: [], npcs: testNpcs }), []);
+	// Normal on-level mobs whose top roll is +2 (51-52 or 50-52 at level 50.2) do NOT false-alarm.
+	assert.deepEqual(flagGoal({ goal: { t: 'kill', quest: 3823, oi: 2, npc: 102 }, level: 50.2, near: [], npcs: testNpcs }), []);
+	assert.deepEqual(flagGoal({ goal: { t: 'kill', quest: 3823, oi: 1, npc: 103 }, level: 50.0, near: [], npcs: testNpcs }), []);
+	// Multi-dropper collect: clean when one dropper has min <= floor(level) + 1; flagged when all droppers have min >= floor(level) + 2.
+	assert.deepEqual(
+		flagGoal({ goal: { t: 'collect', quest: 9001, oi: 1, fromNpcs: [{ npc: 102 }, { npc: 101 }] }, level: 50.2, near: [], npcs: testNpcs }),
+		[],
+	);
+	const allHigh = flagGoal({ goal: { t: 'collect', quest: 9002, oi: 1, fromNpcs: [{ npc: 101 }, { npc: 106 }] }, level: 50.2, near: [], npcs: testNpcs });
+	assert.deepEqual(kinds(allHigh), ['target']);
+	assert.equal(allHigh[0].margin, 1);
+	// Single strong elites and rares stay separate (no target flag); optional and group goals stay out.
+	assert.deepEqual(flagGoal({ goal: { t: 'kill', quest: 4022, oi: 1, npc: 104 }, level: 50.2, near: [], npcs: testNpcs }), []);
+	assert.deepEqual(flagGoal({ goal: { t: 'kill', quest: 4022, oi: 2, npc: 105 }, level: 50.2, near: [], npcs: testNpcs }), []);
+	assert.deepEqual(flagGoal({ goal: { ...bruteKill, optional: true }, level: 50.2, near: [], npcs: testNpcs }), []);
+	assert.deepEqual(flagGoal({ goal: bruteKill, level: 50.2, near: [], npcs: testNpcs, group: true }), []);
+});
+
+test('overVerified and compare re-check signed-off over and target baseline rows against live recordings', () => {
+	assert.equal(OVER_MIN_PEOPLE, 10);
+	assert.equal(OVER_MAX_DEATH_RATE, 0.05);
+	const overFlag = { key: 'g|kill 1.1|over', kind: 'over', margin: 2, mobs: ['Firegut Brute 52-53 x2'] };
+	const targetFlag = { key: 'g|kill 2.1|target', kind: 'target', margin: 1, mobs: ['Firegut Brute 52-53'] };
+	const packFlag = { key: 'g|kill 3.1|pack', kind: 'pack', margin: 1.5, mobs: ['8 spawns 52+'] };
+	const eliteFlag = { key: 'g|kill 4.1|elite', kind: 'elite', margin: 3, mobs: ['Frenzied Black Drake 54-54'] };
+	assert.equal(mobTopOf(overFlag), 53);
+	assert.equal(mobTopOf(packFlag), 52);
+
+	// Passes when >=10 players and bottom 25% is within 1 level of mobTop (53 - 51.5 = 1.5 < 2).
+	assert.equal(overVerified(overFlag, { donePeople: 12, doneP25: 51.5, deathPeople: 3, deathsByMob: 2 }), true);
+	// Passes when >=10 players and <=5% death rate with <2 deaths directly by that mob.
+	assert.equal(overVerified(overFlag, { donePeople: 25, doneP25: 50.1, deathPeople: 1, deathsByMob: 1 }), true);
+	// Rejects when fewer than 10 recorded players.
+	assert.equal(overVerified(overFlag, { donePeople: 9, doneP25: 52.5, deathPeople: 0, deathsByMob: 0 }), false);
+	// Rejects when bottom 25% is 2+ under AND either >=2 mob deaths or >5% death rate.
+	assert.equal(overVerified(overFlag, { donePeople: 50, doneP25: 51.0, deathPeople: 2, deathsByMob: 2 }), false);
+	assert.equal(overVerified(overFlag, { donePeople: 20, doneP25: 50.5, deathPeople: 2, deathsByMob: 0 }), false);
+
+	const baseline = [
+		{ key: overFlag.key, kind: 'over', reason: 'checked', evidence: 'done by 50' },
+		{ key: targetFlag.key, kind: 'target', reason: 'checked', evidence: 'done by 50' },
+		{ key: packFlag.key, kind: 'pack', reason: 'checked', evidence: 'done by 50' },
+		{ key: eliteFlag.key, kind: 'elite', reason: 'checked', evidence: 'done by 50' },
+	];
+	const recByKey = new Map([
+		[overFlag.key, { donePeople: 25, doneP25: 50.1, deathPeople: 1, deathsByMob: 1 }], // passes
+		[targetFlag.key, { donePeople: 20, doneP25: 50.5, deathPeople: 2, deathsByMob: 0 }], // fails (>5% death rate, P25 2.5 under)
+		[packFlag.key, { donePeople: 5, doneP25: 50.0, deathPeople: 0, deathsByMob: 0 }], // fails if pack is rechecked
+	]);
+	const res = compare([overFlag, targetFlag, packFlag, eliteFlag], baseline, recByKey);
+	assert.deepEqual(res.unverified.map((f) => f.key), [targetFlag.key]);
+	assert.deepEqual(res.fail.map((f) => f.key), [targetFlag.key]);
+	assert.equal(res.fail[0].unverifiedBaseline, true);
+
+	// Extending recheckKinds to include pack rejects the under-sampled pack row too, never elite.
+	const resAll = compare([overFlag, targetFlag, packFlag, eliteFlag], baseline, recByKey, {
+		recheckKinds: new Set(['over', 'target', 'pack', 'mixed']),
+	});
+	assert.deepEqual(resAll.unverified.map((f) => f.key).sort(), [targetFlag.key, packFlag.key].sort());
+});
+
+test('baselineEvidenceOk rejects no-data and PENDING evidence on over/target rows unless census-cleared', () => {
+	assert.equal(baselineEvidenceOk({ kind: 'over', reason: 'tip added', evidence: 'PENDING review' }), false);
+	assert.equal(baselineEvidenceOk({ kind: 'over', reason: 'tip added', evidence: 'recordings: no objective ticks' }), false);
+	assert.equal(baselineEvidenceOk({ kind: 'target', reason: 'tip added', evidence: 'recordings: done by 0 (median null)' }), false);
+	assert.equal(baselineEvidenceOk({ kind: 'over', reason: 'event creature players never fight', evidence: 'done by 0' }), true);
+	assert.equal(baselineEvidenceOk({ kind: 'over', reason: 'tip added', evidence: 'recordings: done by 42 (p25 51.8), deaths 0' }), true);
+	assert.equal(baselineEvidenceOk({ kind: 'elite', reason: 'tip added', evidence: 'PENDING review' }), true);
+
+	const flag = { key: 'g|kill 1.1|over', kind: 'over', margin: 2, mobs: ['Foo 55-55 x2'] };
+	const badBase = [{ key: flag.key, kind: 'over', reason: 'tip added', evidence: 'PENDING' }];
+	assert.equal(compare([flag], badBase, null, { strictBaseline: false }).fail.length, 0);
+	const strict = compare([flag], badBase, null, { strictBaseline: true });
+	assert.deepEqual(strict.unverified.map((f) => f.key), [flag.key]);
+	assert.equal(strict.unverified[0].badBaselineEvidence, true);
+});
+
+test('evidence computes doneP25, deathsByMob and faction-scoped recordings metrics, and censusFromSummary settles threats', () => {
+	const fakeGeo = { toWorld: (map, x, y) => ({ c: map, wx: x * 10, wy: y * 10 }) };
+	const rec = {
+		deaths: [
+			{ person: 'p1', side: 'A', map: 1, x: 50, y: 50, killerName: 'Firegut Brute' },
+			{ person: 'p2', side: 'A', map: 1, x: 51, y: 50, killerName: 'Firegut Brute' },
+			{ person: 'p3', side: 'A', map: 1, x: 50, y: 51, killerName: 'Other Mob' },
+			{ person: 'h1', side: 'H', map: 1, x: 50, y: 50, killerName: 'Firegut Brute' }, // wrong faction
+			{ person: 'far', side: 'A', map: 1, x: 90, y: 90, killerName: 'Firegut Brute' }, // >60 yd away
+		],
+		ticks: {
+			'A:3823.3': [
+				['p1', 50.1], ['p2', 50.4], ['p3', 50.8], ['p4', 51.0], ['p5', 51.2],
+				['p6', 51.5], ['p7', 51.8], ['p8', 52.0], ['p9', 52.3], ['p10', 52.6],
+			],
+		},
+		abandons: { 'A:3823': 4 },
+	};
+	const idx = indexRecordings(rec, fakeGeo);
+	const flag = {
+		guide: 'forever/alliance/50-60/01-burning-steppes.guide',
+		quest: 3823,
+		oi: 3,
+		mobs: ['Firegut Brute 52-53'],
+		at: { map: 1, x: 50, y: 50, f: 'l' },
+	};
+	const ev = evidence(idx, flag, fakeGeo);
+	assert.equal(ev.donePeople, 10);
+	assert.equal(ev.doneP25, 50.8);
+	assert.equal(ev.doneMedian, 51.5);
+	assert.equal(ev.deathPeople, 3);
+	assert.equal(ev.deathsByMob, 2);
+	assert.equal(ev.abandons, 4);
+
+	const census = censusFromSummary({
+		sessions: 100,
+		npc: {
+			11: [0, 20, 0, 0, 0, 0], // friendly to A
+			15: [5, 0, 0, 0, 0, 0], // hostile to A despite faction 'A'
+		},
+		near: { 12: CENSUS_MIN }, // never met
+	});
+	assert.equal(threatTo(mobs[11], 'A', census), false);
+	assert.equal(threatTo(mobs[11], 'H', census), true);
+	assert.equal(threatTo(mobs[15], 'A', census), true);
+	assert.equal(threatTo(mobs[12], 'A', census), false);
 });
 
 test('the sweep leaves out Hillsbrad\'s group-only Captive Fire Elemental and still sweeps the guide (#2816; reference data)', { skip: !hasData && 'no data/forever' }, () => {

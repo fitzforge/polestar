@@ -10,19 +10,24 @@
 //     branches, each { rows: [{ id, start, tq: [[quest, level], ...] }] }); levels are the mean over the branches. The
 //     experimental guides' levels come from a run of the model that takes each experimental route choice (its branches
 //     name their `faction`; a guide for both sides then has each side's levels as `<id>@<faction>`).
-//   sweep({ dataDir, guidesDir, levels, guides?, archive? }) -> { flags: [{ key, guide, step, title, goal, quest, oi,
-//     kind, level, levelEnd (grind), margin, mobs: [...] }], census: null | { sessions, cleared: [...], added: [...] } }
-//   compare(flags, baseline) -> { fail: [flag], borderline: [flag], stale: [row] }
+//   sweep({ dataDir, guidesDir, levels, guides?, archive?, census? }) -> { flags: [{ key, guide, step, title, goal,
+//     quest, oi, kind, level, levelEnd (grind), margin, mobs: [...] }], census: null | { sessions, cleared: [...], added: [...] } }
+//   compare(flags, baseline, recordingsByKey?, opts?) -> { fail: [flag], borderline: [flag], stale: [row], unverified: [flag] }
+//   mobTopOf(flag) -> highest mob level named in flag.mobs, or null
+//   overVerified(flag, rec) -> whether live recordings clear a signed-off baseline row
+//   baselineEvidenceOk(row, recheckKinds?) -> whether a baseline row's static evidence is allowed (no PENDING / zero-data)
 //   flagGoal({ goal, level, near, npcs, group, side }) -> [{ kind, margin, mobs }]   the rules, for one goal (side: A or H)
 //   flagGrind({ goal, start, end, near, npcs }) -> [{ kind, margin, mobs }]   the grind rule, for one `level` goal
 //   threatTo(npc, side, census?) -> whether the npc attacks the side's players (below, "Who is a threat")
 //   readCensus(dir, { world, targets }) -> census   players' recordings: who met each npc and as what, who died to it,
 //     and how many people's census ran within R yd of each target's spawns (targets: Map(npc -> [{ c, x, y }]))
+//   censusFromSummary(summary) -> census   build the same census shape from a pre-aggregated NPC counts summary
 //
 // The level at a goal is the route's (the level model's level after the last turn-in before the step, raised by the
 // guide's own `level` goals), not the guide's title range. The rules (each flag's margin is how far past its
 // threshold it is):
-//   target  the goal's own mobs (a kill's npc, else the easiest dropper it targets; rares apart) more than 3 levels over
+//   target  required non-elite solo quest targets whose minimum mob level is 2+ above the player's integer level
+//           (`min >= floor(level) + 2`, rares and elites apart; optional and group goals apart)
 //   over    other mobs more than 3 levels over within R yd (two spawns or more)
 //   elite   an elite within R yd at most 2 levels under the player or higher, on a goal not marked group
 //   rare    a rare within RARE_R yd more than 2 levels over
@@ -67,6 +72,11 @@ const GATE_MARGIN = 0.5;
 // two passers in three log a hostile mob that stands there (the census around the gate's flags, 2026-11), so fifteen
 // all missing one is chance (1 in 10^7) or a mob seldom there.
 const CENSUS_MIN = 15;
+const OVER_MIN_PEOPLE = 10;
+const OVER_MAX_DEATH_RATE = 0.05;
+const RECHECK_KINDS = new Set(['over', 'target']);
+const NO_DATA_EVIDENCE = /\b(no objective ticks|done by 0)\b|^PENDING\b/i;
+const CENSUS_CLEARED = /\b(met friendly|never met|event creature|never fight)\b/i;
 const KINDS = ['target', 'over', 'elite', 'rare', 'pack', 'mixed', 'grind'];
 const WORK = new Set(['kill', 'collect', 'use', 'interact', 'complete']);
 
@@ -160,6 +170,35 @@ function readCensus(dir, { world, targets }) {
 	return { sessions, met, died, near: new Map([...near].map(([id, people]) => [id, people.size])) };
 }
 
+// Build a census object compatible with threatTo()/sweep() from a pre-aggregated summary:
+// { sessions, npc: { "<id>": [A_hostile, A_friendly, H_hostile, H_friendly, A_died, H_died] }, near?: { "<id>": n } }.
+function censusFromSummary(summary) {
+	if (!summary) return null;
+	const makeSet = (n, tag) => {
+		const s = new Set();
+		for (let i = 0; i < (n || 0); i++) s.add(`${tag}:${i}`);
+		return s;
+	};
+	const met = new Map();
+	const died = new Map();
+	for (const [k, counts] of Object.entries(summary.npc || {})) {
+		const id = Number(k);
+		const [ah, af, hh, hf, ad, hd] = counts;
+		if (ah || af || hh || hf) {
+			met.set(id, {
+				A: { hostile: makeSet(ah, 'ah'), friendly: makeSet(af, 'af') },
+				H: { hostile: makeSet(hh, 'hh'), friendly: makeSet(hf, 'hf') },
+			});
+		}
+		if (ad || hd) {
+			died.set(id, { A: makeSet(ad, 'ad'), H: makeSet(hd, 'hd') });
+		}
+	}
+	const near = new Map();
+	for (const [k, n] of Object.entries(summary.near || {})) near.set(Number(k), Number(n));
+	return { sessions: summary.sessions || 0, met, died, near };
+}
+
 // A branch that names its `faction` (the experimental route choices' model) also counts under `<id>@<faction>`, so a
 // guide for both sides gets each side's own level there.
 function levelsOf(files) {
@@ -187,10 +226,11 @@ function levelsOf(files) {
 	return out;
 }
 
-// Whether a solo player follows the step: a `when group <quest>` step is only for players who chose to do that group
-// quest (its `!group` way is the solo one), so the sweep leaves it out (#2816).
+// Whether a solo player follows the step: `when group <quest>` and `when dungeon` steps are only for players who
+// chose that group quest or dungeon run (their `!group`/`!dungeon` ways are the solo ones), so the sweep leaves
+// them out (#2816).
 function solo(step) {
-	return !(step.when || []).some((p) => p.k === 'group' && !p.neg);
+	return !(step.when || []).some((p) => (p.k === 'group' || p.k === 'dungeon') && !p.neg);
 }
 
 // near: [{ id, count (spawns within R), dmin (yd) }] for the hostile npcs within RARE_R of the goal's points.
@@ -201,9 +241,13 @@ function flagGoal({ goal, level, near, npcs, group, side = null }) {
 	const targets = new Set(ids);
 	// The goal's own mobs, when they're the side's enemies: a kill objective on a friendly leader is a talk.
 	const own = ids.map((id) => npcs[id]).filter((n) => counts(n) && !isRare(n) && (!side || hostileTo(n, side)));
-	if (own.length) {
-		const easiest = Math.min(...own.map(top));
-		if (easiest > level + 3) flags.push({ kind: 'target', margin: easiest - (level + 3), mobs: own.map((n) => `${n.name} ${n.level}-${top(n)}`) });
+	// Required non-elite quest targets: flag when every target mob's minimum level is 2+ above the player's integer
+	// level (`min >= floor(level) + 2`). Elites and rares are flagged separately; optional and group goals stay out.
+	const ownTargets = own.filter((n) => !isElite(n));
+	if (ownTargets.length && !goal.optional && !group) {
+		const easiest = Math.min(...ownTargets.map((n) => n.level));
+		const cap = Math.floor(level) + 1;
+		if (easiest > cap) flags.push({ kind: 'target', margin: easiest - cap, mobs: ownTargets.map((n) => `${n.name} ${n.level}-${top(n)}`) });
 	}
 	const inR = near.filter((m) => m.dmin <= R && top(npcs[m.id]) >= level - 6);
 	const over = inR.filter((m) => !targets.has(m.id) && top(npcs[m.id]) > level + 3 && m.count >= 2);
@@ -248,7 +292,7 @@ function flagGrind({ goal, start, end, near, npcs }) {
 	return [{ kind: 'grind', margin, mobs }];
 }
 
-function sweep({ dataDir, guidesDir, levels, guides = null, archive = null }) {
+function sweep({ dataDir, guidesDir, levels, guides = null, archive = null, census: prebuiltCensus = null }) {
 	const data = loadData(dataDir);
 	const npcs = JSON.parse(fs.readFileSync(path.join(dataDir, 'npcs.json'), 'utf8'));
 	const geo = new Geo(JSON.parse(fs.readFileSync(path.join(dataDir, 'map-frames.json'), 'utf8')), JSON.parse(fs.readFileSync(path.join(dataDir, 'zones.json'), 'utf8')));
@@ -355,9 +399,9 @@ function sweep({ dataDir, guidesDir, levels, guides = null, archive = null }) {
 			});
 		}
 	}
-	const census = archive
+	const census = prebuiltCensus || (archive
 		? readCensus(archive, { world: (map, x, y) => world(map, x, y, 'l'), targets: new Map([...new Set(work.flatMap((w) => w.near.map((m) => m.id)))].map((id) => [id, spawnsOf.get(id)])) })
-		: null;
+		: null);
 	// Templates around the goals the census settles otherwise than the data: cleared (no threat) or added (a threat).
 	const settled = new Map();
 	const flags = [];
@@ -392,15 +436,85 @@ function sweep({ dataDir, guidesDir, levels, guides = null, archive = null }) {
 	};
 }
 
-function compare(flags, baseline) {
-	const known = new Set(baseline.map((r) => r.key));
+function mobTopOf(flag) {
+	let hi = null;
+	for (const s of flag.mobs || []) {
+		const m = /\b(\d+)-(\d+)\b/.exec(s) || /\bspawns\s+(\d+)\+/.exec(s);
+		if (m) hi = Math.max(hi ?? 0, Number(m[2] || m[1]));
+	}
+	return hi;
+}
+
+// Live-recording verification for a signed-off baseline row: requires at least OVER_MIN_PEOPLE unique players at the
+// goal AND either bottom-quartile players within 1 level of the mob (`mobTop - doneP25 < 2`) OR low harm
+// (`deathsByMob < 2` and 60-yd death rate `<= OVER_MAX_DEATH_RATE`).
+function overVerified(flag, rec) {
+	if (!rec || rec.donePeople < OVER_MIN_PEOPLE) return false;
+	const mobHi = mobTopOf(flag);
+	const atLevel = mobHi != null && rec.doneP25 != null && mobHi - rec.doneP25 < 2;
+	const deathRate = rec.deathPeople / Math.max(rec.donePeople, 1);
+	const noHarm = (rec.deathsByMob || 0) < 2 && deathRate <= OVER_MAX_DEATH_RATE;
+	return atLevel || noHarm;
+}
+
+// Static baseline evidence guard: a row of a rechecked kind (`over`, `target`) cannot rest on placeholder
+// (`PENDING`) or zero-data (`no objective ticks`, `done by 0`) evidence unless explicitly census-cleared.
+function baselineEvidenceOk(row, recheckKinds = RECHECK_KINDS) {
+	if (!row || !recheckKinds.has(row.kind)) return true;
+	const noData = NO_DATA_EVIDENCE.test(row.evidence || '');
+	const cleared = CENSUS_CLEARED.test(`${row.reason || ''} ${row.evidence || ''}`);
+	return !noData || cleared;
+}
+
+function compare(flags, baseline, recordingsByKey = null, opts = {}) {
+	const recheckKinds = opts.recheckKinds || RECHECK_KINDS;
+	const strictBaseline = !!opts.strictBaseline;
+	const byKey = new Map(baseline.map((r) => [r.key, r]));
 	const now = new Set(flags.map((f) => f.key));
-	const fresh = flags.filter((f) => !known.has(f.key));
+	const fresh = flags.filter((f) => !byKey.has(f.key));
+	const unverified = [];
+	for (const f of flags) {
+		const row = byKey.get(f.key);
+		if (!row || !recheckKinds.has(f.kind) || f.margin < GATE_MARGIN) continue;
+		const badStatic = strictBaseline && !baselineEvidenceOk(row, recheckKinds);
+		const rec = recordingsByKey ? recordingsByKey.get(f.key) || null : null;
+		const badLive = !!recordingsByKey && !overVerified(f, rec);
+		if (badStatic || badLive) {
+			unverified.push({
+				...f,
+				unverifiedBaseline: true,
+				...(badStatic ? { badBaselineEvidence: true } : {}),
+				...(recordingsByKey ? { recordings: rec } : {}),
+			});
+		}
+	}
 	return {
-		fail: fresh.filter((f) => f.margin >= GATE_MARGIN),
+		fail: [...fresh.filter((f) => f.margin >= GATE_MARGIN), ...unverified],
 		borderline: fresh.filter((f) => f.margin < GATE_MARGIN),
 		stale: baseline.filter((r) => !now.has(r.key)),
+		unverified,
 	};
 }
 
-module.exports = { levelsOf, sweep, solo, compare, flagGoal, flagGrind, threatTo, readCensus, KINDS, GATE_MARGIN, CENSUS_MIN, R, RARE_R };
+module.exports = {
+	levelsOf,
+	sweep,
+	solo,
+	compare,
+	flagGoal,
+	flagGrind,
+	threatTo,
+	readCensus,
+	censusFromSummary,
+	mobTopOf,
+	overVerified,
+	baselineEvidenceOk,
+	KINDS,
+	RECHECK_KINDS,
+	GATE_MARGIN,
+	CENSUS_MIN,
+	OVER_MIN_PEOPLE,
+	OVER_MAX_DEATH_RATE,
+	R,
+	RARE_R,
+};
