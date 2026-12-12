@@ -53,6 +53,7 @@ ns.RegisterClassTrainers({
 	{ npc = 1231, npcName = "Grif Wildheart", map = 1426, x = 45.81, y = 53.04, z = 407.8, f = "e", faction = "A", classes = { "HUNTER" } },
 	{ npc = 1232, npcName = "Azar Stronghammer", map = 1426, x = 47.6, y = 52.07, z = 403.6, f = "e", faction = "A", classes = { "PALADIN" } },
 	{ npc = 1234, npcName = "Hogral Bakkan", map = 1426, x = 47.56, y = 52.61, z = 399.2, f = "e", faction = "A", classes = { "ROGUE" } },
+	{ npc = 1404, npcName = "Kragg", map = 1434, x = 31.23, y = 28.68, f = "e", faction = "H", classes = { "HUNTER" } },
 	{ npc = 1411, npcName = "Ian Strom", map = 1434, x = 26.82, y = 77.15, z = 21.9, f = "e", faction = "AH", classes = { "ROGUE" } },
 	{ npc = 1901, npcName = "Kelstrum Stonebreaker", map = 1455, x = 66.97, y = 90.15, z = 507.8, f = "e", faction = "A", classes = { "WARRIOR" } },
 	{ npc = 2119, npcName = "Dannal Stern", map = 1420, x = 32.69, y = 65.56, z = 94.9, f = "e", faction = "H", classes = { "WARRIOR" } },

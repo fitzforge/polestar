@@ -670,3 +670,29 @@ fn on_a_flight_the_banner_s_trainer_is_priced_once_and_picked_for_the_landing_zo
 	assert_eq!(out["kept"], true, "{out}");
 	assert!(out["landPlans"].as_u64().unwrap() > 0, "the landing zone is not priced: {out}");
 }
+
+// #6115: A Horde Hunter in Grom'gol Base Camp (Stranglethorn Vale) using Nearby Services -> Class trainer
+// was routed to Ormak Grimshot in Orgrimmar because Kragg (1404) was missing from RegisterClassTrainers.
+#[test]
+fn horde_hunter_in_stranglethorn_vale_routes_to_kragg_not_orgrimmar_6115() {
+	let out = run(
+		None,
+		r#"local w = stub.world
+		w.addMap(1434, { name = "Stranglethorn Vale", c = 0, left = 2220.833, right = -4160.417, top = -11168.75, bottom = -15422.916 })
+		w.race, w.raceName, w.faction, w.class = "Orc", "Orc", "Horde", "HUNTER"
+		w.level = 42
+		w.moveTo(1434, 31.27, 28.85)"#,
+		r#"local t = Polestar.Engine.NearestClassTrainer()
+		local place = Polestar.Nav and Polestar.Nav.nearby and Polestar.Nav.nearby.Find("class")
+		emit({
+			trainer = t and t.npc or false,
+			trainerName = t and t.npcName or false,
+			nearby = place and place.id or false,
+			nearbyName = place and place.name or false,
+		})"#,
+	);
+	assert_eq!(out["trainer"], 1404, "{out}");
+	assert_eq!(out["trainerName"], "Kragg", "{out}");
+	assert_eq!(out["nearby"], 1404, "{out}");
+	assert_eq!(out["nearbyName"], "Kragg", "{out}");
+}
