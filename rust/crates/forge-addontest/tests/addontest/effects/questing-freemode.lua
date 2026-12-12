@@ -26,6 +26,17 @@ local function on()
 	if not free().IsOn() then free().Start() end
 	stub.advance(1)
 end
+-- Forever Leveling BiS's API as its version 6 gives it (Lookup/Wish.lua): item 8999, which the fixture's Codex does
+-- not hold, on the wish list, its GetSources giving Merrow's Errand (7101, at Merrow Fields) as the quest for it.
+local function wishAPI()
+	stub.addonsLoaded.ForeverLevelingBiS = true
+	ForeverLevelingBiS_API = { version = 6,
+		GetWishLists = function() return { { name = "Wish list", open = true, account = false, items = { { id = 8999 } } } } end,
+		GetWishList = function() return { { id = 8999 } } end,
+		OnWishListChanged = function() end,
+		GetSources = function(id) if id == 8999 then return { { type = "quest", id = 7101 } } end end }
+end
+local function noWishAPI() ForeverLevelingBiS_API, stub.addonsLoaded.ForeverLevelingBiS = nil, nil end
 return {
 	setup = function()
 		w = stub.world
@@ -103,6 +114,25 @@ return {
 			free().Plan(true)
 			stub.advance(1)
 			return steps()
+		end },
+		-- The wished item's quest, Merrow's Errand, not in the log: a "Pick up" stop at its giver, or none.
+		["free.wishlist"] = { prepare = function()
+			wishAPI()
+			on()
+		end, cleanup = function()
+			noWishAPI()
+			free().Plan(true)
+			stub.advance(1)
+		end, probe = function()
+			free().Plan(true)
+			stub.advance(1)
+			return steps()
+		end },
+		-- At a turn-in offering a choice: the wished one the pick (the reward panel's mark, auto-pick), or the one
+		-- that sells for the most.
+		["free.wishlistReward"] = { with = { ["free.wishlist"] = true }, prepare = wishAPI, cleanup = noWishAPI, probe = function()
+			local order, why = Polestar.QoL.Rewards.Rank({ { index = 1, itemID = 9001, value = 500 }, { index = 2, itemID = 8999, value = 10 } })
+			return table.concat(order, ",") .. " " .. tostring(why)
 		end },
 		-- The section's Open button opens the main window on Free mode's Main page, where Free mode is turned on and
 		-- off; opening it turns nothing on.

@@ -817,10 +817,20 @@ P.parts = parts
 -- The sidebar: the three pages
 ---------------------------------------------------------------------------
 
+-- How many of the route's quests are the player's own: a wish list pick-up
+-- (Free.lua's pickupRow) is not in the log yet.
+local function ownCount()
+	local n = 0
+	for _, r in ipairs(Free.Route() or {}) do
+		if not r.pickup then n = n + 1 end
+	end
+	return n
+end
+
 function P.Nav()
 	return {
 		{ key = "main", label = L["Main page"], icon = "house" },
-		{ key = "quests", label = L["Your quests"], icon = "icon-freemode", count = #(Free.Route() or {}) },
+		{ key = "quests", label = L["Your quests"], icon = "icon-freemode", count = ownCount() },
 		{ key = "about", label = L["About Free mode"], icon = "info" },
 	}, page
 end
