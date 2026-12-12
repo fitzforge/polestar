@@ -19,7 +19,7 @@ const LOCALES = {
 	esMX: { language: 'Spanish (Latin America)', status: 'reviewed', translators: ['CDVolvik'] },
 	frFR: { language: 'French', status: 'reviewed', translators: ['Yendi'] },
 	koKR: { language: 'Korean', status: 'ai', translators: [] },
-	ptBR: { language: 'Portuguese (Brazil)', status: 'ai', translators: [] },
+	ptBR: { language: 'Portuguese (Brazil)', status: 'reviewed', translators: ['2xandrade'] },
 	ruRU: { language: 'Russian', status: 'ai', translators: [] },
 	trTR: { language: 'Turkish', status: 'ai', translators: ['mesutaltuncu', 'FurkanZhlp'], client: false },
 	zhCN: { language: 'Chinese (simplified)', status: 'ai', translators: ['山猫'] },
