@@ -2295,7 +2295,7 @@ local function paintMenuRow(row, lit)
 	W.Color(row.Text, ink, textOff)
 	local face = rawget(row, "Face")
 	if face then W.Color(face, ink, textOff) end
-	if item.icon then W.Color(row.Icon, item.color or (on and "text" or "textDim"), off) end
+	if item.icon then W.Color(row.Icon, item.color or (on and "accent" or "icon"), off) end
 	if W.MenuRows then W.MenuRows.paint(row, item, lit) end
 end
 W.PaintMenuRow = paintMenuRow
@@ -3479,7 +3479,7 @@ function W.SearchBox(parent, placeholder, onChange)
 	e.Icon:SetTexture(Theme.Media("search"))
 	e.Icon:SetSize(13, 13)
 	e.Icon:SetPoint("LEFT", e, "LEFT", 10, 0)
-	W.Color(e.Icon, "textMuted")
+	W.Color(e.Icon, "icon", 0.78)
 	e.Placeholder = W.Text(deco, "label", "textMuted")
 	e.Placeholder:SetPoint("LEFT", e, "LEFT", PLACEHOLDER_X, 0)
 	W.SetSearchPlaceholder(e, placeholder)
@@ -4420,7 +4420,7 @@ local function navRow(b, item, on)
 	-- Its glyph goes a step further, to the faintest text colour, so the row
 	-- reads as empty where muted text stands close to the rows' own (Hearth).
 	W.Color(b.Label, on and "text" or (empty and "textMuted" or "navRest"))
-	W.Color(b.Icon, on and "accent" or (empty and "textOff" or "textDim"))
+	W.Color(b.Icon, on and "accent" or (empty and "textOff" or "icon"))
 	b.psEmpty = empty
 	b.psHeading = item.heading and true or false
 	b.psGroup = item.group and true or false
@@ -5658,7 +5658,7 @@ function W.ShellRail(f, items, bottom, active, onSelect)
 		b.Label:SetText(item.label)
 		b.Selected:SetShown(on)
 		b.Bar:SetShown(on)
-		W.Color(b.Icon, on and "accent" or "textDim")
+		W.Color(b.Icon, on and "accent" or "icon")
 		W.Color(b.Label, on and "text" or "textDim")
 		b:SetHeight(h)
 		local labelled = h >= LABEL_MIN

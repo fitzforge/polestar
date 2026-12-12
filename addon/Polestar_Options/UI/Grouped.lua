@@ -75,9 +75,9 @@ G.TREE = {
 	{ key = "groupfinder", label = L["Group Finder"], iconPage = "groupfinder",
 		pages = { "groupfinder" } },
 	{ key = "look", label = L["Look"], iconPage = "theme",
-		pages = { "guidewindow", "theme", "arrow", "mappins", "routelines", "buttons", "alerts", "trackers" } },
+		pages = { "theme", "guidewindow", "arrow", "mappins", "routelines", "buttons", "alerts", "trackers" } },
 	{ key = "setup", label = L["Setup"], iconPage = "profiles",
-		pages = { "language", "sounds", "profiles", "gamepad" } },
+		pages = { "language", "gamepad", "sounds", "profiles" } },
 	-- What Polestar works with from outside it: other addons, other
 	-- players' guides, and the recorder that feeds guide authors.
 	{ key = "addons", label = L["Add-ons"], iconPage = "integrations",
@@ -102,7 +102,7 @@ local SUBTITLES = {
 	guiding = L["What Polestar does for you while you level: suggestions, quests, rewards, buttons, rares."],
 	arrowmap = L["The arrow, its routes, and what Polestar draws on the world map and the minimap."],
 	look = L["The theme every Polestar window wears, the action buttons, the alert cards and the trackers."],
-	setup = L["Language, sounds, profiles and gamepad."],
+	setup = L["General, mode, language, keybinds, sounds and profiles."],
 	addons = L["Other addons, community guides and the recorder."],
 }
 
@@ -139,7 +139,7 @@ function G.MigrateSaved()
 end
 
 function G.On()
-	return ns.DB().optionsLayout == "grouped"
+	return ns.DB().optionsLayout ~= "classic"
 end
 
 local function win() return K.window() end
@@ -595,12 +595,14 @@ function G.NavItems()
 	elseif not any then
 		items[#items + 1] = { heading = true, label = L["Pin a setting with the flag on its row."] }
 	end
-	-- The foot pages (About, Guiding Stars), then the profile in use: Switch
-	-- opens its menu.
+	-- The Install wizard shortcut, foot pages (About, Guiding Stars), then the
+	-- profile in use: Switch opens its menu.
 	local names, active = K.profileNames()
-	if #foot > 0 or names then items[#items + 1] = { part = "fill", fill = true } end
+	if #foot > 0 or names or not rail then items[#items + 1] = { part = "fill", fill = true } end
+	items[#items + 1] = { separator = true }
+	items[#items + 1] = { key = "action:install", label = L["Install"], icon = "emblem",
+		tip = L["Run Polestar's guided setup wizard again: mode, questing, route and look."] }
 	if #foot > 0 then
-		items[#items + 1] = { separator = true }
 		for _, p in ipairs(foot) do
 			local n, fresh = pageCounts(p)
 			local new = (not hits and fresh > 0) or nil
@@ -643,6 +645,10 @@ end
 -- (its menu). -> handled
 function navSelect(key)
 	if type(key) ~= "string" then O.Select(key) return true end
+	if key == "action:install" then
+		ns.Fire("SHOW_WELCOME")
+		return true
+	end
 	if key == "pins:clear" then
 		clearHiddenPins()
 		return true
@@ -943,14 +949,11 @@ function G.HasPreview(p)
 	return false
 end
 
--- The tab whose preview page p shows on tab t: t's own, else the first of
--- the page's tabs on screen with one. -> tab, or nil
+-- The tab whose preview page p shows on tab t: only t's own preview (never
+-- another tab's leaking onto a tab that does not use one). -> tab, or nil
 local function previewTabOf(p, t)
 	if t and t.preview then return t end
-	if not (p and not p.custom) then return nil end
-	for _, pt in ipairs(pageTabs(p)) do
-		if pt.preview then return pt end
-	end
+	return nil
 end
 
 -- Preview, left of the filter: shows or hides the Preview panel for the
@@ -967,7 +970,7 @@ local function drawPreview(g, wide, from)
 		end)
 		B.PreviewBtn = b
 	end
-	if st.filter == "changed" or not G.HasPreview(B.page) then
+	if st.filter == "changed" or not previewTabOf(B.page, B.tab) then
 		b:Hide()
 		return 0
 	end
@@ -1592,6 +1595,7 @@ function G.MenuItems()
 	-- on screen for Reset this page to name.
 	local hidden = st.filter == "changed"
 	return {
+		{ text = L["Install wizard"], icon = "emblem", onClick = function() ns.Fire("SHOW_WELCOME") end },
 		{ text = L["Move frames"], icon = "resize", disabled = not (M and M.Unlock) or nil, onClick = function() O.MoveFrame(nil) end },
 		{ text = L["Reset this page\226\128\166"], icon = "reset", danger = true,
 			disabled = (hidden or not (p and K.pageShowsSetting(p))) or nil, onClick = function() O.AskResetPage(p) end },
@@ -2036,7 +2040,7 @@ end
 function G.SetOn(on)
 	local w = win()
 	local was = G.On()
-	ns.DB().optionsLayout = on and "grouped" or nil
+	ns.DB().optionsLayout = on and "grouped" or "classic"
 	if B.Switch then B.Switch.Sw:Refresh() end
 	placeSwitch()
 	if not (w and w:IsShown()) or was == (on and true or false) then return end

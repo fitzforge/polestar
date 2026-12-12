@@ -56,7 +56,7 @@ test('an account from an older version still sees the settings that came after i
 test('a new setting is a quiet ring on its row, its page one ring in the sidebar: no count, no pill', () => {
 	const out = runAddon({
 		stubs: ['stub_ui.lua'],
-		saved: { Polestar: 'PolestarDB = { settings = {} }' },
+		saved: { Polestar: 'PolestarDB = { settings = {}, optionsLayout = "classic" }' },
 		addons: [{ name: 'Polestar', files: ALL }],
 		script: `Polestar.UI.LoadOptions()
 			uistub.install()
@@ -86,7 +86,7 @@ test('a new setting is a quiet ring on its row, its page one ring in the sidebar
 test('the sidebar ring and the gold dot explain themselves; a new row\'s tooltip says which release it came in', () => {
 	const out = runAddon({
 		stubs: ['stub_ui.lua'],
-		saved: { Polestar: 'PolestarDB = { settings = {} }' },
+		saved: { Polestar: 'PolestarDB = { settings = {}, optionsLayout = "classic" }' },
 		addons: [{ name: 'Polestar', files: ALL }],
 		script: `Polestar.UI.LoadOptions()
 			uistub.install()

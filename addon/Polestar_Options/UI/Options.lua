@@ -304,7 +304,7 @@ local function H(c)
 	return N and N.HandoffOption and N.HandoffOption(c) or c
 end
 
--- A page's tabs and sections in their order, for modules to fill.
+-- A page's tabs and sections in order, for modules to fill.
 local function declare(page, key, icon, order, subtitle, tabs)
 	local out = {}
 	for _, t in ipairs(tabs) do
@@ -342,6 +342,7 @@ local BUILTIN = {
 		-- repair, two children, comes last with nothing beside it.
 		{ kind = "slider", key = "behavior.whileHereRadius", label = L["How close"], min = 60, max = 400, step = 10,
 			format = function(v) return ns.FormatDistance(v) end,
+			search = "while you're here, radius, distance, range, nearby, dynamic questing",
 			help = L["How near the middle of its spawn area you must be for a suggestion to show. It goes again a little further out."],
 			disabled = function() return not ns.Get("behavior.whileHere") end },
 		-- Dungeon quests you pass (Engine Own.hereDungeons, Dungeons/Nearby.lua): off by default.
@@ -350,6 +351,7 @@ local BUILTIN = {
 			search = "dungeon quests, dungeon pick up, prerequisite, chain, carry, later, instance quests",
 			disabled = function() return not ns.Get("behavior.whileHere") end },
 		{ kind = "toggle", key = "behavior.whileHereTurnins", label = L["Include nearby hand-ins"],
+			search = "turn in, hand in, nearby turn in, dynamic questing, while you're here",
 			help = L["Also a quest ready to hand in whose NPC is a little out of your way, when the guide hands it in later."],
 			disabled = function() return not ns.Get("behavior.whileHere") end,
 			children = {
@@ -378,9 +380,9 @@ local BUILTIN = {
 			} },
 		-- Its home is Setup > Sounds (UI/Sounds.lua), with every sound's.
 		W.Ref("toggle", "behavior.whileHereSound", { label = L["Sound for a new suggestion"] }),
-		{ kind = "toggle", key = "behavior.whileHereStepKey", label = L["Step key targets their mobs"],
+		{ kind = "toggle", key = "behavior.whileHereStepKey", label = L["Step keybind targets nearby mobs"],
 			help = L["The step key also targets the mobs of the suggestions, nearest first, after the current step's own. It changes only out of combat."],
-			search = "step key, target, targetexact, keybind, binding",
+			search = "step key, step keybind, target, targetexact, keybind, binding",
 			disabled = function() return not ns.Get("behavior.whileHere") end },
 		-- The toast that says a new suggestion while the guide window is hidden (UI/WhileHere.lua): whether it
 		-- shows, and how long it stays. It has no look of its own (the theme's, the shared toast style).
@@ -433,23 +435,28 @@ local BUILTIN = {
 			help = L["While paused, quests are not accepted or turned in for you, no reward is picked, and flight masters do not open the flight map or fly you off, until Polestar resumes."],
 			search = "pause the guide, paused, automation, flight, taxi, flight master", child = true },
 		-- How long a pause outside lasts (Core/Pause.lua's pause.lasts, #4786).
-		{ kind = "dropdown", key = "pause.lasts", label = L["A pause outside a dungeon lasts"], child = true, new = "0.4.5",
+		{ kind = "dropdown", key = "pause.lasts", label = L["Auto-resume pause after"], child = true, new = "0.4.5",
 			help = L["How long a pause waits for you to go into a dungeon before Polestar resumes by itself. Inside, it lasts until you are back out alive. With \"Until I resume it\", only you end it."],
 			search = "pause the guide, paused, how long, duration, length, hours, timer, resume by itself, auto resume, never, off",
 			choices = { { value = "1h", label = L["1 hour"] }, { value = "2h", label = L["2 hours"] }, { value = "4h", label = L["4 hours"] },
 				{ value = "8h", label = L["8 hours"] }, { value = "never", label = L["Until I resume it"] } } },
 		{ kind = "binding", action = "POLESTAR_PAUSE", label = L["Pause the guide"],
+			search = "keybind, key binding, hotkey, shortcut, pause, resume, dungeon",
 			help = L["A key or gamepad button that pauses Polestar or resumes it. It also resumes by itself when you leave a dungeon alive."] },
 	} },
 	{ page = GUIDE, tab = L["Automation"], section = L["Guides"], controls = {
 		{ kind = "toggle", key = "behavior.autoSelectGuide", label = L["Pick a guide for me"], help = L["Opens the suggested guide when no tab is open."], search = "auto guide, choose guide, suggested guide" },
-		{ kind = "dropdown", key = "behavior.guideEnd", label = L["When a leveling guide ends"], help = L["Ask me: a window says the guide is done and offers the next one. Continue automatically: the next guide loads in the same tab."],
+		{ kind = "dropdown", key = "behavior.guideEnd", label = L["When a leveling guide ends"],
+			search = "next guide, finish guide, end of guide, auto continue, leveling",
+			help = L["Ask me: a window says the guide is done and offers the next one. Continue automatically: the next guide loads in the same tab."],
 			choices = { { value = "ask", label = L["Ask me"] }, { value = "continue", label = L["Continue automatically"] } } },
 		-- The guide window's "You have outlevelled this guide" notice (UI/GuideFrameBanner.lua, #3585).
 		{ kind = "toggle", key = "ui.outlevelNotice", label = L["Say when I've outlevelled a guide"], new = "0.4.3",
 			help = L["A notice in the guide window, once per guide each session, when your level is past the guide's, with a guide that fits your level. Off: no notice; the guide stays as it is."],
 			search = "outlevelled, outleveled, too high, level, notice, banner, jump to" },
-		{ kind = "dropdown", key = "behavior.routeChoice", label = L["Where to level next"], help = L["Where a guide offers more than one zone to continue in (/polestar path)."],
+		{ kind = "dropdown", key = "behavior.routeChoice", label = L["Where to level next"],
+			search = "next zone, route choice, path, branching, zone choice",
+			help = L["Where a guide offers more than one zone to continue in (/polestar path)."],
 			choices = { { value = "ask", label = L["Let me choose"] }, { value = "recommended", label = L["Take the recommended zone"] } } },
 		-- Polestar's experimental guides (Polestar/Experimental/; Core/Guides.lua, Guides.OWN_EXTRA): on until switched off.
 		-- Mount Hyjal is the one left there: the Riverglades and Shen'dralas are in the leveling route since 0.4.0.
@@ -463,8 +470,11 @@ local BUILTIN = {
 			disabled = function() return O.Hardcore() end },
 		W.Ref("dropdown", "behavior.trainReminder"),
 		{ kind = "toggle", key = "behavior.offerClassQuests", label = L["Offer class quests"],
+			search = "class quest, class guide, class chain, offer class quests",
 			help = L["When one of your class's Class guides opens (your level, its first quest), the guide window offers to open it in a tab."] },
-		{ kind = "button", icon = "reset", button = L["Reset"], danger = true, label = L["Reset guide progress"], help = L["Manual check-offs and skips, current guide, from your last quest progress on."], confirm = true,
+		{ kind = "button", icon = "reset", button = L["Reset"], danger = true, label = L["Reset guide progress"],
+			search = "reset progress, restart guide, clear skips, reset steps, start over",
+			help = L["Manual check-offs and skips, current guide, from your last quest progress on."], confirm = true,
 			confirmTitle = L["Reset guide progress?"], confirmAction = L["Reset progress"],
 			confirmText = function()
 				local g = ns.Engine and ns.Engine.GetGuide and ns.Engine.GetGuide()
@@ -476,8 +486,8 @@ local BUILTIN = {
 			needs = function() return ns.Engine and ns.Engine.ResetProgress end },
 	} },
 	{ page = GUIDE, tab = L["Automation"], section = L["Quests"], controls = {
-		{ kind = "toggle", key = "behavior.closeSkipped", label = L["Close offers the guide skips"], help = L["After Polestar accepts or turns in a quest, closes the quest window the NPC opens next when the guide skips its quests. Hold Shift to keep it open."],
-			search = "close quest window, auto close, skip quests" },
+		{ kind = "toggle", key = "behavior.closeSkipped", label = L["Auto-close off-route quest windows"], help = L["After Polestar accepts or turns in a quest, closes the quest window the NPC opens next when the guide skips its quests. Hold Shift to keep it open."],
+			search = "close quest window, auto close, skip quests, close offers, gossip" },
 		{ kind = "toggle", key = "behavior.warnClosing", label = L["Warn about missable quests"], help = L["Before you take a quest that closes another for good, says which in chat and leaves the accept to you."],
 			search = "missable, exclusive quests, breadcrumb, warning" },
 		{ kind = "toggle", key = "behavior.skipGrey", label = L["Skip grey quests"], help = L["Leaves out grey quests, and quests behind you that pay less than full XP when going back for them costs more time than they give. A quest still paying full XP stays, and so does one a later quest needs. The guide window says what it left out."],
@@ -491,6 +501,7 @@ local BUILTIN = {
 		-- The answer at a group quest (`when group`) not answered one by one
 		-- (Discovery > Group quests): ask at each, or do or skip them all.
 		{ kind = "dropdown", key = "behavior.groupQuests", label = L["Group quests"],
+			search = "group quests, elite quests, solo, party, skip elite",
 			help = L["Elite and escort quests the guides mark for a group. Ask at each, or answer them all: with a group (a party levelling together) or skip them (solo). Discovery, Group quests changes one."],
 			choices = { { value = "ask", label = L["Ask me at each"] }, { value = "do", label = L["Do them with a group"] }, { value = "skip", label = L["Skip them"] } },
 			needs = function() local E = ns.Engine; return E and E.GroupQuests and #E.GroupQuests() > 0 end },
@@ -526,7 +537,9 @@ local BUILTIN = {
 		{ kind = "dropdown", key = "nav.distanceUnit", label = L["Distances"], help = L["How the arrow, map tooltips, rares and the death helper show distances."], search = "units, yards, metres, meters, metric, distance, distances",
 			choices = { { value = "yards", label = L["Yards (the game's unit)"] }, { value = "metres", label = L["Metres"] } } },
 		W.Ref("toggle", "nav.arrivalSound"),
-		H({ kind = "button", button = L["Reset"], label = L["Reset arrow position"], help = L["Back to the top of the screen. Drag the arrow to move it."],
+		H({ kind = "button", button = L["Reset"], label = L["Reset arrow position"],
+			search = "reset arrow, move arrow, lost arrow, centre arrow, center arrow, arrow position",
+			help = L["Back to the top of the screen. Drag the arrow to move it."],
 			onClick = function() if ns.Nav and ns.Nav.ResetArrowPosition then ns.Nav.ResetArrowPosition() end end,
 			needs = function() return ns.Nav and ns.Nav.ResetArrowPosition end }),
 	} },
@@ -624,19 +637,16 @@ for _, list in ipairs({
 	declare(DISCOVERY, "discovery", "search", 60, L["Lookup, the dungeon journal and rares: finding things in the world."], {
 		-- The dungeon journal and the characters, each its module's switch in its card's header.
 		{ L["Lookup"], { L["How to get anything"], ENCOUNTER_JOURNAL or L["Dungeons"], L["Characters"] } },
-		{ L["Dungeons"], { L["Dungeons in leveling guides"] } },
 		{ L["Rares"], { L["When a rare shows up"], L["How rares are noticed"] } },
 	}),
-	declare(QOL, "qualityoflife", "qol-toggles", 50, L["Small conveniences: questing, travel, invitations, merchants, bags and trackers."], {
-		-- References to conveniences whose home is Questing: players look for them here (Fitz, 2026-11-05).
-		{ L["Quests"], { L["Faster questing"], L["Rewards, buttons and tracker"] } },
-		-- References to every setting that adds a line to a game tooltip (QoL/Options.lua), each linking home.
-		{ L["Tooltips"], { L["Quests"], L["Items"], L["Mounts"], L["Talents"] } },
+	declare(QOL, "qualityoflife", "qol-toggles", 50, L["Small conveniences: vendors, travel, leveling, tooltips, social and game options."], {
 		{ L["Vendors"], { L["Merchants"], L["Restock"], L["Bags"] } },
 		{ L["Travel"], { L["Flights"], L["Death"], L["Hearth and travel"] } },
 		-- What changes as you level: the XP bar's marks, the XP tracker (its switch in its card's header), the
 		-- trainers and the instance cap.
 		{ L["Leveling"], { L["Experience"], L["XP tracker"], L["Trainers"], L["Instances"] } },
+		-- References to every setting that adds a line to a game tooltip (QoL/Options.lua), each linking home.
+		{ L["Tooltips"], { L["Quests"], L["Items"] } },
 		{ L["Social"], { L["Requests"], L["Blocking"] } },
 		-- The game's own options (QoL/Options.lua): image quality, no Polestar setting behind it, and second homes.
 		{ L["Game"], { L["Game options"] } },
@@ -1078,7 +1088,7 @@ add({ page = L["Guiding Stars"], key = "thanks", icon = "star", order = 80, subt
 add({ page = REC, key = "recorder", icon = "record", order = 90, subtitle = L["The data recorder for guide authors."], custom = buildRecorder }, true)
 add({ page = ABOUT, key = "about", icon = "info", order = 100, subtitle = L["Why Polestar exists, its commands and its credits."], custom = buildAbout }, true)
 -- Setup > General (key "language": the old key "general" still reaches Look > Guide window, ALIASES).
--- Mode comes first (Full vs Lite comparison cards), then Language.
+-- Mode comes first (Full vs Lite choice cards), then Language.
 -- Setup > Sounds, its own page right after it, is UI/Sounds.lua's.
 add({ page = L["General"], key = "language", icon = "icon-talk", order = 63, group = "setup",
 	subtitle = L["Full or Lite mode, and the language Polestar shows."],
@@ -2084,7 +2094,7 @@ do
 	end
 
 	-- The children waiting for their parent's line to close: a block per
-	-- parent (both halves of a line may be parents), in their order.
+	-- parent (both halves of a line may be parents), in sequence.
 	function Lay.openKids(S)
 		local blocks = S.waiting
 		if not blocks then return end
@@ -3081,7 +3091,10 @@ do
 end
 
 -- Neighbours are joined within a comma's part ("tiny text, bigger" joins no
--- "textbigger").
+-- "textbigger"). Skip joining a leading article/preposition/conjunction so
+-- phrases like "the message" never synthesize "themessage" matching "theme".
+local NO_JOIN_PREV = { a = true, an = true, the = true, ["and"] = true, ["or"] = true, of = true, to = true,
+	["for"] = true, with = true, ["in"] = true, on = true, at = true, my = true, your = true, its = true, is = true, are = true }
 local function addWords(words, fields, text, field, join)
 	if type(text) ~= "string" or text == "" then return end
 	for part in fold(text):gmatch("[^,]+") do
@@ -3089,7 +3102,7 @@ local function addWords(words, fields, text, field, join)
 		for word in part:gmatch("[%w\128-\255]+") do
 			local w = SPELLING[word] or word
 			words[#words + 1], fields[#fields + 1] = w, field
-			if join and prev then words[#words + 1], fields[#fields + 1] = prev .. w, field end
+			if join and prev and not NO_JOIN_PREV[prev] then words[#words + 1], fields[#fields + 1] = prev .. w, field end
 			prev = w
 		end
 	end
@@ -3109,8 +3122,10 @@ local function searchTokens(c)
 	-- a hint, not a name), filler and Polestar's own name aside (every setting
 	-- here is Polestar's: "sounds" names Polestar sounds).
 	local function cover(text, least)
+		local folded = fold(text)
+		for _, ph in ipairs(PHRASES) do folded = folded:gsub(ph[1], ph[2]) end
 		local list = {}
-		for word in fold(text):gmatch("[%w\128-\255]+") do
+		for word in folded:gmatch("[%w\128-\255]+") do
 			word = SPELLING[word] or word
 			if not FILLER[word] and word ~= "polestar" then list[#list + 1] = word end
 		end
@@ -3119,7 +3134,11 @@ local function searchTokens(c)
 	cover(label, 1)
 	if englishOf(label) then cover(englishOf(label), 1) end
 	if type(c.search) == "string" then
-		for term in c.search:gmatch("[^,]+") do cover(term, 2) end
+		for term in c.search:gmatch("[^,]+") do
+			cover(term, 2)
+			-- Single-word explicit search terms that are phrases (e.g. "turnin", "transparent", "mute")
+			-- also count as direct covers when explicitly listed.
+		end
 	end
 	addWords(w, f, c.search, FIELD.TERMS, true)
 	if type(c.key) == "string" then addWords(w, f, (c.key:match("[^.]+$"):gsub("(%l)(%u)", "%1 %2")), FIELD.KEY, true) end
@@ -3191,7 +3210,7 @@ do
 			return 4
 		elseif #t > lq and find(t, q, 1, true) == 1 then
 			return 3
-		elseif lq >= 4 and distance(m.qb, lq, t, m.cap) <= m.cap then
+		elseif lq >= 5 and distance(m.qb, lq, t, m.cap) <= m.cap then
 			return 2
 		elseif (lq >= 4 or m.nonAscii) and find(t, q, 1, true) then
 			return 1
@@ -3296,15 +3315,12 @@ local function synonymScore(list, tw, tf, share)
 	return best
 end
 
--- Does query word i say word t through its other forms or synonyms (whole
--- or its start)?
-local function formSays(i, t)
-	for _, list in ipairs(qforms) do
-		local forms = list[i]
-		if forms then
-			for _, sm in ipairs(forms) do
-				if kindOf(sm, t) >= 3 then return true end
-			end
+-- Does query word i say word t directly through its stem or opposite (not loose synonyms)?
+local function directSays(i, t)
+	local forms = qstem[i]
+	if forms then
+		for _, sm in ipairs(forms) do
+			if kindOf(sm, t) >= 3 then return true end
 		end
 	end
 	return false
@@ -3350,14 +3366,15 @@ local function scoreOf(c, nw)
 		if filler or (i > 1 and qfiller[i - 1]) then fill = fill + phrase end
 	end
 	-- Named whole: each word of its label, or of one of its search terms,
-	-- one a query word asks for (whole or its start, or through the word's
-	-- other forms or synonyms; a typo is too loose: "slow" is not "Glow").
+	-- one a query word asks for directly (whole, start, or stem/opposite —
+	-- loose synonyms never trigger cover, so "transparent" finds Transparent
+	-- style ahead of every Opacity slider).
 	for _, cover in ipairs(s.covers) do
 		local all = true
 		for _, cw in ipairs(cover) do
 			local said = false
 			for i = 1, nw do
-				if not qfiller[i] and (kindOf(qwords[i], cw) >= 3 or formSays(i, cw)) then
+				if not qfiller[i] and (kindOf(qwords[i], cw) >= 3 or directSays(i, cw)) then
 					said = true
 					break
 				end
@@ -4975,21 +4992,24 @@ local function placeScore(obj, name, nw)
 	end
 	local s = searchTokens(d)
 	local tw, tf = s.words, s.fields
-	local total, letters = 0, 0
+	local total, letters, clean = 0, 0, true
 	for i = 1, nw do
-		local m, filler, best = qwords[i], qfiller[i], 0
+		local m, filler, best, bestK = qwords[i], qfiller[i], 0, 0
 		for j = 1, #tw do
 			local k = kindOf(m, tw[j])
-			if k == 4 or (k >= 2 and not filler) then
+			if k == 4 or (k >= 3 and not filler) then
 				local v = SCORE[tf[j]][k]
-				if v > best then best = v end
+				if v > best then best, bestK = v, k end
 			end
 		end
-		if best == 0 and not filler then return 0 end
-		if not filler then letters = letters + m.n end
+		if best == 0 and not filler then return 0, false end
+		if not filler then
+			letters = letters + m.n
+			if bestK < 3 then clean = false end
+		end
 		total = total + best
 	end
-	if letters < 3 then return 0 end
+	if letters < 3 then return 0, false end
 	for _, w in ipairs(nameWords(name)) do
 		local said = false
 		for i = 1, nw do
@@ -4998,9 +5018,9 @@ local function placeScore(obj, name, nw)
 				break
 			end
 		end
-		if not said then return total end
+		if not said then return total, clean end
 	end
-	return total + PLACE.NAMED
+	return total + PLACE.NAMED, clean
 end
 
 -- Does a shown section hold a setting of its own (not only references to
@@ -5019,12 +5039,13 @@ end
 -- section of references (Essentials) is its settings' homes.
 -- -> { { kind = "page"|"tab"|"section", text, where, page, tab, section }, ... }
 local function places(nw)
-	local list = {}
+	local list, hasClean = {}, false
 	local function add(kind, rank, obj, name, where, p, t, s)
 		if not name or name == "" then return end
-		local v = placeScore(obj, name, nw)
+		local v, clean = placeScore(obj, name, nw)
 		if v > 0 then
-			list[#list + 1] = { kind = kind, rank = rank, score = v, order = #list, text = name, where = where, page = p, tab = t, section = s }
+			if clean then hasClean = true end
+			list[#list + 1] = { kind = kind, rank = rank, score = v, clean = clean, order = #list, text = name, where = where, page = p, tab = t, section = s }
 		end
 	end
 	for _, p in ipairs(pageList) do
@@ -5042,6 +5063,12 @@ local function places(nw)
 				end
 			end
 		end
+	end
+	-- Drop typo-only place matches when exact/prefix matches exist (e.g. "auction" never suggests "Action buttons").
+	if hasClean then
+		local filtered = {}
+		for _, e in ipairs(list) do if e.clean then filtered[#filtered + 1] = e end end
+		list = filtered
 	end
 	table.sort(list, function(a, b)
 		if a.score ~= b.score then return a.score > b.score end
@@ -5087,7 +5114,10 @@ function O.Matches(q, n)
 		if not (c.key and listed[c.key]) then
 			if c.key then listed[c.key] = true end
 			local where = c.page and c.page.name or ""
-			if c.tab and c.tab ~= "" then where = where .. "  \194\183  " .. c.tab end
+			if c.tab and c.tab ~= "" and c.tab ~= where then where = where .. "  \194\183  " .. c.tab end
+			if c.section and c.section ~= "" and c.section ~= c.tab and c.section ~= (c.page and c.page.name) then
+				where = where .. "  \194\183  " .. c.section
+			end
 			out.settings[#out.settings + 1] = { control = c, text = labelOf(c) or "", where = where }
 		end
 	end
@@ -5395,22 +5425,29 @@ W.OnFontChanged(relayout)
 function O.Controls(key, tabName)
 	local p = pageByKey(key)
 	local out, byRef = {}, {}
-	if not p or not p.views then return out end
+	if not p then return out end
 	local function put(c, k, w)
 		local ref = rawget(c, "ref") or rawget(w, "psViaRef")
 		if out[k] and not byRef[k] and ref then return end
 		out[k], byRef[k] = w, ref and true or nil
 	end
-	for name, view in pairs(p.views) do
-		if not tabName or name == tabName then
-			for c, w in pairs(view.cache) do
-				if c.key then put(c, c.key, w) else out[labelOf(c)] = w end
-			end
-			-- Inline extras and the sections' header toggles, by their keys.
-			for c, w in pairs(view.extras or {}) do
-				if c.key then put(c, c.key, w) end
-			end
+	local function scan(view)
+		for c, w in pairs(view.cache or {}) do
+			if c.key then put(c, c.key, w) else out[labelOf(c)] = w end
 		end
+		-- Inline extras and the sections' header toggles, by their keys.
+		for c, w in pairs(view.extras or {}) do
+			if c.key then put(c, c.key, w) end
+		end
+	end
+	if p.views then
+		for name, view in pairs(p.views) do
+			if not tabName or name == tabName then scan(view) end
+		end
+	end
+	if O.view and O.page == p then
+		local t = rawget(O.view, "psTab")
+		if not tabName or (t and t.name == tabName) then scan(O.view) end
 	end
 	return out
 end

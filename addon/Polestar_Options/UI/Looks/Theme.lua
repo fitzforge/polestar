@@ -490,33 +490,82 @@ local function skinPreset() return Theme.SkinPreset ~= nil and Theme.SkinPreset(
 local function presetApplied() return Theme.SkinPresetApplied ~= nil and Theme.SkinPresetApplied() ~= nil end
 local function presetShown() return skinPreset() or presetApplied() end
 
-local skinCards = Theme.DrawSkinCard and true or false
+local skinCards = (Theme.DrawSkinSwatch or Theme.DrawSkinCard) and true or false
 local schemeCards = Theme.DrawSchemeCard and true or false
--- The cards' picture: a miniature of the look's guide window (Theme/SkinPicker.lua),
--- at least this size, the cards sharing the row (W.Cards' grid).
-local CARD_ART = { 200, 116 }
--- More looks' cards (the skins from addons): smaller, the whole window
--- shrunk to fit.
-local SMALL_ART = { 120, 70 }
--- The skin cards' groups: Polestar's own looks, the game's.
+-- Sleek compact swatch tiles (emblem + ground gradient + 4-colour palette DNA)
+-- so all curated themes sit cleanly above the fold without clipped mini-text.
+local CARD_ART = { 156, 44 }
+local SMALL_ART = { 148, 44 }
+local BG_PRESETS = {
+	{ value = "default",  label = L["Skin default"] },
+	{ value = "midnight", label = L["Midnight"],      rgb = { 0.051, 0.071, 0.122 } },
+	{ value = "obsidian", label = L["Obsidian"],      rgb = { 0.035, 0.051, 0.086 } },
+	{ value = "pitch",    label = L["Pitch black"],   rgb = { 0.039, 0.043, 0.055 } },
+	{ value = "graphite", label = L["Graphite"],      rgb = { 0.090, 0.090, 0.102 } },
+	{ value = "espresso", label = L["Warm espresso"], rgb = { 0.098, 0.075, 0.055 } },
+	{ value = "forest",   label = L["Deep forest"],   rgb = { 0.063, 0.086, 0.071 } },
+	{ value = "plum",     label = L["Twilight plum"], rgb = { 0.090, 0.082, 0.125 } },
+	{ value = "arctic",   label = L["Arctic slate"],  rgb = { 0.078, 0.098, 0.133 } },
+}
+local BG_PRESET_BY_KEY = {}
+for _, p in ipairs(BG_PRESETS) do BG_PRESET_BY_KEY[p.value] = p end
+
+local function getBgPreset()
+	local c = ns.Get("ui.bgColor")
+	if type(c) ~= "table" or type(c[1]) ~= "number" then return "default" end
+	for _, p in ipairs(BG_PRESETS) do
+		if p.rgb and math.abs(c[1] - p.rgb[1]) + math.abs(c[2] - p.rgb[2]) + math.abs(c[3] - p.rgb[3]) < 0.03 then
+			return p.value
+		end
+	end
+	return "custom"
+end
+
+local function setBgPreset(v)
+	if v == "default" or not v then
+		ns.Set("ui.bgColor", nil)
+		return
+	end
+	local p = BG_PRESET_BY_KEY[v]
+	if p and p.rgb then
+		ns.Set("ui.bgColor", { p.rgb[1], p.rgb[2], p.rgb[3] })
+	end
+end
+
+local function bgPresetChoices()
+	local list = {}
+	for i, p in ipairs(BG_PRESETS) do
+		list[i] = { value = p.value, label = p.label }
+	end
+	if getBgPreset() == "custom" then
+		list[#list + 1] = { value = "custom", label = L["Custom"] }
+	end
+	return list
+end
+
 local function skinGroup(c)
+	if c.group == "game" then return L["Game looks"] end
+	if c.group == "class" then return L["Class looks"] end
+	if c.group == "polestar" then return L["Polestar looks"] end
 	if Theme.GameSkin(c.value) then return L["Game looks"] end
 	return L["Polestar looks"]
 end
 
--- The skins as cards: Polestar's and the game's, or (addons) the skins from
--- addons, each with the addon's folder in its tooltip.
-local function skinList(addons)
+-- The skins as cards: curated Polestar / Class / Game looks, or (extraAddons)
+-- community skins from third-party addons.
+local function skinList(extraAddons)
 	local list = {}
+	local drawFn = Theme.DrawSkinSwatch or Theme.DrawSkinCard
 	for _, c in ipairs(Theme.SkinChoices()) do
-		if (c.addon ~= nil) == addons then
+		local isExtra = (c.addon ~= nil and not c.group)
+		if isExtra == extraAddons then
 			local tip = c.desc
-			if c.addon then
+			if c.addon and isExtra then
 				local from = string.format(L["From the addon %s"], c.addon)
 				tip = tip and (tip .. "\n" .. from) or from
 			end
-			list[#list + 1] = { value = c.value, label = c.text, tip = tip, group = not addons and skinGroup(c) or nil,
-				draw = skinCards and function(card, v) Theme.DrawSkinCard(card, v, nil, addons) end or nil }
+			list[#list + 1] = { value = c.value, label = c.text, tip = tip, group = not extraAddons and skinGroup(c) or nil,
+				draw = skinCards and function(card, v) drawFn(card, v) end or nil }
 		end
 	end
 	return list
@@ -532,17 +581,15 @@ local SPECS = {
 	-- Skin
 	-- general: the settings of every Polestar window, before a module's of the same label in a search.
 	{ page = PAGE, key = "theme", icon = "palette", order = 21, group = "look", general = true, tab = L["Skin"], section = L["Skin"],
-		preview = buildPreview,
 		subtitle = L["The look every Polestar window shares: skin, colours, type, frames and motion."],
 		controls = {
-		{ kind = skinCards and "cards" or "dropdown", key = "ui.skin", label = L["Skin"], wide = true, art = CARD_ART, grid = true,
-			search = "theme, look, style, frame, skin, halo, hearth, blizzard, classic, forever, inn, wood, ember, parchment",
-			help = L["Polestar's own look (the default), Halo (no frame, a soft dark veil, Fira Sans), Hearth (an inn by the fire: warm wood, ember light, parchment text), or the game's own art: WoW Forever, Blizzard and Classic. Style, compact mode and the colours you pick work in each."],
+		{ kind = skinCards and "cards" or "dropdown", key = "ui.skin", label = L["Skin"], wide = true, art = CARD_ART,
+			search = "theme, look, style, frame, skin, halo, hearth, blizzard, classic, forever, forest, druid, celestial, class, paladin, warrior, mage, warlock, priest, shaman, rogue, hunter",
+			help = L["Pick a theme for every Polestar window: Polestar looks, Class looks, or the game's own WoW Forever, Blizzard and Classic art. Style, compact mode and background colours work across all of them."],
 			-- The skin drawn (a saved skin whose addon is gone draws Polestar;
 			-- the saved choice is kept for when it returns).
 			get = Theme.SkinId and function() return Theme.SkinId() end or nil,
-			-- A card shows the skin's name alone; the addons' skins are on
-			-- More looks, and a profile string may hold any skin.
+			-- A card shows the skin's swatch & name; third-party addon skins live in More looks.
 			choices = function() return skinList(false) end,
 			allChoices = function() return Theme.SkinChoices() end },
 		-- A skin in several versions (its variants, Skin API 2): the player's
@@ -593,7 +640,7 @@ local SPECS = {
 	} },
 
 	-- Colour
-	{ page = PAGE, tab = L["Colour"], section = L["Accent"], preview = buildPreview, controls = {
+	{ page = PAGE, tab = L["Colour"], section = L["Accent"], controls = {
 		{ kind = "color", key = "ui.accent", label = L["Accent"], linked = { "ui.matchAccent", "ui.classAccent" },
 			search = "accent colour, theme colour, highlight colour, tint, gold",
 			help = L["Click to pick your own, right-click to go back to the scheme's."],
@@ -606,19 +653,10 @@ local SPECS = {
 			help = L["The accent follows your class: warlock purple, shaman blue, druid orange. Picking your own accent turns this off."] },
 	} },
 	{ page = PAGE, tab = L["Colour"], section = L["Background"], controls = {
-		{ kind = schemeCards and "cards" or "dropdown", key = "ui.scheme", label = L["Scheme"], wide = true, art = CARD_ART, grid = true,
-			search = "colour scheme, theme, dark mode, darker, dusk, night, graphite",
-			-- A skin may bring its own scheme; then this has no effect.
-			disabled = function() return houseOnly() or (Theme.SkinScheme and Theme.SkinScheme() ~= nil) or false end,
-			help = L["How deep the night runs. Dusk is the default, Night the darkest, Graphite a neutral grey; EllesmereUI takes its panel colour and accent. A skin that brings its own colours greys this out."],
-			choices = function()
-				local list = {}
-				for i, c in ipairs(Theme.SchemeChoices()) do
-					list[i] = { value = c.value, label = c.text, note = c.addon,
-						draw = schemeCards and function(card, v) Theme.DrawSchemeCard(card, v) end or nil }
-				end
-				return list
-			end },
+		{ kind = "dropdown", key = "ui.scheme", label = L["Background colour"], disabled = houseOnly,
+			search = "background colour, background color, scheme, dark mode, midnight, obsidian, pitch black, graphite, espresso, plum, slate",
+			help = L["Pick a clean background tint for every Polestar window, or leave it on Skin default to match your chosen theme. Use the colour swatch beside Background to pick any custom colour."],
+			get = getBgPreset, set = setBgPreset, choices = bgPresetChoices },
 		{ kind = "slider", key = "ui.bgOpacity", label = L["Background"], min = 0, max = 1, step = 0.05, format = percent,
 			search = "background opacity, transparency, alpha, see through, translucent",
 			help = L["The background opacity of every Polestar window: how much of the world shows through. Right-click to reset."],
@@ -642,7 +680,7 @@ local SPECS = {
 	} },
 
 	-- Text
-	{ page = PAGE, tab = L["Text"], section = L["Text"], preview = buildPreview, controls = {
+	{ page = PAGE, tab = L["Text"], section = L["Text"], controls = {
 		{ kind = "font", key = "ui.font", label = L["Font"], search = "typeface, text, letters, font face, family",
 			help = L["The skin's font (the default: the game's own, Fira Sans in Halo), or a font of your choice."],
 			choices = function()
@@ -688,17 +726,17 @@ local SPECS = {
 			search = "secondary text, dim text, descriptions, grey text, font colour",
 			help = L["Descriptions, zone names and secondary lines."],
 			shown = function() return Theme.Color("textDim") end, source = fromSkin },
-		{ kind = "color", key = "ui.textMutedColor", label = L["Muted"], new = NEW,
-			search = "muted text, faint, quiet, done goals, hints, grey text, font colour",
+		{ kind = "color", key = "ui.textMutedColor", label = L["Muted text"], new = NEW,
+			search = "muted text, faint text, dim text, done goals, hints, grey text, font colour",
 			help = L["Finished goals, hints and counts."],
 			shown = function() return Theme.Color("textMuted") end, source = fromSkin },
 	} },
 
 	-- Names
-	{ page = PAGE, tab = L["Names"], section = L["Names & status"], preview = buildNamesPreview, controls = subjectControls() },
+	{ page = PAGE, tab = L["Names"], section = L["Names & status"], controls = subjectControls() },
 
 	-- Frames
-	{ page = PAGE, tab = L["Frames"], section = L["Frame & motion"], preview = buildPreview, controls = {
+	{ page = PAGE, tab = L["Frames"], section = L["Frame & motion"], controls = {
 		{ kind = "slider", key = "ui.borderSize", label = L["Border"], min = 1, max = 4, step = 1, format = px, disabled = borderOff,
 			search = "border thickness, thicker border, wide border, border size, window border",
 			help = L["In screen pixels; a thicker border grows outward. Right-click to reset."],
@@ -744,6 +782,7 @@ local SPECS = {
 			help = L["How fast Polestar's windows slide, fade and pop: 2x takes half the time."] },
 	} },
 }
+
 
 
 for _, spec in ipairs(SPECS) do

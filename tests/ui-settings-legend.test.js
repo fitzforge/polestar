@@ -237,7 +237,7 @@ test('the current page keeps its band header', () => {
 		emit({ legend = lg ~= nil and lg:IsShown() or false, header = card.Header:IsShown(),
 			switch = card.psToggle ~= nil and card.psToggle.psHeaderSwitch == true,
 			rowShown = w and w:IsShown() or false, offNote = rawget(card, "OffNote") and card.OffNote:IsShown() or false })`,
-	'PolestarDB = { settings = {} }');
+	'PolestarDB = { settings = {}, optionsLayout = "classic" }');
 	assert.equal(out.legend, false);
 	assert.equal(out.header, true);
 	assert.equal(out.switch, true);

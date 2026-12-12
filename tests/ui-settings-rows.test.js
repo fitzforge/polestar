@@ -69,6 +69,7 @@ test('a label on two lines makes its row taller, and the half beside it as tall'
 test('Move is a glyph in the extras column, and the label sits beside its control', () => {
 	const out = runAddon({
 		stubs: ['stub_ui.lua'],
+		saved: { Polestar: 'PolestarDB = { settings = {}, optionsLayout = "classic" }' },
 		addons: [{ name: 'Polestar', files: ALL }],
 		script: `Polestar.UI.LoadOptions()
 			uistub.install()
@@ -111,6 +112,7 @@ test('Move is a glyph in the extras column, and the label sits beside its contro
 test('sidebar icons are unique: no two pages of the settings window share a glyph', () => {
 	const out = runAddon({
 		stubs: ['stub_ui.lua'],
+		saved: { Polestar: 'PolestarDB = { settings = {}, optionsLayout = "classic" }' },
 		addons: [{ name: 'Polestar', files: ALL }],
 		script: `Polestar.UI.LoadOptions()
 			uistub.install()
@@ -144,6 +146,7 @@ test('a card title is the heading 1px larger, and the window has no first-open h
 test('a card title takes the skin\'s cardTitle colour: brightened text by default, Hearth\'s gold title', () => {
 	const out = runAddon({
 		stubs: ['stub_ui.lua'],
+		saved: { Polestar: 'PolestarDB = { settings = {}, optionsLayout = "classic" }' },
 		addons: [{ name: 'Polestar', files: ALL }],
 		script: `Polestar.UI.LoadOptions()
 			uistub.install()
