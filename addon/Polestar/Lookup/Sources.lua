@@ -585,9 +585,14 @@ local function spellName(id)
 		local name = N.Spell(id)
 		if name then return name end
 	end
-	local C = ns.Codex
-	if C and C.IsLoaded() then
-		local name = C.Name("spell", id)
+	local Codex = ns.Codex
+	if Codex and Codex.IsLoaded() then
+		local name = Codex.Name("spell", id)
+		if name then return name end
+	end
+	local C = ns.Compat
+	if C and C.SpellName then
+		local name = C.SpellName(id)
 		if name then return name end
 	end
 	return nil
