@@ -307,6 +307,32 @@ emit({ label = t and t.label or false, place = t and t.place or false })`);
 	assert.equal(out.place, 'Red Cloud Mesa');
 });
 
+test('a mining material goal names the chosen area\'s localized veins on the arrow (#6192)', () => {
+	const tin = RED_CLOUD.replace('items = "2770"', 'items = "2771,2836", nodes = "Tin Vein"');
+	const inconsistent = tin.replace('items = "2771,2836"', 'items = "2770,2835"');
+	const withBars = (candidate, locale = 'enUS') => engine([RED_CLOUD], { level: 39, at: [1412, 45, 60] }, `
+GetLocale = function() return "${locale}" end
+local objectName = Polestar.Names.Object
+Polestar.Names.Object = function(id)
+	if id == 1732 and GetLocale() == "frFR" then return "Filon d'étain" end
+	return objectName(id)
+end
+Polestar.Compat.GetSkillRank = function(line) if line == 186 then return 65, 75 end end
+Polestar.RegisterGuide({ id = "test/bars", pack = "test", title = "Blacksmithing", category = "Professions", minLevel = 1, maxLevel = 60,
+	steps = { { title = "Get 120 Bronze Bars", goals = {
+		{ t = "collect", item = 2841, itemName = "Bronze Bar", count = 120, gather = { rank = 65, skill = "Mining", skillLine = 186 }, candidates = { ${candidate} } },
+	} } },
+})
+E.SetGuide("test/bars"); stub.advance(0.6)
+local t = N.GetTarget()
+local g = E.GetStepView(1).goals[1]
+emit({ label = t and t.label or false, item = g.item })`);
+	assert.deepEqual(withBars(tin), { label: 'Mine Tin Veins in Red Cloud Mesa', item: 2841 });
+	assert.equal(withBars(tin, 'frFR').label, "Mine Filon d'étain in Red Cloud Mesa");
+	assert.equal(withBars(inconsistent).label, 'Collect Bronze Bar in Red Cloud Mesa');
+	assert.equal(withBars(RED_CLOUD).label, 'Mine Bronze Bar in Red Cloud Mesa');
+});
+
 test('a skill step is named one way: the arrow\'s label takes its action row\'s words, never its title\'s', () => {
 	const skill = RED_CLOUD.replace('aid = 404', 'aid = 404, nodes = "Copper Vein,Chunk of Amber"');
 	const out = engine([RED_CLOUD], { level: 3, at: [1412, 45, 60] }, `
