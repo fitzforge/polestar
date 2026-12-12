@@ -17,9 +17,9 @@ const { loadData } = require('../tools/lib/dsl/data');
 const { DATA } = require('../tools/lib/paths');
 
 const skip = needs('quests.json', 'npcs.json', 'objects.json');
-// CI's public data has only a single static spawn for Harbinger Balthazad (10879) instead of his recorded Trade
-// Quarter patrol points, so his multi-spot height test runs on release data only (like experimental-shendralas.test.js).
-const hasBalthazadPatrol = !skip && (JSON.parse(fs.readFileSync(path.join(DATA, 'npcs.json'), 'utf8'))[10879]?.spawns?.[1458]?.pts?.length || 0) >= 3;
+// CI's public data omits private recorded patrol points (and professions.json), so Harbinger Balthazad's multi-spot
+// patrol height test runs on release data only.
+const hasReleaseData = !needs('quests.json', 'npcs.json', 'objects.json', 'professions.json');
 
 const CASES = [
 	{
@@ -209,7 +209,7 @@ const SPOTS = [
 ];
 
 for (const c of SPOTS) {
-	const spotSkip = skip || (c.releaseOnly && !hasBalthazadPatrol && 'release data only: public data lacks Harbinger Balthazad patrol points');
+	const spotSkip = skip || (c.releaseOnly && !hasReleaseData && 'release data only: public data lacks Harbinger Balthazad patrol points');
 	test(`${c.guide}: every spawn spot of the goal carries its floor's height (${c.z.join(', ')})`, { skip: spotSkip }, () => {
 		const goal = compiled(c.guide).steps.flatMap((step) => step.goals).find(c.target);
 		assert.ok(goal, 'the target goal is in the guide');

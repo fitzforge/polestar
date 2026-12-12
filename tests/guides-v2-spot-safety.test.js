@@ -15,10 +15,9 @@ const { Geo } = require('../tools/lib/planner/geo');
 const ROOT = path.join(__dirname, '..');
 const DATA = path.join(ROOT, 'data', 'forever');
 const hasData = fs.existsSync(path.join(DATA, 'npcs.json')) && fs.existsSync(path.join(DATA, 'quests.json'));
-const quests = hasData ? JSON.parse(fs.readFileSync(path.join(DATA, 'quests.json'), 'utf8')) : null;
-// CI's public data predates Forever's custom quests and release spawn coordinates: run these on release data only
-// (like tests/experimental-shendralas.test.js), while keeping the seed-parity check active everywhere.
-const hasReleaseData = hasData && Boolean(quests[86784] && quests[95121] && quests[95988] && quests[98072]);
+// CI's public data omits private Forever spawn coordinates (and professions.json), so proximity assertions against
+// exact release spawn coordinates run on release data only, while seed parity runs everywhere.
+const hasReleaseData = hasData && fs.existsSync(path.join(DATA, 'professions.json'));
 const data = hasReleaseData ? loadData(DATA) : null;
 const npcs = hasReleaseData ? JSON.parse(fs.readFileSync(path.join(DATA, 'npcs.json'), 'utf8')) : null;
 const objs = hasReleaseData ? JSON.parse(fs.readFileSync(path.join(DATA, 'objects.json'), 'utf8')) : null;
