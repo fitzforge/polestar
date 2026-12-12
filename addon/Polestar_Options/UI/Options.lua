@@ -824,7 +824,7 @@ local UPDATE = { kind = "toggle", key = "update.card", label = L["Tell me when a
 O._lite = {
 	mode = {
 		kind = "cards", modeCards = true, wide = true, key = "ui.mode", label = L["Mode"],
-		help = L["Switch between Full Mode (all features and quality-of-life helpers) and Lite Mode (routes, guide window and pathing only). Switching back keeps your previous settings intact."],
+		help = L["Switch between Full Mode (all features and quality-of-life helpers) and Lite Mode (routes, guide window, pathing, Dungeons and Attunements). Switching back keeps your previous settings intact."],
 		search = "lite, lite mode, full, full mode, mode, minimal, simple, routes only, pathing only, qol, disable qol, alerts, clean",
 		choices = {
 			{ value = "full", label = L["Full Mode"] },
@@ -832,13 +832,13 @@ O._lite = {
 		},
 		note = function(mode)
 			if mode == "lite" then
-				return L["Lite Mode is active: only routes, the guide window and pathing are on. Switch back to Full Mode anytime; your previous settings are kept intact."]
+				return L["Lite Mode is active: routes, the guide window, pathing, Dungeons and Attunements are on. Switch back to Full Mode anytime; your previous settings are kept intact."]
 			end
 			return L["Full Mode is active: all quality-of-life helpers, alerts and extra panels are on. Switching to Lite Mode turns them off without erasing your settings."]
 		end,
 	},
 	banner = {
-		text = L["Lite Mode is active: only routes, the guide window and pathing are on."],
+		text = L["Lite Mode is active: routes, the guide window, pathing, Dungeons and Attunements are on."],
 		page = "language",
 		to = L["Switch to Full Mode"],
 	},
@@ -1173,11 +1173,19 @@ O.Ref = W.Ref
 -- Controls stay registered with their defaults so switching back to Full Mode
 -- restores every setting intact.
 O._lite.hiddenPages = {
-	questing = true, discovery = true, qualityoflife = true, groupfinder = true,
+	questing = true, qualityoflife = true, groupfinder = true,
 	groundtrail = true, alerts = true, trackers = true, buttons = true,
 }
-O._lite.hiddenTabs = {}
+O._lite.hiddenTabs = {
+	discovery = {
+		[L["Rares"]] = true,
+	},
+}
 O._lite.hiddenSections = {
+	discovery = {
+		[L["How to get anything"]] = true,
+		[L["Characters"]] = true,
+	},
 	guide = {
 		[L["Dynamic Questing"]] = true,
 		[L["Level pace"]] = true,
@@ -1207,6 +1215,7 @@ O._lite.hiddenSections = {
 	},
 }
 O._lite.hiddenKeys = {
+	["dungeons.headsUp"] = true,
 	["behavior.closeSkipped"] = true,
 	["behavior.warnClosing"] = true,
 	["behavior.trainReminder"] = true,
