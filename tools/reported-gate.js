@@ -139,15 +139,26 @@ function notApplicable(t, guidesDir) {
 	return t.failures.length > 0 && t.failures.every((f) => (f.match(/forever\/[\w/.-]+?\.guide/g) || []).some(gone));
 }
 
-// The danger gate's arguments: the level model's output and, for a release candidate, the recordings archive whose
-// census settles who is a threat (as its baseline was reviewed: without it every npc of no side counts as hostile).
+// The danger gate's arguments: the level model's output and, for a release candidate, the recordings archive/index
+// whose census settles who is a threat and re-checks over/target baseline rows (strict baseline enabled automatically
+// when recordings are given).
 function dangerArgs(opts) {
-	return ['--levels', opts.levels || '<Alliance.json>,<Horde.json>', ...(opts.archive ? ['--archive', opts.archive] : [])];
+	return [
+		'--levels', opts.levels || '<Alliance.json>,<Horde.json>',
+		...(opts.archive ? ['--archive', opts.archive] : []),
+		...(opts.census ? ['--census', opts.census] : []),
+		...(opts.recordings ? ['--recordings', opts.recordings] : []),
+		...(opts.recheckKinds ? ['--recheck-kinds', opts.recheckKinds] : []),
+		...(opts.strictBaseline || opts.recordings ? ['--strict-baseline'] : []),
+	];
 }
 
 async function main(argv) {
-	const { opts, error } = parseArgs(argv, { flags: ['--list'], options: ['--levels', '--archive', '--only', '--forge', '--threads'] });
-	const usage = 'usage: node tools/reported-gate.js [--levels <Alliance.json>,<Horde.json>] [--archive DIR] [--only node,seeds,cargo,danger] [--forge BIN] [--threads N] [--list]';
+	const { opts, error } = parseArgs(argv, {
+		flags: ['--list', '--strict-baseline'],
+		options: ['--levels', '--archive', '--census', '--recordings', '--recheck-kinds', '--only', '--forge', '--threads'],
+	});
+	const usage = 'usage: node tools/reported-gate.js [--levels <Alliance.json>,<Horde.json>] [--archive DIR] [--census FILE] [--recordings FILE] [--recheck-kinds CSV] [--strict-baseline] [--only node,seeds,cargo,danger] [--forge BIN] [--threads N] [--list]';
 	if (opts.help || error) {
 		console.error((error ? error + '\n' : '') + usage);
 		return opts.help ? 0 : 2;
@@ -277,4 +288,4 @@ async function main(argv) {
 
 if (require.main === module) main(process.argv.slice(2)).then((code) => (process.exitCode = code));
 
-module.exports = { main, loadGate, pins, nodeFiles, cargoGroups, cargoArgs, matches, issuesFor, readTap, readCargo, notApplicable };
+module.exports = { main, loadGate, pins, nodeFiles, cargoGroups, cargoArgs, dangerArgs, matches, issuesFor, readTap, readCargo, notApplicable };

@@ -142,6 +142,7 @@ function main(argv) {
 		console.log(JSON.stringify({ flags: flags.length, baseline: baseline.length, census, ...result }, null, 1));
 	} else {
 		const line = (f) => `  ${f.guide} step ${f.step} "${f.title}": ${f.goal} ${f.kind} (+${f.margin}) at level ${f.level}${f.levelEnd != null ? ' to ' + f.levelEnd : ''}: ${f.mobs.join(', ')}` +
+			(f.mobsChanged ? ` [mobs changed from baseline: ${(f.baselineMobs || []).join(', ')}]` : '') +
 			(f.recordings ? ` | recordings: done by ${f.recordings.donePeople} (p25 ${f.recordings.doneP25}, median ${f.recordings.doneMedian}), deaths ${f.recordings.deathPeople} (by-mob ${f.recordings.deathsByMob}), abandons ${f.recordings.abandons}` : '');
 		console.log(`danger gate: ${flags.length} flags, ${baseline.length} in the baseline`);
 		if (census) {

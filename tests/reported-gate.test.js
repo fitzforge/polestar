@@ -7,7 +7,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
-const { loadGate, pins, nodeFiles, cargoGroups, cargoArgs, matches, issuesFor, readTap, readCargo, notApplicable } = require('../tools/reported-gate');
+const { loadGate, pins, nodeFiles, cargoGroups, cargoArgs, dangerArgs, matches, issuesFor, readTap, readCargo, notApplicable } = require('../tools/reported-gate');
 
 const ROOT = path.join(__dirname, '..');
 const gate = loadGate();
@@ -85,4 +85,15 @@ test("the runner reads node's TAP, cargo's lines and a seed that names a guide t
 	assert.equal(notApplicable({ failures: ['forever/horde/no-such-folder/01-durotar.guide compiles'] }, guides), true);
 	assert.equal(notApplicable({ failures: ['forever/horde/no-such-folder/01-durotar.guide compiles', 'an order'] }, guides), false);
 	assert.equal(notApplicable({ failures: ['forever/horde/02-the-barrens.guide compiles'] }, guides), false, 'a guide the tree has that does not compile is a failure');
+});
+
+test('dangerArgs forwards recordings, census, recheck-kinds and strict-baseline options', () => {
+	assert.deepEqual(
+		dangerArgs({ levels: 'a.json,h.json', recordings: 'rec.json', census: 'rec.json', recheckKinds: 'target,over' }),
+		['--levels', 'a.json,h.json', '--census', 'rec.json', '--recordings', 'rec.json', '--recheck-kinds', 'target,over', '--strict-baseline'],
+	);
+	assert.deepEqual(
+		dangerArgs({ levels: 'a.json,h.json', archive: '/tmp/rec', strictBaseline: true }),
+		['--levels', 'a.json,h.json', '--archive', '/tmp/rec', '--strict-baseline'],
+	);
 });

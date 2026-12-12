@@ -368,6 +368,7 @@ function sweep({ dataDir, guidesDir, levels, guides = null, archive = null, cens
 	// The work goals and the grinds, each with the counted npcs within RARE_R of its points.
 	const work = [];
 	const fits = (only, faction) => !only || !only.factions || only.factions.includes(faction);
+	const universal = (only) => !only || (!only.classes && !only.races);
 	for (const unit of units) {
 		if (unit.sides && !unit.sides.length) continue;
 		if (guides && !guides.includes(unit.rel)) continue;
@@ -380,21 +381,34 @@ function sweep({ dataDir, guidesDir, levels, guides = null, archive = null, cens
 			let level = lm ? lm.start : g.minLevel || 1;
 			g.steps.forEach((step, si) => {
 				if (!fits(step.only, faction) || !solo(step)) return;
+				const stepUniversal = universal(step.only);
+				let stepLevel = level;
+				for (const p of step.when || []) {
+					if (p.k === 'level' && !p.neg && (p.op === '>=' || p.op === '>') && typeof p.n === 'number') {
+						stepLevel = Math.max(stepLevel, p.n);
+					}
+				}
 				for (const goal of step.goals) {
 					if (goal.t === 'level') {
 						// Over the route's level here, the route grinds: its camp is the goal's point and spots.
 						const end = goal.level + (goal.frac || 0);
-						if (end > level && goal.map != null && goal.x != null) {
-							work.push({ rel, side: faction[0], si, step, goal, level, end, near: nearOf(goal, [{ x: goal.x, y: goal.y }, ...(goal.spots || [])]) });
+						if (end > stepLevel && goal.map != null && goal.x != null) {
+							work.push({ rel, side: faction[0], si, step, goal, level: stepLevel, end, near: nearOf(goal, [{ x: goal.x, y: goal.y }, ...(goal.spots || [])]) });
 						}
-						level = Math.max(level, goal.level);
+						if (stepUniversal && universal(goal.only)) {
+							level = Math.max(level, goal.level);
+							stepLevel = Math.max(stepLevel, goal.level);
+						}
 					}
-					if (goal.t === 'turnin' && lm && lm.q.has(goal.quest)) level = Math.max(level, lm.q.get(goal.quest));
+					if (goal.t === 'turnin' && stepUniversal && universal(goal.only) && lm && lm.q.has(goal.quest)) {
+						level = Math.max(level, lm.q.get(goal.quest));
+						stepLevel = Math.max(stepLevel, level);
+					}
 				}
 				for (const goal of step.goals) {
 					if (!WORK.has(goal.t) || goal.map == null || goal.x == null || !fits(goal.only, faction)) continue;
-					if (goal.t === 'collect' && !goal.quest) continue;
-					work.push({ rel, side: faction[0], si, step, goal, level, near: nearOf(goal, [{ x: goal.x, y: goal.y }, ...(goal.spots || []).slice(0, 4)]) });
+					if (goal.t === 'collect' && !goal.quest && goal.optional) continue;
+					work.push({ rel, side: faction[0], si, step, goal, level: stepLevel, near: nearOf(goal, [{ x: goal.x, y: goal.y }, ...(goal.spots || []).slice(0, 4)]) });
 				}
 			});
 		}
@@ -466,25 +480,51 @@ function baselineEvidenceOk(row, recheckKinds = RECHECK_KINDS) {
 	return !noData || cleared;
 }
 
+// Normalized enemy-name set from a flag's or baseline row's `mobs` list (levels and spawn counts stripped).
+function mobNamesOf(mobs) {
+	const names = new Set();
+	for (const s of mobs || []) {
+		const n = String(s).replace(/\s+\d+-\d+.*$/, '').replace(/\s+x\d+$/, '').trim();
+		if (n) names.add(n);
+	}
+	return names;
+}
+
+// True when a non-pack flag's current nearby enemy set shares no name with its approved baseline row: the threat
+// changed under the same key and needs renewed review rather than inheriting an old justification.
+function mobsChanged(flag, row) {
+	if (!flag || !row || flag.kind === 'pack') return false;
+	const cur = mobNamesOf(flag.mobs);
+	const prev = mobNamesOf(row.mobs);
+	if (!cur.size || !prev.size) return false;
+	for (const n of cur) if (prev.has(n)) return false;
+	return true;
+}
+
 function compare(flags, baseline, recordingsByKey = null, opts = {}) {
 	const recheckKinds = opts.recheckKinds || RECHECK_KINDS;
 	const strictBaseline = !!opts.strictBaseline;
+	const checkMobs = opts.checkMobs !== false;
 	const byKey = new Map(baseline.map((r) => [r.key, r]));
 	const now = new Set(flags.map((f) => f.key));
 	const fresh = flags.filter((f) => !byKey.has(f.key));
 	const unverified = [];
 	for (const f of flags) {
 		const row = byKey.get(f.key);
-		if (!row || !recheckKinds.has(f.kind) || f.margin < GATE_MARGIN) continue;
-		const badStatic = strictBaseline && !baselineEvidenceOk(row, recheckKinds);
-		const rec = recordingsByKey ? recordingsByKey.get(f.key) || null : null;
-		const badLive = !!recordingsByKey && !overVerified(f, rec);
-		if (badStatic || badLive) {
+		if (!row || f.margin < GATE_MARGIN) continue;
+		const mobDrift = checkMobs && mobsChanged(f, row);
+		const recheck = recheckKinds.has(f.kind);
+		const badStatic = recheck && strictBaseline && !baselineEvidenceOk(row, recheckKinds);
+		const rec = recheck && recordingsByKey ? recordingsByKey.get(f.key) || null : null;
+		const unlinkedCleared = f.quest == null && CENSUS_CLEARED.test(`${row.reason || ''} ${row.evidence || ''}`) && (!rec || (rec.deathsByMob || 0) < 2);
+		const badLive = recheck && !!recordingsByKey && !unlinkedCleared && !overVerified(f, rec);
+		if (mobDrift || badStatic || badLive) {
 			unverified.push({
 				...f,
 				unverifiedBaseline: true,
+				...(mobDrift ? { mobsChanged: true, baselineMobs: row.mobs } : {}),
 				...(badStatic ? { badBaselineEvidence: true } : {}),
-				...(recordingsByKey ? { recordings: rec } : {}),
+				...(recordingsByKey && recheck ? { recordings: rec } : {}),
 			});
 		}
 	}
@@ -507,6 +547,8 @@ module.exports = {
 	readCensus,
 	censusFromSummary,
 	mobTopOf,
+	mobNamesOf,
+	mobsChanged,
 	overVerified,
 	baselineEvidenceOk,
 	KINDS,

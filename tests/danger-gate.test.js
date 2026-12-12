@@ -16,6 +16,8 @@ const {
 	readCensus,
 	censusFromSummary,
 	mobTopOf,
+	mobNamesOf,
+	mobsChanged,
 	overVerified,
 	baselineEvidenceOk,
 	solo,
@@ -363,4 +365,64 @@ test('the sweep leaves out Hillsbrad\'s group-only Captive Fire Elemental and st
 	const { flags } = sweep({ dataDir: DATA, guidesDir: path.join(ROOT, 'guides'), levels: new Map(), guides: [guide] });
 	assert.ok(flags.some((f) => f.guide === guide), 'the solo steps still raise their flags');
 	assert.deepEqual(flags.filter((f) => f.quest === 87491).map((f) => f.key), []);
+});
+
+test('mobsChanged rejects a baseline match when the nearby enemy set becomes disjoint under the same key', () => {
+	assert.deepEqual([...mobNamesOf(['Firegut Brute 52-53 x2', 'Volchan 60-60'])], ['Firegut Brute', 'Volchan']);
+	const row = { key: 'g|kill 1.1|elite', kind: 'elite', mobs: ['Grimroot 60-60'], reason: 'checked', evidence: 'done by 50' };
+	const sameMob = { key: 'g|kill 1.1|elite', kind: 'elite', margin: 2, mobs: ['Grimroot 60-60 x2'] };
+	const partialOverlap = { key: 'g|kill 1.1|elite', kind: 'elite', margin: 2, mobs: ['Grimroot 60-60', 'Head Scratcher 59-60'] };
+	const disjointMob = { key: 'g|kill 1.1|elite', kind: 'elite', margin: 2, mobs: ['Head Scratcher 59-60 x4'] };
+	const packFlag = { key: 'g|kill 1.1|pack', kind: 'pack', margin: 2, mobs: ['8 spawns 59+'] };
+	assert.equal(mobsChanged(sameMob, row), false);
+	assert.equal(mobsChanged(partialOverlap, row), false);
+	assert.equal(mobsChanged(disjointMob, row), true);
+	assert.equal(mobsChanged(packFlag, { ...row, kind: 'pack', mobs: ['6 spawns 58+'] }), false);
+
+	assert.equal(compare([sameMob], [row]).fail.length, 0);
+	const drift = compare([disjointMob], [row]);
+	assert.equal(drift.unverified.length, 1);
+	assert.equal(drift.fail.length, 1);
+	assert.equal(drift.fail[0].mobsChanged, true);
+	assert.deepEqual(drift.fail[0].baselineMobs, ['Grimroot 60-60']);
+});
+
+test('sweep isolates class-only turn-in XP and checks required unlinked collects (reference data)', { skip: !hasData && 'no data/forever' }, () => {
+	const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'polestar-danger-'));
+	try {
+		const dir = path.join(tmp, 'forever', 'alliance');
+		fs.mkdirSync(dir, { recursive: true });
+		const rel = 'forever/alliance/test-scope.guide';
+		// Class-only turnin (quest 999001) should not raise the level for the next universal step, and a required
+		// collect without a quest ID (item 11515) near high mobs should still be scanned while an optional one is not.
+		fs.writeFileSync(path.join(tmp, rel), [
+			'guide forever/alliance/test-scope',
+			'title Test Scope',
+			'faction Alliance',
+			'levels 10-15',
+			'zone Duskwood',
+			'',
+			'step Class-only turnin',
+			'  only Mage',
+			'  turnin 57',
+			'',
+			'step Required unlinked collect near Mor\'Ladim',
+			'  zone Duskwood',
+			'  collect 11515 x6 @16.8,37.8 map 1431',
+			'',
+			'step Optional unlinked collect near Mor\'Ladim',
+			'  zone Duskwood',
+			'  collect 13140 @16.8,37.8 map 1431 optional',
+			'',
+		].join('\n'));
+		const levels = new Map([['forever/alliance/test-scope', { start: 10, q: new Map([[57, 45]]) }]]);
+		const { flags } = sweep({ dataDir: DATA, guidesDir: tmp, levels, guides: [rel] });
+		const reqFlags = flags.filter((f) => f.goal === 'collect item 11515');
+		const optFlags = flags.filter((f) => f.goal === 'collect item 13140');
+		assert.ok(reqFlags.length > 0, 'required unlinked collect is swept');
+		assert.ok(reqFlags.every((f) => f.level === 10), `class-only turnin did not bump universal level (got ${reqFlags.map((f) => f.level)})`);
+		assert.equal(optFlags.length, 0, 'optional unlinked collect stays out');
+	} finally {
+		fs.rmSync(tmp, { recursive: true, force: true });
+	}
 });
