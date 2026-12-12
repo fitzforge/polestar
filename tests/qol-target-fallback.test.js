@@ -765,3 +765,23 @@ test('past the macro limit the group word goes first, then names from the end; t
 	assert.ok(short.includes('\n/target [noexists] Ravenclaw\n/cleartarget [dead]'), 'with room, the group word stays: ' + short);
 	assert.ok(short.includes('/targetexact [noharm] Ravenclaw Guardian Spirit\n'), short);
 });
+
+test('Broodling Essence targets the creature before the turn-in, without treating it as a drop (#6172)', () => {
+	const rows = run(`
+		Polestar.Names = { Npc = function(id) if id == 7047 then return "Broodling (localized)" end end }
+		local collect = { t = "collect", quest = 4726, oi = 1, item = 12283, fromKind = "object", object = 175264 }
+		local turn = { t = "turnin", quest = 4726, npc = 10267, npcName = "Tinkee Steamboil", status = "pending" }
+		local function targets()
+			q.step({ collect, turn })
+			emit(B.TargetNames(nil, nil, true, true))
+		end
+		targets()
+		Polestar.Names.Npc = function() return nil end
+		targets()
+		collect.status, turn.status = "done", "active"
+		targets()
+		collect.status, collect.quest = "active", nil
+		targets()
+	`);
+	assert.deepEqual(rows, [['Broodling (localized)'], ['Black Broodling'], ['Tinkee Steamboil'], ['Tinkee Steamboil']]);
+});
