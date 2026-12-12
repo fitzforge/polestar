@@ -562,10 +562,10 @@ register({ tab = GUIDE, section = L["Leveling"], controls = {
 -- alerts' own tabs.
 ---------------------------------------------------------------------------
 
-local ESSENTIALS = L["Essentials"]
+local ALL_ALERTS = L["All alerts"]
 -- The line's details behind the cog; they only matter with it on.
 local function allAlerts()
-	register({ tab = ESSENTIALS, section = L["All alerts"], controls = {
+	register({ tab = ALL_ALERTS, section = L["All alerts"], controls = {
 		{ kind = "toggle", key = "toasts.stack", label = L["Line up alerts"], new = NEW, info = true,
 			help = L["The rare alert, the transport banner and While you're here line up one under the other from one place, instead of each at its own place where they can overlap. Which way they grow, the gap and how many: the cog."],
 			search = "stack, stacking, line up, overlap, column, list, grow, anchor, position, rare alert, all alerts",
@@ -661,17 +661,9 @@ if O and O.PresetCards and O.Ref then
 		{ value = "lined", label = L["Lined up"], set = { ["toasts.stack"] = true }, draw = drawAlertCard,
 			help = L["The rare alert, the transport banner and While you're here line up one under the other."] },
 	}
-	register({ tab = ESSENTIALS, lead = true, section = L["Presets"], preview = function(view) return TS.Preview(view, "all") end,
+	register({ tab = ALL_ALERTS, lead = true, section = L["Presets"], preview = function(view) return TS.Preview(view, "all") end,
 		controls = { O.PresetCards({ presets = PRESETS }) } })
 	allAlerts()
-	register({ tab = ESSENTIALS, section = L["Alerts"], jump = { tab = RARE, section = L["Rare alert"] }, controls = {
-		R("toggle", "rares.alerts", { label = L["Rares"] }), R("toggle", "nav.alerts", { label = L["Transport"] }),
-		R("toggle", "dungeons.headsUp", { label = L["Dungeons"] }),
-	} })
-	register({ tab = ESSENTIALS, section = L["Sound"], jump = { tab = RARE, section = L["Rare alert"] }, controls = {
-		R("dropdown", "rares.soundKit"), R("toggle", "nav.alertSound", { label = L["Transport sound"] }),
-		R("toggle", "ui.classCardSound", { label = L["Card chime"] }),
-	} })
 else
 	allAlerts()
 end

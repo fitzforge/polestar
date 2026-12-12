@@ -145,7 +145,7 @@ end
 -- choice picked then put back, sliders dragged and released, colour picked live and closed. Guide's While you play
 -- holds what Guide's Window held besides the guide window's own settings (those went to Look > Guide window), so
 -- the session clicks the same controls its budgets were measured on.
-local TABS = { { "theme", "Colour" }, { "theme", "Frames" }, { "guide", "While you play" }, { "qualityoflife", "Quests" }, { "trackers", "Essentials" } }
+local TABS = { { "theme", "Colour" }, { "theme", "Frames" }, { "guide", "While you play" }, { "qualityoflife", "Vendors" }, { "trackers", "Travel" } }
 local function kindOf(row)
 	if rawget(row, "Slider") then return "slider" end
 	if rawget(row, "Track") and rawget(row, "Knob") then return "toggle" end

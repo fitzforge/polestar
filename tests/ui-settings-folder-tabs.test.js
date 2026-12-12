@@ -172,7 +172,7 @@ test('Alerts & toasts keeps its tab names at a 1447-wide window, Menu scale 90 %
 	assert.equal(out.w, 1447);
 	assert.ok(out.rightW > 0, 'the filter stands at the right end');
 	assert.equal(out.compact, false, `the names fit: ${JSON.stringify(out)}`);
-	assert.deepEqual(out.labels, ['Essentials', 'Rare alert', 'Heads-up card', 'Transport alert', 'Class quest card', 'Guide']);
+	assert.deepEqual(out.labels, ['All alerts', 'Rare alert', 'Heads-up card', 'Transport alert', 'Class quest card', 'Guide']);
 });
 
 test('the filter at the right end takes its room: the tabs give way to icons for it', () => {
@@ -230,7 +230,7 @@ test('the current page builds no folder tabs', () => {
 		O.Select("guidewindow")
 		local built = rawget(O.frame, "FolderTabs") ~= nil and O.frame.FolderTabs:IsShown()
 		G.SetOn(false)
-		emit({ folder = not classic, built = built, after = O.frame.FolderTabs:IsShown() })`, 'PolestarDB = { settings = {} }');
+		emit({ folder = not classic, built = built, after = O.frame.FolderTabs:IsShown() })`, 'PolestarDB = { settings = {}, optionsLayout = "classic" }');
 	assert.equal(out.folder, false);
 	assert.equal(out.built, true);
 	assert.equal(out.after, false);
