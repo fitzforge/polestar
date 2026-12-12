@@ -670,3 +670,80 @@ fn on_a_flight_the_banner_s_trainer_is_priced_once_and_picked_for_the_landing_zo
 	assert_eq!(out["kept"], true, "{out}");
 	assert!(out["landPlans"].as_u64().unwrap() > 0, "the landing zone is not priced: {out}");
 }
+
+// #5694: standing in a capital city that already has an eligible class trainer (e.g. a level-26 Alliance Mage in
+// Stormwind with a background leveling tab whose future training stop is Ironforge) prefers the local Stormwind
+// trainer instead of deferring to the distant future stop. When the current step itself trains the player (steps == 1),
+// or when the current capital has no trainer for the character's class (e.g. a Druid in Ironforge), the guide's own
+// stop still wins.
+#[test]
+fn in_a_capital_with_a_local_class_trainer_training_advice_prefers_it_over_a_distant_future_stop_5694() {
+	let pre = r#"
+local w = stub.world
+w.addMap(1453, { name = "Stormwind City", c = 0, left = 1380.971, right = 36.701, top = -8278.851, bottom = -9175.205 })
+w.addMap(1455, { name = "Ironforge", c = 0, left = -377.778, right = -1168.403, top = -4564.583, bottom = -5092.361 })
+w.race, w.raceName, w.faction, w.class = "Human", "Human", "Alliance", "MAGE"
+w.level = 26
+w.moveTo(1453, 64.2, 66.7)
+Polestar.RegisterGuide({ id = "test/if-later", pack = "test", title = "Ashenvale", faction = "Alliance", minLevel = 20, maxLevel = 30, steps = {
+	{ title = "Step 1", goals = { { t = "goto", map = 1440, x = 40, y = 40 } } },
+	{ title = "Step 2", goals = { { t = "goto", map = 1440, x = 42, y = 40 } } },
+	{ title = "Ironforge", goals = { { t = "train", class = true, candidates = { { npc = 5144, npcName = "Bink", map = 1455, x = 27.1, y = 8.3, faction = "A", classes = { "MAGE" } } } } } },
+	{ goals = { { t = "level", level = 30 } } },
+} })
+Polestar.RegisterGuide({ id = "test/if-now", pack = "test", title = "Ironforge now", faction = "Alliance", minLevel = 20, maxLevel = 30, steps = {
+	{ title = "Ironforge", goals = { { t = "train", class = true, candidates = { { npc = 5144, npcName = "Bink", map = 1455, x = 27.1, y = 8.3, faction = "A", classes = { "MAGE" } } } } } },
+	{ goals = { { t = "level", level = 30 } } },
+} })
+Polestar.RegisterGuide({ id = "test/deadmines", pack = "test", title = "Deadmines: Pick up quests", category = "Lookup", faction = "Alliance", minLevel = 1, maxLevel = 60, steps = {
+	{ goals = { { t = "goto", map = 1453, x = 64, y = 66 } } },
+} })
+"#;
+	let tabs = r#"PolestarCharDB = { schema = 1, classTrainLevel = 24, tabs = { "test/if-later", "test/deadmines" }, activeTab = 2 }"#;
+	let out = run(
+		Some(tabs),
+		pre,
+		r#"
+		stub.advance(0.5)
+		local E, w = Polestar.Engine, stub.world
+		local sw = E.TrainingAdvice()
+		-- When the current step itself is the training stop (steps == 1), the guide's step still wins.
+		E.SetGuide("test/if-now")
+		stub.advance(0.1)
+		local now = E.TrainingAdvice()
+		emit({
+			swGuide = sw.guide or false,
+			swSteps = sw.steps,
+			swTitle = sw.title,
+			swNpc = sw.trainer and sw.trainer.npc or false,
+			swMap = sw.trainer and sw.trainer.map or false,
+			nowGuide = now.guide or false,
+			nowSteps = now.steps,
+		})
+	"#,
+	);
+	assert_eq!(out["swGuide"], false, "Stormwind Mage uses local trainer, not background Ironforge stop: {out}");
+	assert_eq!(out["swNpc"], 5497, "Jennea Cannon in Stormwind: {out}");
+	assert_eq!(out["swMap"], 1453, "{out}");
+	assert_eq!(out["swSteps"], 3, "{out}");
+	assert_eq!(out["swTitle"], "Ironforge", "{out}");
+	assert_eq!(out["nowGuide"], true, "current training step still wins: {out}");
+	assert_eq!(out["nowSteps"], 1, "{out}");
+	// In Ironforge as an Alliance Druid (no Druid trainer in Ironforge), the future Darnassus stop still wins.
+	let druid_pre = r#"
+local w = stub.world
+w.addMap(1455, { name = "Ironforge", c = 0, left = -377.778, right = -1168.403, top = -4564.583, bottom = -5092.361 })
+w.race, w.raceName, w.faction, w.class = "NightElf", "Night Elf", "Alliance", "DRUID"
+w.level = 26
+w.moveTo(1455, 50, 50)
+Polestar.RegisterGuide({ id = "test/darn-later", pack = "test", title = "Darnassus later", faction = "Alliance", minLevel = 20, maxLevel = 30, steps = {
+	{ title = "Step 1", goals = { { t = "goto", map = 1440, x = 40, y = 40 } } },
+	{ title = "Darnassus", goals = { { t = "train", class = true, candidates = { { npc = 4217, npcName = "Mathrengyl Bearwalker", map = 1457, x = 35.4, y = 8.4, faction = "A", classes = { "DRUID" } } } } } },
+	{ goals = { { t = "level", level = 30 } } },
+} })
+"#;
+	let druid = run(Some(&on_guide("test/darn-later", 24)), druid_pre, ADVICE);
+	assert_eq!(druid["guide"], true, "Ironforge has no Druid trainer, so Darnassus stop wins: {druid}");
+	assert_eq!(druid["steps"], 2, "{druid}");
+	assert_eq!(druid["title"], "Darnassus", "{druid}");
+}

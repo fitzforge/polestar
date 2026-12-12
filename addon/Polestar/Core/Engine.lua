@@ -12855,22 +12855,46 @@ function Own.routeTrainStop()
 	return steps, title
 end
 
+-- A non-outgrown class trainer already in the player's current capital city
+-- (Own.CITY_WATERS) or within Own.HOME_NEAR yards (#5694: standing in
+-- Stormwind beside Mage trainers should not defer to a future Ironforge stop
+-- on a background leveling tab). Uses NearestClassTrainer(false) so it reads
+-- pickFor's cache without extra route-planner calls.
+function Own.localClassTrainer()
+	local here = ns.PlayerPoint()
+	if not (here and here.map) then return nil end
+	local t = Engine.NearestClassTrainer(false)
+	if not t then return nil end
+	local top = t.npc and Own.trainerTop[t.npc]
+	if top and top < (player and player.level or 1) then return nil end
+	if t.map == here.map and Own.CITY_WATERS[here.map] then return t end
+	local d = ns.DirectTravelCost and ns.DirectTravelCost(here, t)
+	if d and d * RUN_SPEED <= Own.HOME_NEAR then return t end
+	return nil
+end
+
 -- Where to train now, the one answer the training reminder banner and the
 -- level-up spell card both give: the guide's own class training stop
 -- wherever it is ahead (Own.routeTrainStop: the guide takes the player
 -- there, so no other trainer is named; #2843, Fitz: the reminder skips the
--- nearest trainer when the guide has its own trainer stop coming up), else
--- the class trainer the travel planner ranks best on the guide's way
--- (NearestClassTrainer(true)). Before, the banner named the planner's pick
--- with the guide's stop ahead: Jen'shan in the Valley of Trials to a Tauren
--- at the Crossroads whose guide trains in Orgrimmar, the walk priced
--- straight across the river canyon; Strahad Farsan in Ratchet to a Gnome
--- Warlock in Darkshore whose guide trains him in Ironforge.
+-- nearest trainer when the guide has its own trainer stop coming up),
+-- unless an eligible class trainer is already in the player's current
+-- capital city or right beside them (#5694), else the class trainer the
+-- travel planner ranks best on the guide's way (NearestClassTrainer(true)).
+-- Before, the banner named the planner's pick with the guide's stop ahead:
+-- Jen'shan in the Valley of Trials to a Tauren at the Crossroads whose
+-- guide trains in Orgrimmar, the walk priced straight across the river
+-- canyon; Strahad Farsan in Ratchet to a Gnome Warlock in Darkshore whose
+-- guide trains him in Ironforge.
 --   -> { steps, title, guide = true } | { steps (false: none ahead, nil: no
 --      guide), title, trainer (nil: none known) }
 function Engine.TrainingAdvice()
 	local steps, title = Own.routeTrainStop()
 	if type(steps) == "number" then
+		if steps > 1 then
+			local localT = Own.localClassTrainer()
+			if localT then return { steps = steps, title = title, trainer = localT } end
+		end
 		return { steps = steps, title = title, guide = true }
 	end
 	return { steps = steps, title = title, trainer = Engine.NearestClassTrainer(true) }

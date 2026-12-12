@@ -569,3 +569,42 @@ emit({{ atLoad = atLoad, afterAtlas = afterAtlas, inUse = inUse, afterList = #wa
 	assert!(!after.contains(&"atlas"), "{out}");
 	assert_eq!(out["afterList"], 0, "the settings' list builds the rest: {out}");
 }
+
+// #5694: Atlas's Training due card names the local trainer when one is picked (even when advice.title names a
+// future stop), and prefixes future guide stops with "In N steps · <title>" (or "Current step" for step 1).
+#[test]
+fn atlas_training_card_shows_local_trainer_or_step_context_5694() {
+	let script = r#"
+local T = Polestar.Theme
+Polestar.Set("ui.skin", "atlas")
+T.SetLayout("atlas")
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+assert(Polestar.RegisterGuide({ id = "test/atlas-train", pack = "test", title = "Atlas train", minLevel = 1, maxLevel = 60, steps = {
+	{ title = "Step 1", goals = { { t = "level", level = 60 } } },
+} }))
+Polestar.Engine.SetGuide("test/atlas-train")
+stub.advance(0.1)
+PolestarGuideFrame:Show()
+local advice
+Polestar.Engine.TrainingAdvice = function() return advice end
+local localT = { npc = 5497, npcName = "Jennea Cannon", map = 1453, x = 49.56, y = 85.8 }
+local function sample(a)
+	advice = a
+	Polestar.Fire("TRAIN_DUE", 26, localT)
+	Polestar.UI.GuideFrame.Render()
+	local card = _G.PolestarGuideFrameCards and _G.PolestarGuideFrameCards.train
+	return { place = card and card.Place:GetText() or false, clickable = card and card.psTrainer ~= nil or false }
+end
+local future = sample({ guide = true, steps = 10, title = "Ironforge" })
+local current = sample({ guide = true, steps = 1, title = "Ironforge" })
+local localPick = sample({ steps = 10, title = "Ironforge", trainer = localT })
+emit({ future = future, current = current, localPick = localPick })
+"#;
+	let out = emitted(&RunAddon { stubs: vec!["stub_world.lua"], addons: with_skins(), login: true, script: script.into(), ..Default::default() }).remove(0);
+	assert_eq!(out["future"]["place"], "In 10 steps \u{b7} Ironforge", "{out}");
+	assert_eq!(out["future"]["clickable"], false, "{out}");
+	assert_eq!(out["current"]["place"], "Current step", "{out}");
+	assert_eq!(out["current"]["clickable"], false, "{out}");
+	assert_eq!(out["localPick"]["place"], "Jennea Cannon", "{out}");
+	assert_eq!(out["localPick"]["clickable"], true, "{out}");
+}
