@@ -522,9 +522,11 @@ local function paintCard(card)
 	card:SetAlpha(card.psOff and 0.45 or 1)
 end
 
+-- The pointer repaints the card in the look it is drawn in (the settings
+-- window's house style, #5976).
 local function cardEnter(card)
 	card.psHover = true
-	paintCard(card)
+	Theme.Within(card, paintCard, card)
 	simpleTip(card)
 	local row = card.psRow
 	if row and row.psOnCardEnter then row.psOnCardEnter(card) end
@@ -532,7 +534,7 @@ end
 
 local function cardLeave(card)
 	card.psHover = nil
-	paintCard(card)
+	Theme.Within(card, paintCard, card)
 	hideTip(card)
 	local row = card.psRow
 	if row and row.psOnCardLeave then row.psOnCardLeave(card) end

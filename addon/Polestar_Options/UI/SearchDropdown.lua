@@ -226,7 +226,8 @@ function D.Show(text)
 		for _, s in ipairs(m.suggestions or {}) do items[#items + 1] = { kind = "suggest", text = s } end
 	end
 	lit = nil
-	layout()
+	-- In the list's look: the settings window's house style (#5976).
+	Theme.Within(list, layout)
 	if not list:IsShown() then
 		-- Out of its trigger as the menus come: a short fade and a 4px drop.
 		Anim.Anchor(list, "TOPRIGHT", box, "BOTTOMRIGHT", 0, -4)
@@ -250,7 +251,7 @@ function D.Step(delta)
 	local n = #items
 	if n == 0 then return end
 	if lit then lit = (lit - 1 + delta) % n + 1 else lit = delta > 0 and 1 or n end
-	for i = 1, n do paintLit(rows[i], i == lit) end
+	for i = 1, n do Theme.Within(list, paintLit, rows[i], i == lit) end
 end
 
 -- Pick row i: a suggestion searches for its words (the box keeps the

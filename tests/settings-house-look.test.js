@@ -139,6 +139,71 @@ test("#5976: under classic, the settings window's switches and dropdowns stay th
 	assert.equal(out.n, 0, `the game's control art inside the window: ${JSON.stringify(out.art)}`);
 });
 
+// What the pointer and the keyboard repaint stays in the house look too: a switch and a skin card given back their
+// resting colours when the pointer leaves, and the search list's lit row (the house's wash and bar, not the game
+// look's) with its words in the accent the window wears.
+test('#5976: under classic, hover and the search list repaint the settings window in the house look', () => {
+	const out = runAddon({
+		stubs: ['stub_world.lua', 'stub_ui.lua'],
+		saved: { Polestar: 'PolestarDB = { settings = {}, optionsLayout = "grouped" }' },
+		addons: [{ name: 'Polestar', files: ALL }],
+		script: `Polestar.UI.LoadOptions()
+			uistub.install()
+			stub.login()
+			local Theme, O = Polestar.Theme, Polestar.UI.Options
+			Polestar.Set("ui.skin", "classic")
+			Polestar.UI.ShowOptions("theme")
+			O.Select("theme", "Colour")
+			stub.advance(0.5)
+			local function colours(f)
+				local out = {}
+				for _, r in ipairs({ f:GetRegions() }) do
+					local c = r.GetVertexColor and { r:GetVertexColor() } or { r:GetTextColor() }
+					out[#out + 1] = string.format("%.3f %.3f %.3f %.3f", c[1], c[2], c[3], c[4] or 1)
+				end
+				for _, ch in ipairs({ f:GetChildren() }) do
+					for _, s in ipairs(colours(ch)) do out[#out + 1] = s end
+				end
+				return out
+			end
+			local function hover(f)
+				local rest = table.concat(colours(f), ";")
+				f:GetScript("OnEnter")(f)
+				f:GetScript("OnLeave")(f)
+				return rest == table.concat(colours(f), ";")
+			end
+			local card
+			for _, f in ipairs(stub.frames) do if rawget(f, "psPath") == "ui.skin" and rawget(f, "psCardBy") then card = f.psCardBy.halo end end
+			local out = { card = hover(card) }
+			O.Select("general")
+			stub.advance(0.5)
+			local switches = 0
+			for _, f in ipairs(stub.frames) do
+				if f:IsVisible() and rawget(f, "Track") and rawget(f, "Knob") and f:GetScript("OnEnter") then
+					switches = switches + 1
+					if not hover(f) then out.switch = false end
+				end
+			end
+			out.switches = switches
+			local box = O.frame.Search
+			box:SetFocus(); box:SetText("goal size"); stub.RunScript(box, "OnTextChanged", true)
+			stub.RunScript(box, "OnArrowPressed", "DOWN")
+			local list = PolestarOptionsMatches
+			for _, c in ipairs({ list:GetChildren() }) do
+				if c.psIndex == 1 then
+					out.lit = { c.Lit:IsShown(), c.Bar:IsShown() }
+					out.words = c.Text:GetText():find("|c" .. Theme.Within(list, Theme.Hex, "accent"), 1, true) ~= nil
+				end
+			end
+			emit(out)`,
+	}).emitted[0];
+	assert.equal(out.card, true, "a skin card's edge back as it rests when the pointer leaves");
+	assert.ok(out.switches > 3, `switches on the page: ${out.switches}`);
+	assert.equal(out.switch, undefined, "every switch's tones back as they rest when the pointer leaves");
+	assert.deepEqual(out.lit, [true, true], "the house's lit row: its wash and accent bar");
+	assert.equal(out.words, true, "the typed words in the window's accent");
+});
+
 // The arrow's Scheme, with no theme of its own, follows the windows' skin as chosen: greyed out under one that brings
 // its own colours, though the settings window around it draws in Polestar's.
 for (const [skin, state] of [['forever', 'disabled'], ['polestar', 'enabled']]) {

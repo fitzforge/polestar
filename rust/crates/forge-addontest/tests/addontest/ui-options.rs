@@ -2179,8 +2179,9 @@ fn the_dropdown_on_a_german_client_lists_the_german_labels_with_the_typed_word_l
 	}
 }
 
-// Every look draws the list (EVERY LOOK, EVERY TIME): the look's panel under it, its own ink for the lit words and
-// the muted line, its selected wash and accent bar on the lit row, or a game look's own lit row.
+// Every look draws the list (EVERY LOOK, EVERY TIME) as the settings window is drawn, in the house style whatever the
+// skin (#5976): the house panel under it, its ink for the lit words and the muted line, its selected wash and accent
+// bar on the lit row, the colours read where the list stands.
 #[test]
 fn the_dropdown_is_drawn_in_every_look_with_its_panel_its_inks_and_its_lit_row() {
 	let out = run_opts(
@@ -2198,9 +2199,9 @@ fn the_dropdown_is_drawn_in_every_look_with_its_panel_its_inks_and_its_lit_row()
 			press("DOWN")
 			local list, row = PolestarOptionsMatches, rowButton(1)
 			out[key] = { skin = rawget(list, "psSkin") and list.psSkin.skin or false,
-				words = D.Rows()[1].text:find("|c" .. T.Hex("accent"), 1, true) ~= nil,
-				label = same({ row.Text:GetTextColor() }, { T.Color("textDim") }), where = same({ row.Where:GetTextColor() }, { T.Color("textMuted") }),
-				lit = row.Lit:IsShown(), wash = same({ row.Lit:GetVertexColor() }, { T.Wash("selected") }), bar = row.Bar:IsShown() }
+				words = D.Rows()[1].text:find("|c" .. T.Within(list, T.Hex, "accent"), 1, true) ~= nil,
+				label = same({ row.Text:GetTextColor() }, { T.ColorIn(list, "textDim") }), where = same({ row.Where:GetTextColor() }, { T.ColorIn(list, "textMuted") }),
+				lit = row.Lit:IsShown(), wash = same({ row.Lit:GetVertexColor() }, { T.Within(list, T.Wash, "selected") }), bar = row.Bar:IsShown() }
 			press("ESCAPE")
 		end
 		emit(out)"#
@@ -2212,19 +2213,17 @@ fn the_dropdown_is_drawn_in_every_look_with_its_panel_its_inks_and_its_lit_row()
 	let looks = out.as_object().unwrap();
 	assert_eq!(looks.len(), 6, "{out}");
 	for (key, v) in looks {
-		let game = ["forever", "blizzard", "classic"].contains(&key.as_str());
 		assert_eq!(
 			v,
-			&json!({ "skin": key, "words": true, "label": true, "where": true, "lit": !game, "wash": true, "bar": !game }),
-			"{key}: the look's panel and inks; a game look draws its own lit row"
+			&json!({ "skin": "polestar", "words": true, "label": true, "where": true, "lit": true, "wash": true, "bar": true }),
+			"{key}: the house panel and inks, its lit row, as the settings window around it"
 		);
 	}
 }
 
 // The page never shows through the dropdown (Classic let the rows under it show, 0.4.0): in every look the list
-// stands on the look's menu ground at full strength, under whatever the look draws (a translucent tile, the client's
-// menu art, a skin's paper), 3 in from its edge; and the game looks paint it as the menu it is, not as a card inside
-// the window (Classic's card box was 60% grey).
+// stands on its menu ground at full strength, under whatever its panel draws, 3 in from its edge. It is drawn as the
+// settings window is (the house style whatever the skin, #5976), so the colour is read where the list stands.
 #[test]
 fn the_dropdown_is_opaque_in_every_look_the_page_never_shows_through() {
 	let out = run_opts(
@@ -2242,21 +2241,17 @@ fn the_dropdown_is_opaque_in_every_look_the_page_never_shows_through() {
 			local b = list.Backing
 			local layer, sub = b:GetDrawLayer()
 			local r, g, bb, a = b:GetVertexColor()
-			local mr, mg, mb = T.Color("menuBg")
-			-- Every other ground of the list's own lies over it; the darkest-drawn of them, its alpha.
-			local under, tile = true, nil
+			local mr, mg, mb = T.ColorIn(list, "menuBg")
+			-- Every other ground of the list's own lies over it.
+			local under = true
 			for _, t in ipairs({ list:GetRegions() }) do
 				local l, s = t:GetDrawLayer()
-				if t ~= b and t:IsShown() and l == "BACKGROUND" then
-					if s <= sub then under = false end
-					if s == -6 then tile = select(4, t:GetVertexColor()) end
-				end
+				if t ~= b and t:IsShown() and l == "BACKGROUND" and s <= sub then under = false end
 			end
 			local _, _, _, x1, y1 = b:GetPoint(1)
 			local _, _, _, x2, y2 = b:GetPoint(2)
 			out[key] = { shown = b:IsShown(), layer = layer, sub = sub, alpha = a * (b:GetAlpha() or 1), under = under,
-				colour = math.abs(r - mr) + math.abs(g - mg) + math.abs(bb - mb) < 0.01, inset = { x1, y1, x2, y2 },
-				menuTile = key ~= "classic" or (tile ~= nil and tile > 0.9) }
+				colour = math.abs(r - mr) + math.abs(g - mg) + math.abs(bb - mb) < 0.01, inset = { x1, y1, x2, y2 } }
 			press("ESCAPE")
 		end
 		emit(out)"#
@@ -2271,8 +2266,8 @@ fn the_dropdown_is_opaque_in_every_look_the_page_never_shows_through() {
 		assert_eq!(
 			v,
 			&json!({ "shown": true, "layer": "BACKGROUND", "sub": -8, "alpha": 1, "under": true, "colour": true,
-				"inset": [3, -3, -3, 3], "menuTile": true }),
-			"{key}: the menu ground at full strength under the look's own panel; Classic's tooltip, not the card box"
+				"inset": [3, -3, -3, 3] }),
+			"{key}: the menu ground at full strength under the list's own panel"
 		);
 	}
 }

@@ -1807,13 +1807,15 @@ do
 		if down and not W.Enabled(self) then return end
 		Anim.To(self.psSquish, "value", self.psPress or 0, down and 1 or 0, PRESS, "out")
 	end
+	-- (The pointer's and the gamepad's repaints run in the switch's look: in
+	-- the settings window, the house style's tones, #5976.)
 	local function switchFocus(self, on)
 		self.psPadFocus = on or nil
-		if self.psToneOn then toggleRefresh(self) end
+		if self.psToneOn then Theme.Within(self, toggleRefresh, self) end
 	end
 
-	function SwitchOn.enter(self) self.psEnter(self); switchHover(self, true) end
-	function SwitchOn.leave(self) self.psLeave(self); switchHover(self, false) end
+	function SwitchOn.enter(self) self.psEnter(self); Theme.Within(self, switchHover, self, true) end
+	function SwitchOn.leave(self) self.psLeave(self); Theme.Within(self, switchHover, self, false) end
 	function SwitchOn.down(self, button) if button == "LeftButton" then switchPress(self, true) end end
 	function SwitchOn.up(self) switchPress(self, false) end
 	local function switchEvents(b, enter, leave)
