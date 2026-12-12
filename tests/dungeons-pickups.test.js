@@ -15,11 +15,7 @@ const { runAddon } = require('./helpers/lua');
 // Quest ids 990xx are made up for this world.
 function runPickups(script, opts = {}) {
 	const { logged = '' } = opts;
-	const [out] = runAddon({
-		stubs: ['stub_world.lua'],
-		addons: ['Polestar'],
-		login: true,
-		script: `
+	const setup = `
 local w = stub.world
 w.level, w.race, w.raceName, w.faction = 30, "Human", "Human", "Alliance"
 w.class, w.className = "PALADIN", "PALADIN"
@@ -115,8 +111,13 @@ local function shape(def)
 	end
 	return out
 end
-${script}
-`,
+`;
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar'],
+		login: true,
+		saved: opts.restore ? { Polestar: setup + opts.restore } : undefined,
+		script: opts.restore ? script : setup + script,
 	}).emitted;
 	return out;
 }
@@ -190,6 +191,24 @@ emit({ id = def and def.id, n = def and #def.steps })
 `);
 	assert.equal(out.id, 'lookup/pickups/dungeon-a,dungeon-b');
 	assert.ok(out.n > 0);
+});
+
+test('#6160: a restored combined pickup tab plans from the position first available at world entry', () => {
+	const gid = 'lookup/pickups/dungeon-a,dungeon-b';
+	const out = runPickups(`
+local guide = Polestar.Engine.GetGuide()
+emit({ id = guide.id, first = guide.steps[1].title })
+`, { restore: `
+PolestarCharDB = { schema = 1, tabs = { "${gid}" }, activeTab = 1 }
+C.Load = function() return true end
+local fire = stub.fire
+w.moveTo(nil, nil, nil)
+stub.fire = function(event, ...)
+	if event == "PLAYER_ENTERING_WORLD" then w.moveTo(9001, 60, 50) end
+	return fire(event, ...)
+end
+` });
+	assert.deepEqual(out, { id: gid, first: 'Giver Fifty' });
 });
 
 // Several dungeons' hand-in trip (Dungeons/Handin.lua, Dungeons.HandinsGuide and Dungeons.HandInAll): after the
