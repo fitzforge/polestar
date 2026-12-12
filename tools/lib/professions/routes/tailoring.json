@@ -51,7 +51,7 @@
 				"Horde": [4576]
 			},
 			"route": [
-				{ "from": 140, "to": 150, "recipe": 3865, "count": 23, "mats": { "4338": 115 }, "keep": "them for the leggings at 185" },
+				{ "from": 140, "to": 150, "recipe": 3865, "count": 23, "mats": { "4338": 115 }, "keep": "them for the leggings at 185", "requireSkill": true, "note": "Each extra bolt for skill takes 5 more Mageweave Cloth." },
 				{ "make": 3839, "count": 80, "mats": { "4306": 320 }, "for": "the vests" },
 				{ "from": 150, "to": 170, "recipe": 8791, "count": 20, "mats": { "4305": 80, "2604": 40, "2321": 40 } },
 				{ "make": 3839, "count": 68, "mats": { "4306": 272 }, "for": "the pantaloons" },
