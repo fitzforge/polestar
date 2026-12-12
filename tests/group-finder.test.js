@@ -1535,7 +1535,6 @@ emit(accepted)
 	assert.equal(acceptedOtherZone, 0, 'different zone invite is NOT auto-accepted');
 });
 
-<<<<<<< HEAD
 test('pre-accept escort: RowWanted shows button on escort accept rows (hides on non-escort/done/skipped) and clicking it searches', () => {
 	const [
 		escortFlag, escortKnownId, escortDone, escortSkipped, nonEscortAccept,
