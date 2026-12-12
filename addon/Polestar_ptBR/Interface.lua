@@ -1478,6 +1478,10 @@ L["Transmogrifier"] = "Transmogrificador"
 L["No %s for your side."] = "Nenhum %s para o seu lado."
 L["Battlemaster"] = "Mestre de Batalha"
 L["Point the arrow at the nearest trainer, class trainer, repair, reagents, vendor, innkeeper, bank, mailbox, auction house, flight master, stable master or battlemaster"] = "Apontar a seta para o instrutor, instrutor de classe, conserto, reagentes, mercador, estalajadeiro, banco, caixa de correio, casa de leilões, mestre de voo, mestre de estábulo ou mestre de batalha mais próximo"
+-- L["Friendly auction house"] = ""
+-- L["Friendly"] = ""
+-- L["Neutral auction house"] = ""
+-- L["Any"] = ""
 
 -- Nav/Prompts.lua
 L["travel button: Hearth"] = "Pedra de Regresso"
@@ -4972,7 +4976,6 @@ L["How solid the arrow and its text are."] = "Quão opacos ficam a seta e seu te
 L["Glow"] = "Brilho"
 L["The soft light under the flat arrow, behind the arrival ring and behind a travel instruction's sign."] = "A luz suave sob a seta plana, atrás do anel de chegada e atrás do sinal de uma instrução de viagem."
 L["On arrival the ring breathes, and the skins' check follows the ring. Off: a still ring, the check at once."] = "Na chegada o anel pulsa, e a marca de visto dos temas acompanha o anel. Desativado: um anel parado e a marca na hora."
-L["Turning"] = "Giro"
 L["How quickly the arrow swings round to a new direction. Only its movement on screen: where it points is the same."] = "Quão rápido a seta gira para uma nova direção. Só o movimento na tela: para onde ela aponta não muda."
 L["Snappy"] = "Ágil"
 L["Smooth"] = "Suave"
@@ -5030,6 +5033,9 @@ L["The estimated time under the distance, and the arrow's last line, against the
 -- L["Dedicated theme"] = ""
 -- L["The skin the arrow is drawn in: its colours, dart, glow and text. The windows' (the default), or another, so the arrow keeps one look whatever skin the windows wear."] = ""
 -- L["The colour scheme the arrow is drawn in, on Polestar's own look: the windows' (the default), or another. A skin that brings its own colours greys this out."] = ""
+-- L["Basic"] = ""
+-- L["Themed 3D arrows"] = ""
+-- L["Turn speed"] = ""
 
 -- Nav/PinsOptions.lua
 L["Show node spawns for my gathering guides"] = "Mostrar pontos de surgimento para meus guias de coleta"
@@ -5448,7 +5454,6 @@ L["The size of Polestar's text, apart from the window scale. The guide window ha
 -- L["Skins from other addons. A click puts one on; right-click goes back to Polestar's own look."] = ""
 -- L["Pick a clean background tint for every Polestar window, or leave it on Skin default to match your chosen theme. Use the colour swatch beside Background to pick any custom colour."] = ""
 -- L["Muted text"] = ""
--- L["Skins from other addons. A click puts one on; right-click goes back to Polestar's own look."] = ""
 
 -- UI/Looks/GuideWindow.lua
 L["Marshal Dughan"] = "Delegado Durão"
@@ -5610,15 +5615,6 @@ L["Where the cards round the window stand (Optional, While you're here, Along th
 -- L["Quests of later steps you can pick up or hand in on your way, under the step (Atlas: their card)."] = ""
 -- L["Your group's progress on the step's quests, under the step (Atlas: their card)."] = ""
 -- L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, under Layout."] = ""
--- L["Polestar's layout always folds finished goals into one line. Pick a layout that keeps them, such as Atlas, under Essentials > Layout."] = ""
--- L["Polestar's layout draws the Journey under the step. Pick a layout with more Journey styles, such as Atlas, under Essentials > Layout."] = ""
--- L["Panels & cards"] = ""
--- L["The quests close by you can do on the way, in the window (Atlas: their card). Off, they still show on the arrow and the map."] = ""
--- L["Polestar's layout shows optional goals in the step. Pick a layout with cards, such as Atlas, under Essentials > Layout."] = ""
--- L["The step's optional goals on a card of their own (Atlas). Off, they stay in the step's rows."] = ""
--- L["Quests of later steps you can pick up or hand in on your way, under the step (Atlas: their card)."] = ""
--- L["Your group's progress on the step's quests, under the step (Atlas: their card)."] = ""
--- L["Polestar's layout keeps its notices on the window. Pick a layout with cards, such as Atlas, under Essentials > Layout."] = ""
 -- L["Polestar's own layout: the step, its parts and Up next in one window."] = ""
 -- L["The whole window: the tabs, the step bar, the step and its parts, Up next and the progress bar."] = ""
 -- L["Alpha: super compact is new and may still change."] = ""
@@ -7059,6 +7055,9 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Keybinds & Gamepad"] = ""
 -- L["Keyboard shortcuts, action keybindings and gamepad controls for Polestar."] = ""
 
+-- GroupFinder/UI/PartyBox.lua
+-- L["not accepted"] = ""
+
 -- No longer in the code (its English changed or it went away): reuse or delete.
 -- L["Back to %s"] = "Voltar para %s"
 -- L["Your own quests as a guide, in a tab of its own: the arrow takes them in the order that gets the most done for the walk, or nearest first, or the most XP a minute (/polestar free). Press again to go back to your guide."] = "Suas próprias missões como guia, em uma aba própria: a seta as leva na ordem que mais rende pelo caminho, ou a mais próxima primeiro, ou mais EXP por minuto (/polestar free). Pressione de novo para voltar ao seu guia."
@@ -7781,3 +7780,4 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Transport sound"] = "Som de transporte"
 -- L["Language, sounds, profiles and gamepad."] = "Idioma, sons, perfis e controle."
 -- L["Most used"] = "Mais usados"
+-- L["Turning"] = "Giro"

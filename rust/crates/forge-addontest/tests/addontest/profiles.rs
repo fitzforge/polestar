@@ -804,7 +804,7 @@ fn a_new_profile_starts_from_the_current_settings_unless_defaults_is_picked() {
 	assert_eq!(out["asked"], "Your current settings", "the current settings unless the player picks otherwise");
 	assert_eq!(out["mine"], json!(["Mine", 1.2, "hearth", false]), "the new profile in use, the setup carried, the question gone");
 	assert_eq!(out["picked"], "Defaults");
-	assert_eq!(out["fresh"], json!(["Fresh", 1, "polestar"]), "Defaults: every setting at its default");
+	assert_eq!(out["fresh"], json!(["Fresh", 1, "celestial"]), "Defaults: every setting at its default");
 	assert_eq!(out["again"], "Your current settings", "each new profile asks afresh");
 	assert_eq!(out["copying"], false, "Copy copies the profile it is of: no question");
 	assert_eq!(out["default"], json!([1.2]), "the profile it started from keeps its own");

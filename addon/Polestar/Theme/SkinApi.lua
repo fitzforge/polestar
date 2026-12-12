@@ -588,7 +588,7 @@ end
 -- and scheme too (nav.arrowTheme, nav.arrowScheme; "" is the windows').
 local function wantSkin(skin)
 	if type(skin) ~= "string" or skin == "" then return end
-	local up = Theme.SKIN_UPGRADE and Theme.SKIN_UPGRADE[skin]
+	local up = not Theme._testShowHidden and Theme.SKIN_UPGRADE and Theme.SKIN_UPGRADE[skin]
 	if up and not SKINS[up] then Theme.LoadSkinAddon(up) end
 	if not SKINS[skin] then Theme.LoadSkinAddon(skin) end
 end

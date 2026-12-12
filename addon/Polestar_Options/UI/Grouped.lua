@@ -1919,7 +1919,7 @@ function render(opts)
 		local curHost = rawget(view, "PreviewHost")
 		if prevHost and prevHost ~= curHost then prevHost:Hide() end
 		local wasVisible = curHost ~= nil and curHost:IsVisible()
-		UI.Preview.Place(w, view, previewTab, sideW - 24, max(80, room - 24) / UI.Preview.MAX)
+		UI.Preview.Place(w, view, previewTab, sideW - 24, max(80, room - 24) / UI.Preview.MAX, opts.fresh)
 		local host = rawget(view, "PreviewHost")
 		local hh = w.psPreviewH or 0
 		W.ShellPreview(w, nil)
@@ -2030,9 +2030,9 @@ end
 
 -- The page on screen laid out again in place (a new size or font, a section
 -- shown or hidden, a dependency's switch). -> handled
-function G.Relayout()
+function G.Relayout(fresh)
 	if not (G.On() and shown) then return false end
-	render({ keep = true })
+	render({ keep = true, fresh = fresh })
 	return true
 end
 

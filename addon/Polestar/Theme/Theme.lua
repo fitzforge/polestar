@@ -727,8 +727,8 @@ function Theme.SkinId()
 	if drawing.id then return drawing.id end
 	if skinMemo and skinMemo.id then return skinMemo.id end
 	local k = get("ui.skin")
-	local up = CURATED.upgrade[k]
-	if up and SKINS[up] and not FAILED[up] and (Theme._testShowHidden or not HIDDEN_SKINS[up]) then
+	local up = not Theme._testShowHidden and CURATED.upgrade[k]
+	if up and SKINS[up] and not FAILED[up] and not HIDDEN_SKINS[up] then
 		k = up
 	end
 	local id = "polestar"
@@ -754,17 +754,32 @@ function Theme.SkinChoices()
 		local s = SKINS[id]
 		if not (s and (Theme._testShowHidden or not HIDDEN_SKINS[id])) then return end
 		added[id] = true
+		local own = s.builtin or s.addon == "Polestar"
 		if s.builtin then
 			out[#out + 1] = { value = id, text = s.label(), group = CURATED.group[id] }
 		else
 			out[#out + 1] = {
 				value = id, text = s.name, addon = s.addon,
-				desc = s.desc, author = s.author, group = CURATED.group[id],
+				desc = s.desc, author = s.author, group = own and CURATED.group[id] or nil,
 			}
 		end
 	end
 	for _, id in ipairs(CURATED.order) do
-		addChoice(id)
+		if CURATED.group[id] ~= "game" then
+			local s = SKINS[id]
+			if s and (s.builtin or s.addon == "Polestar") then addChoice(id) end
+		end
+	end
+	for _, id in ipairs(Theme.SKIN_ORDER) do
+		local s = SKINS[id]
+		if s and s.builtin and not GAME_SKINS[id] then
+			local up = CURATED.upgrade[id]
+			local superseded = up and SKINS[up] and not FAILED[up] and not Theme._testShowHidden
+			if not superseded then addChoice(id) end
+		end
+	end
+	for _, id in ipairs(CURATED.order) do
+		if CURATED.group[id] == "game" then addChoice(id) end
 	end
 	for _, id in ipairs(Theme.SKIN_ORDER) do
 		local up = CURATED.upgrade[id]

@@ -88,7 +88,13 @@ local painted = {}
 for _, f in ipairs(stub.frames) do if rawget(f, "psSkin") and f.psSkin.skin then painted[#painted + 1] = f end end
 local function hover(b) local hl = b and rawget(b, "Hl"); return hl and { hl:GetVertexColor() } or false end
 local out = { missing = table.concat(missing, ","), painted = #painted, skins = {} }
-for _, key in ipairs(T.SKIN_ORDER) do
+local BUILT_IN = { "polestar", "halo", "hearth", "forever", "blizzard", "classic" }
+local OWN_SKINS = {
+	"celestial", "obsidian", "folio", "tactical", "halo_craft", "rose_pine", "nord", "ember", "mocha",
+	"forest", "class_warrior", "class_paladin", "class_hunter", "class_rogue", "class_priest", "class_shaman", "class_mage", "class_warlock",
+	"vellum", "lumen", "beacon", "aurora", "hairline", "umbra", "waymark", "lanterns", "sheen", "atlas",
+}
+for _, key in ipairs(BUILT_IN) do
 	Polestar.Set("ui.skin", key)
 	-- Every skinned frame in the skin in use: one that shows at once, one hidden by a frame above it (a
 	-- closed window's part) as that frame shows (each hidden frame above it shown, then hidden again).
@@ -126,7 +132,7 @@ for _, key in ipairs(T.SKIN_ORDER) do
 end
 -- Our skins (Polestar_Skins): the guide kinds' parts painted in each.
 out.own = {}
-for _, key in ipairs({ "vellum", "lumen", "beacon", "aurora", "hairline", "umbra", "waymark", "lanterns", "sheen", "atlas" }) do
+for _, key in ipairs(OWN_SKINS) do
 	Polestar.Set("ui.skin", key)
 	out.own[key] = { registered = T.SkinInfo(key) ~= nil, kind = kindSkins() }
 end
@@ -162,11 +168,11 @@ local function pairSkins()
 	return p
 end
 out.pair = {}
-for _, key in ipairs(T.SKIN_ORDER) do
+for _, key in ipairs(BUILT_IN) do
 	Polestar.Set("ui.skin", key)
 	out.pair[key] = pairSkins()
 end
-for _, key in ipairs({ "vellum", "lumen", "beacon", "aurora", "hairline", "umbra", "waymark", "lanterns", "sheen", "atlas" }) do
+for _, key in ipairs(OWN_SKINS) do
 	Polestar.Set("ui.skin", key)
 	out.pair[key] = pairSkins()
 end
@@ -212,14 +218,14 @@ fn switching_the_skin_restyles_the_flight_timer_and_every_polestar_frame_live_13
 	// A paired guide's two skill meters (UI/GuideFrameKindCraft.lua): both rows shown, their names in the skill colour and
 	// their bars' tracks in the progress wash of the skin in use, in every look.
 	let pair = out["pair"].as_object().unwrap();
-	assert_eq!(pair.len(), 16, "every look swept");
+	assert_eq!(pair.len(), 34, "every look swept");
 	for (key, p) in pair {
 		assert_eq!(p, &json!({ "shown": true, "name": [true, true], "track": [true, true] }), "{key}: the paired guide's meters painted in it");
 	}
 	assert_ne!(skins["polestar"]["wash"], skins["hearth"]["wash"], "the skins' hover washes differ");
 	assert!(skins["polestar"]["item"] != json!(false), "the quest item button was built");
 	let own = out["own"].as_object().unwrap();
-	assert_eq!(own.len(), 10, "every skin of Polestar_Skins swept");
+	assert_eq!(own.len(), 28, "every skin of Polestar_Skins swept");
 	for (key, s) in own {
 		assert_eq!(s["registered"], true, "{key}: registered");
 		for (name, skin) in s["kind"].as_object().unwrap() {

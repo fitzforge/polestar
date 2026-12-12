@@ -592,12 +592,14 @@ function P.Band(parent, opts)
 			-- the window gives it less the parts over and under the element
 			-- (the hint line too, as it then says so).
 			local below = (labels and (LINE_GAP + LINE_H) or 0) + BAND_PAD
-			local k = min(1, (width - 2 * BAND_SIDE) / max(1, w))
+			local kw = min(1, (width - 2 * BAND_SIDE) / max(1, w))
+			local k = kw
 			if room then k = min(k, (room - y - below) / max(1, h)) end
 			if k < 0.995 and room then k = min(k, (room - y - below - LINE_GAP - LINE_H) / max(1, h)) end
 			k = max(0.05, k)
 			if k >= 0.995 then k = 1 end
 			self.psFit = k
+			self.psHeightBound = room ~= nil and (k < kw or (y + h * k + below) > room)
 			local left = floor((width - w * k) / 2 + 0.5)
 			place(left, y, k)
 			local foot = y + h * k
@@ -996,7 +998,9 @@ function P.Place(win, view, t, width, room, fresh)
 	if bands[f] then
 		host.Line:Hide()
 		local ok, h
-		if fresh and f:IsVisible() and not f.psDirty and f.psWidth == width and f.psRoom == maxH and f.psHeight then
+		if fresh and f:IsVisible() and not f.psDirty and f.psWidth == width and f.psHeight
+			and (f.psRoom == maxH or (not f.psHeightBound and f.psHeight <= maxH)) then
+			f.psRoom = maxH
 			ok, h = true, f.psHeight
 		else
 			ok, h = pcall(f.Layout, f, width, maxH)

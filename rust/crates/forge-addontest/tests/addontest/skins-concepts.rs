@@ -78,9 +78,13 @@ local out = {{ id = {id:?}, notes = {{}}, runs = {{}} }}
 for _, l in ipairs(Polestar.DebugLog(800)) do
 	if tostring(l):find("(Polestar)", 1, true) then out.notes[#out.notes + 1] = tostring(l) end
 end
-local listed
+local listed, listedHidden
 for _, c in ipairs(T.SkinChoices()) do if c.value == {id:?} then listed = c.addon end end
+T._testShowHidden = true
+for _, c in ipairs(T.SkinChoices()) do if c.value == {id:?} then listedHidden = c.addon end end
+T._testShowHidden = false
 out.listed = listed or false
+out.listedHidden = listedHidden or false
 Polestar.Set("ui.shown", true)
 eachVariant({id:?}, {{ {v} }}, function(variant)
 	local info = T.SkinInfo({id:?})
@@ -112,7 +116,8 @@ fn loads_and_paints(out: &Value, skin: &str, variants: &[&str]) {
 	// An empty Lua table is emitted as {} (no array to tell it by).
 	let notes = &out["notes"];
 	assert!(notes.as_array().is_some_and(Vec::is_empty) || notes.as_object().is_some_and(serde_json::Map::is_empty), "{skin}: refused or corrected: {notes}");
-	assert_eq!(out["listed"], "Polestar", "{skin}: in the skin picker as Polestar's");
+	assert_eq!(out["listed"], false, "{skin}: retired from the default skin picker once curated skins are installed");
+	assert_eq!(out["listedHidden"], "Polestar", "{skin}: still listed as Polestar's under _testShowHidden");
 	let runs = out["runs"].as_array().unwrap();
 	assert_eq!(runs.len(), variants.len().max(1), "{skin}: every variant painted");
 	for r in runs {
