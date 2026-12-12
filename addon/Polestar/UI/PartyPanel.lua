@@ -293,6 +293,10 @@ function PP.Toggle(arg)
 		return
 	end
 	if type(arg) == "string" and arg:lower() == "sync" then return ns.Party.RequestSync() end
+	-- /polestar party follow [name], /polestar party unfollow
+	local cmd, rest = (type(arg) == "string" and arg or ""):match("^%s*(%S*)%s*(.-)%s*$")
+	if cmd:lower() == "follow" then return ns.Party.Follow(rest) end
+	if cmd:lower() == "unfollow" then return ns.Party.Unfollow() end
 	if F and F:IsShown() then return ns.Set("party.panel", false) end
 	ns.Set("party.panel", true)
 	if not (F and F:IsShown()) then

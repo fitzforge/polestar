@@ -131,6 +131,10 @@ ns.UI.GuideFrame.Part(function(GF)
 		local view = GF.View()
 		local E = Engine()
 		local g = E and E.GetGuide and E.GetGuide()
+		-- Following a party member (Party.Follow): the one notice, the guide being theirs.
+		local P = ns.Party
+		local fw = P and P.Following and P.Following()
+		if fw then return "following", { name = fw.name, step = view and view.index, note = fw.note, help = fw.help } end
 		-- On the way to a nearby service, a dungeon or a trainer (Nav.StartTrip),
 		-- or to a point of the player's own: the way back first.
 		local t = navTrip()
@@ -531,6 +535,41 @@ ns.UI.GuideFrame.Part(function(GF)
 			local h = floor(9 + banner.Text:GetStringHeight() + 9 + 0.5)
 			banner:SetHeight(h)
 			return h
+		elseif kind == "following" then
+			banner.Icon:SetTexture(Theme.Media("icon-group"))
+			-- What can't be followed here, under the name (Party.Following().note).
+			local text = string.format(L["Following %s"], n.name)
+			local note, why = n.note, n.note and n.note.why
+			local line
+			if note and note.kind == "preview" then
+				line = L["Their step isn't one for your character: shown as a preview of what they do."]
+			elseif note and note.kind == "near" then
+				line = note.title and string.format(L["Their step, %s, isn't one for your character: your nearest step shows until they're back on one of yours."], ns.Quoted(note.title) or note.title)
+					or L["Their step isn't one for your character: your nearest step shows until they're back on one of yours."]
+			elseif note and note.kind == "free" then
+				line = L["They're in Free mode, which following doesn't support: its guide is their own quest log. Your guide stays as it is."]
+			elseif note and note.kind == "wait" then
+				line = L["Waiting for their step: they need Polestar with party sync on."]
+			elseif note and why == "c" then
+				line = L["Their guide isn't for your character: your guide stays as it is."]
+			elseif note and why == "s" then
+				line = L["Your copy of their guide lacks their step: your guide stays as it is."]
+			elseif note and why == "room" then
+				line = L["No room for another guide tab: close one to follow them."]
+			elseif note and note.kind == "cant" then
+				line = L["You don't have their guide, or its guide pack is off: your guide stays as it is."]
+			end
+			if line then text = text .. "\n" .. line end
+			-- Their class can bring you along (Party.Following().help).
+			local help = n.help
+			if help and help.kind == "portal" then
+				text = text .. "\n" .. string.format(L["%s is a mage: ask them for a portal to %s."], n.name, L[help.city] or help.city)
+			elseif help and help.kind == "summon" then
+				text = text .. "\n" .. string.format(L["%s is a warlock and in another zone: ask them for a summon (two of the party at their side help cast it)."], n.name)
+			end
+			banner.Text:SetText(text)
+			placeLink(banner.Jump, L["Stop following"], 0, -4)
+			banner.Close:Hide()
 		elseif kind == "closedTab" then
 			banner.Icon:SetTexture(Theme.Media("close"))
 			banner.Text:SetText(string.format(L["Closed %s"], n.title))
@@ -909,7 +948,9 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.TakeBanner()
 		local kind, n = bannerNotice()
 		local E = Engine()
-		if kind == "trip" then
+		if kind == "following" then
+			if ns.Party and ns.Party.Unfollow then ns.Party.Unfollow() end
+		elseif kind == "trip" then
 			ns.Nav.EndTrip()
 		elseif kind == "own" then
 			ns.Nav.BackToGuide()
@@ -1037,7 +1078,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		elseif kind == "away" then
 			-- Looking ahead or back: closed for this step (awayNotice), another step has its own
 			notices.away = n.guideId .. ":" .. n.index
-		elseif kind == "group" or kind == "lost" or kind == "dungeon" or kind == "dungeonRun" or kind == "faction" then
+		elseif kind == "group" or kind == "lost" or kind == "dungeon" or kind == "dungeonRun" or kind == "faction" or kind == "following" then
 			-- a group quest, a lost one or a dungeon is answered, never dismissed
 		elseif kind == "log" then
 			notices.logSeen = n.key
@@ -1090,6 +1131,10 @@ ns.UI.GuideFrame.Part(function(GF)
 				notices.skipped = nil
 				if F:IsShown() and ns.IsLoggedIn() then GF.Layout() end
 			end)
+		end)
+		-- Following someone or not: the follow card comes or goes.
+		ns.On("PARTY_FOLLOW_CHANGED", function()
+			if F and ns.IsLoggedIn() then GF.Layout() end
 		end)
 		-- GUIDE_OUTLEVELED(guideId, suggestedId): the player has outgrown the guide
 		-- in the active tab; offer the suggested one until dismissed or taken.

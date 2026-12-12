@@ -48,6 +48,26 @@ test('opening a "Then:" line brings it and its goals into sight', () => {
 	assert.ok(out.row[0] < out.bottom, `its goal is in sight: ${JSON.stringify(out)}`);
 });
 
+// The follow banner says what can't be followed here, under the name.
+test('the follow banner says when their step is not yours, or they are in Free mode', () => {
+	const out = run(`
+		uistub.setGuide(uistub.elwynn, 3)
+		local banner = GF.parts.banner
+		local function lay(note)
+			local h = GF.LayoutBanner(420, true, "following", { name = "Maithys", note = note })
+			emit({ h = h, text = banner.Text:GetText() })
+		end
+		lay(nil)
+		lay({ kind = "near", title = "Vehena" })
+		lay({ kind = "free" })
+		emit({ text = (function() GF.LayoutBanner(420, true, "following", { name = "Maithys", help = { kind = "portal", city = "Orgrimmar" } }); return banner.Text:GetText() end)() })`);
+	assert.equal(out[0].text, 'Following Maithys');
+	assert.match(out[1].text, /^Following Maithys\nTheir step, .Vehena., isn't one for your character/);
+	assert.ok(out[1].h > out[0].h, 'the banner grows for its line');
+	assert.match(out[2].text, /Free mode, which following doesn't support/);
+	assert.match(out[3].text, /Maithys is a mage: ask them for a portal to Orgrimmar\./);
+});
+
 test("a banner's second action that would be cut takes its own line, and the banner grows for it", () => {
 	const [narrow, wide] = run(`
 		uistub.setGuide(uistub.elwynn, 3)

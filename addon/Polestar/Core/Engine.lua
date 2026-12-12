@@ -118,6 +118,12 @@ local guide -- the tab's guide table or nil
 local current -- current step index (pin or computed), nil when none
 local computed -- first open step by live state, nil when the guide is complete
 local pin, pinDone -- Prev/Next/Goto view of another step than the live one, and its done state
+-- Following a party member (Quests/Party.lua, Party.Follow): { perspective, blocked } while on, else nil.
+-- The guide is theirs to move: the player's own moves (steps, tabs, ticks, skips, answers) do nothing
+-- (`blocked()` says why), the step on screen stays where Party puts it (Engine.FollowRun) whether it gets done
+-- or is the live step, and `perspective(s, g, goal, status, cur, max)` gives each goal's state as the
+-- member has it. Own.lockBypass: Party's own moves, inside FollowRun.
+Own.followLock, Own.lockBypass, Own.theirView = nil, false, false
 local aim -- the goal the player chose for the arrow in the current step (session), or nil
 local passedUpTo = 0 -- steps 1..passedUpTo had their transient goals latched
 local autoChain, sawIncomplete -- may chain to `next` on completion
@@ -6241,6 +6247,10 @@ end
 -- answer asked while an `either` set of step s asks its members by their own
 -- state (Own.eitherIn) is not the goal's answer: it is never kept.
 goalDone = function(s, g, goal)
+	-- While following, what the window and the arrow read (Own.theirView) is the member's state; the
+	-- route's own reckoning (the live step, latches, automation) stays yours. Never kept in the memo.
+	local fl = Own.followLock
+	if fl and fl.done and Own.theirView then return fl.done(s, g, goal, Own.goalDoneLive(s, g, goal)) end
 	local memo = Own.doneMemo
 	if not memo or Own.eitherIn[s] then return Own.goalDoneLive(s, g, goal) end
 	local row = memo[s]
@@ -8481,6 +8491,11 @@ local function goalView(s, g, goal, stepStatus, group, skipPurpose)
 		status = "na"
 	else
 		status, cur, max, label, pkind = goalStatus(s, g, goal, stepStatus == "current")
+		local fl = Own.followLock
+		if fl and fl.perspective then
+			local ok, st, c, m = pcall(fl.perspective, s, g, goal, status, cur, max)
+			if ok and st then status, cur, max = st, c, m end
+		end
 	end
 	local progress = (cur and max) and { cur = cur, max = max, label = label, kind = pkind or "count" } or nil
 	local verb, subject, kind, detail = describe(goal, s)
@@ -9186,7 +9201,17 @@ end
 -- late leads ahead of the step's errands (Own.timedAim). A flight step leads
 -- to the flight's end while the travel planner flies there (Own.flyAim), past
 -- the flight master it names.
+-- The arrow while following reads the member's state (Own.theirView, goalDone).
 function Own.workWaypoint()
+	if not Own.followLock then return Own.workWaypointOwn() end
+	local was = Own.theirView
+	Own.theirView = true
+	local ok, wp = pcall(Own.workWaypointOwn)
+	Own.theirView = was
+	if not ok then error(wp, 0) end
+	return wp
+end
+function Own.workWaypointOwn()
 	if not current or Guides.OtherFaction(guide, player) or (current == computed and (Own.startGate(guide) or Own.awayStart(guide))) then return nil end
 	local goals = guide.steps[current].goals
 	if aim then
@@ -11419,6 +11444,7 @@ end
 
 -- The row's Skip: the quest is skipped (Engine.SkipQuest) and the row goes.
 function Engine.SkipBehind(q)
+	if Own.locked() then return nil end
 	local b = guide and ns.CharState().behind
 	if type(b) == "table" and b[guide.id] then b[guide.id][q] = nil end
 	return Engine.SkipQuest(q, true)
@@ -11644,12 +11670,12 @@ end
 local function progressLoaded()
 	if not guide then return 0, 0 end
 	local t = loaded
-	if t and t.progVer == Own.progVer and t.progGuide == guide and t.progComputed == computed then
+	if t and t.progVer == Own.progVer and t.progGuide == guide and t.progComputed == Own.progLive() then
 		return t.progDone, t.progTotal
 	end
 	local done, total = Own.countProgress(1, #guide.steps, Own.numbersOf(guide).hidden)
 	if t then
-		t.progVer, t.progGuide, t.progComputed, t.progDone, t.progTotal = Own.progVer, guide, computed, done, total
+		t.progVer, t.progGuide, t.progComputed, t.progDone, t.progTotal = Own.progVer, guide, Own.progLive(), done, total
 	end
 	return done, total
 end
@@ -11669,12 +11695,19 @@ function Own.countProgress(s0, s1, hidden)
 	if not ok then error(done, 0) end
 	return done, total
 end
+-- While following (Own.followLock), the step on screen is the member's: the steps before it are done,
+-- the ones after it not, whatever you did of them.
+function Own.progLive() return Own.followLock and current or computed end
 function Own.countSteps(s0, s1, hidden)
 	local done, total = 0, 0
+	local live = Own.progLive()
+	local theirs = Own.followLock ~= nil and live ~= nil
 	for s = s0, s1 do
 		if not hidden[s] then
 			total = total + 1
-			if (not computed or s < computed) or isSkipped(s) or (stepDone(s) and not Own.levelWaits(s)) then done = done + 1 end
+			if theirs then
+				if s < live then done = done + 1 end
+			elseif (not computed or s < computed) or isSkipped(s) or (stepDone(s) and not Own.levelWaits(s)) then done = done + 1 end
 		end
 	end
 	return done, total
@@ -12652,6 +12685,7 @@ end
 -- guides from there to where the character is, finished ones included. The
 -- tab's index, or nil.
 function Engine.StartGuide()
+	if Own.locked() then return nil end
 	local id = Engine.StartingGuide()
 	if not id then return nil end
 	return Engine.OpenTab(id, true, true)
@@ -13670,15 +13704,16 @@ local function evaluateLoaded(active)
 	-- hidden from the character (a saved view from before #942, an along
 	-- step) gives way to the next one they can look at.
 	local oldPin = pin
-	if pin and guide.steps[pin] and Own.numbersOf(guide).hidden[pin] then
+	local held = Own.followLock ~= nil
+	if pin and not held and guide.steps[pin] and Own.numbersOf(guide).hidden[pin] then
 		local s = pin
 		repeat s = nextApplicable(s) until not s or Own.lookable(s)
 		pin = s
 	end
-	if pin and ((computed and pin == computed) or not Own.lookable(pin)) then pin = nil end
+	if pin and ((computed and pin == computed and not held) or (not held and not Own.lookable(pin))) then pin = nil end
 	if pin then
 		local done = stepDone(pin)
-		if done and not pinDone then
+		if done and not pinDone and not held then
 			latchPassed(pin, pin, true)
 			pin = nextOpen(pin, (computed and computed > pin) and computed or nil)
 			pinDone = pin and stepDone(pin) or nil
@@ -14427,6 +14462,7 @@ function Engine.StepChangeFollows() return Own.stepFollows == true end
 -- the catch-up passes whole chains on to the next, as the login's pick does,
 -- instead of staying open, finished.
 function Engine.OpenTab(id, activate, auto)
+	if Own.locked() then return nil end
 	if id and not Engine.TabIds()[id] then Own.withFeeders(id, true) end
 	local g = id and Guides.Get(id)
 	if not g or not ns.IsLoggedIn() then return nil end
@@ -14498,6 +14534,7 @@ function Engine.ReloadTab(id)
 end
 
 function Engine.SelectTab(index)
+	if Own.locked() then return nil end
 	if type(index) ~= "number" or not tabs[index] or index == activeIndex then return end
 	-- A tab still waiting for its evaluation of the last change (Own.backgroundNext) has it now, before it is shown.
 	if Own.backgroundDue[tabs[index]] then Own.evaluateTab(tabs[index], true) end
@@ -14516,6 +14553,7 @@ end
 -- it is done with (a finished dungeon pick-up or class guide, a generated
 -- guide reopening rebuilt), which is neither kept nor announced.
 function Engine.CloseTab(index, quiet)
+	if Own.locked() then return nil end
 	if type(index) ~= "number" or not tabs[index] then return end
 	sync()
 	local tab = table.remove(tabs, index)
@@ -14550,6 +14588,7 @@ end
 -- looking at. -> index | nil
 -- (none closed, or six tabs open).
 function Engine.ReopenClosedTab(id)
+	if Own.locked() then return nil end
 	if not ns.IsLoggedIn() or #tabs >= MAX_TABS then return nil end
 	for _, c in ipairs(Engine.ClosedTabs()) do
 		if id == nil or c.guideId == id then
@@ -14565,6 +14604,7 @@ function Engine.ReopenClosedTab(id)
 end
 
 function Engine.MoveTab(from, to)
+	if Own.locked() then return nil end
 	if type(from) ~= "number" or type(to) ~= "number" or not tabs[from] then return end
 	if to < 1 then to = 1 elseif to > #tabs then to = #tabs end
 	if from == to then return end
@@ -14776,6 +14816,7 @@ Engine.KindAccess = {
 -- back at the step the player was looking at (Own.replaceTab). nil closes
 -- the active tab.
 function Engine.SetGuide(id)
+	if Own.locked() then return nil end
 	if id ~= nil and not Guides.Get(id) then return false end
 	if not ns.IsLoggedIn() then
 		local s = ns.CharState()
@@ -15001,6 +15042,7 @@ end
 -- (Own.pendingOffer, PACKS_CHANGED). -> true, or false and why (a pack that
 -- could not load).
 function Engine.ChooseRoute(fromId, toId)
+	if Own.locked() then return nil end
 	local from = fromId and Guides.Get(fromId)
 	if not (from and toId and from.nextChoices) then return false end
 	local offered = false
@@ -15091,6 +15133,7 @@ function Engine.DungeonAnswer(map) return Own.dungeonAnswer(map) end
 -- of the other faction (Engine.EnemyCityDungeon). Nothing while dungeons in the
 -- route are held back (Engine.DungeonRouteOn): the saved answers stay as they are.
 function Engine.ChooseDungeon(map, answer)
+	if Own.locked() then return nil end
 	if not ns.dungeonRoute or type(map) ~= "number" or (answer ~= nil and answer ~= true and answer ~= false) then return end
 	if answer == true and Engine.EnemyCityDungeon(map) then return end
 	ns.CharState().dungeons[map] = answer
@@ -15178,6 +15221,7 @@ end
 -- keep their stored outcome. Its quests stay in the log (their hand-ins are
 -- behind `when complete`, so they pass unless the quest gets done anyway).
 function Engine.SkipDungeon(map)
+	if Own.locked() then return nil end
 	if type(map) ~= "number" or not guide then return end
 	Engine.ChooseDungeon(map, false)
 end
@@ -15336,6 +15380,7 @@ end
 function Engine.GroupAnswer(q) return Own.groupAnswer(q) end
 
 function Engine.AnswerGroup(q, answer)
+	if Own.locked() then return nil end
 	if type(q) ~= "number" or (answer ~= nil and answer ~= "do" and answer ~= "skip") then return end
 	-- The question the live step waits on, answered: the window just showed it, so
 	-- passing its steps needs no notice (Own.queueGroupSkips).
@@ -15376,6 +15421,7 @@ end
 -- Own.retake), "skip" skips it and the quests that follow from it
 -- (Engine.SkipQuest).
 function Engine.AnswerLost(q, answer)
+	if Own.locked() then return nil end
 	local all = ns.CharState().lostQuests
 	if type(q) ~= "number" or not all or (answer ~= "back" and answer ~= "skip") then return end
 	Own.removed[q] = nil
@@ -15428,6 +15474,7 @@ end
 -- guide-end window's Start and the guide window's banner. False with no next
 -- guide, or a route choice to make first (Engine.GetRouteChoice).
 function Engine.StartNext(fromId)
+	if Own.locked() then return nil end
 	local nextId = Engine.NextGuide(fromId)
 	if not (nextId and Guides.Get(nextId) and ns.IsLoggedIn()) then return false end
 	local open = tabIndexOf(nextId)
@@ -17240,7 +17287,17 @@ function Own.momentComing()
 	return m.seen
 end
 
+-- A step's view while following reads the member's state (Own.theirView, goalDone).
 function Own.stepView(i, skipPurpose)
+	if not Own.followLock then return Own.stepViewOwn(i, skipPurpose) end
+	local was = Own.theirView
+	Own.theirView = true
+	local ok, v = pcall(Own.stepViewOwn, i, skipPurpose)
+	Own.theirView = was
+	if not ok then error(v, 0) end
+	return v
+end
+function Own.stepViewOwn(i, skipPurpose)
 	if not guide then return nil end
 	local step = guide.steps[i]
 	if not step then return nil end
@@ -19071,7 +19128,7 @@ function Own.hereBuild()
 	end
 	local list, n = {}, 0
 	Own.hereAll, Own.hereEscort = list, false
-	local live = computed
+	local live = Own.progLive() -- the member's step while following
 	local active = guide and live and logReady and not (ns.LiteMode and ns.LiteMode()) and ns.Get("behavior.whileHere")
 	Own.hereFlyBuild(active and pc or nil)
 	Own.hereGatherBuild(active and pc or nil)
@@ -20040,7 +20097,7 @@ end
 -- Whether the lines show now: not while held (Own.hereTick: a taxi, an
 -- instance...), nor while the window looks at another step than the live one.
 function Own.hereVisible()
-	return Own.hereOnN > 0 and not Own.hereHeld and guide ~= nil and current ~= nil and current == computed
+	return Own.hereOnN > 0 and not Own.hereHeld and guide ~= nil and current ~= nil and current == Own.progLive()
 end
 
 -- The lines shown now, nearest first, as Own.hereViewOf's views ({} without
@@ -21527,7 +21584,7 @@ function Engine.ProgressSoon(fn)
 	if not guide then return 0, 0 end
 	if not player then refreshPlayer() end
 	local t = loaded
-	if t and t.progVer == Own.progVer and t.progGuide == guide and t.progComputed == computed then
+	if t and t.progVer == Own.progVer and t.progGuide == guide and t.progComputed == Own.progLive() then
 		return t.progDone, t.progTotal
 	end
 	local job = Own.progJob
@@ -21562,15 +21619,16 @@ function Own.progressSlice()
 		return
 	end
 	if scheduled then return end
-	if job.ver ~= Own.progVer or job.guide ~= guide or job.computed ~= computed or job.tab ~= loaded then
+	local live = Own.progLive()
+	if job.ver ~= Own.progVer or job.guide ~= guide or job.computed ~= live or job.tab ~= loaded then
 		local hidden = Own.numbersOf(guide).hidden
-		job.ver, job.guide, job.computed, job.tab, job.hidden = Own.progVer, guide, computed, loaded, hidden
+		job.ver, job.guide, job.computed, job.tab, job.hidden = Own.progVer, guide, live, loaded, hidden
 		local d0, t0 = 0, 0
-		if computed and computed > 1 then
-			for s = 1, computed - 1 do
+		if live and live > 1 then
+			for s = 1, live - 1 do
 				if not hidden[s] then d0, t0 = d0 + 1, t0 + 1 end
 			end
-			job.s, job.done, job.total = computed, d0, t0
+			job.s, job.done, job.total = live, d0, t0
 		else
 			job.s, job.done, job.total = 1, 0, 0
 		end
@@ -21585,7 +21643,7 @@ function Own.progressSlice()
 	Own.progJob = nil
 	local tab = job.tab
 	if tab then
-		tab.progVer, tab.progGuide, tab.progComputed, tab.progDone, tab.progTotal = Own.progVer, guide, computed, job.done, job.total
+		tab.progVer, tab.progGuide, tab.progComputed, tab.progDone, tab.progTotal = Own.progVer, guide, Own.progLive(), job.done, job.total
 	end
 	for _, fn in ipairs(job.fns) do ns.SafeCall(fn, job.done, job.total) end
 end
@@ -21837,7 +21895,7 @@ end
 
 -- Look at step s instead of the live one (nil, or the live step: back to it).
 function Own.view(s)
-	if not s or (computed and s == computed) then
+	if not s or (computed and s == computed and not Own.followLock) then
 		pin, pinDone = nil, nil
 	else
 		pin, pinDone = s, stepDone(s)
@@ -21854,6 +21912,7 @@ end
 -- skipped step. What the skip stored besides the step (Own.skipStore) goes
 -- with its undo.
 function Engine.Skip()
+	if Own.locked() then return nil end
 	if not (guide and current) then return nil end
 	refreshPlayer()
 	placing = nil
@@ -21916,6 +21975,7 @@ end
 -- the window's undo of it (PLAYER_SKIPPED_STEP) brings them all back.
 -- Returns how many steps it skipped.
 function Engine.SkipUpTo(t, keep)
+	if Own.locked() then return nil end
 	if not (guide and computed) or type(t) ~= "number" or not guide.steps[t] or t <= computed then return 0 end
 	refreshPlayer()
 	placing = nil
@@ -22033,6 +22093,7 @@ end
 -- applying (Own.keep): a hand-in can't be done before its quest is, so the
 -- step comes back once the quest is ready (Own.failsForNow).
 function Engine.Unskip(i)
+	if Own.locked() then return nil end
 	if not guide or type(i) ~= "number" then return false end
 	local sk = skippedFor(guide.id)
 	if not (sk and sk[i]) then return false end
@@ -22069,6 +22130,7 @@ end
 -- now comes back and a branch the route passed stays out (it is stored again
 -- once passed). Returns how many skips it took back.
 function Engine.UnskipAll()
+	if Own.locked() then return nil end
 	local list = Engine.SkippedSteps()
 	if #list == 0 then return 0 end
 	refreshPlayer()
@@ -22130,6 +22192,7 @@ end
 -- that changes nothing (the counterpart of Prev); reaching the live step
 -- hands back to it.
 function Engine.Next()
+	if Own.locked() then return nil end
 	if not (guide and current) then return end
 	refreshPlayer()
 	placing = nil
@@ -22140,17 +22203,52 @@ function Engine.Next()
 	evaluate()
 end
 
+-- Following (see Own.followLock). Engine.SetFollow({ perspective = fn, blocked = fn }) turns it on, nil off
+-- (the view is then the player's again, the step on screen kept). Engine.FollowRun(fn, ...): fn's moves go through.
+function Own.locked()
+	local fl = Own.followLock
+	if not fl or Own.lockBypass then return false end
+	if fl.blocked then pcall(fl.blocked) end
+	return true
+end
+
+function Engine.SetFollow(f)
+	Own.followLock = f
+	Own.hereDirty = true
+	if guide then evaluate() end
+end
+
+function Engine.Following() return Own.followLock ~= nil end
+-- Whether step i of the loaded guide is one for the character (it applies, not hidden).
+function Engine.StepIsMine(i)
+	if not guide or type(i) ~= "number" or not guide.steps[i] then return false end
+	if not player then refreshPlayer() end
+	return Own.lookable(i) and true or false
+end
+
+function Engine.FollowRun(fn, ...)
+	local was = Own.lockBypass
+	Own.lockBypass = true
+	local ok, a, b = pcall(fn, ...)
+	Own.lockBypass = was
+	if not ok then error(a, 0) end
+	return a, b
+end
+
 -- Look at step i: a jump back or ahead that changes nothing, except that a
 -- skipped step jumped to is open again. Fires PLAYER_CHOSE_STEP(guideId,
 -- step) after the evaluation when the view is on another step than the live
 -- one: the player picked it (Free mode takes its quest first).
 function Engine.Goto(i)
+	if Own.locked() then return nil end
 	if not guide or type(i) ~= "number" or not guide.steps[i] then return end
 	refreshPlayer()
-	if not Own.lookable(i) then return end
+	-- While following, Party's move shows their step even when it isn't one for you (a preview).
+	if not Own.lookable(i) and not (Own.followLock and Own.lockBypass) then return end
 	placing = nil
 	local sk = skippedFor(guide.id)
-	if sk and sk[i] then
+	-- (a member's step shown while following is a look, not yours: your skip stays)
+	if sk and sk[i] and not Own.followLock then
 		sk[i] = nil
 		Own.markPassed(guide.id, i, false)
 		Own.skipRestore(guide.id, i)
@@ -22176,6 +22274,7 @@ end
 -- Goto's, but it never un-skips the step, so Next walks the same steps
 -- forward and hands back to the live step where Prev started.
 function Engine.Prev()
+	if Own.locked() then return nil end
 	if not guide then return end
 	refreshPlayer()
 	placing = nil
@@ -22243,6 +22342,7 @@ end
 -- CharState().manual. False when there is nothing to change (no such goal, a
 -- note, or a goal already done by live state).
 function Engine.ToggleGoal(stepIndex, goalIndex)
+	if Own.locked() then return nil end
 	if not guide then return false end
 	local step = guide.steps[stepIndex]
 	local goal = step and step.goals[goalIndex]
@@ -22294,6 +22394,7 @@ end
 -- hand-in trip's next-run choice: "Left out: …" with Unskip it), so the
 -- window's banner does not offer it again.
 function Engine.SkipQuest(questID, on, ownUndo)
+	if Own.locked() then return nil end
 	if type(questID) ~= "number" then return false end
 	local st = ns.CharState()
 	if type(st.skippedQuests) ~= "table" then st.skippedQuests = {} end
@@ -22418,6 +22519,7 @@ end
 -- undo only a saved skip (#4505). False for goals that are not optional, or
 -- already open when undoing.
 function Engine.SkipGoal(stepIndex, goalIndex, on)
+	if Own.locked() then return nil end
 	if not guide then return false end
 	local step = guide.steps[stepIndex]
 	local goal = step and step.goals[goalIndex]
@@ -22870,6 +22972,7 @@ end
 -- saved view and the quests held for the player's answer (Own.lostHere) go
 -- as well.
 function Engine.ResetProgress(everything)
+	if Own.locked() then return nil end
 	if not guide then return end
 	refreshPlayer()
 	local state = ns.CharState()

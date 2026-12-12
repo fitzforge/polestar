@@ -995,6 +995,7 @@ end
 -- Receiving
 ---------------------------------------------------------------------------
 
+local follow -- The member whose step the guide follows (Party.Follow): { key, name, sig, told }
 local members = {} -- roster key -> { name = short name, quests = { [q] = { { cur, max }, ... } }, n = quests, pos, unit, done = { [q] = true } }
 -- Members who went offline, kept GONE_GRACE seconds: a disconnect that short
 -- still holds the group (Party.Waiting). roster key -> { m = member, at = GetTime() }
@@ -1131,6 +1132,12 @@ local function readRoster()
 	end
 	for key in pairs(spoken) do
 		if not (now[key] or offline[key]) then spoken[key] = nil end
+	end
+	-- Following a member who left the party ends.
+	if follow and not (now[follow.key] or offline[follow.key]) then
+		ns.Print(ns.L["You stopped following %s: they left the party."]:format(follow.name))
+		follow = nil
+		Party.FollowEnded()
 	end
 	if gained or changed then progressChanged() end
 	if fresh then scheduleHello() end
@@ -1299,6 +1306,16 @@ function Party.SyncOffer(at, who)
 	-- Another build of the guide you are on (Party.SameGuide): yours.
 	local on = E.GetGuide and E.GetGuide()
 	if type(at) == "table" and on and on.id ~= at.guide and (not g or not Party.StepAt(g, at.key)) and Party.SameGuide(on, at.guide, at.key) then g = on end
+	-- Another build of a guide you have open in another tab, or registered: found there too.
+	if not g and type(at) == "table" and type(at.guide) == "string" and E.TabIds then
+		for id in pairs(E.TabIds()) do
+			local o = G.Get(id)
+			if o and Party.SameGuide(o, at.guide, at.key) then
+				g = o
+				break
+			end
+		end
+	end
 	if not g then return nil, "g" end
 	local me = C.GetPlayerInfo()
 	if not (G.GuideMatches(g, me) or G.OtherStart(g, me)) then return nil, "c" end
@@ -1594,6 +1611,491 @@ function Party.RequestSync()
 	return true
 end
 
+---------------------------------------------------------------------------
+-- Follow a member's guide. Where "Sync to my guide" moves you once
+-- and leaves you where you are when you're past their step, following
+-- shows their step whenever it changes, done by you or not: a look at it
+-- (Engine.Goto), so your ticks and your own live step stay as they
+-- were (a step you skipped stays skipped; one that isn't for your
+-- character shows as a preview). Their guide opens in a tab when you're on another. It reads the
+-- "2P|" they send on every step change (party.show on). Ends with
+-- /polestar party unfollow, following again, or them leaving the party.
+---------------------------------------------------------------------------
+
+-- Their step t of the guide on screen: shown even when it isn't one for you (another
+-- class's, a `when` that doesn't hold for you, work of yours long done), as a preview
+-- (Engine.Goto lets following's own moves through). Should the Engine still refuse it, the
+-- nearest step that it shows, the next first (they get there), else the one before; your
+-- own guide finished, the window would read "Guide complete". -> the step shown, or nil.
+local function showNear(t)
+	local E = ns.Engine
+	local g = E.GetGuide()
+	local n = g and g.steps and #g.steps or 0
+	local function try(s)
+		if E.GetStepIndex() ~= s then E.FollowRun(E.Goto, s) end
+		return E.GetStepIndex() == s
+	end
+	-- (each move fires STEP_CHANGED, whose followHold would put the step before back)
+	local was = follow and follow.moving
+	if follow then follow.moving = true end
+	local found
+	for s = t, n do if try(s) then found = s break end end
+	if not found then for s = t - 1, 1, -1 do if try(s) then found = s break end end end
+	if follow then follow.moving = was end
+	return found
+end
+
+-- A step's title as the window writes it: {npc:123} and the like by name (the guide's own
+-- names, else the client's), the tokens it can't name left out.
+local function stepTitle(g, t)
+	local step = g and g.steps and g.steps[t]
+	local title = step and step.title
+	if type(title) ~= "string" or title == "" then return nil end
+	local N, names = ns.Names, type(g.names) == "table" and g.names or nil
+	return (title:gsub("{(%a+):(%d+)}", function(kind, id)
+		local name = names and names[kind .. ":" .. id]
+		if not name and N and N.Get then name = N.Get(kind, tonumber(id)) end
+		return name or ""
+	end))
+end
+
+-- What the guide window says under "Following <name>" (Party.Following().note): nil on their
+-- step, else { kind = "near" (their step isn't one for you: yours nearest, `title` theirs),
+-- "free" (they're in Free mode), "wait" (no step heard yet), "cant" (`why`: "c" not for your
+-- character, "s" your copy lacks it, "g" you don't have their guide, "room" no tab free) }.
+local function setNote(note)
+	if not follow then return end
+	local old = follow.note
+	local same = (old == nil and note == nil) or (old and note and old.kind == note.kind and old.title == note.title and old.why == note.why)
+	follow.note = note
+	if not same then ns.Fire("PARTY_FOLLOW_CHANGED", follow.name) end
+end
+
+-- A class of theirs that can bring you along (Party.Following().help): a mage's portal to the
+-- capital their step is in, a warlock's summon when you're in another zone than they are.
+-- Class ids as the game's (ClassId): 8 mage, 9 warlock. The portals' levels as Classic's.
+local CLASS_MAGE, CLASS_WARLOCK, SUMMON_LEVEL = 8, 9, 20
+local CAPITALS = {
+	[1454] = { "Orgrimmar", 40 }, [1458] = { "Undercity", 40 }, [1456] = { "Thunder Bluff", 50 },
+	[1453] = { "Stormwind", 40 }, [1455] = { "Ironforge", 40 }, [1457] = { "Darnassus", 50 },
+}
+
+local function memberUnit(key)
+	local n = GetNumSubgroupMembers and GetNumSubgroupMembers() or 0
+	for i = 1, n do
+		local unit = "party" .. i
+		if memberKey(unit) == key then return unit end
+	end
+	return nil
+end
+
+-- The capital (map id) step t of guide g takes you to: the first of its goals on one.
+local function capitalOf(g, t)
+	local step = g and g.steps and g.steps[t]
+	for _, goal in ipairs(step and step.goals or {}) do
+		if type(goal) == "table" and CAPITALS[goal.map] then return goal.map end
+	end
+	return nil
+end
+
+local function setHelp(help)
+	if not follow then return end
+	local old = follow.help
+	local same = (old == nil and help == nil) or (old and help and old.kind == help.kind and old.city == help.city)
+	follow.help = help
+	if not same then ns.Fire("PARTY_FOLLOW_CHANGED", follow.name) end
+end
+
+-- Their class's help for where they are now (follow.guide / follow.step, theirs), if any.
+local function followHelp()
+	if not follow then return end
+	local m = members[follow.key]
+	local u = m and m.unit
+	if not (u and u.class and u.level) then return setHelp(nil) end
+	local C = ns.Compat
+	local mine = C.GetUnitZone and C.GetUnitZone("player")
+	if u.class == CLASS_MAGE then
+		local G = ns.Guides
+		local g = follow.guide and G and G.Get and G.Get(follow.guide)
+		local at = m.at
+		local t = g and at and Party.StepFor(g, at)
+		local city = t and capitalOf(g, t)
+		local cap = city and CAPITALS[city]
+		if cap and u.level >= cap[2] and mine and mine ~= city then return setHelp({ kind = "portal", city = cap[1] }) end
+	elseif u.class == CLASS_WARLOCK and u.level >= SUMMON_LEVEL then
+		local unit = memberUnit(follow.key)
+		local theirs = unit and C.GetUnitZone and C.GetUnitZone(unit)
+		if mine and theirs and mine ~= theirs then return setHelp({ kind = "summon" }) end
+	end
+	setHelp(nil)
+end
+Party.FollowHelp = followHelp
+
+-- Lookup guide `id` built and registered for you (not opened: following opens it and closes it
+-- again), once a session: true when it is there now. Free mode's isn't one of them (yours is your log).
+local lookupTried = {}
+function Party.BuildLookup(id)
+	local G, Lk = ns.Guides, ns.Lookup
+	if type(id) ~= "string" or not (Lk and Lk.ParseGuideId and Lk.BuildGuide) then return false end
+	if G.Get(id) then return true end
+	if lookupTried[id] or (ns.Free and ns.Free.IsGuide and ns.Free.IsGuide(id)) then return false end
+	lookupTried[id] = true
+	local kind, key = Lk.ParseGuideId(id)
+	if not kind then return false end
+	local C = ns.Codex
+	if not (C and C.Load and C.Load()) then return false end
+	local ok, def = pcall(Lk.BuildGuide, kind, key)
+	if not (ok and type(def) == "table" and def.id == id) then return false end
+	ns.RegisterGuide(def)
+	return G.Get(id) ~= nil
+end
+
+-- Their step on your screen now, if it changed since the last move.
+local function followMove(force)
+	if not follow then return end
+	local m = members[follow.key]
+	local at = m and m.at
+	if not at then
+		if force then ns.Print(ns.L["Waiting for %s's step: they need Polestar with party sync on."]:format(follow.name)) end
+		setNote({ kind = "wait" })
+		return
+	end
+	local sig = tostring(at.guide) .. "|" .. tostring(at.key)
+	if sig == follow.sig and not force then return end
+	local L, E = ns.L, ns.Engine
+	-- Free mode's guide is built from each player's own quest log: theirs is no step of yours.
+	if ns.Free and ns.Free.IsGuide and ns.Free.IsGuide(at.guide) then
+		if follow.told ~= sig then
+			follow.told = sig
+			ns.Print(L["Can't follow %s here: they're in Free mode, whose guide is their own quest log."]:format(follow.name))
+		end
+		setNote({ kind = "free" })
+		return
+	end
+	local offer, why = Party.SyncOffer(at, follow.key)
+	-- A Lookup guide (an item's sources, a quest's chain, an npc: "lookup/<kind>/<id>") is built on
+	-- demand: one you never opened is built here too, once, as theirs was, and followed.
+	if not offer and why == "g" and Party.BuildLookup(at.guide) then offer, why = Party.SyncOffer(at, follow.key) end
+	if not offer then
+		setNote({ kind = "cant", why = why })
+		if follow.told ~= sig then
+			follow.told = sig
+			if why == "c" then
+				ns.Print(L["Can't follow %s here: their guide isn't for your character."]:format(follow.name))
+			elseif why == "s" then
+				ns.Print(L["Can't follow %s here: your copy of their guide lacks their step."]:format(follow.name))
+			else
+				ns.Print(L["Can't follow %s here: you don't have their guide, or its guide pack is off."]:format(follow.name)
+					.. " (" .. tostring(at.guide) .. ")")
+			end
+		end
+		return
+	end
+	local cur = E.GetGuide()
+	local id = offer.guide.id
+	local had = E.TabIds()[id]
+	local from = ns.CharState().followFrom
+	-- (closing and opening tabs fire GUIDE_CHANGED, whose followHold would take the view back to their guide before)
+	follow.moving = true
+	-- They went on to another guide: the tab following opened for the one before goes (never yours).
+	local old = from and from.opened
+	if old and old ~= id and old ~= from.guide and not had then
+		for i, tab in ipairs(E.GetTabs()) do
+			if tab.guideId == old then
+				E.FollowRun(E.CloseTab, i, true)
+				break
+			end
+		end
+		from.opened = false
+	end
+	local ok = (cur and cur.id == id) or E.FollowRun(E.OpenTab, id)
+	follow.moving = nil
+	if not ok then
+		if follow.told ~= sig then
+			follow.told = sig
+			ns.Print(L["No room for another guide tab: close one to follow %s."]:format(follow.name))
+		end
+		setNote({ kind = "cant", why = "room" })
+		return
+	end
+	-- A tab opened for them goes again when following ends (Party.RestoreOwn) or they move on.
+	if not had and from and not from.opened then from.opened = id end
+	local g = E.GetGuide()
+	if not (g and g.id == id) then return end
+	local t = Party.StepFor(g, at)
+	if not t then return end
+	follow.sig, follow.told, follow.guide = sig, nil, id
+	local shown = showNear(t)
+	follow.step = shown or t
+	-- Shown though not one for you (another class's, a `when` of theirs, work you did): a preview.
+	local mine = not E.StepIsMine or E.StepIsMine(t)
+	if shown == t and not mine then
+		setNote({ kind = "preview", title = stepTitle(g, t) })
+	else
+		setNote(shown ~= t and { kind = "near", title = stepTitle(g, t) } or nil)
+	end
+	followHelp()
+end
+
+-- Their step back on screen when something else moved the view (a tab the
+-- Engine opened, a guide that ended): while following, the window is theirs.
+local function followHold()
+	if not follow or not follow.step or follow.moving then return end
+	local E = ns.Engine
+	local g = E.GetGuide()
+	if not g or g.id ~= follow.guide then
+		if follow.guide then E.FollowRun(E.OpenTab, follow.guide) end
+		g = E.GetGuide()
+		if not g or g.id ~= follow.guide then return end
+	end
+	if E.GetStepIndex() ~= follow.step then follow.step = showNear(follow.step) or follow.step end
+end
+
+-- The member's state of goal `goal` (Engine's goalView asks while following):
+-- accepts done when the quest is in their log or handed in, hand-ins when
+-- handed in ("2D|"), objectives by their quest-log counts ("1|"). Goals of
+-- no quest (travel, vendors, notes) and quests they say nothing of stay as
+-- they are for you. -> status, cur, max.
+local function theirGoal(_, _, goal, status, cur, max)
+	local m = follow and members[follow.key]
+	local q = goal and goal.quest
+	if not (m and q) then return status, cur, max end
+	-- Nothing heard of their log (sharing off): your state, not a blank one.
+	if (m.n or 0) == 0 and not m.done then return status, cur, max end
+	local handed = m.done and m.done[q]
+	local counts = m.quests and m.quests[q]
+	local open = status == "done" and "active" or status
+	local t = goal.t
+	if t == "accept" then
+		if handed or counts then return "done", cur, max end
+		return open, cur, max
+	elseif t == "turnin" then
+		if handed then return "done", cur, max end
+		return open, cur, max
+	elseif t == "complete" then
+		if handed then return "done", cur, max end
+		if counts then
+			-- one quest-log line: its count is theirs too
+			local one = #counts == 1 and counts[1]
+			if one then cur, max = one[1] < one[2] and one[1] or one[2], one[2] end
+			for _, c in ipairs(counts) do
+				if c[1] < c[2] then return open, cur, max end
+			end
+			return "done", cur, max
+		end
+		return open, cur, max
+	elseif goal.oi then
+		if handed then return "done", max or cur, max end
+		if not counts then return (status == "done" and "pending" or status), nil, nil end
+		local line = ns.Engine.ObjectiveLine(goal) or goal.oi
+		local c = counts[line]
+		if not c then return status, cur, max end
+		local top = goal.upto and goal.upto < c[2] and goal.upto or c[2]
+		local have = c[1] < top and c[1] or top
+		return have >= top and "done" or open, have, top
+	end
+	-- Other work for a quest (an item to use, a thing to click, a place to reach for it): done when
+	-- they handed it in, or every line of it in their log is; else open, whatever you did of it.
+	if handed then return "done", cur, max end
+	if counts and #counts > 0 then
+		for _, c in ipairs(counts) do
+			if c[1] < c[2] then return open, cur, max end
+		end
+		return "done", cur, max
+	end
+	return open, cur, max
+end
+
+-- The same for the Engine's done answer (goalDone, while the window or the arrow reads): done, cur, max, label, kind.
+local function theirDone(s, g, goal, done, cur, max, label, kind)
+	local st, c, m = theirGoal(s, g, goal, done and "done" or "active", cur, max)
+	return st == "done", c, m, label, kind
+end
+
+-- A move of yours while following: said once in a while, never acted on.
+local blockedAt = 0
+local function followBlocked()
+	local now = GetTime()
+	if now - blockedAt < 5 then return end
+	blockedAt = now
+	if follow then
+		ns.Print(ns.L["You're following %s: the guide moves with them. /polestar party unfollow to take it back."]:format(follow.name))
+	end
+end
+
+-- Following on in the Engine (or off, follow = nil): the window theirs.
+local function followEngine()
+	local E = ns.Engine
+	if not (E and E.SetFollow) then return end
+	E.SetFollow(follow and { perspective = theirGoal, done = theirDone, blocked = followBlocked } or nil)
+	ns.Fire("PARTY_FOLLOW_CHANGED", follow and follow.name or nil)
+end
+
+-- Your own guide as following found it, saved with the character (a /reload
+-- ends following, the view it left with it): the tab on, the step looked at
+-- (false: the live one), the tab following opened (closed again), whom.
+local function saveOwn(name)
+	local cs = ns.CharState()
+	if cs.followFrom then
+		cs.followFrom.who = name
+		return
+	end
+	local E = ns.Engine
+	local g = E.GetGuide and E.GetGuide()
+	local idx, live = E.GetStepIndex and E.GetStepIndex(), E.GetLiveStep and E.GetLiveStep()
+	cs.followFrom = { guide = g and g.id or false, pin = (g and idx and idx ~= live) and idx or false, opened = false, who = name }
+end
+
+-- Back to it (following off): the tab following opened closed, yours on, at
+-- the step you were looking at, else your live step. -> whom you followed.
+function Party.RestoreOwn()
+	local cs = ns.CharState()
+	local f = cs.followFrom
+	if not f then return nil end
+	local E = ns.Engine
+	if not E or (E.Following and E.Following()) then return nil end
+	cs.followFrom = nil
+	if f.opened and f.opened ~= f.guide then
+		for i, t in ipairs(E.GetTabs()) do
+			if t.guideId == f.opened then
+				E.CloseTab(i, true)
+				break
+			end
+		end
+	end
+	if f.guide then E.OpenTab(f.guide) end
+	local g = E.GetGuide()
+	if g and g.id == f.guide then
+		local to = f.pin or E.GetLiveStep()
+		if to and E.GetStepIndex() ~= to then E.Goto(to) end
+	end
+	return f.who
+end
+
+function Party.FollowEnded()
+	followEngine()
+	Party.RestoreOwn()
+end
+Party.FollowMove = followMove
+
+-- The member followed: { key, name } | nil.
+function Party.Following()
+	return follow and { key = follow.key, name = follow.name, note = follow.note, help = follow.help } or nil
+end
+
+-- Follow a member by (the start of) their name; with no name, the one other
+-- member who runs Polestar. Again for the one followed: stops. True when following.
+function Party.Follow(name)
+	local L = ns.L
+	if not grouped() then
+		ns.Print(L["You're not in a party."])
+		return false
+	end
+	local want = type(name) == "string" and name:match("^%s*(.-)%s*$"):lower() or ""
+	local found, many
+	for key, short in pairs(roster) do
+		local n = tostring(short):lower()
+		if (want == "" and spoken[key]) or (want ~= "" and (n == want or n:sub(1, #want) == want)) then
+			if found and want == "" then many = true end
+			if not found or n == want then found = key end
+		end
+	end
+	if many then
+		ns.Print(L["Who should you follow? Type /polestar party follow <name>."])
+		return false
+	end
+	if not found then
+		ns.Print(want == "" and L["No one else in your party has been heard running Polestar yet."]
+			or L["No one called %s is in your party."]:format(name))
+		return false
+	end
+	if follow and follow.key == found then
+		Party.Unfollow()
+		return false
+	end
+	follow = { key = found, name = roster[found] }
+	ns.Print(L["Following %s: your guide shows their step as they go, done by you or not. /polestar party unfollow stops."]:format(follow.name))
+	saveOwn(follow.name)
+	followEngine()
+	followMove(true)
+	return true
+end
+
+function Party.Unfollow()
+	if not follow then
+		ns.Print(ns.L["You're not following anyone."])
+		return
+	end
+	ns.Print(ns.L["You stopped following %s. Your guide is back where you left it."]:format(follow.name))
+	follow = nil
+	followEngine()
+	Party.RestoreOwn()
+end
+Party.FollowHold = followHold
+
+-- The offer to follow, in Polestar's own dialog. A member whose step
+-- arrives is asked about once a session: "Ana runs Polestar: are you here to
+-- help? Join her guide" (after a /reload that ended following her: "Go on
+-- following?"). Only when you could follow them (Party.SyncOffer: their
+-- guide is yours to open, for your character, with their step in it), never
+-- while following. Nothing follows unasked.
+local followAsked = {} -- roster key -> true: asked this session
+local resumeWho -- whom you followed before the /reload (Party.RestoreOwn at login): asked to go on
+-- Not askable yet (your guides still loading, another dialog up): asked
+-- again OFFER_RETRY seconds later, up to OFFER_TRIES times, rather than at
+-- their next step, which may be a long way off.
+local OFFER_RETRY, OFFER_TRIES = 3, 20
+local offerTries, offerWaits = {}, {}
+local offerFollow
+local function offerLater(key)
+	if offerWaits[key] or (offerTries[key] or 0) >= OFFER_TRIES or not C_Timer then return end
+	offerWaits[key] = true
+	offerTries[key] = (offerTries[key] or 0) + 1
+	ns.After(OFFER_RETRY, function()
+		offerWaits[key] = nil
+		if members[key] then offerFollow(key) end
+	end)
+end
+function offerFollow(key)
+	if follow or followAsked[key] then return end
+	local m = members[key]
+	local at = m and m.at
+	if not at then return end
+	if not Party.SyncOffer(at, key) then return offerLater(key) end
+	local L, G = ns.L, ns.Guides
+	local name = roster[key] or key
+	local g = G and G.Get and G.Get(at.guide)
+	local t = g and Party.StepFor(g, at)
+	local step = g and t and g.steps[t]
+	local where = g and (g.title or g.id) or tostring(at.guide)
+	if step and type(step.title) == "string" and step.title ~= "" then where = where .. " · " .. step.title end
+	local again = resumeWho ~= nil and resumeWho == name
+	local text = L["%s runs Polestar and is on %s."]:format(name, where) .. "\n\n"
+		.. (again and L["You were following them before the reload. Go on following?"]
+			or L["Here to help them? Join their guide: yours shows their step as they go, even quests you've done."])
+	local join = again and L["Go on following"] or L["Join their guide"]
+	-- Polestar's own dialog (its fonts carry every client's letters; the game's popup font lacks some).
+	local W = ns.Widgets
+	if not (W and W.Modal and W.ModalShown) then return end
+	if W.ModalShown() then return offerLater(key) end
+	followAsked[key], offerTries[key] = true, nil
+	W.Modal({ title = L["Party"], text = text, unasked = true, action = join, cancel = L["Not now"],
+		onAccept = function() Party.Follow(name) end })
+	if again then resumeWho = nil end
+end
+Party.OfferFollow = offerFollow
+
+-- At login: your own guide back as following left it (a /reload ends following), and whom to ask about going on.
+if ns.OnLogin then
+	ns.OnLogin(function()
+		ns.After(1, function()
+			if not follow and ns.CharState().followFrom then resumeWho = Party.RestoreOwn() end
+			-- Members whose step came while your guides loaded: asked now.
+			for key in pairs(members) do offerFollow(key) end
+		end)
+	end)
+end
+
 local function onAddonMessage(_, prefix, text, channel, sender)
 	local C = ns.Compat
 	if C.IsSecret(prefix) or C.IsSecret(channel) or C.IsSecret(text) then return end
@@ -1669,6 +2171,12 @@ local function onAddonMessage(_, prefix, text, channel, sender)
 		if not ns.Get("party.show") then return end
 		memberFor(key, short).at = at
 		progressChanged()
+		if follow and follow.key == key then
+			followMove()
+			followHelp()
+		else
+			offerFollow(key)
+		end
 		return
 	end
 	local why = Party.DecodeWhy(text)
@@ -1698,6 +2206,7 @@ local function onAddonMessage(_, prefix, text, channel, sender)
 		local m = members[key]
 		local old = m and m.unit
 		memberFor(key, short).unit = u
+		if follow and follow.key == key then followHelp() end
 		noticeVersion(key, short, u.version)
 		-- Level, class and race decide what a member can take (whyNot) and
 		-- which steps are theirs (memberWho); the XP percent shows only on
@@ -2229,6 +2738,10 @@ ns.On("SETTING_CHANGED", function(path)
 end)
 -- Our live step or guide changed: tell the party (debounced, only a change).
 for _, msg in ipairs({ "STEP_CHANGED", "STEP_UPDATED", "GUIDE_CHANGED" }) do ns.On(msg, onStep) end
+-- While following, their step stays on screen (a guide the Engine moved on, a tab it opened).
+for _, msg in ipairs({ "STEP_CHANGED", "GUIDE_CHANGED" }) do ns.On(msg, function() if follow then followHold() end end) end
+-- A zone of yours, or their level or class heard: their class's help again.
+for _, ev in ipairs({ "ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD" }) do ns.RegisterEvent(ev, function() if Party.FollowHelp then Party.FollowHelp() end end) end
 
 ---------------------------------------------------------------------------
 -- What the guide shows
@@ -2361,7 +2874,7 @@ end
 -- need) but not the wait, so the line then says only "Waiting on Ana" (with
 -- "Go on without them"), and is nil without one.
 function Party.StepLine(paneled)
-	if not ns.Get("party.show") or not grouped() then return nil end
+	if not ns.Get("party.show") or not grouped() or follow then return nil end
 	local mine = Party.MyPos()
 	local E = ns.Engine
 	local g = mine and mine.step and E.GetGuide and E.GetGuide()
