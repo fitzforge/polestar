@@ -251,7 +251,7 @@ emit(where())`);
 	assert.equal(out[3].tabs, 1, 'stopped: only your own tab left');
 });
 
-test('Ana on a step that is not one for you (finished guide): the nearest step of yours shows, not "Guide complete"', () => {
+test('Ana on a step that is not one for you: it shows as a preview of hers, not "Guide complete"', () => {
 	const out = run(`
 Polestar.RegisterGuide({ id = "test/when", pack = "test", title = "Westbrook", minLevel = 1, maxLevel = 10, steps = {
 	{ title = "Post", goals = { { t = "goto", map = 1429, x = 30.0, y = 80.0, text = "Post" } } },
@@ -280,8 +280,8 @@ p.receive("Ana-TestRealm", "2P|abc|lookup/free/log")
 stub.advance(0.5)
 emit({ note = P.Following().note, shown = E.GetStepIndex() })`);
 	assert.equal(out[0], 1);
-	assert.deepEqual(out[1], { shown: 3, view: true, note: { kind: 'near', title: 'Later' } }, 'the next step that is yours');
-	assert.equal(out[2], 3, 'none after it: the one before');
+	assert.deepEqual(out[1], { shown: 2, view: true, note: { kind: 'preview', title: 'Later' } }, 'her step, as a preview');
+	assert.equal(out[2], 4, 'the last one too');
 	assert.equal(out[3], false, 'back on a step of yours: nothing to say');
 	assert.deepEqual(out[4], { note: { kind: 'free' }, shown: 3 });
 });
@@ -318,6 +318,72 @@ emit(goal1())`);
 	assert.equal(out[0].shown, 2);
 	assert.notEqual(out[0].status, 'done', 'not done for her: your old hand-in does not count');
 	assert.equal(out[1], 'done');
+});
+
+test('following a mage whose step is in a capital: the card says to ask for a portal, not once you are there', () => {
+	const out = run(`
+stub.world.addMap(1454, { name = "Orgrimmar", c = 1414, left = 0, right = -1, top = 1, bottom = 0 })
+Polestar.RegisterGuide({ id = "test/org", pack = "test", title = "Orgrimmar", minLevel = 1, maxLevel = 60, steps = {
+	{ title = "Road", goals = { { t = "goto", map = 1429, x = 30.0, y = 80.0, text = "Road" } } },
+	{ title = "Trainer", goals = { { t = "goto", map = 1454, x = 40.0, y = 40.0, text = "Trainer" } } },
+} })
+local g = Polestar.Guides.Get("test/org")
+local function at(i)
+	p.receive("Ana-TestRealm", "1P|" .. i .. "|0.4.5|test|1|test/org")
+	p.receive("Ana-TestRealm", "2P|" .. P.StepKey(g, i) .. "|test/org")
+	stub.advance(0.5)
+end
+p.receive("Ana-TestRealm", "2U|45|10|8|2|0.4.5")
+at(1)
+if W.ModalShown() then _G.PolestarModal.Box.Cancel:Click() end
+P.Follow("ana")
+emit(P.Following().help or false)
+at(2)
+emit(P.Following().help or false)
+stub.world.moveTo(1454, 40, 40)
+P.FollowHelp()
+emit(P.Following().help or false)
+-- a warlock (no zone of theirs known here): nothing said
+stub.world.moveTo(1429, 48.5, 42.5)
+p.receive("Ana-TestRealm", "2U|45|10|9|2|0.4.5")
+stub.advance(0.5)
+emit(P.Following().help or false)`);
+	assert.equal(out[0], false, 'her step is no capital');
+	assert.deepEqual(out[1], { kind: 'portal', city: 'Orgrimmar' });
+	assert.equal(out[2], false, 'there already');
+	assert.equal(out[3], false);
+});
+
+test('Ana on a Lookup guide you never opened (an item\'s sources): it is built for you, followed, and closed when you stop', () => {
+	const out = run(`
+local ID = "lookup/item/12662"
+local built = 0
+Polestar.Codex = Polestar.Codex or {}
+Polestar.Codex.Load = function() return true end
+Polestar.Lookup.BuildGuide = function(kind, id)
+	built = built + 1
+	return { id = "lookup/" .. kind .. "/" .. id, pack = "lookup", title = "Demonic Rune", steps = {
+		{ title = "Hellcallers", goals = { { t = "goto", map = 1429, x = 30.0, y = 80.0, text = "Hellcallers" } } },
+		{ title = "Satyrs", goals = { { t = "goto", map = 1429, x = 31.0, y = 82.0, text = "Satyrs" } } },
+	} }
+end
+-- her copy, to read the key she sends (the same build as yours)
+local key = P.StepKey(Polestar.Lookup.BuildGuide("item", 12662), 2)
+built = 0
+p.receive("Ana-TestRealm", "1P|2|0.4.5|test|1|" .. ID)
+p.receive("Ana-TestRealm", "2P|" .. key .. "|" .. ID)
+stub.advance(0.5)
+if W.ModalShown() then _G.PolestarModal.Box.Cancel:Click() end
+P.Follow("ana")
+stub.advance(0.5)
+emit({ guide = E.GetGuide() and E.GetGuide().id or false, shown = E.GetStepIndex(), built = built, note = P.Following().note or false })
+P.Unfollow()
+stub.advance(0.5)
+local open = false
+for _, t in ipairs(E.GetTabs()) do if t.guideId == ID then open = true end end
+emit({ guide = E.GetGuide().id, lookupTab = open })`);
+	assert.deepEqual(out[0], { guide: 'lookup/item/12662', shown: 2, built: 1, note: false });
+	assert.deepEqual(out[1], { guide: 'test/north', lookupTab: false });
 });
 
 test('with no guide on, Ana\'s step brings Polestar\'s own offer to join her guide, once; accepting follows her', () => {

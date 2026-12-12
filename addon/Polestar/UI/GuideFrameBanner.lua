@@ -134,7 +134,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- Following a party member (Party.Follow): the one notice, the guide being theirs.
 		local P = ns.Party
 		local fw = P and P.Following and P.Following()
-		if fw then return "following", { name = fw.name, step = view and view.index, note = fw.note } end
+		if fw then return "following", { name = fw.name, step = view and view.index, note = fw.note, help = fw.help } end
 		-- On the way to a nearby service, a dungeon or a trainer (Nav.StartTrip),
 		-- or to a point of the player's own: the way back first.
 		local t = navTrip()
@@ -541,7 +541,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			local text = string.format(L["Following %s"], n.name)
 			local note, why = n.note, n.note and n.note.why
 			local line
-			if note and note.kind == "near" then
+			if note and note.kind == "preview" then
+				line = L["Their step isn't one for your character: shown as a preview of what they do."]
+			elseif note and note.kind == "near" then
 				line = note.title and string.format(L["Their step, %s, isn't one for your character: your nearest step shows until they're back on one of yours."], ns.Quoted(note.title) or note.title)
 					or L["Their step isn't one for your character: your nearest step shows until they're back on one of yours."]
 			elseif note and note.kind == "free" then
@@ -558,6 +560,13 @@ ns.UI.GuideFrame.Part(function(GF)
 				line = L["You don't have their guide, or its guide pack is off: your guide stays as it is."]
 			end
 			if line then text = text .. "\n" .. line end
+			-- Their class can bring you along (Party.Following().help).
+			local help = n.help
+			if help and help.kind == "portal" then
+				text = text .. "\n" .. string.format(L["%s is a mage: ask them for a portal to %s."], n.name, L[help.city] or help.city)
+			elseif help and help.kind == "summon" then
+				text = text .. "\n" .. string.format(L["%s is a warlock and in another zone: ask them for a summon (two of the party at their side help cast it)."], n.name)
+			end
 			banner.Text:SetText(text)
 			placeLink(banner.Jump, L["Stop following"], 0, -4)
 			banner.Close:Hide()

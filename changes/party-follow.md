@@ -7,8 +7,10 @@ section: players
   While you're here and the progress bar show their step and their progress,
   and your own moves are held; one card says whom you follow, with "Stop
   following". Your guide goes with them into their next guide or any other
-  one. On a step that isn't for your character (another class's, work you did
-  long ago) your nearest step shows, and the card says why; it also says when
-  they're in Free mode, which following doesn't support. Stopping, them
+  one, a Lookup guide you never opened included (it is built for you). A step
+  that isn't for your character (another class's, work you did long ago) shows
+  as a preview, and the card says so; it also says when they're in Free mode,
+  which following doesn't support, and following a mage or a warlock it says
+  to ask for a portal to their step's capital or a summon. Stopping, them
   leaving, or a /reload puts your own guide back where you left it. Thanks to
   Maithys Khaur for testing it in game.

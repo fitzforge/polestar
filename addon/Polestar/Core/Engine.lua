@@ -13566,13 +13566,13 @@ local function evaluateLoaded(active)
 	-- hidden from the character (a saved view from before #942, an along
 	-- step) gives way to the next one they can look at.
 	local oldPin = pin
-	if pin and guide.steps[pin] and Own.numbersOf(guide).hidden[pin] then
+	local held = Own.followLock ~= nil
+	if pin and not held and guide.steps[pin] and Own.numbersOf(guide).hidden[pin] then
 		local s = pin
 		repeat s = nextApplicable(s) until not s or Own.lookable(s)
 		pin = s
 	end
-	local held = Own.followLock ~= nil
-	if pin and ((computed and pin == computed and not held) or not Own.lookable(pin)) then pin = nil end
+	if pin and ((computed and pin == computed and not held) or (not held and not Own.lookable(pin))) then pin = nil end
 	if pin then
 		local done = stepDone(pin)
 		if done and not pinDone and not held then
@@ -22075,6 +22075,12 @@ function Engine.SetFollow(f)
 end
 
 function Engine.Following() return Own.followLock ~= nil end
+-- Whether step i of the loaded guide is one for the character (it applies, not hidden).
+function Engine.StepIsMine(i)
+	if not guide or type(i) ~= "number" or not guide.steps[i] then return false end
+	if not player then refreshPlayer() end
+	return Own.lookable(i) and true or false
+end
 
 function Engine.FollowRun(fn, ...)
 	local was = Own.lockBypass
@@ -22093,10 +22099,12 @@ function Engine.Goto(i)
 	if Own.locked() then return nil end
 	if not guide or type(i) ~= "number" or not guide.steps[i] then return end
 	refreshPlayer()
-	if not Own.lookable(i) then return end
+	-- While following, Party's move shows their step even when it isn't one for you (a preview).
+	if not Own.lookable(i) and not (Own.followLock and Own.lockBypass) then return end
 	placing = nil
 	local sk = skippedFor(guide.id)
-	if sk and sk[i] then
+	-- (a member's step shown while following is a look, not yours: your skip stays)
+	if sk and sk[i] and not Own.followLock then
 		sk[i] = nil
 		Own.markPassed(guide.id, i, false)
 		Own.skipRestore(guide.id, i)

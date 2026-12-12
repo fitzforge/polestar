@@ -1616,16 +1616,17 @@ end
 -- and leaves you where you are when you're past their step, following
 -- shows their step whenever it changes, done by you or not: a look at it
 -- (Engine.Goto), so your ticks and your own live step stay as they
--- were (a step of theirs you skipped opens again, as any step gone to
--- does). Their guide opens in a tab when you're on another. It reads the
+-- were (a step you skipped stays skipped; one that isn't for your
+-- character shows as a preview). Their guide opens in a tab when you're on another. It reads the
 -- "2P|" they send on every step change (party.show on). Ends with
 -- /polestar party unfollow, following again, or them leaving the party.
 ---------------------------------------------------------------------------
 
--- Their step t of the guide on screen, or, when it isn't one for you (another class's,
--- a `when` that doesn't hold for you, work of yours long done: Engine.Goto refuses it), the
--- nearest that is, the next first (they get there), else the one before; your own guide
--- finished, the window would read "Guide complete" on their step. -> the step shown, or nil.
+-- Their step t of the guide on screen: shown even when it isn't one for you (another
+-- class's, a `when` that doesn't hold for you, work of yours long done), as a preview
+-- (Engine.Goto lets following's own moves through). Should the Engine still refuse it, the
+-- nearest step that it shows, the next first (they get there), else the one before; your
+-- own guide finished, the window would read "Guide complete". -> the step shown, or nil.
 local function showNear(t)
 	local E = ns.Engine
 	local g = E.GetGuide()
@@ -1670,6 +1671,85 @@ local function setNote(note)
 	if not same then ns.Fire("PARTY_FOLLOW_CHANGED", follow.name) end
 end
 
+-- A class of theirs that can bring you along (Party.Following().help): a mage's portal to the
+-- capital their step is in, a warlock's summon when you're in another zone than they are.
+-- Class ids as the game's (ClassId): 8 mage, 9 warlock. The portals' levels as Classic's.
+local CLASS_MAGE, CLASS_WARLOCK, SUMMON_LEVEL = 8, 9, 20
+local CAPITALS = {
+	[1454] = { "Orgrimmar", 40 }, [1458] = { "Undercity", 40 }, [1456] = { "Thunder Bluff", 50 },
+	[1453] = { "Stormwind", 40 }, [1455] = { "Ironforge", 40 }, [1457] = { "Darnassus", 50 },
+}
+
+local function memberUnit(key)
+	local n = GetNumSubgroupMembers and GetNumSubgroupMembers() or 0
+	for i = 1, n do
+		local unit = "party" .. i
+		if memberKey(unit) == key then return unit end
+	end
+	return nil
+end
+
+-- The capital (map id) step t of guide g takes you to: the first of its goals on one.
+local function capitalOf(g, t)
+	local step = g and g.steps and g.steps[t]
+	for _, goal in ipairs(step and step.goals or {}) do
+		if type(goal) == "table" and CAPITALS[goal.map] then return goal.map end
+	end
+	return nil
+end
+
+local function setHelp(help)
+	if not follow then return end
+	local old = follow.help
+	local same = (old == nil and help == nil) or (old and help and old.kind == help.kind and old.city == help.city)
+	follow.help = help
+	if not same then ns.Fire("PARTY_FOLLOW_CHANGED", follow.name) end
+end
+
+-- Their class's help for where they are now (follow.guide / follow.step, theirs), if any.
+local function followHelp()
+	if not follow then return end
+	local m = members[follow.key]
+	local u = m and m.unit
+	if not (u and u.class and u.level) then return setHelp(nil) end
+	local C = ns.Compat
+	local mine = C.GetUnitZone and C.GetUnitZone("player")
+	if u.class == CLASS_MAGE then
+		local G = ns.Guides
+		local g = follow.guide and G and G.Get and G.Get(follow.guide)
+		local at = m.at
+		local t = g and at and Party.StepFor(g, at)
+		local city = t and capitalOf(g, t)
+		local cap = city and CAPITALS[city]
+		if cap and u.level >= cap[2] and mine and mine ~= city then return setHelp({ kind = "portal", city = cap[1] }) end
+	elseif u.class == CLASS_WARLOCK and u.level >= SUMMON_LEVEL then
+		local unit = memberUnit(follow.key)
+		local theirs = unit and C.GetUnitZone and C.GetUnitZone(unit)
+		if mine and theirs and mine ~= theirs then return setHelp({ kind = "summon" }) end
+	end
+	setHelp(nil)
+end
+Party.FollowHelp = followHelp
+
+-- Lookup guide `id` built and registered for you (not opened: following opens it and closes it
+-- again), once a session: true when it is there now. Free mode's isn't one of them (yours is your log).
+local lookupTried = {}
+function Party.BuildLookup(id)
+	local G, Lk = ns.Guides, ns.Lookup
+	if type(id) ~= "string" or not (Lk and Lk.ParseGuideId and Lk.BuildGuide) then return false end
+	if G.Get(id) then return true end
+	if lookupTried[id] or (ns.Free and ns.Free.IsGuide and ns.Free.IsGuide(id)) then return false end
+	lookupTried[id] = true
+	local kind, key = Lk.ParseGuideId(id)
+	if not kind then return false end
+	local C = ns.Codex
+	if not (C and C.Load and C.Load()) then return false end
+	local ok, def = pcall(Lk.BuildGuide, kind, key)
+	if not (ok and type(def) == "table" and def.id == id) then return false end
+	ns.RegisterGuide(def)
+	return G.Get(id) ~= nil
+end
+
 -- Their step on your screen now, if it changed since the last move.
 local function followMove(force)
 	if not follow then return end
@@ -1693,6 +1773,9 @@ local function followMove(force)
 		return
 	end
 	local offer, why = Party.SyncOffer(at, follow.key)
+	-- A Lookup guide (an item's sources, a quest's chain, an npc: "lookup/<kind>/<id>") is built on
+	-- demand: one you never opened is built here too, once, as theirs was, and followed.
+	if not offer and why == "g" and Party.BuildLookup(at.guide) then offer, why = Party.SyncOffer(at, follow.key) end
 	if not offer then
 		setNote({ kind = "cant", why = why })
 		if follow.told ~= sig then
@@ -1744,7 +1827,14 @@ local function followMove(force)
 	follow.sig, follow.told, follow.guide = sig, nil, id
 	local shown = showNear(t)
 	follow.step = shown or t
-	setNote(shown ~= t and { kind = "near", title = stepTitle(g, t) } or nil)
+	-- Shown though not one for you (another class's, a `when` of theirs, work you did): a preview.
+	local mine = not E.StepIsMine or E.StepIsMine(t)
+	if shown == t and not mine then
+		setNote({ kind = "preview", title = stepTitle(g, t) })
+	else
+		setNote(shown ~= t and { kind = "near", title = stepTitle(g, t) } or nil)
+	end
+	followHelp()
 end
 
 -- Their step back on screen when something else moved the view (a tab the
@@ -1890,7 +1980,7 @@ Party.FollowMove = followMove
 
 -- The member followed: { key, name } | nil.
 function Party.Following()
-	return follow and { key = follow.key, name = follow.name, note = follow.note } or nil
+	return follow and { key = follow.key, name = follow.name, note = follow.note, help = follow.help } or nil
 end
 
 -- Follow a member by (the start of) their name; with no name, the one other
@@ -2081,7 +2171,12 @@ local function onAddonMessage(_, prefix, text, channel, sender)
 		if not ns.Get("party.show") then return end
 		memberFor(key, short).at = at
 		progressChanged()
-		if follow and follow.key == key then followMove() else offerFollow(key) end
+		if follow and follow.key == key then
+			followMove()
+			followHelp()
+		else
+			offerFollow(key)
+		end
 		return
 	end
 	local why = Party.DecodeWhy(text)
@@ -2111,6 +2206,7 @@ local function onAddonMessage(_, prefix, text, channel, sender)
 		local m = members[key]
 		local old = m and m.unit
 		memberFor(key, short).unit = u
+		if follow and follow.key == key then followHelp() end
 		noticeVersion(key, short, u.version)
 		-- Level, class and race decide what a member can take (whyNot) and
 		-- which steps are theirs (memberWho); the XP percent shows only on
@@ -2644,6 +2740,8 @@ end)
 for _, msg in ipairs({ "STEP_CHANGED", "STEP_UPDATED", "GUIDE_CHANGED" }) do ns.On(msg, onStep) end
 -- While following, their step stays on screen (a guide the Engine moved on, a tab it opened).
 for _, msg in ipairs({ "STEP_CHANGED", "GUIDE_CHANGED" }) do ns.On(msg, function() if follow then followHold() end end) end
+-- A zone of yours, or their level or class heard: their class's help again.
+for _, ev in ipairs({ "ZONE_CHANGED_NEW_AREA", "PLAYER_ENTERING_WORLD" }) do ns.RegisterEvent(ev, function() if Party.FollowHelp then Party.FollowHelp() end end) end
 
 ---------------------------------------------------------------------------
 -- What the guide shows
