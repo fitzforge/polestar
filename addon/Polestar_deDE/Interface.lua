@@ -4638,7 +4638,7 @@ L["Turn off the \"quests aren't part of your route\" line and the guide window's
 L["Steps, floors, cave mouths and flights fixed. Found something off? Type %s."] = "Schritte, Stockwerke, Höhleneingänge und Flüge korrigiert. Etwas falsch? Gib %s ein."
 L["Ground trail (beta)"] = "Bodenspur (Beta)"
 L["Sparkles on the ground along the guide's walking route. Turn it on in Settings > Guiding > Ground trail, or type %s."] = "Funken auf dem Boden entlang der Laufroute des Guides. Schalte sie in den Einstellungen unter Führung > Bodenspur ein oder tippe %s."
-L["Find players on your quests who run Polestar and group in a click. Off until you turn it on in Settings > Group Finder."] = "Finde Spieler mit Polestar bei deinen Quests und bilde mit einem Klick eine Gruppe. Aus, bis du es in den Einstellungen unter Gruppensuche einschaltest."
+L["Find players on your quests who run Polestar and group in a click. Off until you turn it on in Settings > Group Finder."] = "Finde Polestar-Spieler bei deinen Quests und bilde per Klick eine Gruppe. Aus, bis du es unter Einstellungen > Gruppensuche einschaltest."
 L["Getting there"] = "Der Weg dorthin"
 L["More places reachable on foot; Hearthstone and class teleports where they save the walk; flights only where you've been."] = "Mehr Orte zu Fuß erreichbar; Ruhestein und Klassenteleports, wo sie den Weg sparen; Flüge nur dort, wo du schon warst."
 L["Free mode, steadier"] = "Freier Modus, stabiler"

@@ -1324,7 +1324,7 @@ end
 -- strength there): what the knob is seen against when on. On a light
 -- accent (Halo's yellow, a player's pale one) the shadow deepens until the
 -- knob reads at 3:1 against it.
--- -> { track, edge, knob, contact = { r, g, b }, shadow = { r, g, b, a } },
+-- -> { track, edge, knob, text, contact = { r, g, b }, shadow = { r, g, b, a } },
 -- shared per palette and state (read only), so repaints make no garbage.
 -- (Its helpers in a block of their own: this file is at Lua 5.1's 200 locals.)
 do
@@ -1334,7 +1334,7 @@ do
 	Theme.SWITCH_SHADOW_EDGE = 0.5
 	local function switchColors(pal, on, hover, enabled)
 		local ground, light = pal.panel, isLight(pal)
-		local track, edge, knob, shadowA
+		local track, edge, knob, text, shadowA
 		if on then
 			local t, p = pal.text, pal.panel
 			local lighter = Theme.Luminance(t[1], t[2], t[3]) >= Theme.Luminance(p[1], p[2], p[3]) and t or p
@@ -1347,6 +1347,8 @@ do
 			end
 			track = { track[1], track[2], track[3] }
 			edge = track
+			local ink = pal.onAccent or pal.text
+			text = { ink[1], ink[2], ink[3] }
 			shadowA = light and 0.45 or 0.7
 		else
 			track = light and shifted(ground, -0.07) or mix(ground, pal.shade, 0.55)
@@ -1354,6 +1356,7 @@ do
 			local wash = pal.toggle
 			edge = mix(ground, wash, math.min(1, (wash[4] or 1) * 1.6))
 			knob = { pal.textDim[1], pal.textDim[2], pal.textDim[3] }
+			text = knob
 			shadowA = light and 0.25 or 0.5
 		end
 		local s = pal.shade
@@ -1363,11 +1366,12 @@ do
 			end
 		end
 		if not enabled then
-			track, edge, knob = shifted(track, 0, 0.12), shifted(edge, 0, 0.12), shifted(knob, 0, 0.12)
+			track, edge, knob, text = shifted(track, 0, 0.12), shifted(edge, 0, 0.12), shifted(knob, 0, 0.12), shifted(text, 0, 0.12)
 			shadowA = shadowA * 0.5
 		end
 		return {
 			track = { track[1], track[2], track[3] }, edge = { edge[1], edge[2], edge[3] }, knob = { knob[1], knob[2], knob[3] },
+			text = { text[1], text[2], text[3] },
 			shadow = { s[1], s[2], s[3], shadowA }, contact = mix(track, s, shadowA * Theme.SWITCH_SHADOW_EDGE),
 		}
 	end

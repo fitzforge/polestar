@@ -308,11 +308,12 @@ end
 local function buildPreview(view)
 	local P = ns.UI.Preview
 	local f = P.Band(view)
-	-- The legend: a stroke in each ride's colour and its name.
+	-- The legend: a stroke in each ride's colour and its name. Reflowed for
+	-- the band's width on each layout (one row when wide, wrapped cleanly
+	-- under the world map in the narrower side preview).
 	local legend = CreateFrame("Frame", nil, f)
 	legend:SetHeight(P.LINE_H)
 	f.Legend = {}
-	local lx = 0
 	for i, ride in ipairs(RIDES) do
 		local item = CreateFrame("Frame", nil, legend)
 		item.Stroke = item:CreateTexture(nil, "ARTWORK")
@@ -322,14 +323,40 @@ local function buildPreview(view)
 		item.Label = W.Text(item, "label", "textMuted")
 		item.Label:SetText(ride[2])
 		item.Label:SetPoint("LEFT", item.Stroke, "RIGHT", 6, 0)
-		local iw = 20 + math.ceil(W.TextWidth(item.Label))
-		item:SetSize(iw, P.LINE_H)
-		item:SetPoint("LEFT", legend, "LEFT", lx, 0)
-		lx = lx + iw + 16
 		item.psKind = ride[1]
 		f.Legend[i] = item
 	end
-	legend:SetWidth(max(1, lx - 16))
+	local LEGEND_GAP, LEGEND_ROW_GAP = 16, 4
+	local function layoutLegend(maxW)
+		local rows, row, rw = {}, {}, 0
+		for _, item in ipairs(f.Legend) do
+			local iw = 20 + math.ceil(W.TextWidth(item.Label))
+			item:SetSize(iw, P.LINE_H)
+			local need = #row > 0 and (rw + LEGEND_GAP + iw) or iw
+			if #row > 0 and need > maxW then
+				rows[#rows + 1] = { items = row, w = rw }
+				row, rw = { item }, iw
+			else
+				row[#row + 1] = item
+				rw = need
+			end
+		end
+		if #row > 0 then rows[#rows + 1] = { items = row, w = rw } end
+		local lw = 1
+		for _, r in ipairs(rows) do if r.w > lw then lw = r.w end end
+		local lh = max(P.LINE_H, #rows * P.LINE_H + max(0, #rows - 1) * LEGEND_ROW_GAP)
+		legend:SetSize(lw, lh)
+		for ri, r in ipairs(rows) do
+			local rx = floor((lw - r.w) / 2 + 0.5)
+			local ry = (ri - 1) * (P.LINE_H + LEGEND_ROW_GAP)
+			for _, item in ipairs(r.items) do
+				item:ClearAllPoints()
+				item:SetPoint("TOPLEFT", legend, "TOPLEFT", rx, -ry)
+				rx = rx + item:GetWidth() + LEGEND_GAP
+			end
+		end
+	end
+	layoutLegend(BARRENS.crop[3])
 	local h = P.MapHero(f, BARRENS, legend)
 	f.Hero, f.world, f.mm = h, h.World, h.MmCanvas
 	local cx0, cy0, cw, ch = unpack(BARRENS.crop)
@@ -408,8 +435,11 @@ local function buildPreview(view)
 		f:Light(key, unpack(parts))
 	end
 
-	function f:Content()
+	function f:Content(width, tall)
 		local w, hh, labels = h.Size()
+		local kw = width and min(1, (width - 2 * P.BAND_SIDE) / max(1, w)) or 1
+		if tall then kw = min(kw, max(0.05, (tall - P.LINE_GAP - P.LINE_H) / max(1, hh))) end
+		layoutLegend(max(1, floor(cw * max(0.05, kw))))
 		for i, s in ipairs(STOPS) do
 			self.marks[i]:ClearAllPoints()
 			self.marks[i]:SetPoint("CENTER", h.Layer, "TOPLEFT", s[1] - cx0, -(s[2] - cy0))
