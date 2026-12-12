@@ -314,6 +314,7 @@ function createFinds({ db, entity, itemEntry, spawnOptions, liveMaps }) {
 
 	function apply(stats) {
 		const tables = { npc: db.npcs, object: db.objects };
+		const knownBefore = new Map();
 		let chances = 0;
 		for (const kind of ['npc', 'object']) {
 			for (const [id, m] of loots[kind]) {
@@ -323,8 +324,11 @@ function createFinds({ db, entity, itemEntry, spawnOptions, liveMaps }) {
 					if (!it) continue;
 					if (!it.drops) it.drops = { npc: {}, object: {} };
 					if (!it.drops[kind]) it.drops[kind] = {};
-					// null: a known dropper whose chance no source gives
-					if (of >= MIN_KILLS || it.drops[kind][id] == null) {
+					if (!knownBefore.has(item)) knownBefore.set(item, Object.keys(it.drops.npc || {}).length > 0 || Object.keys(it.drops.object || {}).length > 0);
+					const cur = it.drops[kind][id];
+					// null: a known dropper whose chance no source gives; small samples never add a
+					// new dropper when the item already has known droppers (#6113).
+					if (of >= MIN_KILLS || cur === null || (cur === undefined && !knownBefore.get(item))) {
 						it.drops[kind][id] = round2((100 * n) / of);
 						chances++;
 					}
