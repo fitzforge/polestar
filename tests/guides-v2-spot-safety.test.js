@@ -15,11 +15,15 @@ const { Geo } = require('../tools/lib/planner/geo');
 const ROOT = path.join(__dirname, '..');
 const DATA = path.join(ROOT, 'data', 'forever');
 const hasData = fs.existsSync(path.join(DATA, 'npcs.json')) && fs.existsSync(path.join(DATA, 'quests.json'));
-const data = hasData ? loadData(DATA) : null;
-const npcs = hasData ? JSON.parse(fs.readFileSync(path.join(DATA, 'npcs.json'), 'utf8')) : null;
-const objs = hasData ? JSON.parse(fs.readFileSync(path.join(DATA, 'objects.json'), 'utf8')) : null;
-const items = hasData ? JSON.parse(fs.readFileSync(path.join(DATA, 'items.json'), 'utf8')) : null;
-const geo = hasData
+const quests = hasData ? JSON.parse(fs.readFileSync(path.join(DATA, 'quests.json'), 'utf8')) : null;
+// CI's public data predates Forever's custom quests and release spawn coordinates: run these on release data only
+// (like tests/experimental-shendralas.test.js), while keeping the seed-parity check active everywhere.
+const hasReleaseData = hasData && Boolean(quests[86784] && quests[95121] && quests[95988] && quests[98072]);
+const data = hasReleaseData ? loadData(DATA) : null;
+const npcs = hasReleaseData ? JSON.parse(fs.readFileSync(path.join(DATA, 'npcs.json'), 'utf8')) : null;
+const objs = hasReleaseData ? JSON.parse(fs.readFileSync(path.join(DATA, 'objects.json'), 'utf8')) : null;
+const items = hasReleaseData ? JSON.parse(fs.readFileSync(path.join(DATA, 'items.json'), 'utf8')) : null;
+const geo = hasReleaseData
 	? new Geo(
 		JSON.parse(fs.readFileSync(path.join(DATA, 'map-frames.json'), 'utf8')),
 		JSON.parse(fs.readFileSync(path.join(DATA, 'zones.json'), 'utf8')),
@@ -94,7 +98,7 @@ function assertNearSource(goal, { npcIds = [], objIds = [], itemId = null, maxYd
 	}
 }
 
-test('Horde 86784.1 Dry Branches stays on Brill west-side loop with no Harvest Golem spot', { skip: !hasData && 'no data/forever' }, () => {
+test('Horde 86784.1 Dry Branches stays on Brill west-side loop with no Harvest Golem spot', { skip: !hasReleaseData && 'release data only: Forever-new quests absent from public data' }, () => {
 	const g = compileGuide('forever/horde/undead/01-tirisfal-glades.guide');
 	const hits = goalsOf(g, (gl) => gl.t === 'collect' && gl.quest === 86784 && gl.oi === 1);
 	assert.equal(hits.length, 1);
@@ -106,7 +110,7 @@ test('Horde 86784.1 Dry Branches stays on Brill west-side loop with no Harvest G
 	assertNearSource(hits[0].goal, { itemId: 279991, maxYd: 10 }, 'Horde 86784.1');
 });
 
-test('Riverglades crawlers (95121.2), Shore Crawlers (95988.1), murlocs (95118/95121.1), Trapclaw (95254.1), lions (96109.1), and crawfish (94842.1) stay on safe loops near real targets', { skip: !hasData && 'no data/forever' }, () => {
+test('Riverglades crawlers (95121.2), Shore Crawlers (95988.1), murlocs (95118/95121.1), Trapclaw (95254.1), lions (96109.1), and crawfish (94842.1) stay on safe loops near real targets', { skip: !hasReleaseData && 'release data only: Forever-new quests absent from public data' }, () => {
 	const swCrawlerPts = [[75.6, 62.2], [73.4, 61], [71.3, 64.9], [71.5, 67.3], [70.2, 69.65]];
 	const swMurlocPts = [[75, 62.1], [72.8, 61.2], [71.8, 62.8], [70.55, 66.6], [73.8, 75.1]];
 	const trapclawPts = [[83.72, 53.18], [85.28, 50.95], [86.32, 48.69], [84.55, 48.14]];
@@ -163,7 +167,7 @@ test('Riverglades crawlers (95121.2), Shore Crawlers (95988.1), murlocs (95118/9
 	assertNearSource(crawfish[0].goal, { itemId: 266157, maxYd: 20 }, 'Alliance 94842.1');
 });
 
-test('high-risk secondary spots in Un\'Goro, Blasted Lands, Stonetalon, STV, Searing Gorge, Hinterlands, and Wetlands stay on safe loops near real targets', { skip: !hasData && 'no data/forever' }, () => {
+test('high-risk secondary spots in Un\'Goro, Blasted Lands, Stonetalon, STV, Searing Gorge, Hinterlands, and Wetlands stay on safe loops near real targets', { skip: !hasReleaseData && 'release data only: Forever-new quests absent from public data' }, () => {
 	// Alliance 3764.1 & 4496.2 Un'Goro Soil: beside Eastern Pylon, before Lakkari Tar Pits, clear of Venomhide Ravasaurs
 	const aWs = compileGuide('forever/alliance/50-60/03-winterspring.guide');
 	const pylon = goalsOf(aWs, (gl) => gl.t === 'interact' && gl.quest === 4287)[0];

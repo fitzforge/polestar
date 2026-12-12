@@ -17,6 +17,9 @@ const { loadData } = require('../tools/lib/dsl/data');
 const { DATA } = require('../tools/lib/paths');
 
 const skip = needs('quests.json', 'npcs.json', 'objects.json');
+// CI's public data has only a single static spawn for Harbinger Balthazad (10879) instead of his recorded Trade
+// Quarter patrol points, so his multi-spot height test runs on release data only (like experimental-shendralas.test.js).
+const hasBalthazadPatrol = !skip && (JSON.parse(fs.readFileSync(path.join(DATA, 'npcs.json'), 'utf8'))[10879]?.spawns?.[1458]?.pts?.length || 0) >= 3;
 
 const CASES = [
 	{
@@ -201,11 +204,13 @@ const SPOTS = [
 		target: (g) => g.t === 'accept' && g.npc === 10879,
 		z: [-57.1, -57.1, -57.1],
 		point: -62,
+		releaseOnly: true,
 	},
 ];
 
 for (const c of SPOTS) {
-	test(`${c.guide}: every spawn spot of the goal carries its floor's height (${c.z.join(', ')})`, { skip }, () => {
+	const spotSkip = skip || (c.releaseOnly && !hasBalthazadPatrol && 'release data only: public data lacks Harbinger Balthazad patrol points');
+	test(`${c.guide}: every spawn spot of the goal carries its floor's height (${c.z.join(', ')})`, { skip: spotSkip }, () => {
 		const goal = compiled(c.guide).steps.flatMap((step) => step.goals).find(c.target);
 		assert.ok(goal, 'the target goal is in the guide');
 		// Compare sorted heights so the tour's approach direction (north-to-south vs south-to-north) does not fail the floor-height check.
