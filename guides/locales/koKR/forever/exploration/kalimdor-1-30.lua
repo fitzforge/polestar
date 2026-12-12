@@ -81,10 +81,10 @@ return {
 	["16 areas to discover here, levels 5-10."] = "이곳에서 발견할 지역은 16곳, 레벨 5-10입니다.",
 	-- {zone:1413} The Barrens · {area:378} Camp Taurajo · {zone:1412} Mulgore · {area:222} Bloodhoof Village · {zone:1456} Thunder Bluff
 	["Go back west across the {zone:1413}; the road west from {area:378} climbs through the only pass into {zone:1412}, tauren country with guards at {area:222} and {zone:1456}."] = "{zone:1413}을(를) 가로질러 서쪽으로 돌아가세요. {area:378}에서 서쪽 길이 유일한 고개를 넘어 {zone:1412}입니다. 타우렌 지역이며 {area:222}와(과) {zone:1456}에 경비병이 있습니다.",
-
-	-- Step 17: Mulgore (2/2)
 	-- {zone:1456} Thunder Bluff
 	["Horde guards: touch the edge of {zone:1456} and move on"] = "호드 경비병: {zone:1456}의 가장자리만 밟고 지나가세요",
+
+	-- Step 17: Mulgore (2/2)
 	-- {area:222} Bloodhoof Village
 	["Horde guards: touch the edge of {area:222} and move on"] = "호드 경비병: {area:222}의 가장자리만 밟고 지나가세요",
 

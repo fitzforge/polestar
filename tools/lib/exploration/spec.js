@@ -472,6 +472,17 @@ const CAUTIONS = {
 	'Karazhan': 'high-level undead around the tower: discover it from the road',
 };
 
+// Hand-placed discovery points where an overlay's hit-rect centre sits on a
+// ridge or mountain peak above the area instead of where players walk in and
+// trigger discovery (keyed by `${map}:${areaName}` in the map's live frame).
+const POINTS = {
+	// bron (#6007): the hit-rect centre 59.2,52.1 lies on the mountain ridge
+	// above the mine (z 168), causing a 5,094 yd detour from Red Rocks; the
+	// mine yard at 58.5,52.5 is a single outdoor floor (z 104) with
+	// WMOAreaTable 29346 ("The Venture Co. Mine") and a direct walk under 1,000 yd.
+	'1412:The Venture Co. Mine': { x: 58.5, y: 52.5 },
+};
+
 // Zone maps that are a world of their own, on no continent (UiMap names):
 // each gets explored like a continent.
 const ISLANDS = ['Zephras Isle'];
@@ -479,4 +490,4 @@ const ISLANDS = ['Zephras Isle'];
 const LEGACY_NOTE =
 	'Exploring the entire world map on one character is a Forever Legacy Challenge (1 account-wide Legacy Point).';
 
-module.exports = { GUIDES, TOWNS, CAUTIONS, ISLANDS, LEGACY_NOTE };
+module.exports = { GUIDES, TOWNS, CAUTIONS, POINTS, ISLANDS, LEGACY_NOTE };

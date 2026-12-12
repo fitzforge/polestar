@@ -133,6 +133,21 @@ test('steps split evenly at no more than 8 explore goals', () => {
 	assert.deepEqual(P.chunks(n(1)).map((c) => c.length), [1]);
 });
 
+test('spec POINTS overrides place an area off impassable ridges (#6007: The Venture Co. Mine)', () => {
+	const frames = {
+		era: { 1412: { c: 1, left: 484.2, right: -2939.9, top: -354.5, bottom: -3778.6 } },
+		forever: { 1412: { c: 1, left: 2514.2, right: -3669.9, top: 395.5, bottom: -3727.2 } },
+	};
+	const zones = { 1412: { id: 1412, name: 'Mulgore', type: 3, parent: 1414 } };
+	const raw = { 1412: [{ overlay: 300, x: 59.2, y: 52.1, areas: [{ id: 360, name: 'The Venture Co. Mine', level: 9 }] }] };
+	const { areas } = P.context({ areas: raw, continents: { 1412: 1414 }, zones, frames, travel: { taxi: { nodes: [] }, inns: [] } });
+	assert.deepEqual([areas[1412][0].x, areas[1412][0].y], [58.5, 52.5]);
+	const guide = fs.readFileSync(path.join(ROOT, 'guides', 'forever', 'exploration', 'kalimdor-1-30.guide'), 'utf8');
+	const lines = guide.split('\n').filter((l) => l.includes('"The Venture Co. Mine"'));
+	assert.equal(lines.length, 2, 'Alliance and Horde Mulgore tours both list The Venture Co. Mine');
+	for (const line of lines) assert.match(line, /explore 58\.5,52\.5 "The Venture Co\. Mine" live/);
+});
+
 test('Forever overlay centres sit on known places', { skip: skipReal }, async () => {
 	const { areas: raw, continents } = await A.loadAreas({ sourcesDir: SOURCES, offline: true, islands: [2521] });
 	const frames = JSON.parse(fs.readFileSync(path.join(DATA, 'map-frames.json'), 'utf8'));

@@ -659,6 +659,18 @@ local function mapZoneOf(map, c, wx, wy, target)
 			local at = D and D.ZoneAt and D.ZoneAt(c, wx, wy)
 			local o = at and at ~= map and zoneInfo[at]
 			if not o or o.c ~= c or inner(z, o) or not Travel.InBox(o, wx, wy) then return map end
+			-- Only move a target from its own map to the walking maps' zone when its map has a direct way into that
+			-- zone (an open border or a crossing from map into at): Palemane Rock cave in Mulgore (1412) lies over a
+			-- chunk in Shen'dralas (2652), which only drops one-way into Mulgore, so moving it there routed level 13
+			-- players through Desolace (#5852).
+			if not (openPair[map] and openPair[map][at]) then
+				local direct = false
+				for i = 1, #crossEnds do
+					local e = crossEnds[i]
+					if not e.noCross and e.map == map and e.partner.map == at then direct = true; break end
+				end
+				if not direct then return map end
+			end
 			return at
 		end
 		if wildZone[map] then return nil end
@@ -1354,6 +1366,7 @@ local function planBody(p, S)
 			end
 		end
 	end
+	local startMeasured = walkCost ~= nil and tw[1] ~= nil and ty[1] ~= nil
 	-- A start inside a chain on the arrow's live walk to the target (p.liveLeft, its yards left): that walk, as it stands.
 	-- A plan made on the way down (the floor found, a replan after 30 s) priced the chain's way out and an unmeasured
 	-- walk back in straight through the rock, cheaper, and the arrow turned back to the mouth (#3449).
@@ -1522,14 +1535,15 @@ local function planBody(p, S)
 	-- lowest (p.z, or each of p.floors): at the Ruins of Lordaeron's portal, on
 	-- the Undercity's map above the city, the route went down the Undervator and
 	-- back up the south lift to the portal a few yards away (#2516).
-	local nearCross
+	local hooks = p.walkHooks
+	if hooks and #hooks == 0 then hooks = nil end
+	local nearCross, crossDirect
 	local nearProbe = type(p.nearProbe) == "table" and p.nearProbe or nil
 	local nearReach = p.nearWalk or (nearProbe and nearProbe.reach)
-	if type(nearReach) == "number" and zoned and not nw[1] and not sealed(1) and not sealed(2) and vc[1] == vc[2] and not zonesWalk(vzone[1], vzone[2])
-		and zoneInfo[vzone[1]] and zoneInfo[vzone[2]] then
-		local d = yards(vc[1], vx[1], vy[1], vc[2], vx[2], vy[2])
-		if d < nearReach then nearCross = d * walkRate end
-		for _, ch in ipairs(nearCross and chains or {}) do
+	if zoned and not nw[1] and not sealed(1) and not sealed(2) and vc[1] == vc[2] and not zonesWalk(vzone[1], vzone[2])
+		and zoneInfo[vzone[1]] and zoneInfo[vzone[2]] and (type(nearReach) == "number" or startMeasured) then
+		local blocked = false
+		for _, ch in ipairs(chains) do
 			local a, b, low = false, false, nil
 			for _, nd in ipairs(ch.nodes) do
 				local z = chainV[nd] and vzone[chainV[nd]]
@@ -1542,9 +1556,17 @@ local function planBody(p, S)
 					if f - low <= 20 then above = false end
 				end
 			end
-			if a and b and not above then nearCross = nil end
+			if a and b and not above then blocked = true; break end
 		end
-		if nearCross and not p.nearWalk then nearProbe.yards, nearCross = d, nil end
+		if not blocked then
+			if type(nearReach) == "number" then
+				local d = yards(vc[1], vx[1], vy[1], vc[2], vx[2], vy[2])
+				if d < nearReach then
+					if p.nearWalk then nearCross = d * walkRate else nearProbe.yards = d end
+				end
+			end
+			if startMeasured and not hooks then crossDirect = true end
+		end
 	end
 
 	-- Dijkstra with a binary heap (lazy deletion), ordered by cost; tm = real seconds.
@@ -1663,8 +1685,6 @@ local function planBody(p, S)
 	-- A walk from u to v: `cost` seconds to the search, `secs` real seconds.
 	-- The walk cost hooks (p.walkHooks, Travel.WalkCostHook) may scale the
 	-- cost; the time stays.
-	local hooks = p.walkHooks
-	if hooks and #hooks == 0 then hooks = nil end
 	local hookWalk = hooks and { from = {}, to = {} }
 	local function walk(u, v, cost, secs, du, tu)
 		if p.work then p.work() end
@@ -1944,22 +1964,72 @@ local function planBody(p, S)
 	end
 	if S then S.nt = nt end
 	if kept and not goal then dist, tm, prev, via, goal = kept[1], kept[2], kept[3], kept[4], kept[5] end
-	if not goal then return nil, "unreachable" end
 
 	-- Vertex chain, start first, with each arrival's move (cvia) and time (ctm): a vertex may be passed twice, in two
 	-- arrivals.
-	local chain, cvia, ctm = {}, {}, {}
-	local v = goal
-	while v do
-		local k = #chain + 1
-		chain[k], cvia[k], ctm[k] = (v - 1) % n + 1, via[v], tm[v]
-		v = prev[v]
+	local chain, cvia, ctm
+	if crossDirect then
+		-- The walking engine proved a direct walk or swim from the player to the target across a closed zone border
+		-- (#6004: Lordamere Lake / Dawning Isles to Tirisfal instead of detouring to Silverpine's road crossing).
+		-- Bypass an all-foot crossing detour (no flight, ride, hearth, teleport, chain or lift) whose legs detour off
+		-- the straight line and are longer in yards than that direct walk — or an unreachable/dearer non-chain route —
+		-- so a short swim across wins over unmeasured straight-line crossing legs that ignore water.
+		local directCost = tw[1] / speed
+		local takeDirect = not goal
+		if goal then
+			local allCross, keepRoute, crossYards, straightCross = true, false, 0, 0
+			local u0 = goal
+			while u0 do
+				local u = (u0 - 1) % n + 1
+				local pr = prev[u0]
+				if pr then
+					local pu = (pr - 1) % n + 1
+					if via[u0] ~= WALK then allCross = false end
+					local k = vkind[u]
+					if k == CHAIN or k == DARK then keepRoute, allCross = true, false end
+					if k == CROSS and ((vkind[pu] == CROSS and vref[pu].partner == vref[u]) or (pu == 1 and onCross[u])) then
+						local za, zb = vref[u].partner.z, vref[u].z
+						if za and zb and (za - zb >= 20 or zb - za >= 20) then keepRoute, allCross = true, false end
+					end
+					if u ~= 2 and k ~= CROSS and k ~= PATH then allCross = false end
+					if allCross then
+						-- Compare measured direct yards against actual crossing yards (measured final leg, else raw straight
+						-- distance without WALK_DETOUR's 1.25 inflation), and only bypass a crossing that actually detours
+						-- off the straight line (so an on-the-way city/zone gate like Stormwind -> Elwynn stays).
+						local seg = yards(vc[pu], vx[pu], vy[pu], vc[u], vx[u], vy[u])
+						straightCross = straightCross + seg
+						crossYards = crossYards + ((u == 2 and ty[pu]) or seg)
+					end
+				end
+				u0 = pr
+			end
+			if allCross then
+				if straightCross > yards(vc[1], vx[1], vy[1], vc[2], vx[2], vy[2]) + 100 and ty[1] < crossYards then
+					takeDirect = true
+				end
+			elseif not keepRoute and directCost < dist[goal] then
+				takeDirect = true
+			end
+		end
+		if takeDirect then
+			chain, cvia, ctm = { 1, 2 }, { nil, WALK }, { 0, ty[1] / speed }
+		end
 	end
-	for i = 1, floor(#chain / 2) do
-		local j = #chain - i + 1
-		chain[i], chain[j] = chain[j], chain[i]
-		cvia[i], cvia[j] = cvia[j], cvia[i]
-		ctm[i], ctm[j] = ctm[j], ctm[i]
+	if not chain then
+		if not goal then return nil, "unreachable" end
+		chain, cvia, ctm = {}, {}, {}
+		local v = goal
+		while v do
+			local k = #chain + 1
+			chain[k], cvia[k], ctm[k] = (v - 1) % n + 1, via[v], tm[v]
+			v = prev[v]
+		end
+		for i = 1, floor(#chain / 2) do
+			local j = #chain - i + 1
+			chain[i], chain[j] = chain[j], chain[i]
+			cvia[i], cvia[j] = cvia[j], cvia[i]
+			ctm[i], ctm[j] = ctm[j], ctm[i]
+		end
 	end
 
 	local function isWaypoint(w)

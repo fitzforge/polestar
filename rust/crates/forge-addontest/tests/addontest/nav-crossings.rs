@@ -1102,4 +1102,117 @@ fn the_undercity_and_thunder_bluff_are_sided_by_height_near_their_lifts_not_by_t
 	assert_eq!(out["footClient"], 1412, "the client's height sides the player");
 }
 
+// #6004 (Giribaldi_TTV): when the walking engine measures a direct swim/walk from the player to the target across a
+// closed zone border (e.g. from Lordamere Lake or the Dawning Isles straight across to Tirisfal Glades), it must beat
+// an all-foot detour through the zone crossings even when swimming inflates the direct router cost above the unmeasured
+// straight-line estimate to the crossing. Estimates (no walkCost), portal-only areas, lift crossings and cheaper
+// flights keep the existing routes.
+#[test]
+fn a_measured_swim_across_a_closed_border_beats_a_long_crossing_detour_6004() {
+	let out = run(r#"
+		crossings()
+		local function labels(legs)
+			if not legs then return "no route" end
+			local out = {}
+			for i, l in ipairs(legs) do out[i] = l.kind .. "|" .. l.label end
+			return out
+		end
+		-- Start in West Field (9002) at (-500, 300), target across the border in East Vale (9003) at (-500, -300):
+		-- 600 yd straight across water, while the road gate lies 1,100 yd north at (600, 0).
+		-- Direct swim: 600 yd walked, 1,800 cost (swim = 3x). From the gate's far end: 1,200 yd.
+		local function walkCost(_, wx, wy, start)
+			if start then return 1800, 600 end
+			return 1200, 1200
+		end
+		local r = {}
+		r.swim = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			walkCost = walkCost, target = { c = 0, wx = -500, wy = -300, label = "Across Lake", map = 9003 } }))
+		r.estimate = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			target = { c = 0, wx = -500, wy = -300, label = "Across Lake", map = 9003 } }))
+		-- A direct walk that goes through the gate (longer than raw crossing yards, even if shorter than WALK_DETOUR x1.25)
+		-- keeps the crossing.
+		r.longDirect = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			walkCost = function(_, _, _, start) if start then return 2400, 2400 end return 1200, 1200 end,
+			target = { c = 0, wx = -500, wy = -300, label = "Across Lake", map = 9003 } }))
+		-- An on-the-way gate (start and target aligned with the crossing, e.g. Stormwind Trade District -> Gate -> Elwynn)
+		-- keeps the crossing even if the measured path grazes the gate's radius a few yards shorter than the center.
+		r.onTheWay = labels(N.PlanRoute({ c = 0, wx = 600, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			walkCost = function(_, _, _, start) if start then return 595, 595 end return 280, 280 end,
+			target = { c = 0, wx = 600, wy = -300, label = "Past Gate", map = 9003 } }))
+		-- Into a portal-only area: never bypassed (the start's walkCost does not bypass the crossing into an area).
+		N.RegisterTravelData({}, true)
+		nav.useTravelWorld()
+		crossings({ areas = { { id = "island-vault", name = "Vault", map = 9003, c = 0, top = -400, bottom = -600, left = -250, right = -350 } } })
+		r.area = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			walkCost = function(_, _, _, start) if start then return 1800, 600 end return nil end,
+			target = { c = 0, wx = -500, wy = -300, label = "Vault", map = 9003 } }))
+		-- A lift crossing (|za - zb| >= 20) is never bypassed even when directCost < dist[goal].
+		N.RegisterTravelData({}, true)
+		nav.useTravelWorld()
+		N.RegisterCrossings({ complete = true, zones = ZONES, crossings = {
+			{ id = "lift", a = { map = 9002, c = 0, wx = 600, wy = 20, z = 10, r = 15 },
+				b = { map = 9003, c = 0, wx = 600, wy = -20, z = 90, r = 15 },
+				ab = "Take the lift to East Vale" } } })
+		r.lift = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			walkCost = function(_, _, _, start) if start then return 600, 600 end return 1200, 1200 end,
+			target = { c = 0, wx = -500, wy = -300, label = "Bluff", map = 9003 } }))
+		-- Walk cost hooks (Travel.WalkCostHook) disable the cross-border direct bypass; an empty walkHooks table does not.
+		N.RegisterTravelData({}, true)
+		nav.useTravelWorld()
+		crossings()
+		r.withHook = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			walkCost = walkCost, walkHooks = { function(_, cost) return cost end },
+			target = { c = 0, wx = -500, wy = -300, label = "Across Lake", map = 9003 } }))
+		r.emptyHooks = labels(N.PlanRoute({ c = 0, wx = -500, wy = 300, map = 9002, faction = 1, level = nav.level, known = {},
+			walkCost = walkCost, walkHooks = {},
+			target = { c = 0, wx = -500, wy = -300, label = "Across Lake", map = 9003 } }))
+		emit(r)"#);
+	assert_eq!(out["swim"], json!(["walk|Across Lake"]), "short direct swim beats the long crossing detour: {out}");
+	assert_eq!(out["estimate"], json!(["walk|Through the gate to East Vale", "walk|Through the gate to East Vale", "walk|Across Lake"]), "without a measure the crossing stays");
+	assert_eq!(
+		out["longDirect"],
+		json!(["walk|Through the gate to East Vale", "walk|Through the gate to East Vale", "walk|Across Lake"]),
+		"when the direct walk is no shorter than the raw crossing yards, the crossing stays"
+	);
+	assert_eq!(out["onTheWay"], json!(["walk|Through the gate to East Vale", "walk|Through the gate to East Vale", "walk|Past Gate"]), "an on-the-way crossing is never bypassed");
+	assert_eq!(out["area"], "no route", "portal-only area is never bypassed");
+	assert_eq!(out["lift"], json!(["walk|Take the lift to East Vale", "walk|Take the lift to East Vale", "walk|Bluff"]), "a lift crossing is never bypassed even when directCost < dist[goal]: {out}");
+	assert_eq!(out["withHook"], json!(["walk|Through the gate to East Vale", "walk|Through the gate to East Vale", "walk|Across Lake"]), "walkHooks disables the cross-border direct bypass: {out}");
+	assert_eq!(out["emptyHooks"], json!(["walk|Across Lake"]), "an empty walkHooks table still allows the cross-border direct bypass: {out}");
+}
+
+// #5852 (Femme, Tauren Shaman 13, 0.4.5): Perith Stormhoof (quest 98430 "The Longwalkers") stands inside Palemane
+// Rock cave on Mulgore's map (1412 @ 33.08,65.84 live), whose underlying walking-map chunk is Shen'dralas (2652).
+// Mulgore has no direct crossing into Shen'dralas (only a one-way drop 2652 -> 1412), so overriding 1412 with 2652
+// sent level 13 players in Mulgore "Walk to Desolace -> Walk to Shen'dralas". A target on its own map stays on that
+// map when there is no direct crossing from its map into the walking maps' zone.
+#[test]
+fn a_zone_edge_cave_whose_chunk_has_no_direct_crossing_stays_on_its_own_map_5852() {
+	let out = run_raw(
+		r#"
+			local N = Polestar.Nav
+			local perith = { -2775.4, 591.3 } -- Mulgore 33.08,65.84 live
+			N.danger.ZoneAt = function(c, x, y)
+				if c ~= 1 then return nil end
+				if math.abs(x - perith[1]) < 80 and math.abs(y - perith[2]) < 80 then return 2652 end
+				return 1412
+			end
+			local function plan(wx, wy)
+				local legs = N.PlanRoute({ c = 1, map = 1412, wx = wx, wy = wy, faction = 2, level = 13, speed = 7, known = {},
+					target = { c = 1, map = 1412, wx = perith[1], wy = perith[2], label = "Accept The Longwalkers" } })
+				local out = {}
+				for _, l in ipairs(legs or {}) do out[#out + 1] = l.kind .. "|" .. l.label end
+				return out
+			end
+			emit({
+				zone = N.travel.ZoneOf(1412, 1, perith[1], perith[2], true),
+				palemane = plan(-2740.0, 434.0),
+				bloodhoof = plan(-2533.0, -267.0),
+			})"#,
+	);
+	assert_eq!(out["zone"], 1412, "target stays in Mulgore when Mulgore has no direct crossing into Shen'dralas: {out}");
+	assert_eq!(out["palemane"], json!(["walk|Accept The Longwalkers"]), "from Palemane Rock: direct walk, never Desolace");
+	assert_eq!(out["bloodhoof"], json!(["walk|Accept The Longwalkers"]), "from Bloodhoof Village: direct walk, never Desolace");
+}
+
 // KEPT IN JS:

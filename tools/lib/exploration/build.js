@@ -9,7 +9,7 @@
 const fs = require('node:fs');
 const path = require('node:path');
 const { loadAreas } = require('./areas');
-const { GUIDES, TOWNS, CAUTIONS, ISLANDS, LEGACY_NOTE } = require('./spec');
+const { GUIDES, TOWNS, CAUTIONS, POINTS, ISLANDS, LEGACY_NOTE } = require('./spec');
 const P = require('./plan');
 const { header } = require('../generated');
 
@@ -178,6 +178,12 @@ function checkSpec(ctx) {
 	const known = new Set(Object.values(ctx.areas).flatMap((list) => list.flatMap((o) => o.areas.map((a) => a.name))));
 	for (const name of [...TOWNS.Alliance, ...TOWNS.Horde, ...Object.keys(CAUTIONS)]) {
 		if (!known.has(name)) errors.push(`"${name}" is not a map area in the client tables`);
+	}
+	for (const key of Object.keys(POINTS)) {
+		const sep = key.indexOf(':');
+		const map = key.slice(0, sep);
+		const name = key.slice(sep + 1);
+		if (!(ctx.areas[map] || []).some((o) => o.areas.some((a) => a.name === name))) errors.push(`POINTS "${key}" matches no overlay on map ${map}`);
 	}
 	if (errors.length) throw new Error(`exploration spec:\n  ${errors.join('\n  ')}`);
 }
