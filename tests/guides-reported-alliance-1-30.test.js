@@ -3967,3 +3967,14 @@ test('#4712: forever/alliance/06-wetlands.guide: Sylessa Duskwhisper is upstairs
 	assert.equal(notes.length, 2, 'her accept and hand-in');
 	for (const n of notes) assert.match(n, /upstairs in the building beside/, n);
 });
+
+// Northshire Abbey (Human): Brother Paxton's optional hand-in of the Nibbled-On Book (91741, #3012) stands 37 yd from
+// Marshal McBride and sat between McBride's hand-in of Skirmish at Echo Ridge (21) and the two quests it leads to
+// (Report to Goldshire, The Adventurer): a walk to Paxton and back before the follow-ups. The route fixes pin the
+// order the writer must keep: both follow-ups before the hand-in.
+test('Elwynn Forest (Human): McBride\'s follow-ups come before the optional walk to Brother Paxton (#3012)', () => {
+	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8'));
+	for (const q of [54, 96627]) {
+		assert.ok(fixes.deliberate.pairs.some((p) => p.faction === 'Alliance' && `${p.a}` === `accept,${q}` && `${p.b}` === 'turnin,91741'), `accept ${q} comes before Paxton's hand-in: a record the build keeps`);
+	}
+});
