@@ -723,9 +723,9 @@ do
 		local tone = Theme.SwitchColors(on, self.psHover and enabled or false, enabled)
 		tint(self.Edge, tone.edge)
 		tint(self.Fill, tone.track)
-		local k = tone.knob
+		local k, tx = tone.knob, tone.text or tone.knob
 		self.Knob:SetVertexColor(k[1], k[2], k[3], k[4] or 1)
-		self.Text:SetTextColor(k[1], k[2], k[3], k[4] or 1)
+		self.Text:SetTextColor(tx[1], tx[2], tx[3], tx[4] or 1)
 		self.Knob:ClearAllPoints()
 		self.Text:ClearAllPoints()
 		local room = PILL.W - PILL.KNOB - 2 * PILL.IN
