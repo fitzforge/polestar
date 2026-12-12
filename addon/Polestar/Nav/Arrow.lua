@@ -301,12 +301,14 @@ local function buildDial(parent)
 	halo:SetSize(DIAL * 1.4, DIAL * 1.4)
 	halo:SetPoint("CENTER")
 	halo:SetBlendMode("ADD")
+	halo:Hide()
 	d.halo = halo
 
 	local ring = dial:CreateTexture(nil, "ARTWORK")
 	ring:SetTexture(MEDIA .. "arrived")
 	ring:SetSize(DIAL, DIAL)
 	ring:SetPoint("CENTER")
+	ring:Hide()
 	d.ring = ring
 
 	-- The skins' darts and arrival (Media/UI: dart, dart-edge, dart-gold,
@@ -1298,6 +1300,8 @@ local function syncEscort(dist)
 	etaText:SetText(yards and (stay .. "\n" .. L["%s to go"]:format(ns.FormatDistance(yards))) or stay)
 end
 
+local syncParticles
+
 local function setMode(m)
 	if m == mode then return end
 	mode = m
@@ -1958,7 +1962,7 @@ local function particleOnUpdate(_, dt)
 	end
 end
 
-local function syncParticles(travelOn)
+function syncParticles(travelOn)
 	local fxTex = contexts.live.arrowParticle
 	local on = (travelOn ~= false) and mode == "travel" and style == "3d" and D.baked3d
 		and fxTex ~= nil and not ns.Get("ui.reduceMotion")
