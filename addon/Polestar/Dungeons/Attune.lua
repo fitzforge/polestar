@@ -280,6 +280,7 @@ local function itemStep(s, inside)
 	local goal = at({ t = "collect", item = s.item.id, itemName = s.item.name, count = 1 }, p)
 	if s.npc then goal.npc, goal.npcName = s.npc.id, s.npc.name end
 	if s.object then goal.object, goal.objName = s.object.id, s.object.name end
+	if instName then goal.inside = true end
 	local step = { title = s.item.name or L["Item"], goals = { goal } }
 	if instName then
 		-- A chest the Codex names no object for (the Black Tome's table in Shadowfang Keep) is the item itself.
