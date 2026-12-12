@@ -144,12 +144,25 @@ function QoL.DisenchantText(classID, quality, itemLevel)
 	return format(L["Disenchants into: %s"], text)
 end
 
+-- Shirts and tabards are armour (class 4) but cannot be disenchanted.
+local NOT_DISENCHANTED = { INVTYPE_BODY = true, INVTYPE_TABARD = true }
+
+-- An item's class (2 weapon, 4 armour) when Disenchant takes it by its kind, else nil; its quality and level are
+-- for the caller. DisenchantBag.lua asks this too.
+function QoL.DisenchantKind(itemID)
+	local C = ns.Compat
+	local classID, _, equipLoc = C.ItemKind(itemID)
+	if classID ~= 2 and classID ~= 4 then return nil end
+	if NOT_DISENCHANTED[equipLoc] then return nil end
+	return classID
+end
+
 -- The line for this character, or nil.
 function QoL.DisenchantLine(itemID, link)
 	local C = ns.Compat
 	if not (itemID and C and C.GetSkillRank and C.GetSkillRank(ENCHANTING)) then return nil end
-	local classID = C.ItemKind(itemID)
-	if classID ~= 2 and classID ~= 4 then return nil end
+	local classID = QoL.DisenchantKind(itemID)
+	if not classID then return nil end
 	local quality = C.GetItemQuality(itemID)
 	if quality ~= 2 and quality ~= 3 then return nil end
 	return QoL.DisenchantText(classID, quality, C.ItemLevel(link or itemID))
@@ -169,6 +182,7 @@ end
 local H = ns.Hooks
 if H and H.ItemLines then
 	H.ItemLines("disenchant", function(tooltip, link, itemID)
+		if QoL.On and not QoL.On("disenchantTooltip") then return end
 		local text = QoL.DisenchantLine(itemID, link)
 		if not text then return end
 		local r, g, b = color("textDim", 0.8, 0.8, 0.8)

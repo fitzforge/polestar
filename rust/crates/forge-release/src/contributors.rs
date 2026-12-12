@@ -185,6 +185,30 @@ pub fn merged_prs(root: &Path, commits: &[Commit]) -> Result<Vec<u64>, String> {
 	Ok(out)
 }
 
+/// Merged pull requests whose head commit is a work commit of the range, or whose GitHub merge commit
+/// is an active merge commit of the range (one whose second-parent commits include a work commit of
+/// the range). Catches contributor pull requests carried inside a maintainer's carrier or rollup PR
+/// (where GitHub marks the contributor's PR merged on the same merge commit, but `Commit.associatedPullRequests`
+/// reports only the carrier PR).
+pub fn folded_merged(merged: &[Merged], commits: &[Commit], active_merges: &HashSet<&str>) -> Vec<Merged> {
+	let work: HashSet<&str> = commits.iter().filter(|c| !c.merge).map(|c| c.sha.as_str()).collect();
+	merged.iter().filter(|m| m.head.as_deref().is_some_and(|h| work.contains(h)) || m.merge_commit.as_deref().is_some_and(|mc| active_merges.contains(mc))).cloned().collect()
+}
+
+/// Resolves active merge commits of `commits` in `root` and returns all [`folded_merged`] pull requests.
+pub fn carried_merged(root: &Path, commits: &[Commit], merged: &[Merged]) -> Result<Vec<Merged>, String> {
+	let work: HashSet<&str> = commits.iter().filter(|c| !c.merge).map(|c| c.sha.as_str()).collect();
+	let mut active = Vec::new();
+	for c in commits.iter().filter(|c| c.merge) {
+		let own = git(root, &["rev-list", "--no-merges", &format!("{0}^1..{0}^2", c.sha)])?;
+		if own.lines().any(|s| work.contains(s)) {
+			active.push(c.sha.as_str());
+		}
+	}
+	let active_set: HashSet<&str> = active.into_iter().collect();
+	Ok(folded_merged(merged, commits, &active_set))
+}
+
 /// `gh api graphql` for the commits' accounts and pull requests, in batches.
 pub fn fetch_commit_info(repo: &str, shas: &[String]) -> Result<HashMap<String, CommitInfo>, String> {
 	let (owner, name) = repo.split_once('/').ok_or_else(|| format!("\"{repo}\" is not owner/name"))?;
@@ -233,7 +257,7 @@ pub fn parse_commit_info(doc: &Value, shas: &[String]) -> Result<HashMap<String,
 			.map(|p| {
 				let login =
 					p.pointer("/author/login").and_then(Value::as_str).map(|l| if p.pointer("/author/__typename").and_then(Value::as_str) == Some("Bot") { format!("app/{l}") } else { l.to_string() });
-				Merged { number: p.get("number").and_then(Value::as_u64), login, merged_at: p.get("mergedAt").and_then(Value::as_str).map(str::to_string) }
+				Merged { number: p.get("number").and_then(Value::as_u64), login, merged_at: p.get("mergedAt").and_then(Value::as_str).map(str::to_string), ..Default::default() }
 			})
 			.collect();
 		out.insert(sha.clone(), CommitInfo { co_authors, prs });
@@ -423,6 +447,7 @@ pub fn collect(root: &Path, version: &str, since: Option<&str>, until: Option<&s
 	for n in merged_prs(root, &commits)? {
 		folded.extend(merged.iter().find(|m| m.number == Some(n)).cloned());
 	}
+	folded.extend(carried_merged(root, &commits, &merged)?);
 	let fixed = credits::fixed_on_ref(&open, &on_ref);
 	let mut issues = credits::fetch_issues(credits::REPO)?;
 	for issue in issues.iter_mut().filter(|x| fixed.contains(&x.number)) {
@@ -465,7 +490,7 @@ mod tests {
 	}
 
 	fn pr(number: u64, login: &str) -> Merged {
-		Merged { number: Some(number), login: Some(login.into()), merged_at: Some("2026-11-20T00:00:00Z".into()) }
+		Merged { number: Some(number), login: Some(login.into()), merged_at: Some("2026-11-20T00:00:00Z".into()), ..Default::default() }
 	}
 
 	fn ci(co_authors: &[&str], prs: &[Merged]) -> CommitInfo {
@@ -544,7 +569,7 @@ mod tests {
 
 	#[test]
 	fn folded_closed_and_open_pull_requests_count() {
-		let folded = [pr(20, "Ann"), Merged { number: Some(21), login: Some("bob".into()), merged_at: None }];
+		let folded = [pr(20, "Ann"), Merged { number: Some(21), login: Some("bob".into()), merged_at: None, ..Default::default() }];
 		assert_eq!(run(&src(&[], &[], &[]), &[], &[], &[], &folded, &[], &[]), ["Ann", "bob"]);
 	}
 
@@ -851,5 +876,30 @@ mod tests {
 		assert_eq!(at(&picks), ["cid", "dee", "dev", "newdev"]);
 		// without the hotfix's picks (a release after a full release) nothing is held back
 		assert_eq!(at(&[]), ["ann", "bob", "cid", "dee", "dev", "newdev"]);
+	}
+
+	#[test]
+	fn carrier_and_rollup_merged_prs_credit_the_original_contributor_by_head_or_merge_commit() {
+		// #4482 (GeoffreySanchez) was carried inside #5104 (fitzforge): GitHub marks #4482 MERGED with
+		// head = h4482 and mergeCommit = m5104, while associatedPullRequests on the commits lists only #5104.
+		// #5685 (AlverezYari) landed inside rollup #5793 with mergeCommit = m5793.
+		// #4000 (olddev) was already shipped in the previous hotfix, so neither its head nor its merge is active.
+		let commits = [
+			Commit { sha: "m5104".into(), merge: true, ..commit("m5104", "Merge pull request #5104 from fitzforge/carry/4482", "") },
+			commit("h4482", "Group Finder: find players on your quests", ""),
+			Commit { sha: "m5793".into(), merge: true, ..commit("m5793", "Merge pull request #5793 from fitzforge/train/rollup", "") },
+			commit("c5793", "Rollup commit", ""),
+		];
+		let merged = [
+			Merged { number: Some(5104), login: Some("fitzforge".into()), merged_at: Some("2026-12-08T05:54:05Z".into()), head: Some("c5104".into()), merge_commit: Some("m5104".into()) },
+			Merged { number: Some(4482), login: Some("GeoffreySanchez".into()), merged_at: Some("2026-12-08T05:54:07Z".into()), head: Some("h4482".into()), merge_commit: Some("m5104".into()) },
+			Merged { number: Some(5685), login: Some("AlverezYari".into()), merged_at: Some("2026-12-09T12:53:25Z".into()), head: Some("h5685".into()), merge_commit: Some("m5793".into()) },
+			Merged { number: Some(4000), login: Some("olddev".into()), merged_at: Some("2026-12-01T00:00:00Z".into()), head: Some("h4000".into()), merge_commit: Some("m4000".into()) },
+		];
+		let active: HashSet<&str> = ["m5104", "m5793"].into_iter().collect();
+		let folded = folded_merged(&merged, &commits, &active);
+		let info = [("h4482", ci(&[], &[pr(5104, "fitzforge")])), ("c5793", ci(&[], &[pr(5793, "fitzforge")]))];
+		let got = run(&src(&["fitzforge"], &[], &[]), &[], &commits, &info, &folded, &[], &[]);
+		assert_eq!(got, ["AlverezYari", "GeoffreySanchez"]);
 	}
 }

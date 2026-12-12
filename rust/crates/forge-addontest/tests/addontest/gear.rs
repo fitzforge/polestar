@@ -24,6 +24,7 @@ const FIXTURE: &str = r#"{
 	[9031] = "14 20 15 2 4 6 sta3 armor500",
 	[9032] = "17 22 17 2 2 8 str10 dmin40 dmax60 speed3000",
 	[9033] = "13 22 17 2 2 7 agi3 dmin12 dmax22 speed1800",
+	[9034] = "22 24 19 2 2 7 str4 dmin14 dmax26 speed1800",
 	[9040] = "16 20 15 2 4 1 sta3",
 	[9050] = "7 76 60 4 4 1 sta16 int21 spi21 armor101 heal46 mpr7 cls16",
 	[9060] = "17 25 0 3 2 10 sta14 spFire34 spShadow34 dmin36 dmax55 speed2900 cls256",
@@ -282,7 +283,7 @@ fn the_class_weight_table_nine_classes_three_specs_each_known_stat_keys_sane_pri
 	for c in &classes {
 		let meta = &t["classes"][*c];
 		let specs = meta["specs"].as_array().unwrap();
-		assert_eq!(specs.len(), 3, "{c}");
+		assert_eq!(specs.len(), if *c == "DRUID" { 4 } else { 3 }, "{c}");
 		assert!(specs.iter().any(|s| s["key"] == meta["default"]), "{c} default spec");
 		assert!(truthy(&t["prof"][*c]), "{c} proficiencies");
 		for s in specs {
@@ -319,14 +320,14 @@ fn single_slots_upgrade_downgrade_empty_slot_equipped_item() {
 		Opts::default(),
 	);
 	let (up, down, empty, worn) = (&out[0], &out[1], &out[2], &out[3]);
-	// Arms (level 30 band): str 1, sta 0.72, armor 0.027, spi 0.8
-	assert_eq!(r1(&up["old"]), 11.2);
-	assert_eq!(r1(&up["new"]), 17.5);
+	// Arms (level 30 dungeon DPS band): str 1, sta 0.2
+	assert_eq!(r1(&up["old"]), 5.6);
+	assert_eq!(r1(&up["new"]), 10.8);
 	assert_eq!(up["slot"], 1);
-	assert_eq!(r1(&up["pct"]), 55.8);
-	assert_eq!(r1(&down["new"]), 4.8);
+	assert_eq!(r1(&up["pct"]), 92.9);
+	assert_eq!(r1(&down["new"]), 0.0);
 	assert!(down["pct"].as_f64().unwrap() < 0.0);
-	assert_eq!(json!([empty[0], r1(&empty[1])]), json!([true, 2.2])); // cloak into an empty back slot: no percentage
+	assert_eq!(json!([empty[0], r1(&empty[1])]), json!([true, 0.6])); // cloak into an empty back slot: no percentage
 	assert!(empty[2].is_null());
 	assert_eq!(worn["equipped"], true);
 }
@@ -345,7 +346,7 @@ fn rings_replace_the_weaker_ring_a_unique_ring_only_its_own_copy_trinkets_fill_a
 	);
 	let (ring, unique, trinket) = (&out[0], &out[1], &out[2]);
 	assert_eq!(ring["slot"], 12);
-	assert_eq!(json!([ring["old"], ring["new"], r1(&ring["pct"])]), json!([1.44, 2.88, 100.0]));
+	assert_eq!(json!([ring["old"], ring["new"], r1(&ring["pct"])]), json!([0.4, 0.8, 100.0]));
 	assert_eq!(unique["slot"], 11);
 	assert_eq!(unique["delta"], 0);
 	assert_eq!(trinket["empty"], true);
@@ -373,17 +374,17 @@ fn a_two_hander_is_weighed_against_main_hand_off_hand_and_a_one_hander_against_a
 	// against the worn two-hander, and the tooltip says so: not "Main Hand"
 	assert_eq!(json!([&two_hand["twoHand"], &one_hand["twoHand"], &one_hand_no_bag["twoHand"]]), json!([null, true, true]));
 	assert!(out[4][0].as_str().is_some_and(|s| s.ends_with("· Two-Hand")), "{}", out[4][0]);
-	// MH 9030: 2 str + 7.5 dps x 6.7 = 52.25; shield 9031: 3 sta x 0.72 + 500 armor x 0.027 = 15.66
-	assert_eq!(r1(&two_hand["old"]), 67.9);
-	// 2H 9032: 10 str + 16.7 dps x 6.7 = 121.9
-	assert_eq!(r1(&two_hand["new"]), 121.9);
+	// MH 9030: 2 str + 7.5 dps x 6.4 = 50.0; shield 9031: 3 sta x 0.2 = 0.6
+	assert_eq!(r1(&two_hand["old"]), 50.6);
+	// 2H 9032: 10 str + 16.7 dps x 6.4 = 116.9
+	assert_eq!(r1(&two_hand["new"]), 116.9);
 	assert_eq!(two_hand["slot"], 16);
 	assert_eq!(upgrade[0], true);
-	assert_eq!(r1(&upgrade[2]), 79.5);
-	// 1H 9033: 3 agi x 0.43 + 9.4 dps x 6.7 = 64.3, plus the shield from the bags
-	assert_eq!(r1(&one_hand["old"]), 121.9);
-	assert_eq!(r1(&one_hand["new"]), 79.9);
-	assert_eq!(r1(&one_hand_no_bag["new"]), 64.3);
+	assert_eq!(r1(&upgrade[2]), 131.0);
+	// 1H 9033: 3 agi x 0.53 + 9.4 dps x 6.4 = 61.8, plus the shield from the bags
+	assert_eq!(r1(&one_hand["old"]), 116.9);
+	assert_eq!(r1(&one_hand["new"]), 62.4);
+	assert_eq!(r1(&one_hand_no_bag["new"]), 61.8);
 }
 
 #[test]
@@ -399,12 +400,44 @@ fn dual_wielders_try_a_one_hander_in_the_off_hand_at_half_weapon_dps() {
 		Opts::default(),
 	);
 	let (dw, no_dw) = (&out[0], &out[1]);
-	// Fury (level 30 band): off hand empty -> 3 agi x 0.47 + 9.4 x 4.2 x 0.5 = 21.2 beats the main-hand gain
+	// Fury (level 30 dungeon DPS band): off hand empty -> 3 agi x 0.39 + 9.4 x 4.4 x 0.5 = 21.9 beats the main-hand gain
 	assert_eq!(dw["slot"], 17);
 	assert_eq!(dw["empty"], true);
-	assert_eq!(r1(&dw["new"]), 21.2);
+	assert_eq!(r1(&dw["new"]), 21.9);
 	assert_eq!(no_dw["slot"], 16); // no Dual Wield before level 20
-	assert_eq!(r1(&no_dw["delta"]), 10.4);
+	assert_eq!(r1(&no_dw["delta"]), 8.9);
+}
+
+#[test]
+fn protection_warrior_prefers_shield_over_off_hand_weapons_5928() {
+	let out = run(
+		r#"
+		Polestar.Set("gear.spec.WARRIOR", "protection")
+		g.equip(16, "item:9033"); g.equip(17, "item:9031")
+		-- Off-hand-only weapon is not compared against the shield, nor marked an upgrade or shown as "needs Dual Wield".
+		local oh = G.CompareToEquipped("item:9034")
+		local ohUp = G.IsUpgrade("item:9034")
+		local ohTip = select(2, G.TooltipLine("item:9034"))
+		-- A 1H weapon compares against the main hand only, never the shield in the off hand.
+		local mh = G.CompareToEquipped("item:9030")
+		local mhUp = G.IsUpgrade("item:9030")
+		-- Switching to Fury compares the off-hand weapon against the off-hand slot as usual.
+		Polestar.Set("gear.spec.WARRIOR", "fury")
+		local furyOh = G.CompareToEquipped("item:9034")
+		local furyUp = G.IsUpgrade("item:9034")
+		emit({ oh = oh, ohUp = ohUp, ohTip = ohTip or false, mh = mh, mhUp = mhUp, furyOh = furyOh, furyUp = furyUp })
+	"#,
+		Opts::default(),
+	)
+	.remove(0);
+	assert_eq!(out["oh"]["usable"], true, "warrior knows Dual Wield: not reported as unusable");
+	assert!(out["oh"]["delta"].is_null(), "off-hand weapon not weighed against shield: {}", out["oh"]);
+	assert_eq!(out["ohUp"], false);
+	assert_eq!(out["ohTip"], false);
+	assert_eq!(out["mh"]["slot"], 16, "1H weapon compared against main hand only, not shield");
+	assert_eq!(out["mhUp"], false, "weaker 1H weapon is not flagged as an off-hand upgrade over shield");
+	assert_eq!(out["furyOh"]["slot"], 17, "Fury still evaluates off-hand weapons in the off hand");
+	assert_eq!(out["furyUp"], true);
 }
 
 #[test]
@@ -798,7 +831,7 @@ fn polestar_gear_spec_prints_what_each_reader_found_and_why_automatic_picks_what
 	assert_eq!(
 		lines,
 		vec![
-			"|cff4fd1c5Polestar|r: Gear weights: Arcane (talents)",
+			"|cff4fd1c5Polestar|r: Gear weights: Arcane · Dungeon (talents)",
 			"  Talent configs: spec group 1: 7, active config: none",
 			"  ranks bought, config 7: Arcane 25, Fire 0, Frost 2",
 			"  column points, config 7: Arcane 25, Fire 0, Frost 2",
@@ -810,10 +843,10 @@ fn polestar_gear_spec_prints_what_each_reader_found_and_why_automatic_picks_what
 		out[0]
 	);
 	let none: Vec<&str> = out[1].as_array().unwrap().iter().map(text).collect();
-	assert_eq!(none[0], "|cff4fd1c5Polestar|r: Gear weights: Frost (default)");
+	assert_eq!(none[0], "|cff4fd1c5Polestar|r: Gear weights: Frost · Dungeon (default)");
 	assert_eq!(none.last().copied(), Some("  Automatic: Frost, the class default (no talent points found)"));
 	let plain: Vec<&str> = out[2].as_array().unwrap().iter().map(text).collect();
-	assert_eq!(plain[0], "|cff4fd1c5Polestar|r: Gear weights: Frost (default)", "today's line: the source in brackets");
+	assert_eq!(plain[0], "|cff4fd1c5Polestar|r: Gear weights: Frost · Dungeon (default)", "today's line: the source in brackets");
 	assert!(is_match(plain[1], r"Settings > Questing > Rewards & gear > Stat weights"), "{}", plain[1]);
 }
 
@@ -865,11 +898,11 @@ fn mental_dexterity_adds_33_66_100_percent_of_the_attack_power_weight_to_intelle
 	);
 	let o = &out[0];
 	assert_eq!(o["spec"], json!(["enhancement", "Enhancement", "talents"]));
-	// Built-in PoleSim band at level 45 already includes Mental Dexterity (int 1.1, ap 0.5).
+	// Built-in PoleSim dungeon DPS band at level 45 already includes Mental Dexterity (int 0.91, ap 0.5).
 	assert_eq!(o["sim0"], o["sim3"], "a band with includesTalents does not double-count Mental Dexterity: {o}");
 	let seen = o["seen"].as_array().unwrap();
 	let (int0, ap) = (seen[0]["int"].as_f64().unwrap(), seen[0]["ap"].as_f64().unwrap());
-	assert!((int0 - 1.1).abs() < 1e-9 && (ap - 0.5).abs() < 1e-9, "{o}");
+	assert!((int0 - 0.91).abs() < 1e-9 && (ap - 0.5).abs() < 1e-9, "{o}");
 	for (r, s) in seen.iter().enumerate() {
 		let want = int0 + ap * [0.0, 0.33, 0.66, 1.0][r];
 		assert!((s["int"].as_f64().unwrap() - want).abs() < 1e-9, "{r} ranks: Intellect {} (want {want})", s["int"]);
@@ -877,7 +910,7 @@ fn mental_dexterity_adds_33_66_100_percent_of_the_attack_power_weight_to_intelle
 	}
 	assert!(is_match(text(&o["report"]), r"^  Talents in the weights: .+ 3/3, Intellect \+0\.50$"), "{}", o["report"]);
 	let ele = &o["ele"];
-	assert!((ele["int"].as_f64().unwrap() - 0.32).abs() < 1e-9, "Elemental's Forever band includes talents: {ele}");
+	assert!((ele["int"].as_f64().unwrap() - 0.25).abs() < 1e-9, "Elemental's Forever band includes talents: {ele}");
 	assert_eq!(o["custom"][0], o["custom"][1], "a custom scale is used as it is: {}", o["custom"]);
 }
 
@@ -938,7 +971,7 @@ fn a_chosen_spec_holds_over_reload_level_up_talent_points_and_cat_form_on_every_
 		assert!(o["heal"].as_f64().unwrap() > 0.0, "{when}: Restoration weights");
 		assert_eq!(o["pick"], 2, "{when}: the Intellect/Spirit chest over the Agility one");
 		assert!(is_match(text(&o["line"]), r"^Polestar \| "), "{when}: {}", o["line"]);
-		assert_eq!(o["scored"], "Scored for Restoration (healer), as chosen in Settings", "{when}");
+		assert_eq!(o["scored"], "Scored for Restoration (healer) · Dungeon, as chosen in Settings", "{when}");
 	}
 	assert_eq!(out[4]["key"], "feral", "Automatic follows the Feral points again");
 	assert_eq!(out[4]["pick"], 1);
@@ -968,11 +1001,11 @@ fn tooltip_line_upgrade_and_downgrade_percentages_empty_slot_later_level_skipped
 		Opts::default(),
 	);
 	// The slot it replaces follows the gain; an empty slot needs no name. Under it, the weights it was scored with.
-	let scored = "Scored for Arms until you spend talent points";
-	assert_eq!(out[0], json!(["Polestar | +56% upgrade · Head", scored]));
-	assert_eq!(out[1], json!(["Polestar | -57% downgrade · Head", scored]));
+	let scored = "Scored for Arms · Dungeon until you spend talent points";
+	assert_eq!(out[0], json!(["Polestar | +93% upgrade · Head", scored]));
+	assert_eq!(out[1], json!(["Polestar | -100% downgrade · Head", scored]));
 	assert_eq!(out[2], json!(["Polestar | upgrade (empty slot)", scored]));
-	assert_eq!(out[3], json!(["Polestar | +95% upgrade at level 40 · Head", scored]));
+	assert_eq!(out[3], json!(["Polestar | +71% upgrade at level 40 · Head", scored]));
 	assert_eq!(out[4], json!({}));
 	assert_eq!(out[5], json!({}));
 	assert_eq!(out[6], json!({}));
@@ -1019,11 +1052,11 @@ w.race, w.raceName, w.raceID, w.faction = \"Troll\", \"Troll\", 8, \"Horde\""
 		.concat(),
 		..Default::default()
 	});
-	let scored = "Scored for Arms until you spend talent points";
+	let scored = "Scored for Arms · Dungeon until you spend talent points";
 	assert_eq!(out[0], json!(["Polestar | upgrade (empty slot)", scored]), "before the quest database loads, the line is as before");
 	assert_eq!(out[1], json!([true, false, true]), "the shipped record hands over the cloak; the test quest only asks for the helm");
 	assert_eq!(out[2], json!({}), "the cloak A Lost Master hands over, while it is in the log: no line");
-	assert_eq!(out[3], json!(["Polestar | +56% upgrade · Head", scored]), "the helm a quest in the log only asks for keeps its line");
+	assert_eq!(out[3], json!(["Polestar | +93% upgrade · Head", scored]), "the helm a quest in the log only asks for keeps its line");
 	assert_eq!(out[4], json!(["Polestar | upgrade (empty slot)", scored]), "A Lost Master abandoned: the line is back");
 }
 
@@ -1058,10 +1091,10 @@ fn quest_reward_tooltips_hovering_a_choice_setquestitem_setquestlogitem_shows_th
 	"#,
 		Opts::default(),
 	);
-	let scored = "Scored for Arms until you spend talent points";
-	assert_eq!(out[0], json!([["Polestar | -57% downgrade · Head", scored], ["Polestar | +56% upgrade · Head", scored]]));
-	assert_eq!(out[1], json!(["Polestar | +56% upgrade · Head", scored]));
-	assert_eq!(out[2], json!(["Polestar | +56% upgrade · Head", scored]));
+	let scored = "Scored for Arms · Dungeon until you spend talent points";
+	assert_eq!(out[0], json!([["Polestar | -100% downgrade · Head", scored], ["Polestar | +93% upgrade · Head", scored]]));
+	assert_eq!(out[1], json!(["Polestar | +93% upgrade · Head", scored]));
+	assert_eq!(out[2], json!(["Polestar | +93% upgrade · Head", scored]));
 	assert_eq!(out[3], json!({}));
 }
 
@@ -1091,11 +1124,11 @@ fn gear_advice_says_which_weights_it_scored_with_and_where_they_came_from() {
 	"#,
 		Opts::default(),
 	);
-	assert_eq!(out[0], "Scored for Arms until you spend talent points");
-	assert_eq!(out[1], "Scored for Fury, from your talents");
-	assert_eq!(out[2], "Scored for Protection (tank), as chosen in Settings");
+	assert_eq!(out[0], "Scored for Arms · Dungeon until you spend talent points");
+	assert_eq!(out[1], "Scored for Fury · Dungeon, from your talents");
+	assert_eq!(out[2], "Scored for Protection (tank) · Dungeon, as chosen in Settings");
 	assert_eq!(out[3], "Scored with your custom weights: Mine");
-	assert_eq!(out[4], "Scored for Arms until your talents load");
+	assert_eq!(out[4], "Scored for Arms · Dungeon until your talents load");
 	assert_eq!(out[5], json!(["Polestar | not for your class"]));
 }
 
@@ -1283,6 +1316,7 @@ fn options_the_gear_advice_on_questing_with_the_class_spec_dropdown_registered_o
 		json!([
 			"gear.enabled=header:help",
 			"gear.spec.WARRIOR=dropdown:help",
+			"gear.mode.WARRIOR=dropdown:help",
 			"gear.useFlbis=toggle:help",
 			"Adjust weights=button:help",
 			"Manage custom weights=button:help",
@@ -1328,7 +1362,7 @@ fn specs_with_no_melee_weapon_dps_weight_get_a_small_one_a_harder_hitting_staff_
 	assert_eq!(druid["up"], true, "the cane beats the knife on weapon DPS alone");
 	assert_eq!(druid["w"], 0.01);
 	assert_eq!(probe("PRIEST", "Priest", 5, "shadow")["up"], true);
-	assert_eq!(probe("WARRIOR", "Warrior", 1, "arms")["w"], 6.1, "a weight the spec has is never changed");
+	assert_eq!(probe("WARRIOR", "Warrior", 1, "arms")["w"], 5.2, "a weight the spec has is never changed");
 }
 
 const WAND: &str = r#"g.defineItem("item:7101", { equipLoc = "INVTYPE_RANGEDRIGHT", classID = 2, subclassID = 19, minLevel = 5, stats = { ITEM_MOD_DAMAGE_PER_SECOND_SHORT = 3.1 } })"#;
@@ -1366,7 +1400,7 @@ fn the_melee_dps_weight_is_only_a_tiebreaker_a_stat_on_the_item_outweighs_any_we
 	let out = run(
 		r#"
 		g.defineItem("item:7201", { equipLoc = "INVTYPE_2HWEAPON", classID = 2, subclassID = 10, minLevel = 1, stats = { ITEM_MOD_DAMAGE_PER_SECOND_SHORT = 12 } })
-		g.defineItem("item:7202", { equipLoc = "INVTYPE_2HWEAPON", classID = 2, subclassID = 10, minLevel = 1, stats = { ITEM_MOD_DAMAGE_PER_SECOND_SHORT = 2, ITEM_MOD_INTELLECT_SHORT = 1 } })
+		g.defineItem("item:7202", { equipLoc = "INVTYPE_2HWEAPON", classID = 2, subclassID = 10, minLevel = 1, stats = { ITEM_MOD_DAMAGE_PER_SECOND_SHORT = 2, ITEM_MOD_INTELLECT_SHORT = 2 } })
 		g.defineItem("item:7203", { equipLoc = "INVTYPE_2HWEAPON", classID = 2, subclassID = 10, minLevel = 1, stats = { ITEM_MOD_DAMAGE_PER_SECOND_SHORT = 2.6 } })
 		g.defineItem("item:7204", { equipLoc = "INVTYPE_2HWEAPON", classID = 2, subclassID = 10, minLevel = 1, stats = { ITEM_MOD_DAMAGE_PER_SECOND_SHORT = 1.3 } })
 		Polestar.Set("gear.spec.PRIEST", "shadow")
@@ -1456,9 +1490,9 @@ const AXE_AND_DAGGER: &str = r#"
 fn an_orc_hunters_axe_specialization_counts_by_how_much_a_hunter_fights_in_melee() {
 	let orc = |cls: &'static str, class_name: &'static str, class_id: i32| Opts { cls, class_name, class_id, level: 13, race: "Orc", race_id: 2, ..Opts::default() };
 	let hunter = run(AXE_AND_DAGGER, orc("HUNTER", "Hunter", 3));
-	// Level 13 Beast Mastery band: 2.9 x 0.048 + 2.0 x 1% x (0.048 / 3.6) = 0.17; 6.0 x 0.048 = 0.29.
-	assert_eq!(hunter[0], json!({ "axe": 0.17, "dagger": 0.29 }));
-	assert_eq!(hunter[1], json!(["Polestar | +74% upgrade · Main Hand", "Scored for Beast Mastery until you spend talent points"]));
+	// Level 13 Beast Mastery dungeon DPS band: melee DPS uses the 0.01 tiebreaker against rdps 3.7.
+	assert_eq!(hunter[0], json!({ "axe": 0.03, "dagger": 0.06 }));
+	assert_eq!(hunter[1], json!(["Polestar | +74% upgrade · Main Hand", "Scored for Beast Mastery · Dungeon until you spend talent points"]));
 	// A Warrior fights with the axe: Axe Specialization counts whole (the dagger's double DPS still wins).
 	let warrior = run(AXE_AND_DAGGER, orc("WARRIOR", "Warrior", 1));
 	let (axe, dagger) = (warrior[0]["axe"].as_f64().unwrap(), warrior[0]["dagger"].as_f64().unwrap());

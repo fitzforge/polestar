@@ -133,7 +133,7 @@ fn without_forever_leveling_bis_gear_advice_is_polestar_s_own() {
 	assert_eq!(o["version"], false);
 	assert_eq!(o["uses"], false);
 	assert_eq!(o["arrows"], json!([1, 4]), "Polestar's own: the better helm and the cloak for the empty slot");
-	assert_eq!(o["tip"][1], "Scored for Arms until you spend talent points");
+	assert_eq!(o["tip"][1], "Scored for Arms · Dungeon until you spend talent points");
 	assert_eq!(o["spec"], json!(["arms", "Arms", "default"]));
 	assert_eq!(o["flbis"], false);
 	assert_eq!(out[1], json!({ "installed": false, "version": false, "arrows": [1, 4] }));
@@ -179,7 +179,7 @@ fn version_1_its_bag_arrows_decide_its_no_included_and_the_rest_stays_polestar_s
 	assert_eq!(out[0]["scores"], false, "version 1 has no scores");
 	assert_eq!(out[0]["arrows"], json!([2, 4]), "its arrows: the cap and the cloak, not the helm it says no to");
 	assert_eq!(out[0]["same"], true, "the tooltip's numbers stay Polestar's");
-	assert_eq!(out[0]["scored"], "Scored for Arms until you spend talent points");
+	assert_eq!(out[0]["scored"], "Scored for Arms · Dungeon until you spend talent points");
 	assert_eq!(out[1], json!({ "arrows": [1, 2, 4], "listeners": 1 }), "one listener, and the arrows follow its change");
 	assert_eq!(out[2], json!({ "off": [1, 4], "chosen": [1, 4], "back": [1, 2, 4] }));
 	assert_eq!(out[3], json!({ "arrows": [1, 4] }));
@@ -417,7 +417,7 @@ fn version_2_a_spec_or_custom_weights_chosen_in_polestar_or_the_setting_off_keep
 	"#);
 	let o = &out[0];
 	assert_eq!(o["chosen"]["spec"], "protection");
-	assert_eq!(o["chosen"]["tip"][1], "Scored for Protection (tank), as chosen in Settings");
+	assert_eq!(o["chosen"]["tip"][1], "Scored for Protection (tank) · Dungeon, as chosen in Settings");
 	assert_ne!(o["chosen"]["score"], 86.1, "Polestar's own score for the chosen spec");
 	assert_eq!(o["custom"]["tip"][1], "Scored with your custom weights: Mine");
 	assert_ne!(o["custom"]["score"], 86.1);

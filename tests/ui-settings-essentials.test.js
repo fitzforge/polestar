@@ -177,7 +177,7 @@ test('an Essentials row is a live reference to its home row, with a muted tab na
 
 // Every setting that adds a line to a game tooltip, from wherever its home is.
 const TOOLTIPS = ['qol.questTooltips', 'gear.tooltip', 'gear.pickTooltip', 'lookup.tooltip', 'lookup.mounts',
-	'talents.tooltip', 'qol.itemMarks'];
+	'talents.tooltip', 'qol.itemMarks', 'qol.disenchantTooltip'];
 
 test('Quality of Life\'s Essentials gathers the tooltip settings in a Tooltips card after Most used', () => {
 	const [out] = run(`
@@ -264,12 +264,13 @@ test('Quality of Life has a Tooltips row in the sidebar: every tooltip setting, 
 	assert.deepEqual(out.cards, [
 		{ name: 'Quests', keys: ['qol.questTooltips', 'qol.questDropChance', 'qol.questTooltipsNpc', 'qol.questTooltipsReplace'] },
 		// Mounts (and the talent plan once it is out) share Items: a section of one row breaks the layout rules.
-		{ name: 'Items', keys: ['gear.tooltip', 'gear.pickTooltip', 'lookup.tooltip', 'qol.itemMarks', 'lookup.mounts'] },
+		{ name: 'Items', keys: ['gear.tooltip', 'gear.pickTooltip', 'lookup.tooltip', 'qol.itemMarks', 'qol.disenchantTooltip', 'lookup.mounts'] },
 	]);
 	assert.deepEqual(out.children, ['qol.questDropChance', 'qol.questTooltipsNpc', 'qol.questTooltipsReplace'], 'the quest options under Quest tooltips');
 	assert.equal(out.links['qol.questTooltips'], 'Questing \u203a Quests');
 	assert.equal(out.links['gear.tooltip'], 'Questing \u203a Rewards & gear');
 	assert.equal(out.links['qol.itemMarks'], 'Vendors');
+	assert.equal(out.links['qol.disenchantTooltip'], 'Game');
 });
 
 test('pointing at a Tooltips row shows a sample game tooltip with the line it adds, live as it is switched', () => {

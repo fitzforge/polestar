@@ -531,6 +531,8 @@ local BUILTIN = {
 			search = "boat, zeppelin, tram, ship, transport, schedule" },
 	} },
 	{ page = GUIDE, tab = L["Arrow & routes"], section = L["Other waypoints"], controls = {
+		H({ kind = "toggle", key = "nav.gameMarker", label = L["Show the way with the game's marker"], help = L["Sets the game's own waypoint where the arrow leads, the flight master or the dock first on a journey, and shows the game's marker for it in the world, with its distance, in the arrow's place. Where the game can't put a waypoint, or tracks something else, the arrow is back. A map pin you set is never replaced."],
+			search = "waypoint, marker, in-world, native, supertrack, navigation, beacon, hide arrow" }),
 		H({ kind = "toggle", key = "nav.blizzardWaypoint", label = L["Blizzard waypoint"], help = L["Also set the game's own map pin and tracking."], search = "map pin, waypoint, user waypoint, supertrack" }),
 		H({ kind = "toggle", key = "nav.arrowToFollower", label = L["Let a following addon show the way"], help = L["Hides Polestar's arrow while another addon shows Polestar's target itself, as Naowh Forever's Waypoint Pin does with Follow Polestar on. That addon also sets the game's map pin then."],
 			search = "naowh, waypoint pin, navigator bar, hide arrow, follow polestar" }),
@@ -781,6 +783,31 @@ local UPDATE = { kind = "toggle", key = "update.card", label = L["Tell me when a
 	help = L["At login, a card on the guide window says a newer Polestar is out and how to update; Got it keeps it away for a day. A line in the guide window stays until you update. Two or more updates behind, both show even with this off (the card at most once a day)."],
 	search = "update, new version, outdated, old version, release, curseforge, polestar client, upgrade" }
 
+-- Mode (Core/Init.lua's ui.mode): Full Mode vs Lite Mode cards on
+-- Setup > General, right above Language.
+O._lite = {
+	mode = {
+		kind = "cards", modeCards = true, wide = true, key = "ui.mode", label = L["Mode"],
+		help = L["Switch between Full Mode (all features and quality-of-life helpers) and Lite Mode (routes, guide window and pathing only). Switching back keeps your previous settings intact."],
+		search = "lite, lite mode, full, full mode, mode, minimal, simple, routes only, pathing only, qol, disable qol, alerts, clean",
+		choices = {
+			{ value = "full", label = L["Full Mode"] },
+			{ value = "lite", label = L["Lite Mode"] },
+		},
+		note = function(mode)
+			if mode == "lite" then
+				return L["Lite Mode is active: only routes, the guide window and pathing are on. Switch back to Full Mode anytime; your previous settings are kept intact."]
+			end
+			return L["Full Mode is active: all quality-of-life helpers, alerts and extra panels are on. Switching to Lite Mode turns them off without erasing your settings."]
+		end,
+	},
+	banner = {
+		text = L["Lite Mode is active: only routes, the guide window and pathing are on."],
+		page = "language",
+		to = L["Switch to Full Mode"],
+	},
+}
+
 -- The Language setting (#3643; Core/Locale.lua keeps it, account-wide, in
 -- PolestarLanguage): Follow the game, English, or a language Polestar ships,
 -- each named in the language shown now. The strings are read as the files
@@ -883,15 +910,16 @@ local function buildAbout(view)
 	whyText:SetText(table.concat(paras, "\n\n"))
 	local whyClose = W.Text(view, "title", "text")
 	whyClose:SetText(L["Open source and free is the future."])
-	local cmdH, cmdText = block(L["Commands"], hex .. "/polestar|r   " .. L["show or hide the guide window"] .. "\n"
-		.. hex .. "/polestar guides|r   " .. L["choose a guide"] .. "\n"
-		.. hex .. "/polestar next, prev, skip|r   " .. L["move through steps"] .. "\n"
-		.. hex .. "/polestar install|r   " .. L["set Polestar up again, a page at a time"] .. "\n"
-		.. hex .. "/polestar report|r   " .. L["report a problem with a step on the Polestar Discord"] .. "\n"
-		.. hex .. "/polestar arcade|r   " .. L["play Freedoom Arcade by petllama"] .. "\n"
-		.. hex .. "/polestar jewels|r   " .. L["play Sky Jewels by RikyZ90"] .. "\n"
-		.. hex .. "/polestar tetris|r   " .. L["play Tetris by beemerwt"] .. "\n"
-		.. hex .. "/polestar help|r   " .. L["every command"])
+	local cmdH, cmdText = block(L["Commands"], hex .. "/polestar|r  \226\128\148  " .. L["show or hide the guide window"] .. "\n"
+		.. hex .. "/polestar guides|r  \226\128\148  " .. L["choose a guide"] .. "\n"
+		.. hex .. "/polestar next, prev, skip|r  \226\128\148  " .. L["move through steps"] .. "\n"
+		.. hex .. "/polestar install|r  \226\128\148  " .. L["set Polestar up again, a page at a time"] .. "\n"
+		.. hex .. "/polestar lite, full|r  \226\128\148  " .. L["switch between Lite Mode and Full Mode"] .. "\n"
+		.. hex .. "/polestar report|r  \226\128\148  " .. L["report a problem with a step on the Polestar Discord"] .. "\n"
+		.. hex .. "/polestar arcade|r  \226\128\148  " .. L["play Freedoom Arcade by petllama"] .. "\n"
+		.. hex .. "/polestar jewels|r  \226\128\148  " .. L["play Sky Jewels by RikyZ90"] .. "\n"
+		.. hex .. "/polestar tetris|r  \226\128\148  " .. L["play Tetris by beemerwt"] .. "\n"
+		.. hex .. "/polestar help|r  \226\128\148  " .. L["every command"])
 	-- Install (UI/Welcome.lua) and what's new, first under the hero: the
 	-- setup a new character gets, again whenever the player wants it.
 	local install = W.ActionTile(view, "palette", L["Install"],
@@ -1014,8 +1042,12 @@ add({ page = L["Guiding Stars"], key = "thanks", icon = "star", order = 80, subt
 add({ page = REC, key = "recorder", icon = "record", order = 90, subtitle = L["The data recorder for guide authors."], custom = buildRecorder }, true)
 add({ page = ABOUT, key = "about", icon = "info", order = 100, subtitle = L["Why Polestar exists, its commands and its credits."], custom = buildAbout }, true)
 -- Setup > General (key "language": the old key "general" still reaches Look > Guide window, ALIASES).
+-- Mode comes first (Full vs Lite comparison cards), then Language.
 -- Setup > Sounds, its own page right after it, is UI/Sounds.lua's.
-add({ page = L["General"], key = "language", icon = "icon-talk", order = 63, group = "setup", subtitle = L["The language Polestar shows."],
+add({ page = L["General"], key = "language", icon = "icon-talk", order = 63, group = "setup",
+	subtitle = L["Full or Lite mode, and the language Polestar shows."],
+	section = L["Mode"], controls = { O._lite.mode } }, true)
+add({ page = L["General"], key = "language", icon = "icon-talk", order = 63, group = "setup",
 	section = L["Language"], controls = { LANGUAGE } }, true)
 -- Install and the update notices: Setup > Profiles' Install & updates card, where a first install and
 -- troubleshooting look (UI/Profiles.lua draws the card; the page's own registration there).
@@ -1035,6 +1067,8 @@ local ALIASES = {
 	appearance = { "theme" }, look = { "theme" }, qol = { "qualityoflife" },
 	-- The target list's Polestar mark (QoL/Buttons.lua): Questing > Buttons, where Targeting is.
 	targeting = { "questing", L["Buttons"] },
+	-- Mode (Setup > General).
+	mode = { "language" }, lite = { "language" }, full = { "language" },
 }
 
 ---------------------------------------------------------------------------
@@ -1098,8 +1132,118 @@ O.HomeOf = homeOf
 -- (Polestar/Theme/Widgets.lua).
 O.Ref = W.Ref
 
+-- What Lite Mode hides from Settings (pages, tabs, sections and individual
+-- controls that belong to QoL, alerts, gear, Lookup, Discovery or extras).
+-- Controls stay registered with their defaults so switching back to Full Mode
+-- restores every setting intact.
+O._lite.hiddenPages = {
+	questing = true, discovery = true, qualityoflife = true, groupfinder = true,
+	groundtrail = true, alerts = true, trackers = true, buttons = true,
+}
+O._lite.hiddenTabs = {}
+O._lite.hiddenSections = {
+	guide = {
+		[L["Dynamic Questing"]] = true,
+		[L["Level pace"]] = true,
+		[L["Step errands"]] = true,
+		[L["Along the route"]] = true,
+		[L["Getting around"]] = true,
+		[L["Profession guides"]] = true,
+	},
+	guidewindow = {
+		[L["Quest log notices"]] = true,
+	},
+	map = {
+		[L["Quest markers"]] = true,
+		[L["Rares and treasures"]] = true,
+		[L["Dungeons and travel"]] = true,
+		[L["NPC services"]] = true,
+		[L["Zones and coordinates"]] = true,
+	},
+	mappins = {
+		[L["Spawn markers"]] = true,
+	},
+	integrations = {
+		Spoken = true,
+		Wayfarer = true,
+		[L["Flight arcade"]] = true,
+		Questie = true,
+	},
+}
+O._lite.hiddenKeys = {
+	["behavior.closeSkipped"] = true,
+	["behavior.warnClosing"] = true,
+	["behavior.trainReminder"] = true,
+	["behavior.offerClassQuests"] = true,
+	["behavior.whileHereSound"] = true,
+	["nav.liminalScroll"] = true,
+	["nav.alertSound"] = true,
+	["nav.nearbyButton"] = true,
+	["pause.automation"] = true,
+	["qol.xpTargetMark"] = true,
+	["qol.buyGoals"] = true,
+	["qol.autoBind"] = true,
+	["qol.flightHighlight"] = true,
+	["qol.flightAutoTake"] = true,
+	["guideWindow.lookupButton"] = true,
+	["guideWindow.handInButton"] = true,
+	["guideWindow.otherTabNear"] = true,
+	["guideWindow.xpLine"] = true,
+	["guideWindow.pace"] = true,
+	["guideWindow.questLogNotices"] = true,
+	["guideWindow.offRouteDungeons"] = true,
+	["ui.compactParty"] = true,
+	["ui.classCardSound"] = true,
+	["rares.sound"] = true,
+	["rares.soundKit"] = true,
+	["qol.questTimerSound"] = true,
+	["qol.breathWarningSound"] = true,
+	["free.sound"] = true,
+}
+
+function O._lite.hidesPage(p)
+	return ns.LiteMode and ns.LiteMode() and p ~= nil and O._lite.hiddenPages[p.key] == true or false
+end
+
+function O._lite.hidesSection(s)
+	if not (ns.LiteMode and ns.LiteMode()) then return false end
+	local t = s and rawget(s, "psTab")
+	local p = s and s.controls and s.controls[1] and rawget(s.controls[1], "page")
+	if not p and s and s.toggle then p = rawget(s.toggle, "page") end
+	if not p then
+		for _, pg in ipairs(pageList) do
+			for _, tab in ipairs(pg.tabs) do
+				if tab == t then p = pg; break end
+			end
+			if p then break end
+		end
+	end
+	if not p then return false end
+	if O._lite.hiddenPages[p.key] then return true end
+	local tabs = O._lite.hiddenTabs[p.key]
+	if tabs and t and tabs[t.name] then return true end
+	local secs = O._lite.hiddenSections[p.key]
+	if secs and s.name and secs[s.name] then return true end
+	return false
+end
+
 local function available(c)
-	if rawget(c, "ref") and not homeOf(c) then return false end
+	if ns.LiteMode and ns.LiteMode() then
+		if c.key and O._lite.hiddenKeys[c.key] then return false end
+		local hp = rawget(c, "page")
+		if hp and O._lite.hiddenPages[hp.key] then return false end
+	end
+	if rawget(c, "ref") then
+		local home = homeOf(c)
+		if not home then return false end
+		if ns.LiteMode and ns.LiteMode() then
+			if home.key and O._lite.hiddenKeys[home.key] then return false end
+			local hp = rawget(home, "page")
+			if hp and O._lite.hiddenPages[hp.key] then return false end
+			local hs = rawget(home, "psSection")
+			if hs and O._lite.hidesSection(hs) then return false end
+		end
+	end
 	if c.needs and not c.needs() then return false end
 	if c.kind == "button" then return true end
 	if c.kind == "binding" then return ns.Gamepad ~= nil and ns.Gamepad.BindingRow ~= nil end
@@ -1154,8 +1298,12 @@ local function makeControl(parent, c)
 		if c.kind == "dropdown" and not c.key and c.get and c.set then opts = { get = c.get, set = c.set, reset = true } end
 		w = W.Dropdown(parent, labelOf(c), c.key, choices, c.help, nil, opts)
 	elseif c.kind == "cards" then
-		local choices = type(c.choices) == "function" and function() return choicesOf(c) end or choicesOf(c)
-		w = W.Cards(parent, labelOf(c), c.key, choices, c.help, { get = getset and getset.get, set = getset and getset.set, art = c.art, grid = c.grid })
+		if c.modeCards and W.ModeCards then
+			w = W.ModeCards(parent, labelOf(c), c.key, c.help, { note = c.note })
+		else
+			local choices = type(c.choices) == "function" and function() return choicesOf(c) end or choicesOf(c)
+			w = W.Cards(parent, labelOf(c), c.key, choices, c.help, { get = getset and getset.get, set = getset and getset.set, art = c.art, grid = c.grid })
+		end
 	elseif c.kind == "text" then
 		w = W.TextRow(parent, labelOf(c), c.key, c.help, { get = c.get, set = c.set, tip = c.tip })
 	elseif c.kind == "color" then
@@ -1483,6 +1631,7 @@ end
 
 -- Is a section on screen? Its spec's shown() says (none: always).
 local function sectionShown(s)
+	if O._lite.hidesSection(s) then return false end
 	if not s.shown then return true end
 	local ok, v = pcall(s.shown)
 	return not ok or v ~= false and v ~= nil
@@ -2603,7 +2752,9 @@ end
 -- Note textMuted, then where the rest is ("Look › Guide window") as a link
 -- that opens that page's tab. -> the room it takes at y
 local LINK_H = 32
+
 local function linkRoom(view, link, y)
+	if type(link) == "function" then link = link() end
 	local row = rawget(view, "XLink")
 	if not link then
 		if row then row:Hide() end
@@ -2617,11 +2768,15 @@ local function linkRoom(view, link, y)
 		row.Icon:SetPoint("LEFT", row, "LEFT", 16, 0)
 		row.Text = W.Text(row, "note", "textMuted")
 		row.Text:SetPoint("LEFT", row.Icon, "RIGHT", 8, 0)
-		row.Link = W.Link(row, "", function() O.Select(link.page, link.tab) end, { role = "note" })
+		row.Link = W.Link(row, "", function()
+			local t = row.psTarget
+			if t then O.Select(t.page, t.tab) end
+		end, { role = "note" })
 		row.Link.psTip = nil
 		row.Link:SetPoint("LEFT", row.Text, "RIGHT", 4, 0)
 		view.XLink = row
 	end
+	row.psTarget = link
 	row.Text:SetText(link.text)
 	W.SetLinkText(row.Link, link.to)
 	row:ClearAllPoints()
@@ -2645,7 +2800,9 @@ local function buildView(p, t, opts)
 	else
 		view.Refresh = function()
 			local y = 16
-			y = y + linkRoom(view, t.link, y)
+			local link = t.link
+			if ns.LiteMode and ns.LiteMode() and p.key == "guide" then link = O._lite.banner end
+			y = y + linkRoom(view, link, y)
 			local groups = {}
 			view.psShownSig = shownSig(t)
 			for _, s in ipairs(t.sections) do
@@ -3760,6 +3917,7 @@ local function shownTabs(p)
 end
 
 local function pageShown(p)
+	if O._lite.hidesPage(p) then return false end
 	if p.custom or p.empty then return true end
 	for _, t in ipairs(p.tabs) do
 		if tabHasControls(t) then return true end
@@ -5122,6 +5280,17 @@ local function build()
 	-- A profile made, renamed or switched: the footer's switch says so.
 	ns.On("PROFILES_CHANGED", function()
 		if win:IsShown() then renderFooter(query == "" and current or nil) end
+	end)
+	-- Mode flipped (Full <-> Lite): drop cached views, rebuild sidebar and
+	-- redirect off any page that Lite Mode hides.
+	ns.On("MODE_CHANGED", function()
+		for _, p in ipairs(pageList) do dropViews(p) end
+		if O.Grouped and O.Grouped.Invalidate then O.Grouped.Invalidate() end
+		if not win:IsShown() then return end
+		local target = current
+		if not target or not pageShown(target) then target = pageByKey("language") or pageList[1] end
+		O.RefreshNav()
+		if target then O.Select(target.key, (target == current and currentTab) and currentTab.name or nil) end
 	end)
 	-- A gamepad moves through the page (UI/Gamepad.lua); LB / RB step the tabs.
 	win:HookScript("OnHide", function() O.HideMore() end)

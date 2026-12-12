@@ -125,7 +125,7 @@ and [CHANGELOG.md](CHANGELOG.md) list every change.
    - **By hand:** download `Polestar-<version>.zip` from the
      [newest release](https://github.com/fitzforge/polestar/releases/latest),
      under *Assets* (not "Source code").
-2. **Unzip it into the game's AddOns folder**, so the 25 Polestar folders (`Polestar`, `Polestar_Language`, `Polestar_Options`,
+2. **Unzip it into the game's AddOns folder**, so the 26 Polestar folders (`Polestar`, `Polestar_Language`, `Polestar_Options`,
    `Polestar_FreeMode`, `Polestar_GroundTrail`, `Polestar_Skins`, `Polestar_Guides` with `Polestar_Guides_Alliance` and `Polestar_Guides_Horde`, `Polestar_Codex`,
    `Polestar_Nav` with its two walking maps, the item and quest data packs, `Polestar_Arcade`, and one
    `Polestar_<language>` folder per client language such as `Polestar_deDE`) sit directly inside it:
@@ -133,9 +133,9 @@ and [CHANGELOG.md](CHANGELOG.md) list every change.
    `_forever_/Interface/AddOns/` on the `_forever_` client. The same zip
    works for both; if you have both clients installed, unzip into each one.
    In the game's AddOns list they all sit under one "Polestar" heading,
-   which its arrow folds away. Updating by hand from 0.4.2.2 or older: Polestar
+   which its arrow folds away. Updating by hand from an older version: Polestar
    names the old folders it no longer uses at login (`Polestar_Looks`, `Polestar_SkinAPI`, `Polestar_TabStyles`,
-   `Polestar_Experimental`, `Polestar_Layout_Atlas`, the `Polestar_Skin_*` skins and the race parts such as
+   `Polestar_Experimental`, `Polestar_Layout_Atlas`, `Polestar_GroupFinder`, the `Polestar_Skin_*` skins and the race parts such as
    `Polestar_Guides_Orc`); delete them while the game is closed.
 3. **Restart the game completely** (a `/reload` does not load new addons) and
    log in. The guide window opens with a guide for your race, level and zone:
@@ -382,8 +382,9 @@ Polestar's own windows, rendered from the addon on a game scene (game art
 
 Lookup, Dungeons and Rares read the Codex, a data pack that ships in the
 release as `Polestar_Codex` ([Lookup, Dungeons and
-Rares](#lookup-dungeons-and-rares)). Renders of every window and state, drawn
-without the game, are in [docs/preview](docs/preview).
+Rares](#lookup-dungeons-and-rares)). To render every window and state locally
+without the game, run `node tools/polestar.js preview` (writes SVGs into
+`docs/preview/`).
 
 ## polestar.guide
 

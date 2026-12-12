@@ -119,7 +119,10 @@ Rares.SOUNDS = {
 	{ value = "whisper", label = L["Boss emote"], kit = "RAID_BOSS_EMOTE_WARNING", id = 12197 },
 }
 
-local function get(key) return ns.Get("rares." .. key) end
+local function get(key)
+	if key == "enabled" and ns.LiteMode and ns.LiteMode() then return false end
+	return ns.Get("rares." .. key)
+end
 Rares.Get = get
 
 ---------------------------------------------------------------------------
