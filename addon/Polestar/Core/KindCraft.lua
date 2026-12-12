@@ -454,8 +454,8 @@ end
 -- gathering step's areas name both the veins and the herbs. `whole` (a paired step none of whose areas the character
 -- may roam yet: a later step in the step list): every area of the step and every kind they hold, whatever the rank,
 -- so its line names its kinds as the current step's does rather than the title's one sentence. `cap`: the names kept
--- (3). -> { name } (maybe empty), { NodeData index } beside it
-local function nodeKinds(view, line, whole, only, cap)
+-- (3). `allowed`: optional set of node kinds. -> { name } (maybe empty), { NodeData index } beside it
+local function nodeKinds(view, line, whole, only, cap, allowed)
 	local N = ns.Nodes
 	local wants = view and Engine.StepNodeWants and Engine.StepNodeWants(view.index)
 	if only then
@@ -493,7 +493,7 @@ local function nodeKinds(view, line, whole, only, cap)
 			-- A variant folds into its base kind; NodeData's `base` is 0 for a kind of its own (Nodes.KindsOf's `base > 0`).
 			local k = i and all[i]
 			local base = i and (k and k.base and k.base > 0 and k.base or i)
-			if base and not set[base] then
+			if base and not set[base] and (not allowed or allowed[i]) then
 				set[base] = true
 				list[#list + 1] = base
 			end
@@ -639,10 +639,16 @@ end
 -- Kingsblood and Wild Steelbloom" where the step's first herbs grow elsewhere (#5471: the arrow's label named Royal
 -- Mage, Briarthorn and Stranglekelp, and led to Terral's Watch, where Kingsblood and Wild Steelbloom grow). nil
 -- without nodes, or none the client can name.
-function KC.AreaAction(goal, c)
-	local line = goal and goal.skillLine
+function KC.AreaAction(line, c, matchDrops)
 	if not (c and c.nodes and (line == 182 or line == 186)) then return nil end
-	local names = nodeKinds(nil, line, true, c.nodes)
+	-- A crafting route can collect a smelted bar. Compare its area's drops instead of the goal's item.
+	local N, allowed = ns.Nodes, nil
+	if matchDrops and type(c.items) == "string" and N and N.KindsOf then
+		local items = {}
+		for id in c.items:gmatch("%d+") do items[#items + 1] = tonumber(id) end
+		if items[1] then allowed = N.KindsOf({ line = line, items = items }) end
+	end
+	local names = nodeKinds(nil, line, true, c.nodes, nil, allowed)
 	if #names == 0 then return nil end
 	local words
 	if line == 186 and (not GetLocale or GetLocale():sub(1, 2) == "en") then
