@@ -2744,8 +2744,7 @@ end
 -- only one you cannot attack is marked, never the mob you are fighting.
 -- The marker command defaults to the current target. Use that space for
 -- exists so a miss cannot try to mark an empty target or shorten the list.
-local MARK_NPC = "[exists,noharm,nodead]"
-local MARK_UNIT = { mob = "[@target,harm,nodead]", npc = "[@target,exists,nodead,nocombat]" .. MARK_NPC }
+local MARK_UNIT = { mob = "[@target,harm,nodead]", npc = "[@target,exists,nodead,nocombat][exists,noharm,nodead]" }
 local MARK_KEY = { mob = "qol.markMob", npc = "qol.markNpc" }
 local MARK_DEFAULT = { mob = 8, npc = 1 }
 local OTHER = { mob = "npc", npc = "mob" }
@@ -2834,7 +2833,7 @@ function Buttons.MarkLine(kind) return markLine(kind, MARK_UNIT[kind]) end
 -- while marking is off or not allowed; one kind's line alone while the other
 -- is set to no icon.
 function Buttons.MixedMarkLines()
-	local mob, npc = Buttons.MarkLine("mob"), markLine("npc", MARK_NPC)
+	local mob, npc = Buttons.MarkLine("mob"), markLine("npc", "[exists,noharm,nodead]")
 	if mob and npc then return mob .. "\n" .. npc end
 	return mob or npc
 end
