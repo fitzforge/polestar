@@ -434,8 +434,10 @@ fn ellesmereui_an_optional_scheme_and_follow_toggles_never_a_lock() {
 		Polestar.Set("ui.scheme", "ellesmere")
 		local euiGround = { T.Color("bg") }
 		local euiPal = T.Palette()
+		-- The accent's swatch: Theme > Colour (the page opens on Skin).
 		Polestar.UI.ShowOptions("appearance")
-		local look = Polestar.UI.Options.Controls("appearance")
+		Polestar.UI.Options.Select("theme", "Colour")
+		local look = Polestar.UI.Options.Controls("theme", "Colour")
 		local swatch = look["ui.accent"]
 		local note = swatch.Note:GetText()
 		swatch:Click("LeftButton")
@@ -542,7 +544,8 @@ fn ergobars_follows_its_accent_panel_and_font_through_the_same_contract_as_elles
 		Polestar.Set("ui.matchFont", true)
 		local font = { fs:GetFont() }
 		Polestar.UI.ShowOptions("appearance")
-		local note = Polestar.UI.Options.Controls("appearance")["ui.accent"].Note:GetText()
+		Polestar.UI.Options.Select("theme", "Colour")
+		local note = Polestar.UI.Options.Controls("theme", "Colour")["ui.accent"].Note:GetText()
 		emit({ registered = stub.ergo.registered, provider = T.SkinProvider(), follows = T.IsEllesmere(), before = before,
 			after = after, schemes = schemes, label = label, ground = ground, font = font, note = note })"#,
 		ERGOBARS,
