@@ -115,10 +115,10 @@ fn the_guide_menu_shows_each_side_its_own_range() {
 		.remove(0)
 	};
 	let alliance = shown("Alliance");
-	assert_eq!(alliance["row"], "(45\u{2013}46)");
+	assert_eq!(alliance["row"], "45\u{2013}46");
 	assert_eq!(alliance["label"], "Shen'dralas (45\u{2013}46)");
 	assert!(alliance["meta"].as_str().unwrap().ends_with("Levels 45\u{2013}46"), "{alliance}");
 	let horde = shown("Horde");
-	assert_eq!(horde["row"], "(47\u{2013}48)");
+	assert_eq!(horde["row"], "47\u{2013}48");
 	assert_eq!(horde["label"], "Shen'dralas (47\u{2013}48)");
 }

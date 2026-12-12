@@ -1904,10 +1904,8 @@ function render(opts)
 	W.ShellPreview(w, nil)
 	-- The Preview panel.
 	local f = side()
-	if B.host then
-		B.host:Hide()
-		B.host = nil
-	end
+	local prevHost = B.host
+	B.host = nil
 	if B.sideMode then
 		local ph = w.psPreviewH or 0
 		f:ClearAllPoints()
@@ -1918,6 +1916,9 @@ function render(opts)
 		f:Show()
 		local room = f:GetHeight()
 		if not room or room <= 0 then room = w:GetHeight() - SH.header - SH.tabs - (rawget(w, "psNoFooter") and 0 or SH.footer) - ph - 24 end
+		local curHost = rawget(view, "PreviewHost")
+		if prevHost and prevHost ~= curHost then prevHost:Hide() end
+		local wasVisible = curHost ~= nil and curHost:IsVisible()
 		UI.Preview.Place(w, view, previewTab, sideW - 24, max(80, room - 24) / UI.Preview.MAX)
 		local host = rawget(view, "PreviewHost")
 		local hh = w.psPreviewH or 0
@@ -1928,8 +1929,13 @@ function render(opts)
 			host:SetPoint("TOPLEFT", f, "TOPLEFT", 12, -12)
 			host:SetSize(sideW - 24, hh)
 			host:Show()
+			if not wasVisible and host.Frame:IsShown() then
+				local onShow = host.Frame:GetScript("OnShow")
+				if onShow then onShow(host.Frame) end
+			end
 			B.host = host
 		else
+			if prevHost and prevHost == host then prevHost:Hide() end
 			-- The preview laid nothing out: no empty panel, the rows take the
 			-- width (laid out again for it).
 			f:Hide()
@@ -1941,6 +1947,7 @@ function render(opts)
 			end
 		end
 	else
+		if prevHost then prevHost:Hide() end
 		f:Hide()
 	end
 	scrollRoom()

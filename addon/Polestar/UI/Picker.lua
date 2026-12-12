@@ -2730,11 +2730,11 @@ end
 
 local function placeDetailChrome(s)
 	local pane = detailPaneFor(s)
-	local onPane = pane ~= nil and pane.Art ~= nil
+	local onPane = pane ~= nil and rawget(pane, "Art") ~= nil
 	win.Close:SetParent(onPane and pane.Art.Over or win.Header)
 	win.Close:ClearAllPoints()
 	win.Close:SetPoint("TOPRIGHT", onPane and pane.Art or win.Header, "TOPRIGHT", -12, -12)
-	if onPane and pane.Scrim then win.Close:SetFrameLevel(pane.Scrim:GetFrameLevel() + 2) end
+	if onPane and rawget(pane, "Scrim") then win.Close:SetFrameLevel(pane.Scrim:GetFrameLevel() + 2) end
 	if win.HeaderTools and win.HeaderTools.Place then win.HeaderTools:Place() end
 	if win.PlaceThanks then win.PlaceThanks() end
 end
@@ -3328,29 +3328,29 @@ local function build()
 		local pane = detailPaneFor(activeSection())
 		if details and details ~= pane then
 			details.psScaleHere = false
-			if details.FitScrim then details.FitScrim() end
+			if rawget(details, "FitScrim") then details.FitScrim() end
 		end
 		for _, s in ipairs(sections) do
 			local sp = s.detailPane and s.detailPane()
 			if sp and sp ~= pane then
 				sp.psScaleHere = false
-				if sp.FitScrim then sp.FitScrim() end
+				if rawget(sp, "FitScrim") then sp.FitScrim() end
 			end
 		end
 		if not pane then return end
 		pane.psScaleHere = away
-		if away and pane.Art then
+		if away and rawget(pane, "Art") then
 			local over = pane.Art.Over
 			if t:GetParent() ~= over then t:SetParent(over) end
 			t:ClearAllPoints()
-			if pane.Star then
+			if rawget(pane, "Star") then
 				t:SetPoint("RIGHT", pane.Star, "LEFT", -4, 0)
 			else
 				t:SetPoint("RIGHT", win.Close, "LEFT", -4, 0)
 			end
-			if pane.Scrim then t:SetFrameLevel(pane.Scrim:GetFrameLevel() + 2) end
+			if rawget(pane, "Scrim") then t:SetFrameLevel(pane.Scrim:GetFrameLevel() + 2) end
 		end
-		if pane.FitScrim then pane.FitScrim() end
+		if rawget(pane, "FitScrim") then pane.FitScrim() end
 	end
 	P.search = win.Search
 	P.scroll = win.Scroll

@@ -4665,11 +4665,16 @@ function O.ResetPage(p)
 		-- Toggles, sliders, dropdowns and cards of state that is no setting go back to their default too.
 		for _, c in ipairs(state) do c.set(nil) end
 	end)
-	for _, v in pairs(p.views or {}) do
-		for _, w in pairs(v.cache or {}) do
+	local function refreshView(v)
+		for _, w in pairs(v and v.cache or {}) do
 			if w.psControl and not w.psControl.key and w.Refresh then w:Refresh() end
 		end
 	end
+	for _, v in pairs(p.views or {}) do refreshView(v) end
+	if O.Grouped and O.Grouped.TabViews then
+		for _, v in pairs(O.Grouped.TabViews(p)) do refreshView(v) end
+	end
+	if O.view and O.page == p then refreshView(O.view) end
 	Undo.offer(held)
 end
 
@@ -5737,11 +5742,16 @@ O.Kit = {
 -- with a page open: the toggles of state that is no setting repaint, as
 -- O.ResetPage repaints them.
 ns.On("POLESTAR_PAUSED", function()
-	for _, p in ipairs(pageList) do
-		for _, v in pairs(p.views or {}) do
-			for _, w in pairs(v.cache or {}) do
-				if w.psControl and not w.psControl.key and w.Refresh then w:Refresh() end
-			end
+	local function refreshView(v)
+		for _, w in pairs(v and v.cache or {}) do
+			if w.psControl and not w.psControl.key and w.Refresh then w:Refresh() end
 		end
 	end
+	for _, p in ipairs(pageList) do
+		for _, v in pairs(p.views or {}) do refreshView(v) end
+		if O.Grouped and O.Grouped.TabViews then
+			for _, v in pairs(O.Grouped.TabViews(p)) do refreshView(v) end
+		end
+	end
+	if O.view then refreshView(O.view) end
 end)

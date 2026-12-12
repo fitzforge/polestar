@@ -692,10 +692,12 @@ local function buildDetails()
 			return
 		end
 		p:Show()
-		p:SetWidth((alone and 0 or 36) + (hasScale and 32 or 0))
+		p:SetWidth(alone and 36 or (36 + (hasScale and 32 or 0)))
 		p:ClearAllPoints()
 		if shell and shell.Close and not alone then
 			p:SetPoint("TOPRIGHT", shell.Close, "TOPRIGHT", 4, 2)
+		elseif shell and rawget(shell, "HeaderTools") then
+			p:SetPoint("TOPRIGHT", shell.HeaderTools, "TOPRIGHT", 4, 2)
 		else
 			p:SetPoint("TOPRIGHT", d.Art, "TOPRIGHT", -8, -10)
 		end
