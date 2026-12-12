@@ -240,6 +240,7 @@ end
 ---------------------------------------------------------------------------
 
 local engineWp    -- last waypoint announced by the Engine
+local engineSuppressors = {} -- API owners temporarily keeping the Engine target out of the arrow
 local override    -- point picked with Nav.SetTarget, kept until the step changes
 local dismissed   -- engine waypoint hidden by ClearTarget until the Engine moves on
 local hold        -- point held with Nav.Hold (the way back to your corpse), over everything until Nav.Unhold
@@ -361,7 +362,7 @@ end
 -- The Engine's waypoint as the arrow may take it: not while dismissed, nor
 -- while paused (Pause takes the arrow; a hold and a picked point still show).
 local function engineTarget()
-	if dismissed or ns.PauseHides("arrow") then return nil end
+	if dismissed or next(engineSuppressors) or ns.PauseHides("arrow") then return nil end
 	return engineWp
 end
 
@@ -470,11 +471,20 @@ function Nav.ClearTarget()
 end
 
 -- Drops the override only: the engine's waypoint (if any) is guided to again.
--- No-op without an override.
-function Nav.ReleaseTarget()
-	if not override then return end
+-- With an expected target, only release that exact override, even under
+-- a hold. Other callers release the current override as before.
+function Nav.ReleaseTarget(expected)
+	if not override or (expected and override ~= expected) then return false end
 	override = nil
 	apply(true)
+	return true
+end
+
+function Nav.SuppressEngine(owner, on)
+	local was = next(engineSuppressors) ~= nil
+	engineSuppressors[owner] = on and true or nil
+	-- Holds and explicit overrides already win; no replan for them.
+	if was ~= (next(engineSuppressors) ~= nil) and not hold and not override then apply(true) end
 end
 
 function Nav.GetTarget()

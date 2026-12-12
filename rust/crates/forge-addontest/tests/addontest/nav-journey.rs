@@ -594,7 +594,7 @@ fn api_a_target_replaced_is_not_the_owner_s_while_the_death_helper_holds_the_arr
 		API.Navigate("Helper", 9000, 0.25, 0.75, "Camp")
 		N.Hold(9000, 70, 50, "Your corpse")
 		local active, owner = API.Active()
-		emit({ active = active, owner = owner or false, cancel = API.Cancel("Helper"), label = label() })
+		emit({ active = active, owner = owner or false, cancel = API.Cancel("Someone"), label = label() })
 		N.Unhold()
 		active, owner = API.Active()
 		emit({ owner = owner or false, label = label(), cancel = API.Cancel("Helper") })
@@ -636,7 +636,7 @@ fn api_target_gives_the_guide_s_goal_in_c_map_terms_and_the_leg_the_arrow_is_on_
 		N.GetRoute = function() return { via, { kind = "walk", to = { c = c, wx = wx, wy = wy }, label = "Kill" } }, 1 end
 		emit({ none = API.Target().next == nil })
 	"#);
-	assert_eq!(out[0], json!({ "none": true, "minor": 1 }));
+	assert_eq!(out[0], json!({ "none": true, "minor": 2 }));
 	assert_eq!(out[1]["map"], 9000);
 	assert!(near(&out[1]["x"], 0.4) && near(&out[1]["y"], 0.6), "{}", out[1]);
 	assert_eq!(json!([out[1]["title"], out[1]["kind"], out[1]["quest"], out[1]["area"], out[1]["next"], out[1]["fresh"]]), json!(["Kill Kobold Vermin", "kill", 7, 30, false, true]));
