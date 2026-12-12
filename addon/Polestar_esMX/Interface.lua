@@ -1953,6 +1953,8 @@ L["A key that targets what the target button finds and pings it for your group, 
 L["A key that does what the step key does and pings the mob or NPC it targets for your group."] = "Una tecla que hace lo mismo que la tecla del paso y marca con ping para tu grupo el monstruo o PNJ que selecciona."
 L["Hide the buttons with the guide"] = "Ocultar los botones con la guía"
 L["When the guide window is hidden, hide the quest item, Hearthstone, target, rare and bag buttons too. Off, they stay on screen and keep following the guide's steps. Hiding Polestar hides them either way."] = "Cuando la ventana de la guía está oculta, oculta también los botones de objeto de misión, piedra de hogar, objetivo, raros y bolsas. Si está desactivado, siguen en pantalla y siguen los pasos de la guía. Ocultar Polestar los oculta de todos modos."
+-- L["Disenchanting on item tooltips"] = ""
+-- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
 
 -- QoL/QoL.lua
 L["%dh %02dm"] = "%dh %02dm"
@@ -2001,6 +2003,7 @@ L["The XP tracker is off (Settings > Quality of Life > Leveling)."] = "El rastre
 -- L["%d earlier levels saved: /polestar xp all"] = ""
 -- L["No finished level saved yet: each level is saved when you reach the next."] = ""
 -- L["%d levels: %s, %s, %s"] = ""
+-- L["Level %d in %s, %s, %s."] = ""
 
 -- Quests/Options.lua
 L["Any level"] = "Cualquier nivel"
@@ -2267,6 +2270,7 @@ L["Nothing matches."] = "No hay coincidencias."
 L["Type %s to go ahead."] = "Escribe %s para continuar."
 L["Reset to default"] = "Restablecer valor predeterminado"
 L["Reset to default (%s)"] = "Restablecer valor predeterminado (%s)"
+-- L["Lite Mode is active. Click to switch to Full Mode."] = ""
 
 -- UI/Copy.lua
 L["Selected for you: copy it with Ctrl+C (Cmd+C on a Mac), then press Escape."] = "Ya está seleccionado: cópialo con Ctrl+C (Cmd+C en Mac) y luego presiona Escape."
@@ -3230,6 +3234,8 @@ L["When the guide window is hidden, hide the guide's pins and route lines on the
 -- L["Switch to Full Mode"] = ""
 -- L["switch between Lite Mode and Full Mode"] = ""
 -- L["Full or Lite mode, and the language Polestar shows."] = ""
+-- L["Show the way with the game's marker"] = ""
+-- L["Sets the game's own waypoint where the arrow leads, the flight master or the dock first on a journey, and shows the game's marker for it in the world, with its distance, in the arrow's place. Where the game can't put a waypoint, or tracks something else, the arrow is back. A map pin you set is never replaced."] = ""
 
 -- UI/Packs.lua
 L["turned off in the AddOns list"] = "desactivado en la lista de AddOns"
@@ -3373,6 +3379,11 @@ L["Then: %s"] = "Después: %s"
 -- L["Moved on before its end? The list shows it finished."] = ""
 -- L["The guides window only: its scale and its text size. Right-click resets the scale."] = ""
 L["Choose one per row"] = "Elige uno por fila"
+-- L["All in hand"] = ""
+-- L["%d to gather"] = ""
+-- L["about %s"] = ""
+-- L["about %s (%d of %d priced)"] = ""
+-- L["Materials"] = ""
 
 -- UI/Report.lua
 L["Polestar %s"] = "Polestar %s"
@@ -3986,6 +3997,7 @@ L["Settings"] = "Configuración"
 L["Polestar is paused: right-click to resume"] = "Polestar está en pausa: clic derecho para reanudar"
 L["Pause"] = "Pausar"
 -- L["Go to…"] = ""
+-- L["Polestar (Lite Mode)"] = ""
 
 -- UI/Gamepad.lua
 L["D-pad up"] = "Cruceta arriba"
@@ -4560,9 +4572,6 @@ L["Last played"] = "Jugado por última vez"
 L["Most rested"] = "Más descansado"
 L["None yet"] = "Aún ninguno"
 L["Gold"] = "Oro"
-L["Fully rested (%s levels)"] = "Descansado por completo (%s niveles)"
-L["+%d%% · not at an inn, slower"] = "+%d%% · fuera de una posada, más lento"
-L["+%s rested"] = "+%s descansado"
 L["Playing"] = "Jugando"
 L["Level %d %s %s"] = "Nivel %d %s %s"
 L["Playing now"] = "Jugando ahora"

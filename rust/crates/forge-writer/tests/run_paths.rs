@@ -102,3 +102,28 @@ fn a_route_hearth_writes_no_hearth_goal() {
 	assert!(!a.contains("Hearth to"), "{a}");
 	std::fs::remove_dir_all(&dir).unwrap();
 }
+
+#[test]
+fn moved_along_targets_require_a_local_definition_and_a_new_destination() {
+	let dir = std::env::temp_dir().join(format!("forge-writer-run-paths-along-{}", std::process::id()));
+	let p = case(&dir, |t| t);
+	let a = "guide forever/a\ntitle A\nlevels 1-20\nzone Elwynn Forest\nnext forever/b\n\nstep First\n  accept 783\n\nstep On the way\n  ALONG UNTIL camp\n  accept 33\n\nstep Camp\n  label camp\n  turnin 783\n";
+	let b = "guide forever/b\ntitle B\nlevels 1-20\nzone Elwynn Forest\n\nstep Anchor\n  accept 179\n";
+	let route = r#"{"faction":"Alliance","start":"Human","diff":{},"order":[
+		{"t":"accept","q":783,"lvl":20,"from":"guides/forever/a.guide:8"},
+		{"t":"accept","q":33,"lvl":20,"from":"guides/forever/a.guide:12"},
+		{"t":"accept","q":179,"lvl":20,"from":"guides/forever/b.guide:7"},
+		{"t":"turnin","q":783,"lvl":20,"from":"guides/forever/a.guide:16"}]}"#;
+	std::fs::write(&p.route, route).unwrap();
+	std::fs::write(p.guides.join("forever/a.guide"), a).unwrap();
+	std::fs::write(p.guides.join("forever/b.guide"), b).unwrap();
+	let moved = run_paths(&p, &RunOpts::default(), &SharedCache::default()).expect("repair uppercase ALONG UNTIL");
+	assert!(moved.tree["forever/a.guide"].contains("\n  along\n"));
+	assert!(moved.tree["forever/b.guide"].contains("\n  label camp\n"));
+
+	std::fs::write(p.guides.join("forever/a.guide"), a.replace("ALONG UNTIL", "along until").replace("label camp", "label other-camp")).unwrap();
+	std::fs::write(p.guides.join("forever/b.guide"), format!("{b}  label camp\n")).unwrap();
+	let error = run_paths(&p, &RunOpts::default(), &SharedCache::default()).err().expect("keep the invalid local reference");
+	assert!(error.contains("unknown label \"camp\""), "{error}");
+	std::fs::remove_dir_all(dir).unwrap();
+}

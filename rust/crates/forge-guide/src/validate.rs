@@ -988,6 +988,39 @@ impl Ctx<'_> {
 		out
 	}
 
+	// A character must be able to follow every guide between the accept and the direct hand-in.
+	fn accepts_before(&self, g: &V, index: usize) -> bool {
+		let goals = self.quest_goals(g);
+		let turnin = &goals[index];
+		let quest = turnin.goal.get("quest");
+		let accepts = |t: &QuestGoal| t_of(&t.goal) == "accept" && t.goal.get("quest").strict_eq(&quest);
+		turnin.chars.iter().any(|character| {
+			let mut parts = character.splitn(3, '|');
+			let (Some(side), Some(race), Some(class)) = (parts.next(), parts.next(), parts.next()) else {
+				return false;
+			};
+			// As with next checks, an empty class list means availability is unknown.
+			let classes = self.data.race_classes(race, side).items();
+			if !classes.is_empty() && !classes.iter().any(|c| c.as_str() == Some(class)) {
+				return false;
+			}
+			if goals[..index].iter().any(|t| accepts(t) && t.chars.contains(character)) {
+				return true;
+			}
+			let mut seen = FxHashSet::default();
+			let mut stack = self.preds_of(g);
+			while let Some(p) = stack.pop() {
+				if seen.insert(key(&p.get("id"))) && self.followers(&p).contains(character) {
+					if self.quest_goals(&p).iter().any(|t| accepts(t) && t.chars.contains(character)) {
+						return true;
+					}
+					stack.extend(self.preds_of(&p));
+				}
+			}
+			false
+		})
+	}
+
 	// Route XP: entry = max(guide minLevel, best exit of any predecessor).
 	fn entry_xp(&self, g: &V, visiting: &mut FxHashSet<Key>) -> f64 {
 		let mut xp = xp_at(or(g.get("minLevel"), V::Num(1.0)).num());
@@ -1500,7 +1533,7 @@ pub fn validate_guides(guides: &[V], data: &Data, diag: &mut Diagnostics) {
 					}
 				}
 				if direct_turnin {
-					if accepted.contains(&qk) {
+					if accepted.contains(&qk) && ctx.accepts_before(g, own[&key(&goal)]) {
 						diag.error(&file, ln, format!("`turnin` for quest {} is marked `direct`, but the chain accepts that quest earlier: drop `direct`", ts(&quest)), None);
 					}
 					turned_in.insert(qk.clone());

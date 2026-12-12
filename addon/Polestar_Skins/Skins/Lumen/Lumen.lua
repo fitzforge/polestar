@@ -126,14 +126,6 @@ local function showHud(frame, kit, alpha)
 	cornerGlows(frame, kit, r, g, b, alpha * 0.3)
 end
 
-local function hideHud(frame, kit)
-	local own = kit.store(frame)
-	if not own.ticks then return end
-	for i = 1, #own.ticks do own.ticks[i]:Hide() end
-	own.line:Hide()
-	hideGlows(frame, kit)
-end
-
 local PAINT = {
 	-- Windows other than the guide: the house ground at the player's
 	-- opacity (dark glass with the preset), the HUD frame over it. The

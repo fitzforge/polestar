@@ -779,12 +779,6 @@ local function solveHeld(rx, ry, ax, ay, zoom, focal, width, height, yaw0, dz)
 	return pitchHeld
 end
 
--- The flat distance to a place `away` yards off through the air and `dz` above or below.
-local function flatTo(away, dz)
-	local flat2 = away * away - dz * dz
-	return flat2 > 1 and math.sqrt(flat2) or 1
-end
-
 -- Whether the marker stands where the route's current stretch ends: a map pin by its place (gx, gy), any
 -- other marker by its flat distance. Only then is the marker's height the height the walk ends at.
 local function atRouteEnd(path, px, py, gx, gy, flat)

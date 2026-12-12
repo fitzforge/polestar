@@ -90,12 +90,12 @@ pub fn no_empty_steps(out: Vec<String>) -> Vec<String> {
 /// with no `only` or `when`, not `optional`): it goes, and a step it leaves with no goal with it (Rev15
 /// R3: v1's Red Leather Bandana collect in Westfall's Moonbrook step after the route handed in 153 at
 /// Sentinel Hill). An accept of the quest again opens it again.
-pub fn work_after_turnin(files: &mut [String]) {
+pub fn work_after_turnin(files: &mut [String], keep: &FxHashSet<(usize, usize)>) {
 	let turnin_re = re!(r"^\s+turnin\s+(\d+)\b");
 	let accept_re = re!(r"^\s+accept\s+(\d+)\b");
 	let work_re = re!(r"^\s+(collect|kill|interact)\s.*\bquest\s+(\d+)\b");
 	let mut done: FxHashSet<u32> = FxHashSet::default();
-	for f in files.iter_mut() {
+	for (file, f) in files.iter_mut().enumerate() {
 		let lines: Vec<String> = f.split('\n').map(str::to_string).collect();
 		let mut out: Vec<String> = Vec::with_capacity(lines.len());
 		let mut gated = false;
@@ -109,7 +109,7 @@ pub fn work_after_turnin(files: &mut [String]) {
 				done.remove(&q);
 			}
 			if let Some(q) = work_re.captures(code).and_then(|m| m[2].parse::<u32>().ok()) {
-				if done.contains(&q) && !re!(r"\boptional\b").is_match(code) {
+				if done.contains(&q) && !keep.contains(&(file, i + 1)) && !re!(r"\boptional\b").is_match(code) {
 					changed = true;
 					continue;
 				}
@@ -287,6 +287,10 @@ pub fn tag_quest_collects(files: &mut [String], data: &Data, in_route: &FxHashSe
 				}
 				let Some(m) = re.captures(l).filter(|_| !crate::re!(r"\bquest\s+\d").is_match(split_comment(l).0)) else { return l.to_string() };
 				let Some(&[q]) = m[2].parse::<u32>().ok().and_then(|id| by_item.get(&id)).map(Vec::as_slice).filter(|v| taken.contains(&v[0])) else { return l.to_string() };
+				let Some(goal) = forge_guide::parse::parse_goal_line(l) else { return l.to_string() };
+				if ["anywhere", "nearest", "gather"].iter().any(|flag| goal.get(flag).truthy()) {
+					return l.to_string();
+				}
 				changed = true;
 				let code = trim_end(&m[1]);
 				let (code, opt) = match code.strip_suffix(" optional") {
@@ -1784,27 +1788,29 @@ pub fn optional_by_fixes(files: &mut [String], optional: &FxHashSet<u32>) {
 
 /// `along until <label>` names a later step (the pack check). The route can put the labelled step first:
 /// Darkshore's Mathystra relics (`label q98013`) came before the walk that kills the naga on the way
-/// there (`along until q98013`) in the 0.4.0 round. The label then goes to the first later step that
+/// there (`along until q98013`) in the 0.4.0 round. The route can also put the label in another
+/// guide. In either case the label goes to the first later step that
 /// works or hands in one of the along step's quests (for a `background` step the first that hands one
 /// in, else one that works one): that step's own label, else the old name, moved when nothing else names
 /// it, else a new one. With no such step in the guide the along lists its goals until done (`along`,
 /// and no `background`, which needs an `until`).
-pub fn along_before_label(text: &str) -> String {
+pub fn along_before_label(text: &str, label_moved: impl Fn(&str) -> bool) -> String {
 	let mut lines: Vec<String> = text.split('\n').map(str::to_string).collect();
-	let label = |l: &str| re!(r"^\s+label\s+(\S+)\s*$").captures(split_comment(l).0).map(|m| m[1].to_string());
+	let label = |l: &str| re!(r"(?i)^\s+label\s+([a-z0-9_-]+)(?:\s+#.*)?\s*$").captures(split_comment(l).0).map(|m| m[1].to_string());
 	// (One along line a round: each round moves a label or drops an `until`, so a guide's along lines bound it.)
 	for _ in 0..lines.len() {
 		let spans = step_ranges(&lines);
 		let label_step = |name: &str| spans.iter().position(|&(s, e)| (s + 1..e).any(|k| label(&lines[k]).as_deref() == Some(name)));
 		let fix = spans.iter().enumerate().find_map(|(hi, &(s, e))| {
-			let (ak, ind, l) = (s + 1..e).find_map(|k| re!(r"^(\s+)along\s+until\s+(\S+)\s*$").captures(split_comment(&lines[k]).0).map(|m| (k, m[1].to_string(), m[2].to_string())))?;
-			let li = label_step(&l).filter(|&li| li <= hi)?;
-			Some((hi, s, e, ak, ind, l, li))
+			let (ak, ind, l, suffix) = (s + 1..e)
+				.find_map(|k| re!(r"(?i)^(\s+)along\s+until\s+([a-z0-9_-]+)(\s+(?:#|--(?:\s|$)).*|\s*)$").captures(&lines[k]).map(|m| (k, m[1].to_string(), m[2].to_string(), m[3].to_string())))?;
+			let li = label_step(&l);
+			li.map_or_else(|| label_moved(&l), |li| li <= hi).then_some((hi, s, e, ak, ind, l, suffix, li))
 		});
-		let Some((hi, s, e, ak, ind, l, li)) = fix else { break };
+		let Some((hi, s, e, ak, ind, l, suffix, li)) = fix else { break };
 		let qs: Vec<u32> = (s + 1..e).filter_map(|k| quest_of(split_comment(&lines[k]).0)).collect();
-		let background = (s + 1..e).find(|&k| re!(r"^\s+background\s*$").is_match(split_comment(&lines[k]).0));
-		let along = |h: usize| (spans[h].0 + 1..spans[h].1).any(|k| re!(r"^\s+along\b").is_match(&lines[k]));
+		let background = (s + 1..e).find(|&k| re!(r"(?i)^\s+background(?:\s+#.*)?\s*$").is_match(split_comment(&lines[k]).0));
+		let along = |h: usize| (spans[h].0 + 1..spans[h].1).any(|k| re!(r"(?i)^\s+along\b").is_match(&lines[k]));
 		let works = |h: usize, hand_in: bool| {
 			(spans[h].0 + 1..spans[h].1).any(|k| {
 				let c = split_comment(&lines[k]).0;
@@ -1814,7 +1820,7 @@ pub fn along_before_label(text: &str) -> String {
 		let later = |hand_in: bool| (hi + 1..spans.len()).find(|&h| !along(h) && works(h, hand_in));
 		let target = if background.is_some() { later(true).or_else(|| later(false)) } else { later(false) };
 		let Some(t) = target else {
-			lines[ak] = format!("{ind}along");
+			lines[ak] = format!("{ind}along{suffix}");
 			if let Some(k) = background {
 				lines.remove(k);
 			}
@@ -1822,15 +1828,15 @@ pub fn along_before_label(text: &str) -> String {
 		};
 		let (ts, te) = spans[t];
 		if let Some(own) = (ts + 1..te).find_map(|k| label(&lines[k])) {
-			lines[ak] = format!("{ind}along until {own}");
+			lines[ak] = format!("{ind}along until {own}{suffix}");
 			continue;
 		}
-		let named_elsewhere = lines.iter().enumerate().any(|(k, x)| k != ak && re!(r"\b(?:until|skipto|done)\s+([A-Za-z0-9_-]+)").captures_iter(split_comment(x).0).any(|m| m[1] == *l));
+		let named_elsewhere = lines.iter().enumerate().any(|(k, x)| k != ak && re!(r"(?i)\b(?:until|skipto|done)\s+([A-Za-z0-9_-]+)").captures_iter(split_comment(x).0).any(|m| m[1] == *l));
 		let name = if named_elsewhere { (2..).map(|n| format!("{l}-{n}")).find(|n| !lines.iter().any(|x| label(x).as_deref() == Some(n.as_str()))).unwrap_or_default() } else { l.clone() };
-		lines[ak] = format!("{ind}along until {name}");
+		lines[ak] = format!("{ind}along until {name}{suffix}");
 		// (The target comes after the along step and the old label's: the insert leaves the old line where it is.)
 		lines.insert(ts + 1, format!("{ind}label {name}"));
-		if !named_elsewhere {
+		if let Some(li) = li.filter(|_| !named_elsewhere) {
 			let (ls, le) = spans[li];
 			if let Some(k) = (ls + 1..le).find(|&k| label(&lines[k]).as_deref() == Some(l.as_str())) {
 				lines.remove(k);
@@ -3846,7 +3852,7 @@ mod tests {
 		let mut f =
 			vec!["guide g\n\nstep Defias\n  collect 829 quest 153\n\nstep Hill\n  turnin 153\n\nstep Moonbrook\n  collect 829 quest 153\n  kill 590 quest 13\n\nstep Farm\n  collect 829 quest 153\n"
 				.to_string()];
-		work_after_turnin(&mut f);
+		work_after_turnin(&mut f, &FxHashSet::default());
 		assert_eq!(f[0].matches("collect 829").count(), 1, "{}", f[0]);
 		assert!(f[0].contains("kill 590 quest 13") && !f[0].contains("step Farm"), "{}", f[0]);
 	}
@@ -4368,6 +4374,19 @@ mod tests {
 	}
 
 	#[test]
+	fn explicit_bag_counts_stay_unbound_after_a_matching_accept() {
+		let q: crate::input::Quest = serde_json::from_value(serde_json::json!({ "objectives": [{ "type": "item", "id": 4338 }] })).unwrap();
+		let mut data = Data::default();
+		data.quests.insert(96081, q);
+		let route = [96081].into_iter().collect();
+		let guide = "step Camp\n  accept 96081\n  collect 4338 x20 anywhere -- Mageweave Cloth\n  collect 4338 x20 nearest\n  collect 4338 x20 gather\n\tcollect 4338 GaThEr\tx20";
+		let mut files = vec![guide.to_string(), "  collect 4338 \"gather\" x20 optional -- nearest\n  collect 4338 x20 only anywhere".to_string()];
+		tag_quest_collects(&mut files, &data, &route);
+		assert_eq!(files[0], guide);
+		assert_eq!(files[1], "  collect 4338 \"gather\" x20 quest 96081 optional -- nearest\n  collect 4338 x20 only anywhere quest 96081");
+	}
+
+	#[test]
 	fn hand_ins_go_before_a_level_gate_for_class_accepts() {
 		// c14 Razor Hill (c14 review A1): `level 10 only Warrior`, the class accepts, then Gar'Thok's and
 		// Cook Torka's hand-ins, whose experience is what reaches 10. The hand-ins first.
@@ -4820,22 +4839,36 @@ mod tests {
 		// step. The label moves to the next step that works the naga quest.
 		let t = "guide a\n\nstep The naga\n  label q5\n  collect 9 quest 6\n\nstep On the way\n  along until q5\n  kill 1 quest 5\n\nstep Mist's Edge\n  kill 3 quest 7\n\nstep Ruins\n  kill 2 quest 5\n\nstep Arbal\n  turnin 5";
 		assert_eq!(
-			along_before_label(t),
+			along_before_label(t, |_| false),
 			"guide a\n\nstep The naga\n  collect 9 quest 6\n\nstep On the way\n  along until q5\n  kill 1 quest 5\n\nstep Mist's Edge\n  kill 3 quest 7\n\nstep Ruins\n  label q5\n  kill 2 quest 5\n\nstep Arbal\n  turnin 5"
 		);
 		// (Named elsewhere too, `when done q5`: the old label stays and the later step gets a new one; a
 		// `background` step's label goes on the hand-in.)
 		let t = "guide a\n\nstep The naga\n  label q5\n  collect 9 quest 6\n\nstep Back\n  when done q5\n  turnin 6\n\nstep On the way\n  along until q5\n  background\n  kill 1 quest 5\n\nstep Ruins\n  kill 2 quest 5\n\nstep Arbal\n  turnin 5";
 		assert_eq!(
-			along_before_label(t),
+			along_before_label(t, |_| false),
 			"guide a\n\nstep The naga\n  label q5\n  collect 9 quest 6\n\nstep Back\n  when done q5\n  turnin 6\n\nstep On the way\n  along until q5-2\n  background\n  kill 1 quest 5\n\nstep Ruins\n  kill 2 quest 5\n\nstep Arbal\n  label q5-2\n  turnin 5"
 		);
 		// (No later step for its quest: the goals listed until done, and no `background`.)
 		let t = "guide a\n\nstep Ruins\n  label q5\n  kill 2 quest 5\n\nstep On the way\n  along until q5\n  background\n  kill 1 quest 5";
-		assert_eq!(along_before_label(t), "guide a\n\nstep Ruins\n  label q5\n  kill 2 quest 5\n\nstep On the way\n  along\n  kill 1 quest 5");
+		assert_eq!(along_before_label(t, |_| false), "guide a\n\nstep Ruins\n  label q5\n  kill 2 quest 5\n\nstep On the way\n  along\n  kill 1 quest 5");
 		// (In order already: as it is.)
 		let ok = "guide a\n\nstep On the way\n  along until q5\n  kill 1 quest 5\n\nstep Ruins\n  label q5\n  kill 2 quest 5";
-		assert_eq!(along_before_label(ok), ok);
+		assert_eq!(along_before_label(ok, |_| false), ok);
+	}
+
+	#[test]
+	fn an_along_whose_label_left_the_guide_uses_the_next_quest_step_or_lists_its_goals_until_done() {
+		let t = "guide a\n\nstep On the way\n  along until camp\n  background\n  kill 1 quest 5";
+		assert_eq!(along_before_label(t, |name| name == "camp"), "guide a\n\nstep On the way\n  along\n  kill 1 quest 5");
+		let t = format!("{t}\n\nstep Camp\n  turnin 5");
+		assert_eq!(along_before_label(&t, |name| name == "camp"), "guide a\n\nstep On the way\n  along until camp\n  background\n  kill 1 quest 5\n\nstep Camp\n  label camp\n  turnin 5");
+	}
+
+	#[test]
+	fn an_along_with_an_unknown_label_is_left_for_the_pack_check() {
+		let t = "guide a\n\nstep On the way\n  along until camp-typo\n  background\n  kill 1 quest 5\n\nstep Camp\n  turnin 5";
+		assert_eq!(along_before_label(t, |name| name == "camp"), t);
 	}
 
 	#[test]
