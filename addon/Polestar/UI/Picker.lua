@@ -205,12 +205,6 @@ local function bucketLabel(key)
 	return r and (r.title or r.id) or L[key]
 end
 
-local function categoryLess(a, b)
-	local ra, rb = CATEGORY_RANK[a] or 100, CATEGORY_RANK[b] or 100
-	if ra ~= rb then return ra < rb end
-	return a < b
-end
-
 -- The character, for what the menu may list (Guides.GuideMatches,
 -- Guides.OtherFaction); nil while Compat has none.
 -- While P.Render runs, the character it read once (false: none): a render

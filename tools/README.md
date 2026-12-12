@@ -11,7 +11,8 @@ node tools/polestar.js <command> --help  # the same; -h too
 
 Asking for help never runs a command: `--help` or `-h` anywhere after the
 command name prints its usage and exits, so nothing is built, rendered,
-downloaded or imported. `package.json` has one script, `npm test`; every
+downloaded or imported. `package.json` has a few scripts (`npm test`, `test:changed`,
+`test:reported`, `i18n:check`, `i18n:status`); every
 other command runs as `node tools/polestar.js <command>` (or `polestar
 <command>` after `npm link`).
 
@@ -99,8 +100,9 @@ combat behaviour.
 These need the game client's tables, installed addons or other local
 sources, so they run on a maintainer's machine, never in Polestar's CI. A
 pack's CI (the template's `pack.yml`) runs
-`forge data build --no-web-xp --no-web-zones`: pfQuest and the client tables,
-without QuestieDB. The data builders themselves moved to forge
+`forge data build --no-web-xp --no-web-zones --questie <dir>`: pfQuest, the
+client tables and QuestieDB's Forever store (its release zip, pinned by
+version and SHA-256). The data builders themselves moved to forge
 ([docs/forge/data.md](../docs/forge/data.md)); the retired commands below print their forge
 command and exit 2.
 

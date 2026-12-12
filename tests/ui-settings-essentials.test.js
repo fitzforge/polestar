@@ -24,7 +24,7 @@ const PICKS = {
 	qualityoflife: ['qol.sellJunk', 'qol.autoRepair', 'qol.bagSpace', 'maps.flightTimer', 'qol.flightAutoOpen',
 		'qol.xpTracker', 'qol.deathHelper', 'qol.acceptSummon', 'qol.declineDuels'],
 	guidewindow: ['ui.scale', 'ui.width', 'guideWindow.bgOpacity', 'ui.combat', 'ui.instance', 'ui.upcoming',
-		'ui.showNotes', 'ui.guideTextSize', 'ui.compact', 'ui.locked'],
+		'ui.showNotes', 'ui.guideTextSize', 'ui.locked'],
 	alerts: ['rares.alerts', 'rares.treasureAlerts', 'nav.alerts', 'nav.alertBanner', 'dungeons.headsUp',
 		'toasts.stack', 'toasts.headsup.place', 'rares.soundKit', 'nav.alertSound', 'ui.classCardSound'],
 };
@@ -126,9 +126,9 @@ test('the five pages open on Essentials, the review\'s picks, each a registered 
 		assert.equal(e.essentialsTabs, 1, `${page}: one Essentials tab`);
 		assert.equal(e.inTabs, false, `${page}: the tab is not one of the page's registered tabs (counted once)`);
 	}
-	for (const page of ['guidewindow', 'alerts']) {
-		assert.equal(out.pages[page].sections[0], 'Presets', `${page}: Presets first`);
-	}
+	// The guide window leads with its Layout and Mode cards, then its Saved setups; Alerts & toasts with its Presets.
+	assert.deepEqual(out.pages.guidewindow.sections.slice(0, 3), ['Layout', 'Saved setups', 'Most used']);
+	assert.equal(out.pages.alerts.sections[0], 'Presets', 'alerts: Presets first');
 	assert.equal(out.pages.guidewindow.preview, true, 'the guide window\'s Essentials keeps its preview');
 });
 
@@ -351,6 +351,6 @@ test('the current page shows no Essentials tab on Questing, and keeps its own Es
 	'PolestarDB = { settings = {} }');
 	assert.equal(out.classicTabs.includes('Essentials'), false);
 	assert.equal(out.essentials, false, 'no Essentials tab while the new page is off');
-	assert.ok(out.guidewindow.includes('guideWindow.idleAlpha'), 'the current guide window set as it was');
+	assert.ok(out.guidewindow.includes('ui.guideTextSize'), 'the current guide window set: its own Window rows');
 	assert.ok(out.alerts.includes('toasts.stack'), 'the current alerts set, with All alerts\' line');
 });

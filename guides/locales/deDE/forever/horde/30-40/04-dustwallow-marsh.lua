@@ -137,7 +137,7 @@ return {
 
 	-- Step 26: Shadowprey Village
 	-- {npc:11624} Taiga Wisemane · {npc:12340} Drulzegar Skraghook · {area:596} Kodo Graveyard
-	["{npc:11624} and {npc:12340} stand in the village. Bind your Hearthstone at the inn: it brings you back here from the {area:596} at the end of the visit."] = "",
+	["{npc:11624} and {npc:12340} stand in the village. Bind your Hearthstone at the inn: it brings you back here from the {area:596} at the end of the visit."] = "{npc:11624} und {npc:12340} stehen im Dorf. Leg deinen Ruhestein im Gasthaus fest: Er bringt dich am Ende des Besuchs aus {area:596} hierher zurück.",
 	-- {npc:12340} Drulzegar Skraghook · {area:599} Thunder Axe Fortress
 	["{npc:12340}: the Slitherblade of Sar'theris Strand, on the way back from {area:599}"] = "{npc:12340}: die Naga der Zackenkämme am Strand von Sar'theris, auf dem Rückweg von {area:599}",
 	-- {npc:11624} Taiga Wisemane · {quest:5381} Hand of Iruxos · {area:599} Thunder Axe Fortress
@@ -205,7 +205,7 @@ return {
 
 	-- Step 40: Shadowprey
 	["Shadowprey"] = "Shadowprey",
-	["Hearth to Shadowprey: you bound it on your first stop there."] = "",
+	["Hearth to Shadowprey: you bound it on your first stop there."] = "Mit dem Ruhestein nach Shadowprey: Du hast ihn bei deinem ersten Halt dort festgelegt.",
 
 	-- Step 41: Thunder Bluff
 	-- {area:2408} Shadowprey Village · {area:1638} Thunder Bluff · {npc:3033} Turak Runetotem · {area:1639} Elder Rise · {zone:1454} Orgrimmar

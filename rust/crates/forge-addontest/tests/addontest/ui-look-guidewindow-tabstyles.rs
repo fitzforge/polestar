@@ -185,15 +185,19 @@ fn extra_tabs_are_reachable_in_every_style_and_selection_uses_the_real_index() {
 			W.ShowMenu = function(_, list) items = list end
 			if trigger then trigger:GetScript("OnClick")(trigger, "LeftButton") end
 			W.ShowMenu = show
-			local choices, selected, add = {}, nil, false
+			local choices, selected, add, close = {}, nil, false, false
 			for _, it in ipairs(items or {}) do
 				if it.icon == "plus" then add = not it.disabled
+				elseif it.icon == "close" then close = not it.disabled
 				elseif not it.heading and not it.separator then
 					choices[#choices + 1] = it
-					if it.checked or it.marked then selected = #choices end
+					if it.checked or it.marked then
+						selected = #choices
+						if name == "switcher" then close = type(it.onRemove) == "function" end
+					end
 				end
 			end
-			local r = { overflow = visible(trigger), choices = #choices, selected = selected, add = add }
+			local r = { overflow = visible(trigger), choices = #choices, selected = selected, add = add, close = close }
 			if name ~= "switcher" then
 				r.shown = count(tabs)
 				r.add = r.add and part.Add:IsEnabled() and visible(part.Add)
@@ -217,6 +221,7 @@ fn extra_tabs_are_reachable_in_every_style_and_selection_uses_the_real_index() {
 		assert_eq!(r["selected"], 20, "{r}");
 		assert_eq!(r["active"], 20, "{r}");
 		assert_eq!(r["add"], true, "{r}");
+		assert_eq!(r["close"], true, "{r}");
 		assert_eq!(r["clicked"], json!(["SelectTab", 24]), "{r}");
 		if let Some(shown) = r["shown"].as_u64() {
 			assert!((1..24).contains(&shown), "{r}");

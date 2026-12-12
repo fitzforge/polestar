@@ -117,9 +117,15 @@ test('macro considers hostile and friendly Along the way and While you\'re here 
   `);
   const [body, candidates] = row;
   assert.deepEqual(candidates, ['Step Friend', 'Along Enemy', 'Along Friend', 'Here Enemy', 'Here Friend']);
-  assert.ok(body.indexOf('Step Friend') < body.indexOf('Along Enemy'), body);
-  assert.ok(body.indexOf('Along Enemy') < body.indexOf('Along Friend'), body);
-  assert.ok(body.indexOf('Along Friend') < body.indexOf('Here Enemy'), body);
+  const pos = (pat) => {
+    const i = body.search(pat);
+    assert.ok(i >= 0, `expected ${pat} in:\n${body}`);
+    return i;
+  };
+  assert.ok(pos(/\/targetexact Step Friend/) < pos(/\/tar \[noexists\] Along E/), body);
+  assert.ok(pos(/\/tar \[noexists\] Along E/) < pos(/\/tar \[noexists\] Along F/), body);
+  assert.ok(pos(/\/tar \[noexists\] Along F/) < pos(/\/tar \[noexists\] Here E/), body);
+  assert.ok(pos(/\/tar \[noexists\] Here E/) < pos(/\/tar \[noexists\] Here F/), body);
   assert.ok(Buffer.byteLength(body) <= 255);
 });
 

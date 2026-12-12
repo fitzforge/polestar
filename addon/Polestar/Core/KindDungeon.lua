@@ -5,7 +5,8 @@
 -- name, then the step (the way in is the pick-up guide's last step); inside: the run
 -- (Dungeons/Run.lua).
 --
---   brief    = { key, name, art }
+--   brief    = { key, name, art, phase }   phase: what the step does, by its first open goal: "pickup" (an accept),
+--       "handin" (a turn-in), "enter" (the way in), "before" (other quest work out here first), nil (none open)
 --   ready    = { level, floor }                    nil unless the character is below the
 --       dungeon's floor (the region is left out then): come back at `floor`, the first whole level at or over
 --       the Codex's floor (to a tenth of a level: Maraudon's 48.1 is 49), as the hub's "For your level"
@@ -69,12 +70,26 @@ local function player()
 	return Lk and Lk.PlayerInfo and Lk.PlayerInfo() or { level = UnitLevel and UnitLevel("player") or 1 }
 end
 
+-- What the step does: its first goal still open's kind (brief's `phase`).
+local function phaseOf(view)
+	for _, g in ipairs(view and view.goals or {}) do
+		local st = g.status
+		if g.t ~= "note" and st ~= "done" and st ~= "skipped" and st ~= "na" then
+			if g.t == "accept" then return "pickup" end
+			if g.t == "turnin" then return "handin" end
+			if g.entrance then return "enter" end
+			return "before"
+		end
+	end
+	return nil
+end
+
 function M.brief(view)
 	local key = keyOf(view)
 	if not key then return nil end
 	local Dg = D()
 	local d = Dg.Get(key)
-	return { key = key, name = d.name, art = Dg.Art and Dg.Art(key) or nil }
+	return { key = key, name = d.name, art = Dg.Art and Dg.Art(key) or nil, phase = phaseOf(view) }
 end
 
 function M.ready(view)

@@ -26,7 +26,7 @@ return {
 
 	-- Step 5: Buy 45 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 45 Empty Vials"] = "",
+	["Buy 45 Empty Vials"] = "Kaufe {item:3371} ×45",
 	["For 45 Elixirs of Minor Defense."] = "Für 45 Elixiere der schwachen Verteidigung.",
 
 	-- Step 6: Get 45 Silverleaf
@@ -74,7 +74,7 @@ return {
 
 	-- Step 16: Buy 28 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 28 Empty Vials"] = "",
+	["Buy 28 Empty Vials"] = "Kaufe {item:3371} ×28",
 	["For 28 Elixirs of Minor Fortitude."] = "Für 28 Elixiere der geringen Ausdauer.",
 
 	-- Step 17: Get 28 Peacebloom
@@ -94,7 +94,7 @@ return {
 
 	-- Step 21: Buy 30 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 30 Empty Vials"] = "",
+	["Buy 30 Empty Vials"] = "Kaufe {item:3371} ×30",
 	["For 30 Elixirs of Wisdom."] = "Für 30 Elixiere der Weisheit.",
 
 	-- Step 22: Get 30 Mageroyal
@@ -114,7 +114,7 @@ return {
 
 	-- Step 26: Buy 10 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 10 Empty Vials"] = "",
+	["Buy 10 Empty Vials"] = "Kaufe {item:3371} ×10",
 	-- plural, as words: Lesser Mana Potions = {spell:3173} Lesser Mana Potion
 	["For 10 Lesser Mana Potions."] = "Für 10 geringere Manatränke.",
 
@@ -132,7 +132,7 @@ return {
 
 	-- Step 31: Buy 20 Empty Vials
 	-- plural, as words: Empty Vials = {item:3371} Empty Vial
-	["Buy 20 Empty Vials"] = "",
+	["Buy 20 Empty Vials"] = "Kaufe {item:3371} ×20",
 	-- plural, as words: Fire Oils = {item:6371} Fire Oil
 	["For 20 Fire Oils."] = "Für 20 Feueröle.",
 
@@ -172,7 +172,7 @@ return {
 
 	-- Step 40: Buy 36 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 36 Leaded Vials"] = "",
+	["Buy 36 Leaded Vials"] = "Kaufe {item:3372} ×36",
 	-- plural, as words: Mana Potions = {spell:3452} Mana Potion
 	["For 36 Mana Potions."] = "Für 36 Manatränke.",
 
@@ -252,7 +252,7 @@ return {
 
 	-- Step 61: Buy 15 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
-	["Buy 15 Crystal Vials"] = "",
+	["Buy 15 Crystal Vials"] = "Kaufe {item:8925} ×15",
 	["For 15 Elixirs of Greater Intellect."] = "Für 15 Elixiere der großen Intelligenz.",
 
 	-- Step 62: Get 15 Khadgar's Whisker
@@ -272,7 +272,7 @@ return {
 
 	-- Step 66: Buy 47 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 47 Leaded Vials"] = "",
+	["Buy 47 Leaded Vials"] = "Kaufe {item:3372} ×47",
 	-- plural, as words: Stonescale Oils = {item:13423} Stonescale Oil
 	["For 47 Stonescale Oils."] = "Für 47 Steinschuppenöle.",
 
@@ -290,7 +290,7 @@ return {
 
 	-- Step 70: Buy 10 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
-	["Buy 10 Crystal Vials"] = "",
+	["Buy 10 Crystal Vials"] = "Kaufe {item:8925} ×10",
 	["For 10 Elixirs of Greater Intellect."] = "Für 10 Elixiere der großen Intelligenz.",
 
 	-- Step 71: Get 10 Khadgar's Whisker
@@ -309,7 +309,7 @@ return {
 
 	-- Step 75: Buy 44 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
-	["Buy 44 Crystal Vials"] = "",
+	["Buy 44 Crystal Vials"] = "Kaufe {item:8925} ×44",
 	["For 44 Elixirs of Greater Defense."] = "Für 44 Elixiere der großen Verteidigung.",
 
 	-- Step 76: Get 44 Sungrass

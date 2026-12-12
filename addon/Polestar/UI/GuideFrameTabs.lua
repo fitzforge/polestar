@@ -325,7 +325,8 @@ ns.UI.GuideFrame.Part(function(GF)
 	end
 
 	-- The open tabs as menu entries: each guide with its levels, the one in
-	-- view checked; a click switches to it. Then New tab and Reopen closed tab.
+	-- view checked; a click switches to it. Then Close tab (the one in view: with the strip hidden, as in super
+	-- compact, the menu is where a tab closes), New tab and Reopen closed tab.
 	function GF.TabListItems()
 		local E = Engine()
 		local tabs, active = tabsOf(E)
@@ -338,6 +339,9 @@ ns.UI.GuideFrame.Part(function(GF)
 				onClick = function() if E.SelectTab and i ~= active then E.SelectTab(i) end end }
 		end
 		items[#items + 1] = { separator = true }
+		if active and tabs and tabs[active] then
+			items[#items + 1] = { text = L["Close tab"], icon = "close", disabled = not E.CloseTab, onClick = function() E.CloseTab(active) end }
+		end
 		items[#items + 1] = { text = L["Open in new tab"], icon = "plus", disabled = not (E and E.OpenTab),
 			onClick = function() UI.ShowPicker({ newTab = true }) end }
 		local reopen = GF.ReopenItem and GF.ReopenItem()

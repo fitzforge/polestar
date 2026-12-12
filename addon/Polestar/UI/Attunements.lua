@@ -316,6 +316,7 @@ function AT.Build(parent, shell)
 	root.EmptyTitle:SetPoint("TOPLEFT", body, "TOPLEFT", PAD, -28)
 	root.EmptyNote = W.Text(body, "note", "textDim")
 	root.EmptyNote:SetWordWrap(true)
+	root.EmptyNote:SetSpacing(3)
 	root.EmptyNote:SetJustifyH("LEFT")
 	root.EmptyNote:SetPoint("TOPLEFT", root.EmptyTitle, "BOTTOMLEFT", 0, -10)
 	return root

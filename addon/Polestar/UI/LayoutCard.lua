@@ -8,9 +8,10 @@
 --
 -- When What's new opens with the section, the guide window's setup is saved
 -- as a look snapshot, "Before Atlas (<date>)", that stays in Settings >
--- Guide window > Presets either way (the section says so); a snapshot that
--- matches the setup already is used again, not taken twice. The ✕ or Escape
--- put the snapshot back, so nothing changes by accident; What's new's
+-- Guide window > Essentials, under Layout, either way (the section says
+-- so); a snapshot that matches the setup already is used again, not taken
+-- twice. The ✕ or Escape put the snapshot back, so nothing changes by
+-- accident; What's new's
 -- buttons (Keep this, Open the guide list) keep what is showing. Standard is
 -- Polestar's own layout and Atlas the new one, whatever the player had: the
 -- one they had is marked "(your current)", and picking it puts their whole
@@ -26,7 +27,7 @@
 -- fresh install never sees the section at login: Install's look step offers
 -- the same choice (UI/Welcome.lua). Per account: PolestarDB.layoutCardSeen.
 --
--- Look snapshots (also taken by the Presets row before a card replaces the
+-- Look snapshots (also taken by the Layout row before a card replaces the
 -- player's own look, Polestar_Options/UI/Presets.lua): the stored values of
 -- every guide window setting (LC.SnapshotKeys: the guideWindow section, the
 -- ui keys of the window, the layout's own defaults' keys), account-wide in
@@ -35,8 +36,9 @@
 -- and nothing else.
 --
 --   LC.SnapshotKeys() -> { path, ... }
---   LC.Take(name) -> snapshot     { name, at, keys = { path, ... }, values = { [path] = stored } }
+--   LC.Take(name, own?) -> snapshot  { name, at, keys = { path, ... }, values = { [path] = stored }, own }
 --   LC.Restore(snapshot)          LC.Snapshots() -> { snapshot, ... }
+--   LC.Remove(snapshot)           (a saved setup deleted)
 --   LC.Offered(), LC.Due()        the section shown in What's new / due at login (the same: while due)
 --   LC.Section(parent) -> frame   LC.LayoutSection(width) -> height
 --   LC.Begin(), LC.End(keep)      What's new opened with it / closed
@@ -51,7 +53,8 @@ local LC = {}
 UI.LayoutCard = LC
 
 LC.VERSION = "0.4.3" -- the update the card is about
-LC.MAX = 5 -- look snapshots kept
+LC.MAX = 5 -- look snapshots kept that were taken for the player
+LC.MAX_OWN = 10 -- and the player's own saved setups
 LC.ATLAS = "atlas"
 local CREDIT = "TTik3r"
 
@@ -70,7 +73,7 @@ LC.STYLES = STYLES
 
 -- The window's ui keys besides its own section (guideWindow.*): where it is,
 -- its size, scale, skin, layout and the looks the Presets row sets.
-local UI_KEYS = { "ui.layout", "ui.skin", "ui.pos", "ui.scale", "ui.width", "ui.compact", "ui.style", "ui.backing",
+local UI_KEYS = { "ui.layout", "ui.skin", "ui.pos", "ui.scale", "ui.width", "ui.compact", "ui.minimal", "ui.minimalPill", "ui.style", "ui.backing",
 	"ui.growUp", "ui.upcoming", "ui.upcomingOpen", "ui.showNotes" }
 
 local function same(a, b)
@@ -128,16 +131,42 @@ local function today()
 	return date and date("%Y-%m-%d") or "?"
 end
 
-function LC.Take(name)
+-- own: the player saved it (Settings' Save this setup); kept until they
+-- delete it, up to LC.MAX_OWN. The ones taken for them (own nil) keep LC.MAX.
+function LC.Take(name, own)
 	local keys = LC.SnapshotKeys()
 	local values = {}
 	for _, k in ipairs(keys) do values[k] = copy(ns.GetStored(k)) end
-	local snap = { name = name or format(L["Before Atlas (%s)"], today()), at = time and time() or 0, keys = keys, values = values }
+	local snap = { name = name or format(L["Before Atlas (%s)"], today()), at = time and time() or 0, keys = keys, values = values, own = own and true or nil }
 	local list = store()
 	table.insert(list, 1, snap)
-	for i = #list, LC.MAX + 1, -1 do list[i] = nil end
+	local kept = { [true] = 0, [false] = 0 }
+	for i = #list, 1, -1 do
+		local mine = list[i].own == true
+		kept[mine] = kept[mine] + 1
+	end
+	for i = #list, 1, -1 do
+		local mine = list[i].own == true
+		if kept[mine] > (mine and LC.MAX_OWN or LC.MAX) then
+			kept[mine] = kept[mine] - 1
+			table.remove(list, i)
+		end
+	end
 	ns.Fire("LOOK_SNAPSHOTS_CHANGED")
 	return snap
+end
+
+-- Snapshot `snap` gone from the list. -> whether it was there
+function LC.Remove(snap)
+	local list = store()
+	for i, s in ipairs(list) do
+		if s == snap then
+			table.remove(list, i)
+			ns.Fire("LOOK_SNAPSHOTS_CHANGED")
+			return true
+		end
+	end
+	return false
 end
 
 -- The keys it holds, each as it was stored. The layout through Theme.SetLayout
@@ -274,7 +303,7 @@ function LC.Section(parent)
 	S.Arrow = centred(S, "small", "textDim")
 	S.Arrow:SetText(L["The arrow follows the route step you're on; to go to a quest you already have, open it in Lookup."])
 	S.Saved = centred(S, "small", "textDim")
-	S.Saved:SetText(L["Your current setup is saved; you can go back to it any time in Settings > Guide window > Presets."])
+	S.Saved:SetText(L["Your current setup is saved; you can go back to it any time in Settings > Guide window > Essentials."])
 	S.NoWindow = centred(S, "small", "warning")
 	S.NoWindow:SetText(L["The guide window is hidden: open it to see each choice on your guide."])
 	S.Credit = centred(S, "small", "textMuted")

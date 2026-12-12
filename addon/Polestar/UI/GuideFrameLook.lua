@@ -200,12 +200,15 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.ApplyStyle()
 		if not F then return end
 		local clear = transparent()
-		F.psBare = clear
+		-- Bare: the transparent style, and the pill bar while it stands on the world (GF.PillBare).
+		F.psBare = clear or GF.PillBare()
+		-- Super compact and the transparent style: its buttons are their glyph alone, every look's art off (W.PlainIcons).
+		W.PlainIcons(F, clear or GF.Minimal())
 		-- This window's own ground and border (guideWindow.border).
 		F.psNoBorder = not GF.On("border") or nil
 		GF.ApplyGround()
 		local skin = Theme.SkinKey()
-		band:SetShown(not clear and skin == "polestar")
+		band:SetShown(not clear and skin == "polestar" and not GF.Minimal())
 		local backing = GF.Backing() and true or false
 		GF.veil:SetShown(backing)
 		band.Veil:SetShown(backing)
@@ -217,14 +220,17 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- house state above: it may show the title bar (`bar`) and the close
 		-- square (`close`), hide the band and set `menuRight`, the menu's inset
 		-- from the right edge (room for the close square). The rule then takes
-		-- the bar's line (GF.PaintRule).
+		-- the bar's line (GF.PaintRule). Not on a bare window (psBare: the
+		-- transparent style, super compact on a step): it has no title, and a
+		-- skin's art for it (Aurora's curtain over the band) would stand on the world.
 		local title = GF.TitleParts(nav.TitleBar, nav.Close, nav.Rule, band)
-		if not clear then GF.Hook("guideTitle", nav, title) end
+		if not F.psBare then GF.Hook("guideTitle", nav, title) end
 		nav.Menu:ClearAllPoints()
 		nav.Menu:SetPoint("RIGHT", nav, "RIGHT", -(tonumber(title.menuRight) or 8), 0)
 		GF.PaintRule(nav.Rule)
-		-- Blizzard's damage meter header bar under the tabs.
-		Theme.KitStrip(strip, not clear)
+		-- Blizzard's damage meter header bar under the tabs; super compact has no
+		-- tabs or navigator for it to cover (it would sit behind the notice).
+		Theme.KitStrip(strip, not clear and not GF.Minimal())
 		-- The quest tracker's header behind the focus (Forever, Blizzard),
 		-- unless the layout leaves it out (GF.Shows "kitHeader").
 		Theme.KitHeader(person, not clear and GF.Shows("kitHeader", true))
@@ -243,7 +249,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		W.Painter(foot.Line.Track, paintTrack)
 		if GF.here then W.Painter(GF.here.Panel, GF.PaintHerePanel) end
 		if GF.PlayNext then GF.PlayNext.Style() end
-		local outline = clear and GF.Outline()
+		-- Outlined on the world: the transparent style, and super compact's plain lines (F.psBare).
+		local outline = F.psBare and GF.Outline()
 		for i = 1, #texts do Theme.SetOutline(texts[i], outline) end
 		-- Tick boxes on the world: a scrim inside and an ink edge. The house
 		-- look's lit goal goes with the ground (GF.PaintMark).
