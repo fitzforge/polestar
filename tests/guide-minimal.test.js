@@ -685,6 +685,34 @@ emit(res)`) }).emitted[0];
 	}
 });
 
+// Super compact's buttons are their glyph alone in every look: Classic's red close art comes off While you're
+// here's and the banner's ×, and comes back once the mode is left.
+test('super compact draws its close buttons as the plain glyph, not a game look\'s art', () => {
+	const out = runAddon({ stubs: ['stub_world.lua'], addons: ['Polestar'], script: SCRIPT.replace('emit(out)', `
+Polestar.Fire("TAB_CLOSED", "test/gone")
+local function look(b)
+	local k = b.psSkin and b.psSkin.kit
+	return { art = k and k.closeN and k.closeN:IsShown() or false, glyph = b.Icon:GetAlpha() }
+end
+local function both()
+	GF.Render(); GF.Layout(); stub.advance(1)
+	return { here = look(P.here.Rows[1].Close), banner = look(P.banner.Close) }
+end
+Polestar.Set("ui.minimal", false)
+Polestar.Set("ui.skin", "classic")
+local res = { full = both() }
+Polestar.Set("ui.minimal", true)
+res.mini = both()
+Polestar.Set("ui.minimal", false)
+res.back = both()
+emit(res)`) }).emitted[0];
+	for (const part of ['here', 'banner']) {
+		assert.deepEqual(out.full[part], { art: true, glyph: 0 }, `the full window: Classic's close art on the ${part}'s ×`);
+		assert.deepEqual(out.mini[part], { art: false, glyph: 1 }, `super compact: the ${part}'s × is the plain glyph`);
+		assert.deepEqual(out.back[part], { art: true, glyph: 0 }, `out of the mode: the ${part}'s close art is back`);
+	}
+});
+
 // A skin's art for the window's title (Aurora's curtain over the band) is for a window with a title: on the bare
 // window (super compact on a step) it would hang over the world; where the window keeps its ground again (no guide
 // open) the curtain comes back.

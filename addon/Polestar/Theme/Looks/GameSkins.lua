@@ -1275,11 +1275,23 @@ local function veil(icon, hidden)
 	if not hidden and ns.Widgets then ns.Widgets.Recolor(icon) end
 end
 
+-- A frame marked psPlainIcons (super compact's guide window and its bare card, W.PlainIcons) wants its icon
+-- buttons as their glyph alone, in every look: they stand on the world, where no kit art belongs.
+local function plainIcons(b)
+	local p = b
+	while p do
+		if rawget(p, "psPlainIcons") then return true end
+		p = p.GetParent and p:GetParent()
+	end
+	return false
+end
+
 -- An icon button in a kit: the close art, a plate under the glyph (or, in
 -- Classic, the page arrows for ‹ ›; with kit.bareIcons the glyph alone, as
 -- the damage meter's header draws its buttons). -> true when the kit drew it.
 function Theme.KitIconButton(b)
 	local kit = Theme.Kit()
+	if kit and plainIcons(b) then kit = nil end
 	local framed = rawget(b, "psFramed")
 	-- A menu bar's glyph (W.ShowMenu's bar: "Hide window") is no window's close.
 	local isClose = rawget(b, "psIconName") == "close" and not rawget(b, "psBarIcon")

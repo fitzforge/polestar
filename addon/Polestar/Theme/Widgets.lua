@@ -778,6 +778,21 @@ function W.SetIcon(b, icon)
 	b.Icon:SetTexture(Theme.Media(Theme.Icon(icon)))
 end
 
+-- Mark `root` so the icon buttons under it draw as their glyph alone (no look's close art or plate:
+-- Theme.KitIconButton), or unmark it, and repaint the ones there are now.
+function W.PlainIcons(root, on)
+	on = on and true or nil
+	if rawget(root, "psPlainIcons") == on then return end
+	root.psPlainIcons = on
+	for o, fn in pairs(painters) do
+		if rawget(o, "psIconName") and o.Icon then
+			local p = o
+			while p and p ~= root do p = p.GetParent and p:GetParent() end
+			if p then fn(o) end
+		end
+	end
+end
+
 -- Ask for Blizzard's framed square on an icon button ("icon" or "red").
 function W.SetFramed(b, kind)
 	b.psFramed = kind

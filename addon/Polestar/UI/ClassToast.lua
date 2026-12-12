@@ -648,6 +648,8 @@ local function dressBare(on)
 		if TS and f.psToast then TS.SkinTouch(f) end
 	end
 	if on then f.Stripe:Hide() end
+	-- On the world its buttons are their glyph alone, as the window's (W.PlainIcons).
+	W.PlainIcons(f, on)
 	-- On the world its words take the window's outline (GF.Outline), as the window's lines do.
 	local G = UI.GuideFrame
 	local outline = on and G.Outline and G.Outline() or nil
