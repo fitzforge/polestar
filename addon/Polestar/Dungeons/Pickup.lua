@@ -1033,6 +1033,21 @@ local function atGiver(rec, g)
 	return out
 end
 
+-- The goal quests of attunements to a raid Forever has not opened, as a set (a quest id: true). Example: Blackhand's Command, the
+-- Blackwing Lair attunement: a Blackrock Spire page quest, started by an item only the Scarshield Quartermaster
+-- drops, and he is not there, #6147, #6112. The pick-up guide leaves such a quest out; its attunement guide stays.
+function Dungeons.RaidNotOpen()
+	local set = {}
+	for _, d in ipairs(Dungeons.List()) do
+		for _, a in ipairs(Dungeons.Attunements(d.key)) do
+			if a.open == false and type(a.goal) == "table" then
+				for _, g in ipairs(a.goal) do set[g] = true end
+			end
+		end
+	end
+	return set
+end
+
 function Dungeons.PickupPlan(key, offer)
 	local d = Dungeons.Get(key)
 	if not d then return nil, "unknown" end
@@ -1046,6 +1061,7 @@ function Dungeons.PickupPlan(key, offer)
 	local from = ns.PlayerPoint()
 	local reach = max(p.level or 1, d.minLevel or 1)
 	local quests = Dungeons.Quests(key)
+	local raidClosed = Dungeons.RaidNotOpen()
 	local onPage = {}
 	for _, q in ipairs(quests) do onPage[q.id] = true end
 	local plan = { dungeon = d, take = {}, carried = {}, done = 0, later = 0, waiting = {}, standing = {}, closedBy = {}, skipped = {} }
@@ -1097,6 +1113,8 @@ function Dungeons.PickupPlan(key, offer)
 				plan.carried[#plan.carried + 1] = pq
 			elseif closed(pq) then
 				plan.done = plan.done + 1
+			elseif raidClosed[pq.id] then
+				-- Its raid is not open on Forever: nothing hands it out (#6147).
 			elseif moneyOnly(pq, rec) then
 				-- Nothing to gain but a few silver: never a pick-up of its
 				-- own, nor a trip through its prerequisites (#2092).
