@@ -340,10 +340,17 @@ step Fish until Fishing 130 · Fishing: Professions tab (K by default)
   area Undercity "Undercity" near lvl 1 count 3 lap 300 gain 9.6 items 6289 only Horde skill 75 stands 65.43,47.53 64.93,41.2 81.05,32.1 at 63.2,50.8 83.8,30.0 61.8,41.7
   skill Fishing 130
 
+step Buy Expert Fishing - The Bass and You · Old Man Heming, Stranglethorn Vale
+  when !done read-expert-fishing
+  tip Sold there only, or at the Auction House.
+  buy 16083 x1 nearest
+  auction 16083 x1
+
 step Read Expert Fishing - The Bass and You
   tip Old Man Heming sells it; it needs level 20.
+  label read-expert-fishing
   level 20
-  train Fishing Expert "Buy and read Expert Fishing - The Bass and You (Expert Fishing)"
+  train Fishing Expert "Read Expert Fishing - The Bass and You (Expert Fishing)"
 
 step Buy 2 Shiny Baubles
   when !skill Fishing 150
@@ -512,9 +519,20 @@ step Cook 52 Bristle Whisker Catfish until Cooking 150
 # ---------------------------------------------------------------- Expert (150-225)
 section Cooking 150-225
 
+step Buy Expert Cookbook · Shandrina
+  when !done read-expert-cooking
+  only Alliance
+  buy 16072 x1 npc 3955
+
+step Buy Expert Cookbook · Wulan
+  when !done read-expert-cooking
+  only Horde
+  buy 16072 x1 npc 12033
+
 step Read Expert Cookbook
   tip Shandrina and Wulan sell it.
-  train Cooking Expert "Buy and read Expert Cookbook (Expert Cooking)"
+  label read-expert-cooking
+  train Cooking Expert "Read Expert Cookbook (Expert Cooking)"
 
 step Fish until Fishing 205 · Fishing: Professions tab (K by default)
   tip Fishing 205 first: the next waters need it.
