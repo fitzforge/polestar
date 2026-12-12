@@ -1757,3 +1757,60 @@ fn the_best_source_never_falls_back_to_another_faction_s_race_s_or_class_s_quest
 	.remove(0);
 	assert_eq!(out, json!({ "none": true, "later": true }));
 }
+
+#[test]
+fn lookup_item_guide_accepts_target_count_and_skips_fresh_when_over_one_issue_4940() {
+	let out = run(r#"
+		local L = Polestar.Lookup
+		local C = Polestar.Codex
+		local origNpc = C.Npc
+		C.Npc = function(id)
+			local n = origNpc(id)
+			if id == 5004 and n then
+				local copy = {}
+				for k, v in pairs(n) do copy[k] = v end
+				copy.spawns = {
+					{ map = 9001, x = 60, y = 60, f = "e" },
+					{ map = 9001, x = 68, y = 62, f = "e" },
+					{ map = 9001, x = 75, y = 66, f = "e" },
+				}
+				return copy
+			end
+			return n
+		end
+		local one = L.BuildGuide("item", 8004, nil, 1)
+		local five = L.BuildGuide("item", 8004, nil, 5)
+		local g1 = one.steps[#one.steps].goals
+		local g5 = five.steps[#five.steps].goals
+		L.Guide("item", 8004, nil, 5)
+		local saved5 = PolestarCharDB.lookupCounts and PolestarCharDB.lookupCounts["lookup/item/8004"] or false
+		L.Guide("item", 8004, nil, 1)
+		local saved1 = PolestarCharDB.lookupCounts and PolestarCharDB.lookupCounts["lookup/item/8004"] or false
+		emit({
+			one = { title = one.title, count = g1[#g1].count, fresh = g1[#g1].fresh or false, lookupCount = one.lookup.count or false, killSpots = g1[2].spots and #g1[2].spots or 0, collectSpots = g1[3].spots and #g1[3].spots or 0 },
+			five = { title = five.title, count = g5[#g5].count, fresh = g5[#g5].fresh or false, lookupCount = five.lookup.count or false },
+			saved5 = saved5,
+			saved1 = saved1,
+		})"#)
+	.remove(0);
+	assert_eq!(out["one"]["title"], json!("Boar Tusk"));
+	assert_eq!(out["one"]["count"], json!(1));
+	assert_eq!(out["one"]["fresh"], json!(true));
+	assert_eq!(out["one"]["lookupCount"], json!(false));
+	assert!(out["one"]["killSpots"].as_u64().unwrap_or(0) >= 2, "one-item drop guide kill goal attaches spawn spots: {out}");
+	assert!(out["one"]["collectSpots"].as_u64().unwrap_or(0) >= 2, "one-item drop guide collect goal attaches spawn spots: {out}");
+	assert_eq!(out["five"], json!({ "title": "Boar Tusk (5)", "count": 5, "fresh": false, "lookupCount": 5 }));
+	assert_eq!(out["saved5"], json!(5));
+	assert_eq!(out["saved1"], json!(false));
+
+	let reloaded = run_with(
+		r#"
+		local g = Polestar.Guides.Get("lookup/item/8004")
+		local goals = g and g.steps[#g.steps].goals
+		local last = goals and goals[#goals]
+		emit({ title = g and g.title or false, count = last and last.count or false, fresh = last and last.fresh or false, lookupCount = g and g.lookup and g.lookup.count or false })"#,
+		&Opts { saved: Some(r#"PolestarCharDB = { schema = 1, tabs = { "lookup/item/8004" }, activeTab = 1, lookupCounts = { ["lookup/item/8004"] = 5 } }"#), ..Default::default() },
+	)
+	.remove(0);
+	assert_eq!(reloaded, json!({ "title": "Boar Tusk (5)", "count": 5, "fresh": false, "lookupCount": 5 }));
+}

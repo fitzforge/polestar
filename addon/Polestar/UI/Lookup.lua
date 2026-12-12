@@ -517,6 +517,8 @@ local function setStatus(text)
 	end
 end
 
+local targetCount, countKey = 1, nil
+
 -- Open a guide (curated or built) for the selection; source index i, else
 -- the best one.
 function LK.Guide(i)
@@ -524,7 +526,8 @@ function LK.Guide(i)
 	if not sel or STATUS_TEXT[sel.status] then return nil end
 	local Lk = ns.Lookup
 	if not (Lk and Lk.Guide) then return nil end
-	local gid, reason = Lk.Guide(sel.kind, sel.id, i)
+	local count = sel.kind == "item" and targetCount > 1 and targetCount or nil
+	local gid, reason = Lk.Guide(sel.kind, sel.id, i, count)
 	if gid then
 		-- The guide opens in its tab; the hub steps aside, as loading does.
 		ns.Set("ui.shown", true)
@@ -752,6 +755,56 @@ local function buildDetails()
 	d.Primary:SetPoint("BOTTOMLEFT", d, "BOTTOMLEFT", DPAD, DPAD)
 	d.Secondary = W.Button(d, L["Show in Guides"], function(b) if b.psAction then b.psAction() end end, { height = 32 })
 	d.Secondary:SetPoint("BOTTOMRIGHT", d, "BOTTOMRIGHT", -DPAD, DPAD)
+	-- Target count stepper + editable numeric box for farmable items (#4940).
+	local cb = CreateFrame("Frame", nil, d)
+	cb:SetSize(96, 32)
+	cb:SetPoint("BOTTOMRIGHT", d, "BOTTOMRIGHT", -DPAD, DPAD)
+	local function setCount(n)
+		targetCount = math.max(1, math.min(999, math.floor(tonumber(n) or 1)))
+		d.CountVal:SetText(tostring(targetCount))
+		d.CountMinus:SetEnabled(targetCount > 1)
+	end
+	local function stepCount(delta)
+		local mul = IsShiftKeyDown and IsShiftKeyDown() and 5 or 1
+		setCount(targetCount + delta * mul)
+	end
+	d.CountMinus = W.Button(cb, "-", function() stepCount(-1) end, { height = 32, width = 28 })
+	d.CountMinus:SetPoint("LEFT", cb, "LEFT", 0, 0)
+	d.CountMinus.psTip = L["How many to collect (Shift-click for 5)"]
+	d.CountPlus = W.Button(cb, "+", function() stepCount(1) end, { height = 32, width = 28 })
+	d.CountPlus:SetPoint("RIGHT", cb, "RIGHT", 0, 0)
+	d.CountPlus.psTip = d.CountMinus.psTip
+	local eb = CreateFrame("EditBox", nil, cb)
+	eb:SetPoint("LEFT", d.CountMinus, "RIGHT", 2, 0)
+	eb:SetPoint("RIGHT", d.CountPlus, "LEFT", -2, 0)
+	eb:SetHeight(28)
+	eb:SetAutoFocus(false)
+	eb:SetNumeric(true)
+	eb:SetMaxLetters(3)
+	eb:SetJustifyH("CENTER")
+	if Theme and Theme.ApplyFont then Theme.ApplyFont(eb, "label") else eb:SetFontObject(GameFontHighlight) end
+	W.Color(eb, "text")
+	local bg = eb:CreateTexture(nil, "BACKGROUND")
+	bg:SetAllPoints(eb)
+	bg:SetColorTexture(0, 0, 0, 0.35)
+	eb:SetScript("OnTextChanged", function(self, user)
+		if not user then return end
+		local v = tonumber(self:GetText())
+		if v and v >= 1 then
+			targetCount = math.min(999, math.floor(v))
+			d.CountMinus:SetEnabled(targetCount > 1)
+		end
+	end)
+	eb:SetScript("OnEditFocusLost", function(self) setCount(tonumber(self:GetText()) or targetCount) end)
+	eb:SetScript("OnEnterPressed", function(self)
+		setCount(tonumber(self:GetText()) or targetCount)
+		self:ClearFocus()
+		LK.Activate()
+	end)
+	eb:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+	d.CountVal = eb
+	cb:Hide()
+	d.CountBox = cb
 
 	-- Nothing selected (or nothing to look in).
 	d.EmptyTitle = W.Text(d, "display", "text")
@@ -1243,22 +1296,34 @@ local function renderDetails(loaded, reason)
 	d.Note:SetText(LK.message or note or "")
 	W.Color(d.Note, LK.message and "warning" or (blocked and "textMuted" or "textDim"))
 	d.Note:SetShown((LK.message or note) ~= nil)
+	local k = s.kind .. ":" .. tostring(s.id)
+	if countKey ~= k then countKey, targetCount = k, 1 end
+	local showCount = primary ~= nil and not secondary and not curated and s.kind == "item" and not (Lk and Lk.IsMount and Lk.IsMount(entity))
 	if primary then
 		setButton(d.Primary, primary, enabled)
 		d.Primary:Show()
 		if secondary then
 			d.Secondary:Show()
+			d.CountBox:Hide()
 			d.Secondary.psFixedWidth = nil
 			W.SetButtonText(d.Secondary, secondary)
 			setButtonWidth(d.Primary, INNER - d.Secondary:GetWidth() - 8)
+		elseif showCount then
+			d.Secondary:Hide()
+			d.CountVal:SetText(tostring(targetCount))
+			d.CountMinus:SetEnabled(targetCount > 1)
+			d.CountBox:Show()
+			setButtonWidth(d.Primary, INNER - 104)
 		else
 			d.Secondary:Hide()
+			d.CountBox:Hide()
 			setButtonWidth(d.Primary, INNER)
 		end
 		d.Primary.psTip = s.kind == "guide" and nil or L["Enter does this too."]
 	else
 		d.Primary:Hide()
 		d.Secondary:Hide()
+		d.CountBox:Hide()
 	end
 	local noteH = d.Note:IsShown() and (d.Note:GetStringHeight() + 12) or 0
 	local bottom = DPAD + (primary and (32 + 12) or 0) + noteH + 4
