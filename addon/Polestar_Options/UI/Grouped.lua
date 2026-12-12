@@ -2106,6 +2106,22 @@ function G.Jump(c)
 	return w
 end
 
+-- Drop cached page counts before any render/relayout listener runs.
+ns.On("MODE_CHANGED", function() for _, v in pairs(pageCountCache) do v[1] = nil end end)
+ns.On("SETTING_CHANGED", function(path)
+	if path == "" or type(path) ~= "string" then
+		for _, v in pairs(pageCountCache) do v[1] = nil end
+	else
+		local hc = O.HomeControl(path)
+		if hc and hc.page then
+			local hit = pageCountCache[hc.page]
+			if hit then hit[1] = nil end
+		else
+			for _, v in pairs(pageCountCache) do v[1] = nil end
+		end
+	end
+end)
+
 -- A setting changed while the Changed view is open: it lays out again (a
 -- card comes or goes). A live change (a slider dragged) waits to settle;
 -- batched changes coalesce into one render at batch end.
@@ -2159,19 +2175,7 @@ end
 -- Not when the window only steps aside for Move frames (O.MoveFrame), whose
 -- own bar brings it back.
 local reloadAsk = false
-ns.On("MODE_CHANGED", function() for _, v in pairs(pageCountCache) do v[1] = nil end end)
 ns.On("SETTING_CHANGED", function(path)
-	if path == "" or type(path) ~= "string" then
-		for _, v in pairs(pageCountCache) do v[1] = nil end
-	else
-		local hc = O.HomeControl(path)
-		if hc and hc.page then
-			local hit = pageCountCache[hc.page]
-			if hit then hit[1] = nil end
-		else
-			for _, v in pairs(pageCountCache) do v[1] = nil end
-		end
-	end
 	if not (shown and G.On() and type(path) == "string") then return end
 	local c = O.HomeControl(path)
 	if c and c.reload then reloadAsk = true end

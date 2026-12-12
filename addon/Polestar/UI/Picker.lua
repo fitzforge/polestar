@@ -100,9 +100,7 @@ local LEVEL_COL_W = 54 -- aligned left level-range column on Leveling Browse row
 -- 16 label 8 over its content, 36 rows with a hairline between, 24 before
 -- each section label and under the last content; the tab card 114 tall, its
 -- text 16 in.
-local HOME_TOP, LABEL_H, LABEL_GAP, SECTION_GAP, HOME_ROW_H = 16, 16, 8, 24, 36
-local HERO_H, HERO_PAD = 114, 16
-local OTHER_TABS = 3 -- other tabs listed on Home before "Show all N"
+local HOME = { TOP = 16, LABEL_H = 16, LABEL_GAP = 8, SECTION_GAP = 24, ROW_H = 36, HERO_H = 114, HERO_PAD = 16, OTHER_TABS = 3 }
 local ART_H = SH.top -- the art ends on the tab row's hairline
 local DPAD = SH.side -- details pane inset, the sidebar's
 local FACT_W, FACT_GAP = 84, 10 -- the facts' label column and row gap
@@ -1088,7 +1086,7 @@ local function paintFolder(f, text, count, id, inline, mark)
 	f.Mark:SetShown(mark and true or false)
 	local collapsed = id ~= nil and P.IsCollapsed(id)
 	f.psCollapsed = collapsed
-	f:SetHeight(inline and LABEL_H or FOLDER_H)
+	f:SetHeight(inline and HOME.LABEL_H or FOLDER_H)
 	f.Rule:SetShown(not inline and not id)
 	f.Text:SetText(text)
 	f.Text:ClearAllPoints()
@@ -1259,7 +1257,7 @@ local function paintRow(r, g, note, width, title, home, suggested, browseRule)
 	r.psGuide = g
 	r.psIndex = home and home.index or nil
 	r.psCard = r.psIndex and true or nil
-	r:SetHeight(home and HOME_ROW_H or ROW_H)
+	r:SetHeight(home and HOME.ROW_H or ROW_H)
 	local tabular = (home == nil and categoryOf(g) == "Leveling")
 	r.Rule:SetShown((home and home.rule) or browseRule or false)
 	-- A profession guide wears its profession's own icon in every list (UI.GuideArt), a paired guide its two side by
@@ -1448,10 +1446,10 @@ local function heroCard()
 	hero = c
 	P.hero = c
 	c.psCard = true
-	c:SetSize(w, HERO_H)
+	c:SetSize(w, HOME.HERO_H)
 	Theme.Skin(c, "panel")
 	W.Hover(c)
-	c.Art = ZoneArt.Create(c, w - 2, HERO_H - 2, "panel", 0.3)
+	c.Art = ZoneArt.Create(c, w - 2, HOME.HERO_H - 2, "panel", 0.3)
 	c.Art:SetPoint("TOPLEFT", c, "TOPLEFT", 1, -1)
 	c.Art.psZoom = 1.6
 	c.Art:SetAlpha(0.6)
@@ -1474,27 +1472,27 @@ local function heroCard()
 		end
 	end)
 	c.Eyebrow = W.Text(c.Front, "caption", "accent")
-	c.Eyebrow:SetPoint("TOPLEFT", c, "TOPLEFT", HERO_PAD, -14)
+	c.Eyebrow:SetPoint("TOPLEFT", c, "TOPLEFT", HOME.HERO_PAD, -14)
 	c.Title = W.Text(c.Front, "title", "text")
-	c.Title:SetPoint("TOPLEFT", c, "TOPLEFT", HERO_PAD, -30)
+	c.Title:SetPoint("TOPLEFT", c, "TOPLEFT", HOME.HERO_PAD, -30)
 	c.Range = W.Text(c.Front, "body", "textMuted")
 	c.Range:SetPoint("LEFT", c.Title, "RIGHT", 6, 0)
 	c.Group = W.Chip(c.Front)
 	c.Group:SetPoint("LEFT", c.Range, "RIGHT", 8, 0)
 	c.Group:Hide()
 	c.Step = W.Text(c.Front, "small", "textDim")
-	c.Step:SetPoint("TOPLEFT", c, "TOPLEFT", HERO_PAD, -58)
-	c.Step:SetWidth(w - HERO_PAD * 2)
+	c.Step:SetPoint("TOPLEFT", c, "TOPLEFT", HOME.HERO_PAD, -58)
+	c.Step:SetWidth(w - HOME.HERO_PAD * 2)
 	c.More = W.IconButton(c.Front, "menu", 24, L["Tab options"], function(self) cardMenu(hero, self) end, 14)
-	c.More:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", -HERO_PAD, 14)
+	c.More:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", -HOME.HERO_PAD, 14)
 	c.Go = W.Button(c.Front, L["Continue"], function() heroGo(hero) end, { primary = true, height = 24 })
 	c.Pct = W.Text(c.Front, "number", "textDim")
 	c.Pct:SetJustifyH("RIGHT")
 	c.Pct:SetPoint("RIGHT", c.Go, "LEFT", -12, 0)
 	c.Line = W.ProgressLine(c.Front, 2)
-	c.Line:SetPoint("LEFT", c, "BOTTOMLEFT", HERO_PAD, 14 + 12)
+	c.Line:SetPoint("LEFT", c, "BOTTOMLEFT", HOME.HERO_PAD, 14 + 12)
 	c.Meta = W.Text(c.Front, "small", "textMuted")
-	c.Meta:SetPoint("LEFT", c, "BOTTOMLEFT", HERO_PAD, 14 + 12)
+	c.Meta:SetPoint("LEFT", c, "BOTTOMLEFT", HOME.HERO_PAD, 14 + 12)
 	c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 	c:SetScript("OnClick", ns.Hook("click Picker c", heroClick))
 	c:SetScript("OnDoubleClick", heroDoubleClick)
@@ -1506,7 +1504,7 @@ end
 -- The card's name, whole where the line has room, cut short past it; the
 -- tooltip then has it whole. -> the card's tooltip title
 local function heroTitle(c, g, title)
-	local inner = c:GetWidth() - HERO_PAD * 2
+	local inner = c:GetWidth() - HOME.HERO_PAD * 2
 	local lv = UI.GuideRange(g)
 	c.Range:SetText(lv and ("(" .. lv .. ")") or "")
 	local groupW = showsGroup(g) and (W.SetChip(c.Group, L["Group"], "dungeon") + 8) or 0
@@ -1559,7 +1557,7 @@ local function layoutHero(t, i, byId, y)
 	local frac = total > 0 and (t.done or 0) / total or 0
 	c.Pct:SetText(floor(frac * 100 + 0.5) .. "%")
 	c.Pct:Show()
-	local lineW = c:GetWidth() - HERO_PAD * 2 - 24 - 8 - c.Go:GetWidth() - 12 - math.ceil(W.TextWidth(c.Pct)) - 12
+	local lineW = c:GetWidth() - HOME.HERO_PAD * 2 - 24 - 8 - c.Go:GetWidth() - 12 - math.ceil(W.TextWidth(c.Pct)) - 12
 	c.Line:SetWidth(max(20, lineW))
 	W.SetProgress(c.Line, frac, max(20, lineW))
 	c.Line:Show()
@@ -1567,7 +1565,7 @@ local function layoutHero(t, i, byId, y)
 	c:ClearAllPoints()
 	c:SetPoint("TOPLEFT", win.Body, "TOPLEFT", SH.pad, -y)
 	c:Show()
-	return y + HERO_H
+	return y + HOME.HERO_H
 end
 
 -- "Start here": the top suggestion's card at y; why: its reason. -> the y under it
@@ -1593,14 +1591,14 @@ local function layoutStart(g, why, y)
 	c.Meta:Show()
 	W.SetButtonText(c.Go, L["Load guide"])
 	c.Go:ClearAllPoints()
-	c.Go:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", -HERO_PAD, 14)
+	c.Go:SetPoint("BOTTOMRIGHT", c, "BOTTOMRIGHT", -HOME.HERO_PAD, 14)
 	c.More:Hide()
 	c.Pct:Hide()
 	c.Line:Hide()
 	c:ClearAllPoints()
 	c:SetPoint("TOPLEFT", win.Body, "TOPLEFT", SH.pad, -y)
 	c:Show()
-	return y + HERO_H
+	return y + HOME.HERO_H
 end
 
 -- The Play next card (Home under the active tab's card, Browse above the
@@ -2839,7 +2837,7 @@ local function renderHome(tabs, active, byId, openIndex, counts, width, sugg, wh
 		f:SetPoint("TOPLEFT", win.Body, "TOPLEFT", ROW_X, -y)
 		f:SetWidth(width)
 		f:Show()
-		y = y + LABEL_H + LABEL_GAP
+		y = y + HOME.LABEL_H + HOME.LABEL_GAP
 		return f
 	end
 	local function homeRow(g, note, shownTitle, opts)
@@ -2849,13 +2847,13 @@ local function renderHome(tabs, active, byId, openIndex, counts, width, sugg, wh
 		r:ClearAllPoints()
 		r:SetPoint("TOPLEFT", win.Body, "TOPLEFT", ROW_X, -y)
 		r:Show()
-		y = y + HOME_ROW_H
+		y = y + HOME.ROW_H
 		visibleIds[#visibleIds + 1] = g.id
 	end
 	local function tabNote(id)
 		return openIndex[id] and string.format(L["Tab %d"], openIndex[id]) or nil
 	end
-	y = HOME_TOP
+	y = HOME.TOP
 	local player = playerInfo()
 	local level = player and player.level
 	local shown = P.Titles(sugg)
@@ -2885,7 +2883,7 @@ local function renderHome(tabs, active, byId, openIndex, counts, width, sugg, wh
 		-- Play next under the active tab's card; its guide is not repeated below.
 		local alsoFor = sugg
 		if playNext then
-			y = layoutPlayNext(SH.pad, y + SECTION_GAP, MID_W - SH.pad * 2)
+			y = layoutPlayNext(SH.pad, y + HOME.SECTION_GAP, MID_W - SH.pad * 2)
 			visibleIds[#visibleIds + 1] = playNext.guide.id
 			alsoFor = {}
 			for _, g in ipairs(sugg) do if g ~= playNext.guide then alsoFor[#alsoFor + 1] = g end end
@@ -2893,15 +2891,15 @@ local function renderHome(tabs, active, byId, openIndex, counts, width, sugg, wh
 		-- The other tabs, three of them until "Show all N" on their label.
 		local rest = #order - 1
 		if rest > 0 then
-			y = y + SECTION_GAP
+			y = y + HOME.SECTION_GAP
 			local f = label(L["Other tabs"], rest)
-			if rest > OTHER_TABS then
+			if rest > HOME.OTHER_TABS then
 				W.SetButtonText(more, allCards and L["Show fewer"] or string.format(L["Show all %d"], rest))
 				more:ClearAllPoints()
 				more:SetPoint("RIGHT", f, "RIGHT", -(TEXT_X - 8), 0)
 				more:Show()
 			end
-			local n = allCards and rest or min(rest, OTHER_TABS)
+			local n = allCards and rest or min(rest, HOME.OTHER_TABS)
 			local open = {}
 			for k = 1, n do
 				local t = tabs[order[k + 1]]
@@ -2916,7 +2914,7 @@ local function renderHome(tabs, active, byId, openIndex, counts, width, sugg, wh
 			end
 		end
 		if #alsoFor > 0 then
-			y = y + SECTION_GAP
+			y = y + HOME.SECTION_GAP
 			label(playNext and level and string.format(L["Also for level %d"], level) or L["Suggested for you"], #alsoFor)
 			for k, g in ipairs(alsoFor) do homeRow(g, tabNote(g.id) or why[g], shown[g], { rule = k > 1 }) end
 		end
@@ -2928,14 +2926,14 @@ local function renderHome(tabs, active, byId, openIndex, counts, width, sugg, wh
 			nc = 1
 			visibleIds[#visibleIds + 1] = sugg[1].id
 			if #sugg > 1 then
-				y = y + SECTION_GAP
+				y = y + HOME.SECTION_GAP
 				label(level and string.format(L["Also for level %d"], level) or L["Suggested for you"], #sugg - 1)
 				for k = 2, #sugg do
 					local g = sugg[k]
 					homeRow(g, why[g], shown[g], { rule = k > 2 })
 				end
 			end
-			y = y + SECTION_GAP
+			y = y + HOME.SECTION_GAP
 			label(L["Find more"])
 		else
 			label(L["Find a guide"])
@@ -3211,7 +3209,7 @@ local function render()
 		win.TurnOn:Hide()
 	end
 	W.ShellWatermark(win, empty ~= nil)
-	W.ShellBody(win, y + (view == "home" and SECTION_GAP or 16))
+	W.ShellBody(win, y + (view == "home" and HOME.SECTION_GAP or 16))
 	renderDetails(byId, tabs, active)
 	P.shown = { view = view, guides = ng, folders = nf, cards = nc }
 end
