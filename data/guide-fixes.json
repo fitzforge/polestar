@@ -14187,15 +14187,39 @@
 				"goal": "turnin",
 				"guide": "forever/alliance/40-50/04-tanaris"
 			},
-			"when": "onquest 1452",
-			"note": "Fyurie's report (#2448): at the end of the Tanaris guide, the walk into the Hinterlands to Rhapsody Shindigger (26.9,48.6) showed to players without Rhapsody's Kalimdor Kocktail (1452), whose hand-in step was hidden, so they rode there for nothing and the next step pointed back. The hand-in and the walk to it (the walk has no quest goal to anchor on and carries the same line by hand) now show only while 1452 is in the log.",
+			"when": "complete 1452",
+			"note": "Fyurie's report (#2448): at the end of the Tanaris guide, the walk into the Hinterlands to Rhapsody Shindigger (26.9,48.6) showed to players without Rhapsody's Kalimdor Kocktail (1452), whose hand-in step was hidden, so they rode there for nothing and the next step pointed back. Zzip's report (#6057): players carrying 1452 incomplete (with only the Tanaris Roc Gizzards and missing the Feralas livers) were still sent to Rhapsody and stopped at the turn-in. Both the hand-in step and the walk to it (`6057-tanaris-rhapsody-way-complete`) now show only once 1452 is complete.",
 			"source": [
 				{
 					"kind": "in-game-check",
 					"ref": "#2448 (Fyurie, 0.3.7.2): the report's step dump shows the Rhapsody's Tale step hidden (needs Rhapsody's Kalimdor Kocktail) after the goto step"
+				},
+				{
+					"kind": "in-game-check",
+					"ref": "#6057 (Zzip, 0.4.5.1 Beta): Human Priest level 47 on 04-tanaris step 33 with quest 1452 incomplete (only Roc Gizzards) guided to Rhapsody Shindigger (npc 5634, map 1425 @26.84,48.45) to turn in 1452"
 				}
 			],
 			"issue": 2448
+		},
+		{
+			"id": "6057-tanaris-rhapsody-way-complete",
+			"faction": "Alliance",
+			"at": {
+				"quest": 1452,
+				"goal": "turnin",
+				"guide": "forever/alliance/40-50/04-tanaris"
+			},
+			"way": {
+				"when": "complete 1452"
+			},
+			"note": "Zzip's report (#6057): players carrying Rhapsody's Kalimdor Kocktail (1452) with only the Tanaris Roc Gizzards (skipping the Feralas livers) still matched `when onquest 1452` on the walk to Rhapsody Shindigger and were sent to turn it in. Requiring `complete 1452` on the walk (`way.when`) alongside the hand-in step hides both until all three ingredients are collected.",
+			"source": [
+				{
+					"kind": "in-game-check",
+					"ref": "#6057 (Zzip, 0.4.5.1 Beta): Human Priest level 47 on 04-tanaris step 33 with quest 1452 incomplete (only Roc Gizzards) guided to Rhapsody Shindigger (npc 5634, map 1425 @26.84,48.45) to turn in 1452"
+				}
+			],
+			"issue": 6057
 		},
 		{
 			"id": "a4060-ungoro-northern-pylon-careful",

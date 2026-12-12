@@ -2196,6 +2196,9 @@
 		"5880": {"same": 5753},
 		"5945": { "tests": [
 			{ "cargo": "forge-addontest", "target": "addontest", "file": "rust/crates/forge-addontest/tests/addontest/quests.rs", "test": "a_mob_whose_objective_line_does_not_name_it_reads_as_the_quest_log_words_it_not_kill_5945" }
+		] },
+		"6057": { "tests": [
+			{ "cargo": "forge-writer", "target": "guide_fixes", "file": "rust/crates/forge-writer/tests/guide_fixes.rs", "test": "tanaris_rhapsody_cocktail_hand_in_waits_for_completion" }
 		] }
 	},
 	"seedDrift": {
