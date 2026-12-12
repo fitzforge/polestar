@@ -2365,9 +2365,10 @@ L["Prerequisite quests first, about %s."] = "D'abord des quêtes prérequises, e
 -- L["Left out because you skipped them: %s"] = ""
 -- L["%s needs %s: its page has a guide to it."] = ""
 -- L["After the runs: Hand in their quests from the Dungeons window, where they stay chosen."] = ""
--- L["These are %d quests; your quest log has room for %d."] = ""
 -- L["%s: go inside once"] = ""
 -- L["Comes back at %s with %s: %s"] = ""
+-- L["Quest log at start: %d/%d, estimated peak %d."] = ""
+-- L["You may need more room at step %d (%s)."] = ""
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "Pas encore terminée : %s"

@@ -4688,9 +4688,10 @@ L["Unlocks a teleport to %s from %s. Saves about %d min."] = "Schaltet einen Tel
 L["Left out because you skipped them: %s"] = "Ausgelassen, weil du sie übersprungen hast: %s"
 L["%s needs %s: its page has a guide to it."] = "%s braucht %s: Seine Seite hat einen Guide dazu."
 L["After the runs: Hand in their quests from the Dungeons window, where they stay chosen."] = "Nach den Durchgängen: Gib ihre Quests im Dungeon-Fenster ab, wo sie gewählt bleiben."
-L["These are %d quests; your quest log has room for %d."] = "Das sind %d Quests; dein Questlog hat Platz für %d."
 L["%s: go inside once"] = "%s: einmal hineingehen"
 L["Comes back at %s with %s: %s"] = "Kommt um %s mit %s zurück: %s"
+-- L["Quest log at start: %d/%d, estimated peak %d."] = ""
+-- L["You may need more room at step %d (%s)."] = ""
 
 -- Quests/Timed.lua
 L["%d h"] = "%d Std."
@@ -7652,3 +7653,4 @@ L["%d kills · %d quests"] = "%d Tötungen · %d Quests"
 -- L["Dynamic Questing, Lookup, Dungeons and Group Finder"] = "Dynamisches Questen, Nachschlagen, Dungeons und Gruppensuche"
 -- L["Just the routes, the guide window and the arrow."] = "Nur die Routen, das Guide-Fenster und der Pfeil."
 -- L["Guide pins on the world map and minimap"] = "Guide-Markierungen auf Weltkarte und Minikarte"
+-- L["These are %d quests; your quest log has room for %d."] = "Das sind %d Quests; dein Questlog hat Platz für %d."

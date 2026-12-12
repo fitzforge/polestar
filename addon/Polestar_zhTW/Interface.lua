@@ -2359,9 +2359,10 @@ L["Unlocks a teleport to %s from %s. Saves about %d min."] = "解鎖從%s傳送�
 L["Left out because you skipped them: %s"] = "因你已跳過而略去：%s"
 L["%s needs %s: its page has a guide to it."] = "%s需要%s：其頁面有取得它的指南。"
 L["After the runs: Hand in their quests from the Dungeons window, where they stay chosen."] = "打完之後：從「地城」視窗繳交它們的任務，選擇會保留在那裡。"
-L["These are %d quests; your quest log has room for %d."] = "共有 %d 個任務；你的任務日誌還能容納 %d 個。"
 L["%s: go inside once"] = "%s：進去一次"
 L["Comes back at %s with %s: %s"] = "於 %s 帶著 %s 回來：%s"
+-- L["Quest log at start: %d/%d, estimated peak %d."] = ""
+-- L["You may need more room at step %d (%s)."] = ""
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "尚未完成：%s"
@@ -7814,3 +7815,4 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Starts the search for your quests."] = "開始搜尋你的任務。"
 -- L["No quest to search for: kill, named, loot or group quests in progress."] = "沒有可搜尋的任務：需有進行中的擊殺、指名、拾取或小隊任務。"
 -- L["No one found yet. Players who search for your quests later show up here."] = "尚未找到任何人。之後搜尋你任務的玩家會顯示在這裡。"
+-- L["These are %d quests; your quest log has room for %d."] = "共有 %d 個任務；你的任務日誌還能容納 %d 個。"

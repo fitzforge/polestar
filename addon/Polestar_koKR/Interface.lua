@@ -2359,9 +2359,10 @@ L["Unlocks a teleport to %s from %s. Saves about %d min."] = "%2$s에서 %1$s(�
 L["Left out because you skipped them: %s"] = "건너뛰어서 제외됨: %s"
 L["%s needs %s: its page has a guide to it."] = "%s에는 %s이(가) 필요합니다. 해당 페이지에 가이드가 있습니다."
 L["After the runs: Hand in their quests from the Dungeons window, where they stay chosen."] = "던전을 마친 후: 던전 창에서 퀘스트를 제출하세요. 선택한 상태가 유지됩니다."
-L["These are %d quests; your quest log has room for %d."] = "퀘스트가 %d개입니다. 퀘스트 목록에는 %d개의 자리가 있습니다."
 L["%s: go inside once"] = "%s: 한 번 들어가기"
 L["Comes back at %s with %s: %s"] = "%s에 %s 소지 시 다시 옴: %s"
+-- L["Quest log at start: %d/%d, estimated peak %d."] = ""
+-- L["You may need more room at step %d (%s)."] = ""
 
 -- Dungeons/Handin.lua
 L["Not finished yet: %s"] = "아직 미완료: %s"
@@ -7814,3 +7815,4 @@ L["/polestar finder: the panel. Also: search, stop, announce, on, off, test, res
 -- L["Starts the search for your quests."] = "퀘스트 검색을 시작합니다."
 -- L["No quest to search for: kill, named, loot or group quests in progress."] = "검색할 퀘스트가 없습니다: 진행 중인 처치, 네임드, 획득 또는 파티 퀘스트가 없습니다."
 -- L["No one found yet. Players who search for your quests later show up here."] = "아직 아무도 찾지 못했습니다. 나중에 내 퀘스트로 파티를 찾는 플레이어가 여기에 표시됩니다."
+-- L["These are %d quests; your quest log has room for %d."] = "퀘스트가 %d개입니다. 퀘스트 목록에는 %d개의 자리가 있습니다."
