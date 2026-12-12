@@ -575,15 +575,11 @@ return {
 	-- {npc:5637} Roetten Stonehammer · {object:32356} Hall of Explorers
 	["{npc:5637} stands in the Reclaimers' hall by the {object:32356}."] = "",
 
-	-- Step 114: Gerrig Bonegrip
-	-- {npc:2786} Gerrig Bonegrip · {object:32383} Forlorn Cavern · {object:32362} Mystic Ward
-	["{npc:2786} stands in the {object:32383}, west of the {object:32362}."] = "",
-
-	-- Step 115: Ironforge
+	-- Step 114: Ironforge
 	-- {zone:1453} Stormwind
 	["{zone:1453} has no shaman trainer"] = "{zone:1453}没有萨满祭司训练师",
 
-	-- Step 117: Riding at 40
+	-- Step 116: Riding at 40
 	-- {quest:97018} Learning to Ride · {npc:4772} Ultham Ironhorn · {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:1261} Veron Amberstill
 	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97018}, as you train, then the mount quest at the stables beside the trainer. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "40级可花100金币学骑术，第一只坐骑免费。学骑术时接下训练师的{quest:97018}，之后到训练师旁的兽栏接坐骑任务。{npc:4772}在{area:803}教矮人骑术，就在{npc:1261}的山羊旁。从{area:131}沿通往{zone:1432}的路向东走即可到达。无限服可能允许各族向任意骑术训练师学习，这点尚未确认。免费坐骑只能通过本族训练师和兽栏领取。各配色见「收藏品 → 坐骑 · 40级」。",
 	-- {quest:97018} Learning to Ride
@@ -591,19 +587,19 @@ return {
 	-- {npc:1261} Veron Amberstill
 	["{npc:1261}: other colours, 20g"] = "{npc:1261}：其他颜色，20金",
 
-	-- Step 118: Learning to Ride to Veron Amberstill
+	-- Step 117: Learning to Ride to Veron Amberstill
 	-- {quest:97018} Learning to Ride · {npc:1261} Veron Amberstill
 	["{quest:97018} to {npc:1261}"] = "{quest:97018}交给{npc:1261}",
 	-- {npc:1261} Veron Amberstill · {quest:97018} Learning to Ride
 	["{npc:1261} takes {quest:97018} once you have trained, then gives you your first ram for free through the next quest."] = "学会骑术后，找{npc:1261}交还{quest:97018}，再做下一项任务，即可免费领取第一只山羊。",
 
-	-- Step 119: Your free ram
+	-- Step 118: Your free ram
 	["Your free ram"] = "领取免费山羊",
 	-- {npc:1261} Veron Amberstill · {quest:97017} Your First Riding Ram
 	["{npc:1261}'s {quest:97017}: talk to each ram on show, then go back to {npc:1261} and pick the one you like as your reward. It's free, one first mount per character."] = "接{npc:1261}的{quest:97017}，和展示的每只山羊都互动一次，再找{npc:1261}挑一只喜欢的作为奖励。每个角色只能免费领一只。",
 	["pick your ram"] = "挑选山羊",
 
-	-- Step 121: Riding at 40
+	-- Step 120: Riding at 40
 	-- {quest:97188} Learning to Ride · {npc:7954} Binjy Featherwhistle · {area:189} Steelgrill's Depot · {area:131} Kharanos · {npc:7955} Milli Featherwhistle
 	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97188}, as you train, then the mount quest at the stables beside the trainer. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "40级可花100金币学骑术，第一只坐骑免费。学骑术时接下训练师的{quest:97188}，之后到训练师旁的兽栏接坐骑任务。{npc:7954}在{area:189}教侏儒骑术，就在{area:131}东边，旁边是{npc:7955}的机械陆行鸟。无限服可能允许各族向任意骑术训练师学习，这点尚未确认。免费坐骑只能通过本族训练师和兽栏领取。各配色见「收藏品 → 坐骑 · 40级」。",
 	-- {quest:97188} Learning to Ride
@@ -611,13 +607,13 @@ return {
 	-- {npc:7955} Milli Featherwhistle
 	["{npc:7955}: other colours, 20g"] = "{npc:7955}：其他颜色，20金",
 
-	-- Step 122: Learning to Ride to Milli Featherwhistle
+	-- Step 121: Learning to Ride to Milli Featherwhistle
 	-- {quest:97188} Learning to Ride · {npc:7955} Milli Featherwhistle
 	["{quest:97188} to {npc:7955}"] = "{quest:97188}交给{npc:7955}",
 	-- {npc:7955} Milli Featherwhistle · {quest:97188} Learning to Ride
 	["{npc:7955} takes {quest:97188} once you have trained, then gives you your first mechanostrider for free through the next quest."] = "学会骑术后，找{npc:7955}交还{quest:97188}，再做下一项任务，即可免费领取第一只机械陆行鸟。",
 
-	-- Step 123: Your free mechanostrider
+	-- Step 122: Your free mechanostrider
 	["Your free mechanostrider"] = "领取免费机械陆行鸟",
 	-- {npc:7955} Milli Featherwhistle · {quest:97046} Your First Mechanostrider
 	["{npc:7955}'s {quest:97046}: talk to each mechanostrider on show, then go back to {npc:7955} and pick the one you like as your reward. It's free, one first mount per character."] = "接{npc:7955}的{quest:97046}，和展示的每只机械陆行鸟都互动一次，再找{npc:7955}挑一只喜欢的作为奖励。每个角色只能免费领一只。",

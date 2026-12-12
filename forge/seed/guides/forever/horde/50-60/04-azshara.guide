@@ -194,7 +194,7 @@ step Frostfire Hot Springs: kill these as you meet them
   tip Pathfinders and Totemics share the furbolg camps around the hot springs. Kill Totemics first and save every Runecloth you loot for Meilosh.
   kill 7442 quest 5082.1
   kill 7441 quest 5082.3
-  collect 12771 @31.3,45.2 map 1452   -- Empty Firewater Flask: about one Winterfall furbolg in ten beside Donova carries one; keep killing them until it drops
+  collect 12771 @32.4,37.1 map 1452   -- Empty Firewater Flask: about one Winterfall furbolg in ten at Frostfire Hot Springs carries one; keep killing Pathfinders and Totemics until it drops
   accept 5083
   collect 20742 optional              -- Winterfall Ritual Totem, a rare drop from the Winterfall furbolgs
   accept 8471 optional

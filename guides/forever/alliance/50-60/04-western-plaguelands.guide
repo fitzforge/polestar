@@ -234,7 +234,7 @@ step Diseased Grizzlies
 
 step Mulgris Deepriver
   turnin 4985                         -- Inside
-  accept 4986                         -- Glyphed Oaken Branch: for Mathrengyl Bearwalker on the Silithus guide's Darnassus finish: keep it
+  accept 4986                         -- Glyphed Oaken Branch: for Mathrengyl Bearwalker on this guide's Darnassus stop: keep it
 
 step Dalson's Tears
   zone Western Plaguelands
@@ -271,9 +271,13 @@ step Chillwind Camp
   vendor nearest
 
 step Andorhal: Skeletal Fragments
+  loop
   zone Western Plaguelands
-  tip Ride north past the southern edge of Andorhal: every skeleton here drops Skeletal Fragments. Stay clear of the elites in the center of town.
-  collect 14619 quest 5537.1          -- Skeletal Fragments
+  tip Work the southern outer edge of Andorhal along this loop (well south of Araj the Summoner and the town-center elites): every skeleton here drops Skeletal Fragments.
+  goto 42.6,74.9 map 1422 r 25
+  goto 44.3,74.9 map 1422 r 25
+  goto 45.7,75.0 map 1422 r 25
+  collect 14619 quest 5537.1          -- Skeletal Fragments, southern outer edge away from Araj the Summoner
 
 step Chromie
   zone Western Plaguelands
@@ -843,8 +847,8 @@ step Road west: Moontouched Feathers
 step Frostfire Hot Springs: Threat of the Winterfall
   when onquest 5082
   zone Winterspring
-  tip Clear the Winterfall camp beside Donova Snowden: any furbolg here can drop an Empty Firewater Flask for Donova, and Winterfall Ritual Totems for Kernda inside Timbermaw Hold if you are Neutral.
-  collect 12771 @31.3,45.2 map 1452   -- Empty Firewater Flask, from the Winterfall camp beside Donova
+  tip Clear the Winterfall camp at Frostfire Hot Springs north of Donova Snowden: any furbolg here can drop an Empty Firewater Flask for Donova, and Winterfall Ritual Totems for Kernda inside Timbermaw Hold if you are Neutral.
+  collect 12771 @30.9,36.3 map 1452   -- Empty Firewater Flask, from the Winterfall furbolgs at Frostfire Hot Springs
   accept 5083
   kill 7442 quest 5082.1              -- Winterfall Pathfinder
   kill 7440 quest 5082.2              -- Winterfall Den Watcher
@@ -995,7 +999,15 @@ step The Emerald Sanctuary: Further Corruption
 step Fly to Rut'theran Village
   when onquest 978,4441,4508,4986
   zone Felwood
-  tip Ride south to Astranaar (or north to Talonbranch Glade) and fly to Rut'theran Village for your Darnassus turn-ins (and Erelas Ambersky if you collected Moontouched Feathers late), before flying back to Astranaar for Felbound Ancients (if you carry it) and returning to Everlook for Mount Hyjal.
+  tip Ride south to Astranaar (or north to Talonbranch Glade) and fly to Rut'theran Village for your Darnassus turn-ins (and Erelas Ambersky / Daryn Lightwind if you carry Moontouched Feathers or a completed Super Snapper FX), before flying back to Astranaar for Felbound Ancients (if you carry it) and returning to Everlook for Mount Hyjal.
+  fly "Rut'theran Village"
+  zone Teldrassil
+
+step Fly to Rut'theran Village: The Super Snapper FX
+  when complete 2944
+  when !onquest 978,4441,4508,4986
+  zone Felwood
+  tip Ride south to Astranaar (or north to Talonbranch Glade) and fly to Rut'theran Village to hand your Gammerita snapshot to Daryn Lightwind before returning to Everlook for Mount Hyjal.
   fly "Rut'theran Village"
   zone Teldrassil
 
@@ -1012,6 +1024,12 @@ step Erelas Ambersky: Find Ranshalla (late catch-up)
   zone Teldrassil
   tip Moontouched Wildkin is already handed in: take Find Ranshalla from Erelas Ambersky beside the flight master.
   accept 979                          -- Find Ranshalla
+
+step Daryn Lightwind: The Super Snapper FX
+  when complete 2944
+  zone Teldrassil
+  tip Daryn Lightwind stands upstairs, above Erelas Ambersky: go up inside, the arrow cannot tell the floors apart. If you photographed Gammerita on the Burning Steppes catch-up, hand it in here (his follow-up, Return to Troyas, goes back to Feathermoon Stronghold in Feralas: skip it).
+  turnin 2944                         -- Daryn Lightwind, upstairs
 
 step Portal to Darnassus
   when onquest 4441,4508,4986

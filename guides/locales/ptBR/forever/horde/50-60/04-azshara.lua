@@ -129,9 +129,8 @@ return {
 	["{area:2246}: kill these as you meet them"] = "{area:2246}: vá matando estes pelo caminho",
 	-- {item:14047} Runecloth
 	["Pathfinders and Totemics share the furbolg camps around the hot springs. Kill Totemics first and save every {item:14047} you loot for Meilosh."] = "",
-	-- {item:12771} Empty Firewater Flask · {npc:9298} Donova Snowden
-	-- was: ["{item:12771}: about one Winterfall furbolg in ten carries one; keep killing them until it drops"] = "{item:12771}: cerca de um furbolg Invernoso em dez carrega um; continue matando-os até cair"
-	["{item:12771}: about one Winterfall furbolg in ten beside {npc:9298} carries one; keep killing them until it drops"] = "",
+	-- {item:12771} Empty Firewater Flask · {area:2246} Frostfire Hot Springs
+	["{item:12771}: about one Winterfall furbolg in ten at {area:2246} carries one; keep killing Pathfinders and Totemics until it drops"] = "",
 	-- {quest:8471} Winterfall Ritual Totem
 	["{quest:8471}, a rare drop from the Winterfall furbolgs"] = "{quest:8471}, saque raro dos furbolgs Invernosos",
 

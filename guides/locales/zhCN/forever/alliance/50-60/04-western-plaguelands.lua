@@ -195,8 +195,8 @@ return {
 	["The Diseased Grizzlies (55-56) roam the woods around the {area:202}, east and north of {npc:10739}."] = "生病的灰熊（55-56级）在{area:202}周围的树林里游荡，位置在{npc:10739}以东和以北。",
 
 	-- Step 29: Mulgris Deepriver
-	-- {quest:4986} Glyphed Oaken Branch · {npc:4217} Mathrengyl Bearwalker · {zone:1451} Silithus · {zone:1457} Darnassus
-	["{quest:4986}: for {npc:4217} on the {zone:1451} guide's {zone:1457} finish: keep it"] = "",
+	-- {quest:4986} Glyphed Oaken Branch · {npc:4217} Mathrengyl Bearwalker · {zone:1457} Darnassus
+	["{quest:4986}: for {npc:4217} on this guide's {zone:1457} stop: keep it"] = "",
 
 	-- Step 30: Dalson's Tears
 	-- {area:200} Dalson's Tears · {object:177289} Scourge Cauldron · {quest:5058} Mrs. Dalson's Diary · {npc:10836} Farmer Dalson
@@ -218,8 +218,10 @@ return {
 	-- Step 34: Andorhal: Skeletal Fragments
 	-- {quest:5537} Skeletal Fragments
 	["Andorhal: {quest:5537}"] = "",
-	-- {quest:5537} Skeletal Fragments
-	["Ride north past the southern edge of Andorhal: every skeleton here drops {quest:5537}. Stay clear of the elites in the center of town."] = "",
+	-- {npc:1852} Araj the Summoner · {quest:5537} Skeletal Fragments
+	["Work the southern outer edge of Andorhal along this loop (well south of {npc:1852} and the town-center elites): every skeleton here drops {quest:5537}."] = "",
+	-- {quest:5537} Skeletal Fragments · {npc:1852} Araj the Summoner
+	["{quest:5537}, southern outer edge away from {npc:1852}"] = "",
 
 	-- Step 35: Chromie
 	["West side of Andorhal, upstairs in the ruined inn."] = "",
@@ -647,11 +649,11 @@ return {
 	["Pick up ten Moontouched Feathers lying along the road west toward {npc:9298} if you took {quest:978} at 52+."] = "",
 
 	-- Step 117: Frostfire Hot Springs: Threat of the Winterfall
-	-- {npc:9298} Donova Snowden · {item:12771} Empty Firewater Flask · {npc:11558} Kernda · {area:1769} Timbermaw Hold
+	-- {area:2246} Frostfire Hot Springs · {npc:9298} Donova Snowden · {item:12771} Empty Firewater Flask · {npc:11558} Kernda · {area:1769} Timbermaw Hold
 	-- plural, as words: Winterfall Ritual Totems = {quest:8471} Winterfall Ritual Totem
-	["Clear the Winterfall camp beside {npc:9298}: any furbolg here can drop an {item:12771} for {npc:9298}, and Winterfall Ritual Totems for {npc:11558} inside {area:1769} if you are Neutral."] = "",
-	-- {item:12771} Empty Firewater Flask · {npc:9298} Donova Snowden
-	["{item:12771}, from the Winterfall camp beside {npc:9298}"] = "",
+	["Clear the Winterfall camp at {area:2246} north of {npc:9298}: any furbolg here can drop an {item:12771} for {npc:9298}, and Winterfall Ritual Totems for {npc:11558} inside {area:1769} if you are Neutral."] = "",
+	-- {item:12771} Empty Firewater Flask · {area:2246} Frostfire Hot Springs
+	["{item:12771}, from the Winterfall furbolgs at {area:2246}"] = "",
 
 	-- Step 118: Winterfall Ritual Totem
 	-- {npc:11558} Kernda
@@ -759,21 +761,33 @@ return {
 	-- Step 137: Fly to Rut'theran Village
 	-- {area:702} Rut'theran Village
 	["Fly to {area:702}"] = "飞往{area:702}",
-	-- {area:415} Astranaar · {area:1998} Talonbranch Glade · {area:702} Rut'theran Village · {zone:1457} Darnassus · {npc:7916} Erelas Ambersky · {quest:4441} Felbound Ancients · {area:2255} Everlook · {zone:2482} Mount Hyjal
+	-- {area:415} Astranaar · {area:1998} Talonbranch Glade · {area:702} Rut'theran Village · {zone:1457} Darnassus · {npc:7916} Erelas Ambersky · {npc:7907} Daryn Lightwind · {item:9328} Super Snapper FX · {quest:4441} Felbound Ancients · {area:2255} Everlook · {zone:2482} Mount Hyjal
 	-- plural, as words: Moontouched Feathers = {item:12383} Moontouched Feather
-	["Ride south to {area:415} (or north to {area:1998}) and fly to {area:702} for your {zone:1457} turn-ins (and {npc:7916} if you collected Moontouched Feathers late), before flying back to {area:415} for {quest:4441} (if you carry it) and returning to {area:2255} for {zone:2482}."] = "",
+	["Ride south to {area:415} (or north to {area:1998}) and fly to {area:702} for your {zone:1457} turn-ins (and {npc:7916} / {npc:7907} if you carry Moontouched Feathers or a completed {item:9328}), before flying back to {area:415} for {quest:4441} (if you carry it) and returning to {area:2255} for {zone:2482}."] = "",
 
-	-- Step 138: Erelas Ambersky: Moontouched Wildkin
+	-- Step 138: Fly to Rut'theran Village: The Super Snapper FX
+	-- {area:702} Rut'theran Village · {quest:2944} The Super Snapper FX
+	["Fly to {area:702}: {quest:2944}"] = "",
+	-- {area:415} Astranaar · {area:1998} Talonbranch Glade · {area:702} Rut'theran Village · {npc:7907} Daryn Lightwind · {area:2255} Everlook · {zone:2482} Mount Hyjal
+	["Ride south to {area:415} (or north to {area:1998}) and fly to {area:702} to hand your Gammerita snapshot to {npc:7907} before returning to {area:2255} for {zone:2482}."] = "",
+
+	-- Step 139: Erelas Ambersky: Moontouched Wildkin
 	-- {quest:978} Moontouched Wildkin · {npc:7916} Erelas Ambersky · {quest:979} Find Ranshalla · {area:2255} Everlook · {zone:2482} Mount Hyjal
 	["If you picked up {quest:978} late, hand the feathers to {npc:7916} beside the flight master and take {quest:979} for {area:2255}'s stop before {zone:2482}."] = "",
 
-	-- Step 139: Erelas Ambersky: Find Ranshalla (late catch-up)
+	-- Step 140: Erelas Ambersky: Find Ranshalla (late catch-up)
 	-- {npc:7916} Erelas Ambersky · {quest:979} Find Ranshalla
 	["{npc:7916}: {quest:979} (late catch-up)"] = "",
 	-- {quest:978} Moontouched Wildkin · {quest:979} Find Ranshalla · {npc:7916} Erelas Ambersky
 	["{quest:978} is already handed in: take {quest:979} from {npc:7916} beside the flight master."] = "",
 
-	-- Step 141: Gracina Spiritmight: Calm Before the Storm
+	-- Step 141: Daryn Lightwind: The Super Snapper FX
+	-- {npc:7907} Daryn Lightwind · {npc:7916} Erelas Ambersky · {zone:1428} Burning Steppes · {area:1116} Feathermoon Stronghold · {zone:1444} Feralas
+	["{npc:7907} stands upstairs, above {npc:7916}: go up inside, the arrow cannot tell the floors apart. If you photographed Gammerita on the {zone:1428} catch-up, hand it in here (his follow-up, Return to Troyas, goes back to {area:1116} in {zone:1444}: skip it)."] = "",
+	-- {npc:7907} Daryn Lightwind
+	["{npc:7907}, upstairs"] = "",
+
+	-- Step 143: Gracina Spiritmight: Calm Before the Storm
 	-- {npc:7740} Gracina Spiritmight · {npc:9116} Eridan Bluewind · {npc:4155} Idriana · {zone:1457} Darnassus
 	["{npc:7740} stands in the Temple of the Moon; dip {npc:9116}'s vial in the moonwell beside her, then take {npc:4155}'s hand-in at the {zone:1457} bank just north of the temple."] = "",
 	-- {item:5646} Vial of Blessed Water
@@ -781,11 +795,11 @@ return {
 	-- {npc:4155} Idriana · {zone:1457} Darnassus
 	["{npc:4155}, {zone:1457} bank"] = "",
 
-	-- Step 143: Mathrengyl Bearwalker
+	-- Step 145: Mathrengyl Bearwalker
 	-- {npc:4217} Mathrengyl Bearwalker
 	["{npc:4217}, upstairs"] = "{npc:4217}：在楼上",
 
-	-- Step 144: Fly to Astranaar: Felbound Ancients
+	-- Step 146: Fly to Astranaar: Felbound Ancients
 	-- {area:415} Astranaar · {quest:4441} Felbound Ancients
 	["Fly to {area:415}: {quest:4441}"] = "",
 	-- {area:702} Rut'theran Village · {area:415} Astranaar · {area:2479} Emerald Sanctuary · {quest:4441} Felbound Ancients · {quest:4442} Purified! · {area:2255} Everlook
@@ -793,23 +807,23 @@ return {
 	-- {area:702} Rut'theran Village
 	["{area:702} flight master"] = "{area:702}的飞行管理员",
 
-	-- Step 145: Eridan Bluewind: Purified!
+	-- Step 147: Eridan Bluewind: Purified!
 	-- {npc:9116} Eridan Bluewind · {quest:4261} Ancient Spirit · {zone:1448} Felwood · {npc:3848} Kayneth Stillwind · {zone:1440} Ashenvale
 	["{npc:9116}'s next task, {quest:4261}, escorts Arei across {zone:1448} and turns in to {npc:3848} in {zone:1440}: skip it."] = "",
 
-	-- Step 146: Return to Everlook
+	-- Step 148: Return to Everlook
 	-- {area:2255} Everlook
 	["Return to {area:2255}"] = "",
 	-- {area:2255} Everlook · {area:702} Rut'theran Village · {zone:2482} Mount Hyjal
 	["Hearth back to {area:2255} (or fly from {area:702}) to enter {zone:2482} at 57.3+."] = "",
 
-	-- Step 147: Ranshalla (late catch-up)
+	-- Step 149: Ranshalla (late catch-up)
 	-- {npc:10300} Ranshalla
 	["{npc:10300} (late catch-up)"] = "",
 	-- {quest:978} Moontouched Wildkin · {npc:7916} Erelas Ambersky · {area:702} Rut'theran Village · {npc:10300} Ranshalla · {area:2245} Mazthoril · {zone:2482} Mount Hyjal · {quest:4901} Guardians of the Altar · {area:2250} Owl Wing Thicket
 	["If you just handed {quest:978} to {npc:7916} at {area:702}, ride south to {npc:10300}'s campfire at {area:2245} before {zone:2482}. Her follow-up, {quest:4901}, is an optional cave escort into {area:2250}."] = "",
 
-	-- Step 148: Escort Ranshalla (late catch-up)
+	-- Step 150: Escort Ranshalla (late catch-up)
 	-- {npc:10300} Ranshalla
 	["Escort {npc:10300} (late catch-up)"] = "",
 	-- {npc:10300} Ranshalla · {area:2250} Owl Wing Thicket · {object:177404} Altar of Elune · {area:2255} Everlook · {zone:2482} Mount Hyjal

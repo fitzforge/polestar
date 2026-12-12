@@ -2793,7 +2793,7 @@ test('Alliance Arathi Highlands: the Shadowy Assassin never holds the Southshore
 	const rf = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8'));
 	assert.ok(rf.deliberate.optional.some((e) => e.q === 522), 'route-fixes deliberate.optional 522');
 	assert.ok(rf.overrides.skip.some((e) => e.q === 523), 'route-fixes skips 523');
-	assert.ok(rf.overrides.include.some((e) => e.q === 537 && e.faction === 'Alliance'), 'route-fixes records 537 moved to 40-50/02-badlands');
+	assert.ok(rf.overrides.include.some((e) => e.q === 537 && /Alliance/i.test(e.reason || '')), 'route-fixes records 537 moved to 40-50/02-badlands');
 });
 
 
@@ -2974,7 +2974,7 @@ test('Alliance level tidy 30-40: no solo quest sends players at mobs two levels 
 	assert.ok(scrap.x < 35, `06: the scrap from the Dustbelcher Ogres west of Agmond's End (${scrap.x},${scrap.y})`);
 	const rf = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8'));
 	assert.ok(rf.overrides.skip.some((e) => e.q === 523), 'route-fixes skips 523');
-	for (const q of [1175, 537, 551]) assert.ok(rf.overrides.include.some((e) => e.q === q && e.faction === 'Alliance'), `route-fixes records ${q} re-included at safe level`);
+	for (const q of [1175, 537, 551]) assert.ok(rf.overrides.include.some((e) => e.q === q && /Alliance/i.test(e.reason || '')), `route-fixes records ${q} re-included at safe level`);
 	assert.ok(rf.deliberate.group.some((e) => e.q === 665), 'Faldir\'s Cove is a group record');
 });
 

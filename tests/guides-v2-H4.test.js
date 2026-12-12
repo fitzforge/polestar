@@ -90,6 +90,7 @@ test('Horde 50-60/04-azshara: unchanged ID with 54+ Kalimdor opener (5082/87346/
 test('Horde 50-60/05-eastern-plaguelands: no Tarren Mill ping-pong, 5845/5846/4987/5204/5385/97403, east Terrordale pin, optional 5887 & 5235 & 13140', () => {
 	const g04 = readGuide('horde/50-60/04-azshara.guide');
 	assert.match(g04, /getfp "Moonglade" npc 12740/, '04-azshara teaches Moonglade flight path at Faustron');
+	assert.match(g04, /collect 12771 @32\.4,37\.1 map 1452/, '12771 Empty Firewater Flask points to Frostfire Hot Springs Pathfinders/Totemics, not Donova');
 	const g05 = readGuide('horde/50-60/05-eastern-plaguelands.guide');
 	assert.doesNotMatch(g05, /fly "Tarren Mill"/);
 	assert.ok(g05.indexOf('turnin 5845') < g05.indexOf('collect 15884 quest 6164'), 'Augustus runs after Of Lost Honor at 56.5+');

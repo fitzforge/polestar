@@ -217,7 +217,7 @@ step Southshore turn-ins
   accept 554                          -- Stormpike's Deciphering: for Prospector Stormpike in Ironforge
 
 step Fly to Ironforge
-  when onquest 554
+  when onquest 554,727
   when !zone "Ironforge"
   zone Hillsbrad Foothills
   fly "Ironforge"
@@ -228,6 +228,12 @@ step Prospector Stormpike
   zone Ironforge
   tip Ride into the Hall of Explorers to hand the deciphered parchment to Prospector Stormpike.
   turnin 554                          -- Prospector Stormpike, Hall of Explorers
+
+step Gerrig Bonegrip
+  when onquest 727
+  zone Ironforge
+  tip Gerrig Bonegrip stands in the Forlorn Cavern.
+  turnin 727                          -- Gerrig Bonegrip: To Ironforge for Yagyin's Digest
 
 # ---------------------------------------------------------------- To Theramore
 

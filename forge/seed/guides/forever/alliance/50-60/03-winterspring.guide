@@ -976,7 +976,7 @@ step Jadefire Run: satyrs
 
 step Felpaw Village
   zone Felwood
-  tip Ride north up the road to Felpaw Village, west of Timbermaw Hold's cave mouth. Hold Timbermaw Reinforcements (Gorn One Eye -> Chieftain Bloodmaw, level 55-56) for the Silithus guide's return through Timbermaw Hold at 59+.
+  tip Ride north up the road to Felpaw Village, west of Timbermaw Hold's cave mouth. Hand Timbermaw Reinforcements to Gorn One Eye inside the tunnel, and hold Chieftain Bloodmaw (level 55-56) for the Western Plaguelands guide's return through Timbermaw Hold at 56+.
   tip Careful: Den Watchers are level 53-54 and the Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.
   kill 7156 quest 8461.1              -- Deadwood Den Watcher
   kill 7157 quest 8461.2              -- Deadwood Avenger
@@ -1034,9 +1034,9 @@ step Salfa
   turnin 8465
 
 step Donova Snowden
-  tip Ride on to Donova's camp beside the hot springs: hand in Krakle's note and take Strange Sources (worked at 58+ on the Silithus guide), then ride east along the road for Everlook and Starfall before clearing the Winterfall camp at 54+.
+  tip Ride on to Donova's camp beside the hot springs: hand in Krakle's note and take Strange Sources (worked at Darkwhisper Gorge later in this guide), then ride east along the road for Everlook and Starfall before clearing the Winterfall camp at 56+.
   turnin 980
-  accept 4842                         -- Strange Sources: worked from Frostwhisper Gorge on 06-silithus at 58+: keep it
+  accept 4842                         -- Strange Sources: worked at Darkwhisper Gorge later in this guide
 
 # ---------------------------------------------------------------- East along the road
 
@@ -1078,7 +1078,7 @@ step The Ruins of Kel'Theril
 # ---------------------------------------------------------------- The south
 
 step Jaron's camp
-  tip Ride south-east down the valley to Jaron's damaged crate in the snow at Mazthoril, with his wrecked wagon just east of it. Leave Enraged Wildkin (56-58 owlbeasts) for the Silithus guide's Everlook pass at 59+.
+  tip Ride south-east down the valley to Jaron's damaged crate in the snow at Mazthoril, with his wrecked wagon just east of it. Leave Enraged Wildkin (56-58 owlbeasts) for the Western Plaguelands guide's Everlook pass at 56+.
   turnin 4861                         -- Damaged Crate
   accept 4863
   turnin 4863                         -- Jaron's Wagon

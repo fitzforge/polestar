@@ -112,7 +112,7 @@ step The Super Snapper FX
 step Fly to Nethergarde Keep
   when group 2944
   when onquest 2944
-  when !complete 2944
+  when zone "The Hinterlands"
   zone The Hinterlands
   goto 11.1,46.1 "Aerie Peak flight master"
   fly "Nethergarde Keep"
@@ -129,6 +129,7 @@ step Fly to Nethergarde Keep
 step Fly to Nethergarde Keep
   when group 2944
   when !onquest 2944
+  when !zone "Blasted Lands"
   zone Ironforge
   goto 55.9,47.9 "Ironforge flight master"
   fly "Nethergarde Keep"
@@ -137,6 +138,8 @@ step Fly to Nethergarde Keep
 step Fly to Nethergarde Keep
   when group 2944
   when complete 2944
+  when !zone "The Hinterlands"
+  when !zone "Blasted Lands"
   zone Ironforge
   goto 55.9,47.9 "Ironforge flight master"
   fly "Nethergarde Keep"

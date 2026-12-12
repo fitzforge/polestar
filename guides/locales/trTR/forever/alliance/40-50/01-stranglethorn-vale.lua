@@ -575,15 +575,11 @@ return {
 	-- {npc:5637} Roetten Stonehammer · {object:32356} Hall of Explorers
 	["{npc:5637} stands in the Reclaimers' hall by the {object:32356}."] = "",
 
-	-- Step 114: Gerrig Bonegrip
-	-- {npc:2786} Gerrig Bonegrip · {object:32383} Forlorn Cavern · {object:32362} Mystic Ward
-	["{npc:2786} stands in the {object:32383}, west of the {object:32362}."] = "",
-
-	-- Step 115: Ironforge
+	-- Step 114: Ironforge
 	-- {zone:1453} Stormwind
 	["{zone:1453} has no shaman trainer"] = "{zone:1453}'de Shaman eğitmeni yok",
 
-	-- Step 117: Riding at 40
+	-- Step 116: Riding at 40
 	-- {quest:97018} Learning to Ride · {npc:4772} Ultham Ironhorn · {area:803} Amberstill Ranch · {area:131} Kharanos · {zone:1432} Loch Modan · {npc:1261} Veron Amberstill
 	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97018}, as you train, then the mount quest at the stables beside the trainer. {npc:4772} teaches Dwarves at {area:803}, east of {area:131} on the road to {zone:1432}, beside {npc:1261}'s rams. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "40. seviyede 100 altınla binicilik öğrenebilirsin ve ilk bineğin ücretsiz: eğitim alırken eğitmenin {quest:97018} görevini al, sonra eğitmenin yanındaki ahırdan binek görevini al. {npc:4772}, {area:131}'un doğusunda, {zone:1432} yolunun üzerindeki {area:803} çiftliğinde, {npc:1261}'in koçlarının yanında Dwarf'lara eğitim verir. Forever'da her ırk herhangi bir binicilik eğitmeninden öğrenebilir olabilir (doğrulanmadı), ama ücretsiz ilk bineği yalnızca kendi ırkının eğitmeni ve ahırı verir. Koleksiyon, Binekler · Seviye 40 her rengi listeler.",
 	-- {quest:97018} Learning to Ride
@@ -591,19 +587,19 @@ return {
 	-- {npc:1261} Veron Amberstill
 	["{npc:1261}: other colours, 20g"] = "{npc:1261}: diğer renkler, 20 altın",
 
-	-- Step 118: Learning to Ride to Veron Amberstill
+	-- Step 117: Learning to Ride to Veron Amberstill
 	-- {quest:97018} Learning to Ride · {npc:1261} Veron Amberstill
 	["{quest:97018} to {npc:1261}"] = "{quest:97018} görevini {npc:1261}'e götür",
 	-- {npc:1261} Veron Amberstill · {quest:97018} Learning to Ride
 	["{npc:1261} takes {quest:97018} once you have trained, then gives you your first ram for free through the next quest."] = "{npc:1261}, eğitimi aldıktan sonra {quest:97018} görevini teslim alır, sonra sıradaki görevle ilk koçunu sana ücretsiz verir.",
 
-	-- Step 119: Your free ram
+	-- Step 118: Your free ram
 	["Your free ram"] = "Ücretsiz koçun",
 	-- {npc:1261} Veron Amberstill · {quest:97017} Your First Riding Ram
 	["{npc:1261}'s {quest:97017}: talk to each ram on show, then go back to {npc:1261} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:1261}'in {quest:97017} görevi: sergilenen her koç ile konuş, sonra {npc:1261}'e dön ve ödül olarak beğendiğini seç. Her karaktere bir ilk binek ücretsiz.",
 	["pick your ram"] = "koçunu seç",
 
-	-- Step 121: Riding at 40
+	-- Step 120: Riding at 40
 	-- {quest:97188} Learning to Ride · {npc:7954} Binjy Featherwhistle · {area:189} Steelgrill's Depot · {area:131} Kharanos · {npc:7955} Milli Featherwhistle
 	["At 40 with 100 gold you can learn to ride, and your first mount is free: take the trainer's quest, {quest:97188}, as you train, then the mount quest at the stables beside the trainer. {npc:7954} teaches Gnomes at {area:189}, just east of {area:131}, beside {npc:7955}'s mechanostriders. Forever may let any race learn from any riding trainer (unconfirmed), but only your own race's trainer and stables give the free first mount. Collectibles, Mounts · Level 40 lists every colour."] = "40. seviyede 100 altınla binicilik öğrenebilirsin ve ilk bineğin ücretsiz: eğitim alırken eğitmenin {quest:97188} görevini al, sonra eğitmenin yanındaki ahırdan binek görevini al. {npc:7954}, {area:131}'un hemen doğusundaki {area:189}'da, {npc:7955}'ın mechanostrider'larının yanında Gnome'lara eğitim verir. Forever'da her ırk herhangi bir binicilik eğitmeninden öğrenebilir olabilir (doğrulanmadı), ama ücretsiz ilk bineği yalnızca kendi ırkının eğitmeni ve ahırı verir. Koleksiyon, Binekler · Seviye 40 her rengi listeler.",
 	-- {quest:97188} Learning to Ride
@@ -611,13 +607,13 @@ return {
 	-- {npc:7955} Milli Featherwhistle
 	["{npc:7955}: other colours, 20g"] = "{npc:7955}: diğer renkler, 20 altın",
 
-	-- Step 122: Learning to Ride to Milli Featherwhistle
+	-- Step 121: Learning to Ride to Milli Featherwhistle
 	-- {quest:97188} Learning to Ride · {npc:7955} Milli Featherwhistle
 	["{quest:97188} to {npc:7955}"] = "{quest:97188} görevini {npc:7955}'a götür",
 	-- {npc:7955} Milli Featherwhistle · {quest:97188} Learning to Ride
 	["{npc:7955} takes {quest:97188} once you have trained, then gives you your first mechanostrider for free through the next quest."] = "{npc:7955}, eğitimi aldıktan sonra {quest:97188} görevini teslim alır, sonra sıradaki görevle ilk mechanostrider'ını sana ücretsiz verir.",
 
-	-- Step 123: Your free mechanostrider
+	-- Step 122: Your free mechanostrider
 	["Your free mechanostrider"] = "Ücretsiz mechanostrider'ın",
 	-- {npc:7955} Milli Featherwhistle · {quest:97046} Your First Mechanostrider
 	["{npc:7955}'s {quest:97046}: talk to each mechanostrider on show, then go back to {npc:7955} and pick the one you like as your reward. It's free, one first mount per character."] = "{npc:7955}'ın {quest:97046} görevi: sergilenen her mechanostrider ile konuş, sonra {npc:7955}'a dön ve ödül olarak beğendiğini seç. Her karaktere bir ilk binek ücretsiz.",

@@ -172,38 +172,42 @@ return {
 	-- {object:32356} Hall of Explorers · {npc:1356} Prospector Stormpike
 	["Ride into the {object:32356} to hand the deciphered parchment to {npc:1356}."] = "",
 
-	-- Step 34: Fly to Menethil Harbor
+	-- Step 34: Gerrig Bonegrip
+	-- {npc:2786} Gerrig Bonegrip · {object:32383} Forlorn Cavern
+	["{npc:2786} stands in the {object:32383}."] = "",
+
+	-- Step 35: Fly to Menethil Harbor
 	-- {area:150} Menethil Harbor
 	["Fly to {area:150}"] = "Летите сюда: {area:150}",
 
-	-- Step 36: Theramore
+	-- Step 37: Theramore
 	["Theramore"] = "Остров Терамор",
 	-- {npc:4944} Captain Garran Vimes
 	["{npc:4944}, on the top floor"] = "",
 
-	-- Step 37: Morgan Stern
+	-- Step 38: Morgan Stern
 	-- {npc:4794} Morgan Stern
 	["{npc:4794}, inside"] = "{npc:4794}, внутри",
 
-	-- Step 38: Mudsprocket
+	-- Step 39: Mudsprocket
 	["Mudsprocket"] = "Шестермуть",
 	-- {area:511} Wyrmbog · {npc:270723} Drazzit Dripvalve · {npc:270727} Gizzix Grimegurgle
 	["Take the road south-west out of Theramore to Mudsprocket, the goblin camp at the edge of the {area:511}. {npc:270723} and {npc:270727} stand together in the camp."] = "Езжайте по дороге на юго-запад из Терамора в Шестермуть, лагерь гоблинов на краю места {area:511}. {npc:270723} и {npc:270727} стоят вместе в лагере.",
 
-	-- Step 39: The Wyrmbog
+	-- Step 40: The Wyrmbog
 	-- {area:511} Wyrmbog
 	["The {area:511}"] = "{area:511}",
 	-- {item:280092} Wyrmtail
 	-- plural, as words: Searing Hatchlings = {npc:4323} Searing Hatchling · Firemane Scalebanes = {npc:4328} Firemane Scalebane
 	["The {item:280092} grows in the bog east of the camp: gather it first. Then the Searing Hatchlings and Whelps (41-43) and the Firemane dragonkin nest in the bog north and west of Mudsprocket, on the way back; all of them drop the shed scales.\nCareful: the Firemane Scalebanes and Flamecallers are 43-44 and cast fire: pull them one at a time."] = "{item:280092} растет в болоте к востоку от лагеря: сначала соберите его. Затем опаляющие малыши дракона и дракончики (41-43) и драконы Огнегривых гнездятся в болоте к северу и западу от Шестермути, на обратном пути; все они роняют сброшенную чешую.\nОсторожно: огнегривые чешуйчатые губители и призыватели огня 43-44 уровня и колдуют огонь: подманивайте их по одному.",
 
-	-- Step 40: Mudsprocket
+	-- Step 41: Mudsprocket
 	["Then ride back north-east to Theramore's flight master."] = "Затем езжайте обратно на северо-восток к распорядителю полетов Терамора.",
 
-	-- Step 41: Theramore flight master
+	-- Step 42: Theramore flight master
 	["Theramore flight master"] = "Распорядитель полетов: Терамор",
 
-	-- Step 43: Warlock: Summon Felsteed
+	-- Step 44: Warlock: Summon Felsteed
 	-- {quest:3631} Summon Felsteed
 	["Warlock: {quest:3631}"] = "Чернокнижник: {quest:3631}",
 	-- {zone:1413} Barrens · {area:392} Ratchet · {npc:6251} Strahad Farsan

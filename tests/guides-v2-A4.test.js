@@ -105,6 +105,12 @@ describe('Alliance 52-60 (Band A4) route v2', () => {
 		assert.ok(g3501.length > 0 && g3501.every(({ goal }) => goal.optional), '3501 Kum\'isha stays optional');
 		assert.match(bs.text, /goto 63\.05,54\.34 r 20[\s\S]*goto 89\.34,50\.65 r 20[\s\S]*collect 11467 quest 4283\.1/, '4283.1 covers safe level 51-54 Ember Worgs and Slavering Ember Worgs across a multi-spot loop');
 		assert.match(bs.text, /goto 57\.32,41\.66 r 15[\s\S]*interact 153556 quest 3701\.1/, '3701.1 pinned to southern Ruins of Thaurissan');
+		const aerieOut = bs.ast.steps.find((s) => s.title === 'Fly to Nethergarde Keep' && s.goals.some((g) => /Aerie Peak/.test(g.text || g.label || '')));
+		assert.ok(aerieOut, '01-burning-steppes has Aerie Peak departure after 2944 catch-up');
+		assert.ok((aerieOut.when || []).some((p) => p.k === 'zone' && !p.neg && p.name === 'The Hinterlands'), 'Aerie Peak departure stays active while in The Hinterlands');
+		assert.ok(!(aerieOut.when || []).some((p) => p.k === 'complete' && p.neg && p.q === 2944), 'Aerie Peak departure is not disabled when 2944 completes');
+		const ifOut2944 = bs.ast.steps.find((s) => s.title === 'Fly to Nethergarde Keep' && s.goals.some((g) => /Ironforge/.test(g.text || g.label || '')) && (s.when || []).some((p) => p.k === 'complete' && !p.neg && p.q === 2944));
+		assert.ok(ifOut2944 && (ifOut2944.when || []).some((p) => p.k === 'zone' && p.neg && p.name === 'The Hinterlands'), 'Ironforge 2944-complete departure does not trigger while still in The Hinterlands');
 	});
 
 	test('04-western-plaguelands removes mid-guide bounces, orders 57-58 targets last, runs pre-Hyjal Kalimdor sweep, and keeps 6182-6186 out', () => {
@@ -134,16 +140,49 @@ describe('Alliance 52-60 (Band A4) route v2', () => {
 		const g5225 = list.filter(({ goal }) => goal.quest === 5225);
 		assert.ok(g5225.length > 0 && g5225.every(({ goal }) => goal.optional), '5225 Soulwrath cauldron stays optional');
 		assert.match(wpl.text, /use 11833 quest 4507\.1 @43\.5,81\.0 map 1449/, '4507.1 lure uses crystal spell-focus location');
+		assert.match(wpl.text, /step Andorhal: Skeletal Fragments[\s\S]*loop[\s\S]*goto 42\.6,74\.9 map 1422 r 25[\s\S]*collect 14619 quest 5537\.1/, '5537 restricted to safe southern-edge loop of Andorhal away from Araj');
+		assert.match(wpl.text, /collect 12771 @30\.9,36\.3 map 1452/, '12771 Empty Firewater Flask points to Frostfire Hot Springs furbolgs, not Donova');
 		assert.match(wpl.text, /step Erelas Ambersky: Moontouched Wildkin[\s\S]*turnin 978[\s\S]*accept 979/, 'late 978 pickup turns in at Rut\'theran Village and chains into 979');
 		assert.match(wpl.text, /step Ranshalla \(late catch-up\)[\s\S]*when onquest 979[\s\S]*turnin 979/, 'late 979 pickup can hand in to Ranshalla before Mount Hyjal');
+		const flyRuth = wpl.ast.steps.find((s) => s.title === "Fly to Rut'theran Village");
+		assert.ok(flyRuth && !(flyRuth.when || []).some((p) => p.k === 'onquest' && !p.neg && [].concat(p.q).includes(2944)), 'main Rut\'theran flight does not waste a trip for an incomplete 2944');
+		const flyRuth2944 = wpl.ast.steps.find((s) => s.title === "Fly to Rut'theran Village: The Super Snapper FX");
+		assert.ok(flyRuth2944 && (flyRuth2944.when || []).some((p) => p.k === 'complete' && !p.neg && p.q === 2944) && (flyRuth2944.when || []).some((p) => p.k === 'onquest' && p.neg && [].concat(p.q).includes(4986)), 'separate Rut\'theran flight triggers only for a carrier with 2944 complete and no other Darnassus quest');
+		const idxDaryn = wpl.ast.steps.findIndex((s) => s.goals.some((g) => g.verb === 'turnin' && g.quest === 2944));
+		const idxPortal = wpl.ast.steps.findIndex((s) => s.title === 'Portal to Darnassus');
+		assert.ok(idxDaryn >= 0 && idxDaryn < idxPortal, 'late 2944 turn-in at Daryn sits in Rut\'theran Village before the Darnassus portal');
+		assert.ok(!list.some(({ goal }) => goal.verb === 'accept' && goal.quest === 2943), 'late 2944 recovery does not offer 2943 after Feathermoon is past');
 	});
 
-	test('02-felwood & 40-50/01-stv: Everlook boarding zone, Forgotten Coast dock, and Yagyin\'s Digest (727) delivery', () => {
+	test('route-order regressions: 727 Yagyin\'s Digest, 2944 Super Snapper FX chain, and Winterspring tips', () => {
 		const fw = readGuide('forever/alliance/50-60/02-felwood.guide');
 		assert.match(fw.text, /step Feathermoon Stronghold\s+zone Winterspring[\s\S]*goto 62\.33,36\.61[^\n]*\n\s*fly "Feathermoon"\s+zone Feralas/, 'Maethrya boarding pin stays in Winterspring before switching to Feralas');
 		assert.match(fw.text, /goto 43\.3,42\.7 "Boat to Feathermoon Stronghold"/, 'Forgotten Coast boat dock uses era dock coords');
-		const stv = readGuide('forever/alliance/40-50/01-stranglethorn-vale.guide');
-		assert.match(stv.text, /step Gerrig Bonegrip[\s\S]*when onquest 727[\s\S]*turnin 727/, 'Yagyin\'s Digest (727) has a reachable Ironforge turn-in');
+		const fwGoals = allGoals(fw.ast);
+		assert.ok(fwGoals.some(({ goal }) => goal.verb === 'turnin' && goal.quest === 2944) && fwGoals.some(({ goal }) => goal.verb === 'accept' && goal.quest === 2943) && fwGoals.some(({ goal }) => goal.verb === 'turnin' && goal.quest === 2943), '02-felwood preserves normal 2944 -> 2943 -> Troyas path');
+
+		// Follow Alliance 40-50 chain order to verify 727 is accepted strictly before its Ironforge delivery
+		const chainRels = [
+			'forever/alliance/40-50/01-stranglethorn-vale.guide',
+			'forever/alliance/30-40/06-badlands.guide',
+			'forever/alliance/40-50/01b-riverglades.guide',
+			'forever/alliance/40-50/02-badlands.guide',
+		];
+		const chain = chainRels.map((rel) => ({ id: rel.replace(/\.guide$/, ''), ...readGuide(rel) }));
+		for (let i = 0; i < chain.length - 1; i++) {
+			const nexts = [].concat(chain[i].ast.header.next || []);
+			assert.ok(nexts.includes(chain[i + 1].id), `${chain[i].id} chains into ${chain[i + 1].id}`);
+		}
+		assert.ok(!allGoals(chain[0].ast).some(({ goal }) => goal.verb === 'turnin' && goal.quest === 727), '40-50/01-stranglethorn-vale does not turn in 727 before pickup');
+		const acceptIdx = chain.findIndex((g) => allGoals(g.ast).some(({ goal }) => goal.verb === 'accept' && goal.quest === 727));
+		const turninIdx = chain.findIndex((g) => allGoals(g.ast).some(({ goal }) => goal.verb === 'turnin' && goal.quest === 727));
+		assert.ok(acceptIdx >= 0 && turninIdx > acceptIdx, `727 accept (chain[${acceptIdx}]) strictly precedes turnin (chain[${turninIdx}])`);
+		const flyIf = chain[3].ast.steps.find((s) => s.title === 'Fly to Ironforge');
+		assert.ok(flyIf && (flyIf.when || []).some((p) => p.k === 'onquest' && !p.neg && [].concat(p.q).includes(727)), '40-50/02-badlands Ironforge flight triggers for 727 carriers');
+
+		const ws = readGuide('forever/alliance/50-60/03-winterspring.guide');
+		assert.doesNotMatch(ws.text, /Silithus guide/i, '03-winterspring has no stale tips pointing to the Silithus guide');
+		assert.match(ws.text, /Hand Timbermaw Reinforcements to Gorn One Eye inside the tunnel/, '03-winterspring:979 notes 86798 turns in to Gorn now while Bloodmaw waits');
 	});
 
 	test('06-silithus removes Horde-only 6606 and 3rd Azshara revisit, preserves #6008 fixes, and pins elites', () => {
