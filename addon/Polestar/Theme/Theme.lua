@@ -223,6 +223,41 @@ SKIN_PALETTES.classic = gamePalette({
 })
 Theme.SKIN_PALETTES = SKIN_PALETTES
 Theme.SKIN_ORDER = { "polestar", "halo", "hearth", "forever", "blizzard", "classic" }
+-- Curated look lineup: ordered Polestar looks (9), Class looks (9), then
+-- authentic WoW-asset Game looks (3).
+local CURATED_ORDER = {
+	-- Polestar Looks (Signature & Editorial)
+	"celestial", "obsidian", "folio", "tactical", "halo_craft",
+	"rose_pine", "nord", "ember", "mocha",
+	-- Class Looks (All 9 Classes)
+	"forest", "class_warrior", "class_paladin", "class_hunter", "class_rogue",
+	"class_priest", "class_shaman", "class_mage", "class_warlock",
+	-- Authentic WoW-Asset Game Looks (built-in GameSkins.lua)
+	"forever", "blizzard", "classic",
+}
+local CURATED_GROUP = {
+	celestial = "polestar", obsidian = "polestar", folio = "polestar",
+	tactical = "polestar", halo_craft = "polestar",
+	rose_pine = "polestar", nord = "polestar", ember = "polestar", mocha = "polestar",
+	forest = "class", class_warrior = "class", class_paladin = "class",
+	class_hunter = "class", class_rogue = "class", class_priest = "class",
+	class_shaman = "class", class_mage = "class", class_warlock = "class",
+	forever = "game", blizzard = "game", classic = "game",
+}
+local SKIN_UPGRADE = {
+	polestar = "celestial",
+	halo = "halo_craft",
+	hearth = "folio",
+	forever_craft = "forever",
+	blizzard_craft = "blizzard",
+	classic_craft = "classic",
+}
+local LEGACY_RETIRED = {
+	vellum = true, lumen = true, beacon = true, aurora = true, hairline = true,
+	umbra = true, waymark = true, lanterns = true, sheen = true, atlas = true,
+	forever_craft = true, blizzard_craft = true, classic_craft = true,
+}
+Theme.SKIN_UPGRADE = SKIN_UPGRADE
 -- Skins hidden from the picker while their issues are fixed. A saved value
 -- naming a hidden skin resolves to the house style at load; the raw saved
 -- value is left alone so the player's choice restores when the skin returns.
@@ -690,28 +725,51 @@ function Theme.SkinId()
 	if drawing.id then return drawing.id end
 	if skinMemo and skinMemo.id then return skinMemo.id end
 	local k = get("ui.skin")
+	local up = SKIN_UPGRADE[k]
+	if up and SKINS[up] and not FAILED[up] and (Theme._testShowHidden or not HIDDEN_SKINS[up]) then
+		k = up
+	end
 	local id = "polestar"
-	if SKINS[k] and not FAILED[k] and (Theme._testShowHidden or not HIDDEN_SKINS[k]) then id = k end
+	if SKINS[k] and not FAILED[k] and (Theme._testShowHidden or not HIDDEN_SKINS[k]) then
+		id = k
+	elseif SKINS["celestial"] and not FAILED["celestial"] and (Theme._testShowHidden or not HIDDEN_SKINS["celestial"]) then
+		id = "celestial"
+	end
 	if skinMemo then skinMemo.id = id end
 	return id
 end
 
 
--- The skin choices for the options: the built-in skins, then the skins other
--- addons registered, each with its addon. Installed skin addons that load
--- on demand load first (Theme.LoadInstalledSkins, Theme/SkinApi.lua), so
--- every skin the player has is listed. -> { { value, text, addon?, desc?, author? } }
+-- The skin choices for the options: curated looks in order (Polestar looks,
+-- then Game looks), followed by any remaining built-ins not superseded by an
+-- upgraded skin addon, and then any third-party community skins.
+-- -> { { value, text, addon?, desc?, author?, group? } }
 function Theme.SkinChoices()
 	if Theme.LoadInstalledSkins then Theme.LoadInstalledSkins() end
-	local out = {}
-	for _, id in ipairs(Theme.SKIN_ORDER) do
+	local out, added = {}, {}
+	local function addChoice(id)
+		if added[id] then return end
 		local s = SKINS[id]
-		if s and (Theme._testShowHidden or not HIDDEN_SKINS[id]) then
-			if s.builtin then
-				out[#out + 1] = { value = id, text = s.label() }
-			else
-				out[#out + 1] = { value = id, text = s.name, addon = s.addon, desc = s.desc, author = s.author }
-			end
+		if not (s and (Theme._testShowHidden or not HIDDEN_SKINS[id])) then return end
+		added[id] = true
+		if s.builtin then
+			out[#out + 1] = { value = id, text = s.label(), group = CURATED_GROUP[id] }
+		else
+			out[#out + 1] = {
+				value = id, text = s.name, addon = s.addon,
+				desc = s.desc, author = s.author, group = CURATED_GROUP[id],
+			}
+		end
+	end
+	for _, id in ipairs(CURATED_ORDER) do
+		addChoice(id)
+	end
+	for _, id in ipairs(Theme.SKIN_ORDER) do
+		local up = SKIN_UPGRADE[id]
+		local superseded = up and SKINS[up] and not FAILED[up] and not Theme._testShowHidden
+		local retired = LEGACY_RETIRED[id] and SKINS["celestial"] and not Theme._testShowHidden
+		if not superseded and not retired then
+			addChoice(id)
 		end
 	end
 	return out
@@ -1005,7 +1063,10 @@ local function resolve(id, schemeKey)
 		end
 	end
 	local custom = get("ui.bgColor")
-	if isColor(custom) then deriveGrounds(out, custom) end
+	if isColor(custom) then
+		deriveGrounds(out, custom)
+		out.menuBg = copy(out.panel)
+	end
 	-- The panels' and the sidebar's own grounds (alpha optional).
 	for _, gname in ipairs({ "panel", "sidebar" }) do
 		local c = get("ui." .. gname .. "Color")

@@ -58,7 +58,7 @@ local ADDON, ns = ...
 local Nav = ns.Nav
 local L = ns.L
 
-local exp, sin, abs, floor, min, max, pi, sqrt = math.exp, math.sin, math.abs, math.floor, math.min, math.max, math.pi, math.sqrt
+local exp, sin, cos, abs, floor, min, max, pi, sqrt = math.exp, math.sin, math.cos, math.abs, math.floor, math.min, math.max, math.pi, math.sqrt
 local wrap = Nav.WrapAngle
 local MEDIA = Nav.MEDIA
 
@@ -431,15 +431,32 @@ end
 -- shimmers). Only the 3D style loads the big ones. Called when the arrow's
 -- size or style changes or the screen's does, never per frame; a swap draws
 -- the frames again (dialRotate).
+local contexts = {
+	live = { ink = {}, glow = {}, key = "polestar", style = "3d" },
+	sandbox = { ink = {}, glow = {}, key = "polestar", style = "3d" },
+}
+local cur = contexts.live
+
 local HD_AT = CELL * 1.25
-local function dialSharp(d)
+local function dialSharp(d, skinPick)
 	local Theme = ns.Theme
 	local px = SPRITE * (Theme and Theme.PixelsPerUnit and Theme.PixelsPerUnit(d.dial) or 1)
-	local hd = d.style == "3d" and px > HD_AT
-	if hd == (d.hd or false) then return false end
-	d.hd = hd
-	local body = MEDIA .. (hd and "arrow3d-hd" or "arrow3d")
-	local spec = MEDIA .. (hd and "arrow3d-hd-spec" or "arrow3d-spec")
+	local useSkin3d = d.style == "3d" and cur.arrow3d and skinPick ~= false
+	local body, spec
+	if useSkin3d then
+		body = cur.arrow3d
+		spec = cur.arrow3dSpec or (MEDIA .. "arrow3d-spec")
+		d.baked3d = true
+		d.hd = false
+	else
+		local hd = d.style == "3d" and px > HD_AT
+		d.hd = hd
+		d.baked3d = false
+		body = MEDIA .. (hd and "arrow3d-hd" or "arrow3d")
+		spec = MEDIA .. (hd and "arrow3d-hd-spec" or "arrow3d-spec")
+	end
+	if body == d.sheetTex and spec == d.sheetSpecTex then return false end
+	d.sheetTex, d.sheetSpecTex = body, spec
 	d.sheet:SetTexture(body)
 	d.sheet2:SetTexture(body)
 	d.sheetSpec:SetTexture(spec)
@@ -468,11 +485,7 @@ end
 -- (media.dartEdgeTint: r, g, b).
 ---------------------------------------------------------------------------
 
-local contexts = {
-	live = { ink = {}, glow = {}, key = "polestar", style = "3d" },
-	sandbox = { ink = {}, glow = {}, key = "polestar", style = "3d" },
-}
-local cur = contexts.live
+-- The arrow's theme context table is declared above dialSharp.
 
 -- A colour of the context being painted (Nav's own before its first read).
 local function RGB(name)
@@ -490,8 +503,20 @@ local function themed(lk, fn, ...)
 	return T.DrawAs(lk.theme, lk.scheme, fn, ...)
 end
 
--- The theme as it answers now, into context `ctx`.
-local function readSkin(ctx)
+-- Return the skin ID when nav.arrowStyle explicitly picks a themed 3D arrow
+-- ("skin:<skinId>"), else nil.
+local function skinArrowOverride(rawStyle)
+	if type(rawStyle) == "string" and rawStyle:sub(1, 5) == "skin:" then
+		local id = rawStyle:sub(6)
+		if id ~= "" then return id end
+	end
+	return nil
+end
+
+-- The theme as it answers now, into context `ctx`. When `rawStyle` is
+-- "skin:<skinId>", pull that skin's crafted 3D arrow + particle FX so players
+-- can mix-and-match any themed 3D arrow with any window skin.
+local function readSkin(ctx, rawStyle)
 	Nav.ReadPalette(ctx.ink)
 	local Theme = ns.Theme
 	local media = Theme and Theme.SkinMedia
@@ -500,6 +525,23 @@ local function readSkin(ctx)
 	ctx.dartArt = media and media("dartArt") or nil
 	ctx.dartScale = media and tonumber(media("dartScale")) or nil
 	ctx.dartEdgeTint = media and media("dartEdgeTint") or nil
+	ctx.arrow3d = media and media("arrow3d") or nil
+	ctx.arrow3dSpec = media and media("arrow3dSpec") or nil
+	ctx.arrowParticle = media and media("arrowParticle") or nil
+	ctx.arrowFx = Theme and Theme.SkinArrowFx and Theme.SkinArrowFx() or nil
+	local ov = skinArrowOverride(rawStyle)
+	if ov and Theme then
+		if Theme.LoadSkinAddon then Theme.LoadSkinAddon(ov) end
+		if Theme.DrawAs then
+			Theme.DrawAs(ov, nil, function()
+				local m = Theme.SkinMedia
+				ctx.arrow3d = m and m("arrow3d") or nil
+				ctx.arrow3dSpec = m and m("arrow3dSpec") or nil
+				ctx.arrowParticle = m and m("arrowParticle") or nil
+				ctx.arrowFx = Theme.SkinArrowFx and Theme.SkinArrowFx() or nil
+			end)
+		end
+	end
 	local r, g, b
 	if Theme and Theme.SkinToken then r, g, b = Theme.SkinToken("glow") end
 	ctx.glow[1], ctx.glow[2], ctx.glow[3] = r, g, b
@@ -508,9 +550,11 @@ local function readSkin(ctx)
 	ctx.style = Theme and Theme.SkinArrowStyle and Theme.SkinArrowStyle() or SKIN_ARROW[ctx.key] or "3d"
 end
 
--- The style a setting stands for in context `ctx`: "skin" takes its skin's.
+-- The style a setting stands for in context `ctx`: "skin" takes its skin's;
+-- "skin:<skinId>" uses the 3D pipeline with that skin's crafted 3D arrow.
 local function styleIn(v, ctx)
 	if v == "skin" or v == nil then return ctx.style end
+	if skinArrowOverride(v) then return "3d" end
 	if v == "flat" or v == "halo" or v == "hearth" then return v end
 	return "3d"
 end
@@ -543,9 +587,21 @@ local function dialTint(d, r, g, b, lk)
 	d.body:SetVertexColor(r, g, b, 1)
 	local gr, gg, gb = glowRGB(r, g, b)
 	d.glow:SetVertexColor(gr, gg, gb, min(1, 0.45 * lk.glowStrength))
-	d.sheet:SetVertexColor(r, g, b, 1)
-	d.tintR, d.tintG, d.tintB = r, g, b
-	d.sheet2:SetVertexColor(r, g, b, d.mix > 0 and d.mix or 0)
+	local sr, sg, sb = r, g, b
+	if d.baked3d and type(ns.Get("nav.arrowColor")) ~= "table" then
+		-- Full-colour crafted 3D skin arrow: show in true painted colours while
+		-- travelling, shifting gently toward the arrival colour as you close in.
+		local k = (d.prox or 0) * 0.42
+		if k > 0 then
+			local nr, ng, nb = RGB("arrowNear")
+			sr, sg, sb = 1 + (nr - 1) * k, 1 + (ng - 1) * k, 1 + (nb - 1) * k
+		else
+			sr, sg, sb = 1, 1, 1
+		end
+	end
+	d.sheet:SetVertexColor(sr, sg, sb, 1)
+	d.tintR, d.tintG, d.tintB = sr, sg, sb
+	d.sheet2:SetVertexColor(sr, sg, sb, d.mix > 0 and d.mix or 0)
 	local s = d.style
 	if isSkin(s) then
 		-- A dart in its art's own colours while far, unless the player picked
@@ -589,7 +645,7 @@ local function blend(style, dist, radius, lk)
 	t = t * t * (3 - 2 * t)
 	local ar, ag, ab = RGB("arrow")
 	local sr, sg, sb = RGB("arrowNear")
-	return ar + (sr - ar) * t, ag + (sg - ag) * t, ab + (sb - ab) * t, false
+	return ar + (sr - ar) * t, ag + (sg - ag) * t, ab + (sb - ab) * t, false, t
 end
 
 -- The arrival on a dial (`done`): the house ring and the halo behind it, or
@@ -1254,6 +1310,7 @@ local function setMode(m)
 	dial:SetShown(travel or done or act or idle or routing)
 	grabArea(travel or done or act or idle or routing)
 	showArrow(travel)
+	syncParticles(travel)
 	routingPointed = false
 	dialArrival(D, done, look)
 	if act then halo:SetShown(look.glow) end
@@ -1383,9 +1440,10 @@ end
 
 -- The far colour away, the near colour up close (blend).
 local function applyColor(dist, radius)
-	local r, g, b, near = blend(style, dist, radius, look)
-	if near == D.near and abs(r - tintR) < MIX_STEP and abs(g - tintG) < MIX_STEP and abs(b - tintB) < MIX_STEP then return end
+	local r, g, b, near, prox = blend(style, dist, radius, look)
+	if near == D.near and prox == D.prox and abs(r - tintR) < MIX_STEP and abs(g - tintG) < MIX_STEP and abs(b - tintB) < MIX_STEP then return end
 	D.near = near
+	D.prox = prox or 0
 	tint(r, g, b)
 end
 
@@ -1853,13 +1911,103 @@ end
 ns.RegisterEvent("PLAYER_REGEN_DISABLED", function() inCombat = true; applyAlpha() end)
 ns.RegisterEvent("PLAYER_REGEN_ENABLED", function() inCombat = false; applyAlpha() end)
 
+-- Shared zero-allocation ambient particle emitter for crafted 3D skin arrows:
+-- driven by contexts.live.arrowParticle + contexts.live.arrowFx ("fall", "rise",
+-- "twinkle", and *_add additive variants). Automatically hides on non-3D styles,
+-- non-travel modes, or Reduce Motion.
+local particleHost, particles, particleTex, particleMotion, particleAdd
+local PARTICLE_SPECS = {
+	{ x = -22, y =  14, sz = 11, dur = 3.2, ph = 0.00, drift = -6, sway = 5.5, spin =  1.2 },
+	{ x =  18, y =  10, sz =  9, dur = 2.7, ph = 0.21, drift =  7, sway = 4.8, spin = -1.5 },
+	{ x =  -8, y =  18, sz = 12, dur = 3.6, ph = 0.43, drift =  4, sway = 6.2, spin =  0.9 },
+	{ x =  25, y =   4, sz =  8, dur = 2.4, ph = 0.62, drift =  5, sway = 4.2, spin = -1.8 },
+	{ x = -27, y =   2, sz = 10, dur = 3.0, ph = 0.78, drift = -7, sway = 5.0, spin =  1.4 },
+	{ x =   6, y =  16, sz =  9, dur = 2.8, ph = 0.34, drift = -3, sway = 4.5, spin = -1.1 },
+	{ x = -14, y =   8, sz = 10, dur = 3.4, ph = 0.89, drift =  6, sway = 5.2, spin =  1.3 },
+}
+
+local function particleOnUpdate(_, dt)
+	if not particles then return end
+	local motion = particleMotion or "twinkle"
+	for i = 1, #particles do
+		local p = particles[i]
+		p.t = p.t + dt
+		local f = (p.t / p.dur) % 1
+		local px, py, alpha
+		if motion == "fall" then
+			px = p.x + sin(f * 6.2832 + p.ph * 6.2832) * p.sway + f * p.drift
+			py = p.y - f * 38
+		elseif motion == "rise" then
+			px = p.x + sin(f * 6.2832 + p.ph * 6.2832) * p.sway + f * p.drift
+			py = p.y - 18 + f * 38
+		else
+			px = p.x + sin(f * 6.2832 + p.ph * 6.2832) * (p.sway * 0.75)
+			py = p.y + cos(f * 6.2832 + p.ph * 6.2832) * 5
+		end
+		if f < 0.18 then
+			alpha = f / 0.18
+		elseif f > 0.72 then
+			alpha = (1 - f) / 0.28
+		else
+			alpha = 1
+		end
+		p.tex:ClearAllPoints()
+		p.tex:SetPoint("CENTER", particleHost, "CENTER", px, py)
+		if p.tex.SetRotation then p.tex:SetRotation(p.t * p.spin) end
+		p.tex:SetAlpha(alpha * (particleAdd and 0.92 or 0.86))
+	end
+end
+
+local function syncParticles(travelOn)
+	local fxTex = contexts.live.arrowParticle
+	local on = (travelOn ~= false) and mode == "travel" and style == "3d" and D.baked3d
+		and fxTex ~= nil and not ns.Get("ui.reduceMotion")
+	if not on then
+		if particleHost then
+			particleHost:SetScript("OnUpdate", nil)
+			particleHost:Hide()
+		end
+		return
+	end
+	if not particleHost then
+		particleHost = CreateFrame("Frame", nil, dial)
+		particleHost:SetAllPoints(dial)
+		particleHost:SetFrameLevel(dial:GetFrameLevel() + 2)
+		particles = {}
+		for i = 1, #PARTICLE_SPECS do
+			local sp = PARTICLE_SPECS[i]
+			local t = particleHost:CreateTexture(nil, "OVERLAY", nil, 5)
+			t:SetSize(sp.sz, sp.sz)
+			particles[i] = { tex = t, x = sp.x, y = sp.y, dur = sp.dur, ph = sp.ph, drift = sp.drift, sway = sp.sway, spin = sp.spin, t = sp.ph * sp.dur }
+		end
+	end
+	local fx = contexts.live.arrowFx or "twinkle"
+	local isAdd = fx:sub(-4) == "_add"
+	local motion = isAdd and fx:sub(1, -5) or fx
+	if particleTex ~= fxTex or particleAdd ~= isAdd then
+		particleTex, particleAdd = fxTex, isAdd
+		local blendMode = isAdd and "ADD" or "BLEND"
+		for i = 1, #particles do
+			particles[i].tex:SetTexture(fxTex)
+			particles[i].tex:SetBlendMode(blendMode)
+			particles[i].tex:SetVertexColor(1, 1, 1, 1)
+		end
+	end
+	particleMotion = motion
+	particleHost:Show()
+	particleHost:SetScript("OnUpdate", particleOnUpdate)
+end
+
 -- The 3D sheets for the arrow's size on screen (dialSharp), drawn again
 -- after a swap.
 local function sharpen()
-	if dialSharp(D) then
+	local rawStyle = ns.Get("nav.arrowStyle")
+	local skinPick = rawStyle == "skin" or rawStyle == nil or skinArrowOverride(rawStyle) ~= nil
+	if dialSharp(D, skinPick) then
 		setRotation(curAngle)
 		tint(tintR, tintG, tintB)
 	end
+	syncParticles()
 end
 ns.RegisterEvent("UI_SCALE_CHANGED", sharpen)
 ns.RegisterEvent("DISPLAY_SIZE_CHANGED", sharpen)
@@ -1873,8 +2021,12 @@ do
 		lastYards = nil -- nav.distanceUnit: redraw the distance on the next sample
 		showEta = ns.Get("nav.arrowEta") and true or false
 		if not showEta and mode == "travel" then hideEta() end
-		applyStyle(Arrow.StyleFor(ns.Get("nav.arrowStyle")))
+		local rawStyle = ns.Get("nav.arrowStyle")
+		readSkin(contexts.live, rawStyle)
+		applyStyle(Arrow.StyleFor(rawStyle))
 		sharpen()
+		local T = ns.Theme
+		if T and T.SkinHook then T.SkinHook("arrow", frame, style, Arrow.skinParts) end
 		applyLook()
 		applyPosition()
 		self:Refresh(true)
@@ -1926,8 +2078,10 @@ ns.On("QUEST_TIMER", syncTimer)
 
 do
 	local function onTheme()
-		readSkin(contexts.live)
-		applyStyle(Arrow.StyleFor(ns.Get("nav.arrowStyle")))
+		local rawStyle = ns.Get("nav.arrowStyle")
+		readSkin(contexts.live, rawStyle)
+		applyStyle(Arrow.StyleFor(rawStyle))
+		sharpen()
 		dialText(D, look)
 		labelLines()
 		etaColor()
@@ -2059,9 +2213,11 @@ Arrow.PulseDial = dialPulse          -- (dial, seconds): one frame of the arriva
 -- dial's theme). The theme is look `lk`'s (lk.theme, lk.scheme: the arrow's
 -- own as Arrow.ReadLook reads it, a card's other one), read as it paints.
 local function paintDial(d, lk, s, state, angle, dist, label, eta)
-	readSkin(contexts.sandbox)
+	readSkin(contexts.sandbox, s)
+	local skinPick = (s == "skin" or s == nil or skinArrowOverride(s) ~= nil)
 	s = styleIn(s, contexts.sandbox)
 	if s ~= d.style then d.style, d.shownFrame, d.nextFrame, d.mix, d.lastRot = s, -1, -1, -1, nil end
+	dialSharp(d, skinPick)
 	local travel = state == "travel"
 	d.dial:Show()
 	dialText(d, lk)
@@ -2070,8 +2226,9 @@ local function paintDial(d, lk, s, state, angle, dist, label, eta)
 	dialArrival(d, not travel, lk)
 	d.legIcon:Hide()
 	if travel then
-		local r, g, b, near = blend(s, dist, Nav.DEFAULT_RADIUS or 8, lk)
+		local r, g, b, near, prox = blend(s, dist, Nav.DEFAULT_RADIUS or 8, lk)
 		d.near = near
+		d.prox = prox or 0
 		dialRotate(d, angle or 0)
 		dialTint(d, r, g, b, lk)
 		still.setDist(d, floor(dist + 0.5), lk.metric)
