@@ -1263,6 +1263,7 @@ L["Reset everything: clear every tick and skip for the current guide, also those
 -- L["Switched to Lite Mode: routes, the guide window, pathing, Dungeons and Attunements are on. Switch back anytime with /polestar full or in Settings."] = ""
 -- L["Switch to Lite Mode (routes, guide window, pathing, Dungeons and Attunements)"] = ""
 -- L["Mode: Lite Mode (routes, guide window, pathing, Dungeons and Attunements). Use /polestar full to switch."] = ""
+-- L["Free mode: Your quests"] = ""
 
 -- Theme/Theme.lua
 L["Dusk"] = "Сумерки"

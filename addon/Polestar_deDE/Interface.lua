@@ -765,6 +765,7 @@ L["Polestar is already in Lite Mode (routes, guide window, pathing, Dungeons and
 L["Switched to Lite Mode: routes, the guide window, pathing, Dungeons and Attunements are on. Switch back anytime with /polestar full or in Settings."] = "In den Lite-Modus gewechselt: Routen, Guide-Fenster, Wegfindung, Dungeons und Einstimmungen sind an. Jederzeit zurück mit /polestar full oder in den Einstellungen."
 L["Switch to Lite Mode (routes, guide window, pathing, Dungeons and Attunements)"] = "In den Lite-Modus wechseln (Routen, Guide-Fenster, Wegfindung, Dungeons und Einstimmungen)"
 L["Mode: Lite Mode (routes, guide window, pathing, Dungeons and Attunements). Use /polestar full to switch."] = "Modus: Lite-Modus (Routen, Guide-Fenster, Wegfindung, Dungeons und Einstimmungen). Wechsle mit /polestar full."
+-- L["Free mode: Your quests"] = ""
 
 -- Core/Engine.lua
 L["Quest"] = "Quest"

@@ -880,6 +880,7 @@ L["Show Polestar's memory before and after a full garbage collection"] = "Mostra
 -- L["Switched to Lite Mode: routes, the guide window, pathing, Dungeons and Attunements are on. Switch back anytime with /polestar full or in Settings."] = ""
 -- L["Switch to Lite Mode (routes, guide window, pathing, Dungeons and Attunements)"] = ""
 -- L["Mode: Lite Mode (routes, guide window, pathing, Dungeons and Attunements). Use /polestar full to switch."] = ""
+-- L["Free mode: Your quests"] = ""
 
 -- Core/Data.lua
 L["%s not installed"] = "%s sin instalar"

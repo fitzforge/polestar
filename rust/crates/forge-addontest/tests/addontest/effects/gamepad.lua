@@ -52,6 +52,7 @@ return {
 		-- Run a command (UI/CommandBox.lua): the button opens the command box.
 		["Keybinds & Gamepad:Run a command"] = { press = true, probe = function() local f = UI.CommandBox.Frame() return f ~= nil and f:IsShown() end },
 		["action:POLESTAR_MENU"] = bound("POLESTAR_MENU"),
+		["action:POLESTAR_FREE_QUESTS"] = bound("POLESTAR_FREE_QUESTS"),
 		["action:POLESTAR_OPTIONS"] = bound("POLESTAR_OPTIONS"),
 		["action:POLESTAR_REPORT"] = bound("POLESTAR_REPORT"),
 		-- Pause's key binding, on Guide > Window beside its switch (#1937).
