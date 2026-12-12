@@ -471,19 +471,39 @@ local function trainerServiceSpellId(i)
 end
 
 -- Live trainer services from the open ClassTrainerFrame, without touching the
--- player's trainer filters. -> { byId = { [spellId] = info }, byName = { [name] = info } }
+-- player's trainer filters. -> { byId = { [spellId] = info }, byName = { [name] = info }, authoritative = bool }
 local function liveTrainerServices()
-	local out = { byId = {}, byName = {} }
+	local out = { byId = {}, byName = {}, hasServices = false, hasIds = false, authoritative = false }
 	if not (GetNumTrainerServices and GetTrainerServiceInfo) then return out end
 	for i = 1, GetNumTrainerServices() or 0 do
 		local name, kind = trainerServiceState(i)
 		if kind and kind ~= "header" then
+			out.hasServices = true
 			local cost = tonumber(GetTrainerServiceCost and GetTrainerServiceCost(i)) or 0
 			local sid = trainerServiceSpellId(i)
 			local info = { index = i, cost = cost, state = kind, name = name, id = sid }
-			if sid then out.byId[sid] = info end
+			if sid then
+				out.hasIds = true
+				out.byId[sid] = info
+			end
 			if name and not out.byName[name] then out.byName[name] = info end
 		end
+	end
+	local availableShown = true
+	local getFilter = _G.GetTrainerServiceTypeFilter
+	if getFilter then
+		local ok, shown = pcall(getFilter, "available")
+		if ok then availableShown = shown and true or false end
+	end
+	local hasTooltip = C_TooltipInfo and C_TooltipInfo.GetTrainerService
+	local tf = _G.ClassTrainerFrame
+	local trainerShown = tf and tf.IsShown and tf:IsShown()
+	-- When the Available filter is on at an open class trainer and tooltip spell IDs
+	-- are readable, the live list is authoritative for what can be trained here (#5883):
+	-- hiding "Already Known" omits trained spells from GetNumTrainerServices rather than
+	-- marking them "used".
+	if availableShown and hasTooltip and (out.hasIds or (not out.hasServices and trainerShown and Spells.IsClassTrainerOpen())) then
+		out.authoritative = true
 	end
 	return out
 end
@@ -796,24 +816,38 @@ function Spells.TrainerPlan(level, class, money)
 		local bar = actionBarUsage()
 		local choices = QoL.State().trainerChoice
 		local C = ns.Compat
+		local included = {}
 
 		for lvl = 1, level do
 			for _, e in ipairs(d.byLevel[lvl] or {}) do
 				if raceOk(e, rid) and not known(e.id) then
 					local liveInfo = live.byId[e.id]
-					if not (liveInfo and liveInfo.state == "used") then
-						local ok = true
-						if e.rank > 1 then
+					local liveOk
+					if liveInfo and liveInfo.state == "used" then
+						liveOk = false
+					elseif live.authoritative then
+						liveOk = (liveInfo and liveInfo.state == "available") or (e.prev ~= 0 and included[e.prev]) or false
+					else
+						liveOk = true
+					end
+					if liveOk then
+						local knownName = spellName(e.id)
+						local knownHigher = false
+						if e.rank > 0 and knownName then
+							local b = getBook()[knownName]
+							if b and b.rank >= e.rank then knownHigher = true end
+						end
+						local ok = not knownHigher
+						if ok and e.rank > 1 then
 							if e.prev ~= 0 then
 								ok = priorOk(d, e.prev, level, rid, {})
 							else
 								local b = getBook()
-								local name = spellName(e.id)
-								ok = name ~= nil and b[name] ~= nil
+								ok = knownName ~= nil and b[knownName] ~= nil
 							end
 						end
 						if ok then
-							local name = spellName(e.id) or (liveInfo and liveInfo.name) or ("#" .. e.id)
+							local name = knownName or (liveInfo and liveInfo.name) or ("#" .. e.id)
 							local cost = (liveInfo and liveInfo.cost) or e.cost or 0
 							local item = {
 								id = e.id,
@@ -825,6 +859,7 @@ function Spells.TrainerPlan(level, class, money)
 								serviceIndex = liveInfo and liveInfo.state == "available" and liveInfo.index or nil,
 							}
 							local skipReason = skipReasonFor(e, name, class, d, choices, bar, getBook)
+							included[e.id] = true
 							if skipReason then
 								item.skipReason = skipReason
 								skip[#skip + 1] = item

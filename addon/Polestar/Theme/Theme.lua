@@ -209,9 +209,12 @@ SKIN_PALETTES.blizzard = gamePalette({
 -- 0.09 0.09 0.19, as its grey tile draws it) under the guide window and the
 -- toasts, the dialog box's black over it on the big windows; gold labels
 -- (GameFontNormal), the quest log's gold title highlight for selection and
--- its silver one under the cursor; the resting chat tab's muted gold.
+-- its silver one under the cursor; the resting chat tab's muted gold. The
+-- big windows' detail panes (pane) take the dialog box's black as it reads
+-- over the ground (#05050b in game), not the tooltip colour.
 SKIN_PALETTES.classic = gamePalette({
 	bg = hex("0D0D1C", 0.92), bgBottom = hex("0D0D1C", 0.92), panel = hex("171730", 0.95), menuBg = hex("171730"), sidebar = hex("000000", 0),
+	pane = hex("05050B", 0.95),
 	icon = hex("FFD100"), iconHover = hex("FFFFFF"), tabRest = hex("B8A14F"), rowLabel = hex("FFD100"), navRest = hex("FFD100"),
 	cardTitle = hex("FFD100"),
 	separator = hex("969696", 0.35), divider = hex("969696", 0.25), accentLine = hex("969696", 0.6),
@@ -726,9 +729,12 @@ local HOUSE_EXTRA = {
 	-- Polestar's experimental guides' chip: a scheme or skin without its own
 	-- shows it in its dungeon violet.
 	experimental = "dungeon",
+	-- The ground of a window's detail pane (the guide menu's and Lookup's
+	-- right side): the panel colour, unless the look's windows read darker.
+	pane = "panel",
 }
 -- Those a non-house skin falls back on too.
-local SKIN_EXTRA = { "closeFill", "closeEdge", "closeGlyph", "experimental" }
+local SKIN_EXTRA = { "closeFill", "closeEdge", "closeGlyph", "experimental", "pane" }
 
 -- Menus and popups open over other frames (a panel marked psMenu: the
 -- dropdown menus, a setting's cog, Quick settings; the tooltip too): their
@@ -1081,6 +1087,52 @@ function Theme.Palette()
 	if drawing.pal then return drawing.pal end
 	if not P then P = resolve() end
 	return P
+end
+
+-- Skin `id` (its saved variant; `scheme` for the player's on a look drawn
+-- on Polestar's own) answering for the skin in use while fn(...) runs, as on
+-- a picker card: Theme.SkinId, SkinKey, Palette, Color, SkinMedia,
+-- SkinToken and the fonts give that skin's; nothing is switched, saved or
+-- repainted. The waypoint arrow draws in a theme of its own this way
+-- (nav.arrowTheme, Nav/Arrow.lua). A skin not registered (its addon not
+-- loaded yet), failed or hidden stands for the skin in use, an unknown
+-- scheme for the player's. Its palettes are kept while the live one is,
+-- unless ns.Get answers other values (a profile's card): then each is its
+-- own. -> fn's results
+-- (In a block of its own: off the main chunk's locals.)
+do
+	local drawnAs = { pals = {}, get = ns.Get }
+	local function drawnAsDone(wasId, wasPal, ok, ...)
+		drawing.id, drawing.pal = wasId, wasPal
+		if not ok then error((...), 0) end
+		return ...
+	end
+	function Theme.DrawAs(id, scheme, fn, ...)
+		local live = Theme.SkinId()
+		if not (type(id) == "string" and SKINS[id] and not FAILED[id] and (Theme._testShowHidden or not HIDDEN_SKINS[id])) then id = live end
+		-- A scheme only on a look drawn on Polestar's own that brings none of its own (as the player's scheme).
+		local s = SKINS[id]
+		if s and (baseOf(s) ~= "polestar" or (not s.builtin and field(s, "scheme"))) then scheme = nil end
+		if not (type(scheme) == "string" and (SCHEMES[scheme] or (scheme == "ellesmere" and S))) then scheme = nil end
+		local real = ns.Get == drawnAs.get
+		if real and id == live and not scheme then return fn(...) end
+		local pal
+		if real then
+			local base = Theme.Palette()
+			if drawnAs.base ~= base then drawnAs.base, drawnAs.pals = base, {} end
+			local key = scheme and (id .. "\n" .. scheme) or id
+			pal = drawnAs.pals[key]
+			if not pal then
+				pal = resolve(id, scheme)
+				drawnAs.pals[key] = pal
+			end
+		else
+			pal = resolve(id, scheme)
+		end
+		local wasId, wasPal = drawing.id, drawing.pal
+		drawing.id, drawing.pal = id, pal
+		return drawnAsDone(wasId, wasPal, pcall(fn, ...))
+	end
 end
 
 function Theme.Accent()
