@@ -251,6 +251,75 @@ emit(where())`);
 	assert.equal(out[3].tabs, 1, 'stopped: only your own tab left');
 });
 
+test('Ana on a step that is not one for you (finished guide): the nearest step of yours shows, not "Guide complete"', () => {
+	const out = run(`
+Polestar.RegisterGuide({ id = "test/when", pack = "test", title = "Westbrook", minLevel = 1, maxLevel = 10, steps = {
+	{ title = "Post", goals = { { t = "goto", map = 1429, x = 30.0, y = 80.0, text = "Post" } } },
+	{ title = "Later", when = { { k = "level", op = ">=", n = 99 } }, goals = { { t = "goto", map = 1429, x = 31.0, y = 82.0, text = "Later" } } },
+	{ title = "Farm", goals = { { t = "goto", map = 1429, x = 32.0, y = 84.0, text = "Farm" } } },
+	{ title = "Only", when = { { k = "level", op = ">=", n = 99 } }, goals = { { t = "goto", map = 1429, x = 33.0, y = 85.0, text = "Only" } } },
+} })
+local g = Polestar.Guides.Get("test/when")
+local function at(i)
+	p.receive("Ana-TestRealm", "1P|" .. i .. "|0.4.5|test|1|test/when")
+	p.receive("Ana-TestRealm", "2P|" .. P.StepKey(g, i) .. "|test/when")
+	stub.advance(0.5)
+end
+at(1)
+P.Follow("ana")
+emit(E.GetStepIndex())
+at(2)
+emit({ shown = E.GetStepIndex(), view = E.GetStepView(E.GetStepIndex() or -1) ~= nil, note = P.Following().note })
+at(4)
+emit(E.GetStepIndex())
+at(3)
+emit(P.Following().note or false)
+-- Free mode's guide: not followed, said
+p.receive("Ana-TestRealm", "1P|2|0.4.5|test|1|lookup/free/log")
+p.receive("Ana-TestRealm", "2P|abc|lookup/free/log")
+stub.advance(0.5)
+emit({ note = P.Following().note, shown = E.GetStepIndex() })`);
+	assert.equal(out[0], 1);
+	assert.deepEqual(out[1], { shown: 3, view: true, note: { kind: 'near', title: 'Later' } }, 'the next step that is yours');
+	assert.equal(out[2], 3, 'none after it: the one before');
+	assert.equal(out[3], false, 'back on a step of yours: nothing to say');
+	assert.deepEqual(out[4], { note: { kind: 'free' }, shown: 3 });
+});
+
+test('an item to use for a quest you finished long ago reads as hers while following: open till her quest is', () => {
+	const out = run(`
+Polestar.RegisterGuide({ id = "test/use", pack = "test", title = "Brazier", minLevel = 1, maxLevel = 10, steps = {
+	{ title = "Start", goals = { { t = "goto", map = 1429, x = 30.0, y = 80.0, text = "Start" } } },
+	{ title = "Brazier", goals = { { t = "use", item = 2589, itemName = "Linen Cloth", quest = 7, title = "Kobold Camp Cleanup" } } },
+} })
+w.accept(7, { { text = "Kobold Vermin slain: 0/10", required = 10 } }, "Kobold Camp Cleanup")
+stub.advance(0.5)
+w.finish(7)
+stub.advance(0.5)
+w.turnIn(7)
+stub.advance(1)
+local g = Polestar.Guides.Get("test/use")
+p.receive("Ana-TestRealm", "1S|7:3/10")
+p.receive("Ana-TestRealm", "1P|2|0.4.5|test|1|test/use")
+p.receive("Ana-TestRealm", "2P|" .. P.StepKey(g, 2) .. "|test/use")
+stub.advance(0.5)
+if W.ModalShown() then _G.PolestarModal.Box.Cancel:Click() end
+P.Follow("ana")
+stub.advance(0.5)
+local function goal1()
+	local v = E.GetStepView(E.GetStepIndex())
+	return v and v.goals[1] and v.goals[1].status or false
+end
+emit({ guide = E.GetGuide().id, shown = E.GetStepIndex(), status = goal1() })
+p.receive("Ana-TestRealm", "1|7:10/10")
+stub.advance(1)
+emit(goal1())`);
+	assert.equal(out[0].guide, 'test/use');
+	assert.equal(out[0].shown, 2);
+	assert.notEqual(out[0].status, 'done', 'not done for her: your old hand-in does not count');
+	assert.equal(out[1], 'done');
+});
+
 test('with no guide on, Ana\'s step brings Polestar\'s own offer to join her guide, once; accepting follows her', () => {
 	const out = run(`
 E.SetGuide(nil)

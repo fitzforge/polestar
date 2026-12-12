@@ -134,7 +134,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- Following a party member (Party.Follow): the one notice, the guide being theirs.
 		local P = ns.Party
 		local fw = P and P.Following and P.Following()
-		if fw then return "following", { name = fw.name, step = view and view.index } end
+		if fw then return "following", { name = fw.name, step = view and view.index, note = fw.note } end
 		-- On the way to a nearby service, a dungeon or a trainer (Nav.StartTrip),
 		-- or to a point of the player's own: the way back first.
 		local t = navTrip()
@@ -537,7 +537,28 @@ ns.UI.GuideFrame.Part(function(GF)
 			return h
 		elseif kind == "following" then
 			banner.Icon:SetTexture(Theme.Media("icon-group"))
-			banner.Text:SetText(string.format(L["Following %s"], n.name))
+			-- What can't be followed here, under the name (Party.Following().note).
+			local text = string.format(L["Following %s"], n.name)
+			local note, why = n.note, n.note and n.note.why
+			local line
+			if note and note.kind == "near" then
+				line = note.title and string.format(L["Their step, %s, isn't one for your character: your nearest step shows until they're back on one of yours."], ns.Quoted(note.title) or note.title)
+					or L["Their step isn't one for your character: your nearest step shows until they're back on one of yours."]
+			elseif note and note.kind == "free" then
+				line = L["They're in Free mode, which following doesn't support: its guide is their own quest log. Your guide stays as it is."]
+			elseif note and note.kind == "wait" then
+				line = L["Waiting for their step: they need Polestar with party sync on."]
+			elseif note and why == "c" then
+				line = L["Their guide isn't for your character: your guide stays as it is."]
+			elseif note and why == "s" then
+				line = L["Your copy of their guide lacks their step: your guide stays as it is."]
+			elseif note and why == "room" then
+				line = L["No room for another guide tab: close one to follow them."]
+			elseif note and note.kind == "cant" then
+				line = L["You don't have their guide, or its guide pack is off: your guide stays as it is."]
+			end
+			if line then text = text .. "\n" .. line end
+			banner.Text:SetText(text)
 			placeLink(banner.Jump, L["Stop following"], 0, -4)
 			banner.Close:Hide()
 		elseif kind == "closedTab" then

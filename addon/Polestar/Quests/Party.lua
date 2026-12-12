@@ -1622,6 +1622,54 @@ end
 -- /polestar party unfollow, following again, or them leaving the party.
 ---------------------------------------------------------------------------
 
+-- Their step t of the guide on screen, or, when it isn't one for you (another class's,
+-- a `when` that doesn't hold for you, work of yours long done: Engine.Goto refuses it), the
+-- nearest that is, the next first (they get there), else the one before; your own guide
+-- finished, the window would read "Guide complete" on their step. -> the step shown, or nil.
+local function showNear(t)
+	local E = ns.Engine
+	local g = E.GetGuide()
+	local n = g and g.steps and #g.steps or 0
+	local function try(s)
+		if E.GetStepIndex() ~= s then E.FollowRun(E.Goto, s) end
+		return E.GetStepIndex() == s
+	end
+	-- (each move fires STEP_CHANGED, whose followHold would put the step before back)
+	local was = follow and follow.moving
+	if follow then follow.moving = true end
+	local found
+	for s = t, n do if try(s) then found = s break end end
+	if not found then for s = t - 1, 1, -1 do if try(s) then found = s break end end end
+	if follow then follow.moving = was end
+	return found
+end
+
+-- A step's title as the window writes it: {npc:123} and the like by name (the guide's own
+-- names, else the client's), the tokens it can't name left out.
+local function stepTitle(g, t)
+	local step = g and g.steps and g.steps[t]
+	local title = step and step.title
+	if type(title) ~= "string" or title == "" then return nil end
+	local N, names = ns.Names, type(g.names) == "table" and g.names or nil
+	return (title:gsub("{(%a+):(%d+)}", function(kind, id)
+		local name = names and names[kind .. ":" .. id]
+		if not name and N and N.Get then name = N.Get(kind, tonumber(id)) end
+		return name or ""
+	end))
+end
+
+-- What the guide window says under "Following <name>" (Party.Following().note): nil on their
+-- step, else { kind = "near" (their step isn't one for you: yours nearest, `title` theirs),
+-- "free" (they're in Free mode), "wait" (no step heard yet), "cant" (`why`: "c" not for your
+-- character, "s" your copy lacks it, "g" you don't have their guide, "room" no tab free) }.
+local function setNote(note)
+	if not follow then return end
+	local old = follow.note
+	local same = (old == nil and note == nil) or (old and note and old.kind == note.kind and old.title == note.title and old.why == note.why)
+	follow.note = note
+	if not same then ns.Fire("PARTY_FOLLOW_CHANGED", follow.name) end
+end
+
 -- Their step on your screen now, if it changed since the last move.
 local function followMove(force)
 	if not follow then return end
@@ -1629,13 +1677,24 @@ local function followMove(force)
 	local at = m and m.at
 	if not at then
 		if force then ns.Print(ns.L["Waiting for %s's step: they need Polestar with party sync on."]:format(follow.name)) end
+		setNote({ kind = "wait" })
 		return
 	end
 	local sig = tostring(at.guide) .. "|" .. tostring(at.key)
 	if sig == follow.sig and not force then return end
 	local L, E = ns.L, ns.Engine
+	-- Free mode's guide is built from each player's own quest log: theirs is no step of yours.
+	if ns.Free and ns.Free.IsGuide and ns.Free.IsGuide(at.guide) then
+		if follow.told ~= sig then
+			follow.told = sig
+			ns.Print(L["Can't follow %s here: they're in Free mode, whose guide is their own quest log."]:format(follow.name))
+		end
+		setNote({ kind = "free" })
+		return
+	end
 	local offer, why = Party.SyncOffer(at, follow.key)
 	if not offer then
+		setNote({ kind = "cant", why = why })
 		if follow.told ~= sig then
 			follow.told = sig
 			if why == "c" then
@@ -1673,6 +1732,7 @@ local function followMove(force)
 			follow.told = sig
 			ns.Print(L["No room for another guide tab: close one to follow %s."]:format(follow.name))
 		end
+		setNote({ kind = "cant", why = "room" })
 		return
 	end
 	-- A tab opened for them goes again when following ends (Party.RestoreOwn) or they move on.
@@ -1681,8 +1741,10 @@ local function followMove(force)
 	if not (g and g.id == id) then return end
 	local t = Party.StepFor(g, at)
 	if not t then return end
-	follow.sig, follow.told, follow.step, follow.guide = sig, nil, t, id
-	if E.GetStepIndex() ~= t then E.FollowRun(E.Goto, t) end
+	follow.sig, follow.told, follow.guide = sig, nil, id
+	local shown = showNear(t)
+	follow.step = shown or t
+	setNote(shown ~= t and { kind = "near", title = stepTitle(g, t) } or nil)
 end
 
 -- Their step back on screen when something else moved the view (a tab the
@@ -1696,7 +1758,7 @@ local function followHold()
 		g = E.GetGuide()
 		if not g or g.id ~= follow.guide then return end
 	end
-	if E.GetStepIndex() ~= follow.step then E.FollowRun(E.Goto, follow.step) end
+	if E.GetStepIndex() ~= follow.step then follow.step = showNear(follow.step) or follow.step end
 end
 
 -- The member's state of goal `goal` (Engine's goalView asks while following):
@@ -1742,7 +1804,16 @@ local function theirGoal(_, _, goal, status, cur, max)
 		local have = c[1] < top and c[1] or top
 		return have >= top and "done" or open, have, top
 	end
-	return status, cur, max
+	-- Other work for a quest (an item to use, a thing to click, a place to reach for it): done when
+	-- they handed it in, or every line of it in their log is; else open, whatever you did of it.
+	if handed then return "done", cur, max end
+	if counts and #counts > 0 then
+		for _, c in ipairs(counts) do
+			if c[1] < c[2] then return open, cur, max end
+		end
+		return "done", cur, max
+	end
+	return open, cur, max
 end
 
 -- The same for the Engine's done answer (goalDone, while the window or the arrow reads): done, cur, max, label, kind.
@@ -1819,7 +1890,7 @@ Party.FollowMove = followMove
 
 -- The member followed: { key, name } | nil.
 function Party.Following()
-	return follow and { key = follow.key, name = follow.name } or nil
+	return follow and { key = follow.key, name = follow.name, note = follow.note } or nil
 end
 
 -- Follow a member by (the start of) their name; with no name, the one other
