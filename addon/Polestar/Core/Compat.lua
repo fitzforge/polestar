@@ -608,13 +608,14 @@ end
 -- lines "%s : %d/%d |4personnage tué:personnages tués;" (a grammar escape the
 -- log resolves by the count; the space before the colon at times a no-break
 -- one): the escape is not part of the name, the no-break space is a space.
-function Compat.ObjectiveLabel(text)
+-- keepSlain: the line's words to show, "Gnolls slain" kept whole (#5945).
+function Compat.ObjectiveLabel(text, keepSlain)
 	if type(text) ~= "string" then return "" end
 	local s = text:gsub("|4[^|;]*;", ""):gsub("\194\160", " ")
 	s = s:gsub("^%s*%d+%s*/%s*%d+%s+", ""):gsub("[%s:]+%d+%s*/%s*%d+%s*$", "")
 	s = s:gsub("^%s+", ""):gsub("%s+$", "")
 	if s == "slain" or s:match("^%d+%s*/%s*%d+$") then return "" end
-	return (s:gsub("%s+slain$", ""))
+	return keepSlain and s or (s:gsub("%s+slain$", ""))
 end
 
 function Compat.GetQuestTitle(questID)
@@ -1135,14 +1136,16 @@ function Compat.ItemLink(itemID)
 	return nil
 end
 
--- An item's class and subclass (C_Item.GetItemInfoInstant: the client knows
--- them without the item being cached), or nil when it does not know the item.
+-- An item's class, subclass and equip slot ("INVTYPE_BODY"; "" when it is
+-- not worn) (C_Item.GetItemInfoInstant: the client knows them without the
+-- item being cached), or nil when it does not know the item.
 function Compat.ItemKind(itemID)
 	local fn = type(itemID) == "number" and C_Item and C_Item.GetItemInfoInstant
 	if not fn then return nil end
-	local ok, id, _, _, _, _, classID, subclassID = pcall(fn, itemID)
+	local ok, id, _, _, equipLoc, _, classID, subclassID = pcall(fn, itemID)
 	if not (ok and id) then return nil end
-	return classID, subclassID
+	if type(equipLoc) ~= "string" or isSecret(equipLoc) then equipLoc = "" end
+	return classID, subclassID, equipLoc
 end
 
 -- An item's level (C_Item.GetItemInfo's itemLevel) from its id or link, or

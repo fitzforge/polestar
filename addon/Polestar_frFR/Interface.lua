@@ -2039,6 +2039,7 @@ L["The XP tracker is off (Settings > Quality of Life > Leveling)."] = "Le suivi 
 -- L["%d earlier levels saved: /polestar xp all"] = ""
 -- L["No finished level saved yet: each level is saved when you reach the next."] = ""
 -- L["%d levels: %s, %s, %s"] = ""
+-- L["Level %d in %s, %s, %s."] = ""
 
 -- QoL/Vendor.lua
 L["Not enough money to repair (%s)."] = "Pas assez d'argent pour réparer (%s)."
@@ -2279,6 +2280,8 @@ L["While the route's next leg is your Hearthstone, a teleport or an item, a butt
 -- L["One-Hand"] = ""
 
 -- L["Shows XP from completed quests you can turn in on the game's XP bar and in its tooltip. Right-click the bar to choose which quests count."] = ""
+-- L["Disenchanting on item tooltips"] = ""
+-- L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."] = ""
 
 -- Lookup/Sources.lua
 L["Alliance only"] = "Alliance uniquement"
@@ -2976,6 +2979,11 @@ L["Then: %s"] = "Ensuite : %s"
 -- L["Takes the guide's check off the list."] = ""
 -- L["Moved on before its end? The list shows it finished."] = ""
 -- L["The guides window only: its scale and its text size. Right-click resets the scale."] = ""
+-- L["All in hand"] = ""
+-- L["%d to gather"] = ""
+-- L["about %s"] = ""
+-- L["about %s (%d of %d priced)"] = ""
+-- L["Materials"] = ""
 
 -- UI/Lookup.lua
 L["Companion"] = "Mascotte"
@@ -3880,6 +3888,8 @@ L["Also an item another open guide tab asks for on its current step (a Cooking g
 -- L["Switch to Full Mode"] = ""
 -- L["switch between Lite Mode and Full Mode"] = ""
 -- L["Full or Lite mode, and the language Polestar shows."] = ""
+-- L["Show the way with the game's marker"] = ""
+-- L["Sets the game's own waypoint where the arrow leads, the flight master or the dock first on a journey, and shows the game's marker for it in the world, with its distance, in the arrow's place. Where the game can't put a waypoint, or tracks something else, the arrow is back. A map pin you set is never replaced."] = ""
 
 -- Rares/Rares.lua
 L["Raid warning"] = "Avertissement de raid"
@@ -4685,9 +4695,6 @@ L["Last played"] = "Dernière partie"
 L["Most rested"] = "Plus reposé"
 L["None yet"] = "Aucun pour l'instant"
 L["Gold"] = "Or"
-L["Fully rested (%s levels)"] = "Repos complet (%s niveaux)"
-L["+%d%% · not at an inn, slower"] = "+%d%% · hors auberge, plus lent"
-L["+%s rested"] = "+%s reposé"
 L["Playing"] = "En jeu"
 L["Level %d %s %s"] = "Niveau %d %s %s"
 L["Playing now"] = "En jeu maintenant"

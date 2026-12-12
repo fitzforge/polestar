@@ -1119,23 +1119,28 @@ W.Capsule, W.Pill = capsule, capsule
 -- A small labelled capsule: level ranges, races, states. kind: "neutral" |
 -- "accent" | "success" | "warning" (the release stage) | "dungeon" (group
 -- content) | "experimental" (one of Polestar's experimental guides: its own
--- purple, the `experimental` token of every look).
+-- purple, the `experimental` token of every look). scale: its height,
+-- padding and text against the usual chip's (a tight row: 0.75).
 W.CHIP_H = 20
-function W.Chip(parent)
+function W.Chip(parent, scale)
 	local c = CreateFrame("Frame", nil, parent)
-	c:SetHeight(W.CHIP_H)
-	c.Bg = capsule(c, 40, W.CHIP_H)
+	c.psScale = scale or 1
+	local h = W.CHIP_H * c.psScale
+	c:SetHeight(h)
+	c.Bg = capsule(c, 40, h)
 	c.Bg:SetAllPoints(c)
 	c.Text = W.Text(c, "caption", "textDim")
+	if scale then Theme.SetFontScale(c.Text, scale) end
 	c.Text:SetPoint("CENTER", c, "CENTER", 0, 0)
 	return c
 end
 
 function W.SetChip(c, text, kind)
 	c.Text:SetText(text)
-	local w = floor(c.Text:GetStringWidth() + 18 + 0.5)
+	local k = c.psScale or 1
+	local w = floor(c.Text:GetStringWidth() + 18 * k + 0.5)
 	c:SetWidth(w)
-	c.Bg:SetSize(w, W.CHIP_H)
+	c.Bg:SetSize(w, W.CHIP_H * k)
 	if kind == "accent" then
 		local r, g, b = Theme.Accent()
 		c.Bg:SetColor(r, g, b, 0.16)
@@ -1231,13 +1236,6 @@ end
 local function refreshList(list)
 	if not list then return end
 	for i = 1, #list do list[i]:Refresh() end
-end
-
--- The same when every setting may have changed (a profile switched, a page
--- or section reset): the rows that show now, the rest as they show.
-local function refreshListShown(list)
-	if not list then return end
-	for i = 1, #list do W.RefreshShown(list[i]) end
 end
 
 -- A row hidden when every row refreshes waits for its next showing (its
@@ -3162,7 +3160,7 @@ end
 -- The label's column and the gap to its control; under BESIDE.MIN the half
 -- keeps the right-aligned layout. One table each, for the main chunk's
 -- locals budget.
-local BESIDE = { COL = 196, MIN = 120, GAP = 10, xs = {}, taken = {}, none = {} }
+local BESIDE = { COL = 196, WIDE = 248, WIDE_FROM = 560, MIN = 120, GAP = 10, xs = {}, taken = {}, none = {} }
 -- The extras' columns right of the zone, left to right, and their widths.
 local COLUMNS = { order = { "swatch", "switch", "cog", "move" },
 	w = { swatch = COMPACT_CHIP, switch = TOGGLE_W + 8, cog = COMPACT_CHIP, move = COMPACT_CHIP } }
@@ -3236,7 +3234,11 @@ function W.LayoutCompact(row, width)
 	-- (#4312): trim its label column by the same amount so its slider or
 	-- control lines up with the unindented rows above and below it.
 	local indent = rawget(row, "psIndent") or 0
-	local labelW = min(BESIDE.COL - indent, width - 2 * HALF_PAD - BESIDE.GAP - past)
+	-- A wide half (the settings window's two columns at its usual size) gives
+	-- its label more room: at 196 px the longer names wrapped to two cramped
+	-- lines while the control stood in a half more than half empty.
+	local col = width >= BESIDE.WIDE_FROM and BESIDE.WIDE or BESIDE.COL
+	local labelW = min(col - indent, width - 2 * HALF_PAD - BESIDE.GAP - past)
 	local info = rawget(row, "Info")
 	local lw
 	if row.psAligned and labelW >= 1 and labelW + indent >= BESIDE.MIN then
