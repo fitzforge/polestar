@@ -3134,6 +3134,14 @@ function Dungeons.KeySteps(key)
 					for _, g in ipairs(s.goals) do
 						if not (g.t == "goto" and g.entrance) then goals[#goals + 1] = g end
 					end
+					-- The prison cells are inside BRD and one key covers the party.
+					-- Keep the dedicated key guide intact (#6184).
+					if a.id == "prison-cell-key" and a.need == "one" and goals[1] and goals[1].t == "collect" then
+						s = copyItemStep(s)
+						s.onEntry = true
+						s.goals[1].optional = true
+						s.goals[1].note = L["One in the group is enough"]
+					end
 					if #goals == #s.goals then
 						steps[#steps + 1] = s
 					elseif #goals > 0 then
@@ -3252,7 +3260,9 @@ function Dungeons.PickupGuide(key)
 		for _, g in ipairs(s.goals or {}) do
 			if g.t == "accept" then accepts = true elseif g.t ~= "note" then accepts = nil; break end
 		end
-		if accepts and prev and sameStop(prev.goals, s.goals) and not titleTwice(prev.goals, s.goals) then
+		if s.onEntry then
+			for _, g in ipairs(s.goals) do last.goals[#last.goals + 1] = g end
+		elseif accepts and prev and sameStop(prev.goals, s.goals) and not titleTwice(prev.goals, s.goals) then
 			for _, g in ipairs(s.goals) do prev.goals[#prev.goals + 1] = g end
 			if s.note then prev.note = prev.note and (prev.note .. " " .. s.note) or s.note end
 		else
