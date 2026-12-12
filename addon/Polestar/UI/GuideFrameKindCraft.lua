@@ -31,7 +31,8 @@ local ADDON, ns = ...
 ns.UI.GuideFrame.Part(function(GF)
 	local UI, Theme, W, L = ns.UI, ns.Theme, ns.Widgets, ns.L
 	local ceil, floor, max, min, format = math.ceil, math.floor, math.max, math.min, string.format
-	local DOT = "  \194\183  "
+	-- No-break spaces before the dot: a wrapped line ends on the dot, never starts with it.
+	local DOT = "\194\160\194\160\194\183  "
 	-- The addons a price can come from (Materials.Price's source), by their own names.
 	local PRICE_FROM = { auctionator = "Auctionator", broker = "Forever Price Broker", profiteer = "Forever Profiteer", tsm = "TSM" }
 	local PAD, TEXT_X = 14, 38
@@ -1327,6 +1328,24 @@ ns.UI.GuideFrame.Part(function(GF)
 		return l
 	end
 	GF.PickLabel = pickLabel
+	local function bagWarnRow(f)
+		local r = rawget(f, "BagWarn")
+		if r then return r end
+		r = CreateFrame("Frame", nil, f)
+		r.Icon = glyph(r, "note", 12, "warning")
+		r.Text = W.Text(r, "small", "warning")
+		r.Text:SetWordWrap(true)
+		r.psMeasure = function(self, w)
+			self.Icon:ClearAllPoints()
+			self.Icon:SetPoint("TOPLEFT", self, "TOPLEFT", PAD + 2, -7)
+			self.Text:ClearAllPoints()
+			self.Text:SetPoint("TOPLEFT", self, "TOPLEFT", TEXT_X, -6)
+			self.Text:SetWidth(max(40, w - TEXT_X - PAD))
+			return floor(6 + self.Text:GetStringHeight() + 4)
+		end
+		f.BagWarn = r
+		return r
+	end
 	-- A way's row: a click picks it; its button leads the arrow there ("Guide me") or puts it on the buy list: the
 	-- search at an open Auction House, else ("Guide me") the arrow to the nearest auctioneer.
 	local function wayRow(f, i)
@@ -1461,6 +1480,22 @@ ns.UI.GuideFrame.Part(function(GF)
 			end
 			-- The gathering way taken: its spawn markers' line and switch under the areas (none for a material bought).
 			paintSpawns(f, 16, compact)
+			local bs = m.bagShort
+			if bs and bs.need and bs.free ~= nil then
+				local bw = bagWarnRow(f)
+				local text
+				if bs.free == 0 then
+					text = bs.need == 1 and L["Needs 1 bag slot (bags are full)"] or format(L["Needs %d bag slots (bags are full)"], bs.need)
+				else
+					text = format(L["Needs %d bag slots (%d free)"], bs.need, bs.free)
+				end
+				bw.Text:SetText(text)
+				bw.psIndent = 0
+				bw:Show()
+				list[#list + 1] = bw
+			elseif rawget(f, "BagWarn") then
+				f.BagWarn:Hide()
+			end
 			for i = ni + 1, #f.Items do f.Items[i]:Hide() end
 			for i = nw + 1, #f.Ways do f.Ways[i]:Hide() end
 			for i = na + 1, #f.Areas do f.Areas[i]:Hide() end
@@ -2219,6 +2254,16 @@ ns.UI.GuideFrame.Part(function(GF)
 		ns.On("DISENCHANT_BAG_CHANGED", function() if GF.RegionShown("disenchant") then again() end end)
 		-- The areas: their ranking, the arrow's area, the mined-out line (Engine's AREA_CHANGED).
 		ns.On("AREA_CHANGED", function() if GF.RegionShown("get") or GF.RegionShown("areas") then again() end end)
+		-- Bag space on a get step (#3650): freeing or filling unrelated bag slots skips Engine's ItemsChanged check.
+		ns.RegisterEvent("BAG_UPDATE_DELAYED", function()
+			if not GF.RegionShown("get") then return end
+			local m = GF.RegionModel("get")
+			local was = m and m.bagShort
+			local now = m and KC() and KC().BagShortage and KC().BagShortage(m.items)
+			if (was and was.need) ~= (now and now.need) or (was and was.free) ~= (now and now.free) then
+				again()
+			end
+		end)
 		-- Open <Profession> (secure) shows or hides only out of combat: once the fight ends.
 		ns.RegisterEvent("PLAYER_REGEN_ENABLED", function()
 			if secure and secure.psSlot then placeSecure(secure.psSlot) end

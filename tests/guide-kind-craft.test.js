@@ -1356,3 +1356,13 @@ emit({
 	assert.equal(out.empty.ways, 2, 'gather and buy choices return once bank and mail are empty');
 	assert.equal(out.empty.areas, 2, 'fishing areas return once bank and mail are empty');
 });
+
+test('a way row\'s separator dot stays with the word before it, so a wrapped line never starts with a dot', () => {
+	const out = run('', `${GET_ROWS}
+GF.Layout(); stub.advance(1)
+local f, text = GF.RegionFrame("get"), nil
+for _, r in ipairs(f.List) do if r:IsShown() and r.psWay and r.psWay.way == "gather" then text = r.Sub:GetText() end end
+emit({ text = text })`);
+	assert.ok(out.text.includes('·'), 'the farm line has its separators');
+	assert.ok(!/ ·/.test(out.text.replaceAll(' ', '#')), 'no ordinary space sits before a dot');
+});

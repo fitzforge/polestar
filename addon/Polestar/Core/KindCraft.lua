@@ -45,6 +45,52 @@ local function quality(item)
 	return C().GetItemQuality and C().GetItemQuality(item) or nil
 end
 
+local function itemStackSize(item)
+	local fn = (C_Item and C_Item.GetItemInfo) or _G.GetItemInfo
+	if fn and item then
+		local ok, _, _, _, _, _, _, _, stack = pcall(fn, item)
+		if ok and type(stack) == "number" and stack >= 1 then return stack end
+	end
+	return 20
+end
+
+local function freeBagSlots()
+	local fn = (C_Container and C_Container.GetContainerNumFreeSlots) or _G.GetContainerNumFreeSlots
+	if not fn then return nil end
+	local total, seen = 0, false
+	for bag = 0, 4 do
+		local ok, free, family = pcall(fn, bag)
+		if ok and type(free) == "number" then
+			seen = true
+			if family == nil or family == 0 then total = total + free end
+		end
+	end
+	return seen and total or nil
+end
+
+-- Bag space check for a get step's remaining materials (#3650): returns
+-- { need, free } when the remaining stacks exceed free standard bag slots, else nil.
+local function bagShortage(list)
+	local free = freeBagSlots()
+	if not free then return nil end
+	local need = 0
+	for _, e in ipairs(list) do
+		if not e.done then
+			local missing = max(0, (e.need or 0) - (e.have or 0))
+			if missing > 0 then
+				local stack = itemStackSize(e.item)
+				local rem = bags(e.item) % stack
+				local room = rem > 0 and (stack - rem) or 0
+				local extra = max(0, missing - room)
+				if extra > 0 then need = need + ceil(extra / stack) end
+			end
+		end
+	end
+	if need > free then return { need = need, free = free } end
+	return nil
+end
+KC.BagShortage = bagShortage
+
 -- A profession's name in the client's language.
 function KC.SkillName(line)
 	local Nearby = ns.Nav and ns.Nav.nearby
@@ -1008,7 +1054,7 @@ M.get = function(view, kind)
 		end
 		e.taken = nil
 	end
-	return { items = list, covers = covers }
+	return { items = list, covers = covers, bagShort = bagShortage(list) }
 end
 
 -- A specialisation choice (a step whose `spec` goals each pick one: docs/GUIDE_FORMAT.md, "Specialisations"): the

@@ -85,7 +85,7 @@ Slash commands:
 
 ## Releasing
 
-Releases are automated by `.github/workflows/release.yml`.
+Inside the Polestar repository there is no release workflow for this folder: Polestar's own release zip carries it (`Polestar_Arcade` in `rust/crates/forge-release/src/addons.rs`; `tools/`, `curseforge/` and `src/FreedoomArcade.toc` stay out of the zip). The steps below are for the standalone Freedoom Arcade addon, and `tools/package.py` zips its build.
 
 1. Bump `## Version` in `src/FreedoomArcade.toc`.
 2. Add a matching `## x.y.z` section to `CHANGELOG.md`.
@@ -117,7 +117,7 @@ Both images are made by `tools/make_logo.py` from Freedoom's logo, big font and 
 
 ## Testing offline
 
-`tools/mock_wow.lua` is a small mock of the WoW UI API plus a software rasterizer for the textures it creates. It lets the real addon code run and take screenshots under LuaJIT:
+`tools/mock_wow.lua` (in this folder) is a small mock of the WoW UI API plus a software rasterizer for the textures it creates. It lets the real addon code run and take screenshots under LuaJIT:
 
 ```sh
 export WOWDOOM_ADDONS="$(pwd)/build"

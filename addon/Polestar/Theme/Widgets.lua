@@ -4781,6 +4781,12 @@ function W.ScaleSetting(path)
 	return min(SCALE_HI, max(SCALE_LO, v))
 end
 
+-- Extra room the close button keeps on its left for the gamepad's B chip
+-- (UI/Gamepad.lua sets Close.psPadRoom): the tools stand clear of it.
+function W.CloseRoom(f)
+	return tonumber(rawget(f.Close, "psPadRoom")) or 0
+end
+
 function W.HeaderScale(f, path, label, tip)
 	local head = f.Header
 	local t = CreateFrame("Frame", nil, head)
@@ -4837,11 +4843,11 @@ function W.HeaderScale(f, path, label, tip)
 			for _, w in ipairs(rawget(f, "psHeadTools") or {}) do
 				if rawget(w, "psHeadAfterScale") and w:IsShown() then
 					w:ClearAllPoints()
-					w:SetPoint("RIGHT", prev, "LEFT", -14, 0)
+					w:SetPoint("RIGHT", prev, "LEFT", -(14 + (prev == f.Close and W.CloseRoom(f) or 0)), 0)
 					afterN, prev = afterN + 1, w
 				end
 			end
-			t:SetPoint("RIGHT", prev, "LEFT", -14, 0)
+			t:SetPoint("RIGHT", prev, "LEFT", -(14 + (prev == f.Close and W.CloseRoom(f) or 0)), 0)
 		else
 			t:SetPoint("TOPRIGHT", head, "TOPRIGHT", -SHELL.pad, -16)
 		end
@@ -4855,7 +4861,7 @@ function W.HeaderScale(f, path, label, tip)
 				if left then
 					w:SetPoint("RIGHT", left, "LEFT", -(rawget(w, "psHeadGap") or 16), 0)
 				elseif f.Close:IsShown() and inHeader then
-					w:SetPoint("RIGHT", f.Close, "LEFT", -14, 0)
+					w:SetPoint("RIGHT", f.Close, "LEFT", -(14 + W.CloseRoom(f)), 0)
 				else
 					w:SetPoint("RIGHT", head, "TOPRIGHT", -SHELL.pad, -26)
 				end
@@ -4870,7 +4876,7 @@ function W.HeaderScale(f, path, label, tip)
 			if gives then search:SetWidth(own) end
 			local edge = 16
 			for _, w in ipairs(f.psHeadTools) do if w:IsShown() then edge = edge + (afterScale(w) and 14 or (rawget(w, "psHeadGap") or 16)) + w:GetWidth() end end
-			edge = edge + (t:IsShown() and t:GetWidth() or 0) + ((f.Close:IsShown() and inHeader) and (12 + 28 + 14) or (SHELL.pad + 16))
+			edge = edge + (t:IsShown() and t:GetWidth() or 0) + ((f.Close:IsShown() and inHeader) and (12 + 28 + 14 + W.CloseRoom(f)) or (SHELL.pad + 16))
 			local mainW = tonumber(rawget(f, "psMainW")) or head:GetWidth()
 			local need = math.ceil(textWidth(f.Title))
 			if gives then
@@ -5051,11 +5057,11 @@ function W.HeaderScaleButton(f, path, label, tip, textPath, textLabel)
 		-- Paired with the close button (the star's gap); in the game's looks the
 		-- frame's own close stands where the hidden one would, so the same place.
 		if inHeader then
-			t:SetPoint("RIGHT", f.Close, "LEFT", -4, 0)
+			t:SetPoint("RIGHT", f.Close, "LEFT", -(4 + W.CloseRoom(f)), 0)
 		else
 			t:SetPoint("TOPRIGHT", head, "TOPRIGHT", -12, -12)
 		end
-		f.Title:SetPoint("TOPRIGHT", head, "TOPRIGHT", -(12 + 28 + 4 + 28 + 16), -32)
+		f.Title:SetPoint("TOPRIGHT", head, "TOPRIGHT", -(12 + 28 + 4 + 28 + 16 + W.CloseRoom(f)), -32)
 	end
 	return t
 end
