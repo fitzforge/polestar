@@ -312,8 +312,7 @@ fn a_compact_window_s_step_browser_grows_to_the_height_cap_at_every_ui_scale() {
 						local opened, view, scroll = GF.frame:GetHeight(), SL.frame:GetHeight(), SL.scroll:GetVerticalScroll()
 						-- The steps whose whole card is in sight.
 						local cards = 0
-						for i = 1, SL.n do
-							local r = SL.rows[i]
+						for _, r in ipairs(SL.rows) do
 							local _, _, _, _, oy = r:GetPoint(1)
 							local t = -(oy or 0) - scroll
 							if r:IsShown() and t >= 0 and t + r:GetHeight() <= view + 0.5 then cards = cards + 1 end

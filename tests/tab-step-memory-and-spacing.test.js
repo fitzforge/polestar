@@ -54,6 +54,7 @@ SL.Layout = function(...)
 end
 
 -- Click row for step 21 (20 steps away)
+Polestar.Widgets.ScrollTo(SL.scroll, SL.top[21])
 local r21 = SL.rowOf[21]
 assert(r21, "row 21 missing")
 r21:GetScript("OnClick")(r21, "LeftButton")
@@ -68,6 +69,7 @@ local after21 = {
 -- Clicking step 10 (skipped) looks at it without un-skipping it.
 stepChanges, slLayouts = 0, 0
 SL.Toggle(true)
+Polestar.Widgets.ScrollTo(SL.scroll, SL.top[10])
 local r10 = SL.rowOf[10]
 slLayouts = 0
 r10:GetScript("OnClick")(r10, "LeftButton")
