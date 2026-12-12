@@ -682,7 +682,12 @@ fn the_profiles_tab_shows_a_card_per_profile_a_click_selects_and_use_switches_ne
 	let out = run_page(
 		r#"local first = PV.Shown()
 		local tabs = {}
-		for _, b in ipairs(PolestarOptions.tabButtons) do if b:IsShown() then tabs[#tabs + 1] = b.Label:GetText() end end
+		local ft = rawget(PolestarOptions, "FolderTabs")
+		if ft and ft:IsShown() then
+			for _, b in ipairs(ft.buttons or {}) do if b:IsShown() then tabs[#tabs + 1] = b.psTip or b.Label:GetText() end end
+		else
+			for _, b in ipairs(PolestarOptions.tabButtons) do if b:IsShown() then tabs[#tabs + 1] = b.Label:GetText() end end
+		end
 		-- Settings window v2: section cards, 36px one-line rows, help in the tooltip only.
 		local layout = { tabs = tabs, cards = { v.ListCard.Title:GetText(), v.CharCard.Title:GetText(), v.SelCard.Title:GetText() },
 			heights = { v.Profile:GetHeight(), v.ForChar:GetHeight(), v.UsedBy:GetHeight(), v.Changed:GetHeight() },
@@ -799,7 +804,7 @@ fn a_new_profile_starts_from_the_current_settings_unless_defaults_is_picked() {
 	assert_eq!(out["asked"], "Your current settings", "the current settings unless the player picks otherwise");
 	assert_eq!(out["mine"], json!(["Mine", 1.2, "hearth", false]), "the new profile in use, the setup carried, the question gone");
 	assert_eq!(out["picked"], "Defaults");
-	assert_eq!(out["fresh"], json!(["Fresh", 1, "polestar"]), "Defaults: every setting at its default");
+	assert_eq!(out["fresh"], json!(["Fresh", 1, "celestial"]), "Defaults: every setting at its default");
 	assert_eq!(out["again"], "Your current settings", "each new profile asks afresh");
 	assert_eq!(out["copying"], false, "Copy copies the profile it is of: no question");
 	assert_eq!(out["default"], json!([1.2]), "the profile it started from keeps its own");

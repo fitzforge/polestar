@@ -1102,4 +1102,37 @@ fn the_undercity_and_thunder_bluff_are_sided_by_height_near_their_lifts_not_by_t
 	assert_eq!(out["footClient"], 1412, "the client's height sides the player");
 }
 
+// #5993: Blackmaw Hold's entrance in northern Azshara (1447 @35.0,23.5) lies under a mountain ridge whose 2D
+// walking-map chunk ZoneAt tags as Winterspring (1452). No crossing or open border joins Azshara and Winterspring, so
+// mapZoneOf keeps the target on Azshara's map rather than routing from Moonglade to Tainted Foothills (Mount Hyjal)
+// and straight across the ridge from the Winterspring crossing.
+#[test]
+fn a_target_whose_walking_map_chunk_lies_in_an_unconnected_neighbouring_zone_stays_on_its_own_map_5993() {
+	let out = run_raw(
+		r#"
+		local N = Polestar.Nav
+		N.danger.ZoneAt = function(c, wx, wy)
+			if c == 1 and math.abs(wx - 4547.07) < 50 and math.abs(wy + 5051.87) < 50 then return 1452 end
+		end
+		local known = { [26] = true, [49] = true, [52] = true, [64] = true, [65] = true, [559] = true, [3242] = true }
+		local target = { c = 1, map = 1447, wx = 4547.07, wy = -5051.87, z = 166, label = "Claws That Rend, Tusks that Gore" }
+		local legs = N.PlanRoute({
+			c = 1, map = 1450, wx = 7458.5, wy = -2487.2,
+			target = target, faction = 1, level = 58, speed = 11.2, known = known,
+			skip = { taxi = {}, transports = {}, spells = {}, behind = { [52] = true } },
+			walkCost = function(c, wx, wy)
+				if c == 1 and math.abs(wx - 6799.2) < 5 and math.abs(wy + 4742.4) < 5 then return 13641, 14277, true end
+				if c == 1 and math.abs(wx - 6897.5) < 5 and math.abs(wy + 2301.8) < 5 then return 11135, 11304, true end
+				if c == 1 and math.abs(wx - 2722) < 5 and math.abs(wy + 3880.6) < 5 then return 2972, 2668, true end
+			end,
+		})
+		local out = {}
+		for _, leg in ipairs(legs or {}) do
+			out[#out + 1] = leg.kind .. ":" .. (leg.to and (leg.to.id or leg.to.map) or "")
+		end
+		emit(out)"#,
+	);
+	assert_eq!(out, json!(["fly:64", "walk:1447", "portal:1447", "walk:1447"]));
+}
+
 // KEPT IN JS:

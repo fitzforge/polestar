@@ -2843,7 +2843,7 @@ end
 
 if UI.RegisterSection then
 	UI.RegisterSection({
-		key = "Dungeons", label = L["Dungeons"], icon = "icon-dungeon", order = 30,
+		key = "Dungeons", label = L["Dungeons"], icon = "icon-dungeon", order = 30, lite = true,
 		build = DS.Build,
 		render = DS.Render,
 		nav = DS.Nav,

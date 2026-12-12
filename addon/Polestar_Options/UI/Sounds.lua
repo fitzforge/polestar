@@ -74,7 +74,7 @@ local ok, err = ns.RegisterOptions({
 	subtitle = L["Every sound Polestar plays, each with its own switch."], section = L["Sounds"],
 	controls = {
 		{ kind = "toggle", key = "ui.sounds", label = L["Polestar sounds"], new = NEW, wide = true,
-			search = SEARCH .. "all sounds, every sound, sound effects, mute polestar, turn off sounds",
+			search = SEARCH .. "all sounds, every sound, sound effects, mute, mute sounds, mute polestar, silence, quiet, turn off sounds, no sound",
 			help = L["Every sound Polestar plays. Off, none of them plays, whatever its own switch below says. The flight arcade's games keep their own sound switch."] },
 		H(sound({ key = "nav.arrivalSound", label = L["Arrival sound"], search = "arrival, waypoint, arrow, ding, map ping",
 			help = L["A soft chime when you reach a waypoint."] })),

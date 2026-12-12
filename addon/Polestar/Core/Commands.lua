@@ -23,6 +23,7 @@ BINDING_NAME_POLESTAR_NEXT = L["Next step"]
 BINDING_NAME_POLESTAR_PREV = L["Previous step"]
 BINDING_NAME_POLESTAR_FOCUS = L["Browse guide (gamepad)"]
 BINDING_NAME_POLESTAR_MENU = L["Open the guide menu"]
+BINDING_NAME_POLESTAR_FREE_QUESTS = L["Free mode: Your quests"]
 BINDING_NAME_POLESTAR_GOTO = L["Go to a place"]
 BINDING_NAME_POLESTAR_OPTIONS = L["Open Polestar settings"]
 BINDING_NAME_POLESTAR_REPORT = L["Report a problem"]
@@ -62,6 +63,7 @@ ns.Bindings = {
 	Focus = function() unhide(); ns.Fire("TOGGLE_FOCUS") end,
 	-- A window open out of sight comes back with Polestar: shown, not toggled shut.
 	Menu = function() ns.Fire(unhide() and "SHOW_PICKER" or "TOGGLE_PICKER") end,
+	FreeQuests = function() if ns.LiteMode and ns.LiteMode() then return end; ns.Fire(unhide() and "SHOW_FREE_QUESTS" or "TOGGLE_FREE_QUESTS") end,
 	GoTo = function() if ns.LiteMode and ns.LiteMode() then return end; ns.Fire(unhide() and "SHOW_GOTO" or "TOGGLE_GOTO") end,
 	Options = function() ns.Fire(unhide() and "SHOW_OPTIONS" or "TOGGLE_OPTIONS") end,
 	Report = function() unhide(); ns.Fire("SHOW_REPORT") end,
@@ -259,21 +261,21 @@ ns.RegisterCommand("upgrades", function() if not liteUnavailable() then ns.Fire(
 local function setMode(mode)
 	local lite = mode == "lite"
 	if ns.LiteMode() == lite then
-		ns.Print(lite and L["Polestar is already in Lite Mode (routes, guide window and pathing only)."]
+		ns.Print(lite and L["Polestar is already in Lite Mode (routes, guide window, pathing, Dungeons and Attunements)."]
 			or L["Polestar is already in Full Mode."])
 		return
 	end
 	ns.SetLiteMode(lite)
-	ns.Print(lite and L["Switched to Lite Mode: routes, the guide window and pathing only. Switch back anytime with /polestar full or in Settings."]
+	ns.Print(lite and L["Switched to Lite Mode: routes, the guide window, pathing, Dungeons and Attunements are on. Switch back anytime with /polestar full or in Settings."]
 		or L["Switched to Full Mode: all quality-of-life features, alerts and extras are back on."])
 end
-ns.RegisterCommand("lite", function() setMode("lite") end, L["Switch to Lite Mode (routes, guide window and pathing only)"], true)
+ns.RegisterCommand("lite", function() setMode("lite") end, L["Switch to Lite Mode (routes, guide window, pathing, Dungeons and Attunements)"], true)
 ns.RegisterCommand("full", function() setMode("full") end, L["Switch to Full Mode (all features and quality of life)"], true)
 ns.RegisterCommand("mode", function(rest)
 	local arg = (rest or ""):match("^%s*(%S*)"):lower()
 	if arg == "lite" then return setMode("lite") end
 	if arg == "full" then return setMode("full") end
-	ns.Print(ns.LiteMode() and L["Mode: Lite Mode (routes, guide window and pathing only). Use /polestar full to switch."]
+	ns.Print(ns.LiteMode() and L["Mode: Lite Mode (routes, guide window, pathing, Dungeons and Attunements). Use /polestar full to switch."]
 		or L["Mode: Full Mode (all features). Use /polestar lite to switch."])
 end, L["Show or switch mode (lite | full)"], true)
 

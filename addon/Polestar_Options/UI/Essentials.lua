@@ -90,51 +90,11 @@ end
 -- own Presets (and preview) and its other sections of rows of their own
 -- (the guide window's Layout and Mode), then the cards of references to the
 -- picks registered. -> t | nil
-function G.EssentialsTab(p)
-	if not (p and G.On()) then return nil end
-	local keys = G.ESSENTIALS[p.key]
-	if not keys then
-		-- A page's own Essentials tab wears the same star (the emblem's).
-		for _, own in ipairs(p.tabs) do
-			if own.name == L["Essentials"] then own.icon = "emblem" end
-		end
-		return nil
-	end
-	local t = built[p.key]
-	if t then return t end
-	local name = L["Essentials"]
-	t = { name = name, icon = "emblem", sections = {}, psEssentials = true }
-	for _, own in ipairs(p.tabs) do
-		if own.name == name then
-			t.preview = own.preview
-			for _, s in ipairs(own.sections) do
-				if s.name == L["Presets"] or ownRows(s) then t.sections[#t.sections + 1] = s end
-			end
-		end
-	end
-	-- A card of references to the settings keys registered.
-	local function card(title, list)
-		local s = { name = title, controls = {}, psTab = t }
-		for _, entry in ipairs(list) do
-			local key, fields = entry, nil
-			if type(entry) == "table" then key, fields = entry[1], entry[2] end
-			local home = O.HomeControl(key)
-			if home then
-				local with = { essentials = true }
-				for k, v in pairs(fields or {}) do with[k] = v end
-				local c = O.Ref(home.kind, key, with)
-				c.page, c.tab, c.section, c.psSection = p, name, s.name, s
-				s.controls[#s.controls + 1] = c
-			end
-		end
-		if #s.controls > 0 then t.sections[#t.sections + 1] = s end
-	end
-	local more = G.ESSENTIALS_CARDS[p.key] or {}
-	for _, m in ipairs(more) do if m.first then card(m.name, m.keys) end end
-	card(L["Most used"], keys)
-	for _, m in ipairs(more) do if not m.first then card(m.name, m.keys) end end
-	built[p.key] = t
-	return t
+-- Duplicate Essentials tabs have been retired so every setting lives once at
+-- its home tab. EssentialsLinks stays active for cross-tab references (such as
+-- Quality of Life > Tooltips).
+function G.EssentialsTab(_p)
+	return nil
 end
 
 -- The link's text: the home's tab ("Page › Tab" for a home on another

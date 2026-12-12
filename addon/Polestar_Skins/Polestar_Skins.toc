@@ -27,10 +27,28 @@
 ## Dependencies: Polestar
 ## X-License: GPL-3.0-only
 ## X-Website: https://github.com/fitzforge/polestar
-## X-Polestar-Skin: vellum, lumen, beacon, aurora, hairline, umbra, waymark, lanterns, sheen, atlas
+## X-Polestar-Skin: celestial, obsidian, folio, tactical, halo_craft, rose_pine, nord, ember, mocha, forest, class_warrior, class_paladin, class_hunter, class_rogue, class_priest, class_shaman, class_mage, class_warlock, vellum, lumen, beacon, aurora, hairline, umbra, waymark, lanterns, sheen, atlas
 ## X-Polestar-Layout: atlas
 ## X-Polestar-Layout-Preset: atlas = Atlas
 
+Skins\Celestial\Celestial.lua
+Skins\Obsidian\Obsidian.lua
+Skins\Folio\Folio.lua
+Skins\Tactical\Tactical.lua
+Skins\Halo\Halo.lua
+Skins\RosePine\RosePine.lua
+Skins\Nord\Nord.lua
+Skins\Ember\Ember.lua
+Skins\Mocha\Mocha.lua
+Skins\Forest\Forest.lua
+Skins\Warrior\Warrior.lua
+Skins\Paladin\Paladin.lua
+Skins\Hunter\Hunter.lua
+Skins\Rogue\Rogue.lua
+Skins\Priest\Priest.lua
+Skins\Shaman\Shaman.lua
+Skins\Mage\Mage.lua
+Skins\Warlock\Warlock.lua
 Skins\Vellum\Vellum.lua
 Skins\Lumen\Lumen.lua
 Skins\Beacon\Beacon.lua

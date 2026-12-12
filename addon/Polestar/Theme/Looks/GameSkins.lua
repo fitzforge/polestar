@@ -133,13 +133,8 @@ local KITS = {
 		closeSize = 28, closeAt = { 0, 3 },
 		slim = "UI-HUD-ActionBar-Frame",
 		strip = "Options_HorizontalDivider",
-		-- A tab on the window's edge (the guide strip) stops its outline this
-		-- far under the edge, so the top of the outline reads as a tab's
-		-- (#312): the frame's 3-unit line, then as much air. Its sides stand
-		-- tabGap in from the tab's, so neighbours' outlines are 2 gaps apart
-		-- (the Settings panel sets its tabs 5 apart) and the first tab's left
-		-- side stands clear of the frame's line.
-		tabClear = 6, tabGap = 5,
+		-- Tabs float outside on top of the window's bronze border, rising from it.
+		tabClear = 2, tabGap = 3,
 		card = "common-button-list-small", cardHover = "common-button-list-small-hover", cardSelected = "common-button-list-small-selected",
 		rowLit = "common-button-list-small-selected",
 		status = { bg = "Legacy-Progressbar-BG", fill = "Legacy-Progressbar-Fill", frame = "Legacy-Progressbar-Frame" },
@@ -163,7 +158,7 @@ local KITS = {
 			"!Toast-NineSlice-EdgeLeft", false, "!Toast-NineSlice-EdgeRight",
 			"Toast-NineSlice-CornerBottomLeft", "_Toast-NineSlice-EdgeBottom", "Toast-NineSlice-CornerBottomRight" },
 		headerFill = { 0.122, 0.122, 0.122 }, header = false, bareIcons = true,
-		rowFlat = { 0.165, 0.165, 0.165 }, flushBare = true,
+		rowFlat = { 0.165, 0.165, 0.165 }, tabClear = 2, tabGap = 3,
 		redButton = { "128-RedButton-Left", "_128-RedButton-Center", "128-RedButton-Right",
 			pressed = { "128-RedButton-Left-Pressed", "_128-RedButton-Center-Pressed", "128-RedButton-Right-Pressed" },
 			disabled = { "128-RedButton-Left-Disabled", "_128-RedButton-Center-Disabled", "128-RedButton-Right-Disabled" },
@@ -777,45 +772,48 @@ local function closeButton(f, host, kit, size, point, x, y)
 	return b
 end
 
+-- Top/bottom inset when the guide window's tab strip floats outside the
+-- window border (same floating-tab look as Polestar's custom skins).
+local function guideStripInsets(f)
+	if not (f and f.psGuide) or f.psBare or (ns.Get and ns.Get("ui.style") == "transparent") then return 0, 0, false end
+	local strip = rawget(f, "psStrip")
+	if not (strip and strip.IsShown and strip:IsShown()) then return 0, 0, false end
+	local sh = math.floor(((strip.GetHeight and strip:GetHeight()) or 0) + 0.5)
+	if sh <= 1 then return 0, 0, false end
+	local flip = ns.Get and ns.Get("ui.growUp") and ns.Get("ui.barsBottom")
+	return flip and 0 or sh, flip and sh or 0, true
+end
+
 -- The guide window (and the toasts, psLight).
 local GUIDE = {
 	forever = function(f, kit)
-		body(f, 0, 0, 0, 0.96 * opacity(f))
-		-- The micro menu box's bronze line (55 units, its chamfered corners 12),
-		-- the line 3 units in from the art's edge: laid 3 out so it runs on the
-		-- window's edge, round the whole window, tab strip included, as the
-		-- box runs round the micro menu's buttons: one HUD piece, not a lid
-		-- over a frame (#312). Its filled middle is left out: the body is the
-		-- window's own. At the window's own level, under its content: the
-		-- art's inner shade (all but its outer 3 units) drew over the nav row
-		-- and the progress bar at f+6 (#306).
+		local topIn, botIn = guideStripInsets(f)
+		local t = body(f, 0, 0, 0, 0.96 * opacity(f))
+		if topIn > 0 or botIn > 0 then
+			t:ClearAllPoints()
+			t:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -topIn)
+			t:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", 0, botIn)
+		end
 		local o = child(f, "edge", 0)
 		o:EnableMouse(false)
 		o:ClearAllPoints()
-		o:SetPoint("TOPLEFT", f, "TOPLEFT", 0, 0)
-		o:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", 0, 0)
+		o:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -topIn)
+		o:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", 0, botIn)
 		sliced(f, "slim", kit, kit.slim, o, { 3, 3, 3, 3 }, "BORDER", 0, true)
 	end,
-	-- The damage meter's window on the guide window: the meter's own ground
-	-- (no other fill under it), cut at its slices so its light keeps its
-	-- height and its corners their round, the slices at three quarters so
-	-- the light falls over the tab strip and the navigator (60 units, the
-	-- meter's header), at the window's opacity: the window's own textures,
-	-- under every part on it (the heads-up card on the window too). The
-	-- toasts and cards: a black body under the alert toasts' frame (its
-	-- rail's outer edge one unit outside: the corner art's rail starts 3 in,
-	-- so 4 out), at the window's own level: the content draws over it.
 	blizzard = function(f, kit)
 		local a = opacity(f)
+		local topIn, botIn = guideStripInsets(f)
 		hideKey(f, "band")
 		local o = child(f, "edge", 0)
 		o:EnableMouse(false)
 		o:ClearAllPoints()
-		o:SetAllPoints(f)
+		o:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -topIn)
+		o:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", 0, botIn)
 		if f.psGuide then
 			P.fill(f):Hide()
 			hideKey(f, "toastArt")
-			local p = sliced(f, "meterArt", kit, kit.meter, f, nil, "BACKGROUND", -8, false, 0.75)
+			local p = sliced(f, "meterArt", kit, kit.meter, o, nil, "BACKGROUND", -8, false, 0.75)
 			for i = 1, 9 do p[i]:SetAlpha(0.96 * a) end
 		else
 			body(f, 0, 0, 0, 0.96 * a)
@@ -823,20 +821,24 @@ local GUIDE = {
 			nine(f, "toastArt", kit, kit.toast, o, { 4, 4, 4, 4 }, "BORDER", 0)
 		end
 	end,
-	-- The guide window is a chat frame: the tooltip tile in the window's
-	-- ground colour under the chat tab's rim, its tabs cut from the same
-	-- sheet (Theme.KitTab, flush). A toast (psLight) is a tooltip: the same
-	-- tile under the 16-unit rope border.
 	classic = function(f)
 		local a = opacity(f)
+		local topIn, botIn = guideStripInsets(f)
 		local r, g, b = Theme.Color("bg")
 		local tr, tg, tb = tipTint(r, g, b)
 		local t = body(f, tr, tg, tb, a, 3)
+		if topIn > 0 or botIn > 0 then
+			t:ClearAllPoints()
+			t:SetPoint("TOPLEFT", f, "TOPLEFT", 3, -(3 + topIn))
+			t:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", -3, 3 + botIn)
+		end
 		file(t, CLASSIC.tile[1], true)
 		Theme.TintArt(t, tr, tg, tb, a)
 		local o = child(f, "edge", 6)
 		o:EnableMouse(false)
-		o:SetAllPoints(f)
+		o:ClearAllPoints()
+		o:SetPoint("TOPLEFT", f, "TOPLEFT", 0, -topIn)
+		o:SetPoint("BOTTOMRIGHT", f, "BOTTOMRIGHT", 0, botIn)
 		if f.psLight then
 			hideKey(f, "rim")
 			edge(f, "tipEdge", TOOLTIP_EDGE, 16, o, 0, "BORDER", 1)
@@ -1504,8 +1506,20 @@ function Theme.KitTab(b, active, label, flush, close)
 		hideKey(b, "tabLit")
 		local h = active and (isFile and 28 or 26) or (isFile and 24 or 23)
 		if clear then
-			-- The resting tabs 3 lower than the active one, as the art is.
-			h = min(h, max(12, b:GetHeight() - clear - (active and 0 or 3)))
+			-- Floating tab pill resting cleanly on the window's top border.
+			h = min(h, max(16, b:GetHeight() - clear - (active and 0 or 2)))
+			local bg = tex(b, "tabFill", "BACKGROUND", -1, host)
+			file(bg, Theme.Media("white"))
+			bg:ClearAllPoints()
+			bg:SetPoint("TOPLEFT", host, "TOPLEFT", 3, -3)
+			bg:SetPoint("BOTTOMRIGHT", host, "BOTTOMRIGHT", -3, 0)
+			if active then
+				bg:SetVertexColor(0.08, 0.08, 0.09, 0.96)
+			else
+				bg:SetVertexColor(0.05, 0.05, 0.06, 0.80)
+			end
+		else
+			hideKey(b, "tabFill")
 		end
 		host:SetHeight(h)
 		mid = (h - b:GetHeight()) / 2
@@ -1611,39 +1625,44 @@ end
 -- navigator's rule (the separator) closes it.
 function Theme.KitStrip(f, shown)
 	local kit = Theme.Kit()
+	-- Sync the guide window border inset whenever the tab strip shows or hides.
+	local window = f and f:GetParent()
+	if kit and window and window.psGuide and not window.psBare then
+		local name = Theme.SkinKey()
+		if GUIDE[name] then GUIDE[name](window, kit) end
+	end
 	if not (kit and (kit.headerFill or kit.strip) and shown) then
 		hideKey(f, "stripHost")
 		hideKey(f, "stripLine")
 		return false
 	end
+	-- With floating outer tabs, the window's own top border runs right beneath
+	-- the tab strip; hide the extra strip rule and keep Blizzard's header fill
+	-- over the navigator below the strip rather than behind the floating tabs.
 	if kit.strip then
 		hideKey(f, "stripHost")
-		local t = tex(f, "stripLine", "BACKGROUND", -6)
-		draw(t, kit, kit.strip)
-		local flip = ns.Get and ns.Get("ui.growUp") and ns.Get("ui.barsBottom")
-		local edge = flip and "TOP" or "BOTTOM"
-		t:ClearAllPoints()
-		t:SetPoint(edge .. "LEFT", f, edge .. "LEFT", 4, 0)
-		t:SetPoint(edge .. "RIGHT", f, edge .. "RIGHT", -4, 0)
-		t:SetHeight(1)
+		hideKey(f, "stripLine")
 		return true
 	end
 	hideKey(f, "stripLine")
-	-- On the strip's parent (the window): the strip hides in compact mode,
-	-- and the header must stay over the navigator. Its rect still anchors to
-	-- the strip's, which folds to nothing then.
-	local window = f:GetParent() or f
 	local host = child(f, "stripHost", -1)
-	host:SetParent(window)
+	host:SetParent(window or f)
 	host:EnableMouse(false)
 	host:ClearAllPoints()
-	host:SetPoint("TOPLEFT", f, "TOPLEFT", 0, 0)
-	host:SetPoint("TOPRIGHT", f, "TOPRIGHT", 0, 0)
-	host:SetPoint("BOTTOM", f, "BOTTOM", 0, -Theme.Metric("guideNav", 32))
+	local flip = ns.Get and ns.Get("ui.growUp") and ns.Get("ui.barsBottom")
+	if flip then
+		host:SetPoint("BOTTOMLEFT", f, "TOPLEFT", 0, 0)
+		host:SetPoint("BOTTOMRIGHT", f, "TOPRIGHT", 0, 0)
+		host:SetPoint("TOP", f, "TOP", 0, Theme.Metric("guideNav", 32))
+	else
+		host:SetPoint("TOPLEFT", f, "BOTTOMLEFT", 0, 0)
+		host:SetPoint("TOPRIGHT", f, "BOTTOMRIGHT", 0, 0)
+		host:SetPoint("BOTTOM", f, "BOTTOM", 0, -Theme.Metric("guideNav", 32))
+	end
 	local t = tex(f, "stripFill", "BACKGROUND", -6, host)
 	file(t, Theme.Media("white"))
 	local c = kit.headerFill
-	Theme.TintArt(t, c[1], c[2], c[3], opacity(window))
+	Theme.TintArt(t, c[1], c[2], c[3], opacity(window or f))
 	t:SetAllPoints(host)
 	return true
 end

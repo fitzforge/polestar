@@ -30,13 +30,13 @@ test('the choice is kept for the account and an open window shows its page again
 		Polestar.UI.ShowOptions("guide")
 		local G = O.Grouped
 		local before = G.On()
-		G.SetOn(true)
-		local on = { on = G.On(), saved = PolestarDB.optionsLayout, page = O.page and O.page.key }
 		G.SetOn(false)
-		emit({ before = before, on = on, off = { on = G.On(), saved = PolestarDB.optionsLayout, page = O.page and O.page.key } })`);
-	assert.equal(out.before, false, 'off by default');
+		local off = { on = G.On(), saved = PolestarDB.optionsLayout, page = O.page and O.page.key }
+		G.SetOn(true)
+		emit({ before = before, off = off, on = { on = G.On(), saved = PolestarDB.optionsLayout, page = O.page and O.page.key } })`);
+	assert.equal(out.before, true, 'grouped settings is on by default');
+	assert.deepEqual(out.off, { on: false, saved: 'classic', page: 'guide' });
 	assert.deepEqual(out.on, { on: true, saved: 'grouped', page: 'guide' });
-	assert.deepEqual(out.off, { on: false, page: 'guide' });
 });
 
 test('a saved choice shows the switch on when the window opens', () => {

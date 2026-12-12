@@ -244,10 +244,27 @@ local function drawCard(card, value, paint)
 end
 
 local function styleChoices()
+	local basic = L["Basic"]
 	local list = {
-		{ value = "skin", label = L["The skin's arrow"] }, { value = "3d", label = L["3D"] }, { value = "flat", label = L["Flat"] },
-		{ value = "halo", label = L["Halo"] }, { value = "hearth", label = L["Hearth"] },
+		{ value = "skin", label = L["The skin's arrow"], group = basic },
+		{ value = "3d", label = L["3D"], group = basic },
+		{ value = "flat", label = L["Flat"], group = basic },
+		{ value = "halo", label = L["Halo"], group = basic },
+		{ value = "hearth", label = L["Hearth"], group = basic },
 	}
+	if Theme and Theme.SkinChoices and Theme.SkinHasArrow3d then
+		local themedGroup = L["Themed 3D arrows"]
+		for _, sc in ipairs(Theme.SkinChoices()) do
+			if Theme.SkinHasArrow3d(sc.value) then
+				list[#list + 1] = {
+					value = "skin:" .. sc.value,
+					label = sc.text,
+					tip = sc.desc,
+					group = themedGroup,
+				}
+			end
+		end
+	end
 	for _, c in ipairs(list) do c.draw = function(card, v) drawCard(card, v, paintStyleCard) end end
 	return list
 end
@@ -340,7 +357,7 @@ local SPECS = {
 					search = "blend, fade, colour shift, colour change, near distance, how close, range, gradient",
 					help = L["How far from the goal the arrow starts turning to this colour (the skins' darts change at a sixth of it). Only the colour: arriving is the same."] },
 			} },
-		{ kind = "dropdown", key = "nav.arrowTurn", label = L["Turning"], new = NEW, info = true,
+		{ kind = "dropdown", key = "nav.arrowTurn", label = L["Turn speed"], new = NEW, info = true,
 			search = "rotation, smoothing, damping, responsiveness, snappy, smooth, turn speed, lag",
 			help = L["How quickly the arrow swings round to a new direction. Only its movement on screen: where it points is the same."],
 			choices = { { value = "snappy", label = L["Snappy"] }, { value = "smooth", label = L["Smooth"] }, { value = "gentle", label = L["Gentle"] } } },

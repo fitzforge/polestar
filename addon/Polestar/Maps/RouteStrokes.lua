@@ -624,19 +624,21 @@ end
 --   view = { c, x, y          the player: continent, wx, wy
 --            radius, facing   view radius in yards, turned by facing (radians; 0 north-up)
 --            width, height, scale, square,
+--            cropX, cropY     px a cropped square map leaves off each side and top/bottom (0: none)
 --            goalC, goalX, goalY, goalRadius   the guide pin (radius in units), or goalC nil
 --            colors, from, fromIndex           as the world map's
 --            style, lineWidth, dot, spacing,
 --            laterAlpha, tail, dash            as the world map's (no chevrons here) }
 ---------------------------------------------------------------------------
 
-local mmSquare, mmInset, mmWithin, mmLine, mmGap, mmHalf, mmSpanX, mmSpanY
+local mmSquare, mmInset, mmWithin, mmLine, mmGap, mmHalf, mmSpanX, mmSpanY, mmCropX, mmCropY
 local mmC, mmX, mmY, mmRadius, mmCos, mmSin
 
+-- A square map's reach keeps off a cropped map's hidden sides (mmCropX, mmCropY).
 local function ClipMinimap(x, y, dx, dy, inset, square)
 	if square then
 		local margin = 1 - inset
-		local limX, limY = mmSpanX - margin, mmSpanY - margin
+		local limX, limY = mmSpanX - margin - mmCropX, mmSpanY - margin - mmCropY
 		local low, high = ClipAxis(x, dx, 0, 1, -limX, limX)
 		if low then return ClipAxis(y, dy, low, high, -limY, limY) end
 		return nil
@@ -714,6 +716,9 @@ function Strokes.Minimap(buffer, paths, view)
 	mmHalf = side / 2
 	mmSpanX, mmSpanY = width / side, height / side
 	mmSquare = view.square
+	-- A cropped square map: what its shown part leaves off, in half-side units.
+	mmCropX = mmSquare and (view.cropX or 0) / mmHalf or 0
+	mmCropY = mmSquare and (view.cropY or 0) / mmHalf or 0
 	mmInset = 1 - border / side
 	mmWithin = mmInset - (dot + RIM * 2) * DOT_ART / scale / side
 	mmLine = 1 - (lineWidth + SHADOW * 2) / scale / side
@@ -722,7 +727,7 @@ function Strokes.Minimap(buffer, paths, view)
 	local markX, markY
 	if view.goalC == c then
 		local gx, gy = Project(view.goalX, view.goalY, x, y, radius, cosine, sine)
-		if abs(gx) <= mmSpanX and abs(gy) <= mmSpanY and (mmSquare or gx * gx + gy * gy <= 1) then
+		if abs(gx) <= mmSpanX - mmCropX and abs(gy) <= mmSpanY - mmCropY and (mmSquare or gx * gx + gy * gy <= 1) then
 			markX, markY = gx, gy
 			Circle(width / 2 + gx * mmHalf, -height / 2 + gy * mmHalf, view.goalRadius or 0)
 		end
@@ -792,7 +797,7 @@ function Strokes.Minimap(buffer, paths, view)
 				local bx, by = Project(xs[path.n], ys[path.n], x, y, radius, cosine, sine)
 				local mx, my = (ax + bx) / 2, (ay + by) / 2
 				local margin = 1 - mmWithin
-				if abs(mx) <= mmSpanX - margin and abs(my) <= mmSpanY - margin and (mmSquare or mx * mx + my * my <= mmWithin * mmWithin) then
+				if abs(mx) <= mmSpanX - margin - mmCropX and abs(my) <= mmSpanY - margin - mmCropY and (mmSquare or mx * mx + my * my <= mmWithin * mmWithin) then
 					Cross(width / 2 + mx * mmHalf, -height / 2 + my * mmHalf, color)
 				end
 			end

@@ -4070,9 +4070,10 @@ too. Only a guide just opened for the player (`Own.opened` with
 `autoChain`: the login's pick, Start guide, a guide chained to) then chains
 to `next` as a finished one does (`Own.placedThrough`); its flight paths,
 hearths and training ahead of the last quest progress pass for the session
-only (`Own.passedNow`), never stored as done. A guide the player opens by
-hand, or a login or /reload brings back, stays where placement puts it: at
-such a step, or finished. With every quest of a guide done
+only (`Own.passedNow`), never stored as done. Profession training such as
+Learn Cooking passes for the session even behind the last quest progress.
+A guide the player opens by hand, or a login or /reload brings back, stays
+where placement puts it, at such a step or finished. With every quest done
 (`Own.allQuestsDone`) all its soft goals pass and are latched. Start guide
 (`Engine.StartGuide`: the guide window with no guide, Install's last page) opens
 `StartingGuide()` for the player (`OpenTab(id, true, true)`, `autoChain`), so

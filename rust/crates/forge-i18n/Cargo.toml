@@ -10,6 +10,7 @@ homepage.workspace = true
 publish = false
 
 [dependencies]
+forge-data = { path = "../forge-data" }
 forge-guide = { path = "../forge-guide" }
 # `i18n leaks` runs the addon on the client stub.
 forge-addontest = { path = "../forge-addontest" }

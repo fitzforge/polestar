@@ -6,6 +6,7 @@
 -- Without the folder the section says why.
 --
 --   UI.ShowFreeMode(page?)   -- the hub on this section; page: "main" | "quests" | "about"
+--   UI.ToggleFreeMode(page?) -- open on that page, or close when already showing it
 
 local ADDON, ns = ...
 local UI, W = ns.UI, ns.Widgets
@@ -63,17 +64,35 @@ local function render()
 end
 
 function UI.ShowFreeMode(page)
+	if ns.LiteMode and ns.LiteMode() then return end
 	want = page
 	if built and want then
 		Free.Page.SetPage(want)
 		want = nil
 	end
 	local P = UI.Picker
-	local win = PolestarPicker
+	local win = P and P.frame or PolestarPicker
 	local was = win and win:IsShown()
 	if P and P.ShowSection then P.ShowSection(KEY) end
 	if not was and UI.ShowPicker then UI.ShowPicker() end
 end
+
+function UI.ToggleFreeMode(page)
+	if ns.LiteMode and ns.LiteMode() then return end
+	local target = page or "main"
+	local P = UI.Picker
+	local win = P and P.frame or PolestarPicker
+	if win and win:IsShown() and P and P.Section and P.Section() == KEY then
+		if not (built and Free.Page) or Free.Page.Current() == target then
+			win:Hide()
+			return
+		end
+	end
+	UI.ShowFreeMode(target)
+end
+
+ns.On("SHOW_FREE_QUESTS", function() UI.ShowFreeMode("quests") end)
+ns.On("TOGGLE_FREE_QUESTS", function() UI.ToggleFreeMode("quests") end)
 
 -- The sidebar: the section's three pages, a click shows one (Page.Nav, Page.Open).
 local function nav()

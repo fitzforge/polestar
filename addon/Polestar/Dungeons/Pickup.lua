@@ -2275,6 +2275,16 @@ function Dungeons.RunXP(n)
 	return format("%d", h)
 end
 
+-- A bring goal (the Soul Shard for Dreadsteed of Xoroth) has no pin.
+-- Keep it in the guide, but only plan travel between known places.
+local function workEnds(goals)
+	local first, last
+	for _, g in ipairs(goals) do
+		if located(g) then first, last = first or g, g end
+	end
+	return first, last
+end
+
 -- Whether the work's places put it over the pick-up detour: none in the
 -- entrance's zone, and the trip there from the entrance and back over
 -- PICKUP_DETOUR minutes.
@@ -2282,7 +2292,8 @@ local function farWork(goals, e)
 	if not located(e) then return false end
 	for _, g in ipairs(goals) do if g.map == e.map then return false end end
 	local travel = LK().Travel
-	local a, b = goals[1], goals[#goals]
+	local a, b = workEnds(goals)
+	if not a then return false end
 	local there, back = travel(e, a), travel(b, e)
 	return there ~= nil and back ~= nil and there + back > Dungeons.PICKUP_DETOUR * 60
 end
@@ -2312,7 +2323,7 @@ function Dungeons.OutsideWork(plan)
 		if far then for _, g in ipairs(goals) do g.optional = true end end
 		-- note: how the quest is done beyond its rows (the Codex's `how`: the amulet on each Khan's spirit,
 		-- the gems from inside, the combining), on the step.
-		local how = type(r.how) == "string" and r.how ~= "" and r.how or nil
+		local how = type(r.how) == "string" and r.how ~= "" and L[r.how] or nil
 		out[#out + 1] = { quest = r.id, title = ns.Compat.GetQuestTitle(r.id) or r.title, rec = r, goals = goals, take = take, optional = far, note = how }
 	end
 	for _, t in ipairs(plan.take or {}) do
@@ -2326,12 +2337,12 @@ function Dungeons.OutsideWork(plan)
 			for _, id in ipairs(r.preAny or {}) do if open[id] and not done(id) then ready = false end end
 			if ready then
 				seen[r.id] = true
-				local step = Lk.QuestStep(r, here)
+				local step = Lk.QuestStep(r, here, { inside = Dungeons.InsideEntrance })
 				local n, of = 1, #t.pre
 				if line then
 					for i, q in ipairs(line.quests) do if q.id == r.id then n, of = i, line.total - 1 end end
 				end
-				out[#out + 1] = { quest = r.id, title = ns.Compat.GetQuestTitle(r.id) or r.title, rec = r, goals = step and step.goals or {},
+				out[#out + 1] = { quest = r.id, title = ns.Compat.GetQuestTitle(r.id) or r.title, rec = r, goals = step and step.goals or {}, note = step and step.note,
 					chain = { n = n, of = math.max(n, of) }, opens = t.quest.id }
 			end
 		end
@@ -2461,9 +2472,9 @@ local function stopsOf(plan, from, outside)
 	for _, t in ipairs(plan.fetch or {}) do giverStop(t.giver, {}, t) end
 	for _, w in ipairs(outside or {}) do
 		if not w.chain then
-			local a, b = w.goals[1], w.goals[#w.goals]
+			local a, b = workEnds(w.goals)
 			local s = add({ key = "w" .. w.quest, rec = w.rec, work = w, deps = {},
-				inP = { map = a.map, x = a.x, y = a.y, f = a.f }, outP = { map = b.map, x = b.x, y = b.y, f = b.f } })
+				inP = a, outP = b })
 			depend(s, byKey[takeKey[w.quest] or ""])
 		end
 	end
@@ -2685,7 +2696,7 @@ local function splitStops(whole, from)
 				accepts = s.accepts, log = takes, deps = {} })
 		else
 			local r = s.rec
-			local step = Lk.QuestStep(r, s.inP or from)
+			local step = Lk.QuestStep(r, s.inP or from, { inside = Dungeons.InsideEntrance })
 			local goals = step and step.goals or {}
 			local acc, turn = goals[1], goals[#goals]
 			local split = #goals >= 2 and acc.t == "accept" and turn.t == "turnin" and located(turn) and not timed(r.id)
@@ -2973,7 +2984,7 @@ local function route(key, plan, outside, open, start)
 					if a then
 						-- How a quest with no work step is done beyond its rows (the Codex's `how`: Data Rescue's
 						-- first punch card terminal, outside Gnomeregan), under its accept, where compact mode shows it too.
-						local how = t.rec and type(t.rec.how) == "string" and t.rec.how ~= "" and not worked[t.quest.id] and t.rec.how or nil
+						local how = t.rec and type(t.rec.how) == "string" and t.rec.how ~= "" and not worked[t.quest.id] and L[t.rec.how] or nil
 						if how then a.note = a.note and (a.note .. " " .. how) or how end
 						u.goals[#u.goals + 1] = a
 					end
@@ -3270,7 +3281,8 @@ function Dungeons.PickupGuide(key)
 	if visit then
 		table.insert(steps, 1, { title = format(L["%s: go inside once"], d.name), goals = {
 			{ t = "goto", text = d.name, map = e.map, x = e.x, y = e.y, f = door.f, entrance = true, visit = key,
-				note = type(visit.how) == "string" and visit.how ~= "" and visit.how or nil },
+				note = type(visit.howAccept) == "string" and visit.howAccept ~= "" and L[visit.howAccept]
+					or type(visit.how) == "string" and visit.how ~= "" and L[visit.how] or nil },
 		} })
 	end
 	-- kind "dungeon" (Core/Guides.lua, GuideKinds): the window shows the run's regions (UI/GuideFrameKindDungeon.lua).

@@ -592,12 +592,14 @@ function P.Band(parent, opts)
 			-- the window gives it less the parts over and under the element
 			-- (the hint line too, as it then says so).
 			local below = (labels and (LINE_GAP + LINE_H) or 0) + BAND_PAD
-			local k = min(1, (width - 2 * BAND_SIDE) / max(1, w))
+			local kw = min(1, (width - 2 * BAND_SIDE) / max(1, w))
+			local k = kw
 			if room then k = min(k, (room - y - below) / max(1, h)) end
 			if k < 0.995 and room then k = min(k, (room - y - below - LINE_GAP - LINE_H) / max(1, h)) end
 			k = max(0.05, k)
 			if k >= 0.995 then k = 1 end
 			self.psFit = k
+			self.psHeightBound = room ~= nil and (k < kw or (y + h * k + below) > room)
 			local left = floor((width - w * k) / 2 + 0.5)
 			place(left, y, k)
 			local foot = y + h * k
@@ -659,29 +661,63 @@ local LIVE_SCENE = {
 -- The settings a band lays itself out again on (its opts.watch). A theme
 -- setting's change has laid it out already (Theme.Refresh: its ground's
 -- painter), and a live one of a palette setting repainted its parts where
--- they stand (Theme.LivePaints): neither lays it out again here.
-ns.On("SETTING_CHANGED", function(path)
-	local live = ns.SettingLive()
-	if type(path) == "string" and path ~= "" then
-		if live and Theme.LivePaints(path) then return end
-		if not live and Theme.IsLook(path) then return end
-	end
-	local scene = live and LIVE_SCENE[path]
-	for f in pairs(bands) do
-		local watch = f.psWatch
-		if watch and prefixMatch(watch, path) then
-			local copy = scene and rawget(f, "Scene") and f.Scene.Copy
-			if copy and f:IsVisible() then
-				if scene == "ground" then copy.ApplyGround() else copy.ApplyAlpha(false) end
-				f.psDirty = true
-			elseif f:IsVisible() and f.psWidth then
-				hostHeight(f, f:Layout(f.psWidth, f.psRoom))
-			else
-				f.psDirty = true
-			end
+-- they stand (Theme.LivePaints): neither lays it out again here. Batched
+-- changes (layout defaults, presets) coalesce into one pass at batch end.
+do
+	local batchPaths = {}
+	local batchDirty = false
+	local function updateBand(f, scene)
+		local copy = scene and rawget(f, "Scene") and f.Scene.Copy
+		if copy and f:IsVisible() then
+			if scene == "ground" then copy.ApplyGround() else copy.ApplyAlpha(false) end
+			f.psDirty = true
+		elseif f:IsVisible() and f.psWidth then
+			hostHeight(f, f:Layout(f.psWidth, f.psRoom))
+		else
+			f.psDirty = true
 		end
 	end
-end)
+	if Theme.OnBatchEnd then
+		Theme.OnBatchEnd(function(willRefresh)
+			if not batchDirty then return end
+			batchDirty = false
+			if willRefresh then
+				for p in pairs(batchPaths) do batchPaths[p] = nil end
+				return
+			end
+			for f in pairs(bands) do
+				local watch = f.psWatch
+				if watch then
+					for p in pairs(batchPaths) do
+						if prefixMatch(watch, p) then
+							updateBand(f, nil)
+							break
+						end
+					end
+				end
+			end
+			for p in pairs(batchPaths) do batchPaths[p] = nil end
+		end)
+	end
+	ns.On("SETTING_CHANGED", function(path)
+		local live = ns.SettingLive()
+		local batching = Theme.IsBatching and Theme.IsBatching()
+		if type(path) == "string" then
+			if live and Theme.LivePaints(path) then return end
+			if not live and not batching and Theme.IsLook(path) then return end
+		end
+		if batching and not live then
+			batchPaths[path or ""] = true
+			batchDirty = true
+			return
+		end
+		local scene = live and LIVE_SCENE[path]
+		for f in pairs(bands) do
+			local watch = f.psWatch
+			if watch and prefixMatch(watch, path) then updateBand(f, scene) end
+		end
+	end)
+end
 
 -- The hotspots' hint gone for good: every band's hint line with it, and a
 -- registered frame's line (the window lays the preview on screen out again).
@@ -962,7 +998,9 @@ function P.Place(win, view, t, width, room, fresh)
 	if bands[f] then
 		host.Line:Hide()
 		local ok, h
-		if fresh and f:IsVisible() and not f.psDirty and f.psWidth == width and f.psRoom == maxH and f.psHeight then
+		if fresh and f:IsVisible() and not f.psDirty and f.psWidth == width and f.psHeight
+			and (f.psRoom == maxH or (not f.psHeightBound and f.psHeight <= maxH)) then
+			f.psRoom = maxH
 			ok, h = true, f.psHeight
 		else
 			ok, h = pcall(f.Layout, f, width, maxH)

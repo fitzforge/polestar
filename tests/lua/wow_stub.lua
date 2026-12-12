@@ -129,9 +129,18 @@ function Methods.IsObjectType(self, kind) return self.kind == kind end
 function Methods.GetName(self) return self.name end
 function Methods.GetDebugName(self) return self.name or tostring(self) end
 function Methods.GetParent(self) return self.parent end
+-- As in the client, an anchor on a frame that moved to another parent after it was made stops resolving: the
+-- frame anchored there has no size and draws nothing (IsRectValid false) until it is anchored again.
 function Methods.SetParent(self, p)
+	if p ~= self.parent then self.moves = (self.moves or 0) + 1 end
 	self.parent = p
 	if p and p.children then table.insert(p.children, self) end
+end
+function Methods.IsRectValid(self)
+	for _, a in ipairs(self.points) do
+		if type(a.rel) == "table" and (a.rel.moves or 0) ~= a.relMoves then return false end
+	end
+	return true
 end
 function Methods.GetChildren(self) return unpack(self.children) end
 function Methods.GetNumChildren(self) return #self.children end
@@ -264,7 +273,8 @@ function Methods.SetPoint(self, point, rel, relPoint, x, y)
 	if type(rel) == "string" then rel = _G[rel] end
 	if rel ~= nil and type(relPoint) ~= "string" then relPoint, x, y = point, relPoint, x end
 	-- As in the game, setting a point the frame already has moves that anchor.
-	local anchor = { point = point, rel = rel, relPoint = relPoint or point, x = x or 0, y = y or 0 }
+	local anchor = { point = point, rel = rel, relPoint = relPoint or point, x = x or 0, y = y or 0,
+		relMoves = type(rel) == "table" and rel.moves or 0 }
 	for i, p in ipairs(self.points) do
 		if p.point == point then self.points[i] = anchor; return end
 	end
@@ -300,6 +310,8 @@ function Methods.GetDrawLayer(self) return self.layer or "ARTWORK", self.sublaye
 function Methods.EnableMouse(self, v) self.mouse = v and true or false end
 function Methods.SetHitRectInsets(self, l, r, t, b) self.hitInsets = { l, r, t, b } end
 function Methods.GetHitRectInsets(self) local h = self.hitInsets or { 0, 0, 0, 0 } return h[1], h[2], h[3], h[4] end
+function Methods.SetClipsChildren(self, v) self.clips = v and true or false end
+function Methods.DoesClipChildren(self) return self.clips == true end
 function Methods.IsMouseEnabled(self) return self.mouse == true end
 function Methods.EnableMouseWheel(self, v) self.mouseWheel = v and true or false end
 function Methods.SetMovable(self, v) self.movable = v and true or false end

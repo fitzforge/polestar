@@ -344,8 +344,8 @@ fn the_look_pages_list_their_tabs_and_the_settings_they_hold() {
 	assert_eq!(
 		out[0],
 		json!({
-			"alerts": ["Essentials", "Rare alert", "Heads-up card", "Transport alert", "Class quest card", "Guide"],
-			"trackers": ["Essentials", "Travel", "Instances & XP", "Party panel", "Dungeon tracker"]
+			"alerts": ["All alerts", "Rare alert", "Heads-up card", "Transport alert", "Class quest card", "Guide"],
+			"trackers": ["Presets", "Travel", "Instances & XP", "Party panel", "Dungeon tracker"]
 		})
 	);
 }
@@ -369,7 +369,7 @@ fn the_look_pages_put_switches_in_section_headers_colours_beside_their_sliders_a
 		-- Essentials (the alerts' line, All alerts) are checked and kept too.
 		Polestar.Widgets.OnOptionsRegistered(function(spec)
 			if spec.key ~= "alerts" and spec.key ~= "trackers" then return end
-			if spec.tab == "Essentials" then
+			if spec.tab == "All alerts" or spec.tab == "Presets" then
 				for _, c in ipairs(spec.controls or {}) do
 					if c.key and not c.ref then
 						check(c, true)
@@ -505,9 +505,9 @@ fn on_the_rare_alert_tab_the_header_switch_the_inline_swatch_and_the_cog_are_the
 		Polestar.Set("toasts.rare.bg", { 0.2, 0.1, 0.3 })
 		c["toasts.rare.bg"]:Click("RightButton")
 		local bg = Polestar.Get("toasts.rare.bg")
-		-- The alerts' line has its home on Essentials (All alerts): its cog is there.
-		O.Select("alerts", "Essentials")
-		O.Controls("alerts", "Essentials")["toasts.stack"].Cog:Click()
+		-- The alerts' line has its home on All alerts: its cog is there.
+		O.Select("alerts", "All alerts")
+		O.Controls("alerts", "All alerts")["toasts.stack"].Cog:Click()
 		local more = O.MoreControls()
 		emit({ found = found, off = off, on = Polestar.Get("rares.alerts"), bg = bg, speed = more["toasts.spacing"] ~= nil })
 	"#);

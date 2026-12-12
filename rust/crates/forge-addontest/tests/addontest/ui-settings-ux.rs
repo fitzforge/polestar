@@ -82,7 +82,7 @@ fn a_settings_move_opens_move_frames_with_its_frame_picked_and_pulsing_and_bring
 		Polestar.Set("maps.flightTimer", true)
 		O.Select("trackers", "Travel")
 		local card = cardOf("Flight timer")
-		local header = { shown = card.Move:IsShown(), on = card.Move:IsEnabled(), right = select(2, card.Move:GetPoint(1)) == card.Header }
+		local header = { shown = card.Move:IsShown(), on = card.Move:IsEnabled(), right = select(2, card.Move:GetPoint(1)) == card.Legend or select(2, card.Move:GetPoint(1)) == card.Header }
 		card.Move:Click()
 		local section = { settings = PolestarOptions:IsShown(), selected = M.Selected() or false }
 		M.Save()
@@ -113,6 +113,7 @@ fn a_settings_move_opens_move_frames_with_its_frame_picked_and_pulsing_and_bring
 #[test]
 fn a_reset_offers_one_undo_in_the_footer_for_a_while() {
 	let out = run(r#"
+		PolestarDB.optionsLayout = "classic"
 		Polestar.Set("ui.launcher", true)
 		UI.ShowOptions("guide")
 		local w = ctl("ui.launcher")
@@ -199,6 +200,7 @@ fn a_sound_lists_choices_play_from_their_speaker_without_being_picked() {
 #[test]
 fn peek_fades_the_window_fold_leaves_its_header_and_shift_wheel_scales_it() {
 	let out = run(r#"
+		PolestarDB.optionsLayout = "classic"
 		UI.ShowOptions("guide")
 		local F = PolestarOptions
 		local peek, fold = F.PeekButton, F.FoldButton
@@ -228,9 +230,8 @@ fn peek_fades_the_window_fold_leaves_its_header_and_shift_wheel_scales_it() {
 		stub.keys.shift = false
 		local shifted = Polestar.Get("ui.menuScale")
 		local lit = rawget(F.HeaderTools, "psFlash") ~= nil and F.HeaderTools.psFlash:IsShown()
-		-- Guide fits its view since the Settings Overhaul gave the guide window's settings a page of their own:
-		-- the plain wheel is tried on Theme, taller than its view.
-		O.Select("theme")
+		-- Guide fits its view: the plain wheel is tried on Guide window > Parts, taller than its view.
+		O.Select("guidewindow", "Parts")
 		stub.advance(0.1)
 		local top = F.Scroll:GetVerticalScroll()
 		stub.RunScript(F.Scroll, "OnMouseWheel", -1)
@@ -636,6 +637,7 @@ fn a_profile_key_switches_to_its_profile_and_follows_it() {
 #[test]
 fn a_long_title_takes_room_from_the_header_search_before_it_is_cut() {
 	let out = run(r#"
+		PolestarDB.optionsLayout = "classic"
 		Polestar.Set("ui.optionsSize", { 960, 700 })
 		UI.ShowOptions("guide")
 		local F = PolestarOptions

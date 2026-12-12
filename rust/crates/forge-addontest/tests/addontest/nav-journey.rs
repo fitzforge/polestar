@@ -1587,7 +1587,7 @@ fn nearby_the_vendor_page_food_and_drink_arrows_bullets_bows_and_guns_by_class_t
 		local function page()
 			local out = {}
 			for _, e in ipairs(Near.MenuItems()) do
-				if e.page then for _, p in ipairs(e.page) do out[#out + 1] = p.key end end
+				if e.key == "vendor" and e.page then for _, p in ipairs(e.page) do out[#out + 1] = p.key end end
 			end
 			return out
 		end
