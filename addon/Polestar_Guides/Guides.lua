@@ -3902,6 +3902,32 @@ do
 	register()
 end
 
+-- Source: forever/miscellaneous/night-watchmans-torch.guide
+do
+	local function register()
+		Polestar.RegisterGuide({
+			id = "forever/miscellaneous/night-watchmans-torch",
+			pack = "guides",
+			title = "{item:280612}",
+			minLevel = 1,
+			maxLevel = 60,
+			category = "Miscellaneous",
+			keywords = { "Night Watchman's Torch", "Watchman's Torch", "An Unfortunate End", "Night Watch Guard", "Duskwood", "Dawn Waker" },
+			collects = { 280612 },
+			reward = { { item = 280612, itemName = "Night Watchman's Torch" } },
+			why = "Find the fallen {npc:271866} in {zone:1431} at night to claim the {item:280612}.",
+			zone = 1431,
+			zoneName = "Duskwood",
+			author = "JohnCBurden",
+			version = 1,
+			names = { ["item:280612"] = "Night Watchman's Torch", ["npc:271866"] = "Night Watch Guard", ["zone:1431"] = "Duskwood" },
+			stepCount = 1,
+			stepsSrc = "return {\n\t{\n\t\ttitle = \"The fallen {npc:271866}\",\n\t\tnote = \"The fallen {npc:271866} appears in {zone:1431} only at night, at one of nine spots at a time. Follow the loop until you find his body; the quest hands in on the spot for the torch.\",\n\t\twhen = { { k = \"has\", neg = true, n = 1, item = 280612 } },\n\t\tgoals = {\n\t\t\t{ t = \"accept\", quest = 98372, title = \"An Unfortunate End\", npc = 271866, npcName = \"Night Watch Guard\", minLevel = 1, qlvl = 60, map = 1431, x = 39.94, y = 54.23, spotsPacked = \"47.7,59.6,65.4,40,1;45.5,79.2,46.2,40,2;30,67.6,32.7,40,1;21.7,72.6,,40,1;16.9,54.9,38.4,40,1;23.7,33.4,34.9,40,3;66.1,34,41.8,40,2;68.7,69.4,73.4,40,1\" },\n\t\t\t{ t = \"turnin\", quest = 98372, title = \"An Unfortunate End\", npc = 271866, npcName = \"Night Watch Guard\", map = 1431, x = 47.65, y = 59.61, z = 65.4, spotsPacked = \"47.7,59.6,65.4,40,1;45.5,79.2,46.2,40,2;30,67.6,32.7,40,1;21.7,72.6,,40,1;16.9,54.9,38.4,40,1;23.7,33.4,34.9,40,3;66.1,34,41.8,40,2;68.7,69.4,73.4,40,1\" },\n\t\t},\n\t},\n}",
+		})
+	end
+	register()
+end
+
 -- Source: forever/miscellaneous/zulfarrak-mallet.guide
 do
 	local function register()

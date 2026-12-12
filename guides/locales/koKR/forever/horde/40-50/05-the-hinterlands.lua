@@ -242,11 +242,9 @@ return {
 
 	-- Step 48: Silvermane Howlers
 	-- plural, as words: Silvermane Howlers = {npc:2925} Silvermane Howler
-	-- was: ["Silvermane Howlers"] = "긴울음 은빛갈기늑대"
-	["Silvermane Howlers"] = "",
+	["Silvermane Howlers"] = "긴울음 은빛갈기늑대",
 	-- plural, as words: Silvermane Howlers = {npc:2925} Silvermane Howler
-	-- was: ["South-west, the Silvermane Howlers roam the hills east of the Witherbark villages."] = "남서쪽, 마른나무껍질부족 마을 동쪽 언덕에 긴울음 은빛갈기늑대가 돌아다닙니다."
-	["South-west, the Silvermane Howlers roam the hills east of the Witherbark villages."] = "",
+	["South-west, the Silvermane Howlers roam the hills east of the Witherbark villages."] = "남서쪽, 마른나무껍질부족 마을 동쪽 언덕에 긴울음 은빛갈기늑대가 돌아다닙니다.",
 
 	-- Step 49: OOX-09/HL
 	["OOX-09/HL"] = "OOX-09/HL",

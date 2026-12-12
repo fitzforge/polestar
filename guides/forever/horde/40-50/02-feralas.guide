@@ -352,9 +352,9 @@ step Misty Reed Post
   accept 1426
 
 step Murlocs of the Misty Reed
-  tip The Marsh Murlocs, Inkspewers and Flesheaters all camp along the eastern Misty Reed Strand south-east of the post, well clear of the level-50 Swamp Talkers further west.
+  tip The Marsh Murlocs and Inkspewers camp along the eastern Misty Reed Strand south-east of the post; the Marsh Flesheaters gather around the huts on the western shore (work the eastern edge of the huts to stay clear of Swamp Talker, level 50, further west).
   kill 747 quest 1426.1
-  kill 751 quest 1426.3 @88.11,78.24 map 1435
+  kill 751 quest 1426.3 @66.44,83.11 map 1435
   kill 750 quest 1426.2 @88.19,80.18 map 1435
 
 step Misty Reed Post
@@ -364,9 +364,9 @@ step Misty Reed Post
   accept 1428                           -- Katar
 
 step Continued Threat
-  tip Stay on the eastern Misty Reed Strand for the Marsh Inkspewers, Flesheaters and Oracles, well clear of the level-50 Swamp Talkers further west.
+  tip Take the Marsh Inkspewers and Oracles on the eastern Misty Reed Strand and the Marsh Flesheaters on the eastern edge of the western huts (stay clear of patrolling Swamp Talker, level 50, further west).
   kill 750 quest 1428.1 @88.19,80.18 map 1435
-  kill 751 quest 1428.2 @88.11,78.24 map 1435
+  kill 751 quest 1428.2 @66.44,83.11 map 1435
   kill 752 quest 1428.3 @94.9,60.1 map 1435
 
 step Misty Reed Post

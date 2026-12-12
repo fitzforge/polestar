@@ -215,14 +215,14 @@ return {
 
 	-- Step 50: Murlocs of the Misty Reed
 	["Murlocs of the Misty Reed"] = "Múrlocs de Juncobruma",
-	-- {area:300} Misty Reed Strand
-	-- plural, as words: Marsh Murlocs = {npc:747} Marsh Murloc · Swamp Talkers = {npc:950} Swamp Talker
-	["The Marsh Murlocs, Inkspewers and Flesheaters all camp along the eastern {area:300} south-east of the post, well clear of the level-50 Swamp Talkers further west."] = "",
+	-- {area:300} Misty Reed Strand · {npc:950} Swamp Talker
+	-- plural, as words: Marsh Murlocs = {npc:747} Marsh Murloc · Marsh Flesheaters = {npc:751} Marsh Flesheater
+	["The Marsh Murlocs and Inkspewers camp along the eastern {area:300} south-east of the post; the Marsh Flesheaters gather around the huts on the western shore (work the eastern edge of the huts to stay clear of {npc:950}, level 50, further west)."] = "",
 
 	-- Step 52: Continued Threat
-	-- {area:300} Misty Reed Strand
-	-- plural, as words: Marsh Inkspewers = {npc:750} Marsh Inkspewer · Swamp Talkers = {npc:950} Swamp Talker
-	["Stay on the eastern {area:300} for the Marsh Inkspewers, Flesheaters and Oracles, well clear of the level-50 Swamp Talkers further west."] = "",
+	-- {area:300} Misty Reed Strand · {npc:950} Swamp Talker
+	-- plural, as words: Marsh Inkspewers = {npc:750} Marsh Inkspewer · Marsh Flesheaters = {npc:751} Marsh Flesheater
+	["Take the Marsh Inkspewers and Oracles on the eastern {area:300} and the Marsh Flesheaters on the eastern edge of the western huts (stay clear of patrolling {npc:950}, level 50, further west)."] = "",
 
 	-- Step 54: Stonard
 	-- {npc:5598} Atal'ai Exile · {zone:1425} Hinterlands

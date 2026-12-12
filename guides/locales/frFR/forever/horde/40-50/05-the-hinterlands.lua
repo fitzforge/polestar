@@ -241,11 +241,9 @@ return {
 
 	-- Step 48: Silvermane Howlers
 	-- plural, as words: Silvermane Howlers = {npc:2925} Silvermane Howler
-	-- was: ["Silvermane Howlers"] = "Hurleurs Crins-d'argent"
-	["Silvermane Howlers"] = "",
+	["Silvermane Howlers"] = "Hurleurs Crins-d'argent",
 	-- plural, as words: Silvermane Howlers = {npc:2925} Silvermane Howler
-	-- was: ["South-west, the Silvermane Howlers roam the hills east of the Witherbark villages."] = "Au sud-ouest, les Hurleurs Crins-d'argent rôdent dans les collines à l'est des villages Witherbark."
-	["South-west, the Silvermane Howlers roam the hills east of the Witherbark villages."] = "",
+	["South-west, the Silvermane Howlers roam the hills east of the Witherbark villages."] = "Au sud-ouest, les Hurleurs Crins-d'argent rôdent dans les collines à l'est des villages Witherbark.",
 
 	-- Step 49: OOX-09/HL
 	["OOX-09/HL"] = "OOX-09/HL",

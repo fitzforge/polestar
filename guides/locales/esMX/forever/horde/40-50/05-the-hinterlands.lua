@@ -242,11 +242,9 @@ return {
 
 	-- Step 48: Silvermane Howlers
 	-- plural, as words: Silvermane Howlers = {npc:2925} Silvermane Howler
-	-- was: ["Silvermane Howlers"] = "Aulladores melenargenta ({npc:2925})"
-	["Silvermane Howlers"] = "",
+	["Silvermane Howlers"] = "Aulladores melenargenta ({npc:2925})",
 	-- plural, as words: Silvermane Howlers = {npc:2925} Silvermane Howler
-	-- was: ["South-west, the Silvermane Howlers roam the hills east of the Witherbark villages."] = "Al suroeste, los Aulladores melenargenta ({npc:2925}) recorren las colinas al este de los poblados Secacorteza."
-	["South-west, the Silvermane Howlers roam the hills east of the Witherbark villages."] = "",
+	["South-west, the Silvermane Howlers roam the hills east of the Witherbark villages."] = "Al suroeste, los Aulladores melenargenta ({npc:2925}) recorren las colinas al este de los poblados Secacorteza.",
 
 	-- Step 49: OOX-09/HL
 	["OOX-09/HL"] = "OOX-09/HL",

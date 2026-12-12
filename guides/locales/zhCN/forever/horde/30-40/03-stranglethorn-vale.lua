@@ -102,7 +102,7 @@ return {
 
 	-- Step 14: Bloodscalp Tusks
 	-- plural, as words: Bloodscalp Tusks = {item:3901} Bloodscalp Tusk
-	["Bloodscalp Tusks"] = "",
+	["Bloodscalp Tusks"] = "血顶巨魔的獠牙",
 	-- {item:4614} Pendant of Myzrael
 	["Work the outer eastern Bloodscalp camps along this loop (staying clear of the level 36-37 Berserkers deeper in north-west Zul'Kunda): every Bloodscalp can drop a tusk, and a {item:4614} is a rare drop — read it if it drops."] = "",
 

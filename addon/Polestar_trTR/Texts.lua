@@ -8045,6 +8045,7 @@ t.guides["forever/horde/30-40/02-thousand-needles"] = (function() return {
 } end)()
 t.guides["forever/horde/30-40/03-stranglethorn-vale"] = (function() return {
 		["Back to {area:1637}"] = "{area:1637}'a dönüş",
+		["Bloodscalp Tusks"] = "Bloodscalp Tusks",
 		["Boat to {area:35}"] = "{area:35}'e giden gemi",
 		["Elder Stranglethorn Tigers"] = "Elder Stranglethorn Tiger'lar",
 		["Escort {npc:268992}"] = "{npc:268992}'a eskortluk et",
