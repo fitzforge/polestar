@@ -101,7 +101,7 @@ local function buildServices()
 	reg("arrows", L["Arrows"], { "arrows", "arrow", "ammo" }, "sells:arrows", "icon-vendor", nil, { without = "trainer", titled = true })
 	reg("bullets", L["Bullets"], { "bullets", "bullet" }, "sells:bullets", "icon-vendor", nil, { without = "trainer", titled = true })
 	reg("ranged", L["Bows & guns"], { "bows and guns", "bows & guns", "ranged vendor" }, "sells:ranged", "icon-vendor", nil, { without = "trainer", titled = true })
-	reg("vendor", L["Vendor"], { L["Merchant"], "vendor", "merchant", "shop", "sell" }, "vendor", "icon-vendor", nil, { without = "trainer", titled = true })
+	reg("vendor", L["Vendor"], { L["Merchant"], "vendor", "merchant", "shop", "sell" }, "vendor", "icon-vendor", nil, { without = "trainer", skip = "MOUNT_VENDORS", titled = true })
 	reg("stable", L["Stable master"], { "stable master", "stablemaster", "stable" }, "stablemaster", "icon-interact")
 	reg("transmogrifier", L["Transmogrifier"], { "transmogrifier", "transmog" }, "transmogrifier", "icon-interact")
 
@@ -305,9 +305,15 @@ local function serviceCandidates(def)
 		return list, nil
 	end
 	local list = rolePlaces(def.role)
-	if def.without then
+	if def.without or def.skip then
 		local skip, out = {}, {}
-		for _, id in ipairs(X.WithRole(def.without)) do skip[id] = true end
+		if def.without then
+			for _, id in ipairs(X.WithRole(def.without)) do skip[id] = true end
+		end
+		local extra = def.skip and Nav.nearby and Nav.nearby[def.skip]
+		if extra then
+			for id in pairs(extra) do skip[id] = true end
+		end
 		for _, p in ipairs(list) do if not skip[p.id] then out[#out + 1] = p end end
 		list = out
 	end

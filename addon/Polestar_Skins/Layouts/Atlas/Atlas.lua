@@ -53,7 +53,8 @@ function Core.setting(path) return P.Get and P.Get(path) end
 -- size scale (guideWindow.<key>, 1 when unset).
 function Core.on(key) return Core.setting("guideWindow." .. key) ~= false end
 function Core.scale(key) return tonumber(Core.setting("guideWindow." .. key)) or 1 end
-function Core.compact() return Core.setting("ui.compact") and true or false end
+-- Super compact (ui.minimal) counts as compact, as in Polestar's own layout (GF.Compact).
+function Core.compact() return (Core.setting("ui.compact") or Core.setting("ui.minimal")) and true or false end
 -- A gap of the step card the player sizes (guideWindow.<key>, its whole size
 -- in px; Atlas's own in spec.defaults), else px.
 function Core.gap(key, px)
@@ -568,8 +569,8 @@ on("guideRender", function(view, parts)
 	if own and own.atlas and nav.Skip and nav.Steps and nav.Menu then navRow(nav) end
 end)
 
--- With the foot bar off, room under the window's last part.
-on("guideLayout", function() return 8 end)
+-- With the foot bar off, room under the window's last part; none in super compact, which ends on its goal.
+on("guideLayout", function() return not Core.setting("ui.minimal") and 8 or nil end)
 
 ---------------------------------------------------------------------------
 -- The cards above the window, top down, by how far each is from the step
@@ -1610,10 +1611,13 @@ end)
 local BANNER_ROLE = { bags = "warning", away = "npc", train = "npc", riding = "npc", skipped = "textMuted", questSkip = "textMuted" }
 local function bannerLook(banner, mode)
 	local W = P.Widgets
-	if banner.Fill then banner.Fill:SetShown(mode == nil) end
+	-- Super compact's banner is plain text (the live window, either bar: GF.Minimal): no fill, tint, edge or rule.
+	local G = P.UI and P.UI.GuideFrame
+	local w = windowOf(banner)
+	local plain = G and w ~= nil and w == G.frame and G.Minimal and G.Minimal() or false
+	if banner.Fill then banner.Fill:SetShown(mode == nil and not plain) end
 	if banner.Rule then
-		local G = P.UI and P.UI.GuideFrame
-		banner.Rule:SetShown(mode ~= "card" and (not G or not G.On or G.On("rules")))
+		banner.Rule:SetShown(mode ~= "card" and not plain and (not G or not G.On or G.On("rules")))
 	end
 	local strip = mode == "strip"
 	if strip and not banner.psTint then
@@ -1630,10 +1634,9 @@ local function bannerLook(banner, mode)
 		-- A transparent window (psBare: the one holding this banner, live or
 		-- a settings copy) has no ground: the strip keeps its edge and icon,
 		-- not its tint.
-		local w = windowOf(banner)
 		local bare = w and w.psBare
-		banner.psTint:SetShown(strip and not bare)
-		banner.psEdge:SetShown(strip)
+		banner.psTint:SetShown(strip and not bare and not plain)
+		banner.psEdge:SetShown(strip and not plain)
 	end
 	local role = strip and BANNER_ROLE[banner.psKind] or "accent"
 	if W and W.Color then
@@ -1748,13 +1751,16 @@ end
 
 -- Optional: the step's optional goals and its notes, taken out of the goal
 -- list (guideTakes) onto a card of their own. A row aims the arrow, Skip
--- puts the goal by, and the count and the distance sit on its right.
+-- puts the goal by, and the count and the distance sit on its right. With
+-- the card turned off (guideWindow.optional) none is taken: they read in the
+-- step as in Polestar's own layout.
 local opt = setmetatable({}, { __mode = "k" }) -- window -> { step, goals, notes, sig }
 
+-- Super compact keeps them in the window, where it shows the goal in front of the player alone: no Optional card.
 local function takesOut(goal)
-	return (goal.optional or goal.t == "note") and true or false
+	return (goal.optional or goal.t == "note") and not Core.setting("ui.minimal") or false
 end
-on("guideTakes", function(goal) return takesOut(goal) or nil end)
+on("guideTakes", function(goal) return Core.on("optional") and takesOut(goal) or nil end)
 
 local function optCard(stack)
 	if stack.opt then return stack.opt end
@@ -1874,7 +1880,7 @@ local function fillOptional(view, parts)
 	local G = frame()
 	local covers = G and G.RegionCovers
 	for _, goal in ipairs(view and view.goals or {}) do
-		if goal.status ~= "na" and not goal.folded and takesOut(goal) and not (covers and covers(view, goal.index)) then
+		if goal.status ~= "na" and not goal.folded and Core.on("optional") and takesOut(goal) and not (covers and covers(view, goal.index)) then
 			local list = goal.t == "note" and o.notes or o.goals
 			list[#list + 1] = goal
 			sig[#sig + 1] = goal.index .. (goal.status or "") .. (goal.dismissed and "d" or "")
@@ -2032,7 +2038,30 @@ local function otherTabLook(part, width)
 end
 
 on("guidePlace", function(name, part, width, height)
+	-- Super compact: the journey, the notices (the class quest's heads-up aside) and another tab's step are
+	-- plain lines Polestar stacks around the goal in the player's order (ui.minimalOrder). The journey keeps its
+	-- style's rows and the folded style's one line with its bar; a notice its own look.
+	if Core.setting("ui.minimal") and (name == "journey" or name == "otherTab" or (name == "banner" and part.psKind ~= "classQuest")) then
+		if name == "journey" then
+			local style = journeyStyle()
+			journeyFrames[part] = true
+			journeyRowsLook(style == "rail", part)
+			foldedHead(style == "folded", part)
+		elseif name == "banner" then
+			bannerLook(part, nil)
+		end
+		return nil
+	end
 	if name == "here" then
+		-- Super compact: While you're here is plain text by the goal (GF.LayoutHere); Polestar places and paints
+		-- it (GF.HereLook: its panel, edge and heading, which hereLook gives back solid).
+		if Core.setting("ui.minimal") then
+			hereLook(part, false)
+			hereRowsBack(part)
+			local G = frame()
+			if G and G.HereLook then G.HereLook() end
+			return nil
+		end
 		hereLook(part, true)
 		local h = math.max(1, hereRows(part, height))
 		part:SetHeight(h)
@@ -2560,6 +2589,10 @@ local function stepHeader(person, width)
 	own.titleTop, own.lift = top, full and AIR_LINE or 0
 	-- The area sits on the title's row, at the right edge, when both keep whole there (the area up to 45% of the
 	-- row); else it is a line under the title (a profession step's "Disenchant: Professions tab (K by default)").
+	-- The super compact star stands at the title row's right (Polestar's placeMini, GF.StarInRow): the title keeps
+	-- clear of it, the area goes under.
+	local G = frame()
+	local star = (G and G.StarInRow and G.StarInRow()) and pad + 4 + 24 + 6 or 0
 	local whereW, below = 0, false
 	if person.Where:IsShown() then
 		if own._whereRole ~= "goal" or own._whereGen ~= probeFs.gen then
@@ -2569,7 +2602,7 @@ local function stepHeader(person, width)
 		person.Where:SetTextColor(Theme.Color("textMuted"))
 		local whereFull = math.ceil(person.Where:GetUnboundedStringWidth() + 1)
 		local nameFull = math.ceil(person.Name:GetUnboundedStringWidth() + 1)
-		if whereFull <= math.floor(width * 0.45) and nameFull + 10 + whereFull <= width then
+		if star == 0 and whereFull <= math.floor(width * 0.45) and nameFull + 10 + whereFull <= width then
 			whereW = whereFull
 			person.Where:SetWidth(whereW)
 			person.Where:SetJustifyH("RIGHT")
@@ -2581,13 +2614,13 @@ local function stepHeader(person, width)
 				own._whereRole, own._whereGen = "small", probeFs.gen
 			end
 			person.Where:SetTextColor(Theme.Color("textMuted"))
-			person.Where:SetWidth(width)
+			person.Where:SetWidth(width - star)
 			person.Where:SetJustifyH("LEFT")
 		end
 	end
 	person.Name:ClearAllPoints()
 	person.Name:SetPoint("TOPLEFT", person, "TOPLEFT", pad, -top)
-	person.Name:SetWidth(width - (whereW > 0 and whereW + 10 or 0))
+	person.Name:SetWidth(width - star - (whereW > 0 and whereW + 10 or 0))
 	if whereW > 0 then
 		person.Where:ClearAllPoints()
 		person.Where:SetPoint("TOP", person.Name, "TOP", 0, 0)
@@ -2603,7 +2636,7 @@ local function stepHeader(person, width)
 		above = person.Where
 	end
 	if person.Why:IsShown() then
-		person.Why:SetWidth(width)
+		person.Why:SetWidth(width - star)
 		person.Why:ClearAllPoints()
 		person.Why:SetPoint("TOPLEFT", above, "BOTTOMLEFT", 0, -3)
 		h = h + 3 + person.Why:GetStringHeight()
@@ -2742,6 +2775,9 @@ local function goalRow(row, goal, info)
 	-- on the line under it, with no level (#3438, #3876: the guide window
 	-- shows no quest level anywhere).
 	if goal.t == "accept" or goal.t == "turnin" then return end
+	-- Super compact with the goal alone on its line (GF.DetailsAway): the quest is in its tooltip already.
+	local G = frame()
+	if G and G.DetailsAway and G.DetailsAway() then return end
 	local title = Core.questTitle(goal.quest)
 	if not (title and row.Sub) then return end
 	local sub = row.Sub:IsShown() and row.Sub:GetText() or nil
@@ -2768,6 +2804,14 @@ local function countColumn(row, goal, info)
 	-- A reused row keeps no count, nor room for one, it no longer shows.
 	row.psRightMin = nil
 	if own.count then own.count:Hide() end
+	-- Super compact (ui.minimal) has no header to tick a goal from: Polestar's tick stays, its count in the text.
+	if Core.setting("ui.minimal") then
+		if row.Check then
+			row.Check:SetAlpha(1)
+			row.Check:Enable()
+		end
+		return
+	end
 	if row.Check and row.Check:IsShown() then
 		row.Check:SetAlpha(0)
 		row.Check:Disable()
@@ -2909,9 +2953,10 @@ local FADE = { 0.9, 0.65, 0.4 } -- the steps ahead, fainter further on
 
 local function onRail() return has("guideInset") end
 
+-- Super compact has no step header for the rail's node: the goal stands at the window's edge.
 on("guideInset", function(name)
 	if not onRail() then return nil end
-	if name == "card" then return CARD_X end
+	if name == "card" then return not Core.setting("ui.minimal") and CARD_X or nil end
 	if name == "upnext" then return UP_X end
 end)
 
@@ -3304,7 +3349,8 @@ local function rail(parts)
 	local G = frame()
 	local title = G and G.TitleRow and G.TitleRow() or nil
 	local head = person and not person:IsShown() and title or nil
-	if not (onRail() and person and (head or person:IsShown()) and parent and parent:IsShown() and person.Name) then
+	-- Super compact sets the card at the window's edge (guideInset): no rail there.
+	if Core.setting("ui.minimal") or not (onRail() and person and (head or person:IsShown()) and parent and parent:IsShown() and person.Name) then
 		layer:Hide()
 		railMark(person, nil)
 		for _, r in ipairs(upRows(parts.upnext)) do numColumn(r, false) end
@@ -3593,13 +3639,14 @@ end)
 -- next, the steps before, the tip, Along the way (Still to do with it), the
 -- XP row and the Journey; Atlas keeps the rail's one node, the tip (its strip
 -- at the card's foot), the cards above the window, the XP row and the
--- Journey (in its style, as out of compact mode).
+-- Journey (in its style, as out of compact mode). Super compact (ui.minimal)
+-- keeps none of them: the step's goals alone, as in Polestar's own.
 ---------------------------------------------------------------------------
 
 local KEEP = { tip = true, along = true, xp = true, journey = true }
 
 on("guideShows", function(what, shown)
-	if KEEP[what] and compact() then return true end
+	if KEEP[what] and compact() and not Core.setting("ui.minimal") then return true end
 	return shown
 end)
 
@@ -3712,6 +3759,7 @@ local function spec(hooks)
 			["guideWindow.journeyStyle"] = "folded",
 			["guideWindow.cardsPlace"] = "above",
 			["guideWindow.foldDone"] = false,
+			["guideWindow.optional"] = true,
 			["guideWindow.bannerLinks"] = "right",
 			-- The step card's air out of compact mode, each gap's whole size in
 			-- px: over the title, between it and its line, over the tip, round
@@ -3722,7 +3770,7 @@ local function spec(hooks)
 			["guideWindow.tipPadding"] = 8,
 			["guideWindow.xpRowHeight"] = 26,
 		},
-		-- Its card in the guide window's Presets, beside Polestar's own:
+		-- Its card in the guide window's Layout row, beside Polestar's own:
 		-- picking it chooses this layout only; the skin stays the player's.
 		-- A Polestar without layout presets gets the layout without it.
 		preset = Theme.HasCapability("layouts.preset") and {

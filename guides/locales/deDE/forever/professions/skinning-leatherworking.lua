@@ -74,7 +74,7 @@ return {
 	-- {item:2318} Light Leather
 	["Skin beasts for 25 {item:2318}"] = "Häute Bestien, bis du 25 {item:2318} hast",
 	-- {spell:3756} Embossed Leather Gloves
-	["For 20 {spell:3756}; your 35 count too."] = "",
+	["For 20 {spell:3756}; your 35 count too."] = "Für 20 {spell:3756}; deine 35 zählen mit.",
 
 	-- Step 17: Learn Embossed Leather Gloves
 	-- {spell:3756} Embossed Leather Gloves
@@ -137,15 +137,15 @@ return {
 
 	-- Step 30: Get 10 Light Hides
 	-- plural, as words: Cured Light Hides = {spell:3816} Cured Light Hide
-	["For 10 Cured Light Hides, if yours are gone."] = "",
+	["For 10 Cured Light Hides, if yours are gone."] = "Für {spell:3816} ×10, falls du keine mehr hast.",
 
 	-- Step 32: Learn Cured Light Hide
-	["Taught at 30, earlier in the guide."] = "",
+	["Taught at 30, earlier in the guide."] = "Wird bei 30 gelehrt, weiter vorn im Guide.",
 
 	-- Step 33: Craft 10 Cured Light Hides
 	-- plural, as words: Cured Light Hides = {spell:3816} Cured Light Hide
-	["Craft 10 Cured Light Hides"] = "",
-	["Only if the ones made earlier are gone."] = "",
+	["Craft 10 Cured Light Hides"] = "Stelle {spell:3816} ×10 her",
+	["Only if the ones made earlier are gone."] = "Nur, wenn die zuvor hergestellten weg sind.",
 
 	-- Step 34: Craft 10 Embossed Leather Pants until 80
 	-- {spell:3759} Embossed Leather Pants
@@ -153,7 +153,7 @@ return {
 	["No points past 75 until Journeyman is trained."] = "Nach 75 gibt es keine Punkte mehr, bis du die Ausbildung zum Gesellen abgeschlossen hast.",
 
 	-- Step 35: Buy 20 Salt
-	["Buy 20 Salt"] = "",
+	["Buy 20 Salt"] = "Kaufe 20 Salz",
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide
 	["For 20 Cured Medium Hides."] = "Für 20 gegerbte mittlere Felle.",
 
@@ -173,7 +173,7 @@ return {
 
 	-- Step 39: Buy 44 Coarse Thread
 	-- {item:2320} Coarse Thread
-	["Buy 44 {item:2320}"] = "",
+	["Buy 44 {item:2320}"] = "Kaufe 44 {item:2320}",
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
 	["For 22 Fine Leather Belts."] = "Für 22 feine Ledergürtel.",
 
@@ -208,24 +208,24 @@ return {
 
 	-- Step 48: Get 20 Medium Hides
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide
-	["For 20 Cured Medium Hides, if yours are gone."] = "",
+	["For 20 Cured Medium Hides, if yours are gone."] = "Für {spell:3817} ×20, falls du keine mehr hast.",
 
 	-- Step 50: Learn Cured Medium Hide
-	["Taught at 80, earlier in the guide."] = "",
+	["Taught at 80, earlier in the guide."] = "Wird bei 80 gelehrt, weiter vorn im Guide.",
 
 	-- Step 51: Craft 20 Cured Medium Hides
 	-- plural, as words: Cured Medium Hides = {spell:3817} Cured Medium Hide
-	["Craft 20 Cured Medium Hides"] = "",
+	["Craft 20 Cured Medium Hides"] = "Stelle {spell:3817} ×20 her",
 
 	-- Step 52: Get 120 Light Leather
 	-- {item:2318} Light Leather
-	["Get 120 {item:2318}"] = "",
+	["Get 120 {item:2318}"] = "Besorge 120 {item:2318}",
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
-	["For 20 Fine Leather Belts, if yours are gone."] = "",
+	["For 20 Fine Leather Belts, if yours are gone."] = "Für {spell:3763} ×20, falls du keine mehr hast.",
 
 	-- Step 55: Craft 20 Fine Leather Belts
 	-- plural, as words: Fine Leather Belts = {spell:3763} Fine Leather Belt
-	["Craft 20 Fine Leather Belts"] = "",
+	["Craft 20 Fine Leather Belts"] = "Stelle {spell:3763} ×20 her",
 
 	-- Step 56: Learn Dark Leather Belt
 	-- {spell:3766} Dark Leather Belt
@@ -262,7 +262,7 @@ return {
 	["They take {skill:165} to about 130."] = "Sie bringen {skill:165} auf etwa 130.",
 
 	-- Step 63: Buy 75 Salt
-	["Buy 75 Salt"] = "",
+	["Buy 75 Salt"] = "Kaufe 75 Salz",
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
 	["For 25 Cured Heavy Hides."] = "Für 25 gegerbte schwere Felle.",
 
@@ -281,7 +281,7 @@ return {
 
 	-- Step 67: Buy 32 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 32 {item:2321}"] = "",
+	["Buy 32 {item:2321}"] = "Kaufe 32 {item:2321}",
 	-- {spell:3764} Hillman's Leather Gloves
 	["For 8 {spell:3764}."] = "Für 8 {spell:3764}.",
 
@@ -342,16 +342,16 @@ return {
 
 	-- Step 81: Get 15 Heavy Hides
 	-- plural, as words: Heavy Hides = {item:4235} Heavy Hide
-	["Get 15 Heavy Hides"] = "",
+	["Get 15 Heavy Hides"] = "Besorge {item:4235} ×15",
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["For 15 Cured Heavy Hides, if yours are gone."] = "",
+	["For 15 Cured Heavy Hides, if yours are gone."] = "Für {spell:3818} ×15, falls du keine mehr hast.",
 
 	-- Step 82: Buy 45 Salt
-	["Buy 45 Salt"] = "",
+	["Buy 45 Salt"] = "Kaufe 45 Salz",
 
 	-- Step 84: Craft 15 Cured Heavy Hides
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["Craft 15 Cured Heavy Hides"] = "",
+	["Craft 15 Cured Heavy Hides"] = "Stelle {spell:3818} ×15 her",
 
 	-- Step 85: Craft 15 Barbaric Shoulders until 165
 	-- {item:5964} Barbaric Shoulders
@@ -359,16 +359,16 @@ return {
 
 	-- Step 86: Get 10 Heavy Hides
 	-- plural, as words: Heavy Hides = {item:4235} Heavy Hide
-	["Get 10 Heavy Hides"] = "",
+	["Get 10 Heavy Hides"] = "Besorge {item:4235} ×10",
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["For 10 Cured Heavy Hides, if yours are gone."] = "",
+	["For 10 Cured Heavy Hides, if yours are gone."] = "Für {spell:3818} ×10, falls du keine mehr hast.",
 
 	-- Step 87: Buy 30 Salt
-	["Buy 30 Salt"] = "",
+	["Buy 30 Salt"] = "Kaufe 30 Salz",
 
 	-- Step 89: Craft 10 Cured Heavy Hides
 	-- plural, as words: Cured Heavy Hides = {spell:3818} Cured Heavy Hide
-	["Craft 10 Cured Heavy Hides"] = "",
+	["Craft 10 Cured Heavy Hides"] = "Stelle {spell:3818} ×10 her",
 
 	-- Step 90: Learn Guardian Gloves
 	-- {spell:7156} Guardian Gloves
@@ -386,7 +386,7 @@ return {
 
 	-- Step 93: Buy 20 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 20 {item:2321}"] = "",
+	["Buy 20 {item:2321}"] = "Kaufe 20 {item:2321}",
 	-- {item:5739} Barbaric Harness
 	["For 10 {item:5739}."] = "Für 10 {item:5739}.",
 
@@ -407,7 +407,7 @@ return {
 
 	-- Step 98: Buy 44 Silken Thread
 	-- {item:4291} Silken Thread
-	["Buy 44 {item:4291}"] = "",
+	["Buy 44 {item:4291}"] = "Kaufe 44 {item:4291}",
 	-- plural, as words: Nightscape Headbands = {item:8176} Nightscape Headband
 	["For 22 Nightscape Headbands."] = "Für 22 Stirnbänder des Nachtschleichers.",
 
@@ -871,7 +871,7 @@ return {
 
 	-- Step 252: Buy 36 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 36 {item:14341}"] = "",
+	["Buy 36 {item:14341}"] = "Kaufe 36 {item:14341}",
 
 	-- Step 253: Skin beasts for 288 Rugged Leather
 	-- {item:8170} Rugged Leather
@@ -898,7 +898,7 @@ return {
 
 	-- Step 258: Buy 49 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 49 {item:14341}"] = "",
+	["Buy 49 {item:14341}"] = "Kaufe 49 {item:14341}",
 	-- plural, as words: Runic Leather Headbands = {item:15094} Runic Leather Headband
 	["For 49 Runic Leather Headbands."] = "Für 49 Runenverzierte Lederstirnbänder.",
 

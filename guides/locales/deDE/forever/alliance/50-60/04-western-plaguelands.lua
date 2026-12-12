@@ -123,7 +123,7 @@ return {
 
 	-- Step 23: Argent Officer Pureheart
 	-- {quest:5401} Argent Dawn Commission
-	["No {quest:5401} yet? Pureheart gives you one here. Wear it in a trinket slot: the Scourge drop Scourgestones only while it is worn."] = "",
+	["No {quest:5401} yet? Pureheart gives you one here. Wear it in a trinket slot: the Scourge drop Scourgestones only while it is worn."] = "Noch keine {quest:5401}? Pureheart gibt dir hier eine. Trag sie in einem Schmuckplatz: Die Geißel lässt Geißelsteine nur fallen, solange sie getragen wird.",
 
 	-- Step 24: The Andorhal watchtowers
 	["The Andorhal watchtowers"] = "Die Wachtürme von Andorhal",
@@ -166,7 +166,7 @@ return {
 	-- {item:12846} Argent Dawn Commission · {npc:10411} Eye of Naxxramas
 	-- plural, as words: Skeletal Flayers = {npc:1783} Skeletal Flayer · Slavering Ghouls = {npc:1791} Slavering Ghoul · Rockwing Gargoyles = {npc:10408} Rockwing Gargoyle
 	["Skeletal Flayers and Slavering Ghouls roam the fields north of the camp; all the Scourge here drop Scourgestones while you wear the {item:12846} (equip it as a trinket first).\nCareful: These undead notice you from far away, and other undead nearby join the fight when one is pulled.\nCareful: The {npc:10411} (3 spawns, 15 min respawn) turns invisible when out of combat and calls in Rockwing Gargoyles once a fight starts."] = "Skelettschinder und Sabbernde Ghule streifen über die Felder nördlich des Lagers; alle Geißel-Mobs hier lassen Geißelsteine fallen, solange du die {item:12846} trägst (leg sie zuerst als Schmuckstück an).\nVorsicht: Diese Untoten bemerken dich schon von weitem, und weitere Untote in der Nähe schließen sich dem Kampf an, wenn einer gepullt wird.\nVorsicht: Das {npc:10411} (3 Spawns, 15 Min. Respawn) wird unsichtbar, wenn es nicht im Kampf ist, und ruft Steinschwingengargoyles, sobald ein Kampf beginnt.",
-	["Scourgestones drop only while you wear it"] = "",
+	["Scourgestones drop only while you wear it"] = "Geißelsteine fallen nur, solange du sie trägst",
 
 	-- Step 28: Marlene Redpath
 	-- {area:3197} Chillwind Camp · {npc:10927} Marlene Redpath · {area:197} Sorrow Hill · {quest:5142} Little Pamela · {area:2262} Darrowshire

@@ -33,12 +33,12 @@ return {
 
 	-- Step 7: Get 56 Linen Cloth
 	-- {item:2589} Linen Cloth
-	["Get 56 {item:2589}"] = "",
-	["For 28 Bolts of Linen Cloth, if yours are gone."] = "",
+	["Get 56 {item:2589}"] = "Besorge 56 {item:2589}",
+	["For 28 Bolts of Linen Cloth, if yours are gone."] = "Für 28 Ballen Leinenstoff, falls du keine mehr hast.",
 
 	-- Step 8: Craft 28 Bolts of Linen Cloth
-	["Craft 28 Bolts of Linen Cloth"] = "",
-	["Only if the ones made earlier are gone."] = "",
+	["Craft 28 Bolts of Linen Cloth"] = "Stelle 28 Ballen Leinenstoff her",
+	["Only if the ones made earlier are gone."] = "Nur, wenn die zuvor hergestellten weg sind.",
 
 	-- Step 9: Learn Linen Belt
 	-- {spell:8776} Linen Belt
@@ -74,9 +74,9 @@ return {
 	["Skip to the bracer enchants"] = "Spring zu den Armschienen-Verzauberungen",
 
 	-- Step 15: Buy 18 Motes of Magic
-	["Buy 18 Motes of Magic"] = "",
+	["Buy 18 Motes of Magic"] = "Kaufe 18 Magiepartikel",
 	-- {spell:7418} Enchant Bracer - Inferior Stamina
-	["For 18 {spell:7418}."] = "",
+	["For 18 {spell:7418}."] = "Für 18 {spell:7418}.",
 
 	-- Step 16: Craft 18 Enchant Bracer - Inferior Stamina until 20
 	-- {spell:7418} Enchant Bracer - Inferior Stamina
@@ -137,19 +137,19 @@ return {
 
 	-- Step 28: Buy 32 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 32 {item:2321}"] = "",
+	["Buy 32 {item:2321}"] = "Kaufe 32 {item:2321}",
 	["For the crafts to 100."] = "Für die Herstellungen bis 100.",
 
 	-- Step 29: Get 66 Wool Cloth
 	-- {item:2592} Wool Cloth
-	["Get 66 {item:2592}"] = "",
-	["For 22 Bolts of Woolen Cloth, if yours are gone."] = "",
+	["Get 66 {item:2592}"] = "Besorge 66 {item:2592}",
+	["For 22 Bolts of Woolen Cloth, if yours are gone."] = "Für 22 Ballen Wollstoff, falls du keine mehr hast.",
 
 	-- Step 30: Learn Bolt of Woolen Cloth
 	["Taught at 55, earlier in the guide."] = "Du lernst das schon früher im Guide bei 55.",
 
 	-- Step 31: Craft 22 Bolts of Woolen Cloth
-	["Craft 22 Bolts of Woolen Cloth"] = "",
+	["Craft 22 Bolts of Woolen Cloth"] = "Stelle 22 Ballen Wollstoff her",
 
 	-- Step 33: Craft 22 Woolen Capes until 95
 	-- plural, as words: Woolen Capes = {spell:2402} Woolen Cape
@@ -158,11 +158,11 @@ return {
 
 	-- Step 34: Get 45 Wool Cloth
 	-- {item:2592} Wool Cloth
-	["Get 45 {item:2592}"] = "",
-	["For 15 Bolts of Woolen Cloth, if yours are gone."] = "",
+	["Get 45 {item:2592}"] = "Besorge 45 {item:2592}",
+	["For 15 Bolts of Woolen Cloth, if yours are gone."] = "Für 15 Ballen Wollstoff, falls du keine mehr hast.",
 
 	-- Step 36: Craft 15 Bolts of Woolen Cloth
-	["Craft 15 Bolts of Woolen Cloth"] = "",
+	["Craft 15 Bolts of Woolen Cloth"] = "Stelle 15 Ballen Wollstoff her",
 
 	-- Step 37: Learn Double-stitched Woolen Shoulders
 	-- {spell:3848} Double-stitched Woolen Shoulders
@@ -188,18 +188,18 @@ return {
 
 	-- Step 42: Buy 5 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 5 {item:2321}"] = "",
+	["Buy 5 {item:2321}"] = "Kaufe 5 {item:2321}",
 
 	-- Step 44: Get 40 Silk Cloth
 	-- {item:4306} Silk Cloth
-	["Get 40 {item:4306}"] = "",
-	["For 10 Bolts of Silk Cloth, if yours are gone."] = "",
+	["Get 40 {item:4306}"] = "Besorge 40 {item:4306}",
+	["For 10 Bolts of Silk Cloth, if yours are gone."] = "Für 10 Ballen Seidenstoff, falls du keine mehr hast.",
 
 	-- Step 45: Learn Bolt of Silk Cloth
 	["Taught at 100, earlier in the guide."] = "Du lernst das schon früher im Guide bei 100.",
 
 	-- Step 46: Craft 10 Bolts of Silk Cloth
-	["Craft 10 Bolts of Silk Cloth"] = "",
+	["Craft 10 Bolts of Silk Cloth"] = "Stelle 10 Ballen Seidenstoff her",
 
 	-- Step 47: Learn Azure Silk Hood
 	-- {spell:8760} Azure Silk Hood
@@ -211,7 +211,7 @@ return {
 
 	-- Step 49: Buy 45 Fine Thread
 	-- {item:2321} Fine Thread
-	["Buy 45 {item:2321}"] = "",
+	["Buy 45 {item:2321}"] = "Kaufe 45 {item:2321}",
 	-- plural, as words: Small Silk Packs = {spell:3813} Small Silk Pack
 	["For 15 Small Silk Packs."] = "Für 15 kleine Seidenbeutel.",
 
@@ -221,11 +221,11 @@ return {
 
 	-- Step 51: Get 180 Silk Cloth
 	-- {item:4306} Silk Cloth
-	["Get 180 {item:4306}"] = "",
-	["For 45 Bolts of Silk Cloth, if yours are gone."] = "",
+	["Get 180 {item:4306}"] = "Besorge 180 {item:4306}",
+	["For 45 Bolts of Silk Cloth, if yours are gone."] = "Für 45 Ballen Seidenstoff, falls du keine mehr hast.",
 
 	-- Step 53: Craft 45 Bolts of Silk Cloth
-	["Craft 45 Bolts of Silk Cloth"] = "",
+	["Craft 45 Bolts of Silk Cloth"] = "Stelle 45 Ballen Seidenstoff her",
 
 	-- Step 54: Learn Small Silk Pack
 	-- {spell:3813} Small Silk Pack
@@ -352,7 +352,7 @@ return {
 
 	-- Step 82: Buy 40 Red Dye
 	-- {item:2604} Red Dye
-	["Buy 40 {item:2604}"] = "",
+	["Buy 40 {item:2604}"] = "Kaufe 40 {item:2604}",
 
 	-- Step 83: Get 320 Silk Cloth
 	-- {item:4306} Silk Cloth
@@ -375,11 +375,11 @@ return {
 	-- {item:2604} Red Dye
 	["Buy 34 {item:2604}"] = "Kaufe 34 {item:2604}",
 	-- {item:7062} Crimson Silk Pantaloons
-	["For 17 {item:7062}."] = "",
+	["For 17 {item:7062}."] = "Für 17 {item:7062}.",
 
 	-- Step 89: Buy 34 Silken Thread
 	-- {item:4291} Silken Thread
-	["Buy 34 {item:4291}"] = "",
+	["Buy 34 {item:4291}"] = "Kaufe 34 {item:4291}",
 
 	-- Step 90: Get 272 Silk Cloth
 	-- {item:4306} Silk Cloth
@@ -405,9 +405,9 @@ return {
 
 	-- Step 96: Buy 66 Silken Thread
 	-- {item:4291} Silken Thread
-	["Buy 66 {item:4291}"] = "",
+	["Buy 66 {item:4291}"] = "Kaufe 66 {item:4291}",
 	-- {item:9999} Black Mageweave Leggings
-	["For 22 {item:9999}."] = "",
+	["For 22 {item:9999}."] = "Für 22 {item:9999}.",
 
 	-- Step 97: Get 105 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
@@ -489,7 +489,7 @@ return {
 
 	-- Step 117: Buy 34 Heavy Silken Thread
 	-- {item:8343} Heavy Silken Thread
-	["Buy 34 {item:8343}"] = "",
+	["Buy 34 {item:8343}"] = "Kaufe 34 {item:8343}",
 
 	-- Step 118: Get 340 Mageweave Cloth
 	-- {item:4338} Mageweave Cloth
@@ -555,7 +555,7 @@ return {
 
 	-- Step 132: Buy 16 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 16 Leaded Vials"] = "",
+	["Buy 16 Leaded Vials"] = "Kaufe {item:3372} ×16",
 
 	-- Step 134: Get 60 Soul Dust · Disenchant: Professions tab (K by default)
 	-- {item:11083} Soul Dust
@@ -619,7 +619,7 @@ return {
 
 	-- Step 147: Buy 25 Leaded Vials
 	-- plural, as words: Leaded Vials = {item:3372} Leaded Vial
-	["Buy 25 Leaded Vials"] = "",
+	["Buy 25 Leaded Vials"] = "Kaufe {item:3372} ×25",
 
 	-- Step 149: Get 30 Vision Dust · Disenchant: Professions tab (K by default)
 	-- {item:11137} Vision Dust
@@ -654,9 +654,9 @@ return {
 
 	-- Step 156: Buy 24 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 24 {item:14341}"] = "",
+	["Buy 24 {item:14341}"] = "Kaufe 24 {item:14341}",
 	-- plural, as words: Runecloth Belts = {item:13856} Runecloth Belt
-	["For 24 Runecloth Belts."] = "",
+	["For 24 Runecloth Belts."] = "Für {item:13856} ×24.",
 
 	-- Step 157: Get 245 Runecloths
 	-- plural, as words: Runecloths = {item:14047} Runecloth
@@ -681,7 +681,7 @@ return {
 
 	-- Step 162: Buy 11 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 11 {item:14341}"] = "",
+	["Buy 11 {item:14341}"] = "Kaufe 11 {item:14341}",
 	-- {item:13863} Runecloth Gloves
 	["For 11 {item:13863}."] = "Für 11 {item:13863}.",
 
@@ -716,7 +716,7 @@ return {
 
 	-- Step 170: Buy 39 Rune Thread
 	-- {item:14341} Rune Thread
-	["Buy 39 {item:14341}"] = "",
+	["Buy 39 {item:14341}"] = "Kaufe 39 {item:14341}",
 	-- {item:254123} Runecloth Cuffs
 	["For 39 {item:254123}."] = "Für 39 {item:254123}.",
 
@@ -806,7 +806,7 @@ return {
 
 	-- Step 188: Buy 26 Crystal Vials
 	-- plural, as words: Crystal Vials = {item:8925} Crystal Vial
-	["Buy 26 Crystal Vials"] = "",
+	["Buy 26 Crystal Vials"] = "Kaufe {item:8925} ×26",
 	-- plural, as words: Lesser Mana Oils = {item:20747} Lesser Mana Oil
 	["For 26 Lesser Mana Oils."] = "Für 26 geringere Manaöle.",
 

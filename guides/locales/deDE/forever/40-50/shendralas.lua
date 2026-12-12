@@ -103,7 +103,7 @@ return {
 	["Unstable Mana Rifts: mana for the western pylon"] = "Instabile Mana-Risse: Mana für den westlichen Pylon",
 	-- {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift · Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
-	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. The rifts are along the road north. Each repair uses four crystals."] = "",
+	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. The rifts are along the road north. Each repair uses four crystals."] = "Geh durch die blauen Funken, die aus Rissen ({npc:264149}) entstehen, um Kristalle ({item:255667}) einzusammeln. Behalte {item:255662} in deinen Taschen. Die Risse liegen entlang der Straße nach Norden. Jede Reparatur verbraucht vier Kristalle.",
 	-- {item:255667} Coalesced Mana Crystal · {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
 	["{item:255667}, from the Unstable Mana Rifts with the {item:255662}"] = "{item:255667}, aus den Instabilen Mana-Rissen mit dem {item:255662}",
@@ -127,7 +127,7 @@ return {
 	["Unstable Mana Rifts: mana for the eastern pylon"] = "Instabile Mana-Risse: Mana für den östlichen Pylon",
 	-- {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift · Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
-	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "",
+	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "Geh durch die blauen Funken, die aus Rissen ({npc:264149}) entstehen, um Kristalle ({item:255667}) einzusammeln. Behalte {item:255662} in deinen Taschen. Sammle vier weitere für die östliche Reparatur.",
 
 	-- Step 21: Bristleback Retreat: repair the eastern pylon
 	-- {area:16677} Bristleback Retreat

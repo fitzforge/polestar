@@ -220,7 +220,7 @@ return {
 	["{npc:1938}, just north of Allister"] = "{npc:1938}, direkt nördlich von Allister",
 	-- {npc:1952} High Executor Hadrec · {npc:1499} Magistrate Sevren · {area:159} Brill
 	-- was: ["{npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "{npc:1499} in {area:159}, auf dem Weg zum Zeppelin am Ende"
-	["{npc:1952}, below ground: for {npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "",
+	["{npc:1952}, below ground: for {npc:1499} in {area:159}, on the way to the zeppelin at the end"] = "{npc:1952}, unter der Erde: für {npc:1499} in {area:159}, auf dem Weg zum Zeppelin am Ende",
 
 	-- Step 45: North-west hills
 	["North-west hills"] = "Nördliche Westen Hügel",

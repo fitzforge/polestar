@@ -59,9 +59,34 @@ local SAME_PLACE = 50 -- yards: one spawn on two maps (the Codex's SAME_PLACE)
 local RIDING = 762 -- Riding has its own service, outside the profession list.
 local FACTION = { Alliance = "A", Horde = "H" }
 
+-- Mount vendors whose merchant window is gated on Riding, reputation or
+-- PvP rank: keep their `vendor` role in the Codex for item-seller lookups
+-- (Nearby.Sellers, Lookup), but leave them out of general vendor suggestions
+-- ("Sell before heading out", `/polestar near vendor`, Go to).
+local MOUNT_VENDORS = {
+	[384] = true,   -- Katie Hunter (Horse Breeder, Elwynn Forest)
+	[1261] = true,  -- Veron Amberstill (Ram Breeder, Dun Morogh)
+	[1460] = true,  -- Unger Statforth (Horse Breeder, Wetlands)
+	[2357] = true,  -- Merideth Carlson (Horse Breeder, Hillsbrad Foothills)
+	[3362] = true,  -- Ogunaro Wolfrunner (Kennel Master, Orgrimmar)
+	[3685] = true,  -- Harb Clawhoof (Kodo Mounts, Mulgore)
+	[4730] = true,  -- Lelanai (Saber Handler, Darnassus)
+	[4731] = true,  -- Zachariah Post (Undead Horse Merchant, Tirisfal Glades)
+	[4885] = true,  -- Gregor MacVince (Horse Breeder, Dustwallow Marsh)
+	[7747] = true,  -- World Mount Vendor
+	[7748] = true,  -- World Horse Vendor
+	[7952] = true,  -- Zjolnir (Raptor Handler, Durotar)
+	[7955] = true,  -- Milli Featherwhistle (Mechanostrider Merchant, Dun Morogh)
+	[10618] = true, -- Rivern Frostwind (Wintersaber Trainers, Winterspring)
+	[12783] = true, -- Lieutenant Karter (Mount Vendor, Stormwind)
+	[12796] = true, -- Raider Bork (Mount Quartermaster, Orgrimmar)
+}
+Nearby.MOUNT_VENDORS = MOUNT_VENDORS
+
 -- `stop`: the stop kind the target carries (Nav.SetTarget), for Shortest Path Forever's badge.
 -- `without`: NPCs with that role too are left out (a profession trainer the
 -- data also lists as a vendor sells only its trade's goods, if anything).
+-- `skip`: table of NPC IDs to leave out of this kind (MOUNT_VENDORS above).
 -- `titled`: the target and the chat line name the NPC's title ("Keina
 -- (Bowyer)"). `under`: a kind on the vendor's page, not in the list itself.
 -- `uses`: shown only to a class that can use one of these weapon subclasses.
@@ -74,7 +99,7 @@ local KINDS = {
 	{ key = "riding", label = L["Riding trainer"], stop = "trainer" },
 	{ key = "repair", role = "repair", label = L["Repair"] },
 	{ key = "reagents", role = "vendor", only = "reagentVendors", label = L["Reagents"] },
-	{ key = "vendor", role = "vendor", without = "trainer", titled = true, label = L["Vendor"] },
+	{ key = "vendor", role = "vendor", without = "trainer", skip = MOUNT_VENDORS, titled = true, label = L["Vendor"] },
 	-- By what they sell (the Codex's "sells:" roles, from the item's class;
 	-- general goods from the NPC's title).
 	{ key = "food", role = "sells:food", without = "trainer", titled = true, under = "vendor", label = L["Food & drink"] },
@@ -452,9 +477,14 @@ local function candidates(kind, line)
 	end
 	if kind.object then return objectPlaces(kind.object) end
 	local list = rolePlaces(kind.role)
-	if kind.without then
+	if kind.without or kind.skip then
 		local skip = {}
-		for _, id in ipairs(ns.Codex.WithRole(kind.without)) do skip[id] = true end
+		if kind.without then
+			for _, id in ipairs(ns.Codex.WithRole(kind.without)) do skip[id] = true end
+		end
+		if kind.skip then
+			for id in pairs(kind.skip) do skip[id] = true end
+		end
 		local out = {}
 		for _, p in ipairs(list) do
 			if not skip[p.id] then out[#out + 1] = p end

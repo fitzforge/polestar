@@ -30,8 +30,11 @@ local function labels(v, empty)
 		local p = v[key]
 		add(key .. " title", p.Title, p:GetWidth() - 32)
 		add(key .. " note", p.Note, p:GetWidth() - 32)
-		for _, r in ipairs(p.rows) do
-			if r:IsShown() then nameRoom = math.min(nameRoom, r.Name:GetWidth()) end
+		for i, r in ipairs(p.rows) do
+			if r:IsShown() then
+				if not p.unranked then add(key .. " rank " .. i, r.Rank, r.Rank:GetWidth()) end
+				nameRoom = math.min(nameRoom, r.Name:GetWidth())
+			end
 		end
 	end
 	return out, nameRoom
@@ -266,4 +269,80 @@ fn the_settings_thanks_line_is_on_about_and_leads_to_guiding_stars() {
 	assert_eq!(out["footer"], false, "nothing in the footer");
 	assert_eq!(out["about"], json!({ "lead": "Special thanks to:", "name": "Ann", "shown": true }));
 	assert_eq!(out["page"], "thanks", "the name opens Guiding Stars");
+}
+
+#[test]
+fn rank_numbers_fit_past_99_in_all_three_columns_and_shrink_back() {
+	let out = run(
+		"",
+		r#"
+		local function makeCredits(n)
+			local sup, con, rep = {}, {}, {}
+			for i = 1, n do
+				sup[i] = "Supporter" .. i
+				con[i] = { name = "Contributor" .. i, prs = n - i + 1 }
+				rep[i] = { name = "Reporter" .. i, reports = n - i + 1 }
+			end
+			return { supporters = sup, contributors = con, bugReporters = rep }
+		end
+		local function inspect(v)
+			local res = {}
+			for _, key in ipairs({ "Supporters", "Contributors", "BugReporters" }) do
+				local p = v[key]
+				local rows = {}
+				for i, r in ipairs(p.rows) do
+					if r:IsShown() then
+						rows[#rows + 1] = {
+							rank = r.Rank:GetText(),
+							rankW = r.Rank:GetWidth(),
+							rankTextW = W.TextWidth(r.Rank),
+							rankCut = r.Rank:IsTruncated(),
+							nameW = r.Name:GetWidth(),
+							countW = r.Count:GetWidth(),
+						}
+					end
+				end
+				res[key] = { panelW = p:GetWidth(), rows = rows }
+			end
+			return res
+		end
+		Polestar.Credits = makeCredits(105)
+		local long = inspect(open())
+		Polestar.Credits = makeCredits(5)
+		local short = inspect(open())
+		emit({ long = long, short = short })"#,
+	);
+	for col in ["Supporters", "Contributors", "BugReporters"] {
+		let panel = &out["long"][col];
+		let panel_w = panel["panelW"].as_f64().unwrap();
+		let rows = panel["rows"].as_array().unwrap();
+		assert_eq!(rows.len(), 105, "{col}: expected 105 shown rows");
+		let shared_w = rows[0]["rankW"].as_f64().unwrap();
+		assert!(shared_w > 22.0, "{col}: expected rankW > 22.0 for 105 rows, got {shared_w}");
+		for (i, r) in rows.iter().enumerate() {
+			let rank = r["rank"].as_str().unwrap();
+			let rank_w = r["rankW"].as_f64().unwrap();
+			let rank_text_w = r["rankTextW"].as_f64().unwrap();
+			let name_w = r["nameW"].as_f64().unwrap();
+			let count_w = r["countW"].as_f64().unwrap();
+			assert_eq!(r["rankCut"], false, "{col} row {}: rank \"{rank}\" is truncated", i + 1);
+			assert!(rank_w >= rank_text_w, "{col} row {}: rankW {rank_w} < textW {rank_text_w}", i + 1);
+			assert_eq!(rank_w, shared_w, "{col} row {}: rankW {rank_w} != shared {shared_w}", i + 1);
+			let used = rank_w + 10.0 + name_w + if count_w > 0.0 { count_w + 8.0 } else { 0.0 };
+			assert!(used <= panel_w - 32.0 + 0.5, "{col} row {}: row width {used} overflows inner {}", i + 1, panel_w - 32.0);
+			assert!(name_w >= 100.0, "{col} row {}: nameW {name_w} < 100.0", i + 1);
+		}
+	}
+	for col in ["Supporters", "Contributors", "BugReporters"] {
+		let rows = out["short"][col]["rows"].as_array().unwrap();
+		assert_eq!(rows.len(), 5, "{col}: expected 5 shown rows after shrink");
+		for (i, r) in rows.iter().enumerate() {
+			let rank = r["rank"].as_str().unwrap();
+			let rank_w = r["rankW"].as_f64().unwrap();
+			let rank_text_w = r["rankTextW"].as_f64().unwrap();
+			assert_eq!(rank_w, 22.0, "{col} short row {}: expected rankW to shrink back to 22.0, got {rank_w}", i + 1);
+			assert_eq!(r["rankCut"], false, "{col} short row {}: rank \"{rank}\" is truncated", i + 1);
+			assert!(rank_w >= rank_text_w, "{col} short row {}: rankW {rank_w} < textW {rank_text_w}", i + 1);
+		}
+	}
 }

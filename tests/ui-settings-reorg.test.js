@@ -283,19 +283,9 @@ function journey() {
 			end
 			local questingTabs = {}
 			for _, t in ipairs(G.Tabs(K.pageByKey("questing"))) do questingTabs[#questingTabs + 1] = t.name end
-			-- Route lines › Essentials › Style: its line style's home is a child of
-			-- Route lines on Guide; with route lines off, the card says so.
-			Polestar.Set("nav.routeLines", false)
-			Polestar.UI.ShowOptions()
-			O.Select("routelines", Polestar.L["Essentials"])
-			local text = string.format(Polestar.L["Turn on %s first."], K.labelOf(O.HomeControl("nav.routeLines")))
-			local styleLine
-			for c, w in pairs(O.view.cache) do
-				if w:IsShown() and c.kind == "button" and c.label == text then styleLine = c.button end
-			end
 			emit({ tree = tree, home = home, sectionOf = sectionOf, sectionToggle = sectionToggle, refToggle = refToggle,
 				parentOf = parentOf, layout = layout, questsTabKeys = questsTabKeys, questingTabs = questingTabs,
-				installHome = installHome, styleLine = styleLine or false, journal = ENCOUNTER_JOURNAL or Polestar.L["Dungeons"] })`,
+				installHome = installHome, journal = ENCOUNTER_JOURNAL or Polestar.L["Dungeons"] })`,
 	}).emitted[0];
 	return journeyCached;
 }
@@ -334,12 +324,18 @@ test('pages and sections follow the player journey order', () => {
 	assert.deepEqual(sectionsOf(out, 'qualityoflife', 'Leveling'), ['Experience', 'XP tracker', 'Trainers', 'Instances']);
 	assert.deepEqual(sectionsOf(out, 'qualityoflife', 'Social'), ['Requests', 'Blocking']);
 
-	assert.deepEqual(tabsOf(out, 'guidewindow'), ['Essentials', 'Window', 'Parts']);
+	// Atlas is registered always and shown only while Atlas is the layout.
+	assert.deepEqual(tabsOf(out, 'guidewindow'), ['Essentials', 'Atlas', 'Window', 'Parts', 'Compact']);
+	assert.deepEqual(sectionsOf(out, 'guidewindow', 'Atlas'), ['Cards', 'Step & journey']);
+	// Super compact's rows, where the window has that mode, a section of their own after Compact's.
+	const compact = sectionsOf(out, 'guidewindow', 'Compact').join(' | ');
+	assert.ok(['Compact', 'Compact | Super compact'].includes(compact), `guidewindow Compact: ${compact}`);
 	assert.deepEqual(sectionsOf(out, 'guidewindow', 'Window'), ['Window', 'Behaviour', 'Show and hide', 'Position', 'Background']);
 	assert.deepEqual(sectionsOf(out, 'guidewindow', 'Parts'),
-		['Bars', 'Step text', 'Step spacing', 'Target bar', 'Step tips', 'Up next', 'Still to do', 'Quest log notices', 'Progress & pace']);
+		['Bars', 'Step text', 'Step spacing', 'Target bar', 'Step tips', 'Up next', 'Panels & cards', 'Still to do', 'Quest log notices', 'Progress & pace']);
 
-	assert.deepEqual(tabsOf(out, 'alerts'), ['Essentials', 'Rare alert', 'Heads-up card', 'Transport alert', 'Class quest card']);
+	assert.deepEqual(tabsOf(out, 'alerts'), ['Essentials', 'Rare alert', 'Heads-up card', 'Transport alert', 'Class quest card', 'Guide']);
+	assert.deepEqual(sectionsOf(out, 'alerts', 'Guide'), ["While you're here", 'Leveling']);
 	assert.deepEqual(sectionsOf(out, 'alerts', 'Essentials'), ['Presets', 'All alerts', 'Alerts', 'Sound']);
 });
 
@@ -355,6 +351,8 @@ test('misplaced settings sit in their new home', () => {
 	assert.equal(out.installHome, 'profiles › Profiles › Install & updates');
 	assert.equal(out.home['qol.fastLoot'], 'qualityoflife › Game › Game options');
 	assert.equal(out.home['qol.ridingReminder'], 'qualityoflife › Leveling › Trainers');
+	assert.equal(out.home['behavior.whileHerePopups'], "alerts › Guide › While you're here");
+	assert.equal(out.home['guideWindow.cardsPlace'], 'guidewindow › Parts › Panels & cards');
 	assert.equal(out.home['qol.hideErrors'], 'qualityoflife › Game › Game options');
 	assert.equal(out.sectionOf['qol.questBagMarks'], 'Quest items');
 	assert.equal(out.sectionOf['qol.questSellWarning'], 'Quest items');
@@ -385,10 +383,6 @@ test('Quest data is a module switch; dependent rows are children', () => {
 		'update.probe': 'party.share',
 	};
 	for (const [k, parent] of Object.entries(PARENTS)) assert.equal(out.parentOf[k], parent, k);
-});
-
-test("a reference whose home is a child row waits on that row's parent: Route lines › Essentials › Style", () => {
-	assert.equal(journey().styleLine, 'Guiding › Guide', 'the line names the parent\'s group and page');
 });
 
 // 10c: the labels (the review's §6) and the small fixes carried with them.

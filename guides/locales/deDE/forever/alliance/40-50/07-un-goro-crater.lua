@@ -103,7 +103,7 @@ return {
 	["Lar'korwi Mates and the raft"] = "Lar'korwi-Weibchen und das Floß",
 	-- {npc:9619} Torwa Pathfinder · {npc:8737} Linken · {item:11116} A Mangled Journal
 	-- plural, as words: Lar'korwi Mates = {npc:9683} Lar'korwi Mate
-	["The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of {npc:9619}, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands. The wrecked raft lies on the shore of the lake there; the small pack sits in the water beside it. Keep the compass, map and key for {npc:8737}. Any beast in the crater may drop {item:11116}: right-click it."] = "",
+	["The Lar'korwi Mates don't roam: clear the ravasaurs around a ravasaur egg nest west of {npc:9619}, then walk onto the eggs, and a mate comes out and attacks. Two mates, two glands. The wrecked raft lies on the shore of the lake there; the small pack sits in the water beside it. Keep the compass, map and key for {npc:8737}. Any beast in the crater may drop {item:11116}: right-click it."] = "Die Gefährten ({npc:9683}) streifen nicht umher: Räum die Ravasaurier rund um ein Ravasaurier-Eiernest westlich von {npc:9619}, geh dann auf die Eier, und ein Gefährte kommt heraus und greift an. Zwei Gefährten, zwei Drüsen. Das zerstörte Floß liegt dort am Ufer des Sees; das kleine Rudel sitzt im Wasser daneben. Behalte den Kompass, die Karte und den Schlüssel für {npc:8737}. Jedes Tier im Krater kann {item:11116} fallen lassen: Rechtsklick darauf.",
 	-- {item:11107} A Small Pack
 	["{item:11107}, underwater"] = "{item:11107}, unter Wasser",
 

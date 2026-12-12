@@ -17,7 +17,7 @@ return {
 
 	-- Step 2: Scalebeard
 	-- {quest:90789} Scalebeard · {item:23250} Prismatic Shell
-	["{quest:90789} (level 55) drops the {item:23250}; the arrow leads to where it spawns."] = "",
+	["{quest:90789} (level 55) drops the {item:23250}; the arrow leads to where it spawns."] = "{quest:90789} (Stufe 55) lässt {item:23250} fallen; der Pfeil führt dorthin, wo er spawnt.",
 
 	-- Step 3: Archmage Xylem
 	-- {npc:8395} Sanath Lim-yo

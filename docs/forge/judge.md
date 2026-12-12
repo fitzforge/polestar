@@ -228,7 +228,7 @@ The seed tests are checks written from **player reports** against v1's guides:
 refugees for Stop the Spread". Each pins the fix: a quest taken on the walk
 that passes its giver, a turn-in before a follow-up, a cave mouth before a
 target inside a cave, and so on. They are the old Node tests
-(`tests/guides-reported.test.js`, `tests/guides-caves.test.js`) ported to Rust,
+(`tests/guides-reported-*.test.js`, `tests/guides-caves.test.js`) ported to Rust,
 with the same names. That way a written guide tree reports pass or fail for
 each test, exactly as the Node run would.
 

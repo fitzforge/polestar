@@ -3,7 +3,7 @@
 local ADDON, ns = ...
 ns.UI.GuideFrame.Part(function(GF)
 	local UI, W, L = ns.UI, ns.Widgets, ns.L
-	local Engine, compact, transparent, tabsOf = GF.Engine, GF.Compact, GF.Transparent, GF.TabsOf
+	local Engine, transparent, tabsOf = GF.Engine, GF.Transparent, GF.TabsOf
 	-- The pin glyph the menu's pin rows wear (Media/UI has none of its own).
 	local PIN_ICON = "Interface\\AddOns\\" .. ADDON .. "\\Media\\Map\\icon-pin-small"
 
@@ -23,7 +23,13 @@ ns.UI.GuideFrame.Part(function(GF)
 	local function windowBar(clear)
 		local paused = ns.Paused() ~= nil
 		return { caption = paused and L["Polestar is paused"] or nil, captionColor = paused and "warning" or nil, bar = {
-			{ text = L["Compact mode"], icon = "compact", checked = compact(), onClick = function() ns.Set("ui.compact", not compact()) end },
+			-- Compact and super compact (ui.minimal), one at a time: either one switches the other off.
+			{ text = L["Compact mode"], icon = "compact", checked = ns.Get("ui.compact") and not GF.Minimal() or false, onClick = function()
+				local on = not ns.Get("ui.compact") or GF.Minimal()
+				ns.Set("ui.minimal", false)
+				ns.Set("ui.compact", on)
+			end },
+			{ text = L["Super compact"], icon = "window", checked = GF.Minimal(), onClick = function() ns.Set("ui.minimal", not GF.Minimal()) end },
 			{ text = L["Transparent"], icon = "layers", checked = clear, onClick = function() ns.Set("ui.style", clear and "standard" or "transparent") end },
 			{ text = L["Lock window"], icon = "lock", checked = ns.Get("ui.locked") and true or false, onClick = function() ns.Set("ui.locked", not ns.Get("ui.locked")) end },
 			-- Pause (Core/Init.lua): the arrow, this window and its nudges step aside until you are back out of a dungeon alive.
@@ -36,6 +42,27 @@ ns.UI.GuideFrame.Part(function(GF)
 	---------------------------------------------------------------------------
 
 	local openMenu
+
+	-- The rows of each group A to Z by their text (colour codes left out), items[first] to items[last]; the
+	-- toggle bar and the separators stay where they are.
+	local function sortGroups(items, first, last)
+		local i = first
+		while i <= last do
+			local j = i
+			while j <= last and not (items[j].separator or items[j].bar) do j = j + 1 end
+			if j - i > 1 then
+				local run, key = {}, {}
+				for k = i, j - 1 do
+					local it = items[k]
+					run[#run + 1] = it
+					key[it] = (((it.text or ""):gsub("|c%x%x%x%x%x%x%x%x", "")):gsub("|r", "")):lower()
+				end
+				table.sort(run, function(a, b) return key[a] < key[b] end)
+				for k = i, j - 1 do items[k] = run[k - i + 1] end
+			end
+			i = j + 1
+		end
+	end
 
 	-- The open tabs' page of the menu (GF.TabListItems): every guide open, the
 	-- one in view checked, New tab and Reopen closed tab. Back returns to the
@@ -57,8 +84,15 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- With two guides or more open, their list takes New tab's place, and
 		-- New tab and Reopen closed tab go in it: the strip can be hidden
 		-- (compact mode, Options), and the menu still lists and switches them.
+		-- A hover on the row shows the list beside the menu (W.ShowMenu's
+		-- flyout), a click opens it as a page. Super compact has no strip: the
+		-- row is there with one guide open too, just under the toggles.
 		local open = tabsOf(E)
-		local several = open and #open >= 2
+		local n = open and #open or 0
+		local mini = GF.Minimal() and n > 0
+		local several = n >= 2 or mini
+		local tabsRow = several and { text = string.format(L["Open tabs (%d)"], n) .. "  \226\128\186", icon = "guides",
+			flyout = GF.TabListItems, onClick = function() openTabsPage(button) end }
 		-- The window's toggles on top, then groups, each after a separator: the
 		-- guide, its tabs and finding things; Free mode; this step; the quest
 		-- log; settings and tools; the guide reset last. A row the header shows
@@ -70,8 +104,9 @@ ns.UI.GuideFrame.Part(function(GF)
 		if not inHeader("ChooseGuide") then
 			items[#items + 1] = { text = L["Choose guide"], icon = "search", onClick = function() UI.ShowPicker() end }
 		end
-		items[#items + 1] = several and { text = string.format(L["Open tabs (%d)"], #open) .. "  \226\128\186", icon = "guides", onClick = function() openTabsPage(button) end }
-				or { text = L["Open in new tab"], icon = "plus", disabled = not (E and E.OpenTab), onClick = function() UI.ShowPicker({ newTab = true }) end }
+		if not mini then
+			items[#items + 1] = tabsRow or { text = L["Open in new tab"], icon = "plus", disabled = not (E and E.OpenTab), onClick = function() UI.ShowPicker({ newTab = true }) end }
+		end
 		local function add(it) items[#items + 1] = it end
 		local function group() if #items > 0 and not items[#items].separator then add({ separator = true }) end end
 		-- The guide's kind (Core/Guides.lua, GuideKinds) leaves entries out (a
@@ -97,6 +132,10 @@ ns.UI.GuideFrame.Part(function(GF)
 			-- After the window's toggles and their separator.
 			for i, it in ipairs(lead) do table.insert(items, 2 + i, it) end
 			table.insert(items, 3 + #lead, { separator = true })
+		end
+		if mini then
+			table.insert(items, 3, tabsRow)
+			table.insert(items, 4, { separator = true })
 		end
 		local reopen = not several and GF.ReopenItem()
 		if reopen then add(reopen) end
@@ -183,6 +222,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		if type(PolestarRecorder_Command) == "function" then
 			add({ text = L["Recorder window"], icon = "record", onClick = function() PolestarRecorder_Command("ui") end })
 		end
+		-- Each group's rows A to Z; the resets after them keep their order (the milder first).
+		sortGroups(items, 1, #items)
 		group()
 		-- Two resets (#4111): from the last quest progress on (Reset guide
 		-- progress, as it always was), and everything.
@@ -273,6 +314,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			local line = w.line
 			items[#items + 1] = { text = text, disabled = off, onClick = function() Nearby.Go("weapon", line) end }
 		end
+		sortGroups(items, 1, #items)
 		W.ShowMenu(button, items)
 	end
 
@@ -290,6 +332,7 @@ ns.UI.GuideFrame.Part(function(GF)
 			local key = p.key
 			items[#items + 1] = { text = p.label, disabled = fight, onClick = function() Nearby.Go(key) end }
 		end
+		sortGroups(items, 1, #items)
 		W.ShowMenu(button, items)
 	end
 
@@ -324,6 +367,7 @@ ns.UI.GuideFrame.Part(function(GF)
 					onClick = function() Nearby.Go(key, line) end }
 			end
 		end
+		sortGroups(items, 1, #items)
 		W.ShowMenu(button, items, { short = true })
 	end
 
