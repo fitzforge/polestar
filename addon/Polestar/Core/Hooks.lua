@@ -13,6 +13,16 @@
 --       and name as ObjectLines); row the client's line data ({ leftText, id: a title's quest },
 --       fields may be secret); rowType "QuestTitle", "QuestObjective" or "QuestPlayer"; data the
 --       tooltip's data, one table per tooltip built
+--   Hooks.PinLines(owner, fn(tooltip, layer, pin))       -- a map pin's tooltip (world map and minimap, GameTooltip),
+--       after the pin's own lines: layer the name the pin's layer was set under (Pins.SetLayer),
+--       pin the pin table as given there. Meant to be read, and kept stable:
+--         layer "quests.available": pin.kind "available", pin.refs the quest ids (numbers) it offers
+--         layer "quests.turnin":    pin.kind "turnin", pin.refs one table per quest, .q its quest id
+--         layer "quests.objectives": pin.kind "objective", pin.refs one table per objective, .q its quest id
+--         any layer: the pin's place, map/x/y/f or c/wx/wy (the pin fields in Nav/Pins.lua's header)
+--       Other layer names, every other pin field and anything else in refs are Polestar's own and
+--       may change. Pins are reused between rebuilds: read them in the callback, never keep or
+--       write to them.
 --   Hooks.ItemClick(owner, fn(link, itemID))            -- modified clicks on item links, bag and loot items
 --   Hooks.HoveredItem() -> link, itemID | nil            -- the item GameTooltip shows (under the cursor)
 --   Hooks.RefreshItem(itemID)                            -- GameTooltip again, when it shows that item
@@ -63,7 +73,7 @@ local function report(err)
 end
 
 -- owner -> fn lists, in registration order: { { owner = ..., fn = ... }, ... }
-local lists = { item = {}, unit = {}, object = {}, click = {}, row = {} }
+local lists = { item = {}, unit = {}, object = {}, click = {}, row = {}, pin = {} }
 
 local installers = {}
 
@@ -95,6 +105,7 @@ function Hooks.UnitLines(owner, fn) return register("unit", owner, fn) end
 function Hooks.ObjectLines(owner, fn) return register("object", owner, fn) end
 function Hooks.ItemClick(owner, fn) return register("click", owner, fn) end
 function Hooks.QuestRows(owner, fn) return register("row", owner, fn) end
+function Hooks.PinLines(owner, fn) return register("pin", owner, fn) end
 
 -- Runs every callback of a kind; returns how many ran without error.
 local function run(kind, ...)
@@ -128,6 +139,13 @@ end
 ---------------------------------------------------------------------------
 -- Tooltips
 ---------------------------------------------------------------------------
+
+-- Map pins: Nav/Pins.lua draws a pin's tooltip itself, then calls this, so
+-- there is no client hook to install. Returns how many callbacks ran.
+function Hooks.PinTooltip(tooltip, layer, pin)
+	if not tooltip or type(pin) ~= "table" then return 0 end
+	return run("pin", tooltip, layer, pin)
+end
 
 local function forbidden(tooltip)
 	if not (tooltip and tooltip.IsForbidden) then return false end
