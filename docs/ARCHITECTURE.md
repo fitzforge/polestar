@@ -1490,6 +1490,7 @@ Compat.GetOfferedQuests(source)        -> { questID, ... } | nil   (source "goss
 Compat.GossipHasChat()                 -> bool   (the open gossip has an option that is no goods, training, bind or flight one)
 Compat.IsQuestTrivial(qlvl, level)     -> bool   (grey for that level)
 Compat.GetItemCount(itemID, includeBank) -> number   (includeBank: the bank's too)
+Compat.UseAllianceEntrance(key) -> boolean   (Alliance with no carried key to the shared grate)
 Compat.GetItemQuality(itemID)          -> 0..7 | nil (nil while not cached)
 Compat.ItemTipColor(itemID)            -> r, g, b | nil (its tooltip's title colour; nil until loaded)
 Compat.ItemQualityHex(quality)         -> "ffrrggbb" | nil
@@ -10759,6 +10760,13 @@ named NPC stands (the Engine closes the use with that collect), each after
 the quest before it in the list; the last step holds the note and
 the entrance. Nothing left: nil, "done"; the other side's attunement: nil,
 "nothing". `Dungeons.Attune(key, id)` opens it in a new tab.
+
+For the City of Dalaran, the Codex keeps both entrances. Dungeon guides
+and lookups choose the western grate for Horde and for Alliance carrying
+the Dalaran Sewer Key (277507). Other Alliance characters use the pipe in
+Cantrips & Crows. The final attunement waypoint sets `enterMap` to the
+instance map ID. Its coordinates lead to the pipe, but only entering the
+instance or ticking the goal completes the step.
 
 ## UI — guide window, hub and options
 

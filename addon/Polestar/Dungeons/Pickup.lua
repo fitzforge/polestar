@@ -3244,6 +3244,7 @@ function Dungeons.PickupGuide(key)
 		end
 	end
 	if located(e) then
+		if d.entranceNote then notes[#notes + 1] = d.entranceNote end
 		-- A way in through the other faction's land says so on the step.
 		local enemy = Dungeons.EnemyEntrance and Dungeons.EnemyEntrance(key)
 		if enemy then table.insert(notes, 1, enemy) end

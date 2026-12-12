@@ -6355,6 +6355,9 @@ function Own.goalDoneLive(s, g, goal)
 	elseif t == "buy" or t == "auction" then
 		return countState(goal)
 	elseif t == "goto" then
+		-- The sewer mouth is outside the portal (#6137). Reaching it leaves the
+		-- directions up until the character zones in or ticks the goal.
+		if goal.enterMap then return C.GetInstanceMapID() == goal.enterMap end
 		if arrived[goal] then return true end
 		-- Done once any later goal of the step is. A later goto counts by its
 		-- own arrival or check-off only: whatever would make it done through
@@ -11772,7 +11775,7 @@ local function isArrivalGoal(goal)
 	local t = goal.t
 	if t == "die" then return not (UnitIsDeadOrGhost and UnitIsDeadOrGhost("player")) end
 	if t == "fly" then return Own.landingNode(goal) ~= nil and not Compat().IsOnTaxi() end
-	return t == "goto" or t == "explore"
+	return (t == "goto" and not goal.enterMap) or t == "explore"
 end
 
 -- The place a `fly` goal arrives at: its landing's taxi node, known or not

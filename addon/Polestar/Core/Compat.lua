@@ -1015,6 +1015,13 @@ function Compat.GetItemCount(itemID, includeBank)
 	return n
 end
 
+-- Dalaran's western grate opens for either faction with the Dalaran Sewer Key
+-- (Heart of Disruption). A key in the bank cannot open it. Both the Codex
+-- and dungeon guides choose the door when asked, as the key can come and go.
+function Compat.UseAllianceEntrance(key)
+	return Compat.GetPlayerFaction() == "Alliance" and (key ~= "city-of-dalaran" or Compat.GetItemCount(277507) == 0)
+end
+
 -- Whether any answer read so far (above) reads differently now; each one is
 -- kept as it reads now. Asked once for each bag change (BAG_UPDATE_DELAYED).
 function Compat.ItemsChanged()
