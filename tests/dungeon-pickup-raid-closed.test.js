@@ -46,11 +46,9 @@ C.Object = function() return nil end
 C.Item = function() return nil end
 local D = Polestar.Dungeons
 D.Get = function(key) return key == PAGE.key and PAGE or nil end
-D.List = function() return { { key = PAGE.key }, { key = "blackwing-lair" } } end
-D.Attunements = function(key)
-	if key == "blackwing-lair" then return { { id = "blackhand", kind = "attunement", open = ${open}, goal = { 7761 } } } end
-	return {}
-end
+D.Register("meta", {})
+D.Register("dungeon", { ["blackwing-lair"] = { name = "Blackwing Lair", kind = "raid" } },
+	{ ["blackwing-lair"] = [[return { attunement = { { id = "blackhand", kind = "attunement", open = ${open}, goal = { 7761 } } } }]] })
 D.Quests = function(key) return key == PAGE.key and PAGE.quests or {} end
 D.Quest = function(key, id) for _, q in ipairs(PAGE.quests) do if q.id == id then return q end end end
 local plan = D.PickupPlan(PAGE.key)

@@ -1033,21 +1033,6 @@ local function atGiver(rec, g)
 	return out
 end
 
--- The goal quests of attunements to a raid Forever has not opened, as a set (a quest id: true). Example: Blackhand's Command, the
--- Blackwing Lair attunement: a Blackrock Spire page quest, started by an item only the Scarshield Quartermaster
--- drops, and he is not there, #6147, #6112. The pick-up guide leaves such a quest out; its attunement guide stays.
-function Dungeons.RaidNotOpen()
-	local set = {}
-	for _, d in ipairs(Dungeons.List()) do
-		for _, a in ipairs(Dungeons.Attunements(d.key)) do
-			if a.open == false and type(a.goal) == "table" then
-				for _, g in ipairs(a.goal) do set[g] = true end
-			end
-		end
-	end
-	return set
-end
-
 function Dungeons.PickupPlan(key, offer)
 	local d = Dungeons.Get(key)
 	if not d then return nil, "unknown" end
