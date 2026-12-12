@@ -60,12 +60,13 @@ w.moveTo(1429, 48, 42)
 Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
 Polestar.Set("behavior.suggestFrom", "test")
 Polestar.RegisterGuide({ id = "test/off2", pack = "test", title = "Off2", minLevel = 1, maxLevel = 20,
-	steps = { { goals = { { t = "accept", quest = 7, title = "Kobold Camp Cleanup", npc = 197, npcName = "Marshal McBride" } } } } })
+	steps = { { goals = { { t = "accept", quest = 7, title = "Kobold Camp Cleanup", npc = 197, npcName = "Marshal McBride" } } },
+		{ goals = { { t = "accept", quest = 33, title = "Wolves Across the Border" } } } } })
 stub.login()
 stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)
+Polestar.Set("ui.shown", true)
 local off = { { quest = 101, title = "A" }, { quest = 102, title = "B" }, { quest = 103, title = "C" }, { quest = 104, title = "D" } }
 Polestar.RoutePlan.OffRoute = function() return off end
-Polestar.Set("ui.shown", true)
 local GF = Polestar.UI.GuideFrame
 local F = _G.PolestarGuideFrame
 local function lineText()
@@ -81,13 +82,13 @@ local function lineText()
 	walk(F)
 	return found
 end
-GF.LookAt(1); stub.advance(0.5); GF.Refill(); stub.advance(0.5)
+GF.LookAt(2); stub.advance(0.5); GF.Refill(); stub.advance(0.5)
 local initial = lineText()
 table.remove(off, 4)
-stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.2)
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.5)
 local afterAbandon = lineText()
 table.remove(off, 3)
-stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.2)
+stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.5)
 local belowNudge = lineText()
 emit({ initial = initial, afterAbandon = afterAbandon, belowNudge = belowNudge })` }).emitted;
 	assert.equal(out.initial, "4 quests aren't part of your route");
