@@ -1744,6 +1744,13 @@ function Lookup.Guide(kind, id, index)
 	if not def then return nil, err end
 	local ok, regErr = register(def)
 	if not ok then return nil, regErr end
+	if not planned and kind ~= "quest" then
+		local st = ns.CharState and ns.CharState()
+		if st then
+			if st.manual then st.manual[def.id] = nil end
+			if st.skipped then st.skipped[def.id] = nil end
+		end
+	end
 	return openTab(def.id, true)
 end
 
