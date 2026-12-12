@@ -117,17 +117,20 @@ test('an inside-instance collect goal pointing at the entrance stays out of Whil
 	const out = run(`
 w.itemInfo[11140] = { name = "Prison Cell Key" }
 w.itemInfo[11141] = { name = "Relic Coffer Key" }
+w.itemInfo[11142] = { name = "Outdoor Charm" }
 Polestar.RegisterGuide({ id = "test/brd", pack = "test", title = "Blackrock Depths: pick up the quests", category = "Lookup", minLevel = 50, maxLevel = 60,
 	steps = { { title = "Prison Cell Key", goals = {
-		{ t = "collect", item = 11140, itemName = "Prison Cell Key", count = 1, map = 1429, x = 50, y = 50, inside = true },
-		{ t = "collect", item = 11141, itemName = "Relic Coffer Key", count = 1, map = 1429, x = 50, y = 50, npc = 9018 },
+		{ t = "collect", item = 11140, itemName = "Prison Cell Key", count = 1, map = 1429, x = 80, y = 50, inside = true },
+		{ t = "collect", item = 11141, itemName = "Relic Coffer Key", count = 1, map = 1429, x = 80, y = 50, npc = 9018 },
+		{ t = "collect", item = 11142, itemName = "Outdoor Charm", count = 1, candidates = {
+			{ npc = 9019, npcName = "Outdoor Kobold", map = 1429, x = 80, y = 50, lvl = { min = 5, max = 6 }, rate = 0.5, spawns = 8 } } },
 	} } } })
 Polestar.Codex = Polestar.Codex or {}
 Polestar.Codex.IsLoaded = function() return true end
 Polestar.Codex.Npc = function(id) if id == 9018 then return { id = 9018, name = "Gerstahn", instance = "blackrock-depths" } end end
 E.OpenTab("test/brd", false)
 stub.advance(0.6); stub.advance(0.6)
-walk(50)
+walk(80)
 emit({ lines = lines() })`);
-	assert.deepEqual(out.lines, []);
+	assert.deepEqual(out.lines, ['Blackrock Depths: pick up the quests: Outdoor Charm 0/1 | Outdoor Kobold drops it']);
 });
