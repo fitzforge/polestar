@@ -41,6 +41,8 @@ if Nav.journey then
 		controls = {
 			H({ kind = "toggle", key = "nav.mapPlan", label = L["Shift-click a map to go there"],
 				help = L["Shift-click the world map or minimap and the arrow takes you there; Alt-click works over map icons. Click the spot again to clear it."] }),
+			H({ kind = "toggle", key = "nav.followBlizzard", label = L["Follow the game's waypoint"],
+				help = L["Follow the game's waypoint, whether you set it with Ctrl-click on the world map or another addon sets it. Clear it to return to the guide. With map clicks enabled, Ctrl-click the minimap for a temporary destination."] }),
 		},
 	})
 	register({
