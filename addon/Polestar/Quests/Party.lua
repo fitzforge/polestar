@@ -1650,27 +1650,45 @@ local function followMove(force)
 		return
 	end
 	local cur = E.GetGuide()
-	local had = E.TabIds()[offer.guide.id]
-	if not (cur and cur.id == offer.guide.id) and not E.FollowRun(E.OpenTab, offer.guide.id) then
+	local id = offer.guide.id
+	local had = E.TabIds()[id]
+	local from = ns.CharState().followFrom
+	-- (closing and opening tabs fire GUIDE_CHANGED, whose followHold would take the view back to their guide before)
+	follow.moving = true
+	-- They went on to another guide: the tab following opened for the one before goes (never yours).
+	local old = from and from.opened
+	if old and old ~= id and old ~= from.guide and not had then
+		for i, tab in ipairs(E.GetTabs()) do
+			if tab.guideId == old then
+				E.FollowRun(E.CloseTab, i, true)
+				break
+			end
+		end
+		from.opened = false
+	end
+	local ok = (cur and cur.id == id) or E.FollowRun(E.OpenTab, id)
+	follow.moving = nil
+	if not ok then
 		if follow.told ~= sig then
 			follow.told = sig
 			ns.Print(L["No room for another guide tab: close one to follow %s."]:format(follow.name))
 		end
 		return
 	end
-	-- A tab opened for them goes again when following ends (Party.RestoreOwn).
-	local from = ns.CharState().followFrom
-	if not had and from and not from.opened then from.opened = offer.guide.id end
-	local t = Party.StepFor(E.GetGuide(), at)
+	-- A tab opened for them goes again when following ends (Party.RestoreOwn) or they move on.
+	if not had and from and not from.opened then from.opened = id end
+	local g = E.GetGuide()
+	if not (g and g.id == id) then return end
+	local t = Party.StepFor(g, at)
 	if not t then return end
-	follow.sig, follow.told, follow.step, follow.guide = sig, nil, t, offer.guide.id
+	follow.sig, follow.told, follow.step, follow.guide = sig, nil, t, id
 	if E.GetStepIndex() ~= t then E.FollowRun(E.Goto, t) end
 end
 
 -- Their step back on screen when something else moved the view (a tab the
 -- Engine opened, a guide that ended): while following, the window is theirs.
 local function followHold()
-	if not follow or not follow.step then return end
+	if not follow or not follow.step or follow.moving then return end
 	local E = ns.Engine
 	local g = E.GetGuide()
 	if not g or g.id ~= follow.guide then

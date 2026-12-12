@@ -217,6 +217,40 @@ emit({ shown = E.GetStepIndex(), following = P.Following() or false, said = stub
 	assert.equal(out[2].following, false);
 });
 
+test('following Ana into her next guide and on to another one moves your guide with her, and stopping closes the tabs it opened', () => {
+	const out = run(`
+Polestar.RegisterGuide({ id = "test/gold", pack = "test", title = "Goldshire", minLevel = 1, maxLevel = 10, steps = {
+	{ title = "Inn", goals = { { t = "goto", map = 1429, x = 43.0, y = 65.0, text = "Inn" } } },
+	{ title = "Smith", goals = { { t = "goto", map = 1429, x = 41.0, y = 66.0, text = "Smith" } } },
+} })
+Polestar.RegisterGuide({ id = "test/west", pack = "test", title = "Westfall", minLevel = 1, maxLevel = 10, steps = {
+	{ title = "Sentinel", goals = { { t = "goto", map = 1429, x = 30.0, y = 80.0, text = "Sentinel" } } },
+	{ title = "Farm", goals = { { t = "goto", map = 1429, x = 31.0, y = 82.0, text = "Farm" } } },
+} })
+local function at(id, i)
+	local g = Polestar.Guides.Get(id)
+	p.receive("Ana-TestRealm", "1P|" .. i .. "|0.4.5|test|1|" .. id)
+	p.receive("Ana-TestRealm", "2P|" .. P.StepKey(g, i) .. "|" .. id)
+	stub.advance(0.5)
+end
+local function where() return { guide = E.GetGuide() and E.GetGuide().id or false, shown = E.GetStepIndex(), tabs = #E.GetTabs() } end
+at(G, 3)
+P.Follow("ana")
+emit(where())
+at("test/gold", 2)
+emit(where())
+at("test/west", 1)
+emit(where())
+P.Unfollow()
+stub.advance(0.5)
+emit(where())`);
+	assert.deepEqual(out[0], { guide: 'test/north', shown: 3, tabs: 1 });
+	assert.deepEqual(out[1], { guide: 'test/gold', shown: 2, tabs: 2 }, 'her next guide');
+	assert.deepEqual(out[2], { guide: 'test/west', shown: 1, tabs: 2 }, 'another guide: the tab following opened before goes');
+	assert.equal(out[3].guide, 'test/north');
+	assert.equal(out[3].tabs, 1, 'stopped: only your own tab left');
+});
+
 test('with no guide on, Ana\'s step brings Polestar\'s own offer to join her guide, once; accepting follows her', () => {
 	const out = run(`
 E.SetGuide(nil)
