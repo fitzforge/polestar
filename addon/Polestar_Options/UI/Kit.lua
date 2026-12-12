@@ -778,33 +778,50 @@ do
 	-- ground, then from the right edge Reset, the count, the switch and the
 	-- extras, on one ground.
 	local function placeLegend(lg)
-		local o = lg.psOpts or {}
+		local o = lg.psOpts
 		local width = lg:GetWidth()
-		lg.Title:SetText(o.title or "")
-		lg.TitleGround:SetShown((o.title or "") ~= "")
-		local n = o.count or 0
+		local title = o and o.title or ""
+		lg.Title:SetText(title)
+		lg.TitleGround:SetShown(title ~= "")
+		local n = o and o.count or 0
 		lg.Count:SetShown(n > 0)
-		lg.Reset:SetShown(n > 0 and o.onReset ~= nil)
+		lg.Reset:SetShown(n > 0 and o and o.onReset ~= nil)
 		if n > 0 then lg.Count:SetText(string.format(L["%d changed"], n)) end
 		local x = LEGEND.INSET + LEGEND.PAD
 		local placed = false
-		local function put(f, w)
-			f:ClearAllPoints()
-			f:SetPoint("RIGHT", lg, "RIGHT", -x, 0)
-			x = x + w + LEGEND.GAP
+		if lg.Reset:IsShown() then
+			lg.Reset:ClearAllPoints()
+			lg.Reset:SetPoint("RIGHT", lg, "RIGHT", -x, 0)
+			x = x + lg.Reset:GetWidth() + LEGEND.GAP
 			placed = true
 		end
-		if lg.Reset:IsShown() then put(lg.Reset, lg.Reset:GetWidth()) end
-		if lg.Count:IsShown() then put(lg.Count, math.ceil(lg.Count:GetStringWidth())) end
-		local pill = o.toggle
+		if lg.Count:IsShown() then
+			lg.Count:ClearAllPoints()
+			lg.Count:SetPoint("RIGHT", lg, "RIGHT", -x, 0)
+			x = x + math.ceil(lg.Count:GetStringWidth()) + LEGEND.GAP
+			placed = true
+		end
+		local pill = o and o.toggle or nil
 		lg.Pill = pill
 		if pill then
 			if pill:GetParent() ~= lg then pill:SetParent(lg) end
 			pill:Show()
-			put(pill, pill:GetWidth())
+			pill:ClearAllPoints()
+			pill:SetPoint("RIGHT", lg, "RIGHT", -x, 0)
+			x = x + pill:GetWidth() + LEGEND.GAP
+			placed = true
 		end
-		for _, f in ipairs(o.extras or {}) do
-			if f:IsShown() then put(f, f:GetWidth()) end
+		local extras = o and o.extras
+		if extras then
+			for i = 1, #extras do
+				local f = extras[i]
+				if f and f:IsShown() then
+					f:ClearAllPoints()
+					f:SetPoint("RIGHT", lg, "RIGHT", -x, 0)
+					x = x + f:GetWidth() + LEGEND.GAP
+					placed = true
+				end
+			end
 		end
 		local edge = Theme.Metric("legendEdge", LEGEND.EDGE)
 		local edgeY = Theme.Metric("legendEdgeY", 0)

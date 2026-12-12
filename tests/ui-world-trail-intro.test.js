@@ -206,8 +206,10 @@ test('on request it opens at once, again and again: /polestar trail intro, the I
 		result.hint = PolestarTrailIntro.Hint:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
 		result.note = PolestarTrailIntro.Body.LookNote:GetText()
 		PolestarTrailIntro.Settings:Click()
-		local tab
-		for name, view in pairs(O.page.views) do if view == O.view then tab = name end end
+		local tab = O.view and rawget(O.view, "psTab") and O.view.psTab.name
+		if not tab and O.page.views then
+			for name, view in pairs(O.page.views) do if view == O.view then tab = name end end
+		end
 		result.settings = { closed = not shown(), options = PolestarOptions:IsShown(), page = O.page.key, tab = tab }
 		result.said = #stub.messages - said
 		emit(result)`);

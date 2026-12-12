@@ -192,7 +192,7 @@ fn a_window_holds_the_gamepad_only_while_it_is_open_the_options_take_the_buttons
 		stub.press("PAD2")
 		emit({ shown = PolestarOptions:IsShown(), overrides = stub.overrideCount(), owner = G.owner, up = stub.press("PADDUP") })
 	"#);
-	assert_eq!(out[0], json!({ "owner": true, "overrides": 11, "line": "Button names", "b": true }));
+	assert_eq!(out[0], json!({ "owner": true, "overrides": 11, "line": "Next step", "b": true }));
 	assert_eq!(out[1], json!({ "shown": false, "overrides": 0, "up": "game" }));
 }
 
@@ -222,6 +222,7 @@ fn with_the_keyboard_and_mouse_interface_the_gamepad_stays_out_of_polestar_s_win
 fn options_with_a_gamepad_down_moves_a_switches_a_toggle_y_restores_its_default_left_right_step_a_dropdown_and_a_slider_lb_rb_change_tabs() {
 	let out = run(r#"
 		UI.ShowOptions("gamepad")
+		UI.Options.Select("gamepad", "Gamepad")
 		stub.advance(0.3)
 		stub.press("PADDDOWN")
 		stub.press("PADDDOWN")
@@ -239,11 +240,12 @@ fn options_with_a_gamepad_down_moves_a_switches_a_toggle_y_restores_its_default_
 		local two = Polestar.Get("gamepad.glyphs")
 		stub.press("PADDLEFT")
 		emit({ line = focused(PolestarOptions), one = one, two = two, back = Polestar.Get("gamepad.glyphs") })
-		stub.press("PADRSHOULDER")
+		stub.press("PADLSHOULDER")
 		local tab = { focused(PolestarOptions) }
 		stub.press("PADLSHOULDER")
-		stub.press("PADLSHOULDER")
-		emit({ keys = tab[1], page = UI.Options.page.key, line = focused(PolestarOptions) })
+		local prevPage = UI.Options.page.key
+		stub.press("PADRSHOULDER")
+		emit({ keys = tab[1], page = prevPage, backPage = UI.Options.page.key, line = focused(PolestarOptions) })
 		stub.press("PAD2")
 		UI.ShowOptions("guide")
 		stub.advance(0.3)
@@ -260,8 +262,9 @@ fn options_with_a_gamepad_down_moves_a_switches_a_toggle_y_restores_its_default_
 	let (toggled, dropdown, tabs, slider) = (&out[0], &out[1], &out[2], &out[3]);
 	assert_eq!(toggled, &json!({ "line": "Button hints", "off": false, "bar": false, "back": true }));
 	assert_eq!(dropdown, &json!({ "line": "Button names", "one": "xbox", "two": "playstation", "back": "xbox" }));
-	assert_eq!(tabs["keys"], "Next step", "RB: the Key bindings tab, its first row");
+	assert_eq!(tabs["keys"], "Next step", "LB: the Key bindings tab, its first row");
 	assert_ne!(tabs["page"], "gamepad", "LB past the first tab: the page before");
+	assert_eq!(tabs["backPage"], "gamepad", "RB: back to Keybinds & Gamepad");
 	let (before, after, step) = (slider["before"].as_f64().unwrap(), slider["after"].as_f64().unwrap(), slider["step"].as_f64().unwrap());
 	assert!((after - (before + step)).abs() < 1e-9, "one step right: {slider}");
 }
@@ -312,6 +315,7 @@ fn options_with_a_gamepad_the_focus_reaches_a_row_s_inline_extras_and_its_cog_an
 fn turning_navigate_polestar_s_windows_off_with_the_gamepad_gives_every_button_back_at_once() {
 	let out = run(r#"
 		UI.ShowOptions("gamepad")
+		UI.Options.Select("gamepad", "Gamepad")
 		stub.advance(0.3)
 		stub.press("PADDDOWN")
 		local line = focused(PolestarOptions)
@@ -396,6 +400,7 @@ fn the_guide_menu_a_on_a_browse_folder_s_header_folds_it_and_unfolds_it() {
 fn a_menu_over_a_window_holds_the_gamepad_until_b_then_the_window_has_it_back_where_it_was() {
 	let out = run(r#"
 		UI.ShowOptions("gamepad")
+		UI.Options.Select("gamepad", "Gamepad")
 		stub.advance(0.3)
 		stub.press("PAD1")
 		emit({ menu = PolestarMenu:IsShown(), owner = G.owner == PolestarMenu, line = focused(PolestarMenu) })
@@ -682,7 +687,7 @@ fn with_the_gamepad_interface_no_override_binding_is_set_the_window_s_frame_alon
 		"",
 		true,
 	);
-	assert_eq!(out[0], json!({ "owner": true, "overrides": 0, "first": "Button names", "down": "frame", "line": "Navigate Polestar's windows", "b": "frame", "shown": false }));
+	assert_eq!(out[0], json!({ "owner": true, "overrides": 0, "first": "Next step", "down": "frame", "line": "Previous step", "b": "frame", "shown": false }));
 	assert_eq!(out[1], json!({ "focusing": true, "line": "Collect Tough Wolf Meat", "a": "frame", "clicks": 0, "overrides": 0, "saves": 0 }));
 }
 

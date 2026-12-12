@@ -1172,7 +1172,7 @@ fn the_settings_windows_header_has_no_install_button_and_its_search_finds_instal
 		emit({ header = header, found = found, opened = shown() and step() })"#);
 	assert_eq!(out["header"], json!({ "button": false, "inHeader": false }), "no Install in the header");
 	// Install sits on Setup > Profiles' Install & updates card, where a first install and troubleshooting look.
-	let hit = json!({ "title": "Profiles  \u{b7}  Profiles  \u{b7}  Install & updates", "label": "Set Polestar up again" });
+	let hit = json!({ "title": "Profiles \u{203a} Profiles", "label": "Set Polestar up again" });
 	assert_eq!(out["found"], json!({ "install": hit.clone(), "setup": hit.clone(), "wizard": hit.clone(), "first run": hit }));
 	assert_eq!(out["opened"], "1 of 6", "the result opens it, every page");
 }

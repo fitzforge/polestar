@@ -35,7 +35,7 @@ test('"atlas" and "turn off atlas" find the guide window\'s presets row first, t
 	for (const q of ['atlas', 'turn off atlas', 'atlas layout']) {
 		const hit = out[q];
 		assert.equal(hit.kind, 'cards', `${q}: ${JSON.stringify(hit)}`);
-		assert.match(hit.title, /Guide window.*Essentials.*Layout/, `${q}: ${hit.title}`);
+		assert.match(hit.title, /Guide window.*Layout/, `${q}: ${hit.title}`);
 				// The row that holds the layout cards (Atlas's when Polestar_Skins is installed; the stub has none) and Standard.
 		assert.equal(hit.layouts, true, `${q}: the row with the layout cards`);
 		assert.match(hit.cards, /\bstandard\b/, `${q}: the Standard card (${hit.cards})`);

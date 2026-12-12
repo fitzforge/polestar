@@ -67,11 +67,25 @@ for _, c in ipairs(O.References()) do controls[#controls + 1] = c end
 local CHROME = {
 	["ui.menuScale"] = function()
 		local h = PolestarOptions.HeaderTools
-		if not (h and h:IsShown()) then return "no Menu scale in the header" end
-		Polestar.Set("ui.menuScale", 0.9)
-		local text = h.Value:GetText()
-		Polestar.Set("ui.menuScale", nil)
-		if text ~= "90%" then return "the header's Menu scale shows " .. tostring(text) end
+		local sb = rawget(PolestarOptions, "SizeButton")
+		if h and h:IsShown() then
+			Polestar.Set("ui.menuScale", 0.9)
+			local text = h.Value:GetText()
+			Polestar.Set("ui.menuScale", nil)
+			if text ~= "90%" then return "the header's Menu scale shows " .. tostring(text) end
+			return
+		end
+		if sb and sb:IsShown() then
+			Polestar.Set("ui.menuScale", 0.9)
+			sb:Click()
+			local pop = rawget(sb, "Sizes")
+			local ok = pop and pop:IsShown()
+			if ok then pop:Hide() end
+			Polestar.Set("ui.menuScale", nil)
+			if not ok then return "the header's Size button did not open its scale popover" end
+			return
+		end
+		return "no Menu scale in the header"
 	end,
 }
 -- A setting, section or tab that only shows in a mode: a choice of one of the window's controls, or the other state
@@ -155,6 +169,13 @@ function reach(c)
 		end
 		local r1 = restore
 		restore = function() r3(); if r1 then r1() end end
+	end
+	-- In the grouped layout, a section whose header toggle is off folds its rows until turned on.
+	if s and s.toggle and s.toggle ~= c and s.toggle.key and not Polestar.Get(s.toggle.key) then
+		local tkey, twas = s.toggle.key, Polestar.Get(s.toggle.key)
+		Polestar.Set(tkey, true)
+		local r1 = restore
+		restore = function() Polestar.Set(tkey, twas); if r1 then r1() end end
 	end
 	O.Select(p.key, c.tab or "")
 	local v = O.view

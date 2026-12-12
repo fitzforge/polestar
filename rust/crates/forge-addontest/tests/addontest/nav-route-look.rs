@@ -417,6 +417,7 @@ fn the_preview_paints_the_route_with_the_maps_painters_and_runs_no_onupdate_whil
 		r.red = { rr, rg, rb }
 		Polestar.Set("nav.lineWidth", 8)
 		r.width = f.world.lines[1]:GetThickness()
+		r.scale = f.world:GetEffectiveScale()
 		Polestar.Set("nav.lineStyle", "sparkle")
 		stub.advance(0.2)
 		r.sparkling = f:GetScript("OnUpdate") ~= nil
@@ -444,8 +445,8 @@ fn the_preview_paints_the_route_with_the_maps_painters_and_runs_no_onupdate_whil
 	assert_eq!(out["hotspots"], json!(["nav.boatColor", "nav.flightColor", "nav.minimapLineSize", "nav.walkColor"]), "click targets on the preview, the minimap's the drawn style's size");
 	assert_eq!(out["jumped"], true, "a click on the flight jumps to its row");
 	assert_eq!(out["red"], json!([1, 0, 0]), "a setting repaints it");
-	// 8 pixels on screen: the preview draws at true size in a window drawn at 0.92 (W.SETTINGS_SCALE_BASE), 8 / 0.92.
-	assert!((f(&out["width"]) - 8.0 / 0.92).abs() < 1e-6, "{}", out["width"]);
+	// 8 pixels on screen: the preview draws at true size regardless of window and side-panel scale.
+	assert!((f(&out["width"]) * f(&out["scale"]) - 8.0).abs() < 1e-6, "width={} scale={}", out["width"], out["scale"]);
 	assert_eq!(out["sparkling"], true, "sparkles animate while shown");
 	assert!(f(&out["sparkles"]) > 0.0 && f(&out["mmSparkles"]) > 0.0, "sparkles on both: {out}");
 	assert_eq!(out["linesWhileSparkling"], 0);

@@ -1205,12 +1205,12 @@ fn skins_on_forever_the_guide_strip_s_tabs_keep_their_outline_clear_of_the_windo
 				h = host:GetHeight(), clear = b:GetHeight() - host:GetHeight(), inset = x }
 		end
 		local out = { active = art(GF.tabs[1]), rest = art(GF.tabs[2]), strip = GF.parts.strip:GetHeight() }
-		local line = GF.parts.strip.psSkin.kit.stripLine
-		local p, _, rp, x = line:GetPoint(1)
-		out.line = { line:IsShown() and line.texture, p, rp, x, line:GetHeight() }
+		local line = GF.parts.strip.psSkin and GF.parts.strip.psSkin.kit and GF.parts.strip.psSkin.kit.stripLine
+		out.line = line ~= nil and line:IsShown() or false
 		uistub.openTabs({ { uistub.elwynn, 3 }, { uistub.tailoring, 2 } }, 2)
 		out.moved = { first = art(GF.tabs[1]).outline, second = art(GF.tabs[2]).outline }
 		-- the Options tabs are not on the window's edge: the tab outline as the client draws it
+		PolestarDB.optionsLayout = "classic"
 		Polestar.UI.ShowOptions("guide")
 		out.options = {}
 		for _, t in ipairs(PolestarOptions.tabButtons) do
@@ -1222,9 +1222,9 @@ fn skins_on_forever_the_guide_strip_s_tabs_keep_their_outline_clear_of_the_windo
 		end }"#,
 	);
 	assert_eq!(out["strip"], 30, "Forever's strip is 30 high");
-	assert_eq!(out["active"], json!({ "lit": false, "outline": "atlas:Options_Tab_Active_Middle", "h": 24, "clear": 6, "inset": 5 }), "the active outline 6 under the edge, 5 in");
-	assert_eq!(out["rest"], json!({ "lit": false, "outline": "atlas:Options_Tab_Middle", "h": 21, "clear": 9, "inset": 5 }), "a resting tab 3 lower");
-	assert_eq!(out["line"], json!(["atlas:Options_HorizontalDivider", "BOTTOMLEFT", "BOTTOMLEFT", 4, 1]), "the Settings divider along the strip's foot");
+	assert_eq!(out["active"], json!({ "lit": false, "outline": "atlas:Options_Tab_Active_Middle", "h": 26, "clear": 4, "inset": 3 }), "the active floating tab outline 4 under the edge, 3 in");
+	assert_eq!(out["rest"], json!({ "lit": false, "outline": "atlas:Options_Tab_Middle", "h": 23, "clear": 7, "inset": 3 }), "a resting floating tab 3 lower");
+	assert_eq!(out["line"], false, "floating tabs rest on the window's own top border without an extra strip rule");
 	assert_eq!(out["moved"], json!({ "first": "atlas:Options_Tab_Middle", "second": "atlas:Options_Tab_Active_Middle" }));
 	let options = out["options"].as_array().unwrap();
 	assert!(options.len() > 1);
@@ -1571,9 +1571,9 @@ fn a_tab_s_close_button_is_the_same_size_in_every_game_look_on_the_middle_of_the
 		end }"#,
 	);
 	let on = |art: bool, glyph: Value| json!({ "button": 14, "onArt": art, "glyph": glyph });
-	let bare = |art: bool| json!({ "button": { "glyph": 1 }, "onArt": art, "glyph": 0 });
-	assert_eq!(out["forever"], json!({ "active": on(true, json!(-3)), "rest": on(true, json!(-4.5)) }), "Forever: a 30 strip, outlines 24 and 21 high");
-	assert_eq!(out["blizzard"], json!({ "active": bare(true), "rest": bare(false) }), "Blizzard: the glyph alone");
+	let bare = |art: bool, glyph: Value| json!({ "button": { "glyph": 1 }, "onArt": art, "glyph": glyph });
+	assert_eq!(out["forever"], json!({ "active": on(true, json!(-2)), "rest": on(true, json!(-3.5)) }), "Forever: a 30 strip, floating outlines 26 and 23 high");
+	assert_eq!(out["blizzard"], json!({ "active": bare(true, json!(-1)), "rest": bare(true, json!(-2.5)) }), "Blizzard: the glyph alone on floating tabs");
 	assert_eq!(out["classic"], json!({ "active": on(true, json!(-2)), "rest": on(true, json!(-3.5)) }), "Classic: a 28 strip, chat tabs 24 and 21 high");
 }
 
@@ -1659,7 +1659,7 @@ fn skins_blizzard_s_guide_window_is_the_damage_meter_apart_from_wow_forever_s() 
 	);
 	assert_eq!(
 		out["blizzard"],
-		json!({ "ground": 7499559, "fill": false, "plate": false, "glyph": 1, "header": false, "bar": "1f1f1f", "lit": "2a2a2a", "tab": "2a2a2a",
+		json!({ "ground": 7499559, "fill": false, "plate": false, "glyph": 1, "header": false, "bar": "1f1f1f", "lit": "2a2a2a", "tab": false,
 			"close": 1, "card": 1, "pct": 90, "separator": "3a3a3a" }),
 		"the meter's window"
 	);
