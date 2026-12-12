@@ -27,7 +27,9 @@ use crate::post;
 use crate::re;
 use forge_core::frames::{Frame, MapFrames, Projector, RoutePoint};
 use forge_core::jsnum::{js_hypot, js_to_fixed, js_to_string};
-use forge_guide::conditions::Audience;
+use forge_guide::conditions::{parse_conditions, Audience};
+use forge_guide::parse::{header_value, levels_value_parts};
+use forge_guide::races::race_by_file_ref;
 use forge_world::atlas::SubzoneOf;
 use rustc_hash::{FxHashMap, FxHashSet};
 use std::collections::BTreeMap;
@@ -5605,7 +5607,7 @@ pub fn apply_route(inp: &Inputs) -> Result<Output, String> {
 		let at = |i: usize| piece_lvl.get(i).copied().flatten();
 		let lv = if range.is_empty() { [cut[gi].checked_sub(1).and_then(at), None] } else { [range.clone().find_map(at), at(range.end - 1)] };
 		let lv = lv.into_iter().flatten();
-		wr.done.push((with_levels(header, route_levels(lv)).into_iter().chain(note).collect(), body));
+		wr.done.push((with_levels(header, route_levels(lv), cx.fac).into_iter().chain(note).collect(), body));
 		moved_total += moved;
 	}
 	// (Each quest task's first work point on the route, and the quest's first, for the area steps.)
@@ -10731,18 +10733,85 @@ fn route_levels(lv: impl IntoIterator<Item = f64>) -> Option<(u32, u32)> {
 	Some((lo, (hi.round() as u32).max(lo)))
 }
 
+/// A valid `levels` line is either faction-specific or plain. Leave invalid lines for the pack check.
+fn levels_side(l: &str) -> Option<Option<&'static str>> {
+	let value = header_value(l, "levels")?;
+	match levels_value_parts(&value)?.2 {
+		Some(side) => side_named(side).map(Some),
+		None => Some(None),
+	}
+}
+
+/// `alliance` or `horde` for a faction's name in any case.
+fn side_named(f: &str) -> Option<&'static str> {
+	match f.to_lowercase().as_str() {
+		"horde" => Some("horde"),
+		"alliance" => Some("alliance"),
+		_ => None,
+	}
+}
+
+/// The range of a header's `levels` line (`levels 45-46`, `levels 45 - 46 Horde`).
+pub fn levels_range(l: &str) -> Option<(u32, u32)> {
+	let value = header_value(l, "levels")?;
+	let (a, b, side) = levels_value_parts(&value)?;
+	if side.is_some_and(|s| side_named(s).is_none()) {
+		return None;
+	}
+	Some((a.parse().ok()?, b.parse().ok()?))
+}
+
+/// The header line whose `levels` are `side`'s (`alliance`, `horde`): that faction's own line
+/// (`levels <min>-<max> Alliance|Horde`, in a guide both factions play), else the plain one. No
+/// `side`: the plain one.
+pub fn levels_line_of<S: AsRef<str>>(header: &[S], side: Option<&str>) -> Option<usize> {
+	let at = |want: Option<&str>| header.iter().position(|l| levels_side(l.as_ref()).is_some_and(|s| s == want));
+	side.and_then(|s| at(Some(s))).or_else(|| at(None))
+}
+
+/// `levels <lo>-<hi>` in place of the header line `like`, with its faction word when it has one.
+pub fn levels_text(lo: u32, hi: u32, like: &str) -> String {
+	match levels_side(like).flatten() {
+		Some("horde") => format!("levels {lo}-{hi} Horde"),
+		Some("alliance") => format!("levels {lo}-{hi} Alliance"),
+		_ => format!("levels {lo}-{hi}"),
+	}
+}
+
+/// The faction (`alliance`, `horde`) a header is for: its `faction`, else the side its
+/// faction-specific races agree on. A race both factions play does not pick a side.
+pub(crate) fn header_side<S: AsRef<str>>(header: &[S]) -> Option<&'static str> {
+	let value = |key| header.iter().find_map(|l| header_value(l.as_ref(), key));
+	if let Some(side) = value("faction").as_deref().and_then(side_named) {
+		return Some(side);
+	}
+	let races = parse_conditions(&value("race")?, "race");
+	if !races.errors.is_empty() {
+		return None;
+	}
+	let mut side = None;
+	for race in races.value.get("races").as_arr()?.to_vec() {
+		let Some(race) = race.as_str().and_then(race_by_file_ref) else { continue };
+		if let [(name, _)] = race.sides {
+			let next = side_named(name);
+			if side.is_some() && side != next {
+				return None;
+			}
+			side = next;
+		}
+	}
+	side
+}
+
 /// `header` (the seed's keys, with its notes) as written: its keys alone, `levels` saying `levels`
-/// (the seed's without them).
-fn with_levels(header: &[String], levels: Option<(u32, u32)>) -> Vec<String> {
-	header
-		.iter()
-		.filter(|l| !l.starts_with('#'))
-		.skip_while(|l| l.trim().is_empty())
-		.map(|l| match levels {
-			Some((lo, hi)) if l.starts_with("levels ") => format!("levels {lo}-{hi}"),
-			_ => l.clone(),
-		})
-		.collect()
+/// (the seed's without them). `levels` are the levels of the route's faction (`fac`), on the line
+/// that faction reads ([`levels_line_of`]); the other faction's line stays the seed's.
+fn with_levels(header: &[String], levels: Option<(u32, u32)>, fac: char) -> Vec<String> {
+	let mut out: Vec<String> = header.iter().filter(|l| !l.starts_with('#')).skip_while(|l| l.trim().is_empty()).cloned().collect();
+	if let (Some((lo, hi)), Some(i)) = (levels, levels_line_of(&out, Some(if fac == 'H' { "horde" } else { "alliance" }))) {
+		out[i] = levels_text(lo, hi, &out[i]);
+	}
+	out
 }
 
 #[cfg(test)]
@@ -11267,7 +11336,7 @@ mod tests {
 		// c19p NightElf: its own Darkshore part (11.6-13.8 on the route) said the shared Darkshore's
 		// `levels 16-21`, and the Orc's own Barrens stop (11.9-12.8) the shared Barrens' 11-17.
 		let head = v(&["guide forever/alliance/nightelf/02-darkshore", "title Darkshore", "levels 16-21", "zone Darkshore"]);
-		assert_eq!(with_levels(&head, route_levels([11.6, 12.4, 13.77]))[2], "levels 12-14");
+		assert_eq!(with_levels(&head, route_levels([11.6, 12.4, 13.77]), 'A')[2], "levels 12-14");
 		assert_eq!(route_levels([11.92, 12.84]), Some((12, 13)));
 		// (The shared Barrens from 12.0 to 15.7; a grind's target counts; a whole level stays.)
 		assert_eq!(route_levels([12.02, 15.69]), Some((12, 16)));
@@ -11277,10 +11346,77 @@ mod tests {
 		assert_eq!(route_levels([1.0, 12.04]), Some((1, 12)));
 		// (No level on the route: the seed's header stays.)
 		assert_eq!(route_levels([]), None);
-		assert_eq!(with_levels(&head, None), head);
+		assert_eq!(with_levels(&head, None, 'A'), head);
 		// (The seed's notes above its keys go too.)
 		let noted = [v(&["# Desolace: the consensus route's deviations.", "#", ""]), head.clone()].concat();
-		assert_eq!(with_levels(&noted, None), head);
+		assert_eq!(with_levels(&noted, None, 'A'), head);
+	}
+
+	#[test]
+	fn a_written_guide_both_factions_play_keeps_a_levels_line_per_faction() {
+		// (40-50/shendralas: `levels 45-45 Alliance` and `levels 46-47 Horde` were both written
+		// `levels 47-47` on a Horde route, a duplicate header key.)
+		let both = v(&["guide forever/40-50/shendralas", "title Shen'dralas", "levels 45-45 Alliance", "levels 46-47 Horde", "zone Shen'dralas"]);
+		let horde = with_levels(&both, route_levels([46.6, 47.2]), 'H');
+		assert_eq!(horde[2..4], ["levels 45-45 Alliance", "levels 47-47 Horde"]);
+		let alliance = with_levels(&both, route_levels([47.8, 49.1]), 'A');
+		assert_eq!(alliance[2..4], ["levels 48-49 Alliance", "levels 46-47 Horde"]);
+		// (No level on the route: both of the seed's lines stay.)
+		assert_eq!(with_levels(&both, None, 'H'), both);
+		// (One faction's own line and a plain one for the other: each route writes its own.)
+		let plain = v(&["guide g", "title G", "levels 30-32", "levels 34-35 horde", "zone Z"]);
+		assert_eq!(with_levels(&plain, route_levels([33.0, 36.0]), 'H')[2..4], ["levels 30-32", "levels 33-36 Horde"]);
+		assert_eq!(with_levels(&plain, route_levels([29.0, 31.0]), 'A')[2..4], ["levels 29-31", "levels 34-35 horde"]);
+		// (A comment after the range names no faction: a Horde guide's plain line stays plain.)
+		let noted = v(&["guide g", "title G", "faction Horde", "levels 45-46 # Horde", "zone Z"]);
+		assert_eq!(with_levels(&noted, route_levels([47.0, 48.0]), 'H')[3], "levels 47-48");
+		// (The line a faction reads, and the faction a header is for.)
+		assert_eq!(levels_line_of(&both, Some("horde")), Some(3));
+		assert_eq!(levels_line_of(&both, None), None);
+		assert_eq!(levels_line_of(&plain, Some("alliance")), Some(2));
+		assert_eq!(levels_range("levels 45 - 46 Horde # at the door"), Some((45, 46)));
+		assert_eq!(header_side(&noted), Some("horde"));
+		assert_eq!(header_side(&v(&["guide g", "race Skyborne,NightElf"])), Some("alliance"));
+		assert_eq!(header_side(&both), None);
+		assert_eq!(header_side(&v(&["guide g", "race Orc # the starter", "levels 20-21", "levels 11-12 Horde"])), Some("horde"));
+	}
+
+	#[test]
+	fn header_syntax_invalid_levels_stay_visible_to_the_pack_check() {
+		for invalid in ["levels 46-47 Hordee", "levels unknown", "levels 47-46"] {
+			let header = v(&["levels 45-45 Alliance", invalid]);
+			assert_eq!(with_levels(&header, Some((47, 47)), 'H'), header);
+			let header = v(&[invalid, "levels 46-47"]);
+			assert_eq!(with_levels(&header, Some((47, 47)), 'H'), [invalid, "levels 47-47"]);
+		}
+	}
+
+	#[test]
+	fn header_syntax_quoted_levels() {
+		let both = v(&["levels \"45-45 Alliance\"", "levels \"46-47 Horde\" # at the door"]);
+		assert_eq!(with_levels(&both, Some((47, 47)), 'H'), ["levels \"45-45 Alliance\"", "levels 47-47 Horde"]);
+	}
+
+	#[test]
+	fn header_syntax_tab_and_case_in_levels() {
+		assert_eq!(levels_range("LeVeLs\t46-47 hOrDe # at the door"), Some((46, 47)));
+		assert_eq!(with_levels(&v(&["LeVeLs\t46-47 hOrDe"]), Some((47, 47)), 'H'), ["levels 47-47 Horde"]);
+	}
+
+	#[test]
+	fn header_syntax_mixed_case_race() {
+		assert_eq!(header_side(&["race oRc"]), Some("horde"));
+	}
+
+	#[test]
+	fn header_syntax_race_alias() {
+		assert_eq!(header_side(&["race Scourge"]), Some("horde"));
+	}
+
+	#[test]
+	fn header_syntax_mixed_faction_races() {
+		assert_eq!(header_side(&["race Human,Orc"]), None);
+		assert_eq!(header_side(&["race Skyborne"]), None);
 	}
 
 	#[test]
