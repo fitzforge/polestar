@@ -420,3 +420,45 @@ test('shipped crossings: from north Mulgore to Grimtotem Post the walk goes thro
 	assert.ok(at(legs[through + 1].to, pass.b), 'and goes on to its Stonetalon side');
 	assert.ok(legs.every((l) => l.kind === 'walk' && (l.to.map === 1412 || l.to.map === 1442)), legText(legs));
 });
+
+// #5993: Blackmaw Hold's entrance in northern Azshara (1447 @35.0,23.5) lies under a ridge whose 2D walking-map
+// chunk ZoneAt tags as Winterspring (1452). No crossing or open border connects Azshara and Winterspring, so
+// mapZoneOf must keep the target in Azshara instead of letting an unpriced walk from the Winterspring-Hyjal
+// crossing cut straight over the mountain from Tainted Foothills.
+test('a target whose walking-map chunk lies in an unconnected neighbouring zone stays on its own map (#5993)', () => {
+	const { emitted: [out] } = runAddon({ script: plannerLua() + `
+		local N = Polestar.Nav
+		N.danger = {
+			ZoneAt = function(c, wx, wy)
+				if c == 1 and math.abs(wx - 4547.07) < 50 and math.abs(wy + 5051.87) < 50 then return 1452 end
+				if c == 0 and math.abs(wx + 6632.5) < 50 and math.abs(wy + 2179.3) < 50 then return 1418 end
+			end,
+		}
+		local known = { [26] = true, [49] = true, [52] = true, [64] = true, [65] = true, [559] = true, [3242] = true }
+		local target = { c = 1, map = 1447, wx = 4547.07, wy = -5051.87, z = 166, label = "Claws That Rend, Tusks that Gore" }
+		local legs = N.PlanRoute({
+			c = 1, map = 1450, wx = 7458.5, wy = -2487.2,
+			target = target, faction = 1, level = 58, speed = 11.2, known = known,
+			skip = { taxi = {}, transports = {}, spells = {}, behind = { [52] = true } },
+			walkCost = function(c, wx, wy)
+				if c == 1 and math.abs(wx - 6799.2) < 5 and math.abs(wy + 4742.4) < 5 then return 13641, 14277, true end
+				if c == 1 and math.abs(wx - 6897.5) < 5 and math.abs(wy + 2301.8) < 5 then return 11135, 11304, true end
+				if c == 1 and math.abs(wx - 2722) < 5 and math.abs(wy + 3880.6) < 5 then return 2972, 2668, true end
+			end,
+		})
+		local bmh = {}
+		for _, leg in ipairs(legs or {}) do
+			bmh[#bmh + 1] = leg.kind .. ":" .. (leg.to and (leg.to.id or leg.to.map) or "")
+		end
+		-- Connected border (#1694): Searing Gorge (1427) -> Badlands (1418) still moves to Badlands.
+		local kargath = N.PlanRoute({
+			c = 0, map = 1418, wx = -6718.75, wy = -3322.9,
+			target = { c = 0, map = 1427, wx = -6632.5, wy = -2179.3, label = "Gorrik" },
+			faction = 2, level = 50, speed = 7,
+			walkCost = function(_, _, _, start) if start then return 2188, 2188 end end,
+		})
+		emit({ bmh = bmh, kargathN = #(kargath or {}), kargathKind = kargath and kargath[1] and kargath[1].kind })
+	` });
+	assert.deepEqual(out.bmh, ['fly:64', 'walk:1447', 'portal:1447', 'walk:1447']);
+	assert.deepEqual([out.kargathN, out.kargathKind], [1, 'walk']);
+});
