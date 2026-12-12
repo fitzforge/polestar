@@ -84,7 +84,7 @@ return {
 	-- Step 23: Kernda
 	-- {area:1762} Felpaw Village · {npc:11558} Kernda · {area:1769} Timbermaw Hold
 	-- was: ["The Deadwood totem from {area:1762}, if you are Neutral with the Timbermaw now (the {area:1769} reputation guide gets you there): {npc:11558} waits at the tunnel mouth of {area:1769}."] = "Das Deadwood-Totem von {area:1762}, falls du heute Neutral zu den Timbermaw bist (der {area:1769}-Ruf-Guide bringt dich dahin): {npc:11558} wartet am Tunnelmund von {area:1769}."
-	["The Deadwood totem from {area:1762}, if you are Neutral with the Timbermaw now: {npc:11558} waits at the tunnel mouth of {area:1769}."] = "",
+	["The Deadwood totem from {area:1762}, if you are Neutral with the Timbermaw now: {npc:11558} waits at the tunnel mouth of {area:1769}."] = "Das Totenwald-Totem aus {area:1762}, wenn du jetzt Neutral bei der Holzschlundfeste bist: {npc:11558} wartet am Tunneleingang von {area:1769}.",
 	-- {npc:11558} Kernda
 	["{npc:11558} walks around here: look inside the circle on the map"] = "{npc:11558} läuft hier herum: schau in den Kreis auf der Karte",
 

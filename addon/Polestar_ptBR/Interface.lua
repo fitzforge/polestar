@@ -1884,6 +1884,7 @@ L["Targets any of: %s"] = "Seleciona qualquer um de: %s"
 L["Click again for the next name."] = "Clique de novo para o próximo nome."
 L["Click to target it."] = "Clique para selecioná-lo."
 L["Right-click for its settings."] = "Clique com o botão direito para ver os ajustes."
+-- L["×%d objectives"] = ""
 
 -- QoL/XP.lua
 L["Level %d"] = "Nível %d"
@@ -5903,6 +5904,7 @@ L["Escort: %s"] = "Escolta: %s"
 L["Do it"] = "Fazer"
 L["Nearest first"] = "A mais próxima primeiro"
 L["Most XP a minute first"] = "Mais EXP por minuto primeiro"
+-- L["You have %s: %s more to go."] = ""
 
 -- Core/Pause.lua
 L["Press %s to resume, or open the guide window."] = "Aperte %s para retomar, ou abra a janela do guia."
@@ -6510,6 +6512,9 @@ L["Show this guide's node spawns"] = "Mostrar os pontos de surgimento deste guia
 L["Open the shopping list"] = "Abrir a lista de compras"
 -- L["about %s from %s"] = ""
 -- L["%s more, about %s from %s"] = ""
+-- L["Needs 1 bag slot (bags are full)"] = ""
+-- L["Needs %d bag slots (bags are full)"] = ""
+-- L["Needs %d bag slots (%d free)"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Perto de %s, %s"

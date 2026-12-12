@@ -1966,6 +1966,7 @@ L["Targets any of: %s"] = "選取以下任一目標：%s"
 L["Click again for the next name."] = "再點一次切換下一個名字。"
 L["Click to target it."] = "點擊以選取它。"
 L["Right-click for its settings."] = "右鍵點擊開啟其設定。"
+-- L["×%d objectives"] = ""
 
 -- QoL/XP.lua
 L["Level %d"] = "等級 %d"
@@ -5984,6 +5985,7 @@ L["Escort: %s"] = "護送：%s"
 L["Do it"] = "去做"
 L["Nearest first"] = "最近的優先"
 L["Most XP a minute first"] = "每分鐘經驗最多的優先"
+-- L["You have %s: %s more to go."] = ""
 
 -- Core/Pause.lua
 L["Press %s to resume, or open the guide window."] = "按 %s 恢復，或打開指南視窗。"
@@ -6591,6 +6593,9 @@ L["Show this guide's node spawns"] = "顯示此指南的重生點"
 L["Open the shopping list"] = "開啟購物清單"
 -- L["about %s from %s"] = ""
 -- L["%s more, about %s from %s"] = ""
+-- L["Needs 1 bag slot (bags are full)"] = ""
+-- L["Needs %d bag slots (bags are full)"] = ""
+-- L["Needs %d bag slots (%d free)"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "%2$s，%1$s附近"

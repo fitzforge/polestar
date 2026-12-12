@@ -267,7 +267,7 @@ return {
 
 	-- Step 53: Meilosh
 	-- {npc:11557} Meilosh · {zone:1448} Felwood · {quest:6031} Runecloth
-	["Only from Friendly with the Timbermaw: {npc:11557}, in the tunnel near its {zone:1448} mouth, gives {quest:6031} then; otherwise skip it."] = "",
+	["Only from Friendly with the Timbermaw: {npc:11557}, in the tunnel near its {zone:1448} mouth, gives {quest:6031} then; otherwise skip it."] = "Nur ab Freundlich bei der Holzschlundfeste: {npc:11557}, im Tunnel nahe seinem Eingang in {zone:1448}, gibt dann {quest:6031}; sonst überspringe es.",
 	-- {npc:11557} Meilosh · {quest:6031} Runecloth
 	["{npc:11557}: keep 30 {quest:6031} for him; below ground"] = "{npc:11557}: Behalte 30 {quest:6031} für ihn auf; unter der Erde",
 
@@ -279,7 +279,7 @@ return {
 	-- {quest:8470} Deadwood Ritual Totem · {npc:11558} Kernda · {area:1769} Timbermaw Hold
 	-- plural, as words: Deadwood Avengers = {npc:7157} Deadwood Avenger
 	-- was: ["Careful: Den Watchers are level 53-54 and the Deadwood Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nIf one drops a {quest:8470} (about one kill in thirty), right-click it; don't stay to farm one. {npc:11558} in {area:1769} takes it only from Neutral with the Timbermaw (the {area:1769} reputation guide gets you there): now if they already are, or on the last guide's pass of the cave."] = "Vorsicht: Den Watchers sind Stufe 53-54 und die Rächer der Totenwaldfelle 54-55; sie rufen innerhalb von 25 Yards Verbündete herbei, sobald sie unter 50 % Gesundheit sind, und laufen unter 15 % los, um Hilfe zu holen.\nWenn einer ein {quest:8470} fallen lässt (etwa eine von dreißig Kills), klicke mit der rechten Maustaste darauf; bleib nicht, um eines zu farmen. {npc:11558} in {area:1769} nimmt es erst ab Neutral mit dem Timbermaw an (der {area:1769}-Reputationsguide bringt dich dorthin): jetzt, wenn sie schon neutral sind, oder beim letzten Durchgang des Guides durch die Höhle."
-	["Careful: Den Watchers are level 53-54 and the Deadwood Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nIf one drops a {quest:8470} (about one kill in thirty), right-click it; don't stay to farm one. {npc:11558} in {area:1769} takes it only from Neutral with the Timbermaw: now if they already are, or on the last guide's pass of the cave."] = "",
+	["Careful: Den Watchers are level 53-54 and the Deadwood Avengers 54-55; they call nearby allies within 25 yd once below 50% health and run off for help below 15%.\nIf one drops a {quest:8470} (about one kill in thirty), right-click it; don't stay to farm one. {npc:11558} in {area:1769} takes it only from Neutral with the Timbermaw: now if they already are, or on the last guide's pass of the cave."] = "Vorsicht: Die Höhlenwächter sind Stufe 53-54 und die Totenwald-Rächer 54-55; sie rufen nahe Verbündete im Umkreis von 25 yd, sobald sie unter 50 % Gesundheit sind, und laufen unter 15 % los, um Hilfe zu holen.\nLässt einer ein {quest:8470} fallen (etwa bei jedem dreißigsten Kill), klicke es mit rechts an; bleib nicht, um eines zu farmen. {npc:11558} in {area:1769} nimmt es nur ab Neutral bei der Holzschlundfeste an: jetzt, wenn sie es schon sind, oder beim Durchgang durch die Höhle im letzten Guide.",
 	-- {quest:8470} Deadwood Ritual Totem
 	["{quest:8470}, a rare drop from the Deadwood furbolgs"] = "{quest:8470}, eine seltene Beute von den Deadwood-Furbolgs",
 

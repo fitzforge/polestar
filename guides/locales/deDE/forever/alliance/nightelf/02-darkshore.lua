@@ -26,7 +26,7 @@ return {
 	-- {npc:3666} Wizbang Cranktoggle
 	["{npc:3666}, upstairs in the inn"] = "{npc:3666}, oben im Gasthaus",
 	-- {npc:6737} Innkeeper Shaussiy
-	["{npc:6737}, in the same inn"] = "",
+	["{npc:6737}, in the same inn"] = "{npc:6737}, im selben Gasthaus",
 
 	-- Step 6: The skeletal turtle
 	["The skeletal turtle"] = "Die Skelettschildkröte",

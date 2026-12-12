@@ -1688,6 +1688,7 @@ L["Press to equip it."] = "Pulsa para equiparla."
 -- L["Click to target it."] = ""
 -- L["Right-click for its settings."] = ""
 L["Click to disenchant it."] = "Haz clic para desencantarlo."
+-- L["×%d objectives"] = ""
 
 -- QoL/Buy.lua
 L["Left %d %s (%s) for you to buy."] = "Quedan %d %s (%s) para que los compres tú."
@@ -5867,6 +5868,7 @@ L["Do it"] = "Hacerla"
 L["You are past this class quest's levels."] = "Ya superaste los niveles de esta misión de clase."
 L["Nearest first"] = "La más cercana primero"
 L["Most XP a minute first"] = "Más PE por minuto primero"
+-- L["You have %s: %s more to go."] = ""
 
 -- Core/Pause.lua
 L["Press %s to resume, or open the guide window."] = "Presiona %s para reanudar, o abre la ventana de la guía."
@@ -6474,6 +6476,9 @@ L["Show this guide's node spawns"] = "Mostrar los puntos de aparición de esta g
 -- L["Open the shopping list"] = ""
 -- L["about %s from %s"] = ""
 -- L["%s more, about %s from %s"] = ""
+-- L["Needs 1 bag slot (bags are full)"] = ""
+-- L["Needs %d bag slots (bags are full)"] = ""
+-- L["Needs %d bag slots (%d free)"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Cerca de %s, %s"

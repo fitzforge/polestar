@@ -1966,6 +1966,7 @@ L["Targets any of: %s"] = "대상 지정: %s 중 하나"
 L["Click again for the next name."] = "다시 클릭하면 다음 이름."
 L["Click to target it."] = "클릭하면 대상으로 지정합니다."
 L["Right-click for its settings."] = "오른쪽 클릭하면 설정을 엽니다."
+-- L["×%d objectives"] = ""
 
 -- QoL/XP.lua
 L["Level %d"] = "레벨 %d"
@@ -5984,6 +5985,7 @@ L["Escort: %s"] = "호위: %s"
 L["Do it"] = "하기"
 L["Nearest first"] = "가까운 순"
 L["Most XP a minute first"] = "분당 경험치 많은 순"
+-- L["You have %s: %s more to go."] = ""
 
 -- Core/Pause.lua
 L["Press %s to resume, or open the guide window."] = "%s 키를 눌러 다시 시작하거나 가이드 창을 여십시오."
@@ -6591,6 +6593,9 @@ L["Show this guide's node spawns"] = "이 가이드의 생성 위치 표시"
 L["Open the shopping list"] = "구매 목록 열기"
 -- L["about %s from %s"] = ""
 -- L["%s more, about %s from %s"] = ""
+-- L["Needs 1 bag slot (bags are full)"] = ""
+-- L["Needs %d bag slots (bags are full)"] = ""
+-- L["Needs %d bag slots (%d free)"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "%2$s, %1$s 근처"

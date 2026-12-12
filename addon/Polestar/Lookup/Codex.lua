@@ -59,6 +59,7 @@
 --   Codex.Loot(kind, id) -> { itemId, ... }   -- kind "rare" | "npc" (npc + rare) | "treasure" |
 --       "object" (object + treasure); what rares and treasures drop, best-known first
 --       (capped); empty table when unknown
+--   Codex.ZoneNpcNames(mapID) -> { name, ... }   -- localized NPC/rare names spawning on mapID (cached)
 --   Codex.Each(kind, fn(id, name, quality, status))  -- kinds: item mount pet recipe tabard npc rare
 --       quest zone instance treasure object faction spell; quality and status (item.status:
 --       "retired" | "nosource" | nil) only for item kinds;
@@ -87,6 +88,7 @@ local chunks = {}
 local indexes = {} -- kind -> search blob
 local cache = {} -- group -> { [id] = record | false } (weak values)
 local roleCache = {} -- role -> { npcId, ... }
+local zoneNpcCache, zoneNpcCount = {}, 0 -- mapID -> { localizedNpcName, ... }
 -- "\n" .. questId .. "\t" .. follow-up ids, comma-separated, in pack order .. "\n" .. ...,
 -- lines in questId order (fieldAt finds one); built on the first FollowUps.
 local followIndex
@@ -689,6 +691,7 @@ function Codex.Register(group, names, recs, lo, hi)
 	if group == "role" then roleCache = {} end
 	if group == "quest" then followIndex = nil end
 	if group == "recipe" then Codex.recipeIndex = nil end
+	if group == "npc" or group == "rare" then zoneNpcCache, zoneNpcCount = {}, 0 end
 end
 
 function Codex.RegisterIndex(kind, blob)
@@ -943,12 +946,14 @@ end
 if ns.On then
 	ns.On("NAMES_LOADED", function()
 		for g in pairs(cache) do cache[g] = nil end
+		zoneNpcCache, zoneNpcCount = {}, 0
 	end)
 	ns.On("NAME_LEARNED", function(kind, id)
 		for _, g in ipairs(SPAN[kind] or {}) do
 			local c = cache[g]
 			if c then c[id] = nil end
 		end
+		if kind == "npc" then zoneNpcCache, zoneNpcCount = {}, 0 end
 		cache.instance = nil
 	end)
 end
@@ -962,6 +967,81 @@ function Codex.Loot(kind, id)
 	if not (groups and id and ready()) then return EMPTY end
 	local rec = first(groups, id)
 	return rec and rec.loot or EMPTY
+end
+
+-- Localized names of NPCs and rares with a spawn on mapID, scanned from raw
+-- records without decoding them and cached per mapID (capped to bound memory).
+function Codex.ZoneNpcNames(mapID)
+	mapID = tonumber(mapID)
+	if not (mapID and ready()) then return EMPTY end
+	local hit = zoneNpcCache[mapID]
+	if hit then return hit end
+	local needle = ";" .. mapID .. ","
+	local out, seen = {}, {}
+	for _, g in ipairs(NPC_GROUPS) do
+		local list = chunks[g]
+		if list then
+			for i = 1, #list do
+				local c = list[i]
+				local recs = c.recs
+				if recs then
+					local pos = 1
+					while true do
+						local at = find(recs, needle, pos, true)
+						if not at then break end
+						-- Walk backward in expanding slices to locate the line's leading "\n".
+						local back, ls = 256, nil
+						while not ls do
+							local from = at - back
+							if from < 1 then from = 1 end
+							local p = find(recs, "\n", from, true)
+							while p and p < at do
+								ls = p
+								p = find(recs, "\n", p + 1, true)
+							end
+							if from == 1 then break end
+							back = back * 4
+						end
+						local start = ls and (ls + 1) or 1
+						local tab = find(recs, "\t", start, true)
+						local inSpawns = false
+						if tab and tab < at then
+							-- Spawn groups start at field 8 (after 6 semicolons in fields 1..7).
+							local p, semis = tab + 1, 0
+							while semis < 6 do
+								local s = find(recs, ";", p, true)
+								if not s or s >= at then break end
+								semis = semis + 1
+								p = s + 1
+							end
+							if semis == 6 then
+								inSpawns = true
+								local id = tonumber(sub(recs, start, tab - 1))
+								if id then
+									local english = nameIn(c, id)
+									local name = english and shown("npc", id, english)
+									if name and name ~= "" and not seen[name] then
+										seen[name] = true
+										out[#out + 1] = name
+									end
+								end
+							end
+						end
+						if inSpawns then
+							local le = find(recs, "\n", at + 1, true)
+							pos = le and (le + 1) or (#recs + 1)
+						else
+							pos = at + 1
+						end
+					end
+				end
+			end
+		end
+	end
+	if zoneNpcCount >= 8 then zoneNpcCache, zoneNpcCount = {}, 0 end
+	zoneNpcCache[mapID] = out
+	zoneNpcCount = zoneNpcCount + 1
+	return out
 end
 
 -- The NPCs of the "vendorAfter" index whose quest (npc.vendorAfter) is not

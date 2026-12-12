@@ -1949,6 +1949,7 @@ L["Targets any of: %s"] = "Выбирает целью любого из: %s"
 L["Click again for the next name."] = "Щелкните еще раз для следующего имени."
 L["Click to target it."] = "Щелкните, чтобы выбрать целью."
 L["Right-click for its settings."] = "Правый щелчок — настройки."
+-- L["×%d objectives"] = ""
 
 -- QoL/XP.lua
 L["Level %d"] = "Уровень %d"
@@ -5968,6 +5969,7 @@ L["Escort: %s"] = "Сопровождение: %s"
 L["Do it"] = "Выполнить"
 L["Nearest first"] = "Ближайшее — первым"
 L["Most XP a minute first"] = "Больше опыта в минуту — первым"
+-- L["You have %s: %s more to go."] = ""
 
 -- Core/Pause.lua
 L["Press %s to resume, or open the guide window."] = "Нажмите %s, чтобы продолжить, или откройте окно гайда."
@@ -6575,6 +6577,9 @@ L["Show this guide's node spawns"] = "Показывать места появл
 L["Open the shopping list"] = "Открыть список покупок"
 -- L["about %s from %s"] = ""
 -- L["%s more, about %s from %s"] = ""
+-- L["Needs 1 bag slot (bags are full)"] = ""
+-- L["Needs %d bag slots (bags are full)"] = ""
+-- L["Needs %d bag slots (%d free)"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "Рядом с %s, %s"

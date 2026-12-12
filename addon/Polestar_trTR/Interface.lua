@@ -3373,6 +3373,7 @@ L["Targets any of: %s"] = "Şunlardan herhangi birini hedefler: %s"
 L["Click again for the next name."] = "Sonraki isim için yeniden tıkla."
 L["Click to target it."] = "Hedef almak için tıkla."
 L["Right-click for its settings."] = "Ayarları için sağ tıkla."
+-- L["×%d objectives"] = ""
 
 -- Core/Import.lua
 L["Imported"] = "İçe aktarılanlar"
@@ -5056,6 +5057,7 @@ L["Escort: %s"] = "Eskort: %s"
 L["Do it"] = "Yap"
 L["Nearest first"] = "Önce en yakın"
 L["Most XP a minute first"] = "Önce dakikada en çok XP"
+-- L["You have %s: %s more to go."] = ""
 
 -- Core/Pause.lua
 L["Press %s to resume, or open the guide window."] = "Devam etmek için %s tuşuna bas ya da rehber penceresini aç."
@@ -5674,6 +5676,9 @@ L["Show this guide's node spawns"] = "Bu rehberin kaynak doğma noktalarını g�
 L["Open the shopping list"] = "Alışveriş listesini aç"
 -- L["about %s from %s"] = ""
 -- L["%s more, about %s from %s"] = ""
+-- L["Needs 1 bag slot (bags are full)"] = ""
+-- L["Needs %d bag slots (bags are full)"] = ""
+-- L["Needs %d bag slots (%d free)"] = ""
 
 -- Core/KindCraft.lua
 L["Near %s, %s"] = "%s, %s yakınları"
