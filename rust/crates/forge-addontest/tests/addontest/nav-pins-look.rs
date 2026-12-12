@@ -310,6 +310,7 @@ fn the_preview_paints_sandbox_pins_with_the_pins_code_and_repaints_only_while_sh
 		"nav.badgeSize",
 		"nav.gatherNodes",
 		"nav.hidePinsWithGuide",
+		"nav.hideTargetOverlapNumber",
 		"nav.mapIcons",
 		"nav.medalColor",
 		"nav.minimapArrowFade",

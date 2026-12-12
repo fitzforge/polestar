@@ -111,6 +111,13 @@ return {
 		["nav.trailDotSize"] = function() return trail().w end,
 		["nav.trailDotAlpha"] = function() return trail().a end,
 		["nav.upcomingPins"] = function() return #numbered() end,
+		["nav.hideTargetOverlapNumber"] = { with = NP,
+			prepare = function() N.SetTarget(9000, 40, 50, "S4") end,
+			probe = numbered,
+			cleanup = function()
+				local m, x, y = nav.mapPoint(40, 0)
+				N.SetTarget(m, x, y, "Goal")
+			end },
 		["nav.stepPinSize"] = onNumbered(numbered),
 		["nav.stepRingColor"] = onNumbered(numbered),
 		["nav.stepColorMode"] = onNumbered(numbered),

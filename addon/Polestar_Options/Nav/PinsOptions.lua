@@ -479,6 +479,9 @@ local SPECS = {
 					shown = function() return 1, 1, 1 end, source = function() return L["White"] end },
 			},
 			more = {
+				{ kind = "toggle", key = "nav.hideTargetOverlapNumber", label = L["Hide number on the target"], new = NEW, disabled = numbersOff,
+					search = "target, overlap, number, step pin",
+					help = L["Hide a step pin's number when it is exactly at the arrow's target. The pin and its tooltip remain."] },
 				{ kind = "dropdown", key = "nav.stepNumberOutline", label = L["Outline"], new = NEW, disabled = numbersOff,
 					search = "outline, shadow, border, thick, contrast, readable, font",
 					help = L["The dark edge around each number, so it reads on any map."],

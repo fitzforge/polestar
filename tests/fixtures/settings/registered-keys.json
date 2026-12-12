@@ -273,6 +273,7 @@
 	"nav.gatherNodes",
 	"nav.hideArrowWithGuide",
 	"nav.hidePinsWithGuide",
+	"nav.hideTargetOverlapNumber",
 	"nav.journeySteps",
 	"nav.laterAlpha",
 	"nav.liminalScroll",
