@@ -120,6 +120,13 @@ step Silverpine Forest
   zone Silverpine Forest
   tip At Ambermill, the mage village in south-eastern Silverpine.
   collect 209844 @63.5,63.2                  -- The Dalaran Digest
+# Reported by Warcraft Tavern and Lore Forever; item 210177, quest 79096 (Horde,
+# Owen Thadd). Not in data/forever; unconfirmed in the Forever client.
+step Silverpine Forest: Ataeric
+  only Horde
+  zone Silverpine Forest
+  tip Reported at the crypt area, south-west of Ambermill (43.4, 41.2). Not in Polestar's data and not yet confirmed in the Forever client: take it from the librarian by hand, its quest is not tracked here.
+  collect 210177 "Ataeric: On Arcane Curiosities" @43.4,41.2
 
 step Tirisfal Glades
   only Horde
@@ -246,6 +253,11 @@ step Swamp of Sorrows
   zone Swamp of Sorrows
   tip On the top walkway of the Temple of Atal'Hakkar, outside the dungeon.
   collect 220345 @70,51                      -- Sanguine Sorcery
+# Reported by Warcraft Tavern and Lore Forever. Not in data/forever; unconfirmed.
+step Swamp of Sorrows: A Luddite's Guide
+  zone Swamp of Sorrows
+  tip Reported at 61.4, 22.4 in an enemy-controlled cage or enclosure, so it may need a group or a clear. Not in Polestar's data and not yet confirmed in the Forever client: take it from the librarian by hand.
+  task "Collect A Luddite's Guide to Caring for Your Demonic Pet" @61.4,22.4
 
 step Desolace
   zone Desolace
@@ -330,6 +342,12 @@ step Blackrock Mountain
 step Blasted Lands
   zone Blasted Lands
   collect 220353 @55.4,32.2                  -- Conjurer's Codex
+# Database location reported by Warcraft Tavern and Lore Forever; community
+# reports disagree that it can be picked up. Not in data/forever.
+step Feralas: The Liminal and the Arcane
+  zone Feralas
+  tip A database location at 50.6, 15.7 in Feralas; community reports do not agree that it can be picked up there, so check it before counting on it. Not in Polestar's data: take it from the librarian by hand.
+  task "Collect The Liminal and the Arcane" @50.6,15.7
 
 step Azshara
   zone Azshara
