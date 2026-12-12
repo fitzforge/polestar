@@ -473,7 +473,7 @@ cardSection(HEADS, "headsup", L["heads-up card"], { scaleNote = " " .. L["It sit
 	{ kind = "toggle", key = "toasts.headsup.compact", label = L["Compact card"], new = NEW,
 		help = L["One line: its icon, its title and its button. Hover it for the rest; its other choices are in its menu."],
 		search = "compact, small, smaller, slim, one line, minimal, heads up, card, class quest, dungeon, suggestion" },
-	{ kind = "button", button = L["Move"], label = L["Move card"], new = NEW,
+	{ kind = "button", button = L["Move"], label = L["Its spot"], new = NEW,
 		help = L["Move the card in unlock mode, as /polestar unlock does. With Place on Its own spot."],
 		search = "move, position, drag, unlock, own spot, heads up, card",
 		disabled = function() return TS.Get("headsup", "place") ~= "free" end,

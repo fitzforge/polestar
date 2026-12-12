@@ -284,7 +284,7 @@ fn search_covers_titles_zones_categories_and_player_facing_race_names_typing_sel
 	assert_eq!(
 		out["r"],
 		json!({
-			"view": "browse", "shown": ["Elwynn Forest (1\u{2013}13)", "Horse (40\u{2013}60)"], "selected": "forever/alliance/human/01-elwynn-forest", "title": "Search",
+			"view": "browse", "shown": ["Elwynn Forest 1\u{2013}13 | 8 steps", "Horse (40\u{2013}60)"], "selected": "forever/alliance/human/01-elwynn-forest", "title": "Search",
 			"subtitle": "2 results for \u{201c}elwynn\u{201d}", "browseOn": true,
 		})
 	);
@@ -980,9 +980,9 @@ fn current_lists_the_open_tabs_tab_and_progress_check_when_finished_recent_keeps
 	assert_eq!(out["view"], "current");
 	assert_eq!(
 		out["current"],
-		json!(["\u{2713} Elwynn Forest (1\u{2013}13) | Tab 1  \u{b7}  100%", "Tailoring 1-300 | Tab 2  \u{b7}  25%", "Stormwind Reputation (12\u{2013}60) | Tab 3  \u{b7}  50%",])
+		json!(["\u{2713} Elwynn Forest 1\u{2013}13 | Tab 1  \u{b7}  100%", "Tailoring 1-300 | Tab 2  \u{b7}  25%", "Stormwind Reputation (12\u{2013}60) | Tab 3  \u{b7}  50%",])
 	);
-	assert_eq!(out["recent"], json!(["\u{2713} Elwynn Forest (1\u{2013}13) | Tab 1"]));
+	assert_eq!(out["recent"], json!(["\u{2713} Elwynn Forest 1\u{2013}13 | Tab 1  \u{b7}  active"]));
 	assert_eq!(out["stored"], "forever/alliance/human/01-elwynn-forest");
 	assert_eq!(out["count"], 10);
 	assert_eq!(out["first"], "forever/alliance/skyborne/01-zephras-isle");
@@ -1012,7 +1012,7 @@ fn favorites_the_star_in_the_details_toggles_a_guide_in_charstate_ui_favoritegui
 		json!({
 			"before": false,
 			"after": [true, "Remove from favourites", true, "1"],
-			"list": ["Westfall (12\u{2013}17)"], "folders": ["Alliance 1\u{2013}30 1"],
+			"list": ["Westfall 12\u{2013}17 | 17 steps"], "folders": ["Alliance 1\u{2013}30 1"],
 			"removed": [false, 0, true],
 		})
 	);

@@ -154,10 +154,10 @@ for _, ch in ipairs(T.SkinChoices()) do
 	local c = skin.psCardBy[ch.value]
 	if c and c:IsVisible() then cards[#cards + 1] = c end
 end
-O.Select("theme", "Colour")
+O.Select("alerts", "Rare alert")
 stub.advance(0.5)
-local controls = O.Controls("theme", "Colour")
--- Every hoverable row of the tab (excluding W.Cards containers whose blank space does not hover), the accent's (which lights every accent part of the settings window too) among them.
+local controls = O.Controls("alerts", "Rare alert")
+-- Every hoverable row of the tab (excluding W.Cards containers whose blank space does not hover).
 local rows = {}
 for _, row in pairs(controls) do
 	if not rawget(row, "psCardBy") and row:IsVisible() and (row.scripts.OnEnter or row.hooks.OnEnter) then rows[#rows + 1] = row end
@@ -169,7 +169,7 @@ for _, f in ipairs(stub.frames) do
 	if rawget(f, "psSpot") and f:IsVisible() then spots[#spots + 1] = f end
 end
 out.counts = { cards = #cards, rows = #rows, spots = #spots }
-assert(#cards >= 6 and #rows >= 5 and #spots >= 4, "the tab's widgets found")
+assert(#cards >= 6 and #rows >= 5 and #spots >= 3, "the tab's widgets found")
 
 -- Warm-up: first-time builds (the lights' frames, the tooltip) out of the way.
 sweep(cards); sweep(rows); sweep(spots)
@@ -183,7 +183,7 @@ end
 stub.advance(0.5)
 out.tweens = Anim.Active()
 
--- Hand-over: the pointer off the accent's row and onto the next across a
+-- Hand-over: the pointer off one row and onto the next across a
 -- gap of a few frames, the preview's lights stay on and move to the next
 -- setting's parts; off every row they go out a moment later.
 local host = rawget(O.view, "PreviewHost")
@@ -192,14 +192,14 @@ local function litCount()
 	for _, l in ipairs(rawget(host, "psLitList") or {}) do if rawget(l, "psLit") then n = n + 1 end end
 	return n
 end
-stub.RunScript(controls["ui.accent"], "OnEnter")
+stub.RunScript(controls["toasts.rare.scale"], "OnEnter")
 local onAccent = litCount()
-stub.RunScript(controls["ui.accent"], "OnLeave")
+stub.RunScript(controls["toasts.rare.scale"], "OnLeave")
 stub.advance(0.05)
 local inGap = litCount()
-stub.RunScript(controls["ui.bgOpacity"], "OnEnter")
+stub.RunScript(controls["toasts.rare.titleSize"], "OnEnter")
 local onNext = litCount()
-stub.RunScript(controls["ui.bgOpacity"], "OnLeave")
+stub.RunScript(controls["toasts.rare.titleSize"], "OnLeave")
 stub.advance(0.05)
 local soon = litCount()
 stub.advance(0.3)

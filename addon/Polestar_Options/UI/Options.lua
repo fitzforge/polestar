@@ -1483,13 +1483,35 @@ end
 
 -- Every available setting of a section (its toggle, its controls and what
 -- they hold), or of the controls given. -> list
-local function sectionSettings(s, controls)
-	local out = {}
-	if s and s.toggle and available(s.toggle) then out[#out + 1] = s.toggle end
-	for _, c in ipairs(controls or (s and visible(s)) or {}) do
-		eachSetting(c, function(x) if x == c or available(x) then out[#out + 1] = x end end)
+local sectionSettings
+do
+	local function collectSettings(out, x, root)
+		if x == root or available(x) then out[#out + 1] = x end
+		local ex = x.extras
+		if ex then
+			for i = 1, #ex do
+				local e = ex[i]
+				if available(e) then out[#out + 1] = e end
+			end
+		end
+		local mo = x.more
+		if mo then
+			for i = 1, #mo do collectSettings(out, mo[i], root) end
+		end
 	end
-	return out
+	function sectionSettings(s, controls, out)
+		if out then
+			for i = 1, #out do out[i] = nil end
+		else
+			out = {}
+		end
+		if s and s.toggle and available(s.toggle) then out[#out + 1] = s.toggle end
+		local list = controls or (s and visible(s))
+		if list then
+			for i = 1, #list do collectSettings(out, list[i], list[i]) end
+		end
+		return out
+	end
 end
 
 -- Every setting spec of a section, available or not: its toggle, its
@@ -1681,16 +1703,40 @@ end
 -- Which of a tab's sections with a shown() are on screen, and which of its
 -- parents have their children open, as a string: when it moves, the tab lays
 -- out again.
-local function shownSig(t)
-	local sig = ""
-	for _, s in ipairs(t and t.sections or {}) do
-		if s.shown then sig = sig .. (sectionShown(s) and "1" or "0") end
-		if type(s.note) == "function" then sig = sig .. "|" .. tostring(s.note() or "") end
-		for _, c in ipairs(s.controls or {}) do
-			if rawget(c, "psKids") then sig = sig .. (kidsOpen(c) and "+" or "-") end
+local shownSig
+do
+	local buf = {}
+	function shownSig(t)
+		local n = 0
+		local secs = t and t.sections
+		if secs then
+			for i = 1, #secs do
+				local s = secs[i]
+				if s.shown then
+					n = n + 1
+					buf[n] = sectionShown(s) and "1" or "0"
+				end
+				if type(s.note) == "function" then
+					n = n + 1
+					buf[n] = "|"
+					n = n + 1
+					buf[n] = tostring(s.note() or "")
+				end
+				local ctrls = s.controls
+				if ctrls then
+					for j = 1, #ctrls do
+						local c = ctrls[j]
+						if rawget(c, "psKids") then
+							n = n + 1
+							buf[n] = kidsOpen(c) and "+" or "-"
+						end
+					end
+				end
+			end
 		end
+		if n == 0 then return "" end
+		return table.concat(buf, "", 1, n)
 	end
-	return sig
 end
 
 -- A setting is off while its section's toggle is, or its own `disabled` says.
@@ -2188,8 +2234,17 @@ local function placeHeader(card)
 	if card.psLegend then
 		-- A group's own count, Reset and lead link (the Changed view's page cards).
 		local count = rawget(card, "psCount") or (card.psSettings and modifiedCount(card.psSettings) or 0)
-		card.Legend:Set({ title = card.psName, count = count, onReset = rawget(card, "psReset") or card.psOnReset,
-			toggle = card.psToggle, extras = { card.Move, card.More, rawget(card, "psLead") } })
+		local o = rawget(card, "psLegendOpts")
+		if not o then
+			o = { extras = {} }
+			card.psLegendOpts = o
+		end
+		o.title = card.psName
+		o.count = count
+		o.onReset = rawget(card, "psReset") or card.psOnReset
+		o.toggle = card.psToggle
+		o.extras[1], o.extras[2], o.extras[3] = card.Move, card.More, rawget(card, "psLead")
+		card.Legend:Set(o)
 		return
 	end
 	local x = 16
@@ -2376,6 +2431,7 @@ local function pillOf(view, t, card)
 		if t.disabled then W.SetDisabledWhen(p, t.disabled) end
 		W.Bind(p, t.key)
 		pills[t] = p
+		view.extras[t] = p
 	end
 	if p:GetParent() ~= card.Legend then p:SetParent(card.Legend) end
 	p:Show()
@@ -3093,17 +3149,20 @@ end
 -- Neighbours are joined within a comma's part ("tiny text, bigger" joins no
 -- "textbigger"). Skip joining a leading article/preposition/conjunction so
 -- phrases like "the message" never synthesize "themessage" matching "theme".
-local NO_JOIN_PREV = { a = true, an = true, the = true, ["and"] = true, ["or"] = true, of = true, to = true,
-	["for"] = true, with = true, ["in"] = true, on = true, at = true, my = true, your = true, its = true, is = true, are = true }
-local function addWords(words, fields, text, field, join)
-	if type(text) ~= "string" or text == "" then return end
-	for part in fold(text):gmatch("[^,]+") do
-		local prev
-		for word in part:gmatch("[%w\128-\255]+") do
-			local w = SPELLING[word] or word
-			words[#words + 1], fields[#fields + 1] = w, field
-			if join and prev and not NO_JOIN_PREV[prev] then words[#words + 1], fields[#fields + 1] = prev .. w, field end
-			prev = w
+local addWords
+do
+	local NO_JOIN_PREV = { a = true, an = true, the = true, ["and"] = true, ["or"] = true, of = true, to = true,
+		["for"] = true, with = true, ["in"] = true, on = true, at = true, my = true, your = true, its = true, is = true, are = true }
+	addWords = function(words, fields, text, field, join)
+		if type(text) ~= "string" or text == "" then return end
+		for part in fold(text):gmatch("[^,]+") do
+			local prev
+			for word in part:gmatch("[%w\128-\255]+") do
+				local w = SPELLING[word] or word
+				words[#words + 1], fields[#fields + 1] = w, field
+				if join and prev and not NO_JOIN_PREV[prev] then words[#words + 1], fields[#fields + 1] = prev .. w, field end
+				prev = w
+			end
 		end
 	end
 end
@@ -3249,7 +3308,7 @@ do
 end
 
 local qwords, qfiller, qpairs, qsyn, qstem, seen = {}, {}, {}, {}, {}, {}
--- A word's other forms, then its synonyms (formSays).
+-- A word's other forms, then its synonyms (formSays, Index.candidatesOf).
 local qforms = { qstem, qsyn }
 
 -- The query's words into qwords (memos) and qfiller, each word joined to
@@ -3258,9 +3317,11 @@ local qforms = { qstem, qsyn }
 -- accept, "stopping" stop, "sounds" sound, "closed" clos) and its OPPOSITE.
 -- -> count
 local function parseQuery(q)
+	q = q or ""
+	if q == qwords.lastQ then return qwords.lastN end
 	local n, needed, prev = 0, 0, nil
 	qwords.onoff = false
-	local text = fold(q or "")
+	local text = fold(q)
 	for _, ph in ipairs(PHRASES) do text = text:gsub(ph[1], ph[2]) end
 	for word in text:gmatch("[%w\128-\255]+") do
 		local w = SPELLING[word] or word
@@ -3294,6 +3355,7 @@ local function parseQuery(q)
 	if needed == 0 then
 		for i = 1, n do qfiller[i] = false end
 	end
+	qwords.lastQ, qwords.lastN = q, n
 	return n
 end
 
@@ -3315,12 +3377,21 @@ local function synonymScore(list, tw, tf, share)
 	return best
 end
 
--- Does query word i say word t directly through its stem or opposite (not loose synonyms)?
-local function directSays(i, t)
+-- Does query word i say word t through its other forms (or synonyms too unless
+-- directOnly is true, so loose synonyms never trigger cover)?
+local function formSays(i, t, directOnly)
 	local forms = qstem[i]
 	if forms then
 		for _, sm in ipairs(forms) do
 			if kindOf(sm, t) >= 3 then return true end
+		end
+	end
+	if not directOnly then
+		local syns = qsyn[i]
+		if syns then
+			for _, sm in ipairs(syns) do
+				if kindOf(sm, t) >= 3 then return true end
+			end
 		end
 	end
 	return false
@@ -3374,7 +3445,7 @@ local function scoreOf(c, nw)
 		for _, cw in ipairs(cover) do
 			local said = false
 			for i = 1, nw do
-				if not qfiller[i] and (kindOf(qwords[i], cw) >= 3 or directSays(i, cw)) then
+				if not qfiller[i] and (kindOf(qwords[i], cw) >= 3 or formSays(i, cw, true)) then
 					said = true
 					break
 				end
@@ -3769,116 +3840,173 @@ end
 -- its stem or a hint word's synonym when the word itself matches nothing), filler words
 -- aside: byte ranges of `text`, { { from, to }, ... } in order. The search's
 -- dropdown lights them in a label (UI/SearchDropdown.lua).
-function O.MatchSpans(text, q)
-	local out = {}
-	if type(text) ~= "string" or text == "" then return out end
-	local nw = parseQuery(q)
-	if nw == 0 then return out end
-	local words, marks, hit = {}, {}, {}
-	for s, w, e in text:gmatch("()([%w\128-\255]+)()") do
-		local f = fold(w)
-		words[#words + 1] = { s = s, e = e - 1, raw = w, f = SPELLING[f] or f, spelled = SPELLING[f] ~= nil }
-	end
-	for _, wd in ipairs(words) do
-		for i = 1, nw do
-			local m = qwords[i]
-			local k = not qfiller[i] and kindOf(m, wd.f) or 0
-			if k > 0 then
-				hit[i] = true
-				if (k == 3 or k == 1) and not wd.spelled then
-					-- Its start or the part inside: those characters only.
-					local from = k == 3 and 1 or find(wd.f, m.q, 1, true)
-					local at, stop = foldMap(wd.raw)
-					marks[#marks + 1] = { wd.s + at[from] - 1, wd.s + stop[min(from + m.n - 1, #stop)] - 1 }
-				else
-					marks[#marks + 1] = { wd.s, wd.e }
+do
+	local ws, we, wraw, wf, wsp = {}, {}, {}, {}, {}
+	local ms, me, hit, EMPTY, litOut = {}, {}, {}, {}, {}
+	local function findMatchSpans(text, q)
+		if type(text) ~= "string" or text == "" then return 0 end
+		local nw = parseQuery(q)
+		if nw == 0 then return 0 end
+		local wc, mc = 0, 0
+		for i = 1, nw do hit[i] = false end
+		for s, w, e in text:gmatch("()([%w\128-\255]+)()") do
+			local f = fold(w)
+			local sp = SPELLING[f]
+			wc = wc + 1
+			ws[wc], we[wc], wraw[wc], wf[wc], wsp[wc] = s, e - 1, w, sp or f, sp ~= nil
+		end
+		for j = 1, wc do
+			local f, raw = wf[j], wraw[j]
+			for i = 1, nw do
+				local m = qwords[i]
+				local k = not qfiller[i] and kindOf(m, f) or 0
+				if k > 0 then
+					hit[i] = true
+					mc = mc + 1
+					if (k == 3 or k == 1) and not wsp[j] then
+						local from = k == 3 and 1 or find(f, m.q, 1, true)
+						if not find(raw, "[\128-\255]") then
+							ms[mc], me[mc] = ws[j] + from - 1, ws[j] + min(from + m.n - 1, #raw) - 1
+						else
+							local at, stop = foldMap(raw)
+							ms[mc], me[mc] = ws[j] + at[from] - 1, ws[j] + stop[min(from + m.n - 1, #stop)] - 1
+						end
+					else
+						ms[mc], me[mc] = ws[j], we[j]
+					end
 				end
 			end
 		end
-	end
-	-- Two words run together ("autoloot" for "Auto loot"): the query word
-	-- reaches into the second.
-	for j = 2, #words do
-		local joined = words[j - 1].f .. words[j].f
+		-- Two words run together ("autoloot" for "Auto loot"): the query word
+		-- reaches into the second.
+		for j = 2, wc do
+			local joined = wf[j - 1] .. wf[j]
+			for i = 1, nw do
+				local m = qwords[i]
+				if not qfiller[i] and m.n > #wf[j - 1] and kindOf(m, joined) >= 3 then
+					hit[i] = true
+					mc = mc + 1
+					ms[mc], me[mc] = ws[j - 1], we[j]
+				end
+			end
+		end
 		for i = 1, nw do
-			local m = qwords[i]
-			if not qfiller[i] and m.n > #words[j - 1].f and kindOf(m, joined) >= 3 then
-				hit[i] = true
-				marks[#marks + 1] = { words[j - 1].s, words[j].e }
+			if not hit[i] and not qfiller[i] and (qstem[i] or qsyn[i]) then
+				for j = 1, wc do
+					if formSays(i, wf[j]) then
+						mc = mc + 1
+						ms[mc], me[mc] = ws[j], we[j]
+					end
+				end
 			end
 		end
-	end
-	for i = 1, nw do
-		if not hit[i] and not qfiller[i] and (qstem[i] or qsyn[i]) then
-			for _, wd in ipairs(words) do
-				if formSays(i, wd.f) then marks[#marks + 1] = { wd.s, wd.e } end
+		if mc <= 1 then return mc end
+		-- Insertion sort + in-place merge on small span list (typically 2-4 spans), zero allocations.
+		for i = 2, mc do
+			local s0, e0, j = ms[i], me[i], i - 1
+			while j >= 1 and ms[j] > s0 do
+				ms[j + 1], me[j + 1] = ms[j], me[j]
+				j = j - 1
+			end
+			ms[j + 1], me[j + 1] = s0, e0
+		end
+		local outN = 1
+		for i = 2, mc do
+			if ms[i] <= me[outN] + 1 then
+				if me[i] > me[outN] then me[outN] = me[i] end
+			else
+				outN = outN + 1
+				ms[outN], me[outN] = ms[i], me[i]
 			end
 		end
+		return outN
 	end
-	table.sort(marks, function(a, b) return a[1] < b[1] end)
-	for _, m in ipairs(marks) do
-		local last = out[#out]
-		if last and m[1] <= last[2] + 1 then
-			if m[2] > last[2] then last[2] = m[2] end
-		else
-			out[#out + 1] = { m[1], m[2] }
+
+	function O.MatchSpans(text, q)
+		local n = findMatchSpans(text, q)
+		if n == 0 then return EMPTY end
+		local out = {}
+		for i = 1, n do out[i] = { ms[i], me[i] } end
+		return out
+	end
+
+	-- `text` with the words `q` matches (O.MatchSpans) in the colour `token`.
+	function O.LitText(text, q, token)
+		local n = findMatchSpans(text, q)
+		if n == 0 then return text end
+		local open = "|c" .. Theme.Hex(token or "accent")
+		if n == 1 then
+			return text:sub(1, ms[1] - 1) .. open .. text:sub(ms[1], me[1]) .. "|r" .. text:sub(me[1] + 1)
 		end
+		local k, at = 0, 1
+		for i = 1, n do
+			k = k + 1
+			litOut[k] = text:sub(at, ms[i] - 1)
+			k = k + 1
+			litOut[k] = open .. text:sub(ms[i], me[i]) .. "|r"
+			at = me[i] + 1
+		end
+		k = k + 1
+		litOut[k] = text:sub(at)
+		return table.concat(litOut, "", 1, k)
 	end
-	return out
 end
 
--- `text` with the words `q` matches (O.MatchSpans) in the colour `token`.
-function O.LitText(text, q, token)
-	local spans = O.MatchSpans(text, q)
-	if #spans == 0 then return text end
-	local open, out, at = "|c" .. Theme.Hex(token or "accent"), {}, 1
-	for _, sp in ipairs(spans) do
-		out[#out + 1] = text:sub(at, sp[1] - 1)
-		out[#out + 1] = open .. text:sub(sp[1], sp[2]) .. "|r"
-		at = sp[2] + 1
-	end
-	out[#out + 1] = text:sub(at)
-	return table.concat(out)
-end
-
-local function renderSearch()
-	if not searchView then
-		searchView = CreateFrame("Frame", nil, win.Body)
-		searchView:SetPoint("TOPLEFT", win.Body, "TOPLEFT", 0, 0)
-		searchView:SetPoint("RIGHT", win.Body, "RIGHT", 0, 0)
-		viewTables(searchView)
-		searchView.psSearch = true
-		searchView.Empty = W.Text(searchView, "note", "textMuted")
-		searchView.Hint = W.Text(searchView, "note", "textMuted")
-		searchView.Hint:SetText(L["Did you mean:"])
-		searchView.Links = {}
-	end
-	local groups, count, suggestions = O.Search(query)
-	local sections = {}
-	for i, g in ipairs(groups) do
-		-- A result stopped by its section's on/off: that switch in the header.
-		local s
-		if g.section and g.section.toggle then
-			local stopped, listed = false, false
-			for _, c in ipairs(g.controls) do
-				if c.psStopped then stopped = true end
-				if c == g.section.toggle then listed = true end
-			end
-			if stopped and not listed then s = g.section end
+local renderSearch
+do
+	local searchSections, searchPool, searchOpts = {}, {}, { whole = true, gutter = SEARCH_GUTTER }
+	function renderSearch()
+		if not searchView then
+			searchView = CreateFrame("Frame", nil, win.Body)
+			searchView:SetPoint("TOPLEFT", win.Body, "TOPLEFT", 0, 0)
+			searchView:SetPoint("RIGHT", win.Body, "RIGHT", 0, 0)
+			viewTables(searchView)
+			searchView.psSearch = true
+			searchView.Empty = W.Text(searchView, "note", "textMuted")
+			searchView.Hint = W.Text(searchView, "note", "textMuted")
+			searchView.Hint:SetText(L["Did you mean:"])
+			searchView.Links = {}
 		end
-		sections[i] = { name = g.title, controls = g.controls, section = s, settings = sectionSettings(nil, g.controls) }
-	end
-	-- The new page: Legend card headers (a module that is off shows its hits
-	-- dimmed under its line), and the typed words lit in each result's label,
-	-- in the accent.
-	local newPage = O.Grouped and O.Grouped.On() or false
-	local y = layoutSections(searchView, sections, 16, { whole = true, gutter = SEARCH_GUTTER, legend = newPage or nil })
+		local groups, count, suggestions = O.Search(query)
+		local ng = #groups
+		for i = 1, ng do
+			local g = groups[i]
+			-- A result stopped by its section's on/off: that switch in the header.
+			local s
+			if g.section and g.section.toggle then
+				local stopped, listed = false, false
+				for _, c in ipairs(g.controls) do
+					if c.psStopped then stopped = true end
+					if c == g.section.toggle then listed = true end
+				end
+				if stopped and not listed then s = g.section end
+			end
+			local sec = searchPool[i]
+			if not sec then
+				sec = { settings = {} }
+				searchPool[i] = sec
+			end
+			sec.name = g.title
+			sec.controls = g.controls
+			sec.section = s
+			sectionSettings(nil, g.controls, sec.settings)
+			searchSections[i] = sec
+		end
+		for i = ng + 1, #searchSections do searchSections[i] = nil end
+		-- The new page: Legend card headers (a module that is off shows its hits
+		-- dimmed under its line), and the typed words lit in each result's label,
+		-- in the accent.
+		local newPage = O.Grouped and O.Grouped.On() or false
+		searchOpts.legend = newPage or nil
+		local y = layoutSections(searchView, searchSections, 16, searchOpts)
 	for c, w in pairs(searchView.cache) do
-		local label = rawget(w, "Label")
-		if label and type(c) == "table" and (newPage or rawget(w, "psLit")) then
-			local text = labelOf(c) or ""
-			w.psLit = newPage or nil
-			label:SetText(newPage and O.LitText(text, query, "accent") or text)
+		if w:IsShown() then
+			local label = rawget(w, "Label")
+			if label and type(c) == "table" and (newPage or rawget(w, "psLit")) then
+				local text = labelOf(c) or ""
+				w.psLit = newPage or nil
+				label:SetText(newPage and O.LitText(text, query, "accent") or text)
+			end
 		end
 	end
 	-- Each result's way to its page: a chevron in the card's gutter left of
@@ -3947,8 +4075,10 @@ local function renderSearch()
 	W.ShellPreview(win, nil)
 	searchView:Show()
 	W.ShellBody(win, y + 16)
-	O.results = { groups = groups, count = count, suggestions = suggestions }
+	O.results = O.results or {}
+	O.results.query, O.results.groups, O.results.count, O.results.suggestions = query, groups, count, suggestions
 	return groups, count
+	end
 end
 
 ---------------------------------------------------------------------------
@@ -4860,8 +4990,8 @@ function O.SetQuery(text)
 	O.Dropdown.Hide()
 	hideViews()
 	if O.Grouped then O.Grouped.Searching() end
-	W.ShellNav(win, navItems(), nil, navSelect)
 	renderSearch()
+	W.ShellNav(win, navItems(), nil, navSelect)
 	renderFooter(nil)
 end
 
@@ -5220,27 +5350,34 @@ O.Relayout = relayout
 -- While shown, a setting's change updates the marks it moves: the
 -- sections' Reset, the sidebar's changed dots (redrawn only when they
 -- moved), the preview's height, the profile in the footer.
-local navSig
-local function refreshMarks()
-	if query == "" and O.view and O.view:IsShown() then markSections(O.view) end
-	local items = navItems()
-	local sig = {}
-	for i, it in ipairs(items) do
-		sig[i] = (it.key or "") .. (it.changed and "*" or "") .. (it.new == true and "+" or tonumber(it.new) or "") .. (it.dot and "!" or "") .. (it.folded and "-" or "")
-			.. (it.count ~= nil and ("#" .. tostring(it.count)) or "") .. (it.label or "")
+local refreshMarks
+do
+	local navSig
+	local sigBuf = {}
+	function refreshMarks()
+		if query == "" and O.view and O.view:IsShown() then markSections(O.view) end
+		local items = navItems()
+		local n = #items
+		for i = 1, n do
+			local it = items[i]
+			sigBuf[i] = (it.key or "") .. (it.changed and "*" or "") .. (it.new == true and "+" or tonumber(it.new) or "") .. (it.dot and "!" or "") .. (it.folded and "-" or "")
+				.. (it.count ~= nil and ("#" .. tostring(it.count)) or "") .. (it.label or "")
+		end
+		local sig = table.concat(sigBuf, "|", 1, n)
+		if sig ~= navSig then
+			navSig = sig
+			W.ShellNav(win, items, O.Grouped and O.Grouped.NavKey() or (query == "" and current and current.key or nil), navSelect)
+		end
+		-- The new page places its tab's preview in its side card (UI/Grouped.lua).
+		local newPage = O.Grouped and O.Grouped.On()
+		if query == "" and not newPage and O.view and O.view:IsShown() and O.view.psTab and O.view.psTab.preview then
+			placePreview(O.view, O.view.psTab, true)
+		end
+		local P = ns.Profiles
+		local okA, active = P and P.Active and pcall(P.Active) or false, nil
+		if okA and type(active) == "table" then active = active.name end
+		if active ~= footerProfile then renderFooter(query == "" and current or nil) end
 	end
-	sig = table.concat(sig, "|")
-	if sig ~= navSig then
-		navSig = sig
-		W.ShellNav(win, items, O.Grouped and O.Grouped.NavKey() or (query == "" and current and current.key or nil), navSelect)
-	end
-	-- The new page places its tab's preview in its side card (UI/Grouped.lua).
-	local newPage = O.Grouped and O.Grouped.On()
-	if query == "" and not newPage and O.view and O.view:IsShown() and O.view.psTab and O.view.psTab.preview then
-		placePreview(O.view, O.view.psTab, true)
-	end
-	local _, active = profileNames()
-	if active ~= footerProfile then renderFooter(query == "" and current or nil) end
 end
 
 -- The settings window is a window of its own, beside the hub, not in its
@@ -5442,6 +5579,11 @@ function O.Controls(key, tabName)
 	end
 	if p.views then
 		for name, view in pairs(p.views) do
+			if not tabName or name == tabName then scan(view) end
+		end
+	end
+	if O.Grouped and O.Grouped.TabViews then
+		for name, view in pairs(O.Grouped.TabViews(p)) do
 			if not tabName or name == tabName then scan(view) end
 		end
 	end

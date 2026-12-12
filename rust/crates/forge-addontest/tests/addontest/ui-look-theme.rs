@@ -289,13 +289,13 @@ fn the_theme_page_lays_its_settings_out_by_element_in_full_rows_short_labels_too
 	assert_eq!(out["bad"], "");
 	assert!(n(&out["news"]) >= 25.0, "many new controls: {}", out["news"]);
 	assert_eq!(out["tabs"], json!(["Skin", "Colour", "Text", "Names", "Frames"]));
-	assert_eq!(out["withPreview"], 5, "every tab pins the live preview");
+	assert_eq!(out["withPreview"], 0, "Theme swatch cards replace the redundant preview band");
 	// The Look pages in the player's journey: Theme after Guide window.
 	assert_eq!(out["page"], json!({ "key": "theme", "order": 21, "group": "look" }));
 	assert!(n(&out["infos"]) <= 2.0, "an (i) on at most two rows");
 	assert_eq!(out["toggles"], json!({}), "no header switches: each on/off sits beside its own row");
 	assert_eq!(out["extras"], json!(["ui.bgColor", "ui.border", "ui.borderColor", "ui.shadow", "ui.band"]), "an element's on/off and colour beside its slider");
-	assert_eq!(out["wides"], json!(["ui.skin", "ui.scheme"]), "the picture cards span the row");
+	assert_eq!(out["wides"], json!(["ui.skin"]), "the skin swatch cards span the row");
 }
 
 // The preview is Theme v2, a band of the three surfaces the theme styles, drawn by their own code: the guide window

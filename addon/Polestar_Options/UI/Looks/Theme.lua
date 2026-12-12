@@ -510,37 +510,57 @@ local BG_PRESETS = {
 local BG_PRESET_BY_KEY = {}
 for _, p in ipairs(BG_PRESETS) do BG_PRESET_BY_KEY[p.value] = p end
 
+local function isKnownScheme(v)
+	if not (v and Theme.SchemeChoices) then return false end
+	for _, c in ipairs(Theme.SchemeChoices()) do
+		if c.value == v then return true end
+	end
+	return false
+end
+
 local function getBgPreset()
 	local c = ns.Get("ui.bgColor")
-	if type(c) ~= "table" or type(c[1]) ~= "number" then return "default" end
-	for _, p in ipairs(BG_PRESETS) do
-		if p.rgb and math.abs(c[1] - p.rgb[1]) + math.abs(c[2] - p.rgb[2]) + math.abs(c[3] - p.rgb[3]) < 0.03 then
-			return p.value
+	if type(c) == "table" and type(c[1]) == "number" then
+		for _, p in ipairs(BG_PRESETS) do
+			if p.rgb and math.abs(c[1] - p.rgb[1]) + math.abs(c[2] - p.rgb[2]) + math.abs(c[3] - p.rgb[3]) < 0.03 then
+				return p.value
+			end
 		end
+		return "custom"
 	end
-	return "custom"
+	local sch = ns.Get("ui.scheme")
+	if sch and sch ~= "dusk" and BG_PRESET_BY_KEY[sch] then return sch end
+	return "default"
 end
 
 local function setBgPreset(v)
-	if v == "default" or not v then
+	if v == "default" or v == "dusk" or not v then
+		ns.Set("ui.scheme", nil)
 		ns.Set("ui.bgColor", nil)
 		return
 	end
 	local p = BG_PRESET_BY_KEY[v]
+	if isKnownScheme(v) and not (Theme.SkinScheme and Theme.SkinScheme()) then
+		ns.Set("ui.bgColor", nil)
+		ns.Set("ui.scheme", v)
+		return
+	end
 	if p and p.rgb then
+		ns.Set("ui.scheme", v)
 		ns.Set("ui.bgColor", { p.rgb[1], p.rgb[2], p.rgb[3] })
 	end
 end
 
+local BG_CHOICES, BG_CHOICES_CUSTOM = {}, {}
+for i, p in ipairs(BG_PRESETS) do
+	local item = { value = p.value, label = p.label }
+	BG_CHOICES[i] = item
+	BG_CHOICES_CUSTOM[i] = item
+end
+BG_CHOICES_CUSTOM[#BG_CHOICES_CUSTOM + 1] = { value = "custom", label = L["Custom"] }
+
 local function bgPresetChoices()
-	local list = {}
-	for i, p in ipairs(BG_PRESETS) do
-		list[i] = { value = p.value, label = p.label }
-	end
-	if getBgPreset() == "custom" then
-		list[#list + 1] = { value = "custom", label = L["Custom"] }
-	end
-	return list
+	return getBgPreset() == "custom" and BG_CHOICES_CUSTOM or BG_CHOICES
 end
 
 local function skinGroup(c)
@@ -577,6 +597,19 @@ end
 -- Frames (the window's frame, then motion).
 -- One element's size, colour and on/off share a row (extras); its finer
 -- knobs sit behind the row's cog (more).
+local function hasExtraSkins()
+	local I = ns.ThemeInternal
+	if I and I.SKINS then
+		for _, s in pairs(I.SKINS) do
+			if s.addon and not s.group then return true end
+		end
+	end
+	if ns.UI and ns.UI.Options and ns.UI.Options.page and ns.UI.Options.page.key == "theme" then
+		return #skinList(true) > 0
+	end
+	return false
+end
+
 local SPECS = {
 	-- Skin
 	-- general: the settings of every Polestar window, before a module's of the same label in a search.
@@ -633,7 +666,7 @@ local SPECS = {
 		{ kind = skinCards and "cards" or "dropdown", label = L["More looks"], wide = true, art = skinCards and SMALL_ART or nil,
 			search = "more skins, addon skins, skin addon, other looks, theme",
 			help = L["Skins from other addons. A click puts one on; right-click goes back to Polestar's own look."],
-			needs = function() return #skinList(true) > 0 end,
+			needs = hasExtraSkins,
 			get = Theme.SkinId and function() return Theme.SkinId() end or nil,
 			set = function(v) ns.Set("ui.skin", v) end,
 			choices = function() return skinList(true) end },
@@ -653,7 +686,7 @@ local SPECS = {
 			help = L["The accent follows your class: warlock purple, shaman blue, druid orange. Picking your own accent turns this off."] },
 	} },
 	{ page = PAGE, tab = L["Colour"], section = L["Background"], controls = {
-		{ kind = "dropdown", key = "ui.scheme", label = L["Background colour"], disabled = houseOnly,
+		{ kind = "dropdown", key = "ui.scheme", label = L["Background colour"], linked = { "ui.bgColor" }, disabled = houseOnly,
 			search = "background colour, background color, scheme, dark mode, midnight, obsidian, pitch black, graphite, espresso, plum, slate",
 			help = L["Pick a clean background tint for every Polestar window, or leave it on Skin default to match your chosen theme. Use the colour swatch beside Background to pick any custom colour."],
 			get = getBgPreset, set = setBgPreset, choices = bgPresetChoices },

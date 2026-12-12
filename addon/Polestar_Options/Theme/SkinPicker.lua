@@ -719,6 +719,7 @@ end
 
 local swatchDrawn = setmetatable({}, { __mode = "k" })
 local function paintSwatch(art, id, variant)
+	art.psSkinCard = true
 	local s = art.psSwatch
 	if not s then
 		s = {}
