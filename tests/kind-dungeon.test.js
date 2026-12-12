@@ -879,3 +879,28 @@ emit(look())
 	assert.ok(full.top >= 24, `the run: its first row under the card's heading (${full.top}px down)`);
 	assert.equal(compact.top, full.top, "only what's left: the first row as far under the heading");
 });
+
+test('outside: the Prison Cell Key is optional on the way in, even with no quests left (#6184)', () => {
+	const [out] = run(OUTSIDE + `
+local D = Polestar.Dungeons
+for _, q in ipairs({ 1486, 914, 1491 }) do w.complete({ q }) end
+local key = { kind = "key", id = "prison-cell-key", need = "one", item = { id = 11140, name = "Prison Cell Key" } }
+ATTUNE = { key }
+local goal = { t = "collect", item = 11140, count = 1, npc = 9018 }
+D.AttuneGuide = function()
+	return { steps = { { title = key.item.name, goals = { goal, { t = "note", text = "Inside" } } } } }
+end
+local def = D.PickupGuide("wailing-caverns")
+local goals = def.steps[#def.steps].goals
+local result = { steps = #def.steps, dedicated = goal.optional or false }
+for _, g in ipairs(goals) do
+	if g.entrance then result.entrance = true end
+	if g.item == 11140 then result.optional, result.note = g.optional, g.note end
+	if g.text == "Inside" then result.source = true end
+end
+key.need = "each"
+result.required = not D.KeySteps("wailing-caverns")[1].goals[1].optional
+emit(result)`);
+	assert.deepEqual(out, { steps: 1, entrance: true, optional: true, note: 'One in the group is enough',
+		source: true, dedicated: false, required: true });
+});
