@@ -228,6 +228,7 @@ const CURATED: &[(&str, &str, i64)] = &[
 	("DRUID", "Xyton Silverwind", 2521),
 	("DRUID", "Lotheluum Starbreeze", 2521),
 	("DRUID", "Naeluna Swiftmend", 2521),
+	("HUNTER", "Kragg", 1434),
 	("WARLOCK", "Strahad Farsan", 1413),
 ];
 

@@ -34,6 +34,7 @@ const MULGORE = 1412;
 const TIRISFAL = 1420;
 const ZEPHRAS = 2521;
 const BARRENS = 1413;
+const STRANGLETHORN = 1434;
 
 // [classFile, name, uiMapID]
 const CURATED = [
@@ -269,6 +270,8 @@ const CURATED = [
 	['DRUID', 'Xyton Silverwind', ZEPHRAS],
 	['DRUID', 'Lotheluum Starbreeze', ZEPHRAS],
 	['DRUID', 'Naeluna Swiftmend', ZEPHRAS],
+	// Stranglethorn Vale: Grom'gol Base Camp's hunter trainer (npcs.json's <Hunter Trainer> subName), #6115.
+	['HUNTER', 'Kragg', STRANGLETHORN],
 	// Trainers with no <… Trainer> tag, seen training in the game.
 	['WARLOCK', 'Strahad Farsan', BARRENS],
 ];
