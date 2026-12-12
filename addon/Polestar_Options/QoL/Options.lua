@@ -189,6 +189,10 @@ register(QUESTING, L["Buttons"], L["Targeting"], {
 		help = L["3D draws each creature's model. 2D shows the game's flat portrait once you have seen that one (your target, or its nameplate up), and an icon for what you do with it until then."],
 		search = "3d, 2d, model, flat, portrait, face, icon, no model",
 		choices = { { value = "model", label = L["3D models"] }, { value = "flat", label = L["2D portraits"] } } },
+	{ kind = "toggle", key = "qol.targetDropStats", label = L["Observed quest drop rates"], child = true,
+		disabled = function() return targetOff() or QoL.On("targetSimple") end,
+		help = L["Show your observed drop rate from confirmed corpse loot and a drop history when you hover a target."],
+		search = "quest drop rate, loot, statistics, target list" },
 	{ kind = "toggle", key = "qol.targetCloseName", label = L["Name the one that's close"], child = true,
 		disabled = function()
 			local st = ns.Get("qol.targetListStyle")

@@ -7,6 +7,9 @@
 use forge_addontest::{emitted, Addon, RunAddon};
 use serde_json::{json, Value};
 
+#[path = "qol-target-drops.rs"]
+mod quest_drops;
+
 const FILES: [&str; 4] = ["Core/Init.lua", "Core/Compat.lua", "Theme/Theme.xml", "QoL/QoL.xml"];
 
 // A step with a kill goal and a collect goal whose item three creatures drop,

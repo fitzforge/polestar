@@ -1,0 +1,4 @@
+---
+section: players
+---
+- Target List can show your observed quest-item drop rate for each mob, coloured by how it compares with the reference chance when known. Hover a row to see the rate across all mobs for that objective and a strip showing which of the last 20 observed kills dropped your item. Enable Observed quest drop rates under Questing > Buttons. The tooltip shows the share of observed kills that yielded your quest item, alongside the mob’s reference chance. After a drop, it estimates how many more kills the next one will take on average. Finishing a tracked collection objective prints its final drop rate, the expected rate for the recorded mob mix when known, and elapsed time in your chat. The run includes kills credited to your party. Per-mob drop rates use confirmed personal corpse loot. The stats tooltip sizes itself around the strip and wrapped text.
