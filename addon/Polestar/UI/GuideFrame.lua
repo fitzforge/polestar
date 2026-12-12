@@ -5044,7 +5044,7 @@ GF.Part(function(GF)
 			if state == "complete" then
 				GF.Render()
 			elseif state == "steps" and GF.live and GF.On("leftOut") and GF.On("questLogNotices") then
-				GF.UpdateSoon()
+				GF.Refill()
 			end
 		end)
 		-- Into or out of the zone of the guide the complete page offers next: its heading follows ("You're in
