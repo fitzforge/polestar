@@ -79,9 +79,15 @@ return {
 	-- Step 17: Raven Hill Cemetery: kill these as you meet them
 	-- {area:492} Raven Hill Cemetery
 	["{area:492}: kill these as you meet them"] = "{area:492}：沿途击杀以下目标",
-	-- {area:492} Raven Hill Cemetery · {npc:522} Mor'Ladim · {npc:311} Sven Yorgen
-	-- plural, as words: Plague Spreaders = {npc:604} Plague Spreader · Skeletal Raiders = {npc:1110} Skeletal Raider
-	["The Plague Spreaders walk the northern half of the {area:492}. {npc:522}, an elite, wanders the graves: keep away from him.\nSkeletal Raiders, Healers and Warders hold the west part of the cemetery, just east of {npc:311}'s camp.\nCareful: The skeletons in the catacombs are packed close together, so you can easily pull extra mobs."] = "瘟疫食尸鬼在{area:492}北半部游荡。精英{npc:522}会在墓地间巡逻：远离他。\n骷髅袭击者、骷髅医师和骷髅看守占据墓地西部，就在{npc:311}营地的东面。\n小心：地下墓穴里的骷髅十分密集，很容易引到额外的怪物。",
+	-- {area:492} Raven Hill Cemetery · {npc:522} Mor'Ladim · {npc:771} Commander Felstrom
+	-- plural, as words: Plague Spreaders = {npc:604} Plague Spreader · Skeletal Warders = {npc:785} Skeletal Warder
+	["The Plague Spreaders walk the northern half of the {area:492}. Work the Skeletal Warders, Raiders and Healers on the northern graves and crypt edge, well north of {npc:522}'s (35, elite) southern patrol loop and away from {npc:771} (32, rare).\nCareful: The skeletons in the catacombs are packed close together, so pull them one at a time on the northern edge."] = "",
+	-- {npc:785} Skeletal Warder · {npc:522} Mor'Ladim
+	["{npc:785} (northern graves, away from {npc:522})"] = "",
+	-- {npc:1110} Skeletal Raider
+	["{npc:1110} (northern graves)"] = "",
+	-- {npc:787} Skeletal Healer
+	["{npc:787} (northern graves)"] = "",
 	-- {npc:272291} Lost Knight · {quest:79362} Grant's Shield
 	["Only if a {npc:272291} dropped {quest:79362}: right-click it"] = "仅当{npc:272291}掉落了{quest:79362}时：右键点击它",
 	-- {item:281146} Grant's Mace
@@ -169,6 +175,7 @@ return {
 	-- ["The Defias camp lies in the south-west of {area:10}, south of {area:94} near the {zone:1436} border. The strongbox stands among the tents."] = "迪菲亚营地位于{area:10}西南部，{area:94}南边，靠近{zone:1436}边界。保险箱在帐篷之间。",
 	-- ["The Dragonmaw orcs camp east of the excavation site. Raiders and Swamprunners carry the war banners."] = "龙喉兽人在挖掘场东边扎营。龙喉袭击者和龙喉沼泽行者携带龙喉战旗。",
 	-- ["The Plague Spreaders walk the northern half of the {area:492}. {npc:522}, an elite, wanders the graves: keep away from him."] = "瘟疫食尸鬼在{area:492}北半部游荡。精英{npc:522}在墓地间徘徊：离他远点。",
+	-- ["The Plague Spreaders walk the northern half of the {area:492}. {npc:522}, an elite, wanders the graves: keep away from him.\nSkeletal Raiders, Healers and Warders hold the west part of the cemetery, just east of {npc:311}'s camp.\nCareful: The skeletons in the catacombs are packed close together, so you can easily pull extra mobs."] = "瘟疫食尸鬼在{area:492}北半部游荡。精英{npc:522}会在墓地间巡逻：远离他。\n骷髅袭击者、骷髅医师和骷髅看守占据墓地西部，就在{npc:311}营地的东面。\n小心：地下墓穴里的骷髅十分密集，很容易引到额外的怪物。",
 	-- ["The captain walks the deck of the wrecked ship; his strongbox sits in the hold."] = "船长在沉船甲板上走动；他的保险箱在货舱里。",
 	-- ["The dig and {npc:1353}"] = "挖掘场和{npc:1353}",
 	-- ["The grave stands among the skeletons at the cemetery's north-west corner, on the way to {npc:311}. Its quest and the next are talk-only, to {npc:268} and Commander Althea in {area:42}: level 35 from level 28, but no fight."] = "坟墓在墓地西北角的骷髅之间，前往{npc:311}时顺路经过。此任务和下一步都只需对话，去找{area:42}的{npc:268}和指挥官阿尔泰娅：28级即可接35级任务，但无需战斗。",

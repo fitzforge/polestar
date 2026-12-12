@@ -7,66 +7,65 @@
 -- The comments are rewritten by sync.
 return {
 	-- Guide
-	-- {area:976} Gadgetzan · {zone:1451} Silithus · {zone:1446} Tanaris
-	["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446}."] = "Primeiro {area:976}, depois {zone:1451}, Un'Goro e de volta a {zone:1446}.",
+	-- {area:976} Gadgetzan · {zone:1451} Silithus · {zone:1446} Tanaris · {zone:1454} Orgrimmar
+	-- was: ["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446}."] = "Primeiro {area:976}, depois {zone:1451}, Un'Goro e de volta a {zone:1446}."
+	["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446} and {zone:1454}."] = "",
 
-	-- Step 1: Innkeeper Vizzie
-	-- {npc:11118} Innkeeper Vizzie · {area:2255} Everlook · {area:2249} Frostwhisper Gorge
-	-- plural, as words: Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti
-	["{npc:11118}, in {area:2255}'s inn, has more mail for you: the Ice Thistle Yetis in the hills south-east of town carry it. Keep it for the last guide, whose ride back north from {area:2249} crosses those hills."] = "",
-
-	-- Step 2: Back from Mount Hyjal
+	-- Step 1: Back from Mount Hyjal
 	-- {zone:2482} Mount Hyjal
 	["Back from {zone:2482}"] = "",
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {area:976} Gadgetzan · {npc:9299} Gaeriyan · {npc:7583} Sprinkle · {area:541} Marshal's Refuge · {zone:1451} Silithus
-	["Back from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "",
+	["If you came straight from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "",
 	["Yugrek, the Horde flight master"] = "",
 
-	-- Step 3: Gaeriyan
+	-- Step 2: Gaeriyan
 	-- {item:11243} Videre Elixir · {area:976} Gadgetzan · {npc:9299} Gaeriyan
 	["Drink the {item:11243} at the graveyard just east of {area:976}: it kills you, and only as a ghost can you see {npc:9299}, in a rocky crevice in the hills due north of it. Talk to him there, then run back to your body and resurrect: the Conspicuous Gravestone he sends you to stands in that graveyard."] = "Beba o {item:11243} no cemitério logo a leste de {area:976}: ele mata você, e só como fantasma você consegue ver {npc:9299}, em uma fenda rochosa nas colinas bem ao norte dele. Fale com ele lá, depois corra de volta ao seu corpo e ressuscite: a Lápide Conspícua para onde ele manda você fica naquele cemitério.",
 
-	-- Step 4: Gaeriyan
+	-- Step 3: Gaeriyan
 	-- {npc:9299} Gaeriyan · {item:11243} Videre Elixir · {area:976} Gadgetzan
 	["{npc:9299} has already met you. He is seen only as a ghost, after the {item:11243}, in the rocky crevice due north of the graveyard just east of {area:976}."] = "",
 
-	-- Step 5: Sprinkle
-	-- {item:12928} Umi's Mechanical Yeti · {npc:7583} Sprinkle · {area:976} Gadgetzan · {npc:10977} Quixxil · {npc:10978} Legacki
-	["Use {item:12928} on {npc:7583}, the goblin girl in {area:976}. {npc:10977} and {npc:10978} are scared later in the route."] = "Use {item:12928} em {npc:7583}, a menina goblin em {area:976}. {npc:10977} e {npc:10978} levam o susto mais adiante na rota.",
+	-- Step 4: Sprinkle
+	-- {npc:7583} Sprinkle · {area:976} Gadgetzan
+	["Only if you carry Umi's third prank: {npc:7583} stands in {area:976}."] = "",
 	-- {npc:7583} Sprinkle · {item:12928} Umi's Mechanical Yeti
 	["Scare {npc:7583} with {item:12928}"] = "Assuste {npc:7583} com {item:12928}",
 
-	-- Step 6: Alchemist Pestlezugg
+	-- Step 5: Alchemist Pestlezugg
 	-- {quest:4493} March of the Silithid · {zone:1454} Orgrimmar · {zone:1447} Azshara
 	["Inside: {quest:4493}, if you took it in {zone:1454} on the {zone:1447} guide"] = "Lá dentro: {quest:4493}, se você a pegou em {zone:1454} no guia de {zone:1447}",
 
-	-- Step 7: Alchemist Pestlezugg
+	-- Step 6: Alchemist Pestlezugg
 	["Inside"] = "Lá dentro",
 
-	-- Step 9: Gaeriyan
+	-- Step 8: Gaeriyan
 	-- {object:148504} A Conspicuous Gravestone · {area:976} Gadgetzan · {npc:8737} Linken
 	["Alive again, go to {object:148504} in the graveyard just east of {area:976} and use it: it takes the quest. {npc:8737}'s sword goes back to {npc:8737} in Un'Goro: keep it."] = "",
 	-- {quest:3914} Linken's Sword · {npc:8737} Linken
 	["{quest:3914} goes back to {npc:8737} in Un'Goro: keep it."] = "{quest:3914} volta para {npc:8737} na Cratera Un'Goro: guarde-a.",
 
-	-- Step 10: Marvon Rivetseeker
+	-- Step 9: Marvon Rivetseeker
 	-- {npc:7771} Marvon Rivetseeker · {area:1336} Lost Rigger Cove · {area:976} Gadgetzan
 	["{npc:7771} camps by the {area:1336} road, south of {area:976}."] = "{npc:7771} acampa junto à estrada da {area:1336}, ao sul de {area:976}.",
 
-	-- Step 11: Fly to Marshal's Refuge
+	-- Step 10: Fly to Marshal's Refuge
 	-- {area:541} Marshal's Refuge
 	["Fly to {area:541}"] = "Voe para {area:541}",
 	-- {area:976} Gadgetzan
 	["{area:976} flight master"] = "Mestre de voo de {area:976}",
 
-	-- Step 12: Marshal's Refuge
+	-- Step 11: Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {npc:8737} Linken · {npc:9117} J.D. Collie
 	["The flight lands at {area:541}. {npc:8737} stands by the cave a few steps from the flight master, and {npc:9117} is inside it."] = "",
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, no subterrâneo",
-	-- {quest:3942} Linken's Memory · {npc:9116} Eridan Bluewind · {area:2479} Emerald Sanctuary · {zone:1448} Felwood
-	-- was: ["Keep {quest:3942}: {npc:9116} is at the {area:2479}, on the next guide's way through {zone:1448}."] = "Guarde {quest:3942}: {npc:9116} está no {area:2479}, no caminho do próximo guia por {zone:1448}."
-	["Keep {quest:3942}: {npc:9116} is at the {area:2479}, on the last guide's way through {zone:1448}."] = "",
+	-- {npc:8737} Linken · {npc:9116} Eridan Bluewind · {zone:1448} Felwood
+	["{npc:8737}'s next errand goes north to {npc:9116} in {zone:1448}, off this final southern route: leave it."] = "",
+
+	-- Step 12: Quixxil
+	-- {npc:10977} Quixxil · {item:12928} Umi's Mechanical Yeti
+	["Only if you carry Umi's third prank: scare {npc:10977} with {item:12928}."] = "",
 	-- {item:12928} Umi's Mechanical Yeti · {npc:10977} Quixxil
 	["Use {item:12928} on {npc:10977}"] = "",
 	-- {npc:10977} Quixxil · {item:12928} Umi's Mechanical Yeti
@@ -213,6 +212,8 @@ return {
 	-- Step 43: Layo Starstrike
 	-- {area:3077} Valor's Rest · {zone:1451} Silithus
 	["Ride north-east to {area:3077}; you leave {zone:1451} through the pass beside it."] = "Cavalgue para nordeste até o {area:3077}; você sai de {zone:1451} pelo desfiladeiro ao lado.",
+	-- {npc:13220} Layo Starstrike · {zone:1450} Moonglade
+	["{npc:13220}'s next errand sends you north to Umber in {zone:1450}, off this final southern route: leave it."] = "",
 
 	-- Step 45: Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {npc:9997} Spraggle Frock
@@ -226,10 +227,6 @@ return {
 	-- Step 47: Krakle's Thermometer
 	-- {area:537} Fire Plume Ridge · {npc:10302} Krakle
 	["The lava vent is near the top of {area:537}, east of {npc:10302}."] = "",
-
-	-- Step 48: Krakle
-	-- {npc:10302} Krakle · {npc:9298} Donova Snowden · {zone:1452} Winterspring
-	["{npc:10302} sends you to {npc:9298} in {zone:1452}: keep it."] = "{npc:10302} manda você até {npc:9298} em {zone:1452}: guarde.",
 
 	-- Step 49: Bungle in the Jungle
 	-- {quest:4496} Bungle in the Jungle · {area:976} Gadgetzan · {area:540} Slithering Scar · {area:537} Fire Plume Ridge · {item:11018} Un'Goro Soil
@@ -364,6 +361,7 @@ return {
 	-- ["Top up here to level 58 before Ortell's Rock Stalkers (57-59) and the south; {npc:15181}'s {quest:8304}, back at {area:3425}, needs level 58 too. The Dredge Crushers (57-58) on the way south-east are the ones {npc:15191} wants: leave the Twilight cultists around them be. Or, with a group, run the {area:1583} dungeon (Lower) or the {quest:838} dungeon instead."] = "Suba até o nível 58 aqui antes das Espreitadoras de Rocha de Ortell (57-59) e do sul; {quest:8304}, de {npc:15181}, lá em {area:3425}, também pede nível 58. As Dragasmagas (57-58) no caminho para sudeste são as que {npc:15191} quer: deixe em paz os sectários do Crepúsculo em volta delas. Ou, com um grupo, faça a Masmorra {area:1583} (Inferior) ou a Masmorra {quest:838}.",
 	-- ["Underwater"] = "Debaixo d'água",
 	-- ["Upstairs"] = "No andar de cima",
+	-- ["Use {item:12928} on {npc:7583}, the goblin girl in {area:976}. {npc:10977} and {npc:10978} are scared later in the route."] = "Use {item:12928} em {npc:7583}, a menina goblin em {area:976}. {npc:10977} e {npc:10978} levam o susto mais adiante na rota.",
 	-- ["Use {npc:10980} on {npc:10977}"] = "Use o {npc:10980} em {npc:10977}",
 	-- ["West to the {area:152} one last time."] = "A oeste, até {area:152}, uma última vez.",
 	-- ["West to the {area:152}."] = "Volte para oeste até a {area:152}.",
@@ -376,6 +374,8 @@ return {
 	-- ["grind on {npc:11741}"] = "mate {npc:11741} até subir",
 	-- ["{area:1099} flight master"] = "Mestre de voo de {area:1099}",
 	-- ["{area:190}'s Scarlets are level 58-60. Ride in to the high point marked on your map, look over the town, and get out.\nCareful: Sentinels posted at the gate can detect stealthed players. Additional sentinels are found within the town, and an elite walks a patrol route nearby."] = "Os Escarlates de {area:190} são nível 58-60. Entre cavalgando até o ponto alto marcado no mapa, dê uma olhada na cidade e caia fora.\nCuidado: as sentinelas do portão detectam jogadores furtivos. Há mais sentinelas dentro da cidade, e um elite faz patrulha ali perto.",
+	-- ["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446}."] = "Primeiro {area:976}, depois {zone:1451}, Un'Goro e de volta a {zone:1446}.",
+	-- ["{npc:10302} sends you to {npc:9298} in {zone:1452}: keep it."] = "{npc:10302} manda você até {npc:9298} em {zone:1452}: guarde.",
 	-- ["{npc:10302} the goblin sits at {area:543}, just east of the pylon."] = "O goblin {npc:10302} fica em {area:543}, logo a leste do pilar.",
 	-- ["{npc:10667}'s Battle of Darrowshire ends against elites. Skip it."] = "A batalha pela Vila das Flechas de {npc:10667} termina contra elites. Pule-a.",
 	-- ["{npc:10667}, upstairs"] = "{npc:10667}, no andar de cima",

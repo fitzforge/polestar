@@ -22,10 +22,13 @@ return {
 	["{item:1946}: the {npc:511}, in the crypt of the cemetery just below"] = "{item:1946}: el {npc:511}, en la cripta del cementerio justo abajo",
 
 	-- Step 3: Tranquil Gardens Cemetery
-	-- {npc:511} Insane Ghoul · {area:121} Tranquil Gardens Cemetery · {area:42} Darkshire
-	["The {npc:511} (26) hides in the small crypt by the {area:121}, south of {area:42}; the glass is inside."] = "El {npc:511} (26) se esconde en la pequeña cripta junto a {area:121}, al sur de {area:42}; el espejo está adentro.",
+	-- {npc:511} Insane Ghoul · {area:121} Tranquil Gardens Cemetery · {area:42} Darkshire · {quest:101} The Totem of Infliction
+	-- plural, as words: Skeletal Warriors = {npc:48} Skeletal Warrior · Skeleton Fingers = {item:2378} Skeleton Finger
+	["The {npc:511} (26) hides in the small crypt by the {area:121}, south of {area:42}; the glass is inside. The Skeletal Warriors, Mages and Horrors (20-24) outside drop Skeleton Fingers for {quest:101}."] = "",
 	-- {item:1946} Mary's Looking Glass
 	["{item:1946}; inside"] = "{item:1946}; adentro",
+	-- {item:2378} Skeleton Finger
+	["{item:2378}, from the Tranquil Gardens skeletons"] = "",
 	-- {quest:337} An Old History Book · {zone:1431} Duskwood
 	["{quest:337}: a rare drop from {zone:1431}'s mobs"] = "{quest:337}: botín raro de los enemigos de {zone:1431}",
 
@@ -43,9 +46,12 @@ return {
 	-- Step 7: Raven Hill Cemetery: kill these as you meet them
 	-- {area:492} Raven Hill Cemetery
 	["{area:492}: kill these as you meet them"] = "{area:492}: mata a estos según te los encuentres",
-	-- {npc:311} Sven Yorgen · {area:94} Raven Hill · {npc:522} Mor'Ladim
-	-- plural, as words: Skeletal Fiends = {npc:531} Skeletal Fiend · Skeletal Horrors = {npc:202} Skeletal Horror
-	["On the way west to {npc:311}: Skeletal Fiends and Skeletal Horrors walk the cemetery's southern half, north of {area:94}. {npc:522}, an elite, wanders the graves: keep away from him."] = "De camino al oeste hacia {npc:311}: los mefistos esqueléticos y los horrores esqueléticos recorren la mitad sur del cementerio, al norte de {area:94}. {npc:522}, un élite, deambula entre las tumbas: mantente lejos de él.",
+	-- {npc:311} Sven Yorgen · {area:94} Raven Hill · {quest:57} The Night Watch · {npc:522} Mor'Ladim
+	-- plural, as words: Flesh Eaters = {npc:3} Flesh Eater · Ghoul Fangs = {item:1129} Ghoul Fang · Skeletal Fiends = {npc:531} Skeletal Fiend · Skeletal Horrors = {npc:202} Skeletal Horror
+	["On the way west to {npc:311}: Flesh Eaters (24-25) prowl the cemetery's eastern edge for Ghoul Fangs, and Skeletal Fiends and Skeletal Horrors (23-25) walk the southern half north of {area:94} for {quest:57}. {npc:522} (35, elite) wanders the western graves: keep away from him."] = "",
+	-- {item:1129} Ghoul Fang
+	-- plural, as words: Flesh Eaters = {npc:3} Flesh Eater
+	["{item:1129}, from the Flesh Eaters on the eastern edge"] = "",
 
 	-- Step 8: Gooey Spider Legs
 	-- plural, as words: Gooey Spider Legs = {item:2251} Gooey Spider Leg
@@ -113,8 +119,9 @@ return {
 	-- plural, as words: Ghoul Ribs = {item:884} Ghoul Rib
 	["Ghoul Ribs"] = "Costillas de necrófago",
 	-- {area:492} Raven Hill Cemetery · {npc:522} Mor'Ladim · {npc:948} Rotted One · {spell:3428} Summon Flesh Eating Worms · {npc:503} Lord Malathrom · {npc:771} Commander Felstrom · {npc:1200} Morbent Fel
-	-- plural, as words: Flesh Eaters = {npc:3} Flesh Eater · Bone Chewers = {npc:210} Bone Chewer · Plague Spreaders = {npc:604} Plague Spreader · Brain Eaters = {npc:570} Brain Eater
-	["Every ghoul of the {area:492}'s northern half can drop a rib: Flesh Eaters and Bone Chewers (24-27) are the easier kills; Plague Spreaders and Brain Eaters (27-29) drop them too. {npc:522}, an elite, wanders the graves: keep away from him.\nCareful: A {npc:948} casts {spell:3428} as it dies, which brings extra adds.\nCareful: {npc:503} (31) and {npc:771} (32), both rares, haunt the cemetery's north and west, and {npc:1200} (32, elite) keeps to the house at its western edge: leave them be."] = "Cualquier necrófago de la mitad norte de {area:492} puede soltar una costilla: los comecarnes y masticahuesos Oseral (24-27) son más fáciles de matar; los propagadores de la Peste y comesesos (27-29) también las sueltan. {npc:522}, un élite, deambula entre las tumbas: mantente lejos de él.\nCuidado: un {npc:948} lanza {spell:3428} al morir, lo que trae enemigos de más.\nCuidado: {npc:503} (31) y {npc:771} (32), los dos raros, rondan el norte y el oeste del cementerio, y {npc:1200} (32, élite) se queda en la casa del borde oeste: déjalos en paz.",
+	-- plural, as words: Flesh Eaters = {npc:3} Flesh Eater · Bone Chewers = {npc:210} Bone Chewer · Plague Spreaders = {npc:604} Plague Spreader
+	-- was: ["Every ghoul of the {area:492}'s northern half can drop a rib: Flesh Eaters and Bone Chewers (24-27) are the easier kills; Plague Spreaders and Brain Eaters (27-29) drop them too. {npc:522}, an elite, wanders the graves: keep away from him.\nCareful: A {npc:948} casts {spell:3428} as it dies, which brings extra adds.\nCareful: {npc:503} (31) and {npc:771} (32), both rares, haunt the cemetery's north and west, and {npc:1200} (32, elite) keeps to the house at its western edge: leave them be."] = "Cualquier necrófago de la mitad norte de {area:492} puede soltar una costilla: los comecarnes y masticahuesos Oseral (24-27) son más fáciles de matar; los propagadores de la Peste y comesesos (27-29) también las sueltan. {npc:522}, un élite, deambula entre las tumbas: mantente lejos de él.\nCuidado: un {npc:948} lanza {spell:3428} al morir, lo que trae enemigos de más.\nCuidado: {npc:503} (31) y {npc:771} (32), los dos raros, rondan el norte y el oeste del cementerio, y {npc:1200} (32, élite) se queda en la casa del borde oeste: déjalos en paz."
+	["Every ghoul of the {area:492}'s north-eastern edge can drop a rib: Flesh Eaters and Bone Chewers (24-27) are the easier kills; Plague Spreaders (27-28) roam the same edge. {npc:522}, an elite, wanders the southern graves: keep away from him.\nCareful: A {npc:948} casts {spell:3428} as it dies, which brings extra adds.\nCareful: {npc:503} (31) and {npc:771} (32), both rares, haunt the cemetery's north and west, and {npc:1200} (32, elite) keeps to the house at its western edge: leave them be."] = "",
 	-- {npc:604} Plague Spreader · {quest:58} The Night Watch
 	["{npc:604}, for {quest:58}"] = "{npc:604}, para {quest:58}",
 
@@ -127,7 +134,13 @@ return {
 	["Skeletal Raiders"] = "Asaltantes esqueléticos",
 	-- {area:492} Raven Hill Cemetery · {npc:311} Sven Yorgen · {npc:522} Mor'Ladim · {npc:771} Commander Felstrom
 	-- plural, as words: Skeletal Raiders = {npc:1110} Skeletal Raider
-	["From level 28: the Skeletal Raiders, Healers and Warders stand in the west part of the {area:492}, just east of {npc:311}'s camp.\nCareful: The Warders are 28-29 and the skeletons stand close together: pull one at a time.\nCareful: {npc:522}, an elite (35), wanders these graves too, and {npc:771} (32, rare) haunts the west part: keep away from both."] = "Desde el nivel 28: los asaltantes, sanadores y guardas esqueléticos están en la parte oeste de {area:492}, justo al este del campamento de {npc:311}.\nCuidado: los guardas son de nivel 28-29 y los esqueletos están muy juntos: atráelos de uno en uno.\nCuidado: {npc:522}, un élite (35), también deambula por estas tumbas, y {npc:771} (32, raro) ronda la parte oeste: mantente lejos de los dos.",
+	["From level 28: work the Skeletal Raiders, Healers and Warders on the northern graves of {area:492}, just east of {npc:311}'s camp.\nCareful: The Warders are 28-29 and the skeletons stand close together: pull one at a time.\nCareful: {npc:522}, an elite (35), wanders the southern graves, and {npc:771} (32, rare) haunts the west part: watch for both."] = "",
+	-- {npc:1110} Skeletal Raider
+	["{npc:1110} (northern graves)"] = "",
+	-- {npc:787} Skeletal Healer
+	["{npc:787} (northern graves)"] = "",
+	-- {npc:785} Skeletal Warder
+	["{npc:785} (northern graves)"] = "",
 
 	-- Step 26: Sven Yorgen
 	-- {zone:1453} Stormwind · {area:150} Menethil Harbor · {zone:1437} Wetlands
@@ -175,7 +188,19 @@ return {
 	-- {object:1561} Sealed Crate
 	["{object:1561}, beside him"] = "{object:1561}, a su lado",
 
-	-- Step 34: Bishop Farthing
+	-- Step 34: Brother Paxton: Rethban Ore
+	-- {area:24} Northshire Abbey · {quest:347} Rethban Ore · {npc:951} Brother Paxton · {zone:1453} Stormwind
+	["Quick stop north in {area:24} to hand the {quest:347} to {npc:951} before heading into {zone:1453}."] = "",
+	-- {npc:951} Brother Paxton · {area:24} Northshire Abbey
+	["{npc:951}, inside {area:24}"] = "",
+	-- {quest:346} Return to Kristoff · {zone:1453} Stormwind · {object:2098} Cathedral Square
+	["{quest:346}, in {zone:1453}'s {object:2098}"] = "",
+
+	-- Step 35: Brother Paxton: Return to Kristoff
+	-- {quest:346} Return to Kristoff
+	["{quest:346}: catch-up if 347 was handed in before this guide"] = "",
+
+	-- Step 37: Bishop Farthing
 	-- {zone:1453} Stormwind · {npc:1212} Bishop Farthing · {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor
 	["On into {zone:1453}: {npc:1212} stands in the Cathedral of Light, on the way to the gryphon master. His next quest is for {npc:1217} in {area:150}, where the flight lands."] = "Sigue hasta {zone:1453}: {npc:1212} está en la Catedral de la Luz, de camino al maestro de grifos. Su siguiente misión es para {npc:1217} en {area:150}, donde aterriza el vuelo.",
 	-- {npc:1212} Bishop Farthing
@@ -183,35 +208,35 @@ return {
 	-- {npc:1217} Glorin Steelbrow · {area:150} Menethil Harbor · {zone:1437} Wetlands
 	["For {npc:1217} in {area:150} (the {zone:1437} guide)"] = "Para {npc:1217} en {area:150} (la guía de {zone:1437})",
 
-	-- Step 35: Gazin Tenorm
+	-- Step 38: Gazin Tenorm
 	-- {zone:1453} Stormwind · {npc:6173} Gazin Tenorm · {npc:6171} Duthorian Rall
 	["On into {zone:1453}: {npc:6173} and {npc:6171} are in the Cathedral of Light, on the way to the gryphon master."] = "Sigue hasta {zone:1453}: {npc:6173} y {npc:6171} están en la Catedral de la Luz, de camino al maestro de grifos.",
 	["Cathedral of Light"] = "Cathedral of Light",
 
-	-- Step 36: Gazin Tenorm
+	-- Step 39: Gazin Tenorm
 	-- {item:6846} Defias Script · {npc:6173} Gazin Tenorm · {quest:1787} The Tome of Divinity
 	["The {item:6846} is already with {npc:6173}: take the last part of {quest:1787} from him, in the Cathedral of Light."] = "{item:6846} ya está con {npc:6173}: acepta de él la última parte de {quest:1787}, en la Catedral de la Luz.",
 
-	-- Step 37: Duthorian Rall
+	-- Step 40: Duthorian Rall
 	-- {npc:6171} Duthorian Rall · {npc:6173} Gazin Tenorm
 	["{npc:6171} stands in the Cathedral of Light, beside {npc:6173}."] = "{npc:6171} está en la Catedral de la Luz, junto a {npc:6173}.",
 	-- {npc:6171} Duthorian Rall
 	["{npc:6171}: Redemption"] = "{npc:6171}: Redención",
 
-	-- Step 38: Stormwind
+	-- Step 41: Stormwind
 	-- {zone:1453} Stormwind · {object:28027} Dwarven District
 	["{zone:1453}'s {object:28027}"] = "{object:28027} de {zone:1453}",
 
-	-- Step 39: Tram to Ironforge
+	-- Step 42: Tram to Ironforge
 	-- {zone:1455} Ironforge
 	["Tram to {zone:1455}"] = "Tranvía a {zone:1455}",
 
-	-- Step 40: Shaman training
+	-- Step 43: Shaman training
 	["Shaman training"] = "Entrenamiento de chamán",
 	-- {zone:1453} Stormwind · {area:2257} Deeprun Tram · {object:28027} Dwarven District · {zone:1455} Ironforge · {npc:258098} Eldrun Stormbreaker
 	["{zone:1453} has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455}, train with {npc:258098}, then ride the tram back."] = "{zone:1453} no tiene instructor de chamanes: toma {area:2257} desde {object:28027} hasta {zone:1455}, entrena con {npc:258098} y luego regresa en el tranvía.",
 
-	-- Step 41: Rogue training
+	-- Step 44: Rogue training
 	["Rogue training"] = "Entrenamiento de pícaro",
 	-- {zone:1453} Stormwind
 	["Train here, in {zone:1453}, before you go on."] = "Entrena aquí, en {zone:1453}, antes de seguir.",
@@ -220,14 +245,17 @@ return {
 	-- ["Back to the {area:69} gryphon master: fly to {area:42} for {zone:1431}'s second loop."] = "De vuelta con la maestra de grifos de {area:69}: vuela a {area:42} para el segundo circuito de {zone:1431}.",
 	-- ["Continue west to {area:94}. The {object:673515} glows by the ruined house south of the road."] = "Sigue al oeste hasta {area:94}. {object:673515} brilla junto a la casa en ruinas al sur del camino.",
 	-- ["Every ghoul of the {area:492}'s northern half can drop a rib: Flesh Eaters and Bone Chewers (24-27) are the easier kills; Plague Spreaders and Brain Eaters (27-29) drop them too. {npc:522}, an elite, wanders the graves: keep away from him.\nCareful: A {npc:948} casts {spell:3428} as it dies, which brings extra adds."] = "Cualquier necrófago de la mitad norte de {area:492} puede soltar una costilla: los comecarnes y masticahuesos Oseral (24-27) son más fáciles de matar; los propagadores de la Peste y comesesos (27-29) también las sueltan. {npc:522}, un élite, deambula entre las tumbas: mantente lejos de él.\nCuidado: {npc:948} lanza {spell:3428} al morir, lo que trae enemigos de más.",
+	-- ["Every ghoul of the {area:492}'s northern half can drop a rib: Flesh Eaters and Bone Chewers (24-27) are the easier kills; Plague Spreaders and Brain Eaters (27-29) drop them too. {npc:522}, an elite, wanders the graves: keep away from him.\nCareful: A {npc:948} casts {spell:3428} as it dies, which brings extra adds.\nCareful: {npc:503} (31) and {npc:771} (32), both rares, haunt the cemetery's north and west, and {npc:1200} (32, elite) keeps to the house at its western edge: leave them be."] = "Cualquier necrófago de la mitad norte de {area:492} puede soltar una costilla: los comecarnes y masticahuesos Oseral (24-27) son más fáciles de matar; los propagadores de la Peste y comesesos (27-29) también las sueltan. {npc:522}, un élite, deambula entre las tumbas: mantente lejos de él.\nCuidado: un {npc:948} lanza {spell:3428} al morir, lo que trae enemigos de más.\nCuidado: {npc:503} (31) y {npc:771} (32), los dos raros, rondan el norte y el oeste del cementerio, y {npc:1200} (32, élite) se queda en la casa del borde oeste: déjalos en paz.",
 	-- ["Every ghoul of the {area:492}'s northern half can drop a rib: Flesh Eaters, Bone Chewers, Plague Spreaders and Brain Eaters."] = "Cualquier necrófago de la mitad norte de {area:492} puede soltar una costilla: comecarnes, masticahuesos Oseral, propagadores de peste y comesesos.",
 	-- ["Every ghoul of the {area:492}'s northern half can drop a rib: Flesh Eaters, Bone Chewers, Plague Spreaders and Brain Eaters.\nCareful: A {npc:948} casts {spell:3428} as it dies, which brings extra adds."] = "Cualquier necrófago de la mitad norte de {area:492} puede soltar una costilla: comecarnes, roehuesos, propagadores de peste y comecerebros.\nCuidado: {npc:948} lanza {spell:3428} al morir, lo que trae enemigos de más.",
 	-- ["Follow the road north-west past the cemetery to {npc:311}'s camp on the far west edge of the forest. {npc:893} stands beside {npc:311}."] = "Sigue el camino al noroeste pasando el cementerio hasta el campamento de {npc:311}, en el extremo oeste del bosque. {npc:893} está junto a {npc:311}.",
 	-- ["Follow the road south from {area:1002} into {zone:1431}; {area:42} lies on the east side of the forest."] = "Sigue el camino al sur desde {area:1002} hacia {zone:1431}; {area:42} está en el lado este del bosque.",
+	-- ["From level 28: the Skeletal Raiders, Healers and Warders stand in the west part of the {area:492}, just east of {npc:311}'s camp.\nCareful: The Warders are 28-29 and the skeletons stand close together: pull one at a time.\nCareful: {npc:522}, an elite (35), wanders these graves too, and {npc:771} (32, rare) haunts the west part: keep away from both."] = "Desde el nivel 28: los asaltantes, sanadores y guardas esqueléticos están en la parte oeste de {area:492}, justo al este del campamento de {npc:311}.\nCuidado: los guardas son de nivel 28-29 y los esqueletos están muy juntos: atráelos de uno en uno.\nCuidado: {npc:522}, un élite (35), también deambula por estas tumbas, y {npc:771} (32, raro) ronda la parte oeste: mantente lejos de los dos.",
 	-- ["Head north through Elwynn to {zone:1453}; Mathias Shaw is at SI:7 in {object:2100}."] = "Ve al norte por Elwynn hasta {zone:1453}; Mathias Shaw está en el IV:7, en {object:2100}.",
 	-- ["Head south through the cemetery towards {area:94}. Skeletal Fiends and Skeletal Horrors walk its southern half. {npc:522}, an elite, wanders the graves: keep away from him."] = "Ve al sur por el cementerio hacia {area:94}. Los mefistos esqueléticos y horrores esqueléticos recorren su mitad sur. {npc:522}, un élite, deambula entre las tumbas: mantente lejos de él.",
 	-- ["Level 22 and 24 spells"] = "Hechizos de nivel 22 y 24",
 	-- ["Next: {zone:1453} for training, then the boat from {area:17203} to {area:442} for {zone:1440}."] = "Siguiente: {zone:1453} para entrenar, y luego el barco de {area:17203} a {area:442} para ir a {zone:1440}.",
+	-- ["On the way west to {npc:311}: Skeletal Fiends and Skeletal Horrors walk the cemetery's southern half, north of {area:94}. {npc:522}, an elite, wanders the graves: keep away from him."] = "De camino al oeste hacia {npc:311}: los mefistos esqueléticos y los horrores esqueléticos recorren la mitad sur del cementerio, al norte de {area:94}. {npc:522}, un élite, deambula entre las tumbas: mantente lejos de él.",
 	-- ["Rabid Dire Wolves roam the woods around the cemetery and {npc:289}, Starving Dire Wolves the hills north-east of him. Pygmy Venom Web Spiders crawl east of the cemetery and drop the venom. Every ghoul of the cemetery's northern half can drop a fang."] = "Los lobos temibles rabiosos deambulan por el bosque alrededor del cementerio y de {npc:289}; los lobos temibles famélicos, por las colinas al noreste de él. Las telarácnidas venenosas pigmeas se arrastran al este del cementerio y sueltan el veneno. Cualquier necrófago de la mitad norte del cementerio puede soltar un colmillo.",
 	-- ["Ride back east along the road to the {area:245}."] = "Cabalga de vuelta al este por el camino hasta {area:245}.",
 	-- ["Ride back east to {area:42}."] = "Cabalga de vuelta al este hasta {area:42}.",
@@ -239,6 +267,7 @@ return {
 	-- ["The cemetery lies north of the village. Skeletal Horrors and Skeletal Fiends walk its southern half. {npc:522}, an elite, wanders the graves: keep away from him."] = "El cementerio está al norte del pueblo. Los horrores esqueléticos y los mefistos esqueléticos recorren su mitad sur. {npc:522}, un élite, deambula entre las tumbas: mantente lejos de él.",
 	-- ["The hermit's shack stands in the woods north-east of the {area:492}."] = "La choza del ermitaño está en el bosque al noreste de {area:492}.",
 	-- ["The mound of loose dirt lies south of the farmhouse, by the old stump."] = "El montón de tierra está al sur de la granja, junto al viejo tocón.",
+	-- ["The {npc:511} (26) hides in the small crypt by the {area:121}, south of {area:42}; the glass is inside."] = "El {npc:511} (26) se esconde en la pequeña cripta junto a {area:121}, al sur de {area:42}; el espejo está adentro.",
 	-- ["Train in {zone:1453}, north through {zone:1429}. Then take the boat from {area:17203} to {area:442}."] = "Entrena en {zone:1453}, al norte por {zone:1429}. Luego toma el barco de {area:17203} a {area:442}.",
 	-- ["Wolves, spiders and ghouls"] = "Lobos, arañas y necrófagos",
 	-- ["{area:492}, south"] = "{area:492}, sur",

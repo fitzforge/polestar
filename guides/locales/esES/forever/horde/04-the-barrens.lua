@@ -12,17 +12,29 @@ return {
 	-- {area:1638} Thunder Bluff · {area:378} Camp Taurajo · {zone:1412} Mulgore · {npc:3419} Apothecary Zamah
 	["Fly to {area:1638} (without its flight path the arrow goes by {area:378} and {zone:1412}): two of its elders give quests worked on this guide's and the next guide's walks, and {npc:3419} takes Lydon's toxin."] = "Vuela a {area:1638} (sin su ruta de vuelo, la flecha pasa por {area:378} y {zone:1412}): dos de sus ancianos dan misiones que se hacen en los recorridos de esta guía y de la siguiente, y {npc:3419} recibe la toxina de Lydon.",
 
-	-- Step 2: Apothecary Zamah
+	-- Step 2: Elder Rise
+	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {npc:3419} Apothecary Zamah · {area:2197} Pools of Vision · {area:1640} Spirit Rise
+	["{npc:4046} stands on {area:1639}; {npc:3419} waits in the {area:2197} under {area:1640}."] = "",
+	-- {npc:4046} Magatha Grimtotem · {npc:3419} Apothecary Zamah
+	["{npc:4046}: for {npc:3419} below"] = "",
+
+	-- Step 3: Elder Rise
+	-- {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {quest:1064} Forsaken Aid · {npc:3419} Apothecary Zamah
+	["{npc:4046} stands on {area:1639}; take {quest:1064} for {npc:3419} below."] = "",
+
+	-- Step 4: Apothecary Zamah
 	-- {npc:3419} Apothecary Zamah · {area:2197} Pools of Vision · {area:1640} Spirit Rise · {npc:2995} Tal
 	["{npc:3419} stands in the {area:2197}, the caves under {area:1640}, west of {npc:2995}."] = "{npc:3419} está en {area:2197}, las cuevas bajo {area:1640}, al oeste de {npc:2995}.",
+
+	-- Step 5: Apothecary Zamah
 	-- {npc:3419} Apothecary Zamah · {item:5638} Toxic Fogger · {object:19594} Venture Co. Copter Pad · {area:461} Windshear Crag
 	["{npc:3419}: the {item:5638} goes on the {object:19594} at {area:461}, on this guide's Windshear trip"] = "{npc:3419}: {item:5638} se usa en {object:19594} de {area:461}, en la visita a Risco Cortaviento de esta guía",
 
-	-- Step 3: Apothecary Zamah
+	-- Step 6: Apothecary Zamah
 	-- {npc:3419} Apothecary Zamah · {quest:1086} The Flying Machine Airport · {area:2197} Pools of Vision · {area:1640} Spirit Rise
 	["The toxin is already with {npc:3419}: take {quest:1086} from her in the {area:2197}, under {area:1640}."] = "La toxina ya está con {npc:3419}: acepta {quest:1086} de ella en {area:2197}, bajo {area:1640}.",
 
-	-- Step 4: Thunder Bluff
+	-- Step 7: Thunder Bluff
 	-- {npc:2995} Tal · {npc:3024} Tah Winterhoof · {npc:4721} Zangen Stonehoof
 	["{npc:2995}, the wind rider master, stands on the central rise: take his flight path if you don't have it. {npc:3024} and {npc:4721} stand a short walk east of him."] = "{npc:2995}, el maestro de jinetes del viento, está en la meseta central: consigue su ruta de vuelo si no la tienes. {npc:3024} y {npc:4721} están a poca distancia al este de él.",
 	-- {npc:3024} Tah Winterhoof · {object:667362} Mirkweed · {area:464} Mirkfallon Lake
@@ -30,13 +42,13 @@ return {
 	-- {npc:4721} Zangen Stonehoof · {zone:1440} Ashenvale
 	["{npc:4721}: the phial comes from {zone:1440}, next guide"] = "{npc:4721}: el vial viene de {zone:1440}, en la siguiente guía",
 
-	-- Step 5: Fly to Camp Taurajo
+	-- Step 8: Fly to Camp Taurajo
 	-- {area:378} Camp Taurajo
 	["Fly to {area:378}"] = "Vuela a {area:378}",
 	-- {area:378} Camp Taurajo · {npc:2995} Tal · {zone:1456} Thunder Bluff
 	["Fly to {area:378}: {npc:2995} on {zone:1456}'s central rise, or the Crossroads' wind rider master if you start this guide there."] = "Vuela a {area:378}: {npc:2995}, en la meseta central de {zone:1456}, o el maestro de jinetes del viento de El Cruce si empiezas esta guía allí.",
 
-	-- Step 6: Camp Taurajo
+	-- Step 9: Camp Taurajo
 	-- {area:378} Camp Taurajo · {npc:3433} Tatternack Steelforge · {npc:3387} Jorn Skyseer · {npc:3430} Mangletooth
 	["The flight lands at {area:378}'s wind rider master. {npc:3433} stands at the north edge of the camp, {npc:3387} and {npc:3430} (in the cage) in the middle."] = "El vuelo aterriza junto al maestro de jinetes del viento de {area:378}. {npc:3433} está en el borde norte del campamento, {npc:3387} y {npc:3430} (en la jaula) en el centro.",
 	-- {npc:3433} Tatternack Steelforge
@@ -44,28 +56,38 @@ return {
 	-- {npc:3430} Mangletooth
 	["{npc:3430}, in the cage"] = "{npc:3430}, en la jaula",
 
-	-- Step 7: Grunt Logmar
+	-- Step 10: Grunt Logmar
 	-- {npc:5911} Grunt Logmar · {npc:268623} Outraged Pillager
 	-- plural, as words: Encroaching Soldiers = {npc:268622} Encroaching Soldier
 	["{npc:5911} stands by the flight master. His {npc:268623} (23) is elite: grouping up is advised; the two Encroaching Soldiers are not."] = "{npc:5911} está junto al maestro de vuelo. Su {npc:268623} (23) es élite: se recomienda agruparse; los dos soldados invasores no lo son.",
 	-- {npc:5911} Grunt Logmar · {npc:3341} Gann Stonespire
 	["{npc:5911}: the soldiers and the pillager camp just east of {npc:3341}, on the way south"] = "{npc:5911}: los soldados y el campamento del saqueador están justo al este de {npc:3341}, de camino al sur",
 
-	-- Step 8: Field of Giants
+	-- Step 11: Field of Giants
+	-- {quest:884} Owatanka · {npc:3387} Jorn Skyseer
 	-- plural, as words: Silithid Swarmers = {npc:3252} Silithid Swarmer
-	["Silithid Swarmers defend the mounds and release many tiny adds that interrupt spells, and damage shields such as Thorns kill those adds in one hit."] = "",
+	["Silithid Swarmers defend the mounds and release many tiny adds that interrupt spells, and damage shields such as Thorns kill those adds in one hit. If you cross paths with {quest:884} (24) among the thunder lizards on the way south, his Tailspike starts a quest for {npc:3387}."] = "",
+	-- {item:5102} Owatanka's Tailspike
+	["{item:5102}, if you meet him"] = "",
 
-	-- Step 10: Brine
+	-- Step 12: Barrens Kodos
+	-- plural, as words: Barrens Kodos = {npc:3236} Barrens Kodo
+	["Barrens Kodos"] = "",
+	-- {area:390} Field of Giants · {item:4896} Kodo Liver
+	-- plural, as words: Barrens Kodos = {npc:3236} Barrens Kodo · Greater Barrens Kodos = {npc:3235} Greater Barrens Kodo
+	["Barrens Kodos (19-20) and Greater Barrens Kodos (24-25) graze just east of the {area:390}: kill one or two for the {item:4896}."] = "",
+
+	-- Step 14: Brine
 	-- {npc:5899} Brine · {area:378} Camp Taurajo · {area:359} Bael Modan
 	["{npc:5899}'s hut stands on the ridge above the quilboar watering hole, south of {area:378}, on the way to {area:359}."] = "La choza de {npc:5899} está en la cresta sobre el abrevadero de los jabaespines, al sur de {area:378}, de camino a {area:359}.",
 	-- {npc:5899} Brine · {area:272} Tarren Mill
 	["{npc:5899}: the red waterskin from {area:272}"] = "{npc:5899}: el odre rojo de {area:272}",
 
-	-- Step 11: Brine
+	-- Step 15: Brine
 	-- {npc:5899} Brine · {zone:1440} Ashenvale
 	["{npc:5899}: the blue waterskin is filled in {zone:1440}, next guide"] = "{npc:5899}: el odre azul se llena en {zone:1440}, en la siguiente guía",
 
-	-- Step 12: Gann Stonespire
+	-- Step 16: Gann Stonespire
 	-- {npc:3341} Gann Stonespire · {area:359} Bael Modan · {npc:14242} Sulhasa
 	["{npc:3341} walks the road south toward {area:359}, between about 46,75 and 46,81: if he isn't at the arrow, follow the road until you meet him. {npc:14242} sits up in the tree just east of the road at 47.9,77.5."] = "{npc:3341} recorre el camino al sur hacia {area:359}, entre más o menos 46,75 y 46,81: si no está donde marca la flecha, sigue el camino hasta encontrarlo. {npc:14242} está sentada en lo alto del árbol justo al este del camino, en 47.9,77.5.",
 	-- {npc:3341} Gann Stonespire · {area:1701} Blackthorn Ridge
@@ -73,67 +95,82 @@ return {
 	-- {npc:14242} Sulhasa · {npc:3341} Gann Stonespire
 	["{npc:14242}, up in the tree just east of {npc:3341}"] = "{npc:14242}, arriba en el árbol justo al este de {npc:3341}",
 
-	-- Step 13: Wrongly Blamed, Justly Corrected
+	-- Step 17: Wrongly Blamed, Justly Corrected
 	-- {npc:14242} Sulhasa · {npc:268623} Outraged Pillager
 	-- plural, as words: Encroaching Soldiers = {npc:268622} Encroaching Soldier
 	["A few steps east of {npc:14242}'s tree, a small camp: two Encroaching Soldiers and the {npc:268623} for Logmar. The {npc:268623} is elite: grouping up is advised."] = "A pocos pasos al este del árbol de {npc:14242}, un pequeño campamento: dos soldados invasores y {npc:268623} para Logmar. {npc:268623} es élite: se recomienda agruparse.",
 
-	-- Step 14: Bael Modan
-	-- {area:359} Bael Modan · {npc:3392} Prospector Khazgorm
-	["South of Gann, the Bael'dun dwarves dig at {area:359}. Excavators and Foremen work the pit; {npc:3392} (26) carries the journal: pull him alone.\nCareful: Excavators (level 21-22) and Foremen (level 22-23) run off for help once they fall to 15% health, so more dwarves can join the fight."] = "Al sur de Gann, los enanos Bael'dun excavan en {area:359}. Excavadores y Supervisores trabajan en el foso; {npc:3392} (26) lleva el diario: atráelo solo.\nCuidado: los Excavadores (nivel 21-22) y los Supervisores (nivel 22-23) huyen a pedir ayuda cuando bajan al 15 % de salud, así que pueden unirse más enanos al combate.",
-	-- {npc:3375} Bael'dun Foreman · {area:359} Bael Modan
-	["{npc:3375} walks around {area:359}: look inside the circle on the map"] = "{npc:3375} da vueltas por {area:359}: búscalo dentro del círculo del mapa",
-
-	-- Step 15: Blackthorn Ridge
-	-- {area:1701} Blackthorn Ridge · {npc:3436} Kuz · {npc:3434} Nak · {npc:3435} Lok Orcbane · {npc:5859} Hagg Taurenbane · {quest:885} Washte Pawne · {spell:1752} Sinister Strike
+	-- Step 18: Blackthorn Ridge
+	-- {area:1701} Blackthorn Ridge · {npc:3436} Kuz · {npc:3434} Nak · {npc:3435} Lok Orcbane · {npc:5859} Hagg Taurenbane · {quest:885} Washte Pawne · {npc:3387} Jorn Skyseer · {spell:1752} Sinister Strike
 	-- plural, as words: Razormane Stalkers = {npc:3457} Razormane Stalker
-	["West of Gann, the Razormane hold {area:1701}. {npc:3436} is on the east side, {npc:3434} to the south, {npc:3435} at the west end. Lok (25) and the Warfrenzies (24-25) are a few levels above you; {npc:5859}, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. {quest:885}, a rare red wind serpent, flies over the ridge: its feather starts a quest.\nCareful: Razormane Stalkers move around in stealth and hit with {spell:1752}, so they can join a fight without warning."] = "Al oeste de Gann, los Crines de Acero ocupan {area:1701}. {npc:3436} está en el lado este, {npc:3434} al sur y {npc:3435} en el extremo oeste. Lok (25) y los Frenéticos bélicos (24-25) te sacan unos niveles; {npc:5859}, un élite raro, a veces recorre la cresta: déjalo. Abrecaminos y Acechadores sueltan el Puñal Crines de Acero; los Profetas, la Varita Crines de Acero carbonizada; los Frenéticos bélicos, el Escudo de guerra Crines de Acero. {quest:885}, una serpiente alada roja rara, vuela sobre la cresta: su pluma inicia una misión.\nCuidado: los Acechadores Crines de Acero se mueven en sigilo y golpean con {spell:1752}, así que pueden unirse a un combate sin avisar.",
+	-- was: ["West of Gann, the Razormane hold {area:1701}. {npc:3436} is on the east side, {npc:3434} to the south, {npc:3435} at the west end. Lok (25) and the Warfrenzies (24-25) are a few levels above you; {npc:5859}, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. {quest:885}, a rare red wind serpent, flies over the ridge: its feather starts a quest.\nCareful: Razormane Stalkers move around in stealth and hit with {spell:1752}, so they can join a fight without warning."] = "Al oeste de Gann, los Crines de Acero ocupan {area:1701}. {npc:3436} está en el lado este, {npc:3434} al sur y {npc:3435} en el extremo oeste. Lok (25) y los Frenéticos bélicos (24-25) te sacan unos niveles; {npc:5859}, un élite raro, a veces recorre la cresta: déjalo. Abrecaminos y Acechadores sueltan el Puñal Crines de Acero; los Profetas, la Varita Crines de Acero carbonizada; los Frenéticos bélicos, el Escudo de guerra Crines de Acero. {quest:885}, una serpiente alada roja rara, vuela sobre la cresta: su pluma inicia una misión.\nCuidado: los Acechadores Crines de Acero se mueven en sigilo y golpean con {spell:1752}, así que pueden unirse a un combate sin avisar."
+	["West of Gann, the Razormane hold {area:1701}. {npc:3436} is on the east side, {npc:3434} to the south, {npc:3435} at the west end. Lok (25) and the Warfrenzies (24-25) are around your level; {npc:5859}, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. {quest:885} (25), a red wind serpent, sometimes flies over the ridge: its feather starts a quest for {npc:3387} if you cross paths with it.\nCareful: Razormane Stalkers move around in stealth and hit with {spell:1752}, so they can join a fight without warning."] = "",
+	-- {item:5103} Washte Pawne's Feather
+	["{item:5103}, if you meet it"] = "",
 
-	-- Step 16: Field to Clear
+	-- Step 19: Field to Clear
 	-- {npc:3341} Gann Stonespire · {npc:3238} Stormhide
 	-- plural, as words: Hecklefang Stalkers = {npc:4128} Hecklefang Stalker · Qiraji Lieutenants = {npc:15806} Qiraji Lieutenant
 	["On the way back east to {npc:3341}: Hecklefang Stalkers and {npc:3238} lizards roam the plain between the ridge and his camp. Careful: Qiraji Lieutenants (28, elite) sometimes stand on that plain: give them a wide berth."] = "De regreso al este hacia {npc:3341}: los acechadores Dentecenado y los lagartos {npc:3238} recorren la llanura entre la cresta y su campamento. Cuidado: a veces hay tenientes qiraji (28, élite) en esa llanura: mantente bien lejos de ellos.",
 	-- {npc:4128} Hecklefang Stalker · {area:1156} Southern Barrens
 	["{npc:4128} walks around {area:1156}: look inside the circle on the map"] = "{npc:4128} da vueltas por {area:1156}: búscalo dentro del círculo del mapa",
 
-	-- Step 18: Bael'dun fortress
+	-- Step 20: Chen's Empty Keg: Stormhides and Thunderhawks
+	-- {quest:822} Chen's Empty Keg
+	-- plural, as words: Stormhides = {npc:3238} Stormhide
+	["{quest:822}: Stormhides and Thunderhawks"] = "",
+	-- {area:1701} Blackthorn Ridge · {npc:3341} Gann Stonespire · {item:4897} Thunderhawk Saliva Gland
+	-- plural, as words: Stormhides = {npc:3238} Stormhide · Greater Thunderhawks = {npc:3249} Greater Thunderhawk · Lightning Glands = {item:4898} Lightning Gland
+	["Stormhides (22-23) and Greater Thunderhawks (23-24) share the same plain between {area:1701} and {npc:3341}: finish the Lightning Glands and {item:4897} here."] = "",
+
+	-- Step 21: Bael Modan
+	-- {area:359} Bael Modan · {npc:3392} Prospector Khazgorm
+	["South of Gann, the Bael'dun dwarves dig at {area:359}. Excavators and Foremen work the pit; {npc:3392} (26) carries the journal: pull him alone.\nCareful: Excavators (level 21-22) and Foremen (level 22-23) run off for help once they fall to 15% health, so more dwarves can join the fight."] = "Al sur de Gann, los enanos Bael'dun excavan en {area:359}. Excavadores y Supervisores trabajan en el foso; {npc:3392} (26) lleva el diario: atráelo solo.\nCuidado: los Excavadores (nivel 21-22) y los Supervisores (nivel 22-23) huyen a pedir ayuda cuando bajan al 15 % de salud, así que pueden unirse más enanos al combate.",
+	-- {npc:3375} Bael'dun Foreman · {area:359} Bael Modan
+	["{npc:3375} walks around {area:359}: look inside the circle on the map"] = "{npc:3375} da vueltas por {area:359}: búscalo dentro del círculo del mapa",
+
+	-- Step 22: Gann Stonespire
+	-- {npc:14242} Sulhasa · {npc:3341} Gann Stonespire
+	["{npc:14242}, in the tree just east of {npc:3341}"] = "",
+
+	-- Step 23: Bael'dun fortress
 	["Bael'dun fortress"] = "Fortaleza Bael'dun",
 	-- {npc:3414} General Twinbraid
 	-- plural, as words: Bael'dun Soldiers = {npc:3376} Bael'dun Soldier
-	["The Bael'dun Soldiers, Riflemen and Officers guard the fortress on the east side of the dig; all three items drop from them. {npc:3414} (30) and his Officers stand on the bottom floor: work the soldiers and riflemen on the upper levels and keep away from him.\nCareful: Riflemen (level 24-25) Shoot from 5-30 yd, so nearby ones can join a fight from range."] = "Los soldados, fusileros y oficiales Bael'dun custodian la fortaleza del lado este de la excavación; los tres objetos los sueltan ellos. {npc:3414} (30) y sus oficiales están en el piso de abajo: encárgate de los soldados y fusileros de los niveles de arriba y mantente lejos de él.\nCuidado: los fusileros (nivel 24-25) disparan de 5 a 30 m, así que los cercanos pueden sumarse a una pelea a distancia.",
+	["Stay on the outer western ramparts of Bael'dun fortress, where Bael'dun Soldiers (23-24) and Riflemen (24-25) drop all three items. Keep out of the central hall and bottom floor, where {npc:3414} (30) and his Officers stand.\nCareful: Riflemen (level 24-25) Shoot from 5-30 yd, so nearby ones can join a fight from range."] = "",
 
-	-- Step 20: The flying machine
+	-- Step 25: The flying machine
 	["The flying machine"] = "La máquina voladora",
 	-- {item:5021} Explosive Stick of Gann
 	["The {item:5021} destroys the dwarves' flying machine, on its platform inside the dig site."] = "",
 
-	-- Step 22: To Camp Taurajo
+	-- Step 27: To Camp Taurajo
 	-- {area:378} Camp Taurajo
 	["To {area:378}"] = "A {area:378}",
 	-- {area:378} Camp Taurajo
 	["North up the road to {area:378}: your hearthstone takes you there if it is ready."] = "Al norte por el camino hasta {area:378}: tu piedra de hogar te lleva allí si está lista.",
 
-	-- Step 24: Grunt Logmar
+	-- Step 32: Grunt Logmar
 	-- {npc:5911} Grunt Logmar
 	["{npc:5911}, beside the flight master"] = "{npc:5911}, junto al maestro de vuelo",
 
-	-- Step 25: Fly to Crossroads
+	-- Step 33: Fly to Crossroads
 	["Fly to Crossroads"] = "Vuela al Cruce",
 	-- {area:378} Camp Taurajo
 	["{area:378} flight master"] = "Maestro de vuelo de {area:378}",
 
-	-- Step 26: The Crossroads
+	-- Step 34: The Crossroads
 	-- {npc:3429} Thork
 	["{npc:3429}, at the top of the tower"] = "{npc:3429}, en lo alto de la torre",
 	-- {npc:3428} Korran
 	["{npc:3428}, west of the north gate"] = "{npc:3428}, al oeste de la puerta norte",
 
-	-- Step 27: Fly to Ratchet
+	-- Step 35: Fly to Ratchet
 	-- {area:392} Ratchet
 	["Fly to {area:392}"] = "Vuela a {area:392}",
 	["Crossroads flight master"] = "Maestro de vuelo del Cruce",
 
-	-- Step 28: Sputtervalve
+	-- Step 36: Sputtervalve
 	-- {npc:3442} Sputtervalve · {npc:4201} Ziz Fizziks · {area:1076} Webwinder Path
 	["{npc:3442} stands beside the flight master you land at. His new orders go back to {npc:4201} on the {area:1076}, later in this guide."] = "{npc:3442} está junto al maestro de vuelo donde aterrizas. Sus nuevas órdenes vuelven a {npc:4201} en {area:1076}, más adelante en esta guía.",
 	-- {npc:3442} Sputtervalve · {quest:1094} Further Instructions · {npc:4201} Ziz Fizziks
@@ -141,44 +178,44 @@ return {
 	-- {npc:3442} Sputtervalve · {npc:4201} Ziz Fizziks · {area:1076} Webwinder Path
 	["{npc:3442}: for {npc:4201}, on the way up the {area:1076}"] = "{npc:3442}: para {npc:4201}, subiendo por {area:1076}",
 
-	-- Step 29: Sputtervalve
+	-- Step 37: Sputtervalve
 	-- {npc:3442} Sputtervalve · {npc:4201} Ziz Fizziks · {area:1076} Webwinder Path
 	["{npc:3442} stands beside the flight master. His new orders go back to {npc:4201} on the {area:1076}, later in this guide."] = "{npc:3442} está junto al maestro de vuelo. Sus nuevas órdenes vuelven a {npc:4201} en {area:1076}, más adelante en esta guía.",
 
-	-- Step 30: Mebok Mizzyrix
+	-- Step 38: Brewmaster Drohn
+	-- {npc:3292} Brewmaster Drohn · {area:392} Ratchet
+	["{npc:3292} stands beside the inn in {area:392}, a short walk west of the flight master."] = "",
+
+	-- Step 39: Mebok Mizzyrix: Deepmoss Spider Eggs
+	-- {npc:3446} Mebok Mizzyrix · {npc:3442} Sputtervalve
+	["{npc:3446} stands beside the WANTED poster, a few steps from {npc:3442}."] = "",
+
+	-- Step 40: Mebok Mizzyrix
 	-- {area:718} Wailing Caverns · {npc:3446} Mebok Mizzyrix
 	["{area:718} quests still in your log: {npc:3446} stands beside the WANTED poster, Bigglefuzz on the dock by the flight master."] = "Misiones de {area:718} aún en tu registro: {npc:3446} está junto al cartel de SE BUSCA, Bigglefuzz en el muelle junto al maestro de vuelo.",
 
-	-- Step 31: Crane Operator Bigglefuzz
+	-- Step 41: Crane Operator Bigglefuzz
 	-- {npc:3665} Crane Operator Bigglefuzz
 	["{npc:3665}, on the dock"] = "{npc:3665}, en el muelle",
 
-	-- Step 32: Merchant Coast
-	-- {quest:874} Mahren Skyseer · {area:392} Ratchet
-	["{quest:874} camps on the shore just north of {area:392}'s flight master."] = "{quest:874} acampa en la orilla, justo al norte del maestro de vuelo de {area:392}.",
-
-	-- Step 33: Isha Awak
-	-- {quest:873} Isha Awak · {area:391} Merchant Coast · {npc:3388} Mahren Skyseer
-	["{quest:873}, a big threshadon, swims in the shallows off the {area:391}, east of {npc:3388}."] = "{quest:873}, un gran trillanodonte, nada en las aguas poco profundas de {area:391}, al este de {npc:3388}.",
-
-	-- Step 35: Seereth Stonebreak
+	-- Step 42: Seereth Stonebreak
 	-- {npc:4049} Seereth Stonebreak
 	["Follow the road west past Regthar's bunkers: {npc:4049} camps beside it at the edge of Stonetalon."] = "Sigue el camino al oeste pasando los búnkeres de Regthar: {npc:4049} acampa junto a él, en el límite de Sierra Espolón.",
 	-- {npc:4049} Seereth Stonebreak · {npc:4074} XT:9 · {npc:4073} XT:4 · {npc:4201} Ziz Fizziks
 	["{npc:4049}: {npc:4074} and {npc:4073} roam east of {npc:4201}, on the way back down from Sun Rock"] = "{npc:4049}: {npc:4074} y {npc:4073} deambulan al este de {npc:4201}, de bajada desde Roca del Sol",
 
-	-- Step 36: The road west
+	-- Step 43: The road west
 	["The road west"] = "El camino al oeste",
 	-- {npc:4049} Seereth Stonebreak
 	["The road west past {npc:4049}'s camp"] = "El camino al oeste pasando el campamento de {npc:4049}",
 
-	-- Step 37: Malaka'jin
+	-- Step 44: Malaka'jin
 	-- {npc:4049} Seereth Stonebreak · {npc:3995} Witch Doctor Jin'Zil · {area:2539} Malaka'jin · {area:1076} Webwinder Path
 	["Follow the road on west past {npc:4049}'s camp into Stonetalon: {npc:3995} waits below ground in {area:2539}, at the foot of the {area:1076}."] = "Sigue el camino más al oeste pasando el campamento de {npc:4049} hasta Sierra Espolón: {npc:3995} espera bajo tierra en {area:2539}, al pie de {area:1076}.",
 	-- {npc:3995} Witch Doctor Jin'Zil
 	["{npc:3995}, below ground"] = "{npc:3995}, bajo tierra",
 
-	-- Step 38: Ziz Fizziks
+	-- Step 45: Ziz Fizziks
 	-- {area:1076} Webwinder Path · {npc:4201} Ziz Fizziks · {area:461} Windshear Crag · {npc:3442} Sputtervalve
 	["Up the {area:1076} to {npc:4201}' hut, where the road forks east to {area:461}: {npc:3442}'s orders are for him."] = "Sube por {area:1076} hasta la choza de {npc:4201}, donde el camino se bifurca al este hacia {area:461}: las órdenes de {npc:3442} son para él.",
 	-- {npc:4201} Ziz Fizziks
@@ -188,7 +225,7 @@ return {
 	-- {npc:4202} Gerenzo Wrenchwhistle · {npc:4049} Seereth Stonebreak · {area:461} Windshear Crag
 	["Keep {npc:4202} (27) and {npc:4049}'s robots: {area:461} comes in one trip on the way back down from Sun Rock."] = "Guarda {npc:4202} (27) y los robots de {npc:4049}: {area:461} se hace en un solo viaje de bajada desde Roca del Sol.",
 
-	-- Step 39: Sun Rock Retreat
+	-- Step 46: Sun Rock Retreat
 	-- {area:1076} Webwinder Path · {npc:4201} Ziz Fizziks · {area:460} Sun Rock Retreat
 	["On up the {area:1076} from {npc:4201}' hut to {area:460}."] = "Sigue subiendo por {area:1076} desde la choza de {npc:4201} hasta {area:460}.",
 	-- {npc:11862} Tsunaman · {npc:12736} Je'neu Sancrea
@@ -201,34 +238,36 @@ return {
 	-- {npc:4198} Braelyn Firehand
 	["{npc:4198}, outside the gate"] = "{npc:4198}, fuera de la puerta",
 
-	-- Step 40: Tammra Windfield
+	-- Step 47: Tammra Windfield
 	-- {npc:11864} Tammra Windfield
 	["{npc:11864} stands by the bonfire inside Sun Rock: Makaba's news that Kaya is alive is for her."] = "{npc:11864} está junto a la hoguera dentro del Refugio Roca del Sol: la noticia de Makaba de que Kaya está viva es para ella.",
 
-	-- Step 41: Gaea Seeds
+	-- Step 48: Gaea Seeds
 	-- plural, as words: Gaea Seeds = {item:16205} Gaea Seed
 	["Gaea Seeds"] = "Semillas de Gaia",
 	-- {area:464} Mirkfallon Lake
 	-- plural, as words: Gaea Seeds = {item:16205} Gaea Seed
 	["The Gaea Seeds lie in the grass around the southern shore of {area:464}, north of Sun Rock.\nCareful: Pridewings around the lake can aggro as a linked group."] = "Las Semillas de Gaia están en la hierba alrededor de la orilla sur de {area:464}, al norte de Roca del Sol.\nCuidado: los alaorgullo alrededor del lago pueden atacar en grupo vinculado.",
 
-	-- Step 42: Mirkweed
+	-- Step 49: Mirkweed
 	-- {object:667362} Mirkweed · {area:464} Mirkfallon Lake
 	-- plural, as words: Dried Mirkweed Piles = {object:667364} Dried Mirkweed Pile
 	["The {object:667362} grows on the bottom of {area:464}, off the same southern shore: dive to the plants and the Dried Mirkweed Piles; both give pods. Watch your breath."] = "{object:667362} crece en el fondo de {area:464}, frente a la misma orilla sur: bucea hasta las plantas y los Montones de hierbalodo secos; ambos dan vainas. Vigila tu respiración.",
 
-	-- Step 43: Stonetalon Mountains: kill these as you meet them
+	-- Step 50: Stonetalon Mountains: kill these as you meet them
 	-- {zone:1442} Stonetalon Mountains
 	["{zone:1442}: kill these as you meet them"] = "{zone:1442}: mata a estos según te los encuentres",
 	-- {area:467} Stonetalon Peak
 	-- plural, as words: Antlered Coursers = {npc:4018} Antlered Courser · Sap Beasts = {npc:4020} Sap Beast · Twilight Runners = {npc:4067} Twilight Runner · Fey Dragons = {npc:4016} Fey Dragon
 	["Follow the road north toward {area:467}. Antlered Coursers graze along the way; the Sap Beasts, Twilight Runners and Fey Dragons roam the woods below the Peak, and the Cenarion druids hold the grove there."] = "Sigue el camino al norte hacia {area:467}. Los Antlered Coursers pastan por el camino; las Bestias de savia, los Corredores Crepusculares y los Dragones clarividentes recorren los bosques bajo el pico, y los druidas Cenarion ocupan la arboleda de allí.",
 
-	-- Step 44: Sun Rock Retreat
-	-- {npc:4198} Braelyn Firehand · {zone:1440} Ashenvale
-	["{npc:4198}'s next quest, Ordanus, is on the Alliance side of {zone:1440}. Skip it."] = "La siguiente misión de {npc:4198}, Ordanus, está en el lado de la Alianza de {zone:1440}. Sáltatela.",
+	-- Step 52: Braelyn Firehand: Ordanus
+	-- {npc:4273} Keeper Ordanus · {area:426} Raynewood Retreat
+	["{npc:4273} (29) stands at the top of the tower in {area:426} alongside several level 25-27 Cenarion guards that pull together: grouping up is advised. Skip it if you are alone."] = "",
+	-- {npc:4198} Braelyn Firehand · {npc:4273} Keeper Ordanus · {area:426} Raynewood Retreat · {zone:1440} Ashenvale
+	["{npc:4198}: {npc:4273} waits at {area:426} in {zone:1440}, next guide"] = "",
 
-	-- Step 45: The Charred Vale: kill these as you meet them
+	-- Step 53: The Charred Vale: kill these as you meet them
 	-- {area:465} The Charred Vale
 	["{area:465}: kill these as you meet them"] = "{area:465}: mátalos según te los encuentres",
 	-- {area:465} The Charred Vale · {item:16312} Incendrites
@@ -239,41 +278,56 @@ return {
 	-- plural, as words: Gaea Dirt Mounds = {object:177929} Gaea Dirt Mound
 	["Gaea Dirt Mounds"] = "Túmulos de Gaia",
 
-	-- Step 46: Sun Rock Retreat
+	-- Step 54: Sun Rock Retreat
 	-- {npc:11861} Mor'rogal · {npc:11862} Tsunaman
 	["{npc:11861}, beside {npc:11862}"] = "{npc:11861}, junto a {npc:11862}",
 	-- {npc:11862} Tsunaman
 	["{npc:11862}, up on the ledge"] = "{npc:11862}, arriba en la cornisa",
 
-	-- Step 47: Shredding Machines
+	-- Step 55: Shredding Machines
 	-- {area:1076} Webwinder Path · {npc:4201} Ziz Fizziks · {area:461} Windshear Crag · {npc:4074} XT:9 · {npc:4073} XT:4
 	["Back down the {area:1076} to {npc:4201}' hut, then east along the road toward {area:461}: {npc:4074} patrols the road just east of the fork, {npc:4073} the slopes further north-east below the crag. Both are lone shredder robots; they roam, so follow the road until you meet them."] = "Vuelve a bajar por {area:1076} hasta la choza de {npc:4201} y luego ve al este por el camino hacia {area:461}: {npc:4074} patrulla el camino justo al este del cruce, y {npc:4073}, las laderas más al noreste bajo el risco. Ambos son robots machacadores solitarios; deambulan, así que sigue el camino hasta encontrarlos.",
 
-	-- Step 48: Gerenzo Wrenchwhistle
+	-- Step 56: Gerenzo Wrenchwhistle
 	-- {area:461} Windshear Crag · {npc:4073} XT:4 · {quest:1096} Gerenzo Wrenchwhistle
 	["On east to {area:461}, past where {npc:4073} roams: {quest:1096} (27) stands at the top of the Venture Co. tower. Clear the Venture Co. on the way up. His Mechanical Arm is for Ziz."] = "Sigue al este hasta {area:461}, más allá de donde deambula {npc:4073}: {quest:1096} (27) está en lo alto de la torre de Ventura y Cía. Acaba con los de Ventura y Cía. mientras subes. Su Brazo mecánico es para Ziz.",
 	-- {item:5736} Gerenzo's Mechanical Arm · {quest:1096} Gerenzo Wrenchwhistle
 	["{item:5736}, from {quest:1096}"] = "{item:5736}, de {quest:1096}",
 
-	-- Step 49: The Flying Machine Airport
+	-- Step 57: The Flying Machine Airport
 	-- {zone:1456} Thunder Bluff
 	["Zamah takes the fogger back at the next guide's {zone:1456} stop."] = "",
 	-- {item:5638} Toxic Fogger · {object:19594} Venture Co. Copter Pad
 	["Place the {item:5638} on the {object:19594}"] = "Coloca la {item:5638} en {object:19594}",
 
-	-- Step 50: Ziz Fizziks
+	-- Step 58: Ziz Fizziks
 	-- {npc:4201} Ziz Fizziks · {area:2539} Malaka'jin
 	["Back west to {npc:4201}' hut, on the way down to {area:2539}."] = "Vuelve al oeste hasta la choza de {npc:4201}, bajando hacia {area:2539}.",
 
-	-- Step 51: Malaka'jin
+	-- Step 59: Malaka'jin
 	-- {area:1076} Webwinder Path · {area:2539} Malaka'jin
 	["On down the {area:1076} to {area:2539}."] = "Sigue bajando por {area:1076} hasta {area:2539}.",
 
-	-- Step 52: Seereth Stonebreak
+	-- Step 60: Seereth Stonebreak
 	-- {area:2539} Malaka'jin · {npc:4049} Seereth Stonebreak
 	["East along the road from {area:2539} to {npc:4049}'s camp."] = "Al este por el camino desde {area:2539} hasta el campamento de {npc:4049}.",
-	-- {area:2897} Zoram'gar Outpost · {area:378} Camp Taurajo
-	["The next guide flies to {area:2897}: hearth to {area:378} if your hearthstone is ready, or walk on east to the Crossroads' flight master."] = "La siguiente guía vuela a {area:2897}: usa la piedra de hogar para ir a {area:378} si está lista, o sigue a pie al este hasta el maestro de vuelo del Cruce.",
+
+	-- Step 61: Fly to Ratchet
+	-- {area:378} Camp Taurajo · {area:392} Ratchet · {quest:873} Isha Awak
+	["East along the road to the Crossroads (or hearth to {area:378}) and fly to {area:392}: {quest:873} (27) is on-level now."] = "",
+
+	-- Step 62: Merchant Coast
+	-- {quest:874} Mahren Skyseer · {area:392} Ratchet
+	["{quest:874} camps on the shore south of {area:392}'s flight master."] = "",
+
+	-- Step 63: Isha Awak
+	-- {quest:873} Isha Awak · {area:391} Merchant Coast · {npc:3388} Mahren Skyseer
+	-- was: ["{quest:873}, a big threshadon, swims in the shallows off the {area:391}, east of {npc:3388}."] = "{quest:873}, un gran trillanodonte, nada en las aguas poco profundas de {area:391}, al este de {npc:3388}."
+	["{quest:873} (level 27), a big threshadon, swims in the shallows off the {area:391}, east of {npc:3388}."] = "",
+
+	-- Step 64: The Tidus Stair
+	-- {area:2897} Zoram'gar Outpost · {area:392} Ratchet
+	["The next guide flies to {area:2897} from {area:392}'s flight master."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A short walk north of {npc:4073}, {quest:1096} (27) stands at the top of the Venture Co. tower on {area:461}: clear the Venture Co. on the way up. His Mechanical Arm is for Ziz."] = "A poca distancia al norte de {npc:4073}, {quest:1096} (27) está en lo alto de la torre de Ventura y Cía. en {area:461}: acaba con los de Ventura y Cía. mientras subes. Su Brazo mecánico es para Ziz.",
@@ -318,12 +372,14 @@ return {
 	-- ["Sunscale Scytheclaws hunt the plains south of the {area:380}, around the {area:1697}; they drop the horns. Hand them in on your next pass through {area:392}."] = "Los Segadores solescama cazan en las llanuras al sur de {area:380}, alrededor de {area:1697}; sueltan los cuernos. Entrégalos la próxima vez que pases por {area:392}.",
 	-- ["Tauren: the {npc:11957} waits on the southern hill above the bridge. Skyborne: the {npc:272054} stands south of the twin bridges. Then the dens east of the lake: leave your form, click the statue at the entrance for five minutes of stealth, keep clear of the spirits inside and take one of each relic; the {item:280680} lies at the foot of the white cat statue."] = "Tauren: {npc:11957} espera en la colina sur, sobre el puente. Cielonato: {npc:272054} está al sur de los puentes gemelos. Después, las guaridas al este del lago: sal de tu forma, pulsa la estatua de la entrada para tener cinco minutos de sigilo, evita a los espíritus del interior y coge una reliquia de cada; {item:280680} está al pie de la estatua del gato blanco.",
 	-- ["The Bael'dun Soldiers, Riflemen and Officers guard the fortress on the east side of the dig; all three items drop from them."] = "Los Soldados, Fusileros y Oficiales Bael'dun guardan la fortaleza en el lado este de la excavación; los tres objetos los sueltan ellos.",
+	-- ["The Bael'dun Soldiers, Riflemen and Officers guard the fortress on the east side of the dig; all three items drop from them. {npc:3414} (30) and his Officers stand on the bottom floor: work the soldiers and riflemen on the upper levels and keep away from him.\nCareful: Riflemen (level 24-25) Shoot from 5-30 yd, so nearby ones can join a fight from range."] = "Los soldados, fusileros y oficiales Bael'dun custodian la fortaleza del lado este de la excavación; los tres objetos los sueltan ellos. {npc:3414} (30) y sus oficiales están en el piso de abajo: encárgate de los soldados y fusileros de los niveles de arriba y mantente lejos de él.\nCuidado: los fusileros (nivel 24-25) disparan de 5 a 30 m, así que los cercanos pueden sumarse a una pelea a distancia.",
 	-- ["The Bristleback quilboar camps spread over the plains north of {area:378}, either side of the {area:458}. Every Bristleback drops a tusk; {npc:3432}'s wife lies at the north edge. Keep one {item:5075}. {quest:883}, a grey kodo, sometimes wanders here: his hoof starts a quest."] = "Los campamentos de jabaespines Lomopelo se extienden por las llanuras al norte de {area:378}, a ambos lados de {area:458}. Todos los Lomopelo sueltan un colmillo; la esposa de {npc:3432} yace en el borde norte. Guarda un {item:5075}. {quest:883}, un kodo gris, a veces pasa por aquí: su pezuña inicia una misión.",
 	-- ["The Venture Co. Overseers and Enforcers at the mine in the north-east corner of the zone drop the {item:5097}."] = "Los Sobrestantes y Déspotas de Ventura y Cía. de la mina en la esquina noreste de la zona sueltan la {item:5097}.",
 	-- ["The antennae vanish fifteen minutes after they drop, so gather them now, on the way back north: kill the Silithid Swarmers and Creepers at the {area:390}' mounds until you have five, then hearth to {area:378} straight away."] = "Las antenas desaparecen quince minutos después de caer, así que consíguelas ahora, de vuelta al norte: mata Enjambristas y Trepadores silítidos en los montículos de {area:390} hasta tener cinco y usa enseguida la Piedra de hogar a {area:378}.",
 	-- ["The dwarves' flying machine sits on its platform inside the dig site."] = "La máquina voladora de los enanos está en su plataforma dentro de la excavación.",
 	-- ["The dwarves' flying machine sits on its platform inside the dig site. Use the {item:5021} that {npc:3341} gave you on it."] = "La máquina voladora de los enanos está en su plataforma dentro de la excavación. Usa en ella {item:5021} que te dio {npc:3341}.",
 	-- ["The level-20 class quests in {zone:1454} ({npc:3354}, {npc:5892}, the Warlock and Rogue trainers) are only offered from level 20, so finish the level here before you fly. The Thunderhawk Hatchlings (18) on the plains south-west of the {area:380} and the Kolkar (14-15) at the {area:388} are the nearest mobs worth killing; you need well under a level."] = "Las misiones de clase de nivel 20 en {zone:1454} ({npc:3354}, {npc:5892}, los instructores de brujo y pícaro) solo se ofrecen desde el nivel 20, así que termina el nivel aquí antes de volar. Los Trampedores Truenalcón (18) de las llanuras al suroeste de {area:380} y los Kolkar (14-15) de {area:388} son los enemigos más cercanos que merecen la pena; te falta mucho menos de un nivel.",
+	-- ["The next guide flies to {area:2897}: hearth to {area:378} if your hearthstone is ready, or walk on east to the Crossroads' flight master."] = "La siguiente guía vuela a {area:2897}: usa la piedra de hogar para ir a {area:378} si está lista, o sigue a pie al este hasta el maestro de vuelo del Cruce.",
 	-- ["The pirates camp on the beach south of {area:392}; {npc:3467} stands at its southern end."] = "Los piratas acampan en la playa al sur de {area:392}; {npc:3467} está en su extremo sur.",
 	-- ["The {area:2363}"] = "{area:2363}",
 	-- ["The {area:380}"] = "{area:380}",
@@ -339,6 +395,7 @@ return {
 	-- ["Twitching Antennae from the silithid"] = "Antenas temblorosas de los silítidos",
 	-- ["Venture Co. tower"] = "Torre de Ventura y Cía.",
 	-- ["West from {npc:4201}' hut to {area:460}."] = "Ve al oeste desde la choza de {npc:4201} hasta {area:460}.",
+	-- ["West of Gann, the Razormane hold {area:1701}. {npc:3436} is on the east side, {npc:3434} to the south, {npc:3435} at the west end. Lok (25) and the Warfrenzies (24-25) are a few levels above you; {npc:5859}, a rare elite, sometimes walks the ridge: leave him. Pathfinders and Stalkers drop the Backstabber, Seers the Wand, Warfrenzies the War Shield. {quest:885}, a rare red wind serpent, flies over the ridge: its feather starts a quest.\nCareful: Razormane Stalkers move around in stealth and hit with {spell:1752}, so they can join a fight without warning."] = "Al oeste de Gann, los Crines de Acero ocupan {area:1701}. {npc:3436} está en el lado este, {npc:3434} al sur y {npc:3435} en el extremo oeste. Lok (25) y los Frenéticos bélicos (24-25) te sacan unos niveles; {npc:5859}, un élite raro, a veces recorre la cresta: déjalo. Abrecaminos y Acechadores sueltan el Puñal Crines de Acero; los Profetas, la Varita Crines de Acero carbonizada; los Frenéticos bélicos, el Escudo de guerra Crines de Acero. {quest:885}, una serpiente alada roja rara, vuela sobre la cresta: su pluma inicia una misión.\nCuidado: los Acechadores Crines de Acero se mueven en sigilo y golpean con {spell:1752}, así que pueden unirse a un combate sin avisar.",
 	-- ["Wizzlecrank drives his shredder out of the camp: stay with him and kill whatever attacks him. {npc:3442} takes it in {area:392}."] = "Rabiaire saca su machacador del campamento: quédate con él y mata todo lo que lo ataque. {npc:3442} la recibe en {area:392}.",
 	-- ["grind on Thunderhawk Hatchlings south-west of the {area:380}"] = "mata Trampedores Truenalcón al suroeste de {area:380}",
 	-- ["{area:263} of Shadow is the canyon under the {object:172982}."] = "{area:263} de la Sombra es el cañón bajo {object:172982}.",
@@ -373,6 +430,7 @@ return {
 	-- ["{npc:3465} is chained inside the hold. Talk to him to start the escort and stay close: Theramore soldiers attack on the way out. He walks you back to {area:392}."] = "{npc:3465} está encadenado dentro del bastión. Habla con él para empezar la escolta y no te alejes: los soldados de Theramore atacan a la salida. Te acompaña de vuelta a {area:392}.",
 	-- ["{npc:4049}: {npc:4074} and {npc:4073} roam east of {npc:4201}, on the way up"] = "{npc:4049}: {npc:4074} y {npc:4073} deambulan al este de {npc:4201}, de camino arriba",
 	-- ["{npc:4197} lives in {area:2539}, the troll village just inside Stonetalon at the end of the road west from {npc:3389}."] = "{npc:4197} vive en {area:2539}, la aldea trol justo al entrar en Sierra Espolón, al final del camino hacia el oeste desde {npc:3389}.",
+	-- ["{npc:4198}'s next quest, Ordanus, is on the Alliance side of {zone:1440}. Skip it."] = "La siguiente misión de {npc:4198}, Ordanus, está en el lado de la Alianza de {zone:1440}. Sáltatela.",
 	-- ["{npc:5875} stands in the {object:172960}. Use {item:6626} on the summoning circle there and defeat the succubus to bind her."] = "{npc:5875} está en {object:172960}. Usa {item:6626} en el círculo de invocación de allí y derrota a la súcubo para atarla.",
 	-- ["{npc:5878} camps beside the road east of the {area:380}."] = "{npc:5878} acampa junto al camino al este de {area:380}.",
 	-- ["{npc:5899}, just west of {npc:3341}"] = "{npc:5899}, justo al oeste de {npc:3341}",
@@ -382,6 +440,8 @@ return {
 	-- ["{npc:6018}: {npc:4606} in the {zone:1458}, two guides on"] = "{npc:6018}: {npc:4606} en {zone:1458}, dos guías más adelante",
 	-- ["{object:3972} poster"] = "Cartel de {object:3972}",
 	-- ["{quest:2458}: {npc:7233}, by the {area:382}"] = "{quest:2458}: {npc:7233}, junto a {area:382}",
+	-- ["{quest:873}, a big threshadon, swims in the shallows off the {area:391}, east of {npc:3388}."] = "{quest:873}, un gran trillanodonte, nada en las aguas poco profundas de {area:391}, al este de {npc:3388}.",
+	-- ["{quest:874} camps on the shore just north of {area:392}'s flight master."] = "{quest:874} acampa en la orilla, justo al norte del maestro de vuelo de {area:392}.",
 	-- ["{quest:882}, a big Sunscale raptor, hunts the plains north of the road from {area:392} to the {area:380}."] = "{quest:882}, un gran raptor solescama, caza en las llanuras al norte del camino de {area:392} a {area:380}.",
 	-- ["{zone:1454} flight master"] = "Maestro de vuelo de {zone:1454}",
 	-- ["{zone:1456} first: two of its elders give quests worked on this guide's and the next guide's walks. Fly to {area:378}; from there it is a walk west into {zone:1412} and north to the bluffs, and {zone:1456}'s flight path brings you straight back to {area:378}, where the southern {zone:1413} begin."] = "Primero {zone:1456}: dos de sus ancianos dan misiones que se hacen en los recorridos de esta guía y de la siguiente. Vuela a {area:378}; desde allí, camina al oeste hasta {zone:1412} y al norte hasta las mesetas, y la ruta de vuelo de {zone:1456} te devuelve directamente a {area:378}, donde empieza el sur de {zone:1413}.",

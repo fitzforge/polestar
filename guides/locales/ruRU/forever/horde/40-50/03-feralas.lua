@@ -19,15 +19,17 @@ return {
 	-- Step 1: Orgrimmar
 	-- {object:172960} Cleft of Shadow · {object:172958} Valley of Honor
 	["From the flight master: the {object:172960}, then the Drag, then the {object:172958}."] = "От распорядителя полетов: {object:172960}, затем Аллея Силы, затем {object:172958}.",
-	-- {npc:7010} Zilzibin Drumlore
-	["{npc:7010}, the Drag"] = "{npc:7010}, Волок",
 	-- {npc:6986} Dran Droffers
 	["{npc:6986}, the Drag"] = "{npc:6986}, Волок",
 	-- {zone:1425} Hinterlands
 	-- was: ["for the {zone:1425}, around level 50"] = "для края {zone:1425}, примерно на 50-м уровне"
 	["for the {zone:1425}, around level 49"] = "",
 
-	-- Step 3: Fly to Thunder Bluff
+	-- Step 2: Zilzibin Drumlore
+	-- {npc:7010} Zilzibin Drumlore · {quest:7731} Stinglasher
+	["{npc:7010}, the Drag (catch-up if you already finished {quest:7731})"] = "",
+
+	-- Step 4: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
 	["Fly to {area:1638}"] = "",
 	-- {area:1638} Thunder Bluff · {area:1099} Camp Mojache
@@ -35,42 +37,34 @@ return {
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} flight master"] = "Распорядитель полетов: {zone:1454}",
 
-	-- Step 5: Fly to Camp Mojache
-	-- {area:1099} Camp Mojache
-	["Fly to {area:1099}"] = "Летите сюда: {area:1099}",
+	-- Step 6: Fly to Brackenwall Village
+	-- {area:496} Brackenwall Village
+	["Fly to {area:496}"] = "Летите сюда: {area:496}",
 	-- {zone:1456} Thunder Bluff
 	["{zone:1456} flight master"] = "Распорядитель полетов: {zone:1456}",
 
-	-- Step 6: Fly to Camp Mojache
-	-- {area:1099} Camp Mojache · {zone:1444} Feralas · {zone:1446} Tanaris
-	["Fly to {area:1099} (or hearth there, if your hearthstone is ready: it is still bound there from the {zone:1444} & {zone:1446} guide)."] = "",
-
-	-- Step 7: Camp Mojache
-	-- {zone:1425} Hinterlands
-	-- was: ["for the {zone:1425} owlbeasts, around level 48"] = "для совухов ({zone:1425}), примерно на 48-м уровне"
-	["for the {zone:1425} owlbeasts, around level 49"] = "",
-
-	-- Step 8: Fly to Brackenwall Village
-	-- {area:496} Brackenwall Village
-	["Fly to {area:496}"] = "Летите сюда: {area:496}",
-	-- {zone:1444} Feralas · {zone:1446} Tanaris · {area:496} Brackenwall Village
-	["No Muisek vessel to bring Uzer'i (you didn't take the {zone:1444} & {zone:1446} guide's chain): fly from here straight to {area:496}."] = "",
-
-	-- Step 9: Fly to Brackenwall Village
-	-- {area:1099} Camp Mojache
-	["{area:1099} flight master"] = "Распорядитель полетов: {area:1099}",
-
-	-- Step 10: Brackenwall Village
-	-- {npc:4500} Overlord Mok'Morokk · {npc:4502} Tharg · {npc:4501} Draz'Zilb · {area:511} Wyrmbog
-	["{npc:4500}, {npc:4502} and {npc:4501} (below ground) are in the village; their quests are for the {area:511} on this trip."] = "",
+	-- Step 8: Brackenwall Village
+	-- {npc:4500} Overlord Mok'Morokk · {npc:4502} Tharg · {npc:4883} Krak · {npc:4501} Draz'Zilb · {area:511} Wyrmbog
+	["{npc:4500}, {npc:4502}, {npc:4883} and {npc:4501} (below ground) are in the village; their quests are for the Bloodfen raptors and {area:511} on this trip."] = "",
+	-- {npc:4883} Krak · {quest:98192} Skin Careful, Skin Sharp
+	["{npc:4883}: {quest:98192}, Bloodfen raptors on the way south to Mudsprocket"] = "",
 	-- {npc:4501} Draz'Zilb
 	["{npc:4501}, below ground"] = "{npc:4501}, под землей",
 
-	-- Step 11: Dustwallow Marsh
+	-- Step 9: Bloodfen raptors
+	["Bloodfen raptors"] = "",
+	-- {object:2555} Musty Scroll · {area:498} Bloodfen Burrow
+	-- plural, as words: Bloodfen Razormaws = {npc:4356} Bloodfen Razormaw
+	["Ride south-west toward the {object:2555} and Mudsprocket: Bloodfen Razormaws and Lashtails (39-40) roam the marsh around {area:498}."] = "",
+	-- {item:279601} Intact Raptor Hide
+	-- plural, as words: Bloodfen Razormaws = {npc:4356} Bloodfen Razormaw
+	["{item:279601}, from Bloodfen Razormaws and Lashtails"] = "",
+
+	-- Step 10: Dustwallow Marsh
 	-- {object:2555} Musty Scroll
 	["The {object:2555}"] = "{object:2555}",
 
-	-- Step 12: The Musty Scroll
+	-- Step 11: The Musty Scroll
 	-- {object:2555} Musty Scroll
 	["Ride south-west to the {object:2555}."] = "",
 	-- {object:2555} Musty Scroll
@@ -78,16 +72,16 @@ return {
 	-- {area:498} Bloodfen Burrow
 	["Inside {area:498}"] = "Внутри: {area:498}",
 
-	-- Step 13: The Musty Scroll
+	-- Step 12: The Musty Scroll
 	-- {object:2555} Musty Scroll
 	["The {object:2555} lies to the south-west."] = "{object:2555} лежит на юго-западе.",
 
-	-- Step 14: Mudsprocket
+	-- Step 13: Mudsprocket
 	["Mudsprocket"] = "Шестермуть",
 	-- {object:2555} Musty Scroll · {area:511} Wyrmbog · {npc:270723} Drazzit Dripvalve · {npc:270727} Gizzix Grimegurgle · {item:280092} Wyrmtail
 	["South-east from the {object:2555} to Mudsprocket, the goblin camp at the {area:511}'s western edge: {npc:270723} and {npc:270727} stand together in the camp. Their whelps, scales and {item:280092} come on the same {area:511} loop as Brackenwall's quests."] = "На юго-восток от места {object:2555} к Шестермути, гоблинскому лагерю на западном краю места {area:511}: {npc:270723} и {npc:270727} стоят вместе в лагере. Их дракончики, чешуя и {item:280092} – на том же круге по месту {area:511}, что и задания Гиблотопи.",
 
-	-- Step 15: The Dragonmurk: kill these as you meet them
+	-- Step 14: The Dragonmurk: kill these as you meet them
 	-- {area:510} The Dragonmurk
 	["{area:510}: kill these as you meet them"] = "{area:510}: убивайте их по пути",
 	-- {area:511} Wyrmbog · {item:280092} Wyrmtail
@@ -96,28 +90,29 @@ return {
 	["{npc:4329} walks around {area:510}: look inside the circle on the map"] = "{npc:4329} ходит по месту {area:510}: ищите внутри круга на карте",
 	["Below ground"] = "Под землей",
 
-	-- Step 16: Mudsprocket
+	-- Step 15: Mudsprocket
 	["Back to Mudsprocket before you ride north."] = "Назад в Шестермуть, прежде чем ехать на север.",
 
-	-- Step 17: Brackenwall Village
+	-- Step 16: Brackenwall Village
 	["Ride back north to Brackenwall."] = "Возвращайтесь на север в Гиблотопь.",
 
-	-- Step 18: Onyxia's eggs
+	-- Step 17: Onyxia's eggs
 	["Onyxia's eggs"] = "Яйца Ониксии",
 	-- {area:511} Wyrmbog
 	["The Eggs of Onyxia lie in the dragon caves in the {area:511}'s south-east, guarded by the scalebanes; smash five."] = "Яйца Ониксии лежат в драконьих пещерах на юго-востоке ({area:511}) под охраной чешуйчатых губителей; разбейте пять.",
 
-	-- Step 19: Muckshell crabs
+	-- Step 18: Muckshell crabs
 	["Muckshell crabs"] = "",
 	-- plural, as words: Muckshell Razorclaws = {npc:4405} Muckshell Razorclaw
 	["On the way back north from the dragon caves, the Muckshell Razorclaws and Pincers (41-44) crowd the shallows just north of the caves; about one in twenty carries the Jeweled Pendant Marg Speaks asks for."] = "",
 
-	-- Step 20: Level 45.37
-	["Level 45.37"] = "Уровень 45.37",
-	-- {npc:4500} Overlord Mok'Morokk · {area:511} Wyrmbog · {area:978} Zul'Farrak
-	["{npc:4500}'s challenge, back in Brackenwall, needs a group of three. Alone, grind the Firemane scouts here on the {area:511}'s northern edge to level 45.37 before you ride back north, so you don't come back down for it. Or, with a group, run the {area:978} dungeon instead."] = "Для вызова ({npc:4500}) в Гиблотопи нужна группа из трех человек. В одиночку убивайте огнегривых разведчиков здесь, на северном краю ({area:511}), до уровня 45.37, прежде чем ехать обратно на север, чтобы не возвращаться сюда ради этого. Или, если есть группа, пройдите вместо этого подземелье {area:978}.",
-	-- {npc:4329} Firemane Scout
-	["grind on {npc:4329}"] = "убивайте: {npc:4329}",
+	-- Step 19: Gizmorium Shipping Crate
+	-- {item:5862} Seaforium Booster · {object:20727} Gizmorium Shipping Crate · {area:2240} Mirage Raceway
+	["Just north of the Muckshell shore, loot the {item:5862} from the {object:20727} for Razzeric at {area:2240} (handed in on the next guide)."] = "",
+
+	-- Step 20: Deadmire
+	-- {area:496} Brackenwall Village · {quest:1205} Deadmire · {npc:3441} Melor Stonehoof · {zone:1456} Thunder Bluff
+	["On the ride back north-west to {area:496}, kill {quest:1205} (45) in the central marsh for {npc:3441} (handed in at {zone:1456} on 40-50/06)."] = "",
 
 	-- Step 21: Brackenwall Village
 	-- {npc:4791} Nazeer Bloodpike · {item:5942} Jeweled Pendant
@@ -131,15 +126,32 @@ return {
 	-- {quest:1173} Challenge Overlord Mok'Morokk · {npc:4500} Overlord Mok'Morokk · {npc:4501} Draz'Zilb
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:1173} needs a group of 3. Skip it if you are alone: the route has you grind the XP back.\n{npc:4500} is elite: grouping up is advised. Beat him down until he gives up, then report to {npc:4501}."] = "",
 
+	-- Step 23: Camp Mojache
+	-- {area:1099} Camp Mojache · {zone:1444} Feralas · {zone:1446} Tanaris · {area:496} Brackenwall Village · {npc:8115} Witch Doctor Uzer'i · {area:1101} The Writhing Deep · {area:976} Gadgetzan
+	["Hearth back to {area:1099} (your Hearthstone is still bound there from the {zone:1444} & {zone:1446} guide), or fly from {area:496} if it is cooling down: {npc:8115} takes his delivery, then clear {area:1101} just south-east of camp before the {zone:1446} guide flies straight to {area:976}."] = "",
+	-- {zone:1425} Hinterlands
+	-- was: ["for the {zone:1425} owlbeasts, around level 48"] = "для совухов ({zone:1425}), примерно на 48-м уровне"
+	["for the {zone:1425} owlbeasts, around level 49"] = "",
+
+	-- Step 24: The Writhing Deep
+	-- {area:1099} Camp Mojache · {quest:7731} Stinglasher
+	["The Zukk'ash hive burrows into the hills just south-east of {area:1099}; {quest:7731} (47) waits in its deepest chamber. Clear the hive around him and pull him alone at full health."] = "",
+
+	-- Step 26: Hadoken Swiftstrider: Zukk'ash Report
+	-- {npc:7875} Hadoken Swiftstrider · {npc:7010} Zilzibin Drumlore · {zone:1454} Orgrimmar
+	["{npc:7875}: for {npc:7010} in {zone:1454} on 40-50/06"] = "",
+
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back east past {area:75}: the Atal'ai artifacts lie in the water and on the banks of the {quest:1424}."] = "Назад на восток мимо места {area:75}: артефакты Атал'ай лежат в воде и на берегах (задание: {quest:1424}).",
 	-- ["Back to {npc:14637} on the dock."] = "Назад к NPC {npc:14637} на причале.",
 	-- ["Dragon caves"] = "Драконьи пещеры",
+	-- ["Fly to {area:1099}"] = "Летите сюда: {area:1099}",
 	-- ["Fly to {area:75}"] = "Летите сюда: {area:75}",
 	-- ["Fly to {object:3202}"] = "Летите сюда: {object:3202}",
 	-- ["Forest walkers"] = "Лесные древни",
 	-- ["Frayfeather hippogryphs"] = "Блеклоперые гиппогрифы",
 	-- ["Hearth to {area:1099}: your hearthstone is still bound there from the {zone:1444} & {zone:1446} guide."] = "Используйте Камень возвращения ({area:1099}): он все еще привязан там с гайда «{zone:1444} и {zone:1446}».",
+	-- ["Level 45.37"] = "Уровень 45.37",
 	-- ["Monstrous Crawlers"] = "Чудовищные крабы",
 	-- ["Murlocs of the Misty Reed"] = "Мурлоки Тростникового берега",
 	-- ["No flight path to {area:75} yet (the {zone:2548} skip the {zone:1435}): ride north-east from {object:3202} through {zone:1431} and {zone:1430} into the swamp, then east along the road to {area:75}, and learn its flight path."] = "Маршрута полета сюда ({area:75}) еще нет (гайды по зоне {zone:2548} пропускают зону {zone:1435}): езжайте на северо-восток от места {object:3202} через {zone:1431} и {zone:1430} в болото, затем на восток по дороге: {area:75}. Откройте там маршрут полета.",
@@ -188,6 +200,8 @@ return {
 	-- ["for the {object:2555} in {zone:1445}, later in this guide"] = "для предмета {object:2555} ({zone:1445}), позже в этом руководстве",
 	-- ["for the {zone:1425} owlbeasts, around level 48"] = "для совухов ({zone:1425}), примерно на 48-м уровне",
 	-- ["for the {zone:1425}, around level 50"] = "для края {zone:1425}, примерно на 50-м уровне",
+	-- ["grind on {npc:4329}"] = "убивайте: {npc:4329}",
+	-- ["{area:1099} flight master"] = "Распорядитель полетов: {area:1099}",
 	-- ["{area:1108}: kill these as you meet them"] = "{area:1108}: убивайте их по пути",
 	-- ["{area:2403}: kill these as you meet them"] = "{area:2403}: убивайте их по пути",
 	-- ["{area:496} flight master"] = "Распорядитель полетов: {area:496}",
@@ -195,8 +209,10 @@ return {
 	-- ["{item:18958}, from the Sea Sprays"] = "{item:18958} – с морских валов",
 	-- ["{npc:2934}, on the way back to Zinge"] = "{npc:2934}, по пути назад к Зинге",
 	-- ["{npc:4500} is elite: grouping up is advised. Beat him down until he gives up, then report to {npc:4501}."] = "{npc:4500} – элита: лучше собрать группу. Бейте его, пока он не сдастся, затем доложите персонажу {npc:4501}.",
+	-- ["{npc:4500}'s challenge, back in Brackenwall, needs a group of three. Alone, grind the Firemane scouts here on the {area:511}'s northern edge to level 45.37 before you ride back north, so you don't come back down for it. Or, with a group, run the {area:978} dungeon instead."] = "Для вызова ({npc:4500}) в Гиблотопи нужна группа из трех человек. В одиночку убивайте огнегривых разведчиков здесь, на северном краю ({area:511}), до уровня 45.37, прежде чем ехать обратно на север, чтобы не возвращаться сюда ради этого. Или, если есть группа, пройдите вместо этого подземелье {area:978}.",
 	-- ["{npc:4773}, riding trainer"] = "{npc:4773}, учитель верховой езды",
 	-- ["{npc:5591}, inside"] = "{npc:5591}, внутри",
+	-- ["{npc:7010}, the Drag"] = "{npc:7010}, Волок",
 	-- ["{npc:7776}'s Northspring harpies (48-50) wait for your {zone:1444} visit at about 51: keep the quest."] = "Гарпии Северного Источника (48-50) для NPC {npc:7776} подождут вашего визита сюда: {zone:1444}, примерно на 51-м уровне: сохраните задание.",
 	-- ["{npc:7825}, the {object:36126}"] = "{npc:7825}, {object:36126}",
 	-- ["{npc:7854}, inside"] = "{npc:7854}, внутри",

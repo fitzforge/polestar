@@ -103,7 +103,7 @@ return {
 
 	-- Step 16: Cerellean Whiteclaw
 	-- {npc:3644} Cerellean Whiteclaw · {npc:3667} Anaya Dawnrunner · {area:447} Ameth'Aran · {zone:1439} Darkshore
-	["{npc:3644} waits where the pier meets the shore. {npc:3667} (16), whose pendant he wants, walks {area:447} on the loop ahead: from level 14.5 you take it there, else on your next {zone:1439} visit."] = "{npc:3644} iskelenin kıyıyla birleştiği yerde bekler. Kolyesini istediği {npc:3667} (16) ilerideki turda {area:447} harabelerinde dolaşır: seviye 14.5'ten itibaren onu orada alırsın, değilse bir sonraki {zone:1439} ziyaretinde.",
+	["{npc:3644} waits where the pier meets the shore. {npc:3667} (16), whose pendant he wants, walks {area:447}: from level 15 you take it after the second loop, else on your next {zone:1439} visit."] = "",
 	-- {npc:3644} Cerellean Whiteclaw
 	["{npc:3644}, on the pier"] = "{npc:3644}, iskelede",
 
@@ -140,38 +140,32 @@ return {
 	-- {area:447} Ameth'Aran
 	["The flame burns in the south of the {area:447} ruins, to the north."] = "Alev, kuzeydeki {area:447} harabelerinin güneyinde yanıyor.",
 
-	-- Step 23: Anaya's Pendant
-	-- {npc:3667} Anaya Dawnrunner · {npc:2184} Lady Moongazer
-	["Careful: {npc:3667} (16) is over you: pull her on her own at full health. {npc:2184}, a rare (17), also walks the ruins: leave her be."] = "Dikkat: {npc:3667} (16) senden yüksek seviyede: onu canın tamken tek başına çek. Nadir bir yaratık olan {npc:2184} (17) da harabelerde dolaşır: ona bulaşma.",
-	-- {item:5382} Anaya's Pendant · {npc:3667} Anaya Dawnrunner
-	["{item:5382}: {npc:3667}'s ghost walks the ruins"] = "{item:5382}: {npc:3667}'ın hayaleti harabelerde dolaşır",
-
-	-- Step 24: The red crystal
+	-- Step 23: The red crystal
 	["Back north-east into the mountains to the crystal."] = "Kuzeydoğuya, dağlara, kristale geri dön.",
 
-	-- Step 26: Bashal'Aran
+	-- Step 25: Bashal'Aran
 	-- {npc:3650} Asterion · {area:456} Cliffspring River
 	["North along the hills to {npc:3650}, then on north-east to the {area:456}."] = "Tepeler boyunca kuzeye, {npc:3650} yanına git, sonra kuzeydoğuya, {area:456} nehrine devam et.",
 
-	-- Step 27: Cliffspring Falls
+	-- Step 26: Cliffspring Falls
 	-- {area:456} Cliffspring River · {npc:6788} Den Mother
 	-- plural, as words: Encrusted Tide Crawlers = {npc:2233} Encrusted Tide Crawler
 	["North-east up the {area:456} to the falls: fill the sampler at the water there. Moonstalkers (14-15) roam the hills around the river.\nCareful: Encrusted Tide Crawlers (17-20) line the shore below the falls and the {npc:6788}'s bears (18-19) lair in the hills south of them: keep to the river."] = "{area:456} nehri boyunca kuzeydoğuya, şelaleye çık: numune alıcıyı oradaki suyla doldur. Moonstalker'lar (14-15) nehrin çevresindeki tepelerde dolaşır.\nDikkat: Encrusted Tide Crawler'lar (17-20) şelalenin altındaki kıyıyı doldurur ve {npc:6788}'ın ayıları (18-19) bunların güneyindeki tepelerde inlerinde yaşar: nehirden ayrılma.",
 	-- {item:12349} Cliffspring River Sample
 	["{item:12349}, at the waterfall"] = "{item:12349}, şelalede",
 
-	-- Step 28: Buzzbox 323
+	-- Step 27: Buzzbox 323
 	-- {quest:1002} Buzzbox 323 · {object:17185} Buzzbox 525 · {zone:1439} Darkshore
 	["{quest:1002} stands on the hill above the falls. He offers {object:17185} next: its bears are far south, for your next {zone:1439} visit."] = "{quest:1002} şelalenin üstündeki tepede durur. Ardından {object:17185} görevini sunar: ayıları çok güneyde, bir sonraki {zone:1439} ziyaretin için.",
 	-- plural, as words: Moonstalker Fangs = {item:5413} Moonstalker Fang
 	["Moonstalker Fangs: the Moonstalkers around the river"] = "Moonstalker Fangs: nehrin çevresindeki Moonstalker'lar",
 
-	-- Step 29: Beached Sea Turtle
+	-- Step 28: Beached Sea Turtle
 	-- {quest:4725} Beached Sea Turtle · {quest:954} Bashal'Aran · {area:442} Auberdine
 	-- plural, as words: Reef Crawlers = {npc:2235} Reef Crawler · Greymist Warriors = {npc:2205} Greymist Warrior
 	["West along the north shore: the {quest:4725} lies on the beach north of {quest:954}, among Reef Crawlers and Greymist Warriors (15). Then south-west down to {area:442}."] = "Kuzey kıyısı boyunca batıya: {quest:4725}, {quest:954}'ın kuzeyindeki sahilde, Reef Crawler ve Greymist Warrior'ların (15) arasında yatıyor. Sonra güneybatıya, {area:442}'e in.",
 
-	-- Step 30: Auberdine
+	-- Step 29: Auberdine
 	-- {npc:3657} Sentinel Elissa Starbreeze · {npc:3693} Terenthis · {area:444} Tower of Althalaxx · {zone:1439} Darkshore
 	["{npc:3657}, beside {npc:3693}: for Balthule at the {area:444}, on your next {zone:1439} visit"] = "{npc:3657}, {npc:3693} yanında: {area:444} kulesindeki Balthule için, bir sonraki {zone:1439} ziyaretinde",
 	-- {npc:3701} Tharnariun Treetender · {npc:6788} Den Mother · {zone:1439} Darkshore
@@ -181,22 +175,28 @@ return {
 	-- {npc:3649} Thundris Windweaver · {npc:1646} Baros Alexston · {zone:1453} Stormwind
 	["{npc:3649}: for {npc:1646} in {zone:1453}, on the walk from the boat"] = "{npc:3649}: {zone:1453}'deki {npc:1646} için, gemiden yürürken yolda",
 
-	-- Step 31: Elisa Steelhand
+	-- Step 30: Elisa Steelhand
 	["talk to the trainer"] = "eğitmenle konuş",
 
-	-- Step 32: Kurdram Stonehammer
+	-- Step 31: Kurdram Stonehammer
 	-- {npc:6297} Kurdram Stonehammer · {npc:6300} Elisa Steelhand · {quest:97948} Camping 101: Mining
 	["{npc:6297}, beside {npc:6300}: {quest:97948}"] = "{npc:6297}, {npc:6300} yanında: {quest:97948}",
 
-	-- Step 33: Jenna Lemkenilli
+	-- Step 32: Jenna Lemkenilli
 	-- {npc:11037} Jenna Lemkenilli · {npc:6300} Elisa Steelhand · {quest:97941} Camping 101: Engineering
 	["{npc:11037}, beside {npc:6300}: {quest:97941}"] = "{npc:11037}, {npc:6300} yanında: {quest:97941}",
 
-	-- Step 34: Thundris Windweaver
+	-- Step 33: Thundris Windweaver
 	-- {npc:3649} Thundris Windweaver · {quest:4763} The Blackwood Corrupted · {zone:1439} Darkshore
 	["From level 15 {npc:3649} also has {quest:4763}: its samples come from the northern Blackwood camp on your next {zone:1439} visit. Fill its bowl at the moonwell in the middle of the village now."] = "15. seviyeden itibaren {npc:3649} sana {quest:4763} görevini de verir: numuneleri bir sonraki {zone:1439} ziyaretinde kuzeydeki Blackwood kampından gelir. Kâsesini şimdi köyün ortasındaki ay kuyusunda doldur.",
 	-- {item:12347} Filled Cleansing Bowl · {item:12346} Empty Cleansing Bowl · {object:174795} Auberdine Moonwell
 	["{item:12347}: fill the {item:12346} at the {object:174795}"] = "{item:12347}: {item:12346} eşyasını {object:174795} başında doldur",
+
+	-- Step 34: Anaya's Pendant
+	-- {area:447} Ameth'Aran · {item:5382} Anaya's Pendant · {npc:3667} Anaya Dawnrunner · {npc:2184} Lady Moongazer
+	["From level 15: south-east to the {area:447} ruins for {item:5382} before the boat.\nCareful: {npc:3667} (16) walks the ruins: pull her on her own at full health. {npc:2184}, a rare (17), also walks the ruins: leave her be."] = "",
+	-- {item:5382} Anaya's Pendant · {npc:3667} Anaya Dawnrunner
+	["{item:5382}: {npc:3667}'s ghost walks the ruins"] = "{item:5382}: {npc:3667}'ın hayaleti harabelerde dolaşır",
 
 	-- Step 35: Cerellean Whiteclaw
 	-- {npc:3644} Cerellean Whiteclaw
@@ -246,4 +246,8 @@ return {
 	["Shaman trainer"] = "Shaman eğitmeni",
 	-- {npc:257446} Teo Hammerstorm · {zone:1426} Dun Morogh · {area:87} Goldshire
 	["{npc:257446} in {zone:1426}; {area:87} has no shaman trainer"] = "{zone:1426}'daki {npc:257446}; {area:87}'da Shaman eğitmeni yok",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Careful: {npc:3667} (16) is over you: pull her on her own at full health. {npc:2184}, a rare (17), also walks the ruins: leave her be."] = "Dikkat: {npc:3667} (16) senden yüksek seviyede: onu canın tamken tek başına çek. Nadir bir yaratık olan {npc:2184} (17) da harabelerde dolaşır: ona bulaşma.",
+	-- ["{npc:3644} waits where the pier meets the shore. {npc:3667} (16), whose pendant he wants, walks {area:447} on the loop ahead: from level 14.5 you take it there, else on your next {zone:1439} visit."] = "{npc:3644} iskelenin kıyıyla birleştiği yerde bekler. Kolyesini istediği {npc:3667} (16) ilerideki turda {area:447} harabelerinde dolaşır: seviye 14.5'ten itibaren onu orada alırsın, değilse bir sonraki {zone:1439} ziyaretinde.",
 }

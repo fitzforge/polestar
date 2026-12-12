@@ -8,8 +8,8 @@ do
 			pack = "guides",
 			title = "{zone:2652}",
 			minLevel = 45,
-			maxLevel = 47,
-			factionLevels = { Alliance = { min = 45, max = 45 }, Horde = { min = 46, max = 47 } },
+			maxLevel = 46,
+			factionLevels = { Alliance = { min = 45, max = 45 }, Horde = { min = 45, max = 46 } },
 			category = "Leveling",
 			keywords = { "shen'dralas", "shendralas", "valley of bones", "evenshade's overlook", "forlorn gardens", "bristleback retreat", "pylons", "desolace" },
 			why = "About a dozen quests on a short trip into Forever's new zone (about 45-46 for the Alliance, 47 for the Horde), then on to {zone:1444}.",
@@ -19,7 +19,7 @@ do
 			nextChoices = { "forever/horde/40-50/03-feralas", "forever/alliance/40-50/03-feralas" },
 			author = "Polestar",
 			version = 1,
-			names = { ["area:1099"] = "Camp Mojache", ["area:1108"] = "Forgotten Coast", ["area:1116"] = "Feathermoon Stronghold", ["area:150"] = "Menethil Harbor", ["area:1637"] = "Orgrimmar", ["area:16651"] = "Shen'dralas", ["area:16677"] = "Bristleback Retreat", ["area:16678"] = "Evenshade's Overlook", ["area:2100"] = "Maraudon", ["area:2408"] = "Shadowprey Village", ["area:2577"] = "Dire Maul", ["area:2657"] = "Valley of Bones", ["area:405"] = "Desolace", ["area:604"] = "Magram Village", ["area:606"] = "Gelkis Village", ["area:608"] = "Nijel's Point", ["item:255656"] = "Pylon Fragment", ["item:255657"] = "Pylon Shard", ["item:255662"] = "Mana Sieve", ["item:255667"] = "Coalesced Mana Crystal", ["item:271882"] = "Pile of Pylon Parts", ["item:286648"] = "Depleted Crystal Heart", ["npc:11559"] = "Outcast Necromancer", ["npc:252711"] = "Decrepit Pylon Protector", ["npc:253272"] = "Magram Necromancer", ["npc:253274"] = "Magram Necrokhan", ["npc:253471"] = "Mordent Evenshade", ["npc:253527"] = "Kog'thug the Brave", ["npc:254566"] = "Rowdy Rose", ["npc:254567"] = "Terrible Tulip", ["npc:254572"] = "Malevolent Marigold", ["npc:254578"] = "Mithera", ["npc:254656"] = "Magister Kirandis", ["npc:254674"] = "Woodwyrd", ["npc:255385"] = "Liranne", ["npc:255486"] = "Historian Biraxas", ["npc:255560"] = "Magram Guardian", ["npc:255561"] = "Gelkis Guardian", ["npc:264149"] = "Unstable Mana Rift", ["npc:276401"] = "Nascent Pylon Protector", ["object:3202"] = "Grom'gol", ["quest:92914"] = "Strange Pylons", ["quest:93016"] = "A Brief History Lesson", ["quest:93341"] = "Forlorn Gardens", ["quest:93568"] = "Partially Digested Collar", ["quest:93644"] = "Tattered Journal", ["quest:96018"] = "Powering the Pylons", ["quest:99257"] = "A Heart of Crystal", ["quest:99258"] = "Mana Mania", ["spell:1289727"] = "Repair and Recharge Pylon", ["zone:1444"] = "Feralas", ["zone:1454"] = "Orgrimmar", ["zone:1458"] = "Undercity", ["zone:2652"] = "Shen'dralas" },
+			names = { ["area:1099"] = "Camp Mojache", ["area:1108"] = "Forgotten Coast", ["area:1116"] = "Feathermoon Stronghold", ["area:150"] = "Menethil Harbor", ["area:1637"] = "Orgrimmar", ["area:16651"] = "Shen'dralas", ["area:16677"] = "Bristleback Retreat", ["area:16678"] = "Evenshade's Overlook", ["area:2100"] = "Maraudon", ["area:2408"] = "Shadowprey Village", ["area:2577"] = "Dire Maul", ["area:2657"] = "Valley of Bones", ["area:405"] = "Desolace", ["area:604"] = "Magram Village", ["area:606"] = "Gelkis Village", ["area:608"] = "Nijel's Point", ["item:255656"] = "Pylon Fragment", ["item:255657"] = "Pylon Shard", ["item:255662"] = "Mana Sieve", ["item:255667"] = "Coalesced Mana Crystal", ["item:259461"] = "Partially Digested Collar", ["item:271882"] = "Pile of Pylon Parts", ["item:286648"] = "Depleted Crystal Heart", ["npc:11559"] = "Outcast Necromancer", ["npc:252711"] = "Decrepit Pylon Protector", ["npc:253272"] = "Magram Necromancer", ["npc:253274"] = "Magram Necrokhan", ["npc:253471"] = "Mordent Evenshade", ["npc:253527"] = "Kog'thug the Brave", ["npc:254566"] = "Rowdy Rose", ["npc:254567"] = "Terrible Tulip", ["npc:254572"] = "Malevolent Marigold", ["npc:254578"] = "Mithera", ["npc:254656"] = "Magister Kirandis", ["npc:254674"] = "Woodwyrd", ["npc:255207"] = "Prowler", ["npc:255385"] = "Liranne", ["npc:255486"] = "Historian Biraxas", ["npc:255560"] = "Magram Guardian", ["npc:255561"] = "Gelkis Guardian", ["npc:264149"] = "Unstable Mana Rift", ["npc:276401"] = "Nascent Pylon Protector", ["object:3202"] = "Grom'gol", ["quest:92914"] = "Strange Pylons", ["quest:93016"] = "A Brief History Lesson", ["quest:93341"] = "Forlorn Gardens", ["quest:93644"] = "Tattered Journal", ["quest:96018"] = "Powering the Pylons", ["quest:99257"] = "A Heart of Crystal", ["quest:99258"] = "Mana Mania", ["spell:1289727"] = "Repair and Recharge Pylon", ["zone:1444"] = "Feralas", ["zone:1445"] = "Dustwallow Marsh", ["zone:1454"] = "Orgrimmar", ["zone:1458"] = "Undercity", ["zone:2652"] = "Shen'dralas" },
 			written = { ["Back west along the valley road and south to {npc:253471}. {quest:93016} asks you to hear him out: talk to him once more, then hand it in."] = "Back west along the valley road and south to Mordent. A Brief History Lesson asks you to hear him out: talk to him once more, then hand it in.", ["{npc:253471} sends you for the {item:255662}, kept inside the temple beside {npc:255486}. {quest:96018} asks you to gather mana with the Sieve before you repair the pylons: with it in your bags you can handle the Unstable Mana Rifts, the floating sparks of mana all along the road north."] = "Mordent sends you for the Mana Sieve, kept inside the temple beside Historian Biraxas. Powering the Pylons asks you to gather mana with the Sieve before you repair the pylons: with it in your bags you can handle the Unstable Mana Rifts, the floating sparks of mana all along the road north.", ["{npc:253471} wants a fragment and a shard of the pylons back from {area:405}'s two centaur villages: {area:604} lies just beyond the valley's northern way out.\nCareful: if you have killed Magram or Gelkis centaurs, that clan's guards may attack you when you walk into its village."] = "Mordent wants a fragment and a shard of the pylons back from Desolace's two centaur villages: Magram Village lies just beyond the valley's northern way out.\nCareful: if you have killed Magram or Gelkis centaurs, that clan's guards may attack you when you walk into its village." },
 			steps = {
 				{
@@ -208,9 +208,17 @@ do
 					},
 				},
 				{
+					title = "Prowlers: {item:259461}",
+					note = "Optional: Prowlers (levels 41-43) roam the slopes south-east of {area:16678} toward {npc:255385} and usually drop a {item:259461} within one or two kills. Keep clear of the elite Nascent Pylon Protectors that wander the road.",
+					when = { { k = "turnedin", neg = true, q = 93568 } },
+					goals = {
+						{ t = "collect", npc = 255207, npcName = "Prowler", item = 259461, itemName = "Partially Digested Collar", map = 2652, x = 38.44, y = 66.07, spotsPacked = "38.44,66.07,,10;50.19,61.76,,10", spread = true, optional = true, note = "{item:259461}, from Prowlers" },
+					},
+				},
+				{
 					title = "{npc:255385}",
-					note = "A Prowler gave up a {quest:93568}: {npc:255385}, north of the temple, knows whose it was.",
-					when = { { k = "has", n = 1, item = 259461 }, { k = "turnedin", q = 93016 } },
+					note = "{npc:255385}, north of the temple, knows whose collar the {npc:255207} carried.",
+					when = { { k = "turnedin", q = 93016 }, { k = "has", n = 1, item = 259461 }, { k = "turnedin", neg = true, q = 93568 } },
 					goals = {
 						{ t = "accept", quest = 93568, title = "Partially Digested Collar", item = 259461, itemName = "Partially Digested Collar", qlvl = 45 },
 						{ t = "turnin", quest = 93568, title = "Partially Digested Collar", npc = 255385, npcName = "Liranne", map = 2652, x = 47.27, y = 65.72, z = 133.2 },
@@ -283,7 +291,7 @@ do
 				},
 				{
 					title = "{area:2408}",
-					note = "{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {area:1637} back to {area:1099}.",
+					note = "{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {zone:1445} back to {area:1099}.",
 					only = { factions = { "Horde" } },
 					via = true,
 					goals = {
@@ -311,25 +319,25 @@ do
 			id = "forever/50-60/mount-hyjal",
 			pack = "guides",
 			title = "{area:616}",
-			minLevel = 56,
-			maxLevel = 58,
-			factionLevels = { Alliance = { min = 56, max = 58 }, Horde = { min = 56, max = 58 } },
+			minLevel = 57,
+			maxLevel = 59,
+			factionLevels = { Alliance = { min = 57, max = 59 }, Horde = { min = 57, max = 59 } },
 			category = "Leveling",
 			keywords = { "mount hyjal", "hyjal", "tainted foothills", "felblood scar", "ketharas", "moonglade", "barkskin burrow", "elderwild", "mourning's rest", "cradle of tranquility", "shrine of aviana", "dae'gun", "summit of eternity", "nordrassil" },
 			why = "About 100 quests in Forever's new endgame zone, 57 to 59, then on to {zone:1451}.",
 			zone = 2482,
 			zoneName = "Mount Hyjal",
-			next = "forever/horde/50-60/06-silithus",
-			nextChoices = { "forever/horde/50-60/06-silithus", "forever/alliance/50-60/06-silithus" },
+			next = "forever/horde/50-60/07-felwood",
+			nextChoices = { "forever/horde/50-60/07-felwood", "forever/alliance/50-60/06-silithus" },
 			author = "Polestar",
 			version = 1,
 			group = true,
-			names = { ["area:16848"] = "Elderwild", ["area:16849"] = "Summit of Eternity", ["area:16853"] = "Tainted Foothills", ["area:16866"] = "Dae'gun", ["area:16867"] = "Shrine of Aviana", ["area:16868"] = "Mourning's Rest", ["area:17050"] = "Felblood Scar", ["area:17144"] = "Malorne's Retreat", ["area:17145"] = "Cradle of Tranquility", ["area:1769"] = "Timbermaw Hold", ["area:2249"] = "Frostwhisper Gorge", ["area:2255"] = "Everlook", ["area:2256"] = "Darkwhisper Gorge", ["area:2361"] = "Nighthaven", ["area:367"] = "Sen'jin Village", ["area:493"] = "Moonglade", ["area:616"] = "Mount Hyjal", ["area:87"] = "Goldshire", ["item:247892"] = "Verdant Leaves", ["item:253249"] = "Horde Flag", ["item:262802"] = "Moonveil Moss", ["item:267289"] = "Scarlet Dart Tuber", ["item:269944"] = "Bag of Enchanted Seeds", ["item:274411"] = "Survivor's Torch", ["item:274979"] = "Hyjal Silphium", ["npc:10201"] = "Lady Hederine", ["npc:11118"] = "Innkeeper Vizzie", ["npc:11802"] = "Dendrite Starblaze", ["npc:13220"] = "Layo Starstrike", ["npc:216289"] = "Orokai", ["npc:228216"] = "Nami", ["npc:2329"] = "Michelle Belle", ["npc:243509"] = "Noxious Slime", ["npc:243815"] = "Sebelia", ["npc:243855"] = "Toron Rockhoof", ["npc:244511"] = "Zet'gan", ["npc:244512"] = "Ortak Lomgok", ["npc:244517"] = "Sefira Everbright", ["npc:248041"] = "Hyjal Stag", ["npc:248366"] = "Fraxinus", ["npc:248367"] = "Hyacinth", ["npc:248395"] = "Tainted Shrubbery", ["npc:248709"] = "Sunderbark", ["npc:249051"] = "Celastrus the Bitter", ["npc:249052"] = "Witherbeard", ["npc:249053"] = "Hyjal Owl", ["npc:249226"] = "Death Wailer", ["npc:249228"] = "Fleshflay Ravener", ["npc:249229"] = "Felguard Sentinel", ["npc:249230"] = "Defiling Hound", ["npc:249234"] = "Johun \"Punchy\" Dillas", ["npc:249235"] = "Kaylaena Springwhisper", ["npc:249238"] = "Legion Hulk", ["npc:249247"] = "Forgotten Soldier", ["npc:249549"] = "Fenwick Togglespring", ["npc:249968"] = "Hnaz Blunderflame", ["npc:252063"] = "Deadwood Den Guardian", ["npc:252457"] = "Mazzogore", ["npc:254131"] = "Skylord Omnuron", ["npc:254501"] = "Tree Branch", ["npc:254915"] = "Thisalee Crow", ["npc:255009"] = "Veteran of the Third War", ["npc:255183"] = "Jezerelle the Swaying", ["npc:255683"] = "Shalla'kal", ["npc:255691"] = "Spectral Frostwyrm", ["npc:255693"] = "Kala'th", ["npc:255771"] = "Whisperfur", ["npc:255773"] = "Brie", ["npc:256222"] = "Ketharas", ["npc:256646"] = "Osi Mistpaw", ["npc:256660"] = "Thobon Sapclaw", ["npc:256809"] = "Predatory Hyjal Stag", ["npc:256830"] = "Bannerwing Survivor", ["npc:256978"] = "Brerufa", ["npc:257753"] = "Curious Crow", ["npc:259695"] = "Renalard", ["npc:260148"] = "Scourge Reanimator", ["npc:260422"] = "Ashen Acolyte", ["npc:260440"] = "Brashann Grimdark", ["npc:260626"] = "Bluebell", ["npc:260661"] = "Suma Mossmane", ["npc:260674"] = "Ve'han Talongrasp", ["npc:260825"] = "Phoebe Highfeather", ["npc:260826"] = "Zarrat Wormwing", ["npc:262036"] = "Ruined Ballista", ["npc:263394"] = "Bethra'zel the Feeble", ["npc:263406"] = "Elaena Moonwhisper", ["npc:263757"] = "Felflick", ["npc:264089"] = "Eluneth", ["npc:264306"] = "Awakened Fel Ash Slime", ["npc:264521"] = "Daythor Brellan", ["npc:264795"] = "Marn Euhorn", ["npc:265586"] = "Thylaen", ["npc:265788"] = "Kal'tinzan", ["npc:265862"] = "Enho Runehoof", ["npc:265895"] = "Maruke", ["npc:266802"] = "Thark Gorax", ["npc:266803"] = "Quintus Wainworth", ["npc:266886"] = "Ruined Flying Machine", ["npc:266887"] = "Ruined Catapult", ["npc:267097"] = "Maerion Thaelemaches", ["npc:267109"] = "Galvinquam Leafsyre", ["npc:267113"] = "Marrosis", ["npc:267121"] = "Yashiro", ["npc:267158"] = "Jereman", ["npc:267439"] = "Doomguard Xarkul", ["npc:268168"] = "Lisbael Highfeather", ["npc:278305"] = "Velician", ["npc:3187"] = "Tai'tasi", ["npc:40833"] = "Tiala Whitemane", ["npc:41861"] = "Fayran Elthas", ["npc:7428"] = "Frostmaul Giant", ["npc:7463"] = "Hederine Slayer", ["object:650219"] = "Jewel of the Horizon", ["object:656786"] = "Troll Remains", ["quest:1123"] = "Rabine Saturna", ["quest:1124"] = "Wasteland", ["quest:90487"] = "Ancient Allies", ["quest:90647"] = "The Staff of the Mountain", ["quest:90702"] = "Disturbed Grave", ["quest:90750"] = "More Work?", ["quest:90865"] = "Eyes of the Watchers", ["quest:91688"] = "To the Summit of Eternity", ["quest:91697"] = "Meet the Elders", ["quest:91754"] = "Rub Some Dirt In It", ["quest:91755"] = "Leaves to Ligatures", ["quest:91770"] = "Bark Bite", ["quest:91794"] = "Flags of Our Forebears", ["quest:91881"] = "The Western Post", ["quest:91883"] = "Spear of the Skylord", ["quest:91923"] = "Celastrus the Bitter", ["quest:92008"] = "Premiere Parts", ["quest:92009"] = "Crate Expectations", ["quest:92011"] = "Rubble Rummage", ["quest:92014"] = "Fox Hole", ["quest:92015"] = "Area Denial Skunks", ["quest:92017"] = "Cleansing Winds", ["quest:92064"] = "Tree Free", ["quest:92100"] = "Anywhere But Here", ["quest:92111"] = "Of Friend and Fur", ["quest:92147"] = "Highfeather Helper", ["quest:92169"] = "Paying Back the Pact", ["quest:92171"] = "Taking to New Heights", ["quest:92317"] = "Stolen Life", ["quest:92328"] = "Siegecraft", ["quest:92335"] = "Ashes of the Legion Ascent", ["quest:92446"] = "Head Scratcher", ["quest:92449"] = "Blight No More", ["quest:92500"] = "A Bit of the Sky", ["quest:92533"] = "Twisted Tools", ["quest:92591"] = "Final Death", ["quest:92592"] = "Final Death", ["quest:92593"] = "Avalanche of Corruption", ["quest:92594"] = "Kindling, Kinda", ["quest:92609"] = "Feathers in Flight", ["quest:92612"] = "Aid from Moonglade", ["quest:92702"] = "Branch Out", ["quest:92959"] = "The Dying Ancients", ["quest:92960"] = "Siphoned Ephemeral Essence", ["quest:93197"] = "Mending Communications", ["quest:93383"] = "Contents Under Pressure", ["quest:93407"] = "A Thorn in the Paw", ["quest:93584"] = "Cult Closure", ["quest:93615"] = "Kits and Cats", ["quest:93617"] = "Prey and Predator", ["quest:93747"] = "Violence Into Verdure", ["quest:93759"] = "The Bounty of Nature", ["quest:93773"] = "The Pact", ["quest:93825"] = "Barkbound Blessings", ["quest:93826"] = "Deal Dread to Deadwood", ["quest:93827"] = "Windswept Wards", ["quest:93831"] = "Sweetpaw Jam", ["quest:93952"] = "Balance Through Strength", ["quest:94479"] = "One Person's Trash", ["quest:94782"] = "The Western Post", ["quest:94832"] = "Belle's Ring", ["quest:95006"] = "Stolen Power", ["quest:95218"] = "More of the Same", ["quest:95248"] = "To the Summit of Eternity", ["quest:95316"] = "The Experimental Method", ["quest:95317"] = "Notation, Notation, Notation", ["quest:95318"] = "Taste of Ash", ["quest:95319"] = "Crystalline Collection", ["quest:95320"] = "A Curious Question", ["quest:95378"] = "The Hydra's Head", ["quest:95379"] = "A Revenge So Sweet", ["quest:95380"] = "A Prolific Source", ["quest:95568"] = "Seeds for a New Season", ["quest:95569"] = "Hope for Hatchlings", ["quest:95611"] = "Rites of Respect", ["quest:95766"] = "Fine Feathered Friend", ["quest:95793"] = "Stemming the Demon Tide", ["quest:96003"] = "Drawing Down the Malevolent", ["quest:96025"] = "As the Crow Flies", ["quest:96131"] = "An Oldstone But An Old Friend", ["quest:96145"] = "Past Wing and Claw", ["quest:96209"] = "The Ancient, Orokai", ["quest:96252"] = "Tarnished Treasures", ["quest:96255"] = "Amalgamated Marrow", ["quest:96262"] = "Prickly Pinecones", ["quest:96296"] = "Fetid Corruption", ["quest:96321"] = "The Dying God", ["quest:96322"] = "A Revenge Now Bitter", ["quest:96435"] = "A Fitting End", ["quest:96550"] = "Battle Recall", ["quest:96559"] = "Supply Drop", ["quest:96616"] = "Herbs for the Bruised and Weary", ["quest:96622"] = "A Rest Without Pain", ["quest:96796"] = "Woods Workshop", ["quest:96830"] = "Farsight Guided", ["quest:96833"] = "Venom Maws", ["quest:96930"] = "The Capricious Corvid", ["quest:96931"] = "Heading Up the Mountain", ["quest:96939"] = "The Balance of Life and Death", ["quest:96957"] = "Bone Sweet Bone", ["quest:96959"] = "Blademaster's Bonfires", ["quest:96964"] = "A Clever Creature", ["quest:96971"] = "To Outfox a Demon", ["quest:96978"] = "Violent Venison", ["quest:96979"] = "Sacred Refreshment", ["quest:96991"] = "Trail Assist", ["quest:96992"] = "Resupply", ["quest:96998"] = "Tribal Colors", ["quest:96999"] = "Wrap Return", ["quest:97009"] = "Maerion's Misery", ["spell:18960"] = "Teleport: Moonglade", ["zone:1411"] = "Durotar", ["zone:1448"] = "Felwood", ["zone:1451"] = "Silithus", ["zone:1452"] = "Winterspring", ["zone:1457"] = "Darnassus" },
-			written = { ["Back to Osi, then the two elders at the back of the burrow. {npc:260661} stands beside Osi, {npc:256660} a little north-west of them, where the recording met him. {npc:260661}'s moss grows around {area:16848}, later in this guide; {npc:256660}'s amulets come from the harpies at the {area:16867}, also later in this guide, and you bring both back here then."] = "Back to Osi, then the two elders at the back of the burrow. Suma Mossmane stands beside Osi, Thobon Sapclaw a little north-west of them, where the recording met him. Suma's moss grows around Elderwild, later in this guide; Thobon's amulets come from the harpies at the Shrine of Aviana, also later in this guide, and you bring both back here then.", ["East from the Cradle towards the {area:16867}, where the Wormwing harpies nest: a corrupted growth on the shrine's western slope starts a quest for {npc:260825}."] = "East from the Cradle towards the Shrine of Aviana, where the Wormwing harpies nest: a corrupted growth on the shrine's western slope starts a quest for Phoebe.", ["Fly down to {npc:260626} for {npc:249235} and {npc:256222}."] = "Fly down to Bluebell for Kaylaena and Ketharas.", ["Into the burrow for the elders, {npc:260661} and {npc:256660}."] = "Into the burrow for the elders, Suma and Thobon.", ["North to {npc:255683}, then {npc:267109} in the ruins south of her."] = "North to Shalla'kal, then Galvinquam in the ruins south of her.", ["North-east across the Cradle to {npc:249234}'s camp at the edge of {area:16866}."] = "North-east across the Cradle to Johun's camp at the edge of Dae'gun.", ["North-east back to {npc:267097}, in the corner of {area:16866} where {npc:263394} stands: the Defiling Hounds around him drop any spikes you still need.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps, and {npc:267439}, an elite (level 61), walks this corner: give them room."] = "North-east back to Maerion Thaelemaches, in the corner of Dae'gun where Bethra'zel stands: the Defiling Hounds around him drop any spikes you still need.\nCareful: Legion Hulks (60, rare elites) stomp through Dae'gun's camps, and Doomguard Xarkul, an elite (level 61), walks this corner: give them room.", ["North-east into the {area:17145}: {npc:267109} rests in the ruins south of {npc:255683}, on your way."] = "North-east into the Cradle of Tranquility: Galvinquam rests in the ruins south of Shalla'kal, on your way.", ["North-east up the slope from the veteran, north of {area:16868}: {npc:244512}'s silphium grows in the meadows there, where the Horde players in our recordings picked it. Then ride west to {area:16848}.\nCareful: Death Wailers (61, rare elites) drift over these slopes: keep out of their way."] = "North-east up the slope from the veteran, north of Mourning's Rest: Ortak's silphium grows in the meadows there, where the Horde players in our recordings picked it. Then ride west to Elderwild.\nCareful: Death Wailers (61, rare elites) drift over these slopes: keep out of their way.", ["North-west over the shrub field to {npc:249235}'s workshop on the slope above it. {quest:91923}, an elite (level 57), patrols the field, and {npc:248709}, an elite ancient (level 56), stands in its middle: give both room. Ghansurok, an elite chimaera (level 61), prowls around the workshop itself: see where he is before you ride up to {npc:249235}."] = "North-west over the shrub field to Kaylaena Springwhisper's workshop on the slope above it. Celastrus the Bitter, an elite (level 57), patrols the field, and Sunderbark, an elite ancient (level 56), stands in its middle: give both room. Ghansurok, an elite chimaera (level 61), prowls around the workshop itself: see where he is before you ride up to Kaylaena.", ["South down the west side of the shrub field to the ancients' outpost. Leave the {npc:248395} for now: their {item:247892} drop only once {npc:248367}'s {quest:91755} is in your log, and the guide brings you back to the shrub field for the leaves and {npc:249235}'s kills together. {npc:260626}, the flight mistress, waits by the outpost; {npc:248367} and {npc:265586} stand with the ancient {npc:248366}."] = "South down the west side of the shrub field to the ancients' outpost. Leave the Tainted Shrubbery for now: their Verdant Leaves drop only once Hyacinth's Leaves to Ligatures is in your log, and the guide brings you back to the shrub field for the leaves and Kaylaena's kills together. Bluebell, the flight mistress, waits by the outpost; Hyacinth and Thylaen stand with the ancient Fraxinus.", ["South to {area:493}'s flight master (the Alliance's at the southern end of the valley, the Horde's at its south-western end) and fly to {area:2255} for {npc:249235}'s parts order."] = "South to Moonglade's flight master (the Alliance's at the southern end of the valley, the Horde's at its south-western end) and fly to Everlook for Kaylaena's parts order.", ["South-west to {npc:252457}, in the middle of {area:16866}: drain him with the eye first, as {npc:263394}, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you."] = "South-west to Mazzogore, in the middle of Dae'gun: drain him with the eye first, as Bethra'zel, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you.", ["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\n{npc:40833}'s staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us."] = "The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). Ve'han Talongrasp, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nTiala's staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us.", ["The Rustleaf Foxes are thick in the woods around {npc:249234}'s camp.\nCareful: {npc:255183} (61, rare) walks the woods north of the camp, and a {npc:256830} (60, rare) can turn up there too: leave them be."] = "The Rustleaf Foxes are thick in the woods around Johun's camp.\nCareful: Jezerelle the Swaying (61, rare) walks the woods north of the camp, and a Bannerwing Survivor (60, rare) can turn up there too: leave them be.", ["The Wormwing harpies nest on the slopes north-west of the shrine. They drop the pinfeathers and {npc:256660}'s amulets; the bangles lie in their nests, the {object:650219} in a nest on the western slope, and {npc:260826}, who has Omnuron's spear, is among them. The corrupted knots grow on the trees just north-west of the shrine."] = "The Wormwing harpies nest on the slopes north-west of the shrine. They drop the pinfeathers and Thobon's amulets; the bangles lie in their nests, the Jewel of the Horizon in a nest on the western slope, and Zarrat Wormwing, who has Omnuron's spear, is among them. The corrupted knots grow on the trees just north-west of the shrine.", ["The moss for {npc:260661} grows around {area:16848}: by the outposts and on the slopes north of them."] = "The moss for Suma grows around Elderwild: by the outposts and on the slopes north of them.", ["The seeds and the owl eggs lie on the slopes between the Hermit's Abode and the road you came in on: search north-east up towards {npc:266803} and {npc:266802}."] = "The seeds and the owl eggs lie on the slopes between the Hermit's Abode and the road you came in on: search north-east up towards Quintus and Thark.", ["The worker {npc:244517} means is a peasant just north of her; {npc:264521} stands between them."] = "The worker Sefira means is a peasant just north of her; Daythor Brellan stands between them.", ["{npc:11802} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "Dendrite stands upstairs in his building: go up inside, the arrow cannot tell the floors apart.", ["{npc:228216} stands between {area:2255}'s two flight masters. Her crate holds fragile cells that fizzle out in time and when knocked about: fly straight back to the {area:16853} and take it to {npc:249235} without detours or fights (about four minutes in the recording). If it fizzles out anyway, {npc:228216} fills it again."] = "Nami stands between Everlook's two flight masters. Her crate holds fragile cells that fizzle out in time and when knocked about: fly straight back to the Tainted Foothills and take it to Kaylaena without detours or fights (about four minutes in the recording). If it fizzles out anyway, Nami fills it again.", ["{npc:244512}'s poultice is for two of the outpost's wounded: {npc:265895} lies at the north end of {area:16848}, {npc:265862} just south of {npc:244512}."] = "Ortak's poultice is for two of the outpost's wounded: Maruke lies at the north end of Elderwild, Enho Runehoof just south of Ortak.", ["{npc:249051}"] = "Celastrus", ["{npc:249234}'s camp"] = "Johun's camp", ["{npc:249235}'s workshop"] = "Kaylaena's workshop", ["{npc:254915}, at the Summit, for {npc:263406}'s message."] = "Thisalee Crow, at the Summit, for Elaena's message.", ["{npc:254915}, next to {npc:40833} at the Summit."] = "Thisalee Crow, next to Tiala at the Summit.", ["{npc:255683} and {npc:267109}"] = "Shalla'kal and Galvinquam", ["{npc:255773}, the second kitten, plays just west of {npc:249234}'s camp."] = "Brie, the second kitten, plays just west of Johun's camp.", ["{npc:263394}"] = "Bethra'zel", ["{npc:263394} and {npc:252457} are level 60 elites until {npc:263394} is drained. {npc:267439}, a level 61 elite, patrols this corner of {area:16866}.\nLegion Hulks (level 60 rare elites) roam {area:16866}'s camps."] = "Bethra'zel and Mazzogore are level 60 elites until Bethra'zel is drained. Doomguard Xarkul, a level 61 elite, patrols this corner of Dae'gun.\nLegion Hulks (level 60 rare elites) roam Dae'gun's camps.", ["{npc:263394} and {npc:252457} are level 60 elites until {npc:263406}'s eye drains them: drain each one first, then fight it. Drained, they are no longer elite and you can take them alone; players in our recordings killed both once drained."] = "Bethra'zel and Mazzogore are level 60 elites until Elaena's eye drains them: drain each one first, then fight it. Drained, they are no longer elite and you can take them alone; players in our recordings killed both once drained.", ["{npc:263406}, {npc:249052} and {npc:267121}"] = "Elaena, Witherbeard and Yashiro", ["{npc:264521} and {npc:244517}"] = "Daythor Brellan and Sefira", ["{npc:265895} and {npc:265862}"] = "Maruke and Enho", ["{quest:1123}'s house stands in {area:2361}, a short walk from {npc:11802}: hand her the letter from {zone:1457} on the way to the flight master."] = "Rabine Saturna's house stands in Nighthaven, a short walk from Dendrite: hand her the letter from Darnassus on the way to the flight master.", ["{quest:96796}: for {npc:249235}, on the way"] = "Woods Workshop: for Kaylaena, on the way" },
+			names = { ["area:16848"] = "Elderwild", ["area:16849"] = "Summit of Eternity", ["area:16853"] = "Tainted Foothills", ["area:16866"] = "Dae'gun", ["area:16867"] = "Shrine of Aviana", ["area:16868"] = "Mourning's Rest", ["area:17050"] = "Felblood Scar", ["area:17144"] = "Malorne's Retreat", ["area:17145"] = "Cradle of Tranquility", ["area:1769"] = "Timbermaw Hold", ["area:2249"] = "Frostwhisper Gorge", ["area:2255"] = "Everlook", ["area:2256"] = "Darkwhisper Gorge", ["area:2361"] = "Nighthaven", ["area:367"] = "Sen'jin Village", ["area:493"] = "Moonglade", ["area:616"] = "Mount Hyjal", ["area:87"] = "Goldshire", ["item:247892"] = "Verdant Leaves", ["item:253249"] = "Horde Flag", ["item:262802"] = "Moonveil Moss", ["item:267289"] = "Scarlet Dart Tuber", ["item:269944"] = "Bag of Enchanted Seeds", ["item:272936"] = "Deadwood Key", ["item:274411"] = "Survivor's Torch", ["item:274979"] = "Hyjal Silphium", ["item:276145"] = "Explosive Runeshard", ["npc:10201"] = "Lady Hederine", ["npc:11118"] = "Innkeeper Vizzie", ["npc:11802"] = "Dendrite Starblaze", ["npc:13220"] = "Layo Starstrike", ["npc:216289"] = "Orokai", ["npc:228216"] = "Nami", ["npc:2329"] = "Michelle Belle", ["npc:243509"] = "Noxious Slime", ["npc:243815"] = "Sebelia", ["npc:243855"] = "Toron Rockhoof", ["npc:244425"] = "Barkskin Matriarch", ["npc:244511"] = "Zet'gan", ["npc:244512"] = "Ortak Lomgok", ["npc:244517"] = "Sefira Everbright", ["npc:248041"] = "Hyjal Stag", ["npc:248366"] = "Fraxinus", ["npc:248367"] = "Hyacinth", ["npc:248395"] = "Tainted Shrubbery", ["npc:248709"] = "Sunderbark", ["npc:249051"] = "Celastrus the Bitter", ["npc:249052"] = "Witherbeard", ["npc:249053"] = "Hyjal Owl", ["npc:249226"] = "Death Wailer", ["npc:249228"] = "Fleshflay Ravener", ["npc:249229"] = "Felguard Sentinel", ["npc:249230"] = "Defiling Hound", ["npc:249234"] = "Johun \"Punchy\" Dillas", ["npc:249235"] = "Kaylaena Springwhisper", ["npc:249238"] = "Legion Hulk", ["npc:249247"] = "Forgotten Soldier", ["npc:249490"] = "Wildbreath Chimaerok", ["npc:249491"] = "Mountain Squallclimber", ["npc:249549"] = "Fenwick Togglespring", ["npc:249968"] = "Hnaz Blunderflame", ["npc:252063"] = "Deadwood Den Guardian", ["npc:252457"] = "Mazzogore", ["npc:254131"] = "Skylord Omnuron", ["npc:254501"] = "Tree Branch", ["npc:254915"] = "Thisalee Crow", ["npc:255009"] = "Veteran of the Third War", ["npc:255183"] = "Jezerelle the Swaying", ["npc:255683"] = "Shalla'kal", ["npc:255691"] = "Spectral Frostwyrm", ["npc:255693"] = "Kala'th", ["npc:255771"] = "Whisperfur", ["npc:255773"] = "Brie", ["npc:256222"] = "Ketharas", ["npc:256646"] = "Osi Mistpaw", ["npc:256660"] = "Thobon Sapclaw", ["npc:256809"] = "Predatory Hyjal Stag", ["npc:256830"] = "Bannerwing Survivor", ["npc:256978"] = "Brerufa", ["npc:257753"] = "Curious Crow", ["npc:259695"] = "Renalard", ["npc:259874"] = "Deadwood Warden", ["npc:260148"] = "Scourge Reanimator", ["npc:260422"] = "Ashen Acolyte", ["npc:260440"] = "Brashann Grimdark", ["npc:260626"] = "Bluebell", ["npc:260661"] = "Suma Mossmane", ["npc:260674"] = "Ve'han Talongrasp", ["npc:260825"] = "Phoebe Highfeather", ["npc:260826"] = "Zarrat Wormwing", ["npc:262036"] = "Ruined Ballista", ["npc:263394"] = "Bethra'zel the Feeble", ["npc:263406"] = "Elaena Moonwhisper", ["npc:263757"] = "Felflick", ["npc:264089"] = "Eluneth", ["npc:264306"] = "Awakened Fel Ash Slime", ["npc:264521"] = "Daythor Brellan", ["npc:264795"] = "Marn Euhorn", ["npc:265026"] = "Murkborn Elemental", ["npc:265586"] = "Thylaen", ["npc:265788"] = "Kal'tinzan", ["npc:265862"] = "Enho Runehoof", ["npc:265895"] = "Maruke", ["npc:266802"] = "Thark Gorax", ["npc:266803"] = "Quintus Wainworth", ["npc:266886"] = "Ruined Flying Machine", ["npc:266887"] = "Ruined Catapult", ["npc:267097"] = "Maerion Thaelemaches", ["npc:267109"] = "Galvinquam Leafsyre", ["npc:267113"] = "Marrosis", ["npc:267121"] = "Yashiro", ["npc:267158"] = "Jereman", ["npc:267439"] = "Doomguard Xarkul", ["npc:268168"] = "Lisbael Highfeather", ["npc:278305"] = "Velician", ["npc:3187"] = "Tai'tasi", ["npc:40833"] = "Tiala Whitemane", ["npc:41861"] = "Fayran Elthas", ["npc:7428"] = "Frostmaul Giant", ["npc:7463"] = "Hederine Slayer", ["object:650219"] = "Jewel of the Horizon", ["object:656786"] = "Troll Remains", ["quest:1123"] = "Rabine Saturna", ["quest:1124"] = "Wasteland", ["quest:90487"] = "Ancient Allies", ["quest:90647"] = "The Staff of the Mountain", ["quest:90702"] = "Disturbed Grave", ["quest:90750"] = "More Work?", ["quest:90865"] = "Eyes of the Watchers", ["quest:91688"] = "To the Summit of Eternity", ["quest:91696"] = "Open Season", ["quest:91697"] = "Meet the Elders", ["quest:91698"] = "Barkskin Breakout", ["quest:91754"] = "Rub Some Dirt In It", ["quest:91755"] = "Leaves to Ligatures", ["quest:91770"] = "Bark Bite", ["quest:91794"] = "Flags of Our Forebears", ["quest:91881"] = "The Western Post", ["quest:91883"] = "Spear of the Skylord", ["quest:91923"] = "Celastrus the Bitter", ["quest:92008"] = "Premiere Parts", ["quest:92009"] = "Crate Expectations", ["quest:92011"] = "Rubble Rummage", ["quest:92014"] = "Fox Hole", ["quest:92015"] = "Area Denial Skunks", ["quest:92017"] = "Cleansing Winds", ["quest:92064"] = "Tree Free", ["quest:92100"] = "Anywhere But Here", ["quest:92111"] = "Of Friend and Fur", ["quest:92147"] = "Highfeather Helper", ["quest:92169"] = "Paying Back the Pact", ["quest:92171"] = "Taking to New Heights", ["quest:92317"] = "Stolen Life", ["quest:92328"] = "Siegecraft", ["quest:92335"] = "Ashes of the Legion Ascent", ["quest:92446"] = "Head Scratcher", ["quest:92449"] = "Blight No More", ["quest:92500"] = "A Bit of the Sky", ["quest:92533"] = "Twisted Tools", ["quest:92591"] = "Final Death", ["quest:92592"] = "Final Death", ["quest:92593"] = "Avalanche of Corruption", ["quest:92594"] = "Kindling, Kinda", ["quest:92609"] = "Feathers in Flight", ["quest:92612"] = "Aid from Moonglade", ["quest:92702"] = "Branch Out", ["quest:92959"] = "The Dying Ancients", ["quest:92960"] = "Siphoned Ephemeral Essence", ["quest:93197"] = "Mending Communications", ["quest:93383"] = "Contents Under Pressure", ["quest:93407"] = "A Thorn in the Paw", ["quest:93584"] = "Cult Closure", ["quest:93615"] = "Kits and Cats", ["quest:93617"] = "Prey and Predator", ["quest:93747"] = "Violence Into Verdure", ["quest:93759"] = "The Bounty of Nature", ["quest:93773"] = "The Pact", ["quest:93825"] = "Barkbound Blessings", ["quest:93826"] = "Deal Dread to Deadwood", ["quest:93827"] = "Windswept Wards", ["quest:93831"] = "Sweetpaw Jam", ["quest:93952"] = "Balance Through Strength", ["quest:94479"] = "One Person's Trash", ["quest:94782"] = "The Western Post", ["quest:94832"] = "Belle's Ring", ["quest:95006"] = "Stolen Power", ["quest:95218"] = "More of the Same", ["quest:95248"] = "To the Summit of Eternity", ["quest:95316"] = "The Experimental Method", ["quest:95317"] = "Notation, Notation, Notation", ["quest:95318"] = "Taste of Ash", ["quest:95319"] = "Crystalline Collection", ["quest:95320"] = "A Curious Question", ["quest:95378"] = "The Hydra's Head", ["quest:95379"] = "A Revenge So Sweet", ["quest:95380"] = "A Prolific Source", ["quest:95568"] = "Seeds for a New Season", ["quest:95569"] = "Hope for Hatchlings", ["quest:95611"] = "Rites of Respect", ["quest:95766"] = "Fine Feathered Friend", ["quest:95793"] = "Stemming the Demon Tide", ["quest:96003"] = "Drawing Down the Malevolent", ["quest:96025"] = "As the Crow Flies", ["quest:96131"] = "An Oldstone But An Old Friend", ["quest:96145"] = "Past Wing and Claw", ["quest:96209"] = "The Ancient, Orokai", ["quest:96252"] = "Tarnished Treasures", ["quest:96255"] = "Amalgamated Marrow", ["quest:96262"] = "Prickly Pinecones", ["quest:96296"] = "Fetid Corruption", ["quest:96302"] = "Arch Absolution", ["quest:96321"] = "The Dying God", ["quest:96322"] = "A Revenge Now Bitter", ["quest:96435"] = "A Fitting End", ["quest:96550"] = "Battle Recall", ["quest:96559"] = "Supply Drop", ["quest:96616"] = "Herbs for the Bruised and Weary", ["quest:96622"] = "A Rest Without Pain", ["quest:96796"] = "Woods Workshop", ["quest:96830"] = "Farsight Guided", ["quest:96833"] = "Venom Maws", ["quest:96930"] = "The Capricious Corvid", ["quest:96931"] = "Heading Up the Mountain", ["quest:96939"] = "The Balance of Life and Death", ["quest:96957"] = "Bone Sweet Bone", ["quest:96959"] = "Blademaster's Bonfires", ["quest:96964"] = "A Clever Creature", ["quest:96971"] = "To Outfox a Demon", ["quest:96978"] = "Violent Venison", ["quest:96979"] = "Sacred Refreshment", ["quest:96991"] = "Trail Assist", ["quest:96992"] = "Resupply", ["quest:96998"] = "Tribal Colors", ["quest:96999"] = "Wrap Return", ["quest:97009"] = "Maerion's Misery", ["quest:97010"] = "Blind Vengeance", ["spell:18960"] = "Teleport: Moonglade", ["zone:1411"] = "Durotar", ["zone:1448"] = "Felwood", ["zone:1451"] = "Silithus", ["zone:1452"] = "Winterspring", ["zone:1457"] = "Darnassus" },
+			written = { ["Back to Osi, then the two elders at the back of the burrow. {npc:260661} stands beside Osi, {npc:256660} a little north-west of them, where the recording met him. {npc:260661}'s moss grows around {area:16848}, later in this guide; {npc:256660}'s amulets come from the harpies at the {area:16867}, also later in this guide, and you bring both back here then."] = "Back to Osi, then the two elders at the back of the burrow. Suma Mossmane stands beside Osi, Thobon Sapclaw a little north-west of them, where the recording met him. Suma's moss grows around Elderwild, later in this guide; Thobon's amulets come from the harpies at the Shrine of Aviana, also later in this guide, and you bring both back here then.", ["Back to {npc:256978} outside the burrow's mouth for {quest:91696}, then inside to the elders, {npc:260661} and {npc:256660}."] = "Back to Brerufa outside the burrow's mouth for Open Season, then inside to the elders, Suma and Thobon.", ["East from the Cradle towards the {area:16867}, where the Wormwing harpies nest: a corrupted growth on the shrine's western slope starts a quest for {npc:260825}."] = "East from the Cradle towards the Shrine of Aviana, where the Wormwing harpies nest: a corrupted growth on the shrine's western slope starts a quest for Phoebe.", ["Fly down to {npc:260626} for {npc:249235} and {npc:256222}."] = "Fly down to Bluebell for Kaylaena and Ketharas.", ["North to {npc:255683}, then {npc:267109} in the ruins south of her."] = "North to Shalla'kal, then Galvinquam in the ruins south of her.", ["North-east across the Cradle to {npc:249234}'s camp at the edge of {area:16866}."] = "North-east across the Cradle to Johun's camp at the edge of Dae'gun.", ["North-east back to {npc:267097}, in the corner of {area:16866} where {npc:263394} stands: the Defiling Hounds around him drop any spikes you still need.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps, and {npc:267439}, an elite (level 61), walks this corner: give them room."] = "North-east back to Maerion Thaelemaches, in the corner of Dae'gun where Bethra'zel stands: the Defiling Hounds around him drop any spikes you still need.\nCareful: Legion Hulks (60, rare elites) stomp through Dae'gun's camps, and Doomguard Xarkul, an elite (level 61), walks this corner: give them room.", ["North-east into the {area:17145}: {npc:267109} rests in the ruins south of {npc:255683}, on your way."] = "North-east into the Cradle of Tranquility: Galvinquam rests in the ruins south of Shalla'kal, on your way.", ["North-east up the slope from the veteran, north of {area:16868}: {npc:244512}'s silphium grows in the meadows there, where the Horde players in our recordings picked it. Then ride west to {area:16848}.\nCareful: Death Wailers (61, rare elites) drift over these slopes: keep out of their way."] = "North-east up the slope from the veteran, north of Mourning's Rest: Ortak's silphium grows in the meadows there, where the Horde players in our recordings picked it. Then ride west to Elderwild.\nCareful: Death Wailers (61, rare elites) drift over these slopes: keep out of their way.", ["North-west over the shrub field to {npc:249235}'s workshop on the slope above it. {quest:91923}, an elite (level 57), patrols the field, and {npc:248709}, an elite ancient (level 56), stands in its middle: give both room. Ghansurok, an elite chimaera (level 61), prowls around the workshop itself: see where he is before you ride up to {npc:249235}."] = "North-west over the shrub field to Kaylaena Springwhisper's workshop on the slope above it. Celastrus the Bitter, an elite (level 57), patrols the field, and Sunderbark, an elite ancient (level 56), stands in its middle: give both room. Ghansurok, an elite chimaera (level 61), prowls around the workshop itself: see where he is before you ride up to Kaylaena.", ["Ride north-east to Archimonde's remains and let {npc:264795}'s incense ward the air around them, keeping west of the Blackthorne elites."] = "Ride north-east to Archimonde's remains and let Marn's incense ward the air around them, keeping west of the Blackthorne elites.", ["South down the west side of the shrub field to the ancients' outpost. Leave the {npc:248395} for now: their {item:247892} drop only once {npc:248367}'s {quest:91755} is in your log, and the guide brings you back to the shrub field for the leaves and {npc:249235}'s kills together. {npc:260626}, the flight mistress, waits by the outpost; {npc:248367} and {npc:265586} stand with the ancient {npc:248366}."] = "South down the west side of the shrub field to the ancients' outpost. Leave the Tainted Shrubbery for now: their Verdant Leaves drop only once Hyacinth's Leaves to Ligatures is in your log, and the guide brings you back to the shrub field for the leaves and Kaylaena's kills together. Bluebell, the flight mistress, waits by the outpost; Hyacinth and Thylaen stand with the ancient Fraxinus.", ["South to {area:493}'s flight master (the Alliance's at the southern end of the valley, the Horde's at its south-western end) and fly to {area:2255} for {npc:249235}'s parts order."] = "South to Moonglade's flight master (the Alliance's at the southern end of the valley, the Horde's at its south-western end) and fly to Everlook for Kaylaena's parts order.", ["South-west to {npc:252457}, in the middle of {area:16866}: drain him with the eye first, as {npc:263394}, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you."] = "South-west to Mazzogore, in the middle of Dae'gun: drain him with the eye first, as Bethra'zel, then kill him. Undrained, he is a level 60 elite.\nCareful: Doomguards (elites, 58-59) stand around him: pull him out to you.", ["The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\n{npc:40833}'s staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff, and the thorn seeds lie in the woods there."] = "The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). Ve'han Talongrasp, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nTiala's staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff, and the thorn seeds lie in the woods there.", ["The Rustleaf Foxes are thick in the woods around {npc:249234}'s camp.\nCareful: {npc:255183} (61, rare) walks the woods north of the camp, and a {npc:256830} (60, rare) can turn up there too: leave them be."] = "The Rustleaf Foxes are thick in the woods around Johun's camp.\nCareful: Jezerelle the Swaying (61, rare) walks the woods north of the camp, and a Bannerwing Survivor (60, rare) can turn up there too: leave them be.", ["The Wormwing harpies nest on the slopes north-west of the shrine. They drop the pinfeathers and {npc:256660}'s amulets; the bangles lie in their nests, the {object:650219} in a nest on the western slope, and {npc:260826}, who has Omnuron's spear, is among them. The corrupted knots grow on the trees just north-west of the shrine."] = "The Wormwing harpies nest on the slopes north-west of the shrine. They drop the pinfeathers and Thobon's amulets; the bangles lie in their nests, the Jewel of the Horizon in a nest on the western slope, and Zarrat Wormwing, who has Omnuron's spear, is among them. The corrupted knots grow on the trees just north-west of the shrine.", ["The moss for {npc:260661} grows around {area:16848}: by the outposts and on the slopes north of them."] = "The moss for Suma grows around Elderwild: by the outposts and on the slopes north of them.", ["The seeds and the owl eggs lie on the slopes between the Hermit's Abode and the road you came in on: search north-east up towards {npc:266803} and {npc:266802}."] = "The seeds and the owl eggs lie on the slopes between the Hermit's Abode and the road you came in on: search north-east up towards Quintus and Thark.", ["The worker {npc:244517} means is a peasant just north of her; {npc:264521} stands between them."] = "The worker Sefira means is a peasant just north of her; Daythor Brellan stands between them.", ["{npc:11802} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "Dendrite stands upstairs in his building: go up inside, the arrow cannot tell the floors apart.", ["{npc:228216} stands between {area:2255}'s two flight masters. Her crate holds fragile cells that fizzle out in time and when knocked about: fly straight back to the {area:16853} and take it to {npc:249235} without detours or fights (about four minutes in the recording). If it fizzles out anyway, {npc:228216} fills it again."] = "Nami stands between Everlook's two flight masters. Her crate holds fragile cells that fizzle out in time and when knocked about: fly straight back to the Tainted Foothills and take it to Kaylaena without detours or fights (about four minutes in the recording). If it fizzles out anyway, Nami fills it again.", ["{npc:244512}'s poultice is for two of the outpost's wounded: {npc:265895} lies at the north end of {area:16848}, {npc:265862} just south of {npc:244512}."] = "Ortak's poultice is for two of the outpost's wounded: Maruke lies at the north end of Elderwild, Enho Runehoof just south of Ortak.", ["{npc:249051}"] = "Celastrus", ["{npc:249234}'s camp"] = "Johun's camp", ["{npc:249235}'s workshop"] = "Kaylaena's workshop", ["{npc:254915}, at the Summit, for {npc:263406}'s message."] = "Thisalee Crow, at the Summit, for Elaena's message.", ["{npc:254915}, next to {npc:40833} at the Summit."] = "Thisalee Crow, next to Tiala at the Summit.", ["{npc:255683} and {npc:267109}"] = "Shalla'kal and Galvinquam", ["{npc:255773}, the second kitten, plays just west of {npc:249234}'s camp."] = "Brie, the second kitten, plays just west of Johun's camp.", ["{npc:263394}"] = "Bethra'zel", ["{npc:263394} and {npc:252457} are level 60 elites until {npc:263394} is drained. {npc:267439}, a level 61 elite, patrols this corner of {area:16866}.\nLegion Hulks (level 60 rare elites) roam {area:16866}'s camps."] = "Bethra'zel and Mazzogore are level 60 elites until Bethra'zel is drained. Doomguard Xarkul, a level 61 elite, patrols this corner of Dae'gun.\nLegion Hulks (level 60 rare elites) roam Dae'gun's camps.", ["{npc:263394} and {npc:252457} are level 60 elites until {npc:263406}'s eye drains them: drain each one first, then fight it. Drained, they are no longer elite and you can take them alone; players in our recordings killed both once drained."] = "Bethra'zel and Mazzogore are level 60 elites until Elaena's eye drains them: drain each one first, then fight it. Drained, they are no longer elite and you can take them alone; players in our recordings killed both once drained.", ["{npc:263406}, {npc:249052} and {npc:267121}"] = "Elaena, Witherbeard and Yashiro", ["{npc:264521} and {npc:244517}"] = "Daythor Brellan and Sefira", ["{npc:265895} and {npc:265862}"] = "Maruke and Enho", ["{quest:1123}'s house stands in {area:2361}, a short walk from {npc:11802}: hand her the letter from {zone:1457} on the way to the flight master."] = "Rabine Saturna's house stands in Nighthaven, a short walk from Dendrite: hand her the letter from Darnassus on the way to the flight master.", ["{quest:96796}: for {npc:249235}, on the way"] = "Woods Workshop: for Kaylaena, on the way" },
 			steps = {
 				{
 					title = "Into {area:616}",
-					note = "New in Forever: this guide follows what players did on {area:616}. If a step is wrong, tell us on Polestar's Discord or GitHub and name the step.\n{area:616} lies south of {zone:1452}. Fly to {area:2255} (from Theramore on the Alliance route; the Horde route already ends there), bind your Hearthstone at the inn (partway through this guide {npc:256222} sends you to {area:493}, and the way there starts in {area:2255}), then ride south down the road through {area:2249} and on through {area:2256}, which leads up into {area:616}.\nCareful: elites stand along the whole way in. Frostmaul Giants and Preservers (59-60) flank the road through {area:2249}, and Hederine Slayers, Initiates and Manastalkers (57-58) line {area:2256} from its mouth to the zone line, with {npc:10201} (61) on its east side. Follow the arrows' line at full speed, never stop or fight on the way, and don't turn off it.",
+					note = "New in Forever: this guide follows what players did on {area:616}. If a step is wrong, tell us on Polestar's Discord or GitHub and name the step.\n{area:616} lies south of {zone:1452}. Fly to {area:2255} (both routes already end there), bind your Hearthstone at the inn (partway through this guide {npc:256222} sends you to {area:493}, and the way there starts in {area:2255}), then ride south down the road through {area:2249} and on through {area:2256}, which leads up into {area:616}.\nCareful: elites stand along the whole way in. Frostmaul Giants and Preservers (59-60) flank the road through {area:2249}, and Hederine Slayers, Initiates and Manastalkers (57-58) line {area:2256} from its mouth to the zone line, with {npc:10201} (61) on its east side. Follow the arrows' line at full speed, never stop or fight on the way, and don't turn off it.",
 					when = { { k = "zone", neg = true, name = "Mount Hyjal", area = 616 } },
 					goals = {
 						{ t = "fly", location = "Everlook", node = 52, area = 2255, only = { factions = { "Alliance" } } },
@@ -584,6 +592,39 @@ do
 					},
 				},
 				{
+					title = "Prickly pinecones",
+					note = "The pinecones lie under the healthy trees on the scar's south-western rim, west of the {npc:257753}.",
+					goals = {
+						{ t = "collect", quest = 96262, title = "Prickly Pinecones", item = 273304, itemName = "Prickly Pinecone", count = 10, oi = 1, map = 2482, x = 40, y = 83.5, spotsPacked = "39.9,83.49,,0;39.96,83.03,,0;39.99,84.66,,0;41.65,86.66,,0;42.73,87.87,,0;51.07,86.72,,0", from = "Prickly Pinecone", fromKind = "object", fromId = 651048 },
+					},
+				},
+				{
+					title = "{npc:278305}",
+					note = "West across the slope from the pinecones: {npc:278305} waits alone.",
+					goals = {
+						{ t = "accept", quest = 96321, title = "The Dying God", npc = 278305, npcName = "Velician", qlvl = 58, map = 2482, x = 36.63, y = 78.29, z = 1173.3, note = "{quest:96321}" },
+					},
+				},
+				{
+					title = "Finish the slime ooze",
+					note = "The slimes are thickest in the scar's south-western corner, on your way back east to the {npc:257753}.",
+					when = { { k = "has", neg = true, n = 8, item = 273008 } },
+					goals = {
+						{ t = "collect", quest = 95380, title = "A Prolific Source", item = 273008, itemName = "Fel-Slime Ooze", count = 8, oi = 1, map = 2482, x = 44.5, y = 83.5, spotsPacked = "46.14,81.24,,154;40.16,80.24,,15", from = "Noxious Slime", fromKind = "npc", fromId = 243509 },
+					},
+				},
+				{
+					title = "The {npc:257753}",
+					label = "crow-ooze",
+					goals = {
+						{ t = "turnin", quest = 95380, title = "A Prolific Source", npc = 257753, npcName = "Curious Crow", map = 2482, x = 48.03, y = 85.82, z = 1119.2, spotsPacked = "48.2,85.8,1119.2,15,3" },
+						{ t = "turnin", quest = 96262, title = "Prickly Pinecones", npc = 257753, npcName = "Curious Crow", map = 2482, x = 48.03, y = 85.82, z = 1119.2, spotsPacked = "48.2,85.8,1119.2,15,3" },
+						{ t = "accept", quest = 95316, title = "The Experimental Method", npc = 257753, npcName = "Curious Crow", minLevel = 54, qlvl = 57, preAll = { 95380, 96262 }, preTitles = { [95380] = "A Prolific Source", [96262] = "Prickly Pinecones" }, map = 2482, x = 48.03, y = 85.82, z = 1119.2, spotsPacked = "48.2,85.8,1119.2,15,3", note = "{quest:95316}" },
+						{ t = "turnin", quest = 96321, title = "The Dying God", npc = 257753, npcName = "Curious Crow", map = 2482, x = 48.03, y = 85.82, z = 1119.2, spotsPacked = "48.2,85.8,1119.2,15,3" },
+						{ t = "accept", quest = 96131, title = "An Oldstone But An Old Friend", npc = 257753, npcName = "Curious Crow", qlvl = 58, pre = { 96321 }, preTitles = { [96321] = "The Dying God" }, map = 2482, x = 48.03, y = 85.82, z = 1119.2, spotsPacked = "48.2,85.8,1119.2,15,3", note = "{quest:96131}" },
+					},
+				},
+				{
 					title = "{npc:263757}",
 					goals = {
 						{ t = "turnin", quest = 95319, title = "Crystalline Collection", npc = 263757, npcName = "Felflick", map = 2482, x = 49.3, y = 77.1, z = 1122.8, spotsPacked = "49.3,77.1,1122.8,15,1;48.6,73.5,1122.8,15,1,1" },
@@ -599,6 +640,18 @@ do
 						{ t = "collect", quest = 95378, title = "The Hydra's Head", item = 273292, itemName = "Bones of Dazka Shadowsleep", count = 1, oi = 2, map = 2482, x = 47.4, y = 70.59, spotsPacked = "46.6,70.6,,30,5;44.69,68.24,,26,5", lvl = 58, from = "Dazka Shadowsleep", fromKind = "npc", fromId = 260443, fromNpcs = { { npc = 260443, npcName = "Dazka Shadowsleep" } } },
 						{ t = "collect", quest = 95378, title = "The Hydra's Head", item = 273290, itemName = "Bones of Frezzlie Popwhiz", count = 1, oi = 3, map = 2482, x = 42.47, y = 72.63, spotsPacked = "42.47,72.63,,15,1", lvl = 58, from = "Frezzlie Popwhiz", fromKind = "npc", fromId = 260818, fromNpcs = { { npc = 260818, npcName = "Frezzlie Popwhiz" } } },
 						{ t = "kill", quest = 95379, title = "A Revenge So Sweet", target = "Brashann Grimdark", npc = 260440, count = 1, oi = 1, map = 2482, x = 49.49, y = 69.6, spotsPacked = "49.49,69.6,,23,4;49.6,73.5,,63,12", lvl = 58 },
+					},
+				},
+				{
+					title = "The Ashen workstations",
+					note = "While you are in the Ashen camp, destroy the four workstations before heading back south to {npc:263757}.",
+					goals = {
+						{ t = "goto", text = "Slime Workstation", map = 2482, x = 42.5, y = 73.1 },
+						{ t = "goto", text = "Alchemy Workstation", map = 2482, x = 44.3, y = 68.3 },
+						{ t = "goto", text = "Disease Workstation", map = 2482, x = 46.6, y = 68 },
+						{ t = "goto", text = "Vessel Workstation", map = 2482, x = 49.6, y = 69.6 },
+						{ t = "use", item = 273323, itemName = "Slimy Pinecone", map = 2482, x = 42.5, y = 73.1 },
+						{ t = "complete", quest = 95316, title = "The Experimental Method", objs = { { text = "Alchemy Workstation disrupted", count = 1 }, { text = "Slime Workstation disrupted", count = 1 } }, startItem = 273323, startItemName = "Slimy Pinecone" },
 					},
 				},
 				{
@@ -628,54 +681,12 @@ do
 					},
 				},
 				{
-					title = "Prickly pinecones",
-					note = "The pinecones lie under the healthy trees just south of the bone pile, on the scar's south-western rim, and a few east of the Crow.",
-					goals = {
-						{ t = "collect", quest = 96262, title = "Prickly Pinecones", item = 273304, itemName = "Prickly Pinecone", count = 10, oi = 1, map = 2482, x = 40, y = 83.5, spotsPacked = "39.9,83.49,,0;39.96,83.03,,0;39.99,84.66,,0;41.65,86.66,,0;42.73,87.87,,0;51.07,86.72,,0", from = "Prickly Pinecone", fromKind = "object", fromId = 651048 },
-					},
-				},
-				{
 					title = "{npc:263757}",
 					when = { { k = "onquest", q = { 96255 } }, { k = "complete", q = 96255 } },
 					goals = {
 						{ t = "turnin", quest = 96255, title = "Amalgamated Marrow", npc = 263757, npcName = "Felflick", map = 2482, x = 49.3, y = 77.1, z = 1122.8, spotsPacked = "49.3,77.1,1122.8,15,1;48.6,73.5,1122.8,15,1,1" },
 						{ t = "accept", quest = 96322, title = "A Revenge Now Bitter", npc = 263757, npcName = "Felflick", minLevel = 54, qlvl = 58, pre = { 96255 }, preTitles = { [96255] = "Amalgamated Marrow" }, map = 2482, x = 49.3, y = 77.1, z = 1122.8, spotsPacked = "49.3,77.1,1122.8,15,1;48.6,73.5,1122.8,15,1,1", note = "{quest:96322}" },
 						{ t = "complete", quest = 96322, title = "A Revenge Now Bitter", map = 2482, x = 49.3, y = 77.2, note = "{npc:263757}: decide his fate", objs = { { text = "Decide What to do with Felflick", count = 1 } } },
-					},
-				},
-				{
-					title = "Finish the slime ooze",
-					note = "The slimes are thickest in the scar's south-western corner.",
-					when = { { k = "has", neg = true, n = 8, item = 273008 } },
-					goals = {
-						{ t = "collect", quest = 95380, title = "A Prolific Source", item = 273008, itemName = "Fel-Slime Ooze", count = 8, oi = 1, map = 2482, x = 44.5, y = 83.5, spotsPacked = "46.14,81.24,,154;40.16,80.24,,15", from = "Noxious Slime", fromKind = "npc", fromId = 243509 },
-					},
-				},
-				{
-					title = "The {npc:257753}",
-					label = "crow-ooze",
-					goals = {
-						{ t = "turnin", quest = 95380, title = "A Prolific Source", npc = 257753, npcName = "Curious Crow", map = 2482, x = 48.03, y = 85.82, z = 1119.2, spotsPacked = "48.2,85.8,1119.2,15,3" },
-						{ t = "turnin", quest = 96262, title = "Prickly Pinecones", npc = 257753, npcName = "Curious Crow", map = 2482, x = 48.03, y = 85.82, z = 1119.2, spotsPacked = "48.2,85.8,1119.2,15,3" },
-						{ t = "accept", quest = 95316, title = "The Experimental Method", npc = 257753, npcName = "Curious Crow", minLevel = 54, qlvl = 57, preAll = { 95380, 96262 }, preTitles = { [95380] = "A Prolific Source", [96262] = "Prickly Pinecones" }, map = 2482, x = 48.03, y = 85.82, z = 1119.2, spotsPacked = "48.2,85.8,1119.2,15,3", note = "{quest:95316}" },
-					},
-				},
-				{
-					title = "The {npc:257753}",
-					when = { { k = "onquest", q = { 96322 } } },
-					goals = {
-						{ t = "turnin", quest = 96322, title = "A Revenge Now Bitter", npc = 257753, npcName = "Curious Crow", map = 2482, x = 48.03, y = 85.82, z = 1119.2, spotsPacked = "48.2,85.8,1119.2,15,3" },
-					},
-				},
-				{
-					title = "The Ashen workstations",
-					goals = {
-						{ t = "goto", text = "Slime Workstation", map = 2482, x = 42.5, y = 73.1 },
-						{ t = "goto", text = "Alchemy Workstation", map = 2482, x = 44.3, y = 68.3 },
-						{ t = "goto", text = "Disease Workstation", map = 2482, x = 46.6, y = 68 },
-						{ t = "goto", text = "Vessel Workstation", map = 2482, x = 49.6, y = 69.6 },
-						{ t = "use", item = 273323, itemName = "Slimy Pinecone", map = 2482, x = 42.5, y = 73.1 },
-						{ t = "complete", quest = 95316, title = "The Experimental Method", objs = { { text = "Alchemy Workstation disrupted", count = 1 }, { text = "Slime Workstation disrupted", count = 1 } }, startItem = 273323, startItemName = "Slimy Pinecone" },
 					},
 				},
 				{
@@ -687,17 +698,10 @@ do
 					},
 				},
 				{
-					title = "{npc:278305}",
-					note = "West across the slope from the scar: {npc:278305} waits alone.",
-					goals = {
-						{ t = "accept", quest = 96321, title = "The Dying God", npc = 278305, npcName = "Velician", qlvl = 58, map = 2482, x = 36.63, y = 78.29, z = 1173.3, note = "{quest:96321}" },
-					},
-				},
-				{
 					title = "The {npc:257753}",
+					when = { { k = "onquest", q = { 96322 } } },
 					goals = {
-						{ t = "turnin", quest = 96321, title = "The Dying God", npc = 257753, npcName = "Curious Crow", map = 2482, x = 48.03, y = 85.82, z = 1119.2, spotsPacked = "48.2,85.8,1119.2,15,3" },
-						{ t = "accept", quest = 96131, title = "An Oldstone But An Old Friend", npc = 257753, npcName = "Curious Crow", qlvl = 58, pre = { 96321 }, preTitles = { [96321] = "The Dying God" }, map = 2482, x = 48.03, y = 85.82, z = 1119.2, spotsPacked = "48.2,85.8,1119.2,15,3", note = "{quest:96131}" },
+						{ t = "turnin", quest = 96322, title = "A Revenge Now Bitter", npc = 257753, npcName = "Curious Crow", map = 2482, x = 48.24, y = 85.6, z = 1119.2, spotsPacked = "48.2,85.8,1119.2,15,3" },
 					},
 				},
 				{
@@ -824,30 +828,6 @@ do
 					goals = {
 						{ t = "turnin", quest = 96930, title = "The Capricious Corvid", npc = 257753, npcName = "Curious Crow", map = 2482, x = 48.3, y = 86.07, z = 1119.2, spotsPacked = "48.2,85.8,1119.2,15,3" },
 						{ t = "accept", quest = 96931, title = "Heading Up the Mountain", npc = 257753, npcName = "Curious Crow", minLevel = 54, qlvl = 58, pre = { 96930 }, preTitles = { [96930] = "The Capricious Corvid" }, map = 2482, x = 48.3, y = 86.07, z = 1119.2, spotsPacked = "48.2,85.8,1119.2,15,3", note = "{quest:96931}: for the {area:17145}, later in this guide" },
-					},
-				},
-				{
-					title = "{area:17144}",
-					note = "West along the southern slopes to {area:17144}: {npc:249549}, a gnome test pilot, hangs tangled up in a tree. A sturdy branch lies just south of him.",
-					only = { factions = { "Alliance" } },
-					goals = {
-						{ t = "accept", quest = 92702, title = "Branch Out", npc = 249549, npcName = "Fenwick Togglespring", minLevel = 54, qlvl = 56, map = 2482, x = 25.27, y = 76.04, spotsPacked = "25.2,76.2,,15,2", note = "{quest:92702}" },
-						{ t = "collect", quest = 92702, title = "Branch Out", item = 274617, itemName = "Sturdy Tree Branch", count = 1, oi = 1, map = 2482, x = 24.9, y = 77.5, from = "Sturdy Tree Branch", fromKind = "object", fromId = 653120, group = { kind = "elite", lvl = 60, near = true, rank = 1 } },
-						{ t = "turnin", quest = 92702, title = "Branch Out", npc = 249549, npcName = "Fenwick Togglespring", map = 2482, x = 25.15, y = 76.34, spotsPacked = "25.2,76.2,,15,2" },
-						{ t = "accept", quest = 92064, title = "Tree Free", npc = 249549, npcName = "Fenwick Togglespring", minLevel = 54, qlvl = 56, pre = { 92702 }, preTitles = { [92702] = "Branch Out" }, map = 2482, x = 25.15, y = 76.34, spotsPacked = "25.2,76.2,,15,2", note = "{quest:92064}" },
-						{ t = "kill", quest = 92064, title = "Tree Free", target = "Tree Branch", npc = 254501, count = 1, oi = 1, map = 2482, x = 25.27, y = 76.34, spotsPacked = "25.3,76.7,,15,2", lvl = 60, note = "{npc:254501}, above Fenwick's head" },
-						{ t = "turnin", quest = 92064, title = "Tree Free", npc = 249549, npcName = "Fenwick Togglespring", map = 2482, x = 25.15, y = 76.34, spotsPacked = "25.2,76.2,,15,2" },
-						{ t = "accept", quest = 96559, title = "Supply Drop", npc = 249549, npcName = "Fenwick Togglespring", minLevel = 54, qlvl = 57, pre = { 92064 }, preTitles = { [92064] = "Tree Free" }, map = 2482, x = 25.15, y = 76.34, spotsPacked = "25.2,76.2,,15,2", note = "{quest:96559}" },
-					},
-				},
-				{
-					title = "Fenwick's survival pack",
-					note = "His pack fell just north of the tree. Its safety lock takes half a minute to discharge between the two hand-ins.",
-					only = { factions = { "Alliance" } },
-					goals = {
-						{ t = "turnin", quest = 96559, title = "Supply Drop", npc = 254644, npcName = "Personal Survival Pack", map = 2482, x = 25.4, y = 74.49 },
-						{ t = "accept", quest = 93383, title = "Contents Under Pressure", npc = 254644, npcName = "Personal Survival Pack", minLevel = 54, qlvl = 57, pre = { 96559 }, preTitles = { [96559] = "Supply Drop" }, map = 2482, x = 25.4, y = 74.49, note = "{quest:93383}" },
-						{ t = "turnin", quest = 93383, title = "Contents Under Pressure", npc = 254644, npcName = "Personal Survival Pack", map = 2482, x = 25.4, y = 74.49 },
 					},
 				},
 				{
@@ -1004,15 +984,21 @@ do
 					},
 				},
 				{
-					title = "{area:16868}",
-					note = "The Scourge hold the ruins of {area:16868}, east of {area:16848}: Fleshflay Raveners and Forgotten Soldiers everywhere, Eternal Sentries among them.\nCareful: Death Wailers (61, rare elites) drift over {area:16868}: keep out of their way.\nCareful: Grimroot, the elite treant (level 60), walks the slopes on the way in. He leaves you alone unless you hit him: give him room.",
+					title = "{area:16868}: Fleshflay Raveners",
+					note = "The Scourge hold the ruins of {area:16868}, east of {area:16848}. Pull the Fleshflay Raveners along the western edge of the ruins, staying well clear of the patrolling Scourge Reanimators, Death Wailers and Spectral Frostwyrms further east.\nCareful: Death Wailers (61, rare elites) drift over {area:16868} and Grimroot (level 60, elite) walks the slopes west of it: give both room.",
+					goals = {
+						{ t = "kill", quest = 92449, title = "Blight No More", target = "Fleshflay Ravener", npc = 249228, count = 12, oi = 2, map = 2482, x = 21.68, y = 61.34, spotsPacked = "21.68,61.34,,10;22.09,53.44,,10", spread = true, only = { factions = { "Alliance" } } },
+						{ t = "kill", quest = 95026, title = "Blight No More", target = "Fleshflay Ravener", npc = 249228, count = 12, oi = 2, map = 2482, x = 21.68, y = 61.34, spotsPacked = "21.68,61.34,,10;22.09,53.44,,10", spread = true, only = { factions = { "Horde" } } },
+						{ t = "collect", quest = 90702, title = "Disturbed Grave", item = 273642, itemName = "Ring of the Fallen Soldier", count = 1, oi = 1, map = 2482, x = 21.68, y = 61.34, spotsPacked = "21.68,61.34,,10;22.09,53.44,,10", spread = true, only = { factions = { "Alliance" } }, fromNpcs = { { npc = 249228, npcName = "Fleshflay Ravener" } } },
+					},
+				},
+				{
+					title = "{area:16868}: Soldiers and Watchers",
+					note = "Forgotten Soldiers and Eternal Sentries hold the northern and western ruins: pull them one at a time along the western edge.\nCareful: Death Wailers (61, rare elites) drift over {area:16868}: keep out of their way.",
 					goals = {
 						{ t = "kill", quest = 92449, title = "Blight No More", target = "Forgotten Soldier", npc = 249247, count = 3, oi = 1, map = 2482, x = 23.64, y = 52.91, spotsPacked = "22.72,53.78,,41,1,,58;25.48,52,,71,1,,58;22.66,48.72,,18;20.94,58.51,,38", only = { factions = { "Alliance" } } },
-						{ t = "kill", quest = 92449, title = "Blight No More", target = "Fleshflay Ravener", npc = 249228, count = 12, oi = 2, map = 2482, x = 24.26, y = 54.71, spotsPacked = "25.6,54.3,,78,20;22.8,54.4,,36,10;22.7,56.9,,64,13;22.6,51.6,,59,17;26.9,56.5,,55,17;25.9,50.8,,61,18;20.57,59.95,,17,4;26.5,60.5,1322,47,11,1;23.3,47.8,,74,16,1;28.9,49,,48,6,1;31.5,50.5,,15,1,1", lvl = 58, only = { factions = { "Alliance" } } },
 						{ t = "kill", quest = 95026, title = "Blight No More", target = "Forgotten Soldier", npc = 249247, count = 3, oi = 1, map = 2482, x = 21.19, y = 58.28, spotsPacked = "21.19,58.28,,70;23.64,52.91,,15,1,1,58", only = { factions = { "Horde" } } },
-						{ t = "kill", quest = 95026, title = "Blight No More", target = "Fleshflay Ravener", npc = 249228, count = 12, oi = 2, map = 2482, x = 21.07, y = 58.8, spotsPacked = "20.99,60.14,,28,7;22.7,56.9,,64,13;22.8,54.4,,36,10;22.6,51.6,,59,17;25.6,54.3,,78,20;26.5,60.5,1322,47,11;26.9,56.5,,55,17,1;25.9,50.8,,61,18,1;23.3,47.8,,74,16,1;28.9,49,,48,6,1;31.5,50.5,,15,1,1", lvl = 58, only = { factions = { "Horde" } } },
 						{ t = "collect", quest = 90865, title = "Eyes of the Watchers", item = 273322, itemName = "Watcher's Eye", count = 8, oi = 1, map = 2482, x = 22.89, y = 46, spotsPacked = "22.92,46.31,,20,1,,58;25.33,52.38,,116", from = "Eternal Sentry", fromKind = "npc", fromId = 249237, fromNpcs = { { npc = 249237, npcName = "Eternal Sentry" } } },
-						{ t = "collect", quest = 90702, title = "Disturbed Grave", item = 273642, itemName = "Ring of the Fallen Soldier", count = 1, oi = 1, map = 2482, x = 23.43, y = 49.73, spotsPacked = "23.43,49.73,,28,5;25.9,50.8,,61,18;22.8,54.4,,36,10;25.6,54.3,,78,20;28.9,49,,48,6;22.7,56.9,,64,13,1;26.9,56.5,,55,17,1;26.5,60.5,1322,47,11,1;31.5,50.5,,15,1,1;19.8,61,,116,25,1", lvl = 58, only = { factions = { "Alliance" } }, fromNpcs = { { npc = 249228, npcName = "Fleshflay Ravener" } } },
 					},
 				},
 				{
@@ -1021,7 +1007,7 @@ do
 					only = { factions = { "Alliance" } },
 					when = { { k = "onquest", q = { 92591 } }, { k = "level", op = ">=", n = 58 } },
 					goals = {
-						{ t = "collect", quest = 92591, title = "Final Death", item = 268573, itemName = "Reanimator's Amulet", count = 1, oi = 1, map = 2482, x = 28, y = 57.7, spotsPacked = "27.76,57.74,,15,2;26.2,52.8,,51,10,1;28.8,52.1,,15,1,1;24.5,55.1,,70,13,1;26.5,49.8,,25,2,1;22.6,48.1,,57,4,1", lvl = 60, from = "Scourge Reanimator", fromKind = "npc", fromId = 260148, fromNpcs = { { npc = 260148, npcName = "Scourge Reanimator" } } },
+						{ t = "collect", quest = 92591, title = "Final Death", item = 268573, itemName = "Reanimator's Amulet", count = 1, oi = 1, map = 2482, x = 28, y = 57.7, spotsPacked = "28,57.7,,6;27.95,57.65,,6", spread = true, from = "Scourge Reanimator", fromKind = "npc", fromId = 260148, fromNpcs = { { npc = 260148, npcName = "Scourge Reanimator" } } },
 					},
 				},
 				{
@@ -1030,7 +1016,7 @@ do
 					only = { factions = { "Alliance" } },
 					when = { { k = "onquest", q = { 92591 } }, { k = "level", op = "<", n = 58 }, { k = "group", q = 92591 } },
 					goals = {
-						{ t = "collect", quest = 92591, title = "Final Death", item = 268573, itemName = "Reanimator's Amulet", count = 1, oi = 1, map = 2482, x = 28, y = 57.7, spotsPacked = "27.76,57.74,,15,2;26.2,52.8,,51,10,1;28.8,52.1,,15,1,1;24.5,55.1,,70,13,1;26.5,49.8,,25,2,1;22.6,48.1,,57,4,1", lvl = 60, from = "Scourge Reanimator", fromKind = "npc", fromId = 260148, fromNpcs = { { npc = 260148, npcName = "Scourge Reanimator" } } },
+						{ t = "collect", quest = 92591, title = "Final Death", item = 268573, itemName = "Reanimator's Amulet", count = 1, oi = 1, map = 2482, x = 28, y = 57.7, spotsPacked = "28,57.7,,6;27.95,57.65,,6", spread = true, from = "Scourge Reanimator", fromKind = "npc", fromId = 260148, fromNpcs = { { npc = 260148, npcName = "Scourge Reanimator" } } },
 					},
 				},
 				{
@@ -1246,11 +1232,11 @@ do
 				},
 				{
 					title = "Bones and stolen life",
-					note = "The sun-bleached bones lie all over {area:16868}; the Fleshflay Raveners there carry the drop of stolen life.\nCareful: Death Wailers (61, rare elites) drift over {area:16868}: keep out of their way. Spectral Frostwyrms (61, elites) circle over the meadows around it: keep out from under them.",
+					note = "The sun-bleached bones lie along the western ruins of {area:16868}; the Fleshflay Raveners beside them carry the drop of stolen life. Work the western edge to keep clear of the flying level-61 patrols.\nCareful: Death Wailers (61, rare elites) drift over {area:16868}: keep out of their way. Spectral Frostwyrms (61, elites) circle over the meadows around it: keep out from under them.",
 					when = { { k = "onquest", q = { 96957 } } },
 					goals = {
-						{ t = "collect", quest = 96957, title = "Bone Sweet Bone", item = 275927, itemName = "Sun-Bleached Bone", count = 20, oi = 1, map = 2482, x = 25.4, y = 53.5, spotsPacked = "22.9,54.65,,0;23.27,54.93,,0;23.67,53.94,,0;24.36,56.81,,0;24.57,50.7,,0;24.72,49.86,,0;25.09,56.88,,0;25.18,50.09,,0;25.61,57.13,,0;25.7,50.89,,0;25.81,53.46,,0;26.13,56.03,,0;26.43,52.35,,0;27.24,55.93,,0", from = "Sun-Bleached Bone", fromKind = "object", fromId = 656518, group = { kind = "elite", lvl = 61, near = true, rank = 1 } },
-						{ t = "collect", quest = 92317, title = "Stolen Life", item = 272973, itemName = "Drop of Stolen Life", count = 1, oi = 1, map = 2482, x = 25.04, y = 52.07, spotsPacked = "26.2,52.71,,64,24;22.8,54.4,,36,10;23.3,47.8,,74,16;22.7,56.9,,64,13,1;28.9,49,,48,6,1;26.5,60.5,1322,47,11,1;31.5,50.5,,15,1,1;19.8,61,,116,25,1", lvl = 58, fromNpcs = { { npc = 249228, npcName = "Fleshflay Ravener" }, { npc = 249247, npcName = "Forgotten Soldier" } } },
+						{ t = "collect", quest = 96957, title = "Bone Sweet Bone", item = 275927, itemName = "Sun-Bleached Bone", count = 20, oi = 1, map = 2482, x = 22.9, y = 54.65, spotsPacked = "22.9,54.65,,10;22.09,53.44,,10", spread = true, from = "Sun-Bleached Bone", fromKind = "object", fromId = 656518, group = { kind = "elite", lvl = 61, near = true, rank = 1 } },
+						{ t = "collect", quest = 92317, title = "Stolen Life", item = 272973, itemName = "Drop of Stolen Life", count = 1, oi = 1, map = 2482, x = 22.9, y = 54.65, spotsPacked = "22.9,54.65,,10;22.09,53.44,,10", spread = true, fromNpcs = { { npc = 249228, npcName = "Fleshflay Ravener" } } },
 					},
 				},
 				{
@@ -1258,8 +1244,8 @@ do
 					note = "Burn the bone pile at the south-eastern end of {area:16868} with the {item:274411}: the {npc:260148} that answers carries the amulet. The hand-in waits for the ride back to {area:16848} at the end of this guide.\nCareful: the {npc:260148} is level 59-60: burn the bone pile last, at full health, with the ruins around it cleared.",
 					when = { { k = "onquest", q = { 92591, 92592 } }, { k = "level", op = ">=", n = 58 } },
 					goals = {
-						{ t = "collect", quest = 92591, title = "Final Death", item = 268573, itemName = "Reanimator's Amulet", count = 1, oi = 1, map = 2482, x = 28, y = 57.7, spotsPacked = "27.76,57.74,,15,2;26.2,52.8,,51,10,1;28.8,52.1,,15,1,1;24.5,55.1,,70,13,1;26.5,49.8,,25,2,1;22.6,48.1,,57,4,1", lvl = 60, only = { factions = { "Alliance" } }, from = "Scourge Reanimator", fromKind = "npc", fromId = 260148, fromNpcs = { { npc = 260148, npcName = "Scourge Reanimator" } } },
-						{ t = "collect", quest = 92592, title = "Final Death", item = 268573, itemName = "Reanimator's Amulet", count = 1, oi = 1, map = 2482, x = 28, y = 57.7, spotsPacked = "27.84,57.8,,15,2;26.2,52.8,,51,10,1;28.8,52.1,,15,1,1;24.5,55.1,,70,13,1;26.5,49.8,,25,2,1;22.6,48.1,,57,4,1", lvl = 60, only = { factions = { "Horde" } }, from = "Scourge Reanimator", fromKind = "npc", fromId = 260148, fromNpcs = { { npc = 260148, npcName = "Scourge Reanimator" } } },
+						{ t = "collect", quest = 92591, title = "Final Death", item = 268573, itemName = "Reanimator's Amulet", count = 1, oi = 1, map = 2482, x = 28, y = 57.7, spotsPacked = "28,57.7,,6;27.95,57.65,,6", spread = true, only = { factions = { "Alliance" } }, from = "Scourge Reanimator", fromKind = "npc", fromId = 260148, fromNpcs = { { npc = 260148, npcName = "Scourge Reanimator" } } },
+						{ t = "collect", quest = 92592, title = "Final Death", item = 268573, itemName = "Reanimator's Amulet", count = 1, oi = 1, map = 2482, x = 28, y = 57.7, spotsPacked = "28,57.7,,6;27.95,57.65,,6", spread = true, only = { factions = { "Horde" } }, from = "Scourge Reanimator", fromKind = "npc", fromId = 260148, fromNpcs = { { npc = 260148, npcName = "Scourge Reanimator" } } },
 					},
 				},
 				{
@@ -1268,7 +1254,7 @@ do
 					only = { factions = { "Alliance" } },
 					when = { { k = "onquest", q = { 92591 } }, { k = "level", op = "<", n = 58 }, { k = "group", q = 92591 } },
 					goals = {
-						{ t = "collect", quest = 92591, title = "Final Death", item = 268573, itemName = "Reanimator's Amulet", count = 1, oi = 1, map = 2482, x = 28, y = 57.7, spotsPacked = "27.76,57.74,,15,2;26.2,52.8,,51,10,1;28.8,52.1,,15,1,1;24.5,55.1,,70,13,1;26.5,49.8,,25,2,1;22.6,48.1,,57,4,1", lvl = 60, from = "Scourge Reanimator", fromKind = "npc", fromId = 260148, fromNpcs = { { npc = 260148, npcName = "Scourge Reanimator" } } },
+						{ t = "collect", quest = 92591, title = "Final Death", item = 268573, itemName = "Reanimator's Amulet", count = 1, oi = 1, map = 2482, x = 28, y = 57.7, spotsPacked = "28,57.7,,6;27.95,57.65,,6", spread = true, from = "Scourge Reanimator", fromKind = "npc", fromId = 260148, fromNpcs = { { npc = 260148, npcName = "Scourge Reanimator" } } },
 					},
 				},
 				{
@@ -1277,7 +1263,7 @@ do
 					only = { factions = { "Horde" } },
 					when = { { k = "onquest", q = { 92592 } }, { k = "level", op = "<", n = 58 }, { k = "group", q = 92592 } },
 					goals = {
-						{ t = "collect", quest = 92592, title = "Final Death", item = 268573, itemName = "Reanimator's Amulet", count = 1, oi = 1, map = 2482, x = 28, y = 57.7, spotsPacked = "27.84,57.8,,15,2;26.2,52.8,,51,10,1;28.8,52.1,,15,1,1;24.5,55.1,,70,13,1;26.5,49.8,,25,2,1;22.6,48.1,,57,4,1", lvl = 60, from = "Scourge Reanimator", fromKind = "npc", fromId = 260148, fromNpcs = { { npc = 260148, npcName = "Scourge Reanimator" } } },
+						{ t = "collect", quest = 92592, title = "Final Death", item = 268573, itemName = "Reanimator's Amulet", count = 1, oi = 1, map = 2482, x = 28, y = 57.7, spotsPacked = "28,57.7,,6;27.95,57.65,,6", spread = true, from = "Scourge Reanimator", fromKind = "npc", fromId = 260148, fromNpcs = { { npc = 260148, npcName = "Scourge Reanimator" } } },
 					},
 				},
 				{
@@ -1382,12 +1368,48 @@ do
 					},
 				},
 				{
-					title = "Barkskin Burrow",
-					note = "Into the burrow for the elders, {npc:260661} and {npc:256660}.",
+					title = "Deadwood Den",
+					note = "North-west into Deadwood Den to the caged {npc:244425}: take {quest:91698}, kill a {npc:259874} (level 58) nearby for the key, free her and escort her out of the den.\nCareful: stay on the upper path north of the den's bottom pond, where a level 59 elite {npc:265026} patrols.",
 					goals = {
+						{ t = "accept", quest = 91698, title = "Barkskin Breakout", npc = 244425, npcName = "Barkskin Matriarch", minLevel = 54, qlvl = 58, map = 2482, x = 31.43, y = 58.65, note = "{npc:244425}: {quest:91698}" },
+						{ t = "collect", quest = 91698, title = "Barkskin Breakout", item = 272936, itemName = "Deadwood Key", count = 1, oi = 1, map = 2482, x = 31.1, y = 57.4, spotsPacked = "31.1,57.4,,125,16", lvl = 58, note = "{item:272936}, from {npc:259874}", from = "Deadwood Warden", fromKind = "npc", fromId = 259874, fromNpcs = { { npc = 259874, npcName = "Deadwood Warden" } } },
+						{ t = "turnin", quest = 91698, title = "Barkskin Breakout", npc = 244425, npcName = "Barkskin Matriarch", map = 2482, x = 31.43, y = 58.65 },
+						{ t = "accept", quest = 91696, title = "Open Season", npc = 244425, npcName = "Barkskin Matriarch", qlvl = 58, pre = { 91698 }, preTitles = { [91698] = "Barkskin Breakout" }, map = 2482, x = 31.43, y = 58.65, note = "{quest:91696}", escort = true },
+						{ t = "complete", quest = 91696, title = "Open Season", map = 2482, x = 30.9, y = 58.1, note = "escort the {npc:244425} out of Deadwood Den", escort = true },
+					},
+				},
+				{
+					title = "Barkskin Burrow",
+					note = "Back to {npc:256978} outside the burrow's mouth for {quest:91696}, then inside to the elders, {npc:260661} and {npc:256660}.",
+					goals = {
+						{ t = "turnin", quest = 91696, title = "Open Season", npc = 256978, npcName = "Brerufa", map = 2482, x = 20.55, y = 71.74 },
 						{ t = "turnin", quest = 93826, title = "Deal Dread to Deadwood", npc = 256650, npcName = "Elder Pinespeaker", map = 2482, x = 21.63, y = 79.32 },
 						{ t = "turnin", quest = 93825, title = "Barkbound Blessings", npc = 260661, npcName = "Suma Mossmane", map = 2482, x = 20.84, y = 79.81 },
 						{ t = "turnin", quest = 93827, title = "Windswept Wards", npc = 256660, npcName = "Thobon Sapclaw", map = 2482, x = 20.6, y = 78.8, spotsPacked = "20.6,78.8,,15,1;18.5,78.6,,15,1,1" },
+					},
+				},
+				{
+					title = "{area:17144}",
+					note = "East from Barkskin Burrow on the way back toward the Cradle: {npc:249549}, a gnome test pilot, hangs tangled up in a tree. A sturdy branch lies just south of him.\nCareful: Fenwick's tree overhangs a sheer cliff drop to the north: stay on the south side of the tree when swinging at the branch so you do not fall off the ledge.",
+					only = { factions = { "Alliance" } },
+					goals = {
+						{ t = "accept", quest = 92702, title = "Branch Out", npc = 249549, npcName = "Fenwick Togglespring", minLevel = 54, qlvl = 56, map = 2482, x = 25.15, y = 76.34, spotsPacked = "25.2,76.2,,15,2", note = "{quest:92702}" },
+						{ t = "collect", quest = 92702, title = "Branch Out", item = 274617, itemName = "Sturdy Tree Branch", count = 1, oi = 1, map = 2482, x = 24.9, y = 77.5, from = "Sturdy Tree Branch", fromKind = "object", fromId = 653120, group = { kind = "elite", lvl = 60, near = true, rank = 1 } },
+						{ t = "turnin", quest = 92702, title = "Branch Out", npc = 249549, npcName = "Fenwick Togglespring", map = 2482, x = 25.15, y = 76.34, spotsPacked = "25.2,76.2,,15,2" },
+						{ t = "accept", quest = 92064, title = "Tree Free", npc = 249549, npcName = "Fenwick Togglespring", minLevel = 54, qlvl = 56, pre = { 92702 }, preTitles = { [92702] = "Branch Out" }, map = 2482, x = 25.15, y = 76.34, spotsPacked = "25.2,76.2,,15,2", note = "{quest:92064}" },
+						{ t = "kill", quest = 92064, title = "Tree Free", target = "Tree Branch", npc = 254501, count = 1, oi = 1, map = 2482, x = 25.27, y = 76.34, spotsPacked = "25.3,76.7,,15,2", lvl = 60, note = "{npc:254501}, above Fenwick's head" },
+						{ t = "turnin", quest = 92064, title = "Tree Free", npc = 249549, npcName = "Fenwick Togglespring", map = 2482, x = 25.15, y = 76.34, spotsPacked = "25.2,76.2,,15,2" },
+						{ t = "accept", quest = 96559, title = "Supply Drop", npc = 249549, npcName = "Fenwick Togglespring", minLevel = 54, qlvl = 57, pre = { 92064 }, preTitles = { [92064] = "Tree Free" }, map = 2482, x = 25.15, y = 76.34, spotsPacked = "25.2,76.2,,15,2", note = "{quest:96559}" },
+					},
+				},
+				{
+					title = "Fenwick's survival pack",
+					note = "His pack fell at the bottom of the cliff just north of the tree: ride around down the slope rather than jumping off the ledge. Its safety lock takes half a minute to discharge between the two hand-ins.",
+					only = { factions = { "Alliance" } },
+					goals = {
+						{ t = "turnin", quest = 96559, title = "Supply Drop", npc = 254644, npcName = "Personal Survival Pack", map = 2482, x = 25.4, y = 74.49 },
+						{ t = "accept", quest = 93383, title = "Contents Under Pressure", npc = 254644, npcName = "Personal Survival Pack", minLevel = 54, qlvl = 57, pre = { 96559 }, preTitles = { [96559] = "Supply Drop" }, map = 2482, x = 25.4, y = 74.49, note = "{quest:93383}" },
+						{ t = "turnin", quest = 93383, title = "Contents Under Pressure", npc = 254644, npcName = "Personal Survival Pack", map = 2482, x = 25.4, y = 74.49 },
 					},
 				},
 				{
@@ -1441,7 +1463,7 @@ do
 				},
 				{
 					title = "{area:16866}",
-					note = "Work west back through {area:16866}: the Felguard Sentinels and Defiling Hounds are everywhere, the hounds carry the essence, and the Horde base's rubble (wire, scrap and dung) lies all over it. Light the two bonfires on your way, scout the Horde tower in the middle, take Azgalor's ashes west of the tower, and pick up the abandoned supplies, a few just north-west of {npc:259695} and the rest in the western half: {npc:259695}'s tuft of fur, used on a demon, distracts it while you take them.\nHorde: the demons here also drop the Scraps of Horde Heraldry for {npc:265788}, the old {item:253249} stands in the camp north of the south bonfire, and the {object:656786} at the camp's eastern edge start {quest:96998}.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps: give them room. {npc:255183} (61, rare) walks the camp north of the south bonfire: keep away from her.\nCareful: Doomguards (elites, 58-59) stand among the demons, and {npc:267439} (elite, 61) walks the camp: pull the hounds and sentinels to you, away from them.",
+					note = "Work west back through {area:16866}: the Felguard Sentinels and Defiling Hounds are everywhere, the hounds carry the essence, and the Horde base's rubble (wire, scrap and dung) lies all over it. Light the two bonfires on your way, scout the Horde tower in the middle, take Azgalor's ashes west of the tower, and pick up the abandoned supplies, a few just north-west of {npc:259695} and the rest in the western half: {npc:259695}'s tuft of fur, used on a demon, distracts it while you take them.\nHorde: the demons here also drop the Scraps of Horde Heraldry for {npc:265788}, the old {item:253249} stands in the camp north of the south bonfire (pull the Felguard Sentinels around it one at a time), and the {object:656786} at the camp's eastern edge start {quest:96998}.\nCareful: Legion Hulks (60, rare elites) stomp through {area:16866}'s camps: give them room. {npc:255183} (61, rare) walks the camp north of the south bonfire: keep away from her.\nCareful: Doomguards (elites, 58-59) stand among the demons, and {npc:267439} (elite, 61) walks the camp: pull the hounds and sentinels to you, away from them.",
 					goals = {
 						{ t = "kill", quest = 95793, title = "Stemming the Demon Tide", target = "Felguard Sentinel", npc = 249229, count = 12, oi = 1, map = 2482, x = 50.86, y = 36.41 },
 						{ t = "collect", quest = 92960, title = "Siphoned Ephemeral Essence", item = 271220, itemName = "Ephemeral Essence", count = 6, oi = 1, map = 2482, x = 61.75, y = 31.79, spotsPacked = "61.75,31.79,,53;59.3,35.76,,62;56.44,41.38,,17;51.59,37.23,,122;64.37,35.43,,15,1,1,59", from = "Defiling Hound", fromKind = "npc", fromId = 249230, fromNpcs = { { npc = 249230, npcName = "Defiling Hound" } } },
@@ -1497,6 +1519,15 @@ do
 					goals = {
 						{ t = "collect", quest = 97009, title = "Maerion's Misery", item = 276100, itemName = "Felhound Spike", count = 12, oi = 1, map = 2482, x = 64.37, y = 35.43, spotsPacked = "63.5,31.61,,25;60.43,31.14,,136;56.64,41.89,,29;53.23,41.3,,37;49.79,43.24,,30;51.46,35.4,,58;51.86,31.58,,19", spread = true, from = "Defiling Hound", fromKind = "npc", fromId = 249230, fromNpcs = { { npc = 249230, npcName = "Defiling Hound" } } },
 						{ t = "turnin", quest = 97009, title = "Maerion's Misery", npc = 267097, npcName = "Maerion Thaelemaches", map = 2482, x = 63.21, y = 25.9 },
+						{ t = "accept", quest = 97010, title = "Blind Vengeance", npc = 267097, npcName = "Maerion Thaelemaches", minLevel = 56, qlvl = 59, pre = { 97009 }, preTitles = { [97009] = "Maerion's Misery" }, map = 2482, x = 63.21, y = 25.9, note = "{quest:97010}" },
+					},
+				},
+				{
+					title = "{quest:97010}",
+					note = "South-west to the Horde Mage Tower, on the way to {npc:252457}: climb to the top floor to signal the attack.\nCareful: Doomguards (elites, 58-59) patrol the ground around the tower's base: slip inside cleanly.",
+					when = { { k = "onquest", q = { 97010 } } },
+					goals = {
+						{ t = "use", quest = 97010, title = "Blind Vengeance", item = 276145, itemName = "Explosive Runeshard", oi = 1, map = 2482, x = 53.45, y = 33.34, note = "Explosive Runeshards detonated" },
 					},
 				},
 				{
@@ -1516,6 +1547,14 @@ do
 					},
 				},
 				{
+					title = "{npc:267097}",
+					note = "East back across {area:16866} to {npc:267097} before heading south to {npc:259695}.",
+					when = { { k = "onquest", q = { 97010 } }, { k = "complete", q = 97010 } },
+					goals = {
+						{ t = "turnin", quest = 97010, title = "Blind Vengeance", npc = 267097, npcName = "Maerion Thaelemaches", map = 2482, x = 63.21, y = 25.9 },
+					},
+				},
+				{
 					title = "{npc:259695}",
 					note = "South-east to {npc:259695}.",
 					when = { { k = "onquest", q = { 96971 } } },
@@ -1529,6 +1568,7 @@ do
 					goals = {
 						{ t = "getfp", npc = 41861, npcName = "Fayran Elthas", location = "Summit of Eternity", node = 559, area = 16849, map = 2482, x = 68.7, y = 44.1, note = "{npc:41861}, at the flight point" },
 						{ t = "turnin", quest = 96991, title = "Trail Assist", npc = 264795, npcName = "Marn Euhorn", map = 2482, x = 68.28, y = 46.7 },
+						{ t = "accept", quest = 92017, title = "Cleansing Winds", npc = 264795, npcName = "Marn Euhorn", minLevel = 56, qlvl = 59, map = 2482, x = 68.28, y = 46.7, note = "{npc:264795}: {quest:92017}" },
 						{ t = "accept", quest = 93197, title = "Mending Communications", npc = 243815, npcName = "Sebelia", qlvl = 58, map = 2482, x = 70.85, y = 51.38, note = "{npc:243815}: {quest:93197}: for {npc:11118} in {area:2255}, at the end" },
 						{ t = "sethome", npc = 243815, npcName = "Sebelia", location = "Summit of Eternity", area = 16849, map = 2482, x = 70.85, y = 51.38 },
 					},
@@ -1554,7 +1594,6 @@ do
 					note = "A group stop: the Blackthorne camps north-east of the Summit hold elite Outrunners, Priests and a Courier (60) as often as the Cultists and Adepts, with {npc:260674} (60, elite) in the middle and Ghansurok (61, elite) on the ridge. Grouping up is encouraged, look for people to do it with. Skip these if you are alone.",
 					when = { { k = "group", q = 93584 } },
 					goals = {
-						{ t = "accept", quest = 92017, title = "Cleansing Winds", npc = 264795, npcName = "Marn Euhorn", minLevel = 56, qlvl = 59, map = 2482, x = 68.28, y = 46.7, note = "{npc:264795}: {quest:92017}" },
 						{ t = "accept", quest = 92533, title = "Twisted Tools", npc = 243855, npcName = "Toron Rockhoof", minLevel = 56, qlvl = 60, map = 2482, x = 68.83, y = 47.43, note = "{npc:243855}: {quest:92533}" },
 						{ t = "accept", quest = 93584, title = "Cult Closure", npc = 254915, npcName = "Thisalee Crow", qlvl = 60, map = 2482, x = 68.91, y = 50.03, note = "{npc:254915}: {quest:93584}" },
 						{ t = "accept", quest = 93407, title = "A Thorn in the Paw", npc = 40833, npcName = "Tiala Whitemane", qlvl = 60, map = 2482, x = 68.79, y = 50.56, note = "{npc:40833}: {quest:93407}" },
@@ -1678,16 +1717,8 @@ do
 					},
 				},
 				{
-					title = "Up to the {area:16849}",
-					note = "Back up to the {area:16849}: {npc:260626}, at the ancients' outpost, flies there, and your Hearthstone is bound there.",
-					via = true,
-					goals = {
-						{ t = "fly", location = "Summit of Eternity", node = 559, area = 16849 },
-					},
-				},
-				{
 					title = "{npc:40833}",
-					note = "Indoors at the Summit, next to {npc:254915}.",
+					note = "Back up to the {area:16849}: {npc:40833} waits indoors next to {npc:254915}.",
 					when = { { k = "onquest", q = { 90647 } } },
 					goals = {
 						{ t = "turnin", quest = 90647, title = "The Staff of the Mountain", npc = 40833, npcName = "Tiala Whitemane", map = 2482, x = 68.79, y = 50.56 },
@@ -1703,6 +1734,38 @@ do
 					},
 				},
 				{
+					title = "{quest:92017}",
+					note = "Hunt Mountain Squallclimbers (level 58) on the slopes east of the Summit camp and Wildbreath Chimaeroks (level 58) west and south-west of the Blackthorne camps, staying clear of the Blackthorne cultists and their elites to the north.",
+					when = { { k = "onquest", q = { 92017 } } },
+					goals = {
+						{ t = "collect", quest = 92017, title = "Cleansing Winds", item = 274287, itemName = "Grand Hippogryph Feather", count = 5, oi = 1, map = 2482, x = 76.6, y = 46.6, from = "Mountain Squallclimber", fromKind = "npc", fromId = 249491 },
+						{ t = "collect", quest = 92017, title = "Cleansing Winds", item = 274288, itemName = "Oily Chimaera Hair", count = 3, oi = 2, map = 2482, x = 76.6, y = 46.6, spotsPacked = "76.6,46.6,,30;65.8,40.9,,30", spread = true, from = "Wildbreath Chimaerok", fromKind = "npc", fromId = 249490, fromNpcs = { { npc = 249490, npcName = "Wildbreath Chimaerok" } } },
+					},
+				},
+				{
+					title = "{npc:264795}",
+					when = { { k = "onquest", q = { 92017 } } },
+					goals = {
+						{ t = "turnin", quest = 92017, title = "Cleansing Winds", npc = 264795, npcName = "Marn Euhorn", map = 2482, x = 68.28, y = 46.7 },
+						{ t = "accept", quest = 96302, title = "Arch Absolution", npc = 264795, npcName = "Marn Euhorn", qlvl = 60, pre = { 92017 }, preTitles = { [92017] = "Cleansing Winds" }, map = 2482, x = 68.28, y = 46.7, note = "{quest:96302}" },
+					},
+				},
+				{
+					title = "{quest:96302}",
+					note = "Ride north-east to Archimonde's remains and let {npc:264795}'s incense ward the air around them, keeping west of the Blackthorne elites.",
+					when = { { k = "onquest", q = { 96302 } } },
+					goals = {
+						{ t = "complete", quest = 96302, title = "Arch Absolution", map = 2482, x = 70.7, y = 40.5 },
+					},
+				},
+				{
+					title = "{npc:264795}",
+					when = { { k = "onquest", q = { 96302 } } },
+					goals = {
+						{ t = "turnin", quest = 96302, title = "Arch Absolution", npc = 264795, npcName = "Marn Euhorn", map = 2482, x = 68.28, y = 46.7 },
+					},
+				},
+				{
 					title = "{npc:40833}",
 					when = { { k = "group", q = 93584 } },
 					goals = {
@@ -1711,7 +1774,7 @@ do
 				},
 				{
 					title = "The Blackthorne camps",
-					note = "The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\n{npc:40833}'s staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us.",
+					note = "The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\n{npc:40833}'s staff strips a Pact member's ward, and Cultists and Adepts count for Thisalee too. The Cultists carry the kris and the Adepts the staff, and the thorn seeds lie in the woods there.",
 					when = { { k = "group", q = 93584 }, { k = "onquest", q = { 92169 } } },
 					goals = {
 						{ t = "use", quest = 92169, title = "Paying Back the Pact", item = 267079, itemName = "Staff of the Mountain", oi = 2, map = 2482, x = 75.9, y = 35.4 },
@@ -1721,13 +1784,11 @@ do
 						{ t = "collect", quest = 92533, title = "Twisted Tools", item = 273832, itemName = "Wicked Ritualist's Kris", count = 1, oi = 1, map = 2482, x = 72.35, y = 40.4, fromNpcs = { { npc = 249551, npcName = "Blackthorne Cultist" } } },
 						{ t = "collect", quest = 92533, title = "Twisted Tools", item = 273828, itemName = "Recoiling Gnarlybark Staff", count = 1, oi = 2, map = 2482, x = 71.49, y = 37.81, fromNpcs = { { npc = 264570, npcName = "Blackthorne Adept" } } },
 						{ t = "collect", quest = 93407, title = "A Thorn in the Paw", item = 263227, itemName = "Thorn Seed", count = 18, oi = 1, map = 2482, x = 74.3, y = 40.2, spotsPacked = "71.84,38.8,,0;71.92,37.4,,0;71.98,42.17,,0;72.27,43.93,,0;72.57,44.68,,0;72.61,41.05,,0;72.81,37.28,,0;72.89,44.49,,0;73.05,37.04,,0;73.19,44.45,,0;73.5,40.53,,0;73.67,35.25,,0;73.72,43.75,,0;73.86,40.17,,0;73.88,43.49,,0;73.89,39.87,,0;74.02,39.51,,0;74.26,45.29,,0;74.43,39.95,,0;74.45,44.07,,0;74.49,44.38,,0;74.83,36.26,,0;75.37,38.06,,0;75.5,40.68,,0;75.6,42.15,,0;76.04,36.85,,0;76.05,41.75,,0;76.13,39.14,,0;76.13,39.77,,0;77.15,36.92,,0;77.15,41.38,,0;77.44,37.15,,0;77.96,40.72,,0;79.3,36.66,,0;79.49,36.36,,0;79.72,36.08,,0", from = "Thorn Bush", fromKind = "object", fromId = 617435, group = { kind = "elite", lvl = 60, near = true, rank = 1 } },
-						{ t = "collect", quest = 92017, title = "Cleansing Winds", item = 274287, itemName = "Grand Hippogryph Feather", count = 5, oi = 1, map = 2482, x = 70.23, y = 47.21, spotsPacked = "70.23,47.21,,19;76.63,46.59,,28;80.54,45.47,,30;82.59,41.62,,34;36.48,66.77,,15,1,1,59", spread = true, from = "Mountain Squallclimber", fromKind = "npc", fromId = 249491, fromNpcs = { { npc = 249491, npcName = "Mountain Squallclimber" } } },
-						{ t = "collect", quest = 92017, title = "Cleansing Winds", item = 274288, itemName = "Oily Chimaera Hair", count = 3, oi = 2, map = 2482, x = 68.8, y = 50.9, spotsPacked = "71,50,,80,19;80.3,44,,67,19;83.3,27.8,,40,3;71,22.5,,61,11;58.5,25.8,,43,8;58.2,47.8,,46,10;44,53.1,,40,2;39.7,38.3,,64,5;29.4,45.7,,65,10;26.8,62.7,,65,11;26.3,77.4,,40,3;16.5,59.1,,77,9;69.6,47.4,,51,11,1;69.7,43.3,,52,8,1;73.6,46.2,,49,9,1;66.7,40.4,,58,5,1;73.4,42,,60,15,1;63,43.7,,40,2,1;75.7,46.3,,40,4,1;71.3,38.9,,69,15,1;76.5,44.4,,52,8,1;60.4,46.1,,40,4,1;76.1,40,,49,8,1;74.6,36.7,,75,15,1;58.3,44.9,,43,6,1;71.8,34.4,,71,18,1;78.7,37.7,,60,21,1;57.2,41.1,,40,3,1;70.7,30.3,,67,14,1;81.1,40.2,,59,15,1;54.8,45.8,,46,7,1;74.2,30.4,,80,27,1;54.9,42,,40,1,1;57.1,36.1,,40,1,1;78,32.3,,60,16,1;80.5,34.6,,51,13,1;59,31.4,,64,3,1;77.1,29.1,,56,13,1;52.5,44.9,,40,5,1;83.2,37.9,,58,4,1;72.5,26.2,,56,13,1;68.9,25.3,,56,17,1;51.8,47.1,,62,10,1;61.6,27.1,,42,5,1;58.9,28,,40,6,1;79.8,28.6,,53,12,1;81.2,30,,40,4,1;80.6,26.2,,40,3,1;42.1,47.9,,40,6,1;41.7,51.2,,51,13,1;40.6,43.9,,48,4,1;39,53.2,,59,14,1;35.4,53.7,,72,17,1;31.8,50.1,,63,8,1;28.8,50,,40,1,1;27.3,52.3,,40,4,1;26.9,42.9,,60,9,1;26.6,58.1,,56,10,1;23.5,56.3,,53,4,1;24,76,,40,5,1;20.9,59.7,,60,11,1;21.7,72.9,,58,12,1;20.2,69.4,,49,14,1;19.4,65.8,,40,6,1;18.9,62.3,,58,15,1", spread = true, lvl = 59, from = "Wildbreath Chimaerok", fromKind = "npc", fromId = 249490, fromNpcs = { { npc = 249490, npcName = "Wildbreath Chimaerok" } } },
 					},
 				},
 				{
 					title = "The Blackthorne camps",
-					note = "The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nThe Cultists carry the kris and the Adepts the staff; the thorn seeds lie in the woods there, and the hippogryphs and chimaeras roam the slopes all around. Not finished in our recordings yet: if something here is off, tell us.",
+					note = "The Blackthorne cultists camp on the slopes north-east of the Summit (level 60, with elite Outrunners, Priests and a Courier among them: pull carefully). {npc:260674}, an elite (level 60) who leads them, stands among them: leave him be. Ghansurok, an elite chimaera (level 61), also roams the ridge north of the camps.\nThe Cultists carry the kris and the Adepts the staff, and the thorn seeds lie in the woods there.",
 					when = { { k = "group", q = 93584 }, { k = "onquest", neg = true, q = { 92169 } } },
 					goals = {
 						{ t = "kill", quest = 93584, title = "Cult Closure", target = "Blackthorne Cultist", npc = 249551, count = 10, oi = 1, map = 2482, x = 72.35, y = 40.4 },
@@ -1735,8 +1796,6 @@ do
 						{ t = "collect", quest = 92533, title = "Twisted Tools", item = 273832, itemName = "Wicked Ritualist's Kris", count = 1, oi = 1, map = 2482, x = 72.35, y = 40.4, fromNpcs = { { npc = 249551, npcName = "Blackthorne Cultist" } } },
 						{ t = "collect", quest = 92533, title = "Twisted Tools", item = 273828, itemName = "Recoiling Gnarlybark Staff", count = 1, oi = 2, map = 2482, x = 71.49, y = 37.81, fromNpcs = { { npc = 264570, npcName = "Blackthorne Adept" } } },
 						{ t = "collect", quest = 93407, title = "A Thorn in the Paw", item = 263227, itemName = "Thorn Seed", count = 18, oi = 1, map = 2482, x = 74.3, y = 40.2, spotsPacked = "71.84,38.8,,0;71.92,37.4,,0;71.98,42.17,,0;72.27,43.93,,0;72.57,44.68,,0;72.61,41.05,,0;72.81,37.28,,0;72.89,44.49,,0;73.05,37.04,,0;73.19,44.45,,0;73.5,40.53,,0;73.67,35.25,,0;73.72,43.75,,0;73.86,40.17,,0;73.88,43.49,,0;73.89,39.87,,0;74.02,39.51,,0;74.26,45.29,,0;74.43,39.95,,0;74.45,44.07,,0;74.49,44.38,,0;74.83,36.26,,0;75.37,38.06,,0;75.5,40.68,,0;75.6,42.15,,0;76.04,36.85,,0;76.05,41.75,,0;76.13,39.14,,0;76.13,39.77,,0;77.15,36.92,,0;77.15,41.38,,0;77.44,37.15,,0;77.96,40.72,,0;79.3,36.66,,0;79.49,36.36,,0;79.72,36.08,,0", from = "Thorn Bush", fromKind = "object", fromId = 617435, group = { kind = "elite", lvl = 60, near = true, rank = 1 } },
-						{ t = "collect", quest = 92017, title = "Cleansing Winds", item = 274287, itemName = "Grand Hippogryph Feather", count = 5, oi = 1, map = 2482, x = 70.23, y = 47.21, spotsPacked = "70.23,47.21,,19;76.63,46.59,,28;80.54,45.47,,30;82.59,41.62,,34;36.48,66.77,,15,1,1,59", spread = true, from = "Mountain Squallclimber", fromKind = "npc", fromId = 249491, fromNpcs = { { npc = 249491, npcName = "Mountain Squallclimber" } } },
-						{ t = "collect", quest = 92017, title = "Cleansing Winds", item = 274288, itemName = "Oily Chimaera Hair", count = 3, oi = 2, map = 2482, x = 68.8, y = 50.9, spotsPacked = "71,50,,80,19;80.3,44,,67,19;83.3,27.8,,40,3;71,22.5,,61,11;58.5,25.8,,43,8;58.2,47.8,,46,10;44,53.1,,40,2;39.7,38.3,,64,5;29.4,45.7,,65,10;26.8,62.7,,65,11;26.3,77.4,,40,3;16.5,59.1,,77,9;69.6,47.4,,51,11,1;69.7,43.3,,52,8,1;73.6,46.2,,49,9,1;66.7,40.4,,58,5,1;73.4,42,,60,15,1;63,43.7,,40,2,1;75.7,46.3,,40,4,1;71.3,38.9,,69,15,1;76.5,44.4,,52,8,1;60.4,46.1,,40,4,1;76.1,40,,49,8,1;74.6,36.7,,75,15,1;58.3,44.9,,43,6,1;71.8,34.4,,71,18,1;78.7,37.7,,60,21,1;57.2,41.1,,40,3,1;70.7,30.3,,67,14,1;81.1,40.2,,59,15,1;54.8,45.8,,46,7,1;74.2,30.4,,80,27,1;54.9,42,,40,1,1;57.1,36.1,,40,1,1;78,32.3,,60,16,1;80.5,34.6,,51,13,1;59,31.4,,64,3,1;77.1,29.1,,56,13,1;52.5,44.9,,40,5,1;83.2,37.9,,58,4,1;72.5,26.2,,56,13,1;68.9,25.3,,56,17,1;51.8,47.1,,62,10,1;61.6,27.1,,42,5,1;58.9,28,,40,6,1;79.8,28.6,,53,12,1;81.2,30,,40,4,1;80.6,26.2,,40,3,1;42.1,47.9,,40,6,1;41.7,51.2,,51,13,1;40.6,43.9,,48,4,1;39,53.2,,59,14,1;35.4,53.7,,72,17,1;31.8,50.1,,63,8,1;28.8,50,,40,1,1;27.3,52.3,,40,4,1;26.9,42.9,,60,9,1;26.6,58.1,,56,10,1;23.5,56.3,,53,4,1;24,76,,40,5,1;20.9,59.7,,60,11,1;21.7,72.9,,58,12,1;20.2,69.4,,49,14,1;19.4,65.8,,40,6,1;18.9,62.3,,58,15,1", spread = true, lvl = 59, from = "Wildbreath Chimaerok", fromKind = "npc", fromId = 249490, fromNpcs = { { npc = 249490, npcName = "Wildbreath Chimaerok" } } },
 					},
 				},
 				{
@@ -1753,7 +1812,6 @@ do
 						{ t = "turnin", quest = 93584, title = "Cult Closure", npc = 254915, npcName = "Thisalee Crow", map = 2482, x = 68.91, y = 50.03 },
 						{ t = "turnin", quest = 92533, title = "Twisted Tools", npc = 243855, npcName = "Toron Rockhoof", map = 2482, x = 68.83, y = 47.43 },
 						{ t = "turnin", quest = 93407, title = "A Thorn in the Paw", npc = 40833, npcName = "Tiala Whitemane", map = 2482, x = 68.79, y = 50.56 },
-						{ t = "turnin", quest = 92017, title = "Cleansing Winds", npc = 264795, npcName = "Marn Euhorn", map = 2482, x = 68.28, y = 46.7 },
 					},
 				},
 				{

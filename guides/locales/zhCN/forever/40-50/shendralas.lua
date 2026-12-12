@@ -143,52 +143,65 @@ return {
 	-- {npc:253471} Mordent Evenshade
 	["{npc:253471}: hear him out"] = "{npc:253471}：听他讲完",
 
-	-- Step 23: Liranne
-	-- {quest:93568} Partially Digested Collar · {npc:255385} Liranne
-	["A Prowler gave up a {quest:93568}: {npc:255385}, north of the temple, knows whose it was."] = "一只潜行者吐出了{quest:93568}：神殿北边的{npc:255385}知道它是谁的。",
+	-- Step 23: Prowlers: Partially Digested Collar
+	-- {item:259461} Partially Digested Collar
+	-- plural, as words: Prowlers = {npc:255207} Prowler
+	["Prowlers: {item:259461}"] = "",
+	-- {area:16678} Evenshade's Overlook · {npc:255385} Liranne · {item:259461} Partially Digested Collar
+	-- plural, as words: Prowlers = {npc:255207} Prowler · Nascent Pylon Protectors = {npc:276401} Nascent Pylon Protector
+	["Optional: Prowlers (levels 41-43) roam the slopes south-east of {area:16678} toward {npc:255385} and usually drop a {item:259461} within one or two kills. Keep clear of the elite Nascent Pylon Protectors that wander the road."] = "",
+	-- {item:259461} Partially Digested Collar
+	-- plural, as words: Prowlers = {npc:255207} Prowler
+	["{item:259461}, from Prowlers"] = "",
 
-	-- Step 24: The temple: Magister Kirandis
+	-- Step 24: Liranne
+	-- {npc:255385} Liranne · {npc:255207} Prowler
+	["{npc:255385}, north of the temple, knows whose collar the {npc:255207} carried."] = "",
+
+	-- Step 25: The temple: Magister Kirandis
 	-- {npc:254656} Magister Kirandis
 	["The temple: {npc:254656}"] = "神殿：{npc:254656}",
 	-- {npc:254656} Magister Kirandis · {npc:254578} Mithera · {quest:93341} Forlorn Gardens
 	["{npc:254656} waits inside the temple. Then {npc:254578}, on the temple's eastern side, has work in the {quest:93341}."] = "{npc:254656}在神殿内等候。随后神殿东侧的{npc:254578}有{quest:93341}的任务交给你。",
 
-	-- Step 25: The Forlorn Gardens: the pedestal
+	-- Step 26: The Forlorn Gardens: the pedestal
 	-- {quest:93341} Forlorn Gardens
 	["The {quest:93341}: the pedestal"] = "{quest:93341}：基座",
 	-- {quest:93341} Forlorn Gardens
 	["East of the temple the {quest:93341} have run wild, and their plants attack on sight. Examine the pedestal at the gardens' southern end."] = "神殿东边的{quest:93341}已经荒芜失控，那里的植物见人就攻击。检查花园南端的基座。",
 
-	-- Step 27: The Forlorn Gardens
+	-- Step 28: The Forlorn Gardens
 	-- {quest:93341} Forlorn Gardens
 	["The {quest:93341}"] = "{quest:93341}",
 	-- {npc:254674} Woodwyrd · {area:2100} Maraudon
 	-- plural, as words: Rowdy Roses = {npc:254566} Rowdy Rose · Terrible Tulips = {npc:254567} Terrible Tulip · Malevolent Marigolds = {npc:254572} Malevolent Marigold · Nascent Pylon Protectors = {npc:276401} Nascent Pylon Protector
 	["Rowdy Roses and Terrible Tulips grow all over the gardens; the Malevolent Marigolds keep to the northern part. {npc:254674}, the treant in the middle of the gardens, has a request of his own that needs water from {area:2100}, a dungeon: this guide leaves it.\nThe Shen'dralar who wander the gardens are neutral, like the temple's guards: leave them be and pull the flowers away from them. Careful: Nascent Pylon Protectors (elites, 43) wander the zone's middle, the gardens too: keep clear of them."] = "花园各处都长着{npc:254566}和{npc:254567}；{npc:254572}则集中在北部。花园中央的树人{npc:254674}也有自己的请求，需要地下城{area:2100}的水：本指南跳过它。\n在花园里游荡的辛德拉是中立的，和神殿守卫一样：别去惹他们，把花怪从他们身边拉开。小心：{npc:276401}（精英，43级）在地区中部游荡，花园里也有：远离它们。",
 
-	-- Step 28: Mithera
+	-- Step 29: Mithera
 	-- {npc:255486} Historian Biraxas · {npc:254656} Magister Kirandis · {npc:252711} Decrepit Pylon Protector
 	["{npc:255486}, inside the temple, has a task for you now that you have met {npc:254656}: the heart of a {npc:252711} (42-43, not elite), a short ride back up the road north."] = "见过{npc:254656}之后，神殿里的{npc:255486}有任务交给你：取一颗{npc:252711}（42-43级，非精英）的心脏，沿路向北骑一小段就到。",
 
-	-- Step 29: A Heart of Crystal
+	-- Step 30: A Heart of Crystal
 	["The west face of the western pylon, where it was repaired, is the quiet side. Elite patrols pass on the road, and the Protectors stand in groups around the east side."] = "西部水晶塔修过的那面朝西，比较安全。路上有精英巡逻，塔东的保护者则成群站在一起。",
 
-	-- Step 31: Mana Mania
+	-- Step 32: Mana Mania
 	-- {item:286648} Depleted Crystal Heart · {npc:264149} Unstable Mana Rift · {npc:276401} Nascent Pylon Protector
 	["The {item:286648} goes into an {npc:264149} on the road north of the temple. The {npc:276401} that comes out is an elite (level 43) but comes alone: most players in our recordings killed it without a group, from level 41 up."] = "在神殿北边的路上，把{item:286648}投入一个{npc:264149}。召出的{npc:276401}是43级精英，只有它一只。记录中，多数玩家从41级起就能独自击杀。",
 
-	-- Step 32: Shadowprey Village
-	-- {zone:2652} Shen'dralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:2408} Shadowprey Village · {area:1637} Orgrimmar · {zone:1444} Feralas · {area:1099} Camp Mojache
-	["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {area:1637} back to {area:1099}."] = "{zone:2652}的路线已完成。向北穿过{area:2657}，再沿{area:405}南缘向西回到{area:2408}，飞往{area:1637}。下一份指南从那里接上，交{zone:1444}指南的任务。保持炉石绑定（{area:1099}），下一份指南会用它从{area:1637}回{area:1099}。",
+	-- Step 33: Shadowprey Village
+	-- {zone:2652} Shen'dralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:2408} Shadowprey Village · {area:1637} Orgrimmar · {zone:1444} Feralas · {area:1099} Camp Mojache · {zone:1445} Dustwallow Marsh
+	-- was: ["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {area:1637} back to {area:1099}."] = "{zone:2652}的路线已完成。向北穿过{area:2657}，再沿{area:405}南缘向西回到{area:2408}，飞往{area:1637}。下一份指南从那里接上，交{zone:1444}指南的任务。保持炉石绑定（{area:1099}），下一份指南会用它从{area:1637}回{area:1099}。"
+	["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {zone:1445} back to {area:1099}."] = "",
 	-- {area:2408} Shadowprey Village
 	["{area:2408} flight master"] = "{area:2408}的飞行管理员",
 
-	-- Step 33: Back to your route
+	-- Step 34: Back to your route
 	["Back to your route"] = "回到你的路线",
 	-- {zone:2652} Shen'dralas · {zone:1444} Feralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:1108} Forgotten Coast · {area:1116} Feathermoon Stronghold
 	["{zone:2652} is done. Your {zone:1444} guide picks up from here: ride back north through the {area:2657}, west along {area:405}'s southern edge and south into {zone:1444}, to the dock on the {area:1108} where the boat crosses to {area:1116}."] = "{zone:2652}已完成。你的{zone:1444}指南从这里继续：骑马向北穿过{area:2657}，沿{area:405}南缘向西，再向南进入{zone:1444}，前往{area:1108}的码头，从那里坐船去{area:1116}。",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["A Prowler gave up a {quest:93568}: {npc:255385}, north of the temple, knows whose it was."] = "一只潜行者吐出了{quest:93568}：神殿北边的{npc:255385}知道它是谁的。",
 	-- ["East along the valley road to the eastern pylon and repair it the same way, a {npc:252711} first, coming in from the west: {npc:253527} (level 43, elite) and his bodyguards hold the south side of the quilboar camp, and a Corpsefeeder (level 45, elite) walks the road."] = "沿山谷道路向东前往东侧水晶塔，用同样方法修复，先杀一个{npc:252711}，从西边接近：{npc:253527}（43级精英）和他的保镖占据着野猪人营地南侧，还有一只食尸者（45级精英）在道路上巡逻。",
 	-- ["East through the valley to the strange crystal on its pedestal: clicking it starts {quest:92914}. The Decrepit Pylon Protectors (levels 42-43) around it are the mana elementals that guard it. Corpsefeeders (level 45, elite) roam the valley east of here."] = "向东穿过山谷，前往基座上的奇怪水晶：点击它开始{quest:92914}。周围的衰败的水晶塔守护者（42-43级）是守卫它的法力元素。食尸者（45级，精英）在此处以东的山谷中游荡。",
 	-- ["New in Forever: if a step is wrong, tell us on Polestar's Discord or GitHub and name the step.\nThe Outcast Necromancers and the Magram Necromancers of the valley drop a {quest:93644} whose writer lives in {zone:2652}: players got it within a few kills. The Magram centaurs leave you be until you attack; the Magram Necrokhans among them (level 45) are elites: leave them be.\nThe Gelkis and Magram centaurs have {area:2657} quest chains of their own, worth about 20,000 to 30,000 more experience, but each chain asks for Honored with its clan. The two clans are rivals, so work for one of them: the Gelkis and Magram Centaur Reputation guide, under Reputation, shows how."] = "无限服新增内容：如果某个步骤有误，请在Polestar的Discord或GitHub告诉我们，并注明是哪个步骤。\n山谷中的流放通灵师和玛格拉姆通灵师会掉落{quest:93644}，其作者住在{zone:2652}：玩家通常杀几只就能拿到。玛格拉姆半人马在你攻击前不会主动攻击；其中的玛格拉姆亡灵可汗（45级）是精英，别去招惹。\n吉尔吉斯和玛格拉姆半人马各有自己的{area:2657}任务链，能额外获得约20000到30000经验，但每条任务链都要求该部族声望达到尊敬。两个部族互为敌对，所以只能为其中一个效力：声望分类下的“吉尔吉斯与玛格拉姆半人马声望”指南会说明做法。",
@@ -203,6 +216,7 @@ return {
 	-- ["Use the west face of the western pylon, where you repaired it. Approach on the road from the south and pull one {npc:252711} back to you. Wait for the elite patrols to pass; do not follow a Protector around the east side."] = "沿道路从南边接近西侧水晶塔，把一只{npc:252711}引过来。等巡逻的精英经过，从塔西面之前修复的位置操作，别跟着保护者绕到塔东侧。",
 	-- ["Use the {item:255662} on the Unstable Mana Rifts, the floating sparks along the road north: each pylon takes four Coalesced Mana Crystals, and the repair uses them up."] = "沿道路向北，对路边漂浮的火花，也就是不稳定的法力裂隙，使用{item:255662}。每座水晶塔要用四颗凝聚的法力水晶，修复时会消耗掉。",
 	-- ["{npc:252711}, then {spell:1289727} on it"] = "{npc:252711}，然后对其使用{spell:1289727}",
+	-- ["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {area:1637} back to {area:1099}."] = "{zone:2652}的路线已完成。向北穿过{area:2657}，再沿{area:405}南缘向西回到{area:2408}，飞往{area:1637}。下一份指南从那里接上，交{zone:1444}指南的任务。保持炉石绑定（{area:1099}），下一份指南会用它从{area:1637}回{area:1099}。",
 	-- ["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408}: the next guide picks up in {area:1637}, with the {zone:1444} guide's hand-ins. Your hearthstone is bound at {area:1099}: if it is ready, hearth there and fly to {area:1637} from {area:1099} instead."] = "{zone:2652}已完成。骑马向北穿过{area:2657}，再沿{area:405}南缘向西前往{area:2408}：下一篇指南从{area:1637}开始，交还{zone:1444}指南的任务。你的炉石绑定在{area:1099}：如果炉石已冷却，就用炉石回去，从{area:1099}飞往{area:1637}。",
 	-- ["{zone:2652} is done: ride back north through the {area:2657}; the next step says where your route goes on from there."] = "{zone:2652}已完成：骑马向北穿过{area:2657}返回；下一步会告诉你之后的路线去向。",
 }

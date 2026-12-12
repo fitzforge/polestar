@@ -143,52 +143,65 @@ return {
 	-- {npc:253471} Mordent Evenshade
 	["{npc:253471}: hear him out"] = "{npc:253471}: escúchalo",
 
-	-- Step 23: Liranne
-	-- {quest:93568} Partially Digested Collar · {npc:255385} Liranne
-	["A Prowler gave up a {quest:93568}: {npc:255385}, north of the temple, knows whose it was."] = "Un merodeador soltó un {quest:93568}: {npc:255385}, al norte del templo, sabe de quién era.",
+	-- Step 23: Prowlers: Partially Digested Collar
+	-- {item:259461} Partially Digested Collar
+	-- plural, as words: Prowlers = {npc:255207} Prowler
+	["Prowlers: {item:259461}"] = "",
+	-- {area:16678} Evenshade's Overlook · {npc:255385} Liranne · {item:259461} Partially Digested Collar
+	-- plural, as words: Prowlers = {npc:255207} Prowler · Nascent Pylon Protectors = {npc:276401} Nascent Pylon Protector
+	["Optional: Prowlers (levels 41-43) roam the slopes south-east of {area:16678} toward {npc:255385} and usually drop a {item:259461} within one or two kills. Keep clear of the elite Nascent Pylon Protectors that wander the road."] = "",
+	-- {item:259461} Partially Digested Collar
+	-- plural, as words: Prowlers = {npc:255207} Prowler
+	["{item:259461}, from Prowlers"] = "",
 
-	-- Step 24: The temple: Magister Kirandis
+	-- Step 24: Liranne
+	-- {npc:255385} Liranne · {npc:255207} Prowler
+	["{npc:255385}, north of the temple, knows whose collar the {npc:255207} carried."] = "",
+
+	-- Step 25: The temple: Magister Kirandis
 	-- {npc:254656} Magister Kirandis
 	["The temple: {npc:254656}"] = "El templo: {npc:254656}",
 	-- {npc:254656} Magister Kirandis · {npc:254578} Mithera · {quest:93341} Forlorn Gardens
 	["{npc:254656} waits inside the temple. Then {npc:254578}, on the temple's eastern side, has work in the {quest:93341}."] = "{npc:254656} espera dentro del templo. Luego {npc:254578}, en el lado este del templo, tiene trabajo en {quest:93341}.",
 
-	-- Step 25: The Forlorn Gardens: the pedestal
+	-- Step 26: The Forlorn Gardens: the pedestal
 	-- {quest:93341} Forlorn Gardens
 	["The {quest:93341}: the pedestal"] = "{quest:93341}: el pedestal",
 	-- {quest:93341} Forlorn Gardens
 	["East of the temple the {quest:93341} have run wild, and their plants attack on sight. Examine the pedestal at the gardens' southern end."] = "Al este del templo, {quest:93341} se han vuelto salvajes y sus plantas atacan a la vista. Examina el pedestal en el extremo sur de los jardines.",
 
-	-- Step 27: The Forlorn Gardens
+	-- Step 28: The Forlorn Gardens
 	-- {quest:93341} Forlorn Gardens
 	["The {quest:93341}"] = "{quest:93341}",
 	-- {npc:254674} Woodwyrd · {area:2100} Maraudon
 	-- plural, as words: Rowdy Roses = {npc:254566} Rowdy Rose · Terrible Tulips = {npc:254567} Terrible Tulip · Malevolent Marigolds = {npc:254572} Malevolent Marigold · Nascent Pylon Protectors = {npc:276401} Nascent Pylon Protector
 	["Rowdy Roses and Terrible Tulips grow all over the gardens; the Malevolent Marigolds keep to the northern part. {npc:254674}, the treant in the middle of the gardens, has a request of his own that needs water from {area:2100}, a dungeon: this guide leaves it.\nThe Shen'dralar who wander the gardens are neutral, like the temple's guards: leave them be and pull the flowers away from them. Careful: Nascent Pylon Protectors (elites, 43) wander the zone's middle, the gardens too: keep clear of them."] = "Las rosas alborotadoras y los tulipanes terribles crecen por todos los jardines; las caléndulas malévolas se quedan en la parte norte. {npc:254674}, el antárbol en el centro de los jardines, tiene un encargo propio que necesita agua de {area:2100}, un calabozo: esta guía lo omite.\nLos Shen'dralar que deambulan por los jardines son neutrales, como los guardias del templo: déjalos en paz y aleja a las flores de ellos. Cuidado: los protectores de pilar nacientes (élites, 43) deambulan por el centro de la zona, también por los jardines: mantente lejos de ellos.",
 
-	-- Step 28: Mithera
+	-- Step 29: Mithera
 	-- {npc:255486} Historian Biraxas · {npc:254656} Magister Kirandis · {npc:252711} Decrepit Pylon Protector
 	["{npc:255486}, inside the temple, has a task for you now that you have met {npc:254656}: the heart of a {npc:252711} (42-43, not elite), a short ride back up the road north."] = "{npc:255486}, dentro del templo, tiene una tarea para ti ahora que conociste a {npc:254656}: el corazón de un {npc:252711} (42-43, no élite), a poca distancia de vuelta por el camino al norte.",
 
-	-- Step 29: A Heart of Crystal
+	-- Step 30: A Heart of Crystal
 	["The west face of the western pylon, where it was repaired, is the quiet side. Elite patrols pass on the road, and the Protectors stand in groups around the east side."] = "La cara oeste del pilón del oeste, donde se reparó, es el lado tranquilo. Las patrullas élite pasan por el camino, y los Protectors están en grupos alrededor del lado este.",
 
-	-- Step 31: Mana Mania
+	-- Step 32: Mana Mania
 	-- {item:286648} Depleted Crystal Heart · {npc:264149} Unstable Mana Rift · {npc:276401} Nascent Pylon Protector
 	["The {item:286648} goes into an {npc:264149} on the road north of the temple. The {npc:276401} that comes out is an elite (level 43) but comes alone: most players in our recordings killed it without a group, from level 41 up."] = "El {item:286648} va en un {npc:264149} del camino al norte del templo. El {npc:276401} que sale es élite (nivel 43), pero sale solo: la mayoría de los jugadores de nuestras grabaciones lo mataron sin grupo, desde el nivel 41.",
 
-	-- Step 32: Shadowprey Village
-	-- {zone:2652} Shen'dralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:2408} Shadowprey Village · {area:1637} Orgrimmar · {zone:1444} Feralas · {area:1099} Camp Mojache
-	["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {area:1637} back to {area:1099}."] = "{zone:2652} está terminado. Cabalga de vuelta al norte por {area:2657} y al oeste por el borde sur de {area:405} hasta {area:2408}, y vuela a {area:1637}: la siguiente guía continúa ahí, con las entregas de la guía de {zone:1444}. Guarda tu piedra de hogar (vinculada en {area:1099}): la siguiente guía la usa para ir de {area:1637} de vuelta a {area:1099}.",
+	-- Step 33: Shadowprey Village
+	-- {zone:2652} Shen'dralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:2408} Shadowprey Village · {area:1637} Orgrimmar · {zone:1444} Feralas · {area:1099} Camp Mojache · {zone:1445} Dustwallow Marsh
+	-- was: ["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {area:1637} back to {area:1099}."] = "{zone:2652} está terminado. Cabalga de vuelta al norte por {area:2657} y al oeste por el borde sur de {area:405} hasta {area:2408}, y vuela a {area:1637}: la siguiente guía continúa ahí, con las entregas de la guía de {zone:1444}. Guarda tu piedra de hogar (vinculada en {area:1099}): la siguiente guía la usa para ir de {area:1637} de vuelta a {area:1099}."
+	["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {zone:1445} back to {area:1099}."] = "",
 	-- {area:2408} Shadowprey Village
 	["{area:2408} flight master"] = "Maestro de vuelo de {area:2408}",
 
-	-- Step 33: Back to your route
+	-- Step 34: Back to your route
 	["Back to your route"] = "De vuelta a tu ruta",
 	-- {zone:2652} Shen'dralas · {zone:1444} Feralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:1108} Forgotten Coast · {area:1116} Feathermoon Stronghold
 	["{zone:2652} is done. Your {zone:1444} guide picks up from here: ride back north through the {area:2657}, west along {area:405}'s southern edge and south into {zone:1444}, to the dock on the {area:1108} where the boat crosses to {area:1116}."] = "{zone:2652} está terminado. Tu guía de {zone:1444} continúa desde aquí: regresa al norte por {area:2657}, al oeste por el borde sur de {area:405} y al sur hacia {zone:1444}, hasta el muelle de {area:1108} donde el barco cruza a {area:1116}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["A Prowler gave up a {quest:93568}: {npc:255385}, north of the temple, knows whose it was."] = "Un merodeador soltó un {quest:93568}: {npc:255385}, al norte del templo, sabe de quién era.",
 	-- ["East along the valley road to the eastern pylon and repair it the same way, a {npc:252711} first, coming in from the west: {npc:253527} (level 43, elite) and his bodyguards hold the south side of the quilboar camp, and a Corpsefeeder (level 45, elite) walks the road."] = "Ve al este por el camino del valle hasta el pilar oriental y repáralo igual, primero un {npc:252711}, entrando desde el oeste: {npc:253527} (élite de nivel 43) y sus guardaespaldas ocupan el lado sur del campamento de jabaespines, y un Devoracadáveres (élite de nivel 45) recorre el camino.",
 	-- ["East through the valley to the strange crystal on its pedestal: clicking it starts {quest:92914}. The Decrepit Pylon Protectors (levels 42-43) around it are the mana elementals that guard it. Corpsefeeders (level 45, elite) roam the valley east of here."] = "Ve al este por el valle hasta el extraño cristal en su pedestal: al hacer clic en él empieza {quest:92914}. Los Protectores de pilón decrépitos (nivel 42-43) a su alrededor son los elementales de maná que lo vigilan. Los Devoracadáveres (élite de nivel 45) deambulan por el valle al este de aquí.",
 	-- ["New in Forever: if a step is wrong, tell us on Polestar's Discord or GitHub and name the step.\nThe Outcast Necromancers and the Magram Necromancers of the valley drop a {quest:93644} whose writer lives in {zone:2652}: players got it within a few kills. The Magram centaurs leave you be until you attack; the Magram Necrokhans among them (level 45) are elites: leave them be.\nThe Gelkis and Magram centaurs have {area:2657} quest chains of their own, worth about 20,000 to 30,000 more experience, but each chain asks for Honored with its clan. The two clans are rivals, so work for one of them: the Gelkis and Magram Centaur Reputation guide, under Reputation, shows how."] = "Nuevo en Forever: si un paso está mal, avísanos en el Discord o GitHub de Polestar e indica el paso.\nLos Necrománticos parias y los Necrománticos Magram del valle sueltan {quest:93644}, cuyo autor vive en {zone:2652}: los jugadores lo obtuvieron tras pocas muertes. Los centauros Magram no te atacan a menos que los ataques; los Necrokhans Magram entre ellos (nivel 45) son élite: déjalos en paz.\nLos centauros Gelkis y Magram tienen sus propias cadenas de misiones en {area:2657}, que dan unos 20,000 a 30,000 de experiencia más, pero cada cadena pide Honorable con su clan. Los dos clanes son rivales, así que trabaja para uno: la guía de Reputación de los centauros Gelkis y Magram, en Reputación, explica cómo.",
@@ -205,6 +218,7 @@ return {
 	-- ["Use the {item:255662} on the Unstable Mana Rifts, the floating sparks along the road north: each pylon takes four Coalesced Mana Crystals, and the repair uses them up."] = "Usa el {item:255662} en los Unstable Mana Rifts, las chispas flotantes a lo largo del camino al norte: cada pilón lleva cuatro cristales de maná fusionados, y la reparación los consume.",
 	-- ["{npc:252711}, pulled to the arrow's spot, then {spell:1289727} on the pylon's west side"] = "{npc:252711}, atraído al punto de la flecha, y luego {spell:1289727} en el lado oeste del pilón",
 	-- ["{npc:252711}, then {spell:1289727} on it"] = "{npc:252711}, luego {spell:1289727} sobre él",
+	-- ["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {area:1637} back to {area:1099}."] = "{zone:2652} está terminado. Cabalga de vuelta al norte por {area:2657} y al oeste por el borde sur de {area:405} hasta {area:2408}, y vuela a {area:1637}: la siguiente guía continúa ahí, con las entregas de la guía de {zone:1444}. Guarda tu piedra de hogar (vinculada en {area:1099}): la siguiente guía la usa para ir de {area:1637} de vuelta a {area:1099}.",
 	-- ["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408}: the next guide picks up in {area:1637}, with the {zone:1444} guide's hand-ins. Your hearthstone is bound at {area:1099}: if it is ready, hearth there and fly to {area:1637} from {area:1099} instead."] = "{zone:2652} está terminado. Regresa al norte por {area:2657} y al oeste por el borde sur de {area:405} hasta {area:2408}: la siguiente guía continúa en {area:1637}, con las entregas de la guía de {zone:1444}. Tu piedra de hogar está vinculada en {area:1099}: si está lista, úsala para ir ahí y vuela a {area:1637} desde {area:1099}.",
 	-- ["{zone:2652} is done: ride back north through the {area:2657}; the next step says where your route goes on from there."] = "{zone:2652} está terminado: regresa al norte por {area:2657}; el siguiente paso indica por dónde sigue tu ruta desde ahí.",
 }

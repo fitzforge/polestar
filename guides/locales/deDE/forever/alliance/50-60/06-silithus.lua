@@ -7,35 +7,75 @@
 -- The comments are rewritten by sync.
 return {
 	-- Guide
-	-- {zone:1451} Silithus · {area:3425} Cenarion Hold
-	["{zone:1451}: {area:3425}'s quests, to 60."] = "{zone:1451}: {area:3425}'s Quests, bis 60.",
+	-- {area:2255} Everlook · {zone:1451} Silithus · {area:493} Moonglade · {zone:1457} Darnassus
+	["{area:2255} follow-ups and {zone:1451} to 60, finishing in {area:493} and {zone:1457}."] = "",
 
 	-- Step 1: Innkeeper Vizzie
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {npc:11118} Innkeeper Vizzie
 	["Back from {zone:2482} in {area:2255}: {npc:11118}'s mail went astray in the hills east of town, where the Ice Thistle yetis carry it off."] = "Rückwärts von {zone:2482} in {area:2255}: {npc:11118}'s Post ging in den Hügeln östlich der Stadt verloren, wo die Eis-Tistel-Yetis es mitnehmen.",
 
-	-- Step 2: Missing Mail
-	-- {area:2255} Everlook · {item:258323} Missing Mail
-	["The Ice Thistle yetis (53-57) in the hills east of {area:2255} carry the {item:258323}: take it from the ones at the edge of the hills."] = "Die Eis-Tistel-Yetis (53-57) in den Hügeln östlich von {area:2255} tragen das {item:258323}: nimm es von den, die am Hügelrand stehen.",
+	-- Step 2: Everlook
+	-- {quest:969} Luck Be With You · {npc:10307} Witch Doctor Mau'ari
+	["Take {quest:969} from {npc:10307} before heading east and south."] = "",
 
-	-- Step 4: Fly to Marshal's Refuge
+	-- Step 3: Missing Mail
+	-- {item:258323} Missing Mail
+	["East of Everlook: loot {item:258323} from the Ice Thistle yetis along the hills."] = "",
+
+	-- Step 4: Frostwhisper Gorge: Frostmaul Shards
+	-- {area:2255} Everlook · {area:2249} Frostwhisper Gorge · {item:12334} Frostmaul Shards
+	-- plural, as words: Frostmaul Giants = {npc:7428} Frostmaul Giant
+	["Ride south from {area:2255} along the northern lip of {area:2249} for four {item:12334}, keeping clear of the Frostmaul Giants and Preservers (59-60, elite) deeper in the gorge."] = "",
+	-- {item:12334} Frostmaul Shards
+	["{item:12334}, northern lip of the gorge"] = "",
+
+	-- Step 5: Everlook hand-ins
+	-- {area:2255} Everlook
+	["{area:2255} hand-ins"] = "",
+
+	-- Step 6: Fly to Gadgetzan
+	-- {area:976} Gadgetzan
+	-- was: ["Fly to {area:976}"] = "Flieg nach {area:976}"
+	["Fly to {area:976}"] = "Flieg nach {area:976}",
+	-- {area:2255} Everlook · {area:976} Gadgetzan · {zone:1446} Tanaris
+	["Fly south from {area:2255} to {area:976} in {zone:1446}."] = "",
+	["Maethrya, the Alliance flight master"] = "Maethrya, Allianz-Flugmeister",
+
+	-- Step 7: Gadgetzan: Sprinkle
+	-- {npc:7583} Sprinkle · {area:976} Gadgetzan
+	["{npc:7583} stands in the northern half of {area:976}."] = "",
+	-- {npc:7583} Sprinkle · {area:976} Gadgetzan
+	["{npc:7583}, in {area:976}"] = "",
+
+	-- Step 8: Fly to Marshal's Refuge from Tanaris
+	-- {area:541} Marshal's Refuge · {zone:1446} Tanaris
+	["Fly to {area:541} from {zone:1446}"] = "",
+	-- {area:976} Gadgetzan · {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
+	["Fly west from {area:976} to {area:541} in {zone:1449}, the way into {zone:1451}."] = "",
+
+	-- Step 9: Marshal's Refuge: Quixxil
+	-- {npc:10977} Quixxil · {area:541} Marshal's Refuge · {zone:1451} Silithus
+	["{npc:10977} stands near the tents of {area:541} on your way west to {zone:1451}."] = "",
+	-- {npc:10977} Quixxil · {area:541} Marshal's Refuge
+	["{npc:10977}, in {area:541}"] = "",
+
+	-- Step 10: Fly to Marshal's Refuge
 	-- {area:541} Marshal's Refuge
 	["Fly to {area:541}"] = "Flieg nach {area:541}",
 	-- {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
 	["Fly to {area:541} in {zone:1449}, the way into {zone:1451}."] = "Fliege zu {area:541} in {zone:1449}, dem Weg in die {zone:1451}.",
-	["Maethrya, the Alliance flight master"] = "Maethrya, Allianz-Flugmeister",
 
-	-- Step 5: Into Silithus
+	-- Step 12: Into Silithus
 	-- {zone:1451} Silithus
 	["Into {zone:1451}"] = "Nach {zone:1451}",
 	-- {area:541} Marshal's Refuge · {zone:1451} Silithus
 	["Ride west from {area:541} to the crater's north-western pass into {zone:1451}."] = "Fahre nach Westen von {area:541} zum nordwestlichen Pässe des Crater in die {zone:1451}.",
 
-	-- Step 6: Layo Starstrike
+	-- Step 13: Layo Starstrike
 	-- {npc:13220} Layo Starstrike · {area:3077} Valor's Rest
 	["{npc:13220} stands at {area:3077}, where the pass comes out."] = "{npc:13220} steht in {area:3077}, wo der Pass raus führt.",
 
-	-- Step 9: Cenarion Hold
+	-- Step 16: Cenarion Hold
 	-- {area:3425} Cenarion Hold · {npc:15189} Beetix Ficklespragg
 	["Ride on west to {area:3425}. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "Reite weiter nach Westen bis {area:3425}. {npc:15189} steht oben in seinem Gebäude: Geh drinnen hinauf, der Pfeil kann die Stockwerke nicht unterscheiden.",
 	-- {npc:15183} Geologist Larksbane
@@ -43,26 +83,27 @@ return {
 	-- {npc:15306} Bor Wildmane
 	["{npc:15306}: his Twilight texts come from the dig"] = "{npc:15306}: seine Twilight-Texte kommen vom Abbau",
 
-	-- Step 10: Silithus: kill these as you meet them
+	-- Step 17: Silithus: kill these as you meet them
 	-- {zone:1451} Silithus
 	["{zone:1451}: kill these as you meet them"] = "{zone:1451}: Töte sie, wenn du ihnen begegnest",
-	-- {npc:15185} Brood of Nozdormu
+	-- {npc:15185} Brood of Nozdormu · {area:2300} Caverns of Time
 	-- plural, as words: Dredge Strikers = {npc:11740} Dredge Striker · Stonelash Scorpids = {npc:11735} Stonelash Scorpid · Sand Skitterers = {npc:11738} Sand Skitterer
-	["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the Caverns of Time's mouth in the south-west, around 21,82: stay out of there."] = "Baggerschläger graben in den Dünen nordwestlich des Horts; Steinpanzerskorpide und Sandhuscher streifen überall umher.\nVorsicht: {npc:15185} (62, Elite) bewachen den Eingang der Caverns of Time im Südwesten, um 21,82: bleib da weg.",
+	-- was: ["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the Caverns of Time's mouth in the south-west, around 21,82: stay out of there."] = "Baggerschläger graben in den Dünen nordwestlich des Horts; Steinpanzerskorpide und Sandhuscher streifen überall umher.\nVorsicht: {npc:15185} (62, Elite) bewachen den Eingang der Caverns of Time im Südwesten, um 21,82: bleib da weg."
+	["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the {area:2300}'s mouth in the south-west, around 21,82: stay out of there."] = "",
 
-	-- Step 11: Cenarion Hold
+	-- Step 18: Cenarion Hold
 	-- {area:3425} Cenarion Hold · {npc:15189} Beetix Ficklespragg
 	["Back to {area:3425}. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "Zurück zu {area:3425}. {npc:15189} steht oben in seinem Gebäude: geh hinauf rein, der Pfeil kann die Etagen nicht voneinander unterscheiden.",
 	-- {npc:15189} Beetix Ficklespragg
 	["{npc:15189}, upstairs"] = "{npc:15189}, oben",
 
-	-- Step 12: Silithus: kill these as you meet them
+	-- Step 19: Silithus: kill these as you meet them
 	-- plural, as words: Dredge Crushers = {npc:11741} Dredge Crusher · Stonelash Pincers = {npc:11736} Stonelash Pincer · Rock Stalkers = {npc:11739} Rock Stalker
 	["From the hold, west into the sands: Dredge Crushers dig there; Stonelash Pincers, Flayers and Rock Stalkers hunt the same sands."] = "Von der Feste nach Westen in den Sand: Dort graben Baggerbrecher; Steinpanzerzangen, Schinder und Felspirscher jagen im selben Sand.",
 	-- {npc:11741} Dredge Crusher
 	["{npc:11741} walks around here: look inside the circle on the map"] = "{npc:11741} läuft hier umher: Schau in den Kreis auf der Karte",
 
-	-- Step 13: Cenarion Hold
+	-- Step 20: Cenarion Hold
 	-- {npc:15189} Beetix Ficklespragg
 	["{npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{npc:15189} steht oben in seinem Gebäude: Geh drinnen hinauf, der Pfeil kann die Stockwerke nicht unterscheiden.",
 	-- {npc:15190} Noggle Ficklespragg · {npc:15189} Beetix Ficklespragg
@@ -70,7 +111,7 @@ return {
 	-- {npc:15181} Commander Mar'alith
 	["{npc:15181} (from level 58): Bronzebeard's Encampment comes later, on the way south"] = "{npc:15181} (ab Level 58): Bronzebeards Lager kommt später, auf dem Weg nach Süden",
 
-	-- Step 14: Hive'Ashi: kill these as you meet them
+	-- Step 21: Hive'Ashi: kill these as you meet them
 	-- {area:2742} Hive'Ashi
 	["{area:2742}: kill these as you meet them"] = "{area:2742}: Töte sie, wenn du ihnen begegnest",
 	-- {item:20404} Encrypted Twilight Text · {npc:15306} Bor Wildmane · {npc:15194} Hermit Ortell · {area:2742} Hive'Ashi · {quest:8308} Brann Bronzebeard's Lost Letter
@@ -82,59 +123,88 @@ return {
 	-- {quest:8323} True Believers
 	["Ten more for {quest:8323}"] = "Zehn weitere für {quest:8323}",
 
-	-- Step 16: Southwind Village
+	-- Step 23: Southwind Village
 	["The tortured druids and sentinels haunt the ruined village east of the hold."] = "Die geschändeten Druiden und Wächter geistern das ruinerische Dorf östlich der Festung.",
 
-	-- Step 17: Layo Starstrike
+	-- Step 24: Layo Starstrike
 	-- {npc:13220} Layo Starstrike · {area:3077} Valor's Rest
 	["Ride north-east to {npc:13220} at {area:3077}."] = "Fahre nordöstlich zu {npc:13220} in {area:3077}.",
 
-	-- Step 18: The Hive'Ashi tower
+	-- Step 25: The Hive'Ashi tower
 	-- {area:2742} Hive'Ashi
 	["The {area:2742} tower"] = "Der Turm von {area:2742}",
 	-- {area:2742} Hive'Ashi · {area:2738} Southwind Village
 	["Ride back south-west to the {area:2742} tower in {area:2738}; climb it and kill the ambushers that rise for the encrusted object."] = "Reite zurück nach Südwesten zum Turm von {area:2742} in {area:2738}; klettere hinauf und töte die Angreifer, die beim Verkrusteten Silithidenobjekt auftauchen.",
 
-	-- Step 19: Layo Starstrike
-	-- {npc:13220} Layo Starstrike · {zone:1450} Moonglade
-	["{npc:13220}'s next task goes to {zone:1450}: skip it."] = "{npc:13220}'s nächster Auftrag geht an {zone:1450}: überspringe es.",
+	-- Step 26: Layo Starstrike
+	-- {quest:6844} Umber, Archivist · {area:2361} Nighthaven · {area:493} Moonglade
+	["{quest:6844}: for {area:2361}, {area:493} at the end of this guide"] = "",
 
-	-- Step 20: Hermit Ortell
+	-- Step 27: Hermit Ortell
 	-- {area:2738} Southwind Village
 	["The hermit hides among the rocks south-east of {area:2738}."] = "Der Einsiedler versteckt sich zwischen den Felsen südöstlich von {area:2738}.",
 	["Below ground"] = "Unter der Erde",
 
-	-- Step 21: Bronzebeard's Encampment
+	-- Step 28: Bronzebeard's Encampment
 	["Bronzebeard's Encampment"] = "Bronzebeards Lager",
 	-- {npc:15171} Frankal Stonebridge · {npc:15170} Rutgar Glyphshaper · {npc:15190} Noggle Ficklespragg
 	["Ride south-west to the dwarves' camp near the southern mountains and question {npc:15171} and {npc:15170}. {npc:15190}'s satchel lies in the sand south-east of the camp, where Deathclasp, an elite scorpid, patrols: grab it while he is away."] = "Reite nach Südwesten zum Lager der Zwerge nahe den südlichen Bergen und befrag {npc:15171} und {npc:15170}. {npc:15190}s Ranzen liegt im Sand südöstlich des Lagers, wo Deathclasp, ein Elite-Skorpid, patrouilliert: Schnapp dir den Ranzen, während er weg ist.",
 
-	-- Step 22: Brann Bronzebeard's Lost Letter
+	-- Step 29: Brann Bronzebeard's Lost Letter
 	-- {area:2742} Hive'Ashi · {npc:15170} Rutgar Glyphshaper
 	["From a {area:2742} silithid: for {npc:15170} at Bronzebeard's Encampment"] = "Von einem {area:2742}-Silithiden: für {npc:15170} beim Bronzebeards Lager",
 
-	-- Step 24: The Twilight Post
+	-- Step 31: The Twilight Post
 	-- {area:3098} Twilight Post
 	["The {area:3098}"] = "{area:3098}",
 	-- {npc:11803} Twilight Keeper Exeter
 	["Careful: the Twilight Keepers are level 60: clear the cultists around each one first and fight the keeper at full health.\n{npc:11803} holds the cultists' camp in the far south-west."] = "Vorsicht: Die Dämmerungswächter sind Stufe 60: räume zuerst die Kultisten um jeden herum auf und kämpfe mit voller Gesundheit gegen den Wächter.\n{npc:11803} hält das Lager der Kultisten im äußersten Südwesten.",
 
-	-- Step 25: Twilight Keeper Mayna
+	-- Step 32: Twilight Keeper Mayna
 	["Ride north along the west side to Mayna's small camp.\nCareful: Mayna is level 60: clear her camp first and fight her at full health."] = "Reite an der Westseite entlang nach Norden zu Maynas kleinem Lager.\nVorsicht: Mayna ist Stufe 60: Räum zuerst ihr Lager und kämpfe mit voller Gesundheit gegen sie.",
 
-	-- Step 26: Twilight Keeper Havunth
+	-- Step 33: Twilight Keeper Havunth
 	-- {area:3425} Cenarion Hold
 	["Havunth's camp sits just west of {area:3425}.\nCareful: Havunth is level 60: clear his camp first and fight him at full health."] = "Havunths Lager liegt gleich westlich von {area:3425}.\nVorsicht: Havunth ist Stufe 60: Räum zuerst sein Lager und kämpfe mit voller Gesundheit gegen ihn.",
 
-	-- Step 27: Hermit Ortell
+	-- Step 34: Hermit Ortell
 	["Ride back south-east to the hermit."] = "Reite zurück nach Südosten zum Einsiedler.",
 	["Hand him the ten texts you kept"] = "Gib ihm die zehn Texte, die du behalten hast",
 
-	-- Step 28: Cenarion Hold
+	-- Step 35: Cenarion Hold
 	-- {npc:15190} Noggle Ficklespragg
 	["{npc:15190} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{npc:15190} steht oben in seinem Gebäude: Geh drinnen hinauf, der Pfeil kann die Stockwerke nicht unterscheiden.",
 
-	-- Step 29: Level 60
+	-- Step 36: Fly to Everlook: Umi Rumplesnicker
+	-- {area:2255} Everlook · {npc:10305} Umi Rumplesnicker
+	["Fly to {area:2255}: {npc:10305}"] = "",
+	-- {area:2255} Everlook · {area:493} Moonglade · {item:12928} Umi's Mechanical Yeti
+	["Hop north to {area:2255} on your way to {area:493} to return {item:12928}."] = "",
+
+	-- Step 38: Fly to Moonglade
+	-- {area:493} Moonglade
+	["Fly to {area:493}"] = "Fliege nach {area:493}",
+	-- {area:493} Moonglade · {zone:1457} Darnassus
+	["Fly north to {area:493}, then hop to {zone:1457} for your final deliveries past 60."] = "",
+
+	-- Step 39: Nighthaven
+	-- {npc:11939} Umber · {area:2361} Nighthaven · {npc:11801} Rabine Saturna
+	["{npc:11939} stands near the south side of {area:2361} and {npc:11801} stands in the village to the east."] = "",
+
+	-- Step 40: Fly to Rut'theran Village
+	-- {area:702} Rut'theran Village
+	-- was: ["Fly to {area:702}"] = "Flieg nach {area:702}"
+	["Fly to {area:702}"] = "Flieg nach {area:702}",
+
+	-- Step 42: Erelas Ambersky
+	-- {quest:4902} Wildkin of Elune · {npc:3516} Arch Druid Fandral Staghelm · {zone:1457} Darnassus
+	["{quest:4902}: for {npc:3516} in {zone:1457}"] = "",
+
+	-- Step 46: Arch Druid Fandral Staghelm
+	-- {npc:3516} Arch Druid Fandral Staghelm
+	["{npc:3516}, upstairs"] = "{npc:3516}, oben",
+
+	-- Step 47: Level 60
 	["Level 60"] = "Stufe 60",
 	-- {area:3425} Cenarion Hold · {area:2057} Scholomance · {area:2279} Stratholme · {area:3197} Chillwind Camp · {area:2268} Light's Hope Chapel · {zone:1451} Silithus
 	-- plural, as words: Twilight Avengers = {npc:11880} Twilight Avenger · Stonelash Flayers = {npc:11737} Stonelash Flayer · Rock Stalkers = {npc:11739} Rock Stalker
@@ -154,6 +224,7 @@ return {
 	-- ["Cross the river east of {npc:1855} into {area:2627}. The Terrordale Spirits haunt the woods there."] = "Überquere den Fluss östlich von {npc:1855} nach {area:2627}. Die Schreckenstalgeister spuken dort in den Wäldern.",
 	-- ["Cross the river east of {npc:1855}'s hut into {area:2627}: {npc:11140} stands by Augustus' ruined hut."] = "Überquere den Fluss östlich der Hütte von {npc:1855} nach {area:2627}: {npc:11140} steht bei Augustus' zerstörter Hütte.",
 	-- ["Dredge Crushers roam the dunes between {area:2743} and {area:3425}, on your way back. {npc:15181} only offers {quest:8304} from level 58."] = "Baggerbrecher streifen durch die Dünen zwischen {area:2743} und {area:3425}, auf deinem Rückweg. {npc:15181} bietet {quest:8304} erst ab Stufe 58 an.",
+	-- ["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the Caverns of Time's mouth in the south-west, around 21,82: stay out of there."] = "Baggerschläger graben in den Dünen nordwestlich des Horts; Steinpanzerskorpide und Sandhuscher streifen überall umher.\nVorsicht: {npc:15185} (62, Elite) bewachen den Eingang der Caverns of Time im Südwesten, um 21,82: bleib da weg.",
 	-- ["Flint's next task goes to {zone:1453}: you are level 60 now, skip it."] = "Flints nächste Aufgabe führt nach {zone:1453}: Du bist jetzt Stufe 60, überspring sie.",
 	-- ["Fly from {area:541} to {area:392}."] = "Flieg von {area:541} nach {area:392}.",
 	-- ["Fly to {area:150}"] = "Flieg nach {area:150}",
@@ -236,6 +307,7 @@ return {
 	-- ["Take the {area:2257} to {zone:1455}. {npc:14724} and {npc:14723} each want sixty Wool, sixty Silk and sixty Mageweave, then sixty {item:14047}: 120 of each in all, from your bags or the Auction House."] = "Nimm die {area:2257} nach {zone:1455}. {npc:14724} und {npc:14723} wollen je sechzig Wollstoff, Seidenstoff und Magiestoff, dann sechzig {item:14047}: insgesamt je 120, aus deinem Gepäck oder dem Auktionshaus.",
 	-- ["Takes you all the way to 60"] = "Bringt dich bis Stufe 60",
 	-- ["The Deadwood totem from {area:1762}, if {npc:11558} didn't take it then."] = "Das Deadwood-Totem aus {area:1762}, falls {npc:11558} es damals nicht genommen hat.",
+	-- ["The Ice Thistle yetis (53-57) in the hills east of {area:2255} carry the {item:258323}: take it from the ones at the edge of the hills."] = "Die Eis-Tistel-Yetis (53-57) in den Hügeln östlich von {area:2255} tragen das {item:258323}: nimm es von den, die am Hügelrand stehen.",
 	-- ["The Terrordale Spirits haunt the woods around {npc:11140}. Top up here to level 59.85 while you stand in {area:2627}: the hand-ins still to come (the {area:2261}, {area:2298}, {npc:10667} and {area:3197}) take you to level 60. Or, with a group, run the {area:2057} dungeon or the {area:2279} dungeon instead."] = "Die Terrordale Spirits spuken in den Wäldern um {npc:11140}. Grinde hier bis Stufe 59,85, solange du in {area:2627} bist: Die noch ausstehenden Abgaben ({area:2261}, {area:2298}, {npc:10667} und {area:3197}) bringen dich auf Stufe 60. Oder lauf mit einer Gruppe stattdessen den Dungeon {area:2057} oder den Dungeon {area:2279}.",
 	-- ["The Twilight's Hammer dig fills the north-west corner: tablet fragments lie on the ground and the Dust Stormers and Desert Rumblers carry them too. Every cultist can drop an {item:20404}: keep twenty, ten for {npc:15306} and ten for {npc:15194} later."] = "Die Grabung der Twilight füllt die Nordwestecke: Schrifttafelfragmente liegen auf dem Boden, und auch die Staubstürmer und Wüstenrumpler tragen welche. Jeder Kultist kann einen {item:20404} fallen lassen: Behalte zwanzig, zehn für {npc:15306} und zehn für {npc:15194} später.",
 	-- ["The Twilight's Hammer dig fills the north-west corner: tablet fragments lie on the ground and the Dust Stormers and Desert Rumblers carry them too. Every cultist can drop an {item:20404}: keep twenty, ten for {npc:15306} and ten for {npc:15194} later.\nCareful: take the texts from the Twilight Avengers and Geolords; leave the Twilight Flamereavers (60) and stay out of the hive's mouth, where the {area:2742} elites (59-60) wait."] = "Die Grabung der Twilight füllt die Nordwestecke: Schrifttafelfragmente liegen auf dem Boden, und auch die Staubstürmer und Wüstenrumpler tragen welche. Jeder Kultist kann einen {item:20404} fallen lassen: Behalte zwanzig, zehn für {npc:15306} und zehn für {npc:15194} später.\nVorsicht: Hol dir die Texte von den Rächern der Twilight und Geolords; lass die Flammenhäscher der Twilight (60) in Ruhe und bleib dem Eingang des Bienenstocks fern, wo die Elites von {area:2742} (59-60) warten.",
@@ -311,6 +383,7 @@ return {
 	-- ["{npc:11801}'s house stands in {area:2361}, east of {npc:11939}."] = "Das Haus von {npc:11801} steht in {area:2361}, östlich von {npc:11939}.",
 	-- ["{npc:11803} holds the cultists' camp in the far south-west."] = "{npc:11803} hält das Lager der Kultisten im äußersten Südwesten.",
 	-- ["{npc:11939} walks around {area:2361}: look inside the circle on the map"] = "{npc:11939} läuft um {area:2361} umher: Schau in den Kreis auf der Karte",
+	-- ["{npc:13220}'s next task goes to {zone:1450}: skip it."] = "{npc:13220}'s nächster Auftrag geht an {zone:1450}: überspringe es.",
 	-- ["{npc:14722} takes sixty Silk, sixty Mageweave and sixty {item:14047}: hand in what you carry (or buy at the Auction House), skip the rest."] = "{npc:14722} nimmt sechzig Seidenstoff, sechzig Magiestoff und sechzig {item:14047}: Gib ab, was du dabeihast (oder kaufe es im Auktionshaus), den Rest überspring.",
 	-- ["{npc:14722}, in the {object:2096}"] = "{npc:14722}, im {object:2096}",
 	-- ["{npc:15174}, the innkeeper"] = "{npc:15174}, der Gastwirt",
@@ -356,6 +429,7 @@ return {
 	-- ["{zone:1451}, {area:361}, {area:618} & the Plaguelands"] = "{zone:1451}, {area:361}, {area:618} & die Pestländer",
 	-- ["{zone:1451}, {zone:1448}, {zone:1452} & the Plaguelands"] = "{zone:1451}, {zone:1448}, {zone:1452} & die Pestländer",
 	-- ["{zone:1451}, {zone:1448}, {zone:1452} and the Plaguelands."] = "{zone:1451}, {zone:1448}, {zone:1452} und die Pestländer.",
+	-- ["{zone:1451}: {area:3425}'s quests, to 60."] = "{zone:1451}: {area:3425}'s Quests, bis 60.",
 	-- ["{zone:1452}: kill these as you meet them"] = "{zone:1452}: Töte sie, wenn du ihnen begegnest",
 	-- ["{zone:1453} has no shaman trainer"] = "{zone:1453} hat keinen Schamanenlehrer",
 	-- ["{zone:1453} has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455} and train your level 60 spells with {npc:258098}."] = "{zone:1453} hat keinen Schamanenlehrer: Nimm die {area:2257} vom {object:28027} nach {zone:1455} und trainiere deine Zauber der Stufe 60 bei {npc:258098}.",

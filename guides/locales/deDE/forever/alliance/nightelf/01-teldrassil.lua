@@ -18,14 +18,15 @@ return {
 	-- {area:188} Shadowglen
 	["{area:188}: kill these as you meet them"] = "{area:188}: Töte diese, sobald du ihnen begegnest",
 	-- {area:256} Aldrassil
-	-- plural, as words: Young Nightsabers = {npc:2031} Young Nightsaber · Young Thistle Boars = {npc:1984} Young Thistle Boar · Gnarlpine Totems = {item:279082} Gnarlpine Totem · Grells = {npc:1988} Grell
-	["Young Nightsabers and Young Thistle Boars (level 1-2) roam around {area:256}: start with them. The Gnarlpine Totems stand in the woods west of the tree, where the Grells (2-3) roam: take them once the beasts are done."] = "Junge Nachtsäbler und Junge Disteleber (Stufe 1-2) streifen um {area:256} herum: Fang mit ihnen an. Die Totems der Knarzklauen stehen in den Wäldern westlich des Baums, wo die Grells (2-3) umherstreifen: Hol sie dir, sobald die Wildtiere erledigt sind.",
+	-- plural, as words: Young Nightsabers = {npc:2031} Young Nightsaber · Young Thistle Boars = {npc:1984} Young Thistle Boar · Grells = {npc:1988} Grell
+	["Young Nightsabers and Young Thistle Boars (level 1-2) roam around {area:256}: kill them first before heading west into the Grells."] = "",
 
 	-- Step 3: The grells west of the tree
 	["The grells west of the tree"] = "Die Grells westlich des Baums",
 	-- {item:3297} Fel Moss · {npc:1989} Grellkin
-	-- plural, as words: Grells = {npc:1988} Grell
-	["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "Grells (Stufe 2-3) tragen {item:3297} in den Wäldern westlich des Baums, bei den Totems. Die {npc:1989} weiter nördlich sind Stufe 3-4: Die Grells bei den Totems reichen.",
+	-- plural, as words: Grells = {npc:1988} Grell · Gnarlpine Totems = {item:279082} Gnarlpine Totem
+	-- was: ["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "Grells (Stufe 2-3) tragen {item:3297} in den Wäldern westlich des Baums, bei den Totems. Die {npc:1989} weiter nördlich sind Stufe 3-4: Die Grells bei den Totems reichen."
+	["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the Gnarlpine Totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "",
 
 	-- Step 4: Back at Aldrassil
 	-- {area:256} Aldrassil
@@ -260,36 +261,52 @@ return {
 	-- {npc:12429} Sentinel Shaya
 	["Heal and fortify {npc:12429}"] = "Heile und stärke {npc:12429}",
 
-	-- Step 41: Fel Rock's mouth
+	-- Step 41: Seek Redemption!
+	-- {area:186} Dolanaar · {npc:2150} Zenn Foulhoof · {npc:7234} Ferocitas the Dream Eater
+	-- plural, as words: Fel Cones = {object:1673} Fel Cone
+	["Fel Cones lie under the trees all around {area:186} and {npc:2150}: pick them up on the road east and hand them to {npc:2150} on the way to {npc:7234}."] = "Teufelszapfen liegen unter den Bäumen rund um {area:186} und {npc:2150}: Sammle sie auf der Straße nach Osten ein und gib sie auf dem Weg zu {npc:7234} bei {npc:2150} ab.",
+
+	-- Step 42: Ferocitas the Dream Eater
+	-- {npc:7234} Ferocitas the Dream Eater · {area:260} Starbreeze Village · {item:8049} Gnarlpine Necklace
+	-- plural, as words: Gnarlpine Mystics = {npc:7235} Gnarlpine Mystic
+	["Gnarlpine Mystics and {npc:7234} camp north-east of {area:260}. {npc:7234} drops the {item:8049}: open it for the jewel.\nCareful: {npc:7234} waits near the camp fire with mystics around him, so pulling him without adds is hard."] = "Mystiker der Knarzklauen und {npc:7234} lagern nordöstlich von {area:260}. {npc:7234} lässt {item:8049} fallen: Öffne es für den Edelstein.\nVorsicht: {npc:7234} wartet nahe dem Lagerfeuer, umgeben von Mystikern, also ist es schwer, ihn ohne Adds zu pullen.",
+	-- {item:8049} Gnarlpine Necklace · {npc:7234} Ferocitas the Dream Eater
+	["{item:8049}, from {npc:7234}"] = "{item:8049}, von {npc:7234}",
+
+	-- Step 43: Dolanaar
+	-- {area:186} Dolanaar · {area:262} Ban'ethil Barrow Den · {npc:3567} Tallonkai Swiftroot
+	["Back west to {area:186} before heading into {area:262}: hand {npc:3567} the jewel on the way."] = "",
+
+	-- Step 44: Fel Rock's mouth
 	-- {area:258} Fel Rock
 	["{area:258}'s mouth"] = "Eingang des {area:258}",
 
-	-- Step 42: Fel Rock
+	-- Step 45: Fel Rock
 	-- {npc:2038} Lord Melenas
 	["{npc:2038} waits inside the cave, at the bottom or up on the ledge; keep to the right."] = "{npc:2038} wartet in der Höhle, unten oder oben auf dem Felsvorsprung; halte dich rechts.",
 	-- {npc:2038} Lord Melenas
 	["{npc:2038}; below ground"] = "{npc:2038}; unter der Erde",
 
-	-- Step 43: The road to Darnassus
+	-- Step 46: The road to Darnassus
 	-- {zone:1457} Darnassus
 	["The road to {zone:1457}"] = "Die Straße nach {zone:1457}",
 	-- {area:258} Fel Rock
 	-- plural, as words: Gnarlpine Ambushers = {npc:2152} Gnarlpine Ambusher
 	["Gnarlpine Ambushers hide along the road west of {area:258}."] = "Wegelagerer der Knarzklauen verstecken sich entlang der Straße westlich des {area:258}.",
 
-	-- Step 44: Radnaal Maneweaver
+	-- Step 47: Radnaal Maneweaver
 	-- {npc:6287} Radnaal Maneweaver
 	["{npc:6287}, camped beside the road before Shayla"] = "{npc:6287}, lagert an der Straße vor Shayla",
 
-	-- Step 45: Nadyia Maneweaver
+	-- Step 48: Nadyia Maneweaver
 	-- {npc:3605} Nadyia Maneweaver · {npc:6287} Radnaal Maneweaver
 	["{npc:3605}, beside {npc:6287}"] = "{npc:3605}, neben {npc:6287}",
 
-	-- Step 46: Sentinel Shayla Nightbreeze
+	-- Step 49: Sentinel Shayla Nightbreeze
 	-- {area:261} Gnarlpine Hold
 	["West along the road toward the city. Shayla walks this stretch of road, from the arrow south-west to the bend at about 38,54 and back: if she isn't at the arrow, follow the road south-west. Every Gnarlpine furbolg drops fangs: the ambushers on this road, the barrow's and {area:261}'s all count."] = "Nach Westen die Straße entlang in Richtung Stadt. Shayla läuft diesen Straßenabschnitt ab, vom Pfeil nach Südwesten bis zur Biegung bei etwa 38,54 und zurück: Wenn sie nicht beim Pfeil ist, folge der Straße nach Südwesten. Jeder Furbolg der Knarzklauen lässt Fänge fallen: Die Wegelagerer an dieser Straße, die im Grabhügel und die in {area:261} zählen alle.",
 
-	-- Step 47: Darnassus
+	-- Step 50: Darnassus
 	-- {quest:922} Rellian Greenspyre · {area:1658} Cenarion Enclave · {npc:7316} Sister Aquinne · {npc:7313} Priestess A'moora · {npc:8396} Sentinel Dalia Sunblade · {item:279378} Lunar Pendant
 	["Into the city through the gate. {quest:922} is just south of the {area:1658} at the north end, {npc:7316} in the west, {npc:7313} and {npc:8396} in the Temple of the Moon at the south end. On the way back out, use Dalia's {item:279378} at the bank and at the city gate; the other two owls wait for your last visit."] = "Durch das Tor in die Stadt. {quest:922} steht gleich südlich von {area:1658} am Nordende, {npc:7316} im Westen, {npc:7313} und {npc:8396} im Tempel des Mondes am Südende. Benutze auf dem Rückweg Dalias {item:279378} an der Bank und am Stadttor; die anderen beiden Eulen warten auf deinen letzten Besuch.",
 	-- {npc:7313} Priestess A'moora
@@ -300,11 +317,11 @@ return {
 	["{item:279378}: the bank, on the way out"] = "{item:279378}: die Bank, auf dem Weg nach draußen",
 	["the city gate"] = "das Stadttor",
 
-	-- Step 48: Ban'ethil Barrow Den's entrance
+	-- Step 51: Ban'ethil Barrow Den's entrance
 	-- {area:262} Ban'ethil Barrow Den
 	["{area:262}'s entrance"] = "Eingang von {area:262}",
 
-	-- Step 49: Ban'ethil Barrow Den
+	-- Step 52: Ban'ethil Barrow Den
 	-- {npc:275744} Sentinel Lynessa Duskblossom · {npc:7317} Oben Rageclaw
 	-- plural, as words: Gnarlpine Defenders = {npc:2010} Gnarlpine Defender
 	["The barrow is south of the road. {npc:275744} is held inside, {npc:7317} sleeps in its depths, and the four relic chests sit in the lower rooms. Its furbolgs drop Shayla's fangs.\nCareful: the barrow's Gnarlpine Defenders, Augurs and Shamans (7-9) stand in threes in the narrow tunnels: pull each group back toward the entrance before you go deeper."] = "Der Hügel liegt südlich der Straße. {npc:275744} wird drinnen gefangen gehalten, {npc:7317} schläft in der Tiefe, und die vier Relikttruhen stehen in den unteren Räumen. Die Furbolgs dort lassen Shaylas Reißzähne fallen.\nVorsicht: Die Verteidiger, Auguren und Schamanen der Gnarlpine (7-9) im Hügel stehen zu dritt in den engen Tunneln: Zieh jede Gruppe zurück Richtung Eingang, bevor du tiefer gehst.",
@@ -315,46 +332,34 @@ return {
 	-- plural, as words: Gnarlpine Shamans = {npc:2009} Gnarlpine Shaman
 	["Gnarlpine Shamans"] = "Schamanen der Knarzklauen",
 
-	-- Step 50: Rageclaw
+	-- Step 53: Rageclaw
 	-- {npc:7318} Rageclaw · {npc:7317} Oben Rageclaw · {area:736} Ban'ethil Hollow · {item:8149} Voodoo Charm
 	["{npc:7318} (level 10), {npc:7317}'s soulless body, walks around {area:736} in the den: kill him, then use {npc:7317}'s {item:8149}."] = "{npc:7318} (Stufe 10), der seelenlose Körper von {npc:7317}, läuft in der Höhle von {area:736} umher: Töte ihn und benutze dann den {item:8149} von {npc:7317}.",
 	-- {npc:7318} Rageclaw · {area:736} Ban'ethil Hollow
 	["{npc:7318}, in the den; walks around {area:736}: look inside the circle on the map"] = "{npc:7318}, in der Höhle; läuft in {area:736} umher: Such im Kreis auf der Karte",
 
-	-- Step 51: Escaping Ban'ethil
+	-- Step 54: Escaping Ban'ethil
 	-- {npc:275744} Sentinel Lynessa Duskblossom · {npc:2081} Sentinel Kyra Starsong · {area:186} Dolanaar
 	["Escort {npc:275744} out of the barrow; {npc:2081} in {area:186} takes the report."] = "Eskortiere {npc:275744} aus dem Grabhügel; {npc:2081} in {area:186} nimmt den Bericht an.",
 	["Walk Lynessa out and keep her alive"] = "Führ Lynessa hinaus und halte sie am Leben",
 	-- {area:736} Ban'ethil Hollow
 	["{area:736}, outside the barrow"] = "{area:736}, außerhalb des Grabhügels",
 
-	-- Step 52: The Pools of Arlithrien
+	-- Step 55: The Pools of Arlithrien
 	-- {area:478} Pools of Arlithrien
 	["The {area:478}"] = "Die {area:478}",
 	["South-west of the barrow. The moonwell sits by the pools."] = "Südwestlich des Grabhügels. Der Mondbrunnen liegt bei den Teichen.",
 	-- {item:5621} Tourmaline Phial
 	["Use the {item:5621} at the moonwell"] = "Benutze die {item:5621} am Mondbrunnen",
 
-	-- Step 53: Gnarlpine Hold
+	-- Step 56: Gnarlpine Hold
 	-- {object:6751} Strange Fruited Plant
 	-- plural, as words: Gnarlpine Avengers = {npc:2013} Gnarlpine Avenger
 	["South of the pools. The {object:6751} grows by the Hold; the furbolgs around it drop the rest of the fangs.\nCareful: the Gnarlpine Avengers (9-10) and Augurs here stand close together and many players died at the Hold: pull them one at a time."] = "Südlich der Teiche. {object:6751} wächst beim Hold; die Furbolgs drumherum lassen den Rest der Reißzähne fallen.\nVorsicht: Die Rächer der Knarzklauen (9-10) und Auguren hier stehen dicht beieinander, und viele Spieler sind am Hold gestorben: Zieh sie einzeln.",
 
-	-- Step 55: Seek Redemption!
-	-- {area:186} Dolanaar · {npc:2150} Zenn Foulhoof · {npc:7234} Ferocitas the Dream Eater
-	-- plural, as words: Fel Cones = {object:1673} Fel Cone
-	["Fel Cones lie under the trees all around {area:186} and {npc:2150}: pick them up on the road east and hand them to {npc:2150} on the way to {npc:7234}."] = "Teufelszapfen liegen unter den Bäumen rund um {area:186} und {npc:2150}: Sammle sie auf der Straße nach Osten ein und gib sie auf dem Weg zu {npc:7234} bei {npc:2150} ab.",
-
-	-- Step 56: Ferocitas the Dream Eater
-	-- {npc:7234} Ferocitas the Dream Eater · {area:260} Starbreeze Village · {item:8049} Gnarlpine Necklace
-	-- plural, as words: Gnarlpine Mystics = {npc:7235} Gnarlpine Mystic
-	["Gnarlpine Mystics and {npc:7234} camp north-east of {area:260}. {npc:7234} drops the {item:8049}: open it for the jewel.\nCareful: {npc:7234} waits near the camp fire with mystics around him, so pulling him without adds is hard."] = "Mystiker der Knarzklauen und {npc:7234} lagern nordöstlich von {area:260}. {npc:7234} lässt {item:8049} fallen: Öffne es für den Edelstein.\nVorsicht: {npc:7234} wartet nahe dem Lagerfeuer, umgeben von Mystikern, also ist es schwer, ihn ohne Adds zu pullen.",
-	-- {item:8049} Gnarlpine Necklace · {npc:7234} Ferocitas the Dream Eater
-	["{item:8049}, from {npc:7234}"] = "{item:8049}, von {npc:7234}",
-
 	-- Step 57: Dolanaar
-	-- {area:264} Oracle Glade · {area:186} Dolanaar · {npc:3567} Tallonkai Swiftroot
-	["The road west to the {area:264} runs through {area:186}: hand {npc:3567} the jewel on the way."] = "Die Straße nach Westen zu {area:264} führt durch {area:186}: Gib {npc:3567} auf dem Weg den Edelstein.",
+	-- {npc:2151} Moon Priestess Amara · {area:264} Oracle Glade
+	["{npc:2151} patrols the road west of the village: if she isn't at the arrow, follow the road until you meet her. Train your level 10 spells before heading north-west to the {area:264}."] = "",
 
 	-- Step 58: Tallonkai Swiftroot
 	-- {npc:3567} Tallonkai Swiftroot · {quest:932} Twisted Hatred · {npc:272116} Xethorr the Wicked · {area:264} Oracle Glade
@@ -400,32 +405,16 @@ return {
 	-- Step 64: Hatescreech and Windmistress Gaedress
 	-- {npc:272034} Hatescreech · {npc:272044} Windmistress Gaedress
 	["{npc:272034} and {npc:272044}"] = "{npc:272034} und {npc:272044}",
-	-- {npc:272034} Hatescreech · {npc:272044} Windmistress Gaedress · {npc:272046} Witchmother Arysa · {npc:7319} Lady Sathrah
-	["{npc:272034} and {npc:272044} (level 10) fly just west of the moonwell. {npc:272046} (12) waits further north for the walk back from {npc:7319}."] = "{npc:272034} und {npc:272044} (Stufe 10) fliegen gleich westlich des Mondbrunnens. {npc:272046} (12) heben wir uns weiter nördlich für den Rückweg von {npc:7319} auf.",
+	-- {npc:272034} Hatescreech · {npc:272044} Windmistress Gaedress · {object:6752} Strange Fronded Plant · {npc:7319} Lady Sathrah · {npc:272046} Witchmother Arysa · {area:186} Dolanaar
+	["{npc:272034} and {npc:272044} (level 10) fly just west of the moonwell, and the {object:6752} grows at the glade's north end. {npc:7319} and {npc:272046} (level 12) wait until you are level 11, after {area:186} and Ursal."] = "",
 
-	-- Step 65: Lady Sathrah
-	-- {object:6752} Strange Fronded Plant · {area:266} Wellspring Lake · {npc:7319} Lady Sathrah
-	["The {object:6752} grows at the glade's north end, on the way: then north along the island's northern edge by {area:266}, {npc:7319}, a level 12 spider, lurks."] = "{object:6752} wächst am Nordende der Lichtung, auf dem Weg: Dann nach Norden, am Nordrand der Insel bei {area:266}, lauert {npc:7319}, eine Spinne der Stufe 12.",
-
-	-- Step 66: Witchmother Arysa
-	-- {npc:272046} Witchmother Arysa
-	-- plural, as words: Bloodfeather Matriarchs = {npc:2021} Bloodfeather Matriarch
-	["On the way back south to the glade: {npc:272046} (level 12) flies on the slopes north-west of the moonwell, among Bloodfeather Matriarchs (11). Pull the harpies around her first."] = "Auf dem Rückweg nach Süden zur Lichtung: {npc:272046} (Stufe 12) fliegt an den Hängen nordwestlich des Mondbrunnens, zwischen Matriarchinnen der Blutfedern (11). Zieh zuerst die Harpyien um sie herum weg.",
-
-	-- Step 67: Sentinel Arynia again
-	["Sentinel Arynia again"] = "Wieder zu Schildwache Arynia",
-	-- {object:673378} Oracle Tree Bark
-	["{object:673378}, just west of the moonwell"] = "{object:673378}, gleich westlich des Mondbrunnens",
-	-- {object:673378} Oracle Tree Bark · {zone:1457} Darnassus
-	["the same {object:673378}: Fandral in {zone:1457} takes it"] = "dieselbe {object:673378}: Fandral in {zone:1457} nimmt sie an",
-
-	-- Step 68: Sentinel Shayla Nightbreeze
+	-- Step 65: Sentinel Shayla Nightbreeze
 	-- {area:186} Dolanaar
 	["South from the glade to the road: Shayla walks the road west of {area:186}, from where the path down from the glade meets it south-west to the bend at about 38,54 and back."] = "Von der Lichtung nach Süden zur Straße: Shayla läuft die Straße westlich von {area:186} ab, von dort, wo der Pfad von der Lichtung herab auf sie trifft, nach Südwesten bis zur Biegung bei etwa 38,54 und zurück.",
 
-	-- Step 69: Dolanaar
+	-- Step 66: Dolanaar
 	-- {area:186} Dolanaar
-	["East along the road to {area:186}."] = "Nach Osten die Straße entlang nach {area:186}.",
+	["South from the glade to the road, then east to {area:186}."] = "",
 	-- {npc:6094} Byancie
 	["{npc:6094}, inside"] = "{npc:6094}, drinnen",
 	-- {item:3371} Empty Vial · {npc:3614} Narret Shadowgrove · {npc:6094} Byancie
@@ -441,26 +430,23 @@ return {
 	-- {npc:3598} Kyra Windblade · {quest:1684} Elanaria · {zone:1457} Darnassus
 	["{npc:3598}, the warrior trainer: {quest:1684} in {zone:1457} takes it"] = "{npc:3598}, der Kriegerlehrer: {quest:1684} in {zone:1457} nimmt sie an",
 
-	-- Step 70: Tallonkai Swiftroot
+	-- Step 67: Tallonkai Swiftroot
 	-- {npc:3567} Tallonkai Swiftroot · {npc:272116} Xethorr the Wicked
 	["Back upstairs to {npc:3567} with the webwoods done and {npc:272116}'s moss."] = "Zurück nach oben zu {npc:3567}, mit erledigten Waldwebern und dem Moos von {npc:272116}.",
 
-	-- Step 71: Lake Al'Ameth
+	-- Step 68: Lake Al'Ameth
 	-- {npc:2080} Denalan
-	-- plural, as words: Lasher Sproutlings = {npc:275703} Lasher Sproutling
-	["South-east of Dolanaar, to {npc:2080}. Lasher Sproutlings wander around him on the shore."] = "Südöstlich von Dolanaar, zu {npc:2080}. Wildschlagsetzlinge wandern am Ufer um ihn herum.",
+	-- plural, as words: Sprouted Fronds = {object:7510} Sprouted Frond · Lasher Sproutlings = {npc:275703} Lasher Sproutling
+	["South-east of Dolanaar, to {npc:2080}: hand in both plants and take the Sprouted Fronds beside him. Lasher Sproutlings wander around him on the shore."] = "",
 
-	-- Step 72: Ursal the Mauler
-	-- {area:259} Lake Al'Ameth · {area:478} Pools of Arlithrien
-	["South-west from {area:259}, past the {area:478}: Ursal prowls the far south of the island.\nCareful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal."] = "Von {area:259} nach Südwesten, an {area:478} vorbei: Ursal streift ganz im Süden der Insel umher.\nVorsicht: Knarzklauen etwa der Stufen 9-11 drängen sich im Lager und stehen dicht beieinander, daher ist es leicht, mehrere auf einmal zu pullen. Nimm sie einzeln vor, bevor du dich Ursal stellst.",
-
-	-- Step 73: Dolanaar again
+	-- Step 69: Dolanaar again
 	-- {area:186} Dolanaar
 	["{area:186} again"] = "Wieder {area:186}",
-	-- {area:186} Dolanaar · {npc:6094} Byancie · {item:159} Refreshing Spring Water · {npc:6736} Innkeeper Keldamyr
-	["North-east from Ursal's den, back to {area:186}. {npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "Von Ursals Höhle nach Nordosten zurück nach {area:186}. {npc:6094} nimmt {item:159} samt den Wedeln und der Phiole: Falls du deins getrunken hast, kauf vor der Abgabe ein neues bei {npc:6736} in diesem Gasthaus.",
+	-- {area:259} Lake Al'Ameth · {area:186} Dolanaar · {npc:6094} Byancie · {item:159} Refreshing Spring Water · {npc:6736} Innkeeper Keldamyr
+	-- was: ["{npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "{npc:6094} nimmt {item:159} samt den Wedeln und der Phiole: Falls du deins getrunken hast, kauf vor der Abgabe ein neues bei {npc:6736} in diesem Gasthaus."
+	["North-west from {area:259}, back to {area:186}. {npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "",
 
-	-- Step 74: Taming the Beast
+	-- Step 70: Taming the Beast
 	-- {item:15921} Taming Rod · {area:186} Dolanaar
 	-- plural, as words: Webwood Lurkers = {npc:1998} Webwood Lurker · Nightsaber Stalkers = {npc:2043} Nightsaber Stalker · Strigid Screechers = {npc:1996} Strigid Screecher
 	["Each of Dazalar's quests comes with a {item:15921} for the beast he names, and the rod goes back to him in {area:186}. Webwood Lurkers creep around the village, Nightsaber Stalkers and Strigid Screechers roam the woods south of it."] = "Jede Quest von Dazalar gibt dir eine {item:15921}: Benutze sie an dem Wildtier, das er nennt, und bring den Stab dann zu ihm nach {area:186} zurück. Waldweberlauerer schleichen um das Dorf, Pirschende Nachtsäbler und Strigidkreischer streifen durch die Wälder südlich davon.",
@@ -473,27 +459,52 @@ return {
 	-- {npc:4146} Jocaste · {zone:1457} Darnassus
 	["{npc:4146} in {zone:1457} takes it"] = "{npc:4146} in {zone:1457} nimmt sie an",
 
-	-- Step 75: Sentinel Eralya Leafshadow
-	-- {area:186} Dolanaar · {zone:1457} Darnassus
-	["Take the road north-west from {area:186} again; she still lies beside it, on the way to {zone:1457}."] = "Nimm wieder die Straße von {area:186} nach Nordwesten; sie liegt noch daneben, auf dem Weg nach {zone:1457}.",
+	-- Step 71: Ursal the Mauler
+	-- {area:186} Dolanaar · {area:478} Pools of Arlithrien
+	-- was: ["South-west from {area:259}, past the {area:478}: Ursal prowls the far south of the island.\nCareful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal."] = "Von {area:259} nach Südwesten, an {area:478} vorbei: Ursal streift ganz im Süden der Insel umher.\nVorsicht: Knarzklauen etwa der Stufen 9-11 drängen sich im Lager und stehen dicht beieinander, daher ist es leicht, mehrere auf einmal zu pullen. Nimm sie einzeln vor, bevor du dich Ursal stellst."
+	["South-west from {area:186}, past the {area:478}: Ursal prowls the far south of the island.\nCareful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal."] = "",
 
-	-- Step 76: Into Darnassus
+	-- Step 72: Dolanaar
+	-- {area:186} Dolanaar · {zone:1457} Darnassus
+	["North-east from Ursal's den back to {area:186}: hand in Ursal before heading west toward {zone:1457}."] = "",
+
+	-- Step 73: Sentinel Eralya Leafshadow
+	-- {area:186} Dolanaar · {area:264} Oracle Glade
+	["Take the road north-west from {area:186}; she still lies beside it, where the path turns north to the {area:264}."] = "",
+
+	-- Step 74: Lady Sathrah
+	-- {area:264} Oracle Glade · {area:266} Wellspring Lake · {npc:7319} Lady Sathrah
+	["North from Eralya back past the {area:264} along the island's northern edge by {area:266}, where {npc:7319}, a level 12 spider, lurks."] = "",
+
+	-- Step 75: Witchmother Arysa
+	-- {npc:272046} Witchmother Arysa
+	-- plural, as words: Bloodfeather Matriarchs = {npc:2021} Bloodfeather Matriarch
+	["On the way back south to the glade: {npc:272046} (level 12) flies on the slopes north-west of the moonwell, among Bloodfeather Matriarchs (11). Pull the harpies around her first."] = "Auf dem Rückweg nach Süden zur Lichtung: {npc:272046} (Stufe 12) fliegt an den Hängen nordwestlich des Mondbrunnens, zwischen Matriarchinnen der Blutfedern (11). Zieh zuerst die Harpyien um sie herum weg.",
+
+	-- Step 76: Sentinel Arynia again
+	["Sentinel Arynia again"] = "Wieder zu Schildwache Arynia",
+	-- {object:673378} Oracle Tree Bark
+	["{object:673378}, just west of the moonwell"] = "{object:673378}, gleich westlich des Mondbrunnens",
+	-- {object:673378} Oracle Tree Bark · {zone:1457} Darnassus
+	["the same {object:673378}: Fandral in {zone:1457} takes it"] = "dieselbe {object:673378}: Fandral in {zone:1457} nimmt sie an",
+
+	-- Step 77: Into Darnassus
 	-- {area:1657} Darnassus
 	["Into {area:1657}"] = "Hinein in {area:1657}",
 	-- {npc:4241} Mydrannul · {area:1659} Craftsmen's Terrace
 	["{npc:4241}, on the {area:1659} just inside the city"] = "{npc:4241}, auf {area:1659} direkt hinter dem Stadteingang",
 
-	-- Step 78: Elanaria
+	-- Step 79: Elanaria
 	-- {quest:1684} Elanaria · {area:1660} Warrior's Terrace
 	["{quest:1684} stands on the {area:1660}, just inside the city."] = "{quest:1684} steht auf {area:1660}, direkt hinter dem Stadteingang.",
 
-	-- Step 79: Vorlus Vilehoof
+	-- Step 80: Vorlus Vilehoof
 	-- {quest:1683} Vorlus Vilehoof · {area:736} Ban'ethil Hollow · {quest:1684} Elanaria
 	["Back out of the city gate and east along the road: {quest:1683} stands south of it, by {area:736}. Bring his horn back to {quest:1684}."] = "Zurück durch das Stadttor und die Straße nach Osten: {quest:1683} steht südlich davon, bei {area:736}. Bring sein Horn zu {quest:1684} zurück.",
 	-- {area:736} Ban'ethil Hollow
 	["East from the city gate to {area:736}"] = "Vom Stadttor nach Osten zu {area:736}",
 
-	-- Step 81: Darnassus
+	-- Step 82: Darnassus
 	-- {area:1657} Darnassus · {item:279378} Lunar Pendant · {area:1659} Craftsmen's Terrace · {area:3425} Cenarion Hold · {npc:4241} Mydrannul · {npc:3516} Arch Druid Fandral Staghelm · {area:1658} Cenarion Enclave · {quest:922} Rellian Greenspyre · {npc:4092} Lariia · {npc:7999} Tyrande Whisperwind · {npc:7313} Priestess A'moora · {npc:8396} Sentinel Dalia Sunblade
 	["Follow the road west into {area:1657} and use the {item:279378} at the inn on the {area:1659} and at the tunnel mouth below {area:3425} for the last two owls. {npc:4241} stands on the {area:1659} just inside the city. {npc:3516} is in the {area:1658} at the north end of the city, {quest:922} just south of it; {npc:4092}, {npc:7999}, {npc:7313} and {npc:8396} are in the Temple of the Moon at the south end."] = "Folge der Straße nach Westen in {area:1657} und benutze den {item:279378} im Gasthaus am {area:1659} und am Tunnelmund unterhalb von {area:3425} für die letzten beiden Eulen. {npc:4241} steht am {area:1659} direkt in der Stadt. {npc:3516} ist im {area:1658} am Nordende der Stadt, {quest:922} direkt südlich davon; {npc:4092}, {npc:7999}, {npc:7313} und {npc:8396} sind im Tempel des Mondes am Südende.",
 	-- {npc:4088} Elanaria · {area:1660} Warrior's Terrace · {spell:71} Defensive Stance
@@ -501,26 +512,26 @@ return {
 	-- {item:279378} Lunar Pendant · {area:1659} Craftsmen's Terrace
 	["{item:279378}: the inn on the {area:1659}"] = "{item:279378}: das Gasthaus auf {area:1659}",
 
-	-- Step 82: Warrior trainer
+	-- Step 83: Warrior trainer
 	["Warrior trainer"] = "Kriegerlehrer",
 	-- {area:1660} Warrior's Terrace · {quest:1684} Elanaria
 	["Level 12 spells while you're on the {area:1660}: the warrior trainers stand beside {quest:1684}."] = "Zauber der Stufe 12, wenn du schon auf {area:1660} bist: Die Kriegerlehrer stehen neben {quest:1684}.",
 
-	-- Step 84: Darnassus
+	-- Step 85: Darnassus
 	-- {npc:3516} Arch Druid Fandral Staghelm · {area:1658} Cenarion Enclave
 	["{npc:3516}, in the {area:1658}"] = "{npc:3516}, im {area:1658}",
 
-	-- Step 85: Cenarion Enclave
+	-- Step 86: Cenarion Enclave
 	-- {npc:4146} Jocaste · {area:1658} Cenarion Enclave · {spell:5149} Beast Training
 	["{npc:4146}, in the {area:1658}: {spell:5149}"] = "{npc:4146}, in {area:1658}: {spell:5149}",
 
-	-- Step 86: Cenarion Enclave trainers
+	-- Step 87: Cenarion Enclave trainers
 	-- {area:1658} Cenarion Enclave
 	["{area:1658} trainers"] = "Lehrer in {area:1658}",
 	-- {area:1658} Cenarion Enclave
 	["Level 12 spells while you're in the {area:1658}: the hunter, rogue and druid trainers all stand in it."] = "Zauber der Stufe 12, wenn du schon in {area:1658} bist: Die Lehrer für Jäger, Schurken und Druiden stehen alle dort.",
 
-	-- Step 88: Cenarion Enclave
+	-- Step 89: Cenarion Enclave
 	-- {npc:4217} Mathrengyl Bearwalker · {area:1658} Cenarion Enclave
 	["{npc:4217}, in the {area:1658}"] = "{npc:4217}, im {area:1658}",
 	-- {area:3425} Cenarion Hold
@@ -534,45 +545,45 @@ return {
 	-- {npc:11401} Priestess Alathea
 	["{npc:11401}, in the Temple of the Moon: Starshards"] = "{npc:11401}, im Tempel des Mondes: Sternensplitter",
 
-	-- Step 89: Priest trainer
+	-- Step 90: Priest trainer
 	["Priest trainer"] = "Priesterlehrer",
 	-- {npc:11401} Priestess Alathea
 	["Level 12 spells while you're in the Temple of the Moon: the priest trainers stand beside {npc:11401}."] = "Zauber der Stufe 12, wenn du schon im Tempel des Mondes bist: Die Priesterlehrer stehen neben {npc:11401}.",
 
-	-- Step 90: Ilyenia Moonfire
+	-- Step 91: Ilyenia Moonfire
 	-- {npc:11866} Ilyenia Moonfire · {area:1660} Warrior's Terrace
 	["While you're here: learn Staves from {npc:11866} ({area:1660}, 10 silver); a Hunter's melee weapon is mostly its stats, and two-handers carry the most."] = "Wenn du schon hier bist: Lerne Stäbe bei {npc:11866} ({area:1660}, 10 Silber); die Nahkampfwaffe eines Jägers besteht vor allem aus ihren Werten, und Zweihänder bieten die meisten.",
 
-	-- Step 91: Ilyenia Moonfire
+	-- Step 92: Ilyenia Moonfire
 	-- {npc:11866} Ilyenia Moonfire · {area:1660} Warrior's Terrace
 	["While you're here: learn Staves from {npc:11866} ({area:1660}, 10 silver); a staff carries more spell stats than a one-hander while you level."] = "Wenn du schon hier bist: Lerne Stäbe bei {npc:11866} ({area:1660}, 10 Silber); ein Stab bietet beim Leveln mehr Zauberwerte als eine Einhandwaffe.",
 
-	-- Step 94: Alanna Raveneye
+	-- Step 95: Alanna Raveneye
 	-- {npc:3606} Alanna Raveneye · {quest:97940} Camping 101: Enchanting
 	["{npc:3606}, north of the city: {quest:97940}"] = "{npc:3606}, nördlich der Stadt: {quest:97940}",
 
-	-- Step 95: Portal to Teldrassil
+	-- Step 96: Portal to Teldrassil
 	-- {quest:940} Teldrassil
 	["Portal to {quest:940}"] = "Portal nach {quest:940}",
 
-	-- Step 96: Rut'theran Village
+	-- Step 97: Rut'theran Village
 	-- {area:702} Rut'theran Village · {npc:10118} Nessa Shadowsong · {npc:3838} Vesprystus · {quest:6342} Flight to Auberdine · {area:442} Auberdine · {npc:4200} Laird
 	["Take the portal down to {area:702}. {npc:10118} stands on the dock, {npc:3838} by the hippogryphs. Once you have {quest:6342}, talk to {npc:3838} again and choose the flight to {area:442}: it is free and lands beside {npc:4200}. If the flight map opens instead, close it and talk to him again holding Shift."] = "Nimm das Portal hinunter nach {area:702}. {npc:10118} steht am Steg, {npc:3838} bei den Hippogryphen. Hast du {quest:6342}, sprich noch einmal mit {npc:3838} und wähle den Flug nach {area:442}: Er ist kostenlos und landet neben {npc:4200}. Öffnet sich stattdessen die Flugkarte, schließe sie und sprich noch einmal mit ihm, während du Umschalt gedrückt hältst.",
 	-- {npc:3838} Vesprystus · {quest:6342} Flight to Auberdine
 	["talk to {npc:3838} again: free with {quest:6342}"] = "sprich noch einmal mit {npc:3838}: kostenlos mit {quest:6342}",
 
-	-- Step 97: Auberdine
+	-- Step 98: Auberdine
 	-- {npc:3841} Caylais Moonfeather · {npc:4200} Laird
 	["Learn the flight path from {npc:3841} where you land. {npc:4200}'s fish stall is just north of her, by the docks.\nThe boat docks west of the village. The flight master stands on the hill south of the inn; the quest givers are spread along the main street."] = "Lerne die Flugroute bei {npc:3841}, wo du landest. {npc:4200}s Fischstand liegt direkt nördlich von ihr, bei den Docks.\nDas Boot legt westlich des Dorfes an. Der Flugmeister steht auf dem Hügel südlich des Gasthauses; die Questgeber verteilen sich entlang der Hauptstraße.",
 	["The WANTED poster outside the inn"] = "Der Steckbrief vor dem Gasthaus",
 	-- {npc:3666} Wizbang Cranktoggle
 	["{npc:3666}, upstairs in the inn: take the stairs inside, the arrow cannot tell the floors apart"] = "{npc:3666}, oben im Gasthaus: Nimm drinnen die Treppe, der Pfeil kann die Stockwerke nicht unterscheiden",
 
-	-- Step 98: Return to Nessa
+	-- Step 99: Return to Nessa
 	-- {area:702} Rut'theran Village · {npc:3841} Caylais Moonfeather · {item:16263} Laird's Response · {npc:10118} Nessa Shadowsong · {area:442} Auberdine
 	["Fly back to {area:702} from {npc:3841}, hand {item:16263} to {npc:10118} on the dock, then fly back to {area:442}."] = "Flieg mit {npc:3841} zurück nach {area:702}, gib {item:16263} am Dock bei {npc:10118} ab und flieg dann zurück nach {area:442}.",
 
-	-- Step 99: The Long Wash
+	-- Step 100: The Long Wash
 	-- {quest:983} Buzzbox 827 · {object:175207} Beached Sea Creature
 	-- plural, as words: Tide Crawlers = {npc:2232} Tide Crawler · Darkshore Threshers = {npc:2185} Darkshore Thresher
 	["Tide Crawlers scuttle along the shore below the village; {quest:983} stands on the beach just south of the docks. Darkshore Threshers swim in the shallows. The {object:175207} lies on the shore just south of the village."] = "Gezeitenkriecher krabbeln unterhalb des Dorfes am Ufer entlang; {quest:983} steht am Strand gleich südlich der Anlegestelle. Dunkelküstendrescher schwimmen im seichten Wasser. {object:175207} liegt gleich südlich des Dorfes am Ufer.",
@@ -582,17 +593,17 @@ return {
 	-- plural, as words: Thresher Eyes = {item:5412} Thresher Eye
 	["{quest:983}: Thresher Eyes, on the {zone:1439} guide's first beach stop"] = "{quest:983}: Thresher-Augen, am ersten Strandstopp des {zone:1439}-Guides",
 
-	-- Step 100: Auberdine
+	-- Step 101: Auberdine
 	-- {npc:3649} Thundris Windweaver
 	["{npc:3649}, north end of the village"] = "{npc:3649}, am Nordende des Dorfes",
 
-	-- Step 101: Gubber Blump
+	-- Step 102: Gubber Blump
 	-- {npc:10216} Gubber Blump · {item:12238} Darkshore Grouper
 	["Fishers only: {npc:10216} stands on the pier. His {item:12238} is fished from the pier itself."] = "Nur für Angler: {npc:10216} steht auf dem Pier. Sein {item:12238} wird direkt vom Pier aus geangelt.",
 	-- {npc:10216} Gubber Blump
 	["{npc:10216}, on the pier"] = "{npc:10216}, auf dem Pier",
 
-	-- Step 102: Moonglade
+	-- Step 103: Moonglade
 	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven · {quest:5929} Great Bear Spirit · {area:493} Moonglade · {npc:10897} Sindrayl · {npc:11800} Silva Fil'naveth · {area:702} Rut'theran Village
 	["Cast {spell:18960}. {npc:11802} is in {area:2361}; the {quest:5929} sits in the woods to the north-west. Learn {area:493}'s flight path from {npc:10897}, south of the lake, for later trips. Then {npc:11800} in {area:2361} flies Druids straight to {area:702} from her gossip: hers is no flight path to learn. {npc:11802} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "Wirke {spell:18960}. {npc:11802} ist in {area:2361}; {quest:5929} sitzt im Wald im Nordwesten. Lerne die Flugroute von {area:493} bei {npc:10897} südlich des Sees, für spätere Reisen. Dann fliegt {npc:11800} in {area:2361} Druiden über ihr Gesprächsmenü direkt nach {area:702}: Bei ihr gibt es keine Flugroute zu lernen. {npc:11802} steht oben in seinem Gebäude: Geh drinnen hoch, der Pfeil kann die Stockwerke nicht unterscheiden.",
 	-- {spell:18960} Teleport: Moonglade
@@ -600,31 +611,31 @@ return {
 	-- {quest:5929} Great Bear Spirit
 	["Speak with the {quest:5929}"] = "Sprich mit dem {quest:5929}",
 
-	-- Step 103: Back to Darnassus
+	-- Step 104: Back to Darnassus
 	-- {npc:10118} Nessa Shadowsong · {npc:4217} Mathrengyl Bearwalker · {area:1658} Cenarion Enclave
 	["{npc:10118} stands on the Rut'theran dock where you land. Then take the portal up to {npc:4217} in the {area:1658}."] = "{npc:10118} steht am Steg von Rut'theran, wo du landest. Nimm dann das Portal hinauf zu {npc:4217} in der {area:1658}.",
 
-	-- Step 106: Rut'theran Village flight master
+	-- Step 107: Rut'theran Village flight master
 	-- {area:702} Rut'theran Village
 	["{area:702} flight master"] = "Flugmeister von {area:702}",
 	-- {zone:1457} Darnassus
 	["Take the portal down from {zone:1457} to the hippogryphs."] = "Nimm das Portal von {zone:1457} hinab zu den Hippogryphen.",
 
-	-- Step 107: The Moonkin Stone
+	-- Step 108: The Moonkin Stone
 	-- {object:177525} Moonkin Stone
 	["The {object:177525}"] = "Der {object:177525}",
 	-- {object:177525} Moonkin Stone · {area:442} Auberdine · {item:15208} Cenarion Moondust
 	["The {object:177525} stands in the hills just east of {area:442}. The {item:15208} calls Lunaclaw there, and her spirit appears once she is defeated."] = "Der {object:177525} steht in den Hügeln direkt östlich von {area:442}. Mit {item:15208} rufst du Mondklaue dort herbei, und ihr Geist erscheint, sobald sie besiegt ist.",
 
-	-- Step 108: Auberdine flight master
+	-- Step 109: Auberdine flight master
 	-- {area:442} Auberdine
 	["{area:442} flight master"] = "Flugmeister von {area:442}",
 
-	-- Step 109: Body and Heart
+	-- Step 110: Body and Heart
 	-- {area:702} Rut'theran Village · {npc:4217} Mathrengyl Bearwalker · {area:442} Auberdine
 	["Fly to {area:702} once more and take the portal up to {npc:4217}, then fly back to {area:442}."] = "Flieg noch einmal nach {area:702} und nimm das Portal hinauf zu {npc:4217}, dann flieg zurück nach {area:442}.",
 
-	-- Step 110: Back to Auberdine
+	-- Step 111: Back to Auberdine
 	-- {area:442} Auberdine
 	["Back to {area:442}"] = "Zurück zu {area:442}",
 	-- {area:702} Rut'theran Village
@@ -637,6 +648,7 @@ return {
 	-- ["Cast {spell:18960}. {npc:11802} is in {area:2361}; the {quest:5929} sits in the woods to the north-west. Then {npc:11800} in {area:2361} flies Druids straight to {area:702}, no flight path needed. {npc:11802} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "Wirke {spell:18960}. {npc:11802} ist in {area:2361}; {quest:5929} sitzt in den Wäldern im Nordwesten. Danach fliegt {npc:11800} in {area:2361} Druiden direkt nach {area:702}, keine Flugroute nötig. {npc:11802} steht oben in seinem Gebäude: Geh drinnen nach oben, der Pfeil kann die Stockwerke nicht unterscheiden.",
 	-- ["Each of Dazalar's quests hands you a {item:15908}: use it on the beast he names, then bring the rod back to him in {area:186}. Webwood Lurkers creep around the village, Nightsaber Stalkers and Strigid Screechers roam the woods south of it."] = "Jede Quest von Dazalar gibt dir eine {item:15908}: Benutze sie an dem Wildtier, das er nennt, und bring den Stab dann zu ihm nach {area:186} zurück. Waldweberlauerer schleichen um das Dorf, Pirschende Nachtsäbler und Strigidkreischer streifen durch die Wälder südlich davon.",
 	-- ["Each of {npc:3601}'s quests hands you a {item:15908}: use it on the beast he names, then bring the rod back to him in {area:186}. Webwood Lurkers creep around the village, Nightsaber Stalkers and Strigid Screechers roam the woods south of it."] = "Jede Quest von {npc:3601} gibt dir eine {item:15908}: Benutze sie an dem Wildtier, das er nennt, und bring den Stab dann zu ihm nach {area:186} zurück. Waldweberlauerer schleichen um das Dorf, Pirschende Nachtsäbler und Strigidkreischer streifen durch die Wälder südlich davon.",
+	-- ["East along the road to {area:186}."] = "Nach Osten die Straße entlang nach {area:186}.",
 	-- ["East to {area:260}"] = "Nach Osten nach {area:260}",
 	-- ["Fel Cones lie under the trees all around {area:186} and {npc:2150}. Nightsabers and Webwood Lurkers keep roaming the road east. {object:126158} is in the house on the hill at the east end of the village."] = "Teufelszapfen liegen unter den Bäumen rund um {area:186} und {npc:2150}. Nachtsäbler und Waldweberlauerer streifen weiter entlang der Straße nach Osten. {object:126158} ist im Haus auf dem Hügel am Ostende des Dorfs.",
 	-- ["Fly back to {area:702} from {npc:3841}, hand {item:16263} to {npc:10118} on the dock, then fly back to {area:442} for the boat."] = "Flieg von {npc:3841} zurück nach {area:702}, gib {item:16263} bei {npc:10118} am Steg ab und flieg dann zurück nach {area:442} zum Schiff.",
@@ -650,6 +662,7 @@ return {
 	-- ["Gnarlpine Mystics and Ferocitas camp north-east of {area:260}. Ferocitas drops the {item:8049}: open it for the jewel."] = "Mystiker der Knarzklauen und Ferocitas der Traumfresser lagern nordöstlich von {area:260}. Ferocitas lässt den {item:8049} fallen: Öffne ihn für das Juwel.",
 	-- ["Gnarlpine Mystics and {npc:7234} camp north-east of {area:260}. {npc:7234} drops the {item:8049}: open it for the jewel."] = "Mystiker der Knarzklauen und {npc:7234} lagern nordöstlich von {area:260}. {npc:7234} lässt {item:8049} fallen: Öffne sie für das Juwel.",
 	-- ["Go back down to {area:702} and fly to {area:442}. The {object:177525} stands in the hills just east of the village: use the {item:15208} there, defeat Lunaclaw and speak to the {npc:12144}."] = "Geh zurück hinab nach {area:702} und flieg nach {area:442}. Der {object:177525} steht in den Hügeln gleich östlich des Dorfs: Benutze dort den {item:15208}, besiege Mondklaue und sprich mit dem {npc:12144}.",
+	-- ["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "Grells (Stufe 2-3) tragen {item:3297} in den Wäldern westlich des Baums, bei den Totems. Die {npc:1989} weiter nördlich sind Stufe 3-4: Die Grells bei den Totems reichen.",
 	-- ["Hearth to {area:186}"] = "Ruhestein nach {area:186}",
 	-- ["Into {zone:1457}"] = "Hinein nach {zone:1457}",
 	-- ["Learn the flight path from {npc:3841} where you land. {npc:4200}'s fish stall is just north of her, by the docks."] = "Lerne den Flugpunkt bei {npc:3841}, wo du landest. Der Fischstand von {npc:4200} ist direkt nördlich von ihr, bei den Docks.",
@@ -659,14 +672,18 @@ return {
 	-- ["Nightsabers, Strigid Owls and Webwood Lurkers roam all around {area:186} and along the road east. The moonwell is at the west edge of {area:260}."] = "Nachtsäbler, Strigideulen und Waldweberlauerer streifen rund um {area:186} und entlang der Straße nach Osten umher. Der Mondbrunnen liegt am Westrand von {area:260}.",
 	-- ["Nightsabers, Strigid Owls and Webwood Lurkers roam all around {area:186} and along the road east; the lurkers also drop the recipe's spider legs. The moonwell is at the west edge of {area:260}."] = "Nachtsäbler, Strigid Owls und Netzwaldlauerer streifen rund um {area:186} und entlang der Straße nach Osten umher; die Lauerer lassen auch die Spinnenbeine für das Rezept fallen. Der Mondbrunnen liegt am Westrand von {area:260}.",
 	-- ["North-east from Ursal's den, back to {area:186}."] = "Von Ursals Bau nach Nordosten, zurück nach {area:186}.",
+	-- ["North-east from Ursal's den, back to {area:186}. {npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "Von Ursals Höhle nach Nordosten zurück nach {area:186}. {npc:6094} nimmt {item:159} samt den Wedeln und der Phiole: Falls du deins getrunken hast, kauf vor der Abgabe ein neues bei {npc:6736} in diesem Gasthaus.",
 	-- ["South from the glade toward Ursal: Shayla walks the road west of {area:186}, from where the path down from the glade meets it south-west to the bend at about 38,54 and back."] = "Von der Lichtung nach Süden in Richtung Ursal: Shayla läuft die Straße westlich von {area:186} ab, von dort, wo der Pfad von der Lichtung herab auf sie trifft, nach Südwesten bis zur Biegung bei etwa 38,54 und zurück.",
 	-- ["South of Zenn. {npc:2080} tends his saplings on the shore; Lasher Sproutlings and Timberlings wander around him, and the {quest:919} grow among them."] = "Südlich von Zenn. {npc:2080} pflegt seine Setzlinge am Ufer; Wildschlagsetzlinge und Bäumlinge wandern um ihn herum, und die {quest:919} wachsen zwischen ihnen.",
 	-- ["South of the pools. The {object:6751} grows by the Hold."] = "Südlich der Teiche. Die {object:6751} wächst bei der Höhle der Knarzklauen.",
 	-- ["South of the pools. The {object:6751} grows by the Hold; the furbolgs around it drop the rest of the fangs."] = "Südlich der Teiche. {object:6751} wächst beim Hold; die Furbolgs drumherum lassen den Rest der Reißzähne fallen.",
+	-- ["South-east of Dolanaar, to {npc:2080}. Lasher Sproutlings wander around him on the shore."] = "Südöstlich von Dolanaar, zu {npc:2080}. Wildschlagsetzlinge wandern am Ufer um ihn herum.",
+	-- ["South-west from {area:259}, past the {area:478}: Ursal prowls the far south of the island.\nCareful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal."] = "Von {area:259} nach Südwesten, an {area:478} vorbei: Ursal streift ganz im Süden der Insel umher.\nVorsicht: Knarzklauen etwa der Stufen 9-11 drängen sich im Lager und stehen dicht beieinander, daher ist es leicht, mehrere auf einmal zu pullen. Nimm sie einzeln vor, bevor du dich Ursal stellst.",
 	-- ["Speak with {npc:6286}, south of the inn"] = "Sprich mit {npc:6286}, südlich des Gasthauses",
 	-- ["Take the boat to {zone:1453} from {area:442}'s docks."] = "Nimm das Schiff nach {zone:1453} von den Docks von {area:442}.",
 	-- ["Take the portal down to {area:702}. {npc:10118} stands on the dock, {npc:3838} by the hippogryphs."] = "Nimm das Portal hinab nach {area:702}. {npc:10118} steht am Steg, {npc:3838} bei den Hippogryphen.",
 	-- ["Take the portal up from {area:702} to {npc:4217} in the {area:1658}."] = "Nimm das Portal von {area:702} hinauf zu {npc:4217} im {area:1658}.",
+	-- ["Take the road north-west from {area:186} again; she still lies beside it, on the way to {zone:1457}."] = "Nimm wieder die Straße von {area:186} nach Nordwesten; sie liegt noch daneben, auf dem Weg nach {zone:1457}.",
 	-- ["Take the road north-west from {area:186} towards the {area:264}; she lies hurt beside it."] = "Nimm die Straße von {area:186} nach Nordwesten in Richtung {area:264}; sie liegt verletzt daneben.",
 	-- ["Talk to {npc:6286}"] = "Sprich mit {npc:6286}",
 	-- ["Tame Beast"] = "Wildtier zähmen",
@@ -678,7 +695,9 @@ return {
 	-- ["The moonwell and {npc:8584}"] = "Der Mondbrunnen und {npc:8584}",
 	-- ["The moonwell sits north of {area:256}; {npc:8584} is a little further north-west. {quest:3522} lasts five minutes: fill the phial and go straight on to him."] = "Der Mondbrunnen liegt nördlich von {area:256}; {npc:8584} ist etwas weiter nordwestlich. {quest:3522} dauert fünf Minuten: Füll die Phiole und geh direkt weiter zu ihm.",
 	-- ["The named harpies"] = "Die benannten Harpyien",
+	-- ["The road west to the {area:264} runs through {area:186}: hand {npc:3567} the jewel on the way."] = "Die Straße nach Westen zu {area:264} führt durch {area:186}: Gib {npc:3567} auf dem Weg den Edelstein.",
 	-- ["The {area:264}"] = "{area:264}",
+	-- ["The {object:6752} grows at the glade's north end, on the way: then north along the island's northern edge by {area:266}, {npc:7319}, a level 12 spider, lurks."] = "{object:6752} wächst am Nordende der Lichtung, auf dem Weg: Dann nach Norden, am Nordrand der Insel bei {area:266}, lauert {npc:7319}, eine Spinne der Stufe 12.",
 	-- ["The {object:6752} grows at the glade's north end, on the way: then north of {npc:272046}, along the island's northern edge by {area:266}, {npc:7319}, a level 12 spider, lurks."] = "{object:6752} wächst am Nordende der Lichtung, auf dem Weg: Dann nördlich von {npc:272046}, am Nordrand der Insel bei {area:266}, lauert {npc:7319}, eine Spinne der Stufe 12.",
 	-- ["Walk south along the west side of the island. Ursal prowls the far south, below the {area:478}."] = "Geh an der Westseite der Insel entlang nach Süden. Ursal der Raufer streift durch den äußersten Süden, unterhalb der {area:478}.",
 	-- ["Walk south along the west side of the island. Ursal prowls the far south, below the {area:478}.\nCareful: Gnarlpine of roughly level 9-12 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal."] = "Geh an der Westseite der Insel entlang nach Süden. Ursal streift ganz im Süden unterhalb von {area:478} umher.\nVorsicht: Gnarlpine etwa der Stufen 9-12 drängen sich im Lager und stehen dicht beieinander, daher ist es leicht, mehrere auf einmal zu pullen. Nimm sie einzeln vor, bevor du dich Ursal stellst.",
@@ -686,6 +705,7 @@ return {
 	-- ["West along the road from {area:186}, before the turn north to the glade: Shayla walks the road from the arrow south-west to the bend at about 38,54 and back."] = "Von {area:186} nach Westen die Straße entlang, vor der Abzweigung nach Norden zur Lichtung: Shayla läuft die Straße vom Pfeil nach Südwesten bis zur Biegung bei etwa 38,54 und zurück ab.",
 	-- ["West from the webwoods to the {area:265}, then north along it to the glade: the timberlings along its banks drop the Mossy Tumors."] = "Von den Waldwebern nach Westen zum {area:265}, dann an ihm entlang nach Norden zur Lichtung: Die Bäumlinge an seinen Ufern lassen die Moosigen Tumore fallen.",
 	-- ["With a profession learned, {npc:265811} also offers its Camping 101, which its trainer takes: alchemy and herbalism beside {npc:6286}, {skill:129} with {npc:6094} in the inn, skinning and leatherworking at the Maneweavers' camp on the road west."] = "Hast du einen Beruf erlernt, bietet {npc:265811} auch dessen Camping 101 an, das sein Lehrer annimmt: Alchemie und Kräuterkunde neben {npc:6286}, {skill:129} bei {npc:6094} im Gasthaus, Kürschnerei und Lederverarbeitung im Lager der Mähnenweber an der Straße nach Westen.",
+	-- ["Young Nightsabers and Young Thistle Boars (level 1-2) roam around {area:256}: start with them. The Gnarlpine Totems stand in the woods west of the tree, where the Grells (2-3) roam: take them once the beasts are done."] = "Junge Nachtsäbler und Junge Disteleber (Stufe 1-2) streifen um {area:256} herum: Fang mit ihnen an. Die Totems der Knarzklauen stehen in den Wäldern westlich des Baums, wo die Grells (2-3) umherstreifen: Hol sie dir, sobald die Wildtiere erledigt sind.",
 	-- ["Young Nightsabers and Young Thistle Boars roam around {area:256}. Grells carry {item:3297} in the woods west of the tree, where the Gnarlpine Totems stand."] = "Junge Nachtsäbler und Junge Disteleber streifen um {area:256} herum. Grells tragen {item:3297} in den Wäldern westlich des Baums, wo die Totems der Knarzklauen stehen.",
 	-- ["{area:186} quests"] = "Quests in {area:186}",
 	-- ["{npc:11401}, in the Temple of the Moon: {spell:10797}"] = "{npc:11401}, im Tempel des Mondes: {spell:10797}",
@@ -700,6 +720,7 @@ return {
 	-- ["{npc:265811}, leatherworkers: for {npc:3605}"] = "{npc:265811}, Lederverarbeiter: für {npc:3605}",
 	-- ["{npc:265811}, skinners: for {npc:6287}"] = "{npc:265811}, Kürschner: für {npc:6287}",
 	-- ["{npc:265811}, {skill:129}: for {npc:6094}"] = "{npc:265811}, {skill:129}: für {npc:6094}",
+	-- ["{npc:272034} and {npc:272044} (level 10) fly just west of the moonwell. {npc:272046} (12) waits further north for the walk back from {npc:7319}."] = "{npc:272034} und {npc:272044} (Stufe 10) fliegen gleich westlich des Mondbrunnens. {npc:272046} (12) heben wir uns weiter nördlich für den Rückweg von {npc:7319} auf.",
 	-- ["{npc:272034} and {npc:272044} fly just west of the moonwell, {npc:272046} further north."] = "{npc:272034} und {npc:272044} fliegen gleich westlich des Mondbrunnens, {npc:272046} weiter nördlich.",
 	-- ["{npc:3567}, back in {area:186}"] = "{npc:3567}, zurück in {area:186}",
 	-- ["{npc:3593}, the warrior trainer"] = "{npc:3593}, die Kriegerlehrerin",

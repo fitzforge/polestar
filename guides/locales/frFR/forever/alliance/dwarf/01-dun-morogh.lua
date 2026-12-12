@@ -247,6 +247,9 @@ return {
 	-- {area:131} Kharanos
 	-- plural, as words: Crag Boars = {npc:1125} Crag Boar · Young Black Bears = {npc:1128} Young Black Bear
 	["Crag Boars and Young Black Bears roam the fields from Rumbleshot's camp north-east to {area:131} and the depot: kill them on the walk back."] = "Les Sangliers des rochers et les Jeunes ours noirs parcourent les champs depuis le camp de Rumbleshot au nord-est jusqu'à {area:131} et au dépôt : tuez-les sur le chemin du retour.",
+	-- {item:2886} Crag Boar Rib · {area:131} Kharanos
+	-- plural, as words: Crag Boars = {npc:1125} Crag Boar · Large Crag Boars = {npc:1126} Large Crag Boar
+	["{item:2886}: Crag Boars and Large Crag Boars north-west of {area:131}"] = "",
 
 	-- Step 40: Mountaineer Dolf
 	-- {npc:12427} Mountaineer Dolf · {area:131} Kharanos · {spell:613} Lesser Heal · {spell:1243} Power Word: Fortitude
@@ -493,9 +496,9 @@ return {
 	-- {item:3173} Bear Meat
 	-- plural, as words: Elder Black Bears = {npc:1186} Elder Black Bear
 	["{item:3173}: Elder Black Bears"] = "{item:3173} : Anciens ours noirs",
-	-- {item:3174} Spider Ichor
+	-- {item:3174} Spider Ichor · {area:144} Thelsamar
 	-- plural, as words: Forest Lurkers = {npc:1195} Forest Lurker
-	["{item:3174}: Forest Lurkers"] = "{item:3174} : Rôdeuses des forêts",
+	["{item:3174}: Forest Lurkers west of {area:144}"] = "",
 	-- {npc:5413} Furen Longbeard · {zone:1453} Stormwind
 	["{npc:5413} in {zone:1453} takes it"] = "{npc:5413}, à {zone:1453}, la prend",
 
@@ -763,6 +766,7 @@ return {
 	-- ["{area:134}: kill these as you meet them"] = "{area:134} : tuez-les au passage",
 	-- ["{area:135} is the troll cave in the hills south-west of {area:137}. Ice Claw Bears, Elder Crag Boars and Snow Leopards you kill on the way count for {npc:1374}. Kill Headhunters at its mouth and walk through to its far end.\nCareful: the Frostmane Hideskinners inside the Hold are level 9-10 and stand in pairs: pull them one at a time back to the mouth."] = "{area:135} est la grotte des trolls dans les collines au sud-ouest de {area:137}. Les Ours Griffeglace, les Anciens sangliers des rochers et les Léopards des neiges que vous tuez en chemin comptent pour {npc:1374}. Tuez les chasseurs de têtes à l'entrée et traversez la grotte jusqu'au fond.\nAttention : les Ecorcheurs Frostmane à l'intérieur du repaire sont de niveau 9-10 et se tiennent par deux : attirez-les un par un jusqu'à l'entrée.",
 	-- ["{area:135} is the troll cave in the hills south-west of {area:137}. Kill Headhunters at its mouth and walk through to its far end.\nCareful: the Frostmane Hideskinners inside the Hold are level 9-10 and stand in pairs: pull them one at a time back to the mouth."] = "{area:135} est la grotte des trolls dans les collines au sud-ouest de {area:137}. Tuez les chasseurs de têtes à l'entrée et traversez la grotte jusqu'au fond.\nAttention : les Ecorcheurs Frostmane à l'intérieur du repaire sont de niveau 9-10 et se tiennent par deux : attirez-les un par un jusqu'à l'entrée.",
+	-- ["{item:3174}: Forest Lurkers"] = "{item:3174} : Rôdeuses des forêts",
 	-- ["{item:5026} and the {item:6652}"] = "{item:5026} et {item:6652}",
 	-- ["{npc:10090} is in the {object:32390}, {npc:258785} in the {object:32386}, {npc:6120} in the {object:32383}."] = "{npc:10090} est dans la Salle des Armes, {npc:258785} dans la Salle des Mystères, {npc:6120} dans la {object:32383}.",
 	-- ["{npc:1117} along the way to {area:134}"] = "{npc:1117} sur le chemin de {area:134}",
