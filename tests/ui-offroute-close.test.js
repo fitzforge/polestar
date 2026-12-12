@@ -63,9 +63,9 @@ Polestar.RegisterGuide({ id = "test/off2", pack = "test", title = "Off2", minLev
 	steps = { { goals = { { t = "accept", quest = 7, title = "Kobold Camp Cleanup", npc = 197, npcName = "Marshal McBride" } } } } })
 stub.login()
 stub.fire("QUEST_LOG_UPDATE"); stub.advance(0.6)
-Polestar.Set("ui.shown", true)
 local off = { { quest = 101, title = "A" }, { quest = 102, title = "B" }, { quest = 103, title = "C" }, { quest = 104, title = "D" } }
 Polestar.RoutePlan.OffRoute = function() return off end
+Polestar.Set("ui.shown", true)
 local GF = Polestar.UI.GuideFrame
 local F = _G.PolestarGuideFrame
 local function lineText()
