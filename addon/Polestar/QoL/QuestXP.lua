@@ -27,31 +27,51 @@ local ready = {}
 local function leftOut() return ns.CharState().questXPOff end
 -- What the overlay was last drawn for (draw); a refresh that changes none
 -- of it leaves the drawing as it is.
-local drawnXp, drawnLimit, drawnTotal, drawnTick
+local drawnXp, drawnLimit, drawnTotal, drawnTick, drawnVert
 local schedule
 local SAGE_R, SAGE_G, SAGE_B = 91 / 255, 149 / 255, 80 / 255
+
+local function isVertical(fill)
+	if type(fill) ~= "table" or type(fill.GetOrientation) ~= "function" then return false end
+	local ok, orient = pcall(fill.GetOrientation, fill)
+	return ok and orient == "VERTICAL"
+end
 
 local function draw()
 	if not frame then return end
 	if ns.Hidden() or not QoL.On("questXPOverlay") then frame:Hide(); return end
 	local xp, limit, total = QuestXP.xp, QuestXP.limit, QuestXP.total
-	drawnXp, drawnLimit, drawnTotal = xp, limit, total
+	local vertical = isVertical(frame.fill or frame.bar)
+	drawnXp, drawnLimit, drawnTotal, drawnVert = xp, limit, total, vertical
 	drawnTick = frame.restedTick ~= nil and frame.restedTick:IsShown()
 	if not (xp and limit and limit > 0 and total > 0) then frame:Hide(); return end
 	local start = min(1, max(0, xp / limit))
 	local finish = min(1, max(start, (xp + total) / limit))
 	local width = frame:GetWidth() or 0
-	if finish <= start or width <= 0 then frame:Hide(); return end
-	local height = frame:GetHeight()
+	local height = frame:GetHeight() or 0
+	if finish <= start or width <= 0 or height <= 0 then frame:Hide(); return end
 	local inset = min(2, width / 4, height / 4)
-	local innerLeft = max(start * width, inset)
-	local innerRight = min(finish * width, width - inset)
-	local tintWidth = innerRight - innerLeft
 	local tint = frame.Tint
-	tint:SetShown(tintWidth > 0 and height > 0)
-	if tint:IsShown() then
-		tint:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", innerLeft, inset - 0.5)
-		tint:SetSize(tintWidth - min(1, tintWidth / 2), height - 2 * inset)
+	if vertical then
+		local innerBottom = max(start * height, inset)
+		local innerTop = min(finish * height, height - inset)
+		local tintHeight = innerTop - innerBottom
+		tint:SetShown(tintHeight > 0 and width > 0)
+		if tint:IsShown() then
+			tint:ClearAllPoints()
+			tint:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", inset, innerBottom)
+			tint:SetSize(width - 2 * inset, tintHeight - min(1, tintHeight / 2))
+		end
+	else
+		local innerLeft = max(start * width, inset)
+		local innerRight = min(finish * width, width - inset)
+		local tintWidth = innerRight - innerLeft
+		tint:SetShown(tintWidth > 0 and height > 0)
+		if tint:IsShown() then
+			tint:ClearAllPoints()
+			tint:SetPoint("BOTTOMLEFT", frame, "BOTTOMLEFT", innerLeft, inset - 0.5)
+			tint:SetSize(tintWidth - min(1, tintWidth / 2), height - 2 * inset)
+		end
 	end
 	frame.Rested:SetShown(tint:IsShown() and frame.restedTick ~= nil and frame.restedTick:IsShown())
 	frame.LevelLabel:SetShown(xp + total >= limit)
@@ -91,19 +111,21 @@ local function attach(bar)
 		frame:SetScript("OnSizeChanged", ns.Hook("size QuestXP frame", draw))
 		QuestXP.frame = frame
 	end
-	local moved = frame.bar ~= bar
+	local fill = QoL.XPMark.Fill(bar)
+	local moved = frame.bar ~= bar or frame.fill ~= fill
 	if moved then
-		frame.bar = bar
+		frame.bar, frame.fill = bar, fill
 		frame:SetParent(bar)
 		frame:ClearAllPoints()
-		frame:SetAllPoints(type(bar.StatusBar) == "table" and bar.StatusBar or bar)
+		frame:SetAllPoints(fill)
 	end
 	-- Strata and levels only where they differ: each set re-sorts the frame
 	-- and its children, and a refresh runs on every kill's XP.
 	local barStrata = bar.GetFrameStrata and bar:GetFrameStrata() or "MEDIUM"
 	if frame:GetFrameStrata() ~= barStrata then frame:SetFrameStrata(barStrata) end
-	local overlay = type(bar.OverlayFrame) == "table" and bar.OverlayFrame or nil
-	local level = overlay and overlay.GetFrameLevel and max(1, overlay:GetFrameLevel() - 1) or ((bar:GetFrameLevel() or 1) + 1)
+	local overlay = QoL.XPMark.Overlay(bar)
+	local baseLevel = max(bar.GetFrameLevel and bar:GetFrameLevel() or 1, fill.GetFrameLevel and fill:GetFrameLevel() or 1)
+	local level = overlay and overlay.GetFrameLevel and max(1, overlay:GetFrameLevel() - 1) or (baseLevel + 1)
 	if frame:GetFrameLevel() ~= level then frame:SetFrameLevel(level) end
 	local tick = type(bar.ExhaustionTick) == "table" and bar.ExhaustionTick or nil
 	local rested = frame.Rested
@@ -117,7 +139,8 @@ local function attach(bar)
 		if tick then rested:SetAllPoints(tick) end
 	end
 	if not moved and frame:IsShown() and drawnXp == QuestXP.xp and drawnLimit == QuestXP.limit
-		and drawnTotal == QuestXP.total and drawnTick == (tick ~= nil and tick:IsShown()) then
+		and drawnTotal == QuestXP.total and drawnTick == (tick ~= nil and tick:IsShown())
+		and drawnVert == isVertical(fill) then
 		return
 	end
 	draw()
@@ -127,20 +150,27 @@ local function xpTooltip()
 	return GetAppropriateTooltip and GetAppropriateTooltip() or GameTooltip
 end
 
--- Whether `owner` is FlareUI_XPBar.Left currently displaying a non-XP bar
--- (Reputation, Honor, Pet XP): never attach an Experience/Quest XP tooltip there.
-local function isFlareNonXP(owner)
+-- Whether `owner` is a suite XP bar frame that is not currently showing XP
+-- (e.g. FlareUI_XPBar.Left displaying Reputation/Honor/Pet XP, or ElvUI's
+-- holder while its Experience StatusBar is hidden).
+local function isInactiveSuiteBar(owner)
 	local flare = _G.FlareUI_XPBar
-	if not (type(flare) == "table" and type(flare.Left) == "table" and owner == flare.Left) then return false end
-	local info = owner.info
-	if type(info) == "table" and info.kind ~= nil and info.kind ~= "xp" then return true end
-	return owner ~= QoL.XPMark.Bar()
+	if type(flare) == "table" and type(flare.Left) == "table" and owner == flare.Left then
+		local info = owner.info
+		if type(info) == "table" and info.kind ~= nil and info.kind ~= "xp" then return true end
+		return owner ~= QoL.XPMark.Bar()
+	end
+	if owner == _G.ElvUI_ExperienceBarHolder then
+		local fill = _G.ElvUI_ExperienceBar
+		if type(fill) == "table" and fill.IsShown and not fill:IsShown() then return true end
+	end
+	return false
 end
 
 local function tooltip(owner)
 	if ns.Hidden() or not QoL.On("questXPOverlay") or (QuestXP.total <= 0 and QuestXP.left <= 0)
 		or not (QuestXP.limit and QuestXP.limit > 0)
-		or isFlareNonXP(owner) then
+		or isInactiveSuiteBar(owner) then
 		return
 	end
 	local tip = xpTooltip()
@@ -149,6 +179,9 @@ local function tooltip(owner)
 		local currentOwner = tip:GetOwner()
 		if currentOwner ~= UIParent and currentOwner ~= owner then return end
 	else
+		-- A bar configured as click-through with mouseover fade suppresses its own tooltip:
+		-- never pop a fallback Experience tooltip (or advertise right-click) when clicks are off.
+		if owner.IsMouseClickEnabled and owner:IsMouseClickEnabled() == false then return end
 		tip:SetOwner(owner, "ANCHOR_TOP")
 		tip:SetText(L["Experience"])
 		tip:AddDoubleLine(L["Current XP"], format("%d / %d (%.1f%%)", QuestXP.xp, QuestXP.limit, QuestXP.xp / QuestXP.limit * 100))
@@ -227,54 +260,40 @@ function QuestXP.CanChoose()
 end
 
 local function rightClick(owner, button)
-	if button == "RightButton" and QuestXP.CanChoose() then QuestXP.ShowMenu(owner) end
+	if button == "RightButton" and QuestXP.CanChoose() and not isInactiveSuiteBar(owner) then QuestXP.ShowMenu(owner) end
 end
 
 local function hookTooltip(owner)
-	if hookedTips[owner] then return end
-	owner:HookScript("OnEnter", tooltip)
-	owner:HookScript("OnLeave", hideOwnedTooltip)
-	owner:HookScript("OnMouseUp", rightClick)
+	if hookedTips[owner] or not owner.HookScript then return end
+	pcall(owner.HookScript, owner, "OnEnter", tooltip)
+	pcall(owner.HookScript, owner, "OnLeave", hideOwnedTooltip)
+	pcall(owner.HookScript, owner, "OnMouseUp", rightClick)
 	hookedTips[owner] = true
 end
 
-local function hook(bar)
-	if not hookedShows[bar] then
-		bar:HookScript("OnShow", function() schedule() end)
+local function hookShow(bar)
+	if not hookedShows[bar] and bar.HookScript then
+		pcall(bar.HookScript, bar, "OnShow", schedule)
 		hookedShows[bar] = true
 	end
+end
+
+local function hook(bar)
+	hookShow(bar)
 	hookTooltip(bar)
 	local tick = bar.ExhaustionTick
 	if type(tick) == "table" then
 		hookTooltip(tick)
-		if not hookedRested[tick] then
-			tick:HookScript("OnShow", schedule)
-			tick:HookScript("OnHide", schedule)
+		if not hookedRested[tick] and tick.HookScript then
+			pcall(tick.HookScript, tick, "OnShow", schedule)
+			pcall(tick.HookScript, tick, "OnHide", schedule)
 			hookedRested[tick] = true
 		end
 	end
 end
 
 local function hookBars()
-	local info, manager = StatusTrackingBarInfo, StatusTrackingBarManager
-	local exp = type(info) == "table" and type(info.BarsEnum) == "table" and info.BarsEnum.Experience
-	local containers = exp and type(manager) == "table" and manager.barContainers
-	if type(containers) == "table" then
-		for i = 1, #containers do
-			local bars = containers[i].bars
-			local bar = type(bars) == "table" and bars[exp]
-			if bar and bar.HookScript then hook(bar) end
-		end
-	end
-	local flare = _G.FlareUI_XPBar
-	if type(flare) == "table" then
-		if flare.HookScript and not hookedShows[flare] then
-			flare:HookScript("OnShow", function() schedule() end)
-			hookedShows[flare] = true
-		end
-		local left = flare.Left
-		if type(left) == "table" and left.HookScript then hook(left) end
-	end
+	QoL.XPMark.ForEachBar(hook, hookShow)
 end
 
 -- Whether `bar` is hidden by its own container or another UI addon rather than
@@ -397,12 +416,22 @@ QoL.WhileOn(key, "QUEST_ACCEPTED", function(_, id)
 	if type(id) == "number" then excluded[id] = nil end
 	relist()
 end)
-ns.OnLogin(relist)
+QoL.WhileOn(key, "ADDON_LOADED", function(_, name)
+	if QoL.XPMark.SUITE_ADDONS[name] then schedule() end
+end)
+ns.OnLogin(function()
+	relist()
+	-- EllesmereUI Action Bars builds its XP bar on a 0.5s timer after PLAYER_LOGIN.
+	if C_Timer and C_Timer.After and not _G.EllesmereEAB_XPBar
+		and C.AddOnPresent and C.AddOnPresent("EllesmereUIActionBars") then
+		C_Timer.After(1, function() if QoL.On(key) then schedule() end end)
+	end
+end)
 ns.On("POLESTAR_HIDDEN", function(hidden)
 	if hidden then draw() else schedule() end
 end)
 ns.On("SETTING_CHANGED", function(path)
-	if path == "qol" or path == "" or path == "qol." .. key then
+	if path == "qol" or path == "" or path == "qol." .. key or path == "ui" or path == "ui.mode" then
 		if not QoL.On(key) then
 			for id in pairs(excluded) do excluded[id] = nil end
 		end

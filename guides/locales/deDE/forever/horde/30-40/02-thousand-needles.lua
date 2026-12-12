@@ -83,7 +83,7 @@ return {
 
 	-- Step 16: Dorn Plainstalker
 	-- {npc:2986} Dorn Plainstalker · {area:484} Freewind Post · {quest:1149} Test of Faith
-	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nTaking his {quest:1149} puts you on a high cliff far to the west: follow the stone path to the end of the wooden planks and step off there, and you land safely. Jump from anywhere else and you fall to your death."] = "",
+	["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.\n{npc:2986} waits on the mesa just north-east of {area:484}, across the rope bridges.\nTaking his {quest:1149} puts you on a high cliff far to the west: follow the stone path to the end of the wooden planks and step off there, and you land safely. Jump from anywhere else and you fall to your death."] = "Du hast das beim früheren Besuch der Route hier verpasst: Es kommt jetzt zuerst. Es geht schnell und öffnet die Quests danach.\n{npc:2986} wartet auf der Mesa nordöstlich von {area:484}, jenseits der Seilbrücken.\nWenn du seine {quest:1149} annimmst, landest du auf einer hohen Klippe weit im Westen: Folge dem Steinpfad bis zum Ende der Holzplanken und tritt dort hinaus, dann landest du sicher. Von irgendwo anders aus zu springen, bedeutet den Tod durch Sturz.",
 	["the end of the planks"] = "Das Ende der Planken",
 
 	-- Step 17: Dorn Plainstalker

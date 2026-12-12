@@ -3,7 +3,7 @@
 // - ThemePreview crops its guide window spotlight and window hotspot to the
 //   visible cut (`G.WindowBox`), never stretching down past the stage cut or
 //   over the "Guide window" caption underneath.
-// - W.Cards containers (such as Skin in Theme > Essentials) have no container
+// - W.Cards containers (such as Skin in Theme > Skin) have no container
 //   highlight wash and no blank-space OnEnter tooltip/preview focus; only
 //   individual cards highlight on hover and focus the preview.
 const { test } = require('node:test');
@@ -82,12 +82,12 @@ test('W.Cards container ignores blank-space hover while individual cards highlig
 		Polestar.Set("ui.optionsSize", { 1500, 900 })
 		Polestar.UI.ShowOptions()
 		stub.advance(0.5)
-		G.Select("theme", L["Essentials"])
+		G.Select("theme", L["Skin"])
 		local w
 		for c, row in pairs(O.view.cache or {}) do
 			if c.key == "ui.skin" then w = row break end
 		end
-		assert(w, "ui.skin row rendered on Theme > Essentials")
+		assert(w, "ui.skin row rendered on Theme > Skin")
 		local hasHighlightTex = false
 		for _, r in ipairs({ w:GetRegions() }) do
 			if r.GetDrawLayer and r:GetDrawLayer() == "HIGHLIGHT" then hasHighlightTex = true end

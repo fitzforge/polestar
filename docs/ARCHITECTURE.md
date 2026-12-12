@@ -434,7 +434,7 @@ back and on a control whose category is not its page's.
 
 | Category (`id`) | Its settings |
 |---|---|
-| Skin & colours (`skin`) | Theme: Colour, Names and Frames (the skin, its variant `ui.skinVariants.*`, the accent, backgrounds, names' colours, frames and motion); the game menu's button (`ui.gameMenuButton`); EllesmereUI's accent |
+| Skin & colours (`skin`) | Theme: Skin, Colour, Names and Frames (the skin, its variant `ui.skinVariants.*`, the accent, backgrounds, names' colours, frames and motion); the game menu's button (`ui.gameMenuButton`); EllesmereUI's accent |
 | Fonts & text size (`fonts`) | Theme: Text (fonts, sizes, outline, shadow, text colours); EllesmereUI's font (`ui.matchFont`) |
 | Guide window (`window`) | The Guide window page (what it shows, when it hides, show and hide, lock and growth); Guide > While you play > Pause; Guide > Automation > Profession guides; Setup > Profiles > Install & updates; Buttons > Launcher & minimap; Gamepad; the guide menu's scale and faction |
 | Arrow & map pins (`arrow`) | The Arrow and Map pins pages; Guide > Arrow & routes > Arrow and Other waypoints; the Map page (guide pins, quest markers, rares', dungeons' and travel's pins, NPC services, zones and coordinates); TomTom; the arrival sound (`nav.arrivalSound`) |
@@ -5169,7 +5169,7 @@ Polestar.Nav.handoff.Yielding() -> bool  -- the option off and a journey not Pol
   (or the bare toggle turning it on), `/polestar route` and
   `/polestar skipleg`. Polestar's arrival chime is silent meanwhile.
 
-Tested by `rust/crates/forge-addontest/tests/addontest/nav-handoff.rs` against a fake API written to its
+Tested by `rust/crates/forge-addontest/tests/addontest/nav-handoff.rs` against a fake API written to Shortest Path Forever's own
 `docs/api.md` (v1.33.0: version 1, minor 3; and 1.34.0's version 2).
 
 ### MapCanvas — drawing on Blizzard's map frames
@@ -8395,8 +8395,9 @@ stay off by default, and chat messages only ever run on a click or a key.
   then every 10 s while nobody is found for 5 minutes with
   `groupFinder.autoRetry`, off by default; asked out with nobody found, the
   search ends, and with it auto-group's answers and expected invitations):
-  the quests of the live step first,
-  then the log's worth a group (kill, named, loot, group), each with its
+  the open quests of the live step only (never idle quests from the rest of
+  the quest log; explicit single-quest search still works from a goal row or
+  quest menu), each with its
   objective counts, the map, level, class, group size, flags (auto-group,
   faction) and the client's language; never the position. It goes over the
   finder's channel, `PSGroupFinder`, joined 6 s after the finder turns on and
@@ -8435,11 +8436,11 @@ stay off by default, and chat messages only ever run on a click or a key.
   sides and our own search running, both clients exchange their position
   privately (`P` whisper to that matched player only, never on the public
   channel). Only a player in the same zone (whatever `sameZoneOnly` says)
-  measured within 200 yards (`AUTO_GROUP_YARDS`) with a fresh position
+  measured within 350 yards (`AUTO_GROUP_YARDS`) with a fresh position
   (`POS_TTL`, re-checked at invite and at `PARTY_INVITE_REQUEST`) is invited,
   asked to invite (`G`), or auto-accepted. Never acts while either player is
   on a taxi (`t` flag), or while you are dead, a ghost, in an instance, or in
-  combat (retries once clear). Players outside 200 yd, in another zone, with
+  combat (retries once clear). Players outside 350 yd, in another zone, with
   an unknown position, or on an older 0.4.5.x client stay in the list for a
   manual invite.
 - **Messages** (`Messages.lua`): announce, invite, ask, hello, goodbye, each
@@ -8482,7 +8483,7 @@ client throttles is tried again, three times at most). Chat lines a player can r
 | `S` update | the same, with the quests left; the whispered copies carry the position with `shareCoords` | the channel, and whispered to at most 8 players found | an objective of the search is done, while that search runs |
 | `X` over | `X\|<sid>` | as an update | the search ends: its quests done, the group full, or Stop |
 | `R` answer | the header (the position only to a player who says they are on a quest of our search, with `shareCoords`); `<list>`: the quests both players have, with counts | whisper to the searcher | someone else's search, while Let others find me (`autoReply`, on by default) is on, or, while our search runs and theirs names one of its quests, when both players turned Auto group on. Once per player per 20 s, after 0.5-2.5 s at random; never to a whispered search. |
-| `G` group request | `G\|<sid>\|<quest ids>` | whisper | Auto group (`autoGroup`, off) on both sides, while our search runs, once the private `P` handshake confirms same zone and within 200 yd, when the other player is the one to invite (they are in a group, or both are solo and theirs is the lower session id). Once per player per 90 s. |
+| `G` group request | `G\|<sid>\|<quest ids>` | whisper | Auto group (`autoGroup`, off) on both sides, while our search runs, once the private `P` handshake confirms same zone and within 350 yd, when the other player is the one to invite (they are in a group, or both are solo and theirs is the lower session id). Once per player per 90 s. |
 | `P` position check | `P\|<sid>\|<q\|a>\|<map>\|<x>\|<y>\|<flags>` | whisper | Auto group (`autoGroup`, off) on both sides, while our search runs, to a listed peer in the same zone: `q` asks for a fresh position (carrying ours), `a` answers (never replies again). Carries position while `autoGroup` is on (even with `shareCoords` off), empty coords while on a taxi or unknown. 0.4.5.x clients ignore `P` and stay manual-only. |
 | `T` probe | `T\|<sid>\|<nonce>` | the channel | the channel test (`/polestar finder test`) only; nobody answers it |
 
@@ -10974,10 +10975,17 @@ Changed view and the resets see the home alone. A row's `psAfter` frame (a muted
 by `W.LayoutCompact`) names the home's tab and opens it. On Guide window and Alerts & toasts the page's Presets
 and preview come first. The current page keeps its own tabs.
 
-**Essentials, references and presets.** Each Look page opens on its lead
-tab, Essentials: a spec with `lead = true` puts its tab first, whatever
-registered before it, with a star before the label and a short upright
-hairline after it. Essentials holds the page's presets or style cards, then
+**Essentials, references and presets.** Guide window, Alerts & toasts and
+Trackers open on their lead tab, Essentials: a spec with `lead = true` puts
+its tab first, whatever registered before it, with a star before the label
+and a short upright hairline after it. Route lines, Arrow, Map pins, Buttons
+and Theme have no Essentials (it only repeated rows of their other tabs): Route
+lines has the Route tab alone, Arrow the Look and Text tabs, Theme Skin,
+Colour, Text, Names and Frames (the skin cards, variant and layout under
+Skin; Accent and Background under Colour). Map pins' and Buttons' presets
+are their first section (`first = true` on the spec moves a section to the
+front of its tab): Presets first on Pins and on Action buttons. Group
+Finder's first tab is General. Essentials holds the page's presets or style cards, then
 at most ten controls, each a **reference** to its home row on a deeper tab:
 `Polestar.UI.Options.Ref(kind, key, fields)` makes one (`ref = true`, with the
 kind and key the registry checks). A reference takes every other field from
@@ -11144,17 +11152,15 @@ window's own `GF.Placed()`); a part the crop would cut through is left out
 under the fade. The window there is the guide window itself: a copy drawn by
 its own code (`UI.GuideFrame.Copy`, below) and fed a sample step.
 
-The Look pages' bands: Theme (Essentials, Colour, Text, Frames), its three
+The Look pages' bands: Theme (Skin, Colour, Text, Frames), its three
 surfaces side by side (the guide window cut under its goals and
 faded into the panel; the heads-up card; the rare alert), at 86% to fit in
 the default window; its Names tab, a card of every subject's name in its
 colour. Guide window, the window alone. Arrow, the dial on its way, closing
 in and in combat (Look: arrived too; Text: on its way alone). Map pins
-(Essentials, Pins), the map hero, its preset cards the same scene on a sharp
+(Pins), the map hero, its preset cards the same scene on a sharp
 crop; Icons, the icon pack's marks on the same map. Route lines, the map
-hero with the Barrens route. Buttons, Essentials' dropdown of the action
-button set as laid out, the floating button and the minimap button; Action
-buttons, the set out of combat and in combat (its dropdown or the travel
+hero with the Barrens route. Buttons: Action buttons, the set out of combat and in combat (the travel
 button's row picks the travel button, alone); Launcher & minimap, the two
 side by side. Alerts & toasts, each alert alone with Play on its own tab,
 Essentials' dropdown of them (the rare alert and the transport banner in

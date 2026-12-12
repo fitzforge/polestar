@@ -95,6 +95,150 @@ test('the heads-up card sits a gap off the window edge and counts against the he
 	assert.ok(Math.abs(gone.h - before.h) < 0.5, `dismissed, the window takes its room back: ${JSON.stringify(gone)}`);
 });
 
+// Super compact's goal bar (GF.PillBare): the card on the window is text on the world, as the window's lines are
+// (only the goal stands on a ground), the window's art and its stripe gone, the Pill bar on or off; on its own
+// spot, or out of super compact, it keeps its look.
+test('in super compact the heads-up card on the window is bare text; on its own spot it keeps its look', () => {
+	const [out] = run(`
+		local function look()
+			local c = CT.frame
+			local p = rawget(c, "psPill")
+			return { pill = p ~= nil and p.rim.top:IsShown(), bare = c.psBare or false, stripe = c.Stripe:IsShown() }
+		end
+		CT.ShowCard(CARD)
+		stub.advance(1)
+		local res = { plain = look() }
+		Polestar.Set("ui.minimal", true)
+		Polestar.Set("ui.minimalPill", true)
+		stub.advance(1)
+		res.pill = look()
+		Polestar.Set("toasts.headsup.place", "free")
+		CT.Place(false)
+		res.free = look()
+		Polestar.Set("toasts.headsup.place", "above")
+		CT.Place(false)
+		res.back = look()
+		Polestar.Set("ui.minimalPill", false)
+		stub.advance(1)
+		res.slim = look()
+		Polestar.Set("ui.minimal", false)
+		stub.advance(1)
+		res.full = look()
+		emit(res)`);
+	assert.deepEqual([out.plain.pill, out.plain.bare], [false, false], 'the full window: the card in its own look');
+	assert.deepEqual(out.pill, { pill: false, bare: true, stripe: false }, 'the pill bar: no pill, no window art, no stripe');
+	assert.deepEqual(out.free, out.plain, 'on its own spot: its own look');
+	assert.deepEqual(out.back, out.pill, 'back on the window: bare again');
+	assert.deepEqual(out.slim, out.pill, 'the square bar: bare text too');
+	assert.deepEqual(out.full, out.plain, 'out of super compact: its own look again, without a new placing');
+});
+
+// A skin's card hook draws marks of its own over the card (Hairline's corner ticks, Sheen's glass). On the bare
+// card they stand over the world with the ground gone, so they come off with it; out of super compact they are
+// drawn again, not left off until the next theme change. A skin with no window painter (Hairline) leaves them
+// where the hook drew them; one whose painter hides its pieces on a bare frame (Sheen, Umbra) lost them for good.
+test('a skin\'s card marks come off the bare heads-up card and are drawn again with the ground', () => {
+	const [out] = run(`
+		local T = Polestar.Theme
+		local function hook(frame)
+			local own = T.SkinKit.store(frame)
+			if not own.mark then
+				own.mark = frame:CreateTexture(nil, "OVERLAY")
+				own.mark:SetTexture(T.Media("white"))
+			end
+			own.mark:Show()
+		end
+		T.RegisterSkin("marked", { name = "Marked", addon = "Test_Marked", api = 2, base = "polestar", hooks = { card = hook } })
+		T.RegisterSkin("glazed", { name = "Glazed", addon = "Test_Glazed", api = 2, base = "polestar", hooks = { card = hook },
+			paint = { window = function(frame, base, kit)
+				base(frame)
+				if frame.psBare then kit.bare(frame) end
+			end } })
+		local function mark()
+			local own = T.SkinKit.store(CT.frame)
+			return own.mark ~= nil and own.mark:IsShown()
+		end
+		local res = {}
+		for _, skin in ipairs({ "marked", "glazed" }) do
+			Polestar.Set("ui.minimal", false)
+			Polestar.Set("ui.skin", skin)
+			stub.advance(0.3)
+			CT.ShowCard(CARD)
+			stub.advance(1)
+			local r = { plain = mark() }
+			Polestar.Set("ui.minimal", true)
+			Polestar.Set("ui.minimalPill", true)
+			stub.advance(1)
+			r.bare, r.isBare = mark(), CT.frame.psBare or false
+			Polestar.Set("ui.minimal", false)
+			stub.advance(1)
+			r.back = mark()
+			r.failed = T.SkinInfo(skin).failed or false
+			res[skin] = r
+		end
+		emit(res)`);
+	for (const skin of ['marked', 'glazed']) {
+		const r = out[skin];
+		assert.equal(r.plain, true, `${skin}: the full window, the skin marks the card`);
+		assert.deepEqual([r.isBare, r.bare], [true, false], `${skin}: the bare card has no marks`);
+		assert.equal(r.back, true, `${skin}: out of super compact the marks are back`);
+		assert.equal(r.failed, false, `${skin}: no hook failed`);
+	}
+});
+
+// The compact card (toasts.headsup.compact): a long action label is cut short at 45% of the card, so the title
+// keeps the rest of the line; a short one keeps its own width.
+test('the compact heads-up card caps a long button and leaves a short one as it is', () => {
+	const [out] = run(`
+		Polestar.Set("toasts.headsup.compact", true)
+		local function show(label)
+			local card = {}
+			for k, v in pairs(CARD) do card[k] = v end
+			card.act = { label = label, run = function() end }
+			CT.ShowCard(card)
+			stub.advance(1)
+			return { w = CT.frame.Act:GetWidth(), card = CT.frame:GetWidth(), label = CT.frame.Act.Label:GetWidth() }
+		end
+		local res = { long = show("Show me the auctioneer and the rest of the long way there") }
+		CT.frame.Later:Click()
+		stub.advance(1)
+		res.short = show("Go")
+		emit(res)`);
+	const cap = Math.floor(out.long.card * 0.45);
+	assert.ok(out.long.w <= cap, `a long label is cut short at 45% of the card (${out.long.w} > ${cap})`);
+	assert.ok(out.long.label > 0 && out.long.label < out.long.w, `its label fits inside the button (${out.long.label} / ${out.long.w})`);
+	assert.ok(out.short.w < cap && out.short.w > 0, `a short label keeps its own width (${out.short.w})`);
+});
+
+// On super compact's window the compact card's action is the accent link (as the window's notices show theirs),
+// cut short as the button is; on its own spot, or off super compact, the gold button again.
+test("on super compact's window the compact card's action is a link; elsewhere the gold button", () => {
+	const [out] = run(`
+		Polestar.Set("toasts.headsup.compact", true)
+		local function look()
+			local l = CT.frame.ActLink
+			return { button = CT.frame.Act:IsShown(), link = l:IsShown(), text = l.Label:GetText(), w = l:GetWidth(),
+				card = CT.frame:GetWidth() }
+		end
+		local card = {}
+		for k, v in pairs(CARD) do card[k] = v end
+		card.act = { label = "Show me the auctioneer and the rest of the long way there", run = function() end }
+		CT.ShowCard(card)
+		stub.advance(1)
+		local res = { plain = look() }
+		Polestar.Set("ui.minimal", true)
+		stub.advance(1)
+		res.mini = look()
+		Polestar.Set("toasts.headsup.place", "free")
+		stub.advance(1)
+		res.free = look()
+		emit(res)`);
+	assert.deepEqual([out.plain.button, out.plain.link], [true, false], 'the full window: the gold button');
+	assert.deepEqual([out.mini.button, out.mini.link, out.mini.text], [false, true, 'Show me the auctioneer and the rest of the long way there'], 'super compact: the link, the same words');
+	assert.ok(out.mini.w <= Math.floor(out.mini.card * 0.45), `cut short at 45% of the card (${out.mini.w} / ${out.mini.card})`);
+	assert.deepEqual([out.free.button, out.free.link], [true, false], 'on its own spot: the gold button again');
+});
+
 test('under the cap the goals scroll in whole rows: every stop and the last one start on a row', () => {
 	const [first, stops] = run(`
 		local last = goals.psContentH - goals.psViewH
