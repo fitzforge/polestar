@@ -105,6 +105,7 @@ Dungeons.IsEnabled = enabled
 
 local meta
 local summaries = {} -- key -> summary table
+local raidClosed -- Dungeons.RaidNotOpen's set, kept until the next Register
 local sources = {} -- key -> page source (string)
 local openKey, openPage -- the one decoded page
 local bestAt = {} -- key -> level | false (Dungeons.BestAt)
@@ -119,7 +120,7 @@ function Dungeons.Register(group, a, b)
 	elseif group == "dungeon" then
 		if type(a) == "table" then for k, v in pairs(a) do summaries[k] = v end end
 		if type(b) == "table" then for k, v in pairs(b) do sources[k] = v end end
-		openKey, openPage, bestAt = nil, nil, {}
+		openKey, openPage, bestAt, raidClosed = nil, nil, {}, nil
 	elseif group == "marks" then
 		-- The dungeon marks per side, as the Codex build wrote them (Dungeons/Mark.lua reads them).
 		if type(a) == "table" then Dungeons.marks = a end
@@ -585,6 +586,26 @@ function Dungeons.Attunements(key, faction)
 		if not faction or not a.faction or a.faction == faction then out[#out + 1] = a end
 	end
 	return out
+end
+
+-- The goal quests of attunements to a raid Forever has not opened, as a set (a quest id: true). Example: Blackhand's Command, the
+-- Blackwing Lair attunement: a Blackrock Spire page quest, started by an item only the Scarshield Quartermaster
+-- drops, and he is not there, #6147, #6112. The pick-up guide leaves such a quest out; its attunement guide stays.
+-- Read from each page without opening it (the open page stays), and kept until the next Register.
+function Dungeons.RaidNotOpen()
+	if raidClosed then return raidClosed end
+	if not ready() then return {} end
+	local set = {}
+	for key in pairs(summaries) do
+		local p = pageFacts(key)
+		for _, a in ipairs(p and p.attunement or {}) do
+			if a.open == false and type(a.goal) == "table" then
+				for _, g in ipairs(a.goal) do set[g] = true end
+			end
+		end
+	end
+	raidClosed = set
+	return set
 end
 
 -- By name in the client's language or in English, or by key.

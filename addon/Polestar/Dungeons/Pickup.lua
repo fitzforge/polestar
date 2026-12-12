@@ -1046,6 +1046,7 @@ function Dungeons.PickupPlan(key, offer)
 	local from = ns.PlayerPoint()
 	local reach = max(p.level or 1, d.minLevel or 1)
 	local quests = Dungeons.Quests(key)
+	local raidClosed = Dungeons.RaidNotOpen()
 	local onPage = {}
 	for _, q in ipairs(quests) do onPage[q.id] = true end
 	local plan = { dungeon = d, take = {}, carried = {}, done = 0, later = 0, waiting = {}, standing = {}, closedBy = {}, skipped = {} }
@@ -1097,6 +1098,8 @@ function Dungeons.PickupPlan(key, offer)
 				plan.carried[#plan.carried + 1] = pq
 			elseif closed(pq) then
 				plan.done = plan.done + 1
+			elseif raidClosed[pq.id] then
+				-- Its raid is not open on Forever: nothing hands it out (#6147).
 			elseif moneyOnly(pq, rec) then
 				-- Nothing to gain but a few silver: never a pick-up of its
 				-- own, nor a trip through its prerequisites (#2092).
