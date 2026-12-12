@@ -1279,26 +1279,7 @@ local function animating()
 	return sparkling or drawingIn() or crawling()
 end
 
-local function hideMinimap()
-	if not mm then return end
-	if minimapStrokes.n > 0 then
-		minimapStrokes.n = 0
-		paint(mm, minimapStrokes)
-	end
-	finishSparkles(mm, 0)
-	last.revision = nil
-	mm:Hide()
-	if driver then driver:Hide() end
-end
-
 local function tick(_, elapsed)
-	if ns.Pins and ns.Pins.MinimapVisible and not ns.Pins.MinimapVisible() then
-		if Minimap and Minimap:IsVisible() then
-			hideMinimap()
-			if ns.Pins.CheckMinimap then ns.Pins.CheckMinimap() end
-		end
-		return
-	end
 	elapsedSince = elapsedSince + elapsed
 	local growing = drawingIn()
 	local interval = (sparkling or growing) and SPARKLE_INTERVAL or crawling() and TRAIL_INTERVAL or DRIVE_INTERVAL
@@ -1351,21 +1332,20 @@ end
 local function refreshMinimap()
 	local _, minimap = surfaces()
 	if not (minimap and #paths > 0) then
-		hideMinimap()
+		if mm then
+			minimapStrokes.n = 0
+			paint(mm, minimapStrokes)
+			mm:Hide()
+		end
 		ns.Pins.WatchMinimapView("routeLines", nil)
 		return
 	end
 	if not ensureMinimap() then return end
-	ns.Pins.WatchMinimapView("routeLines", onMinimapView)
-	if Minimap:IsVisible() and ns.Pins.MinimapVisible and not ns.Pins.MinimapVisible() then
-		hideMinimap()
-		if ns.Pins.CheckMinimap then ns.Pins.CheckMinimap() end
-		return
-	end
 	mm:Show()
 	drawMinimap(true)
 	elapsedSince = 0
 	driver:SetShown(animating())
+	ns.Pins.WatchMinimapView("routeLines", onMinimapView)
 end
 
 ---------------------------------------------------------------------------
@@ -1505,21 +1485,6 @@ ns.On("POLESTAR_HIDDEN", function()
 	if not ns.IsLoggedIn() then return end
 	refreshWorld()
 	refreshMinimap()
-end)
-
--- Minimap parked at alpha 0 while kept shown: clear/hide its line and stop
--- ticking; once alpha returns, show again and let Pins' view redraw it.
-ns.On("MINIMAP_VISIBLE", function(shown)
-	if not ns.IsLoggedIn() then return end
-	if not shown then
-		hideMinimap()
-		return
-	end
-	local _, minimap = surfaces()
-	if not (minimap and #paths > 0) or not mm then return end
-	mm:Show()
-	elapsedSince = 0
-	driver:SetShown(animating())
 end)
 
 -- The guide window shown or hidden (ui.shown, an instance hide): the lines
