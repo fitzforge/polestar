@@ -31,6 +31,8 @@
 --   p.noLinks = true                  -- GetQuestLink gives nothing (else "|cffffff00|Hquest:<id>:0|h[<title>]|h|r")
 --   p.show("CHAT_MSG_PARTY", text, "Ana-TestRealm")  -- a chat line through the registered message
 --                                     -- filters: the text the chat frame shows, or nil when dropped
+--   p.name("CHAT_MSG_PARTY", text, "Ana-TestRealm"[, name])  -- the sender's name (else the author) through
+--                                     -- the registered sender-name filters, as the chat frame shows it
 --   p.loot(itemID, name[, count])     -- CHAT_MSG_LOOT for your loot (LOOT_ITEM_SELF[_MULTIPLE] with p.itemLink(id, name))
 
 local party = { members = {}, sent = {}, result = 0, onQuest = {}, inRaid = false, prefixes = {}, shared = {}, pushable = {}, chat = {}, lockdown = false, instance = false }
@@ -167,13 +169,19 @@ function C_ChatInfo.SendChatMessage(text, chatType, languageID, target)
 end
 function C_ChatInfo.InChatMessagingLockdown() return party.lockdown end
 
--- ChatFrameFilters.lua (Blizzard_ChatFrameBase): a callback returns true to
--- drop the line, or false and the arguments to show it with them.
+-- ChatFrameFilters.lua (Blizzard_ChatFrameBase): a message filter returns
+-- true to drop the line, or false and the arguments to show it with them; a
+-- sender-name filter gets (event, the name, the line's arguments) for every
+-- channel and returns the name to show, nil keeping it.
 party.filters = {}
+party.nameFilters = {}
 ChatFrameUtil = ChatFrameUtil or {}
 function ChatFrameUtil.AddMessageEventFilter(event, callback)
 	party.filters[event] = party.filters[event] or {}
 	table.insert(party.filters[event], callback)
+end
+function ChatFrameUtil.AddSenderNameFilter(callback)
+	table.insert(party.nameFilters, callback)
 end
 function party.show(event, text, author)
 	local args = { text, author }
@@ -183,6 +191,18 @@ function party.show(event, text, author)
 		if r[2] then args = { r[2], r[3] } end
 	end
 	return args[1]
+end
+-- The client's fourteen line arguments (ChatFrameOverrides.lua, Mainline):
+-- text, author, language, channel, author again, flags, zone channel id,
+-- channel index, channel base name, language id, line id, sender GUID,
+-- Battle.net sender id, mobile.
+function party.name(event, text, author, name)
+	name = name or author
+	for _, f in ipairs(party.nameFilters) do
+		local r = f(event, name, text, author, "", "", author, "", 0, 0, "", 0, 4242, "Player-1-0002", 0, false)
+		if r ~= nil then name = r end
+	end
+	return name
 end
 
 -- GlobalStrings (the Forever client's enUS), and your loot as the client says it.
