@@ -63,12 +63,12 @@ end
 
 function Leave.Active() return memory() ~= nil end
 
--- Remembers `ids` (the ones in the log) as the reason for the current group.
+-- Remembers `ids` (in the log, or pre-accept escorts) as the reason for the current group.
 local function merge(ids)
 	local mem = ns.Char().party
 	local added = false
 	for _, id in ipairs(ids or {}) do
-		if ns.Quests.Has(id) then
+		if ns.Quests.Has(id) or ns.Quests.PreAccept(id) then
 			mem = mem or { quests = {} }
 			mem.quests[id] = true
 			added = true

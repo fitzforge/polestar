@@ -2936,7 +2936,7 @@ PAGES[#PAGES + 1] = {
 			nextLine = (L["%s opens the guide window on the right. The arrow points at your first stop."]):format(cmd(g and L["Start guide"] or L["Choose a guide"]))
 		end
 		local modeLine = (ns.LiteMode and ns.LiteMode())
-			and (" " .. (L["Lite Mode is active: only routes, the guide window and pathing are on. Switch to Full Mode anytime in Settings or with %s."]):format(cmd("/polestar full")))
+			and (" " .. (L["Lite Mode is active: routes, the guide window, pathing, Dungeons and Attunements are on. Switch to Full Mode anytime in Settings or with %s."]):format(cmd("/polestar full")))
 			or ""
 		p.Next.Text:SetText(L["Everything you chose works already, with no reload."] .. " " .. nextLine .. modeLine)
 		place(p.Next, 0, y)

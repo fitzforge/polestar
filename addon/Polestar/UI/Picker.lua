@@ -2668,9 +2668,21 @@ end
 function P.Sections() return sections end
 function P.Section() return section or GUIDES.key end
 
+local function sectionByKey(key)
+	for _, s in ipairs(sections) do if s.key == key then return s end end
+	return nil
+end
+
+local function allowedInLite(s)
+	return s ~= nil and (s.builtin or s.lite) and true or false
+end
+
 local function activeSection()
-	if not section or (ns.LiteMode and ns.LiteMode()) then return nil end
-	for _, s in ipairs(sections) do if s.key == section and not s.builtin then return s end end
+	if not section then return nil end
+	local lite = ns.LiteMode and ns.LiteMode()
+	for _, s in ipairs(sections) do
+		if s.key == section and not s.builtin and (not lite or s.lite) then return s end
+	end
 	return nil
 end
 P.ActiveSection = activeSection
@@ -2680,7 +2692,11 @@ function P.Query() return query end
 -- Show a section ("Guides" or nil: the guide list). The hub search starts
 -- empty in every section.
 function P.ShowSection(key)
-	if key == GUIDES.key or (ns.LiteMode and ns.LiteMode()) then key = nil end
+	if key == GUIDES.key then
+		key = nil
+	elseif key ~= nil and ns.LiteMode and ns.LiteMode() then
+		if not allowedInLite(sectionByKey(key)) then key = nil end
+	end
 	if key ~= section and win then
 		query = ""
 		win.Search:SetText("")
@@ -2691,10 +2707,15 @@ end
 
 -- The section `delta` away on the rail (LB / RB on a gamepad).
 function P.StepSection(delta)
+	local lite = ns.LiteMode and ns.LiteMode()
+	local visible = {}
+	for _, s in ipairs(sections) do
+		if not lite or allowedInLite(s) then visible[#visible + 1] = s end
+	end
 	local cur = P.Section()
-	for i, s in ipairs(sections) do
+	for i, s in ipairs(visible) do
 		if s.key == cur then
-			local to = sections[i + delta]
+			local to = visible[i + delta]
 			if to then P.ShowSection(to.key) end
 			return
 		end
@@ -2761,7 +2782,7 @@ function P.RailItems()
 	local lite = ns.LiteMode and ns.LiteMode()
 	local items = {}
 	for _, s in ipairs(sections) do
-		if not s.foot and (not lite or s.builtin) then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
+		if not s.foot and (not lite or allowedInLite(s)) then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
 	end
 	return items
 end
@@ -2772,13 +2793,13 @@ function P.FootItems(onOptions)
 	local lite = ns.LiteMode and ns.LiteMode()
 	local items = { { key = "Options", label = L["Settings"], icon = "sliders", tip = L["Settings"], onClick = onOptions } }
 	for _, s in ipairs(sections) do
-		if s.foot and (not lite or s.builtin) then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
+		if s.foot and (not lite or allowedInLite(s)) then items[#items + 1] = { key = s.key, label = s.label or s.key, icon = s.icon } end
 	end
 	return items
 end
 ns.On("MODE_CHANGED", function(lite)
 	railItems, footItems = nil, nil
-	if lite then section = nil end
+	if lite and section and not allowedInLite(sectionByKey(section)) then section = nil end
 	if win and win:IsShown() then P.Render() end
 end)
 
