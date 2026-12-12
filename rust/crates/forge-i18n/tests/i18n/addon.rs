@@ -1,4 +1,4 @@
-//! The addon in its languages (tests/i18n.test.js): game terms in the client's words, race names,
+//! The addon in its languages: game terms in the client's words, race names,
 //! each shipped language loaded before the code that reads L at load, the AI-made list, Options' About.
 
 use crate::{polestar, root, shipped};

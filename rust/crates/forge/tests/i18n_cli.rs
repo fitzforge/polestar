@@ -1,6 +1,6 @@
 //! `forge i18n`: status lists every locale, check passes on the shipped files and refuses an unknown
-//! locale, and `guides sync|check` write and check a pack's texts files (tests/i18n.test.js and
-//! tests/guide-texts.test.js, the CLI parts).
+//! locale, and `guides sync|check` write and check a pack's texts files (the CLI parts
+//! of tests/guide-texts.test.js).
 
 use std::path::{Path, PathBuf};
 use std::process::Command;

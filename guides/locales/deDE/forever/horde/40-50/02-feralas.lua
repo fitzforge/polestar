@@ -203,13 +203,13 @@ return {
 	["Fly to the {area:1497}"] = "Flieg nach {area:1497}",
 	-- {area:75} Stonard · {area:1497} Undercity · {npc:5204} Apothecary Zinge · {zone:1454} Orgrimmar
 	-- was: ["From {area:75}'s flight master, fly to the {area:1497} (by way of {area:340}): {npc:5204}'s errands and your {area:1497} training, then the zeppelin from the towers outside the city to {zone:1454}."] = "Vom Flugmeister von {area:75} fliege nach {area:1497} (über {area:340}): die Aufträge von {npc:5204} und deine Ausbildung in {area:1497}, dann der Zeppelin von den Türmen außerhalb der Stadt nach {zone:1454}."
-	["From {area:75}'s flight master, fly to the {area:1497}: {npc:5204}'s errands and your {area:1497} training, then the zeppelin from the towers outside the city to {zone:1454}."] = "",
+	["From {area:75}'s flight master, fly to the {area:1497}: {npc:5204}'s errands and your {area:1497} training, then the zeppelin from the towers outside the city to {zone:1454}."] = "Flieg vom Flugmeister von {area:75} nach {area:1497}: die Besorgungen von {npc:5204} und deine Ausbildung in {area:1497}, dann der Zeppelin von den Türmen vor der Stadt nach {zone:1454}.",
 
 	-- Step 50: Fly to Grom'gol for the Undercity zeppelin
 	-- {zone:1458} Undercity
-	["Fly to Grom'gol for the {zone:1458} zeppelin"] = "",
+	["Fly to Grom'gol for the {zone:1458} zeppelin"] = "Nach Grom'gol fliegen für den Zeppelin nach {zone:1458}",
 	-- {area:75} Stonard · {object:3202} Grom'gol (no name in this language: may be words) · {zone:1458} Undercity · {npc:5204} Apothecary Zinge · {zone:1454} Orgrimmar
-	["From {area:75}'s flight master, fly to {object:3202} and take the zeppelin from its tower to the {zone:1458}: a few minutes quicker than the long flight to the {zone:1458}. Then {npc:5204}'s errands and your {zone:1458} training, and the zeppelin from the towers outside the city to {zone:1454}."] = "",
+	["From {area:75}'s flight master, fly to {object:3202} and take the zeppelin from its tower to the {zone:1458}: a few minutes quicker than the long flight to the {zone:1458}. Then {npc:5204}'s errands and your {zone:1458} training, and the zeppelin from the towers outside the city to {zone:1454}."] = "Flieg vom Flugmeister von {area:75} nach {object:3202} und nimm den Zeppelin von seinem Turm nach {zone:1458}: ein paar Minuten schneller als der lange Flug nach {zone:1458}. Dann die Besorgungen von {npc:5204} und deine Ausbildung in {zone:1458}, und der Zeppelin von den Türmen vor der Stadt nach {zone:1454}.",
 
 	-- Step 51: Zeppelin to the Undercity
 	-- {zone:1458} Undercity

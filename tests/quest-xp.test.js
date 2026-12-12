@@ -369,3 +369,285 @@ emit({ plain = plain, out = out, left = P.left })
 	assert.equal(kib.left, 1);
 	assert.ok(kib.out <= kib.plain + 0.1, `${kib.out} KiB with one left out, ${kib.plain} KiB without (50 updates)`);
 });
+
+test('hooks EllesmereUI Action Bars XP bar (EllesmereEAB_XPBar) for overlay, guide mark, tooltip, right-click, vertical fill, click-through, and Lite Mode', () => {
+	const [attached, tip, menu, clickThrough, vertical, hidden, liteOff, liteBack] = run(String.raw`
+MainStatusTrackingBarContainer:Hide()
+local eui = CreateFrame("Frame", "EllesmereEAB_XPBar", UIParent)
+eui:SetFrameStrata("MEDIUM")
+eui:SetFrameLevel(10)
+eui:SetSize(400, 18)
+eui._bar = CreateFrame("StatusBar", "EllesmereEAB_XPBar_Bar", eui)
+eui._bar:SetFrameLevel(11)
+eui._bar:SetSize(398, 16)
+eui._textHost = CreateFrame("Frame", nil, eui._bar)
+eui._textHost:SetFrameLevel(13)
+local euiClickThrough = false
+eui.IsMouseClickEnabled = function() return not euiClickThrough end
+eui:SetScript("OnEnter", function(self)
+	if euiClickThrough then return end
+	GameTooltip:SetOwner(self, "ANCHOR_CURSOR")
+	GameTooltip:SetText("Experience")
+	GameTooltip:AddDoubleLine("XP", "500 / 1,000 (50.0%)")
+	GameTooltip:Show()
+end)
+eui:SetScript("OnLeave", function(self)
+	if GameTooltip:GetOwner() == self then GameTooltip:Hide() end
+end)
+
+q.engine.levelTarget = 12
+q.step({ { t = "level", level = 12 } })
+P.Refresh()
+local qf = P.frame
+qf:SetSize(398, 16)
+stub.RunScript(qf, "OnSizeChanged")
+local mf = Polestar.QoL.XPMark.frame
+local _, qRel = qf:GetPoint(1)
+local _, mRel = mf:GetPoint(1)
+local _, _, _, qLeft = qf.Tint:GetPoint(1)
+emit({
+	barMatch = Polestar.QoL.XPMark.Bar() == eui,
+	qShown = qf:IsShown(),
+	qParent = qf:GetParent() == eui,
+	qSpansInner = qRel == eui._bar,
+	qAboveBar = qf:GetFrameLevel() > eui._bar:GetFrameLevel(),
+	qBelowText = qf:GetFrameLevel() < eui._textHost:GetFrameLevel(),
+	qLeft = qLeft,
+	qWidth = qf.Tint:GetWidth(),
+	mShown = mf:IsShown(),
+	mParent = mf:GetParent() == eui,
+	mSpansInner = mRel == eui._bar,
+	mAboveText = mf:GetFrameLevel() > eui._textHost:GetFrameLevel(),
+	mText = mf.Label:GetText(),
+})
+
+GameTooltip:Hide()
+stub.RunScript(eui, "OnEnter")
+emit(GameTooltip.lines)
+
+local W = Polestar.Widgets
+local seen = {}
+local show = W.ShowMenu
+W.ShowMenu = function(owner, items, opts) seen[#seen + 1] = owner; return show(owner, items, opts) end
+stub.RunScript(eui, "OnMouseUp", "LeftButton")
+local leftClicks = #seen
+stub.RunScript(eui, "OnMouseUp", "RightButton")
+W.ShowMenu = show
+emit({ leftClicks = leftClicks, opened = #seen, ownerMatch = seen[1] == eui })
+
+-- Click-through mouseover mode: Ellesmere suppresses its tooltip and clicks are disabled,
+-- so Polestar must not pop a fallback Experience tooltip either.
+euiClickThrough = true
+GameTooltip:Hide()
+stub.RunScript(eui, "OnEnter")
+emit({ tipShown = GameTooltip:IsShown() })
+euiClickThrough = false
+
+-- Vertical StatusBar orientation fills from bottom to top instead of left to right.
+eui._bar.GetOrientation = function() return "VERTICAL" end
+qf:SetSize(16, 200)
+P.Refresh()
+local _, _, _, vLeft, vBottom = qf.Tint:GetPoint(1)
+emit({ vLeft = vLeft, vBottom = vBottom, vWidth = qf.Tint:GetWidth(), vHeight = qf.Tint:GetHeight() })
+eui._bar.GetOrientation = nil
+qf:SetSize(398, 16)
+P.Refresh()
+
+-- Hiding Ellesmere's bar hides both overlays; showing it again restores them via OnShow hook.
+eui:Hide()
+P.Refresh()
+Polestar.QoL.XPMark.Refresh()
+local whileHidden = { qShown = qf:IsShown(), mShown = mf:IsShown() }
+eui:Show()
+stub.runTimers()
+emit({ whileHidden = whileHidden, afterShow = { qShown = qf:IsShown(), mShown = mf:IsShown() } })
+
+-- Lite Mode suppresses both overlays immediately and restores them on Full Mode.
+Polestar.SetLiteMode(true)
+stub.runTimers()
+emit({ qShown = qf:IsShown(), mShown = mf:IsShown() })
+Polestar.SetLiteMode(false)
+stub.runTimers()
+emit({ qShown = qf:IsShown(), mShown = mf:IsShown() })
+
+EllesmereEAB_XPBar, EllesmereEAB_XPBar_Bar = nil, nil
+`);
+	assert.deepEqual(attached, {
+		barMatch: true,
+		qShown: true,
+		qParent: true,
+		qSpansInner: true,
+		qAboveBar: true,
+		qBelowText: true,
+		qLeft: 199,
+		qWidth: 138.3,
+		mShown: true,
+		mParent: true,
+		mSpansInner: true,
+		mAboveText: true,
+		mText: 'Guide: 12 (2 levels)',
+	});
+	assert.equal(tip[0], 'Experience');
+	assert.ok(tip.some((line) => line.includes('Pending quest XP')));
+	assert.ok(tip.includes('Right-click to choose which quests count'));
+	assert.deepEqual(menu, { leftClicks: 0, opened: 1, ownerMatch: true });
+	assert.deepEqual(clickThrough, { tipShown: false });
+	assert.deepEqual(vertical, { vLeft: 2, vBottom: 100, vWidth: 12, vHeight: 69 });
+	assert.deepEqual(hidden, {
+		whileHidden: { qShown: false, mShown: false },
+		afterShow: { qShown: true, mShown: true },
+	});
+	assert.deepEqual(liteOff, { qShown: false, mShown: false });
+	assert.deepEqual(liteBack, { qShown: true, mShown: true });
+});
+
+test('hooks ElvUI, Bartender4, and NDui XP bars and ignores inactive ElvUI holders', () => {
+	const [elvActive, elvInactive, bt4, ndui] = run(String.raw`
+MainStatusTrackingBarContainer:Hide()
+local W = Polestar.Widgets
+local seen = {}
+local show = W.ShowMenu
+W.ShowMenu = function(owner, items, opts) seen[#seen + 1] = owner; return show(owner, items, opts) end
+
+-- 1. ElvUI: ElvUI_ExperienceBarHolder + ElvUI_ExperienceBar
+local elvHolder = CreateFrame("Frame", "ElvUI_ExperienceBarHolder", UIParent)
+elvHolder:SetFrameStrata("MEDIUM")
+elvHolder:SetFrameLevel(4)
+local elvBar = CreateFrame("StatusBar", "ElvUI_ExperienceBar", elvHolder)
+elvBar:SetFrameLevel(5)
+elvHolder:SetScript("OnEnter", function(self)
+	GameTooltip:SetOwner(self, "ANCHOR_TOP")
+	GameTooltip:SetText("ElvUI Experience")
+	GameTooltip:Show()
+end)
+P.Refresh()
+P.frame:SetSize(300, 12)
+stub.RunScript(P.frame, "OnSizeChanged")
+local _, elvRel = P.frame:GetPoint(1)
+GameTooltip:Hide()
+stub.RunScript(elvHolder, "OnEnter")
+local elvTip = GameTooltip.lines
+stub.RunScript(elvHolder, "OnMouseUp", "RightButton")
+emit({
+	shown = P.frame:IsShown(),
+	parentMatch = P.frame:GetParent() == elvHolder,
+	fillMatch = elvRel == elvBar,
+	aboveFill = P.frame:GetFrameLevel() > elvBar:GetFrameLevel(),
+	hasPending = table.concat(elvTip, "\n"):find("Pending quest XP", 1, true) ~= nil,
+	menuOwner = seen[#seen] == elvHolder,
+})
+-- When ElvUI hides its Experience StatusBar, holder hover/right-click stays quiet.
+elvBar:Hide()
+P.Refresh()
+local prevMenus = #seen
+GameTooltip:Hide()
+stub.RunScript(elvHolder, "OnEnter")
+local inactiveTip = table.concat(GameTooltip.lines, "\n")
+stub.RunScript(elvHolder, "OnMouseUp", "RightButton")
+emit({ shown = P.frame:IsShown(), hasPending = inactiveTip:find("Pending quest XP", 1, true) ~= nil, menusAdded = #seen - prevMenus })
+elvHolder:Hide()
+ElvUI_ExperienceBarHolder, ElvUI_ExperienceBar = nil, nil
+
+-- 2. Bartender4: BT4StatusTrackingBarManager
+local bt4Mgr = CreateFrame("Frame", "BT4StatusTrackingBarManager", UIParent)
+local bt4Cont = CreateFrame("Frame", nil, bt4Mgr)
+local bt4Bar = CreateFrame("Frame", nil, bt4Cont)
+bt4Bar:SetFrameLevel(2)
+bt4Bar.StatusBar = CreateFrame("StatusBar", nil, bt4Bar)
+bt4Bar.OverlayFrame = CreateFrame("Frame", nil, bt4Bar)
+bt4Bar.OverlayFrame:SetFrameLevel(5)
+bt4Bar:SetScript("OnEnter", function(self)
+	GameTooltip:SetOwner(self, "ANCHOR_TOP")
+	GameTooltip:SetText("BT4 Experience")
+	GameTooltip:Show()
+end)
+bt4Cont.bars = { [StatusTrackingBarInfo.BarsEnum.Experience] = bt4Bar }
+bt4Mgr.barContainers = { bt4Cont }
+P.Refresh()
+P.frame:SetSize(500, 11)
+stub.RunScript(P.frame, "OnSizeChanged")
+GameTooltip:Hide()
+stub.RunScript(bt4Bar, "OnEnter")
+local bt4Tip = GameTooltip.lines
+stub.RunScript(bt4Bar, "OnMouseUp", "RightButton")
+emit({
+	shown = P.frame:IsShown(),
+	parentMatch = P.frame:GetParent() == bt4Bar,
+	belowOverlay = P.frame:GetFrameLevel() < bt4Bar.OverlayFrame:GetFrameLevel(),
+	hasPending = table.concat(bt4Tip, "\n"):find("Pending quest XP", 1, true) ~= nil,
+	menuOwner = seen[#seen] == bt4Bar,
+})
+bt4Mgr:Hide()
+BT4StatusTrackingBarManager = nil
+
+-- 3. NDui: NDuiExpRepBar
+local nduiBar = CreateFrame("StatusBar", "NDuiExpRepBar", UIParent)
+nduiBar:SetFrameLevel(3)
+nduiBar:SetScript("OnEnter", function(self)
+	GameTooltip:SetOwner(self, "ANCHOR_TOP")
+	GameTooltip:SetText("NDui Experience")
+	GameTooltip:Show()
+end)
+P.Refresh()
+P.frame:SetSize(180, 6)
+stub.RunScript(P.frame, "OnSizeChanged")
+GameTooltip:Hide()
+stub.RunScript(nduiBar, "OnEnter")
+local nduiTip = GameTooltip.lines
+stub.RunScript(nduiBar, "OnMouseUp", "RightButton")
+emit({
+	shown = P.frame:IsShown(),
+	parentMatch = P.frame:GetParent() == nduiBar,
+	aboveBar = P.frame:GetFrameLevel() > nduiBar:GetFrameLevel(),
+	hasPending = table.concat(nduiTip, "\n"):find("Pending quest XP", 1, true) ~= nil,
+	menuOwner = seen[#seen] == nduiBar,
+})
+W.ShowMenu = show
+NDuiExpRepBar = nil
+`);
+	assert.deepEqual(elvActive, {
+		shown: true, parentMatch: true, fillMatch: true, aboveFill: true, hasPending: true, menuOwner: true,
+	});
+	assert.deepEqual(elvInactive, { shown: false, hasPending: false, menusAdded: 0 });
+	assert.deepEqual(bt4, {
+		shown: true, parentMatch: true, belowOverlay: true, hasPending: true, menuOwner: true,
+	});
+	assert.deepEqual(ndui, {
+		shown: true, parentMatch: true, aboveBar: true, hasPending: true, menuOwner: true,
+	});
+});
+
+test('discovers EllesmereEAB_XPBar created on its post-login timer without waiting for an XP event', () => {
+	const [beforeTimer, afterTimer] = runAddon({
+		stubs: ['stub_qol.lua'],
+		before: before + String.raw`
+C_AddOns = C_AddOns or {}
+local origLoaded = C_AddOns.IsAddOnLoaded
+C_AddOns.IsAddOnLoaded = function(name)
+	if name == "EllesmereUIActionBars" then return true, true end
+	return origLoaded and origLoaded(name)
+end
+`,
+		addons: [{ name: 'Polestar', files: ['Core/Init.lua', 'Core/Compat.lua', 'Theme/Theme.xml', 'QoL/QoL.xml'] }],
+		login: false,
+		script: String.raw`
+local q, P = stub.qol, Polestar.QoL.QuestXP
+q.xpBar()
+MainStatusTrackingBarContainer:Hide()
+stub.login()
+-- EllesmereUIActionBars builds EllesmereEAB_XPBar 0.5s after PLAYER_LOGIN.
+local b0 = Polestar.QoL.XPMark.Bar()
+emit({ barVisible = b0 ~= nil and b0:IsVisible() or false, qShown = P.frame ~= nil and P.frame:IsShown() })
+local eui = CreateFrame("Frame", "EllesmereEAB_XPBar", UIParent)
+eui._bar = CreateFrame("StatusBar", "EllesmereEAB_XPBar_Bar", eui)
+eui._textHost = CreateFrame("Frame", nil, eui._bar)
+eui._textHost:SetFrameLevel(13)
+stub.advance(1.1)
+if P.frame then P.frame:SetSize(398, 16); stub.RunScript(P.frame, "OnSizeChanged") end
+emit({ bar = Polestar.QoL.XPMark.Bar() == eui, qShown = P.frame ~= nil and P.frame:IsShown(), parent = P.frame ~= nil and P.frame:GetParent() == eui })
+EllesmereEAB_XPBar, EllesmereEAB_XPBar_Bar = nil, nil
+`,
+	}).emitted;
+	assert.deepEqual(beforeTimer, { barVisible: false, qShown: false });
+	assert.deepEqual(afterTimer, { bar: true, qShown: true, parent: true });
+});

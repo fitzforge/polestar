@@ -7,17 +7,12 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { filesUnder } = require('./helpers/files');
 
 const ADDON = path.join(__dirname, '..', 'addon');
 const NO_GLYPH = /[\u2600-\u27BF]/u;
 
-function luaFiles(dir) {
-	return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
-		const p = path.join(dir, e.name);
-		if (e.isDirectory()) return luaFiles(p);
-		return e.name.endsWith('.lua') && !/^(Interface|Texts|Guides)\.lua$/.test(e.name) ? [p] : [];
-	});
-}
+const luaFiles = (dir) => filesUnder(dir, '.lua', /^(Interface|Texts|Guides)\.lua$/);
 
 test('no English string the addon shows has a dingbat or symbol the game\'s fonts lack', () => {
 	const found = [];
