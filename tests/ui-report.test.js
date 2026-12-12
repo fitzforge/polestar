@@ -26,6 +26,22 @@ function run(script, before = '') {
 
 const lineWith = (text, needle) => text.split('\n').find((l) => l.includes(needle));
 
+test('a service waypoint reports its trip NPC id without attributing it to a plain waypoint', () => {
+	const [service, manual] = run(`
+		uistub.setGuide(uistub.elwynn, 3)
+		local N = Polestar.Nav
+		local target = { map = 1431, x = 46.69, y = 86.93, label = "Stable master" }
+		N.GetTarget = function() return target end
+		N.IsOverride = function() return true end
+		N.Trip = function() return { target = target, npc = { name = target.label, id = 12345 } } end
+		emit({ text = UI.Report.Text("Wrong stop", UI.Report.Details()) })
+		N.Trip = function() return nil end
+		emit({ text = UI.Report.Text("Wrong stop", UI.Report.Details()) })`);
+	const arrow = lineWith(manual.text, 'Arrow:');
+	assert.match(arrow, /your own waypoint map 1431/);
+	assert.equal(lineWith(service.text, 'Arrow:'), arrow + ' · npc 12345');
+});
+
 test('the bug in the navigator reports the step on screen: the player\'s words, then the guide, the step, each goal\'s state, ids and position, the arrow and the versions', () => {
 	const [out] = run(`
 		Polestar.Engine.SetGuide(nil)
