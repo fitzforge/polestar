@@ -149,6 +149,9 @@ local function add(spec, builtin)
 	if spec.group then p.group = spec.group end
 	if spec.general then p.general = true end
 	local tab = tabOf(p, spec.tab)
+	-- tabIcon: the glyph of the tab's icon in the folder bar (Media/UI), else
+	-- one picked for it (Grouped.lua, G.TabIcon).
+	if spec.tabIcon then tab.icon = spec.tabIcon end
 	-- The page's lead tab (Essentials): first, whatever registered before it.
 	if spec.lead and not tab.lead then
 		tab.lead = true
@@ -156,6 +159,28 @@ local function add(spec, builtin)
 			if t == tab then table.remove(p.tabs, i) break end
 		end
 		table.insert(p.tabs, 1, tab)
+	end
+	-- after = a tab's name: the tab stands right after that one (Atlas after
+	-- Essentials, Compact after Parts), wherever either was registered: the
+	-- tabs that stand after another are put back right after it at each
+	-- registration, as the one they follow may come in later.
+	if spec.after and not tab.lead then
+		tab.after = spec.after
+		p.psAfter = true
+	end
+	if p.psAfter then
+		local moving = {}
+		for i = #p.tabs, 1, -1 do
+			local t = p.tabs[i]
+			if t.after and not t.lead then table.insert(moving, 1, table.remove(p.tabs, i)) end
+		end
+		for _, t in ipairs(moving) do
+			local at = #p.tabs + 1
+			for i, o in ipairs(p.tabs) do
+				if o.name == t.after then at = i + 1 break end
+			end
+			table.insert(p.tabs, at, t)
+		end
 	end
 	-- preview(host) -> frame with :Layout(width) -> height: the tab's live
 	-- preview, pinned over its rows (W.ShellPreview).
@@ -165,8 +190,17 @@ local function add(spec, builtin)
 	if spec.link then tab.link = spec.link end
 	local s = sectionOf(tab, spec.section)
 	s.psOff = nil
-	-- jump = { tab, section }: a More link in the section's header that opens
-	-- that tab of the page and lights that section (Essentials).
+	-- first: the section heads its tab, whatever registered before it (a
+	-- page's Presets, registered after the rows they set).
+	if spec.first and tab.sections[1] ~= s then
+		for i, x in ipairs(tab.sections) do
+			if x == s then table.remove(tab.sections, i) break end
+		end
+		table.insert(tab.sections, 1, s)
+	end
+	-- jump = { tab, section, page? }: a More link in the section's header that
+	-- opens that tab of the page (page: another page's key) and lights that
+	-- section (Essentials).
 	if spec.jump then s.jump = spec.jump end
 	-- columns = { left, right }: a caption over each half of the section's
 	-- rows (two places taking the same settings: world map | minimap).
@@ -1266,17 +1300,9 @@ local function choicesOf(c)
 	local out = {}
 	local list = c.choices
 	if type(list) == "function" then list = list() end
-	-- limit = n: the first n choices, then the one in use if it is past them (an Essentials reference).
-	local limit = tonumber(c.limit)
-	local cur
-	if limit then
-		if c.get then cur = c.get() elseif c.key then cur = ns.Get(c.key) end
-	end
-	for i, ch in ipairs(list or {}) do
-		if not limit or i <= limit or ch.value == cur then
-			out[#out + 1] = { value = ch.value, text = ch.text or ch.label or tostring(ch.value), font = ch.font, draw = ch.draw,
-				disabled = ch.disabled, note = ch.note, tag = ch.tag, tagTip = ch.tagTip, tip = ch.tip, preview = ch.preview, group = ch.group }
-		end
+	for _, ch in ipairs(list or {}) do
+		out[#out + 1] = { value = ch.value, text = ch.text or ch.label or tostring(ch.value), font = ch.font, draw = ch.draw,
+			disabled = ch.disabled, note = ch.note, tag = ch.tag, tagTip = ch.tagTip, tip = ch.tip, preview = ch.preview, group = ch.group, remove = ch.remove }
 	end
 	return out
 end
@@ -1304,12 +1330,15 @@ local function makeControl(parent, c)
 			w = W.ModeCards(parent, labelOf(c), c.key, c.help, { note = c.note })
 		else
 			local choices = type(c.choices) == "function" and function() return choicesOf(c) end or choicesOf(c)
-			w = W.Cards(parent, labelOf(c), c.key, choices, c.help, { get = getset and getset.get, set = getset and getset.set, art = c.art, grid = c.grid })
+			w = W.Cards(parent, labelOf(c), c.key, choices, c.help, { get = getset and getset.get, set = getset and getset.set, art = c.art, grid = c.grid,
+				onCardRight = c.onCardRight })
 		end
 	elseif c.kind == "text" then
 		w = W.TextRow(parent, labelOf(c), c.key, c.help, { get = c.get, set = c.set, tip = c.tip })
 	elseif c.kind == "color" then
 		w = W.Swatch(parent, labelOf(c), c.key, c.help, { shown = c.shown, source = c.source, linked = c.linked, alpha = c.alpha })
+	elseif c.kind == "order" then
+		w = W.Order(parent, labelOf(c), c.key, c.items, c.help)
 	elseif c.kind == "button" then
 		-- A row with its button at the right; a consequential one (confirm)
 		-- asks first, in the shared dialog.
@@ -1694,11 +1723,12 @@ local function whyOff(c)
 	return nil
 end
 
--- Where a setting lives: "Page · Tab · Section" (a search result's tooltip).
+-- Where a setting lives: "Page · Tab · Section" (a search result's tooltip;
+-- a section named as its tab once, as search titles it).
 local function pathOf(c)
 	local parts = { c.page and c.page.name or nil }
 	if c.tab and c.tab ~= "" then parts[#parts + 1] = c.tab end
-	if c.section and c.section ~= "" then parts[#parts + 1] = c.section end
+	if c.section and c.section ~= "" and c.section ~= c.tab then parts[#parts + 1] = c.section end
 	return table.concat(parts, "  \194\183  ")
 end
 
@@ -2206,7 +2236,7 @@ local function moreLink(card)
 	b:SetScript("OnClick", function()
 		local s = card.psSection
 		local j = s and s.jump
-		if j and current then O.ShowSection(current.key, j.tab, j.section or s.name) end
+		if j and current then O.ShowSection(j.page or current.key, j.tab, j.section or s.name) end
 	end)
 	b:Hide()
 	return b

@@ -169,11 +169,13 @@ local function inMyGroup(name)
 end
 Matcher.InGroup = function(name) local ok, r = pcall(inMyGroup, name) return ok and r end
 
--- What counts as "my" quests: those of the active search, else any with an
--- open objective in the log.
+-- What counts as "my" quests: those of the active search (the live step or an
+-- explicit single quest), else the open quests of the live step. Idle quests
+-- elsewhere in the quest log never match.
 function Matcher.Mine(id)
+	if not ns.Quests.Pending(id) then return false end
 	if ns.Session and ns.Session.Active() then return ns.Session.Has(id) end
-	return ns.Quests.Pending(id)
+	return ns.Quests.OnStep(id)
 end
 
 -- The list to show: entries with `yards` (or nil), `sameZone` and `score`.
@@ -220,4 +222,5 @@ end
 
 ns.RegisterEvent("GROUP_ROSTER_UPDATE", function() ns.Fire("PEERS") end)
 ns.On("SESSION", function() ns.Fire("PEERS") end)
+ns.On("POLESTAR_STEP", function() ns.Fire("PEERS") end)
 ns.On("ENABLED", function(on) if not on then Matcher.Clear() end end)

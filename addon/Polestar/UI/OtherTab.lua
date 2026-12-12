@@ -36,7 +36,12 @@ local dismissed -- the key put away by a layout's ×, until it is out of range
 
 local paint -- (): the card's colours; defined with SKY
 local function GF() return UI.GuideFrame end
-local function on() return ns.Get("guideWindow.otherTabNear") ~= false end
+-- On by its setting, and not hidden in super compact (the eye on its line in Settings > Order).
+local function on()
+	if ns.Get("guideWindow.otherTabNear") == false then return false end
+	local G = GF()
+	return not (G and G.MiniHidden and G.MiniHidden("otherTab"))
+end
 local function keyOf(e) return e.guideId .. ":" .. e.step end
 
 local function relayout()
@@ -213,8 +218,9 @@ end
 function O.Layout(width, y)
 	if not (F and near and F:IsShown()) then return 0 end
 	-- Its own look until a layout takes it again (guidePlace "otherTab"),
-	-- which may give its strings other faces.
-	F.psPlain = nil
+	-- which may give its strings other faces; plain text in super compact, as the window's other lines are.
+	local G = GF()
+	F.psPlain = G and G.Minimal and G.Minimal() or nil
 	Theme.Font(F.Head, "caption")
 	Theme.Font(F.Title, "label")
 	-- Again on each layout: a look's repaint gives the strings back their
@@ -240,7 +246,7 @@ end
 
 ns.On("TABS_CHANGED", function(list) watch(type(list) == "table" and #list or 0) end)
 ns.On("SETTING_CHANGED", function(path)
-	if path == "guideWindow.otherTabNear" then
+	if path == "guideWindow.otherTabNear" or path == "ui.minimalOrder" or path == "ui.minimal" then
 		local E = ns.Engine
 		local ids, n = E and E.TabIds and E.TabIds() or {}, 0
 		for _ in pairs(ids) do n = n + 1 end

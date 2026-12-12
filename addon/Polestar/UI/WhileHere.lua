@@ -3,8 +3,8 @@
 -- the step, in every mode and style (UI/GuideFrame.lua, GF.FillHere;
 -- Core/Engine.lua, Engine.GetWhileHereList). While the window is
 -- hidden, a new line comes as this one small card near the top of
--- the screen instead (with behavior.whileHereToast on; off, only the panel
--- lists it): the accent edge and the verb's glyph, "While you're
+-- the screen instead (with behavior.whileHereToast and behavior.whileHerePopups
+-- on; off, only the panel lists it): the accent edge and the verb's glyph, "While you're
 -- here" in the accent, then what to do and how far. In the house look it
 -- wears the alerts' anatomy instead (Nav/Alerts.lua's banner): the night
 -- band, the glyph in a ring, "While you're here · 15 yd" over what to do,
@@ -27,13 +27,15 @@
 --
 -- It has no look of its own: it wears the theme and the shared toast style
 -- (UI/Toasts.lua, `shared`), the house look's band included. Whether it shows
--- (behavior.whileHereToast), how long it stays (toasts.whilehere.seconds, both on
+-- (behavior.whileHereToast, behavior.whileHerePopups), how long it stays (toasts.whilehere.seconds, both on
 -- the Guide page's Dynamic Questing section) and its place
 -- (toasts.whilehere.point, the movers) are the player's; it lines up with the
 -- other alerts while they stack.
 --
 --   UI.WhileHereToast.Show(view), .Hide(), .Chime(), .frame (once built),
---   .Size() -> its width and least height in the look in use (the movers' box)
+--   .Size() -> its width and least height in the look in use (the movers' box),
+--   .NewCard(parent), .FillCard(card, view): a sandbox toast for the settings'
+--   preview (Alerts & toasts > Guide window), .SOUND: its chime's file
 
 local ADDON, ns = ...
 local UI, Theme, W, Anim = ns.UI, ns.Theme, ns.Widgets, ns.Anim
@@ -59,6 +61,7 @@ local SECONDS = 8
 local DIST = { round = 5 }
 
 local SOUND = "Interface\\AddOns\\" .. ADDON .. "\\Media\\Sounds\\while-here.ogg"
+T.SOUND = SOUND
 local SOUND_EVERY = 5
 local soundAt = -math.huge
 
@@ -146,8 +149,9 @@ local function layout(c)
 	end
 end
 
--- The toast, drawn into `parent` (the live one, build).
-local function newToast(parent, name)
+-- The toast, drawn into `parent` (the live one, build; with `sandbox`, the
+-- settings' preview's, out of the line of alerts).
+local function newToast(parent, name, sandbox)
 	local c = CreateFrame("Button", name, parent)
 	c:SetSize(WIDTH, HEIGHT)
 	-- A toast: the game's looks give it the guide window's light frame.
@@ -170,9 +174,17 @@ local function newToast(parent, name)
 	local TS = looks()
 	if TS then
 		-- The shared look; the toast grows to hold both lines.
-		TS.Attach("whilehere", c, { shared = true, hide = function() T.Hide() end, relayout = layout })
+		TS.Attach("whilehere", c, { shared = true, sandbox = sandbox, hide = not sandbox and function() T.Hide() end or nil, relayout = layout })
 	end
 	return c
+end
+
+function T.NewCard(parent) return newToast(parent, nil, true) end
+
+-- The card drawn for line v (Engine.GetWhileHereList's row) in the look in use.
+function T.FillCard(c, v)
+	c.psLine = v
+	layout(c)
 end
 
 -- Its own place (toasts.whilehere.point: the movers), else near the top of
@@ -269,9 +281,10 @@ function T.Hide()
 end
 
 -- The chime for a new line, unless off, Polestar is hidden or paused, or
--- one played less than SOUND_EVERY seconds ago. True when it played.
+-- one played less than SOUND_EVERY seconds ago, or the popups outside the
+-- guide window are off (behavior.whileHerePopups). True when it played.
 function T.Chime()
-	if not (ns.Get("behavior.whileHereSound") and PlaySoundFile) or ns.Hidden() or ns.PauseHides("nagging") then return false end
+	if not (ns.Get("behavior.whileHereSound") and ns.Get("behavior.whileHerePopups") and PlaySoundFile) or ns.Hidden() or ns.PauseHides("nagging") then return false end
 	local now = GetTime()
 	if now - soundAt < SOUND_EVERY then return false end
 	soundAt = now
@@ -312,8 +325,8 @@ ns.On("WHILE_HERE_CHANGED", function()
 	if not ns.IsLoggedIn() then return end
 	T.Chime()
 	-- Hidden or paused, Polestar keeps no toast for later: the window's panel lists the line when it is back.
-	-- Nor with the toast turned off (behavior.whileHereToast).
-	if not ns.Get("behavior.whileHereToast") or windowShows() or ns.Hidden() or ns.PauseHides("nagging") then return end
+	-- Nor with the toast or the popups turned off (behavior.whileHereToast, behavior.whileHerePopups).
+	if not ns.Get("behavior.whileHereToast") or not ns.Get("behavior.whileHerePopups") or windowShows() or ns.Hidden() or ns.PauseHides("nagging") then return end
 	shownKey = new.appeared
 	T.Show(new)
 end)
@@ -338,7 +351,8 @@ end)
 -- Turned off: the toast on screen goes.
 ns.On("SETTING_CHANGED", function(path)
 	if not (f and f:IsShown()) then return end
-	if (path == "behavior.whileHereToast" or path == "behavior" or path == "") and not ns.Get("behavior.whileHereToast") then
+	if (path == "behavior.whileHereToast" or path == "behavior.whileHerePopups" or path == "behavior" or path == "")
+		and not (ns.Get("behavior.whileHereToast") and ns.Get("behavior.whileHerePopups")) then
 		token = token + 1
 		shownKey = nil
 		f:Hide()

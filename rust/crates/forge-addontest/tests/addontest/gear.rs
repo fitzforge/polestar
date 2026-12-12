@@ -250,3 +250,84 @@ fn options_gear_section_shows_live_status_note_for_flbis_absent_connected_or_dis
 	assert_eq!(out[0]["connected"], "ForeverLevelingBiS is installed and connected automatically.");
 	assert_eq!(out[0]["disabled"], "ForeverLevelingBiS is installed. Turn on Use Forever Leveling BiS below to connect it.");
 }
+
+#[test]
+fn a_miscellaneous_weapon_is_a_profession_tool_never_an_upgrade_even_with_more_dps() {
+	let out = run_with(
+		r#"
+		ForeverLevelingBiS_API = {
+			version = 2,
+			OnChanged = function() end,
+			ScoreItem = function() return 50 end,
+			GetGain = function() return 25 end,
+		}
+		Polestar.ItemDB.Register(nil, {
+			[2092] = "13 2 1 1 2 15 dmin1 dmax3 speed1600",
+			[7005] = "13 4 1 1 2 14 dmin2 dmax4 speed1600",
+		})
+		g.defineItem("item:2092", { equipLoc = "INVTYPE_WEAPON", classID = 2, subclassID = 15, minLevel = 1 })
+		g.defineItem("item:7005", { equipLoc = "INVTYPE_WEAPON", classID = 2, subclassID = 14, minLevel = 1 })
+		g.equip(16, "item:2092")
+		local r = G.CompareToEquipped("item:7005")
+		emit({ up = (G.IsUpgrade("item:7005")), usable = r.usable, reason = r.reason, scored = G.ScoreItem("item:7005") ~= nil })
+		emit(g.showTooltip(GameTooltip, "item:7005"))
+	"#,
+		Opts { class: "ROGUE", class_id: 4, level: 2, saved: None },
+	);
+	assert_eq!(out[0], json!({ "up": false, "usable": false, "scored": false }));
+	assert!(!out[1].to_string().contains("Polestar"), "no gear line on a tool's tooltip: {}", out[1]);
+}
+
+#[test]
+fn tooltip_line_none_on_gear_a_quest_in_the_log_hands_over_back_when_the_quest_leaves_the_log_issue_5269() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua", "stub_gear.lua"],
+		before: r#"w = stub.world; g = stub.gear
+w.class, w.className, w.classID, w.level = "WARRIOR", "Warrior", 1, 30
+w.race, w.raceName, w.raceID, w.faction = "Troll", "Troll", 8, "Horde"
+local function idOf(item) return type(item) == "number" and item or tonumber(tostring(item):match("item:(%d+)")) end
+local scores = { [9001] = 80, [9002] = 100, [5387] = 15 }
+ForeverLevelingBiS_API = {
+	version = 2,
+	OnChanged = function() end,
+	ScoreItem = function(item) return scores[idOf(item)] end,
+	GetGain = function(item)
+		local id = idOf(item)
+		if id == 5387 then return 15 end
+		if id == 9002 then return 20 end
+	end,
+}"#
+		.into(),
+		addons: vec![Addon::files("Polestar", &["Core/Core.xml", "Quests/QuestDB.lua", "Gear/Gear.xml"])],
+		login: true,
+		script: [
+			"G = Polestar.Gear\nPolestar.ItemDB.Register({ schema = 1, build = \"test\" }, ",
+			ITEMS,
+			")\n",
+			r#"
+		Polestar.ItemDB.Register(nil, { [5387] = "16 20 0 2 4 1 sta3 armor17 uniq1" })
+		local Q = Polestar.QuestDB
+		g.equip(1, "item:9001")
+		w.accept(993); w.accept(9100)
+		emit(g.showTooltip(GameTooltip, "item:5387"))
+		Q.SetMeta({})
+		Q.AddChunk("quests", 993, 993, "\n993\t'A Lost Master;20;10;77;;1;3693;3692;;986;;;1439;;;;;1;5387\n")
+		Q.AddChunk("quests", 9100, 9100, "\n9100\t'Helm Wanted;20;10;77;;1;3693;3693;;;;{2,9002,1;1439\n")
+		Polestar.Fire("QUESTDB_LOADED")
+		emit({ Q.HandsOver(993, 5387), Q.HandsOver(9100, 9002), Q.Asks(9100, 9002) })
+		emit(g.showTooltip(GameTooltip, "item:5387"))
+		emit(g.showTooltip(GameTooltip, "item:9002"))
+		w.abandon(993)
+		emit(g.showTooltip(GameTooltip, "item:5387"))
+	"#,
+		]
+		.concat(),
+		..Default::default()
+	});
+	let scored = "Scored by Forever Leveling BiS";
+	assert_eq!(out[0], json!(["Polestar | +15.0 upgrade (empty slot)", scored]), "before the quest database loads, the line is as before");
+	assert_eq!(out[1], json!([true, false, true]), "the shipped record hands over the cloak; the test quest only asks for the helm");
+	assert_eq!(out[2], json!({}), "the cloak A Lost Master hands over, while it is in the log: no line");
+	assert_eq!(out[3], json!(["Polestar | +20.0 (+25%) upgrade · Head", scored]), "the helm a quest in the log only asks for keeps its line");
+	assert_eq!(out[4], json!(["Polestar | +15.0 upgrade (empty slot)", scored]), "A Lost Master abandoned: the line is back");
+}

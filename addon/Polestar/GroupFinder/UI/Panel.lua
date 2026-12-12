@@ -3,8 +3,8 @@
 -- The panel: Find a group (and Stop during a search), Announce under it,
 -- their waits draining their accent fill; Leave the group while in a party;
 -- the players found, each with Whisper and Invite (only ever on your
--- click). The quests searched are not listed: Polestar's guide window shows
--- the step. While the finder is off, only a line saying so and Turn on. The
+-- click). The quest(s) on the current live step (or being searched) are named
+-- under Find a group. While the finder is off, only a line saying so and Turn on. The
 -- cog in the title bar opens the finder's quick settings, a popover as the
 -- guide window's (UI.QuickSettings.New), with All settings… (its page).
 -- The panel is as tall as what it shows.
@@ -24,9 +24,9 @@ local MIN_W, MAX_W = 300, 600 -- the widths its grip allows
 local ROWS = 6
 -- The cog's quick settings: the few changed mid-play, then All settings….
 local QUICK = {
-	{ kind = "toggle", key = "groupFinder.autoGroup", label = L["Group automatically (same quest)"], help = L["After your search, with a player in your zone within 200 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 200 yards."] },
-	{ kind = "toggle", key = "groupFinder.sameZoneOnly", label = L["Same zone only"], help = L["Only list players in your current zone (auto-group always requires your zone and within 200 yards)."] },
-	{ kind = "toggle", key = "groupFinder.autoReply", label = L["Let others find me"], help = L["Answers other players' searches for your quests with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] },
+	{ kind = "toggle", key = "groupFinder.autoGroup", label = L["Group automatically (same quest)"], help = L["After your search, with a player in your zone within 350 yards who shares a quest with you; both need it on. With Group automatically on, your position is whispered to a player it matches, to check you are within 350 yards."] },
+	{ kind = "toggle", key = "groupFinder.sameZoneOnly", label = L["Same zone only"], help = L["Only list players in your current zone (auto-group always requires your zone and within 350 yards)."] },
+	{ kind = "toggle", key = "groupFinder.autoReply", label = L["Let others find me"], help = L["Answers other players' searches for the quest on your current step with a hidden whisper (name, level, class, language, group size and shared quests, never your position)."] },
 	{ kind = "toggle", key = "groupFinder.autoRetry", label = L["Keep searching"], help = L["Asks the search again every 10 s while nobody is found, for up to 5 minutes."] },
 	{ kind = "toggle", key = "groupFinder.openNear", label = L["Open near my quest"], help = L["Opens this panel near an objective of a quest worth a group."] },
 	{ kind = "toggle", key = "groupFinder.partyBox", label = L["Messages"], help = L["The messages said for you, each only on your click or key, and the hello and goodbye box."] },
@@ -64,6 +64,12 @@ local function playersFound()
 	return list
 end
 
+local function questNames(list)
+	local out = {}
+	for i, q in ipairs(list) do out[i] = ns.Quests.Title(q.id) end
+	return table.concat(out, ", ")
+end
+
 -- The main view, from the top; returns its height.
 local function layoutMain(on)
 	local y = 34
@@ -85,10 +91,12 @@ local function layoutMain(on)
 	-- again), though it keeps telling the players who listed you what is
 	-- left of your quests until they are done.
 	local found = playersFound()
+	local stepQuests = ns.Quests.Relevant()
 	local cd = ns.Comm.SearchCooldown()
 	local asking = ns.Comm.Searching()
+	local onTaxi = ns.OnTaxi and ns.OnTaxi()
 	local active = asking or (ns.Session.Active() and #found > 0)
-	widgets.search:SetEnabled(cd == 0 and not asking)
+	widgets.search:SetEnabled(not onTaxi and cd == 0 and not asking and #stepQuests > 0)
 	widgets.search:SetText((asking or cd > 0) and L["Searching…"] or (active and L["Search again"] or L["Find a group"]))
 	local inner = panel:GetWidth() - 2 * PAD
 	for _, w in ipairs({ widgets.announce, widgets.fold }) do w:SetWidth(inner) end
@@ -97,13 +105,17 @@ local function layoutMain(on)
 	at(widgets.search, y)
 	widgets.stop:SetShown(active)
 	y = y + 28
-	-- A search for one quest (a goal row's button, a quest menu) names it, while it runs.
-	local only = ns.searchOnly
-	local named = active and only and ns.Session.Has(only)
-	widgets.forQuest:SetShown(named and true or false)
-	if named then
+	-- Name the quest(s) being searched, or the open quest(s) on the current live step.
+	local searched = active and ns.Session.List()
+	local showLine = (searched and #searched > 0) or #stepQuests > 0
+	widgets.forQuest:SetShown(showLine)
+	if showLine then
 		widgets.forQuest:SetWidth(inner - 4)
-		widgets.forQuest:SetText(W.Dim() .. string.format(L["Searching for %s"], "|cffffd100" .. ns.Quests.Title(only) .. "|r") .. "|r")
+		if searched and #searched > 0 then
+			widgets.forQuest:SetText(W.Dim() .. string.format(L["Searching for %s"], "|cffffd100" .. questNames(searched) .. "|r") .. "|r")
+		else
+			widgets.forQuest:SetText(W.Dim() .. string.format(L["Current step: %s"], "|cffffd100" .. questNames(stepQuests) .. "|r") .. "|r")
+		end
 		at(widgets.forQuest, y - 2, PAD + 2)
 		y = y + 18
 	end
@@ -161,7 +173,17 @@ local function layoutMain(on)
 	if #found == 0 then
 		local recent = ns.Session.Active() or (ns.searchedAt and ns.Now() - ns.searchedAt < 300)
 		local searching = ns.Get("autoRetry") and L["Searching… asked again every 10 s until someone is found, for up to 5 minutes."] or L["Searching…"]
-		widgets.empty:SetText(active and ((asking or cd > 0) and searching or L["No one found yet. Players who search for your quests later show up here."]) or (recent and L["No one found yet. Players who search for your quests later show up here."] or L["No one yet. Press Find a group."]))
+		local emptyText
+		if active then
+			emptyText = (asking or cd > 0) and searching or L["No one found yet. Players who search for your current quest later show up here."]
+		elseif #stepQuests == 0 then
+			emptyText = L["No quest to group for on your current step."]
+		elseif recent then
+			emptyText = L["No one found yet. Players who search for your current quest later show up here."]
+		else
+			emptyText = L["No one yet. Press Find a group."]
+		end
+		widgets.empty:SetText(emptyText)
 		at(widgets.empty, y + 4, PAD + 2)
 		y = y + 34
 	end
@@ -400,9 +422,12 @@ function UI.StopShown() return widgets.stop and widgets.stop:IsShown() or false 
 function UI.AnnounceButton() return widgets.announce end
 function UI.SearchButton() return widgets.search end
 function UI.ForQuest() return widgets.forQuest end
+function UI.Empty() return widgets.empty end
 
 ns.TogglePanel = UI.Toggle
 ns.RegisterEvent("GROUP_ROSTER_UPDATE", function() listOpen = false end)
+ns.RegisterEvent("PLAYER_CONTROL_LOST", UI.Refresh)
+ns.RegisterEvent("PLAYER_CONTROL_GAINED", UI.Refresh)
 
 ns.On("ENABLED", function(on)
 	if not on and ns.P.LiteMode and ns.P.LiteMode() then UI.Hide() end
@@ -416,5 +441,5 @@ end
 -- panel is closed: open it. Never on other players' searches alone.
 local OPEN_AFTER = 120
 ns.On("PEER_NEW", function()
-	if ns.Get("enabled") and not UI.IsShown() and ns.searchedAt and ns.Now() - ns.searchedAt < OPEN_AFTER then UI.Show() end
+	if ns.Get("enabled") and not (ns.OnTaxi and ns.OnTaxi()) and not UI.IsShown() and ns.searchedAt and ns.Now() - ns.searchedAt < OPEN_AFTER then UI.Show() end
 end)

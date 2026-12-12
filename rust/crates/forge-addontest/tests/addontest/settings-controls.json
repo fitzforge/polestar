@@ -3839,7 +3839,7 @@
    "kind": "button",
    "label": "Apply Coverage's layout",
    "at": [
-    "Theme > Colour > Skin & accent"
+    "Theme > Skin > Skin"
    ]
   },
   {
@@ -3921,9 +3921,9 @@
    "label": "Presets",
    "at": [
     "Guide window > Essentials > Presets",
-    "Map pins > Essentials > Presets",
+    "Map pins > Pins > Presets",
     "Route lines > Route > Sparkles",
-    "Buttons > Essentials > Presets",
+    "Buttons > Action buttons > Presets",
     "Alerts & toasts > Essentials > Presets",
     "Trackers > Essentials > Presets"
    ]
@@ -3957,7 +3957,7 @@
    "kind": "button",
    "label": "Undo layout",
    "at": [
-    "Theme > Colour > Skin & accent"
+    "Theme > Skin > Skin"
    ]
   },
   {
@@ -3965,7 +3965,7 @@
    "kind": "cards",
    "label": "Variant",
    "at": [
-    "Theme > Colour > Skin & accent"
+    "Theme > Skin > Skin"
    ]
   },
   {
