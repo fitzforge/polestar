@@ -804,7 +804,7 @@ local function stopsOf(plan, follow)
 			-- One done before something wears off (the Codex's `timed`: Mother's
 			-- Milk's poison): its how on the step, and the stop is led first.
 			if h.rec and h.rec.timed then
-				s.note = s.note or (type(h.rec.how) == "string" and h.rec.how ~= "" and h.rec.how or nil)
+				s.note = s.note or (type(h.rec.how) == "string" and h.rec.how ~= "" and L[h.rec.how] or nil)
 				s.timed = true
 			end
 			before[#before + 1] = byKey[k]
@@ -850,7 +850,7 @@ local function stopsOf(plan, follow)
 			-- Its errand carries the quest's Codex `how` as the step's note, as a
 			-- carried quest's does: what the items are for (#5408: Bloodpetal
 			-- Sprouts, picked from plants for a quest that never shows in the log).
-			local how = type(f.rec.how) == "string" and f.rec.how ~= "" and f.rec.how or nil
+			local how = type(f.rec.how) == "string" and f.rec.how ~= "" and L[f.rec.how] or nil
 			if f.errand then
 				local k = "r" .. f.rec.id
 				local r = stops[byKey[k] or 0] or add({ key = k, npcKey = k, at = { name = f.rec.title }, inP = f.errand[1],
@@ -884,7 +884,7 @@ local function stopsOf(plan, follow)
 			if f.errand then
 				local first, last = f.errand[1], f.errand[#f.errand]
 				local k = "r" .. f.rec.id .. "<" .. s.key
-				local how = type(f.rec.how) == "string" and f.rec.how ~= "" and f.rec.how or nil
+				local how = type(f.rec.how) == "string" and f.rec.how ~= "" and L[f.rec.how] or nil
 				before = stops[byKey[k] or 0] or add({ key = k, npcKey = k, at = { name = f.rec.title }, inP = first, outP = last,
 					deps = { byKey[s.key] }, talks = {}, turnins = {}, accepts = {}, errand = f, note = how })
 			end
@@ -977,7 +977,7 @@ local function handinSteps(keys)
 					local goals, inside, other = Dungeons.WorkLeft(rec, here)
 					local ender = not within and #inside == 0 and #goals > 0 and #other == 0 and Dungeons.Ender(pq, goals[#goals], rec)
 					if ender then
-						local how = type(rec.how) == "string" and rec.how ~= "" and rec.how or nil
+						local how = type(rec.how) == "string" and rec.how ~= "" and L[rec.how] or nil
 						placed[#placed + 1] = { quest = pq, rec = rec, errand = goals, ender = ender, note = how }
 						led[pq.id] = true
 					elseif #inside > 0 then

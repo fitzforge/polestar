@@ -61,12 +61,29 @@ local guide = D.PickupGuide(PAGE.key)
 local out = {}
 for i, s in ipairs(guide and guide.steps or {}) do
 	local g = s.goals[1]
-	out[i] = { title = s.title, t = g and g.t or "", quest = g and g.quest or 0, visit = g and g.visit or "" }
+	out[i] = { title = s.title, note = g and g.note or "", t = g and g.t or "", quest = g and g.quest or 0, visit = g and g.visit or "" }
 end
 emit(out)`,
 	}).emitted;
 	return Object.values(out);
 }
+
+test('#5942: translate the visit and acceptance tips, keeping unknown text in English', () => {
+	assert.match(pickup('Polestar.L[QUESTS[5527].how] = "Visite requise"')[0].note, /Visite requise/);
+	const steps = pickup(`
+local q = QUESTS[5527]
+Polestar.L[q.how] = "Visite requise"
+q.howAccept = "Speak to Rabine"
+Polestar.L[q.howAccept] = "Parler à Rabine"
+local goal = {}
+Polestar.Lookup.AcceptPre(goal, q)
+assert(goal.note == "Parler à Rabine")
+local other = {}
+Polestar.Lookup.AcceptPre(other, { howAccept = "Untranslated" })
+assert(other.note == "Untranslated")
+`);
+	assert.match(steps[0].note, /Parler à Rabine/);
+});
 
 test('#5278: the Dire Maul pick-up guide goes inside once before Rabine Saturna', () => {
 	const steps = pickup();
