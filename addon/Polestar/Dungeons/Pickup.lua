@@ -3339,14 +3339,16 @@ end
 --       dungeon to run first). Each dungeon's own lines (the quests in the log already, those that wait for a
 --       level, those left out because the player skipped them, a key or attunement still missing, an item the
 --       run uses) are notes on the last step, named by the dungeon; a missing key's steps stay on its page (its
---       own guide). The first goal says when the quests are more than the log has room for.
+--       own guide). The first goal says when the quests are more than the log has room for. A dungeon whose giver
+--       offers a quest only after a first visit (Dungeons.VisitFirst) is gone into once first, as in its own
+--       pick-up guide, and the route is planned from its door (#6109).
 --       "nothing" when no dungeon has anything to take, fetch or do out in the world.
 function Dungeons.PickupsGuide(id)
 	local keys = Dungeons.PickupKeys(id)
 	if #keys == 0 then return nil, "unknown" end
 	local side = LK().PlayerInfo().code
 	local merged = { take = {}, fetch = {}, carried = {}, waiting = {}, skipped = {}, closedBy = {} }
-	local outside, names, tail = {}, {}, {}
+	local outside, names, tail, visits = {}, {}, {}, {}
 	local seenTake, seenFetch, seenWork = {}, {}, {}
 	local work = 0
 	local function note(text, accent) tail[#tail + 1] = { t = "note", text = text, accent = accent or nil } end
@@ -3356,6 +3358,11 @@ function Dungeons.PickupsGuide(id)
 		names[#names + 1] = name
 		local plan = Dungeons.PickupPlan(key)
 		if plan then
+			-- A giver who offers a quest only after a first visit inside (Dungeons.VisitFirst), as the pick-up
+			-- guide's: the guide goes in once first, and the route is planned from the door (#6109).
+			local e = d and d.entrance
+			local visit = located(e) and Dungeons.VisitFirst(plan, key) or nil
+			if visit then visits[#visits + 1] = { key = key, name = name, e = e, how = visit.how } end
 			for _, t in ipairs(plan.take) do
 				if not seenTake[t.quest.id] then
 					seenTake[t.quest.id] = true
@@ -3405,9 +3412,17 @@ function Dungeons.PickupsGuide(id)
 	end
 	if #merged.take == 0 and #merged.fetch == 0 and work == 0 then return nil, "nothing" end
 	local kept = table.concat(keys, ",")
-	local steps, pre = route(kept, merged, outside, true)
+	local v = visits[#visits]
+	local door = v and { map = v.e.map, x = v.e.x, y = v.e.y, f = v.e.f == "e" and "e" or nil } or nil
+	local steps, pre = route(kept, merged, outside, true, door)
 	Dungeons.PruneOrders("dungeonPickups", MULTI, kept)
 	if #steps == 0 then return nil, "nothing" end
+	for i, vi in ipairs(visits) do
+		table.insert(steps, i, { title = format(L["%s: go inside once"], vi.name), goals = {
+			{ t = "goto", text = vi.name, map = vi.e.map, x = vi.e.x, y = vi.e.y, f = vi.e.f == "e" and "e" or nil,
+				entrance = true, visit = vi.key, note = type(vi.how) == "string" and vi.how ~= "" and vi.how or nil },
+		} })
+	end
 	local last = steps[#steps]
 	for _, g in ipairs(tail) do last.goals[#last.goals + 1] = g end
 	last.goals[#last.goals + 1] = { t = "note", text = L["After the runs: Hand in their quests from the Dungeons window, where they stay chosen."] }
