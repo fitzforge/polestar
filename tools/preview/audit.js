@@ -280,12 +280,17 @@ function filesFor(look, surface) {
 // paint's mistakes). programOptions: buildProgram's options for it.
 function programOptions(look, surface, prelude, scale, layout, tabStyle) {
 	const missing = surface.needs ? `do local v = _G; for k in (${q(surface.needs)}):gmatch("[^.]+") do v = type(v) == "table" and v[k] or nil end; if v == nil then error(${q(`missing ${surface.needs}`)}, 0) end end\n` : '';
+	// Built-in looks superseded by Polestar_Skins (polestar, halo, hearth)
+	// auto-upgrade whenever Polestar_Skins is loaded. When a layout (Atlas)
+	// brings Polestar_Skins along, keep the requested built-in look itself so
+	// the audit checks it under that layout.
+	const direct = !look.addon && layout ? `if Polestar.Theme.SKIN_UPGRADE and Polestar.Theme.SKIN_UPGRADE[${q(look.id)}] then Polestar.Theme._testShowHidden = true end\n` : '';
 	return {
 		stubs: surface.stubs || ['stub_ui.lua'],
 		before: [P.panelBefore(surface, prelude), `dofile(${q(DRIVER)})`, `dofile(${q(AUDIT_LUA)})`].join('\n'),
 		addons: [...new Set([{ name: 'Polestar', files: filesFor(look, surface) }, ...(surface.addons || []), ...(look.addon ? [look.addon] : []), ...(layout ? [layout.addon] : [])])],
 		saved: { Polestar: savedFor(look, layout, tabStyle) },
-		script: `UIParent:SetScale(${scale})\n${surface.stubs ? '' : 'uistub.install()\n'}stub.login()\nstub.advance(1)\n${missing}${surface.script}\nstub.advance(1)\naudit.dump(${q(surface.key)}, ${scale})`,
+		script: `UIParent:SetScale(${scale})\n${surface.stubs ? '' : 'uistub.install()\n'}${direct}stub.login()\nstub.advance(1)\n${missing}${surface.script}\nstub.advance(1)\naudit.dump(${q(surface.key)}, ${scale})`,
 	};
 }
 
