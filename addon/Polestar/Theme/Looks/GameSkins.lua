@@ -1275,8 +1275,8 @@ local function veil(icon, hidden)
 	if not hidden and ns.Widgets then ns.Widgets.Recolor(icon) end
 end
 
--- A frame marked psPlainIcons (super compact's guide window and its bare card, W.PlainIcons) wants its icon
--- buttons as their glyph alone, in every look: they stand on the world, where no kit art belongs.
+-- A frame marked psPlainIcons (the guide window in super compact or the transparent style, its bare card:
+-- W.PlainIcons) wants its icon buttons as their glyph alone, in every look: no kit art on the world.
 local function plainIcons(b)
 	local p = b
 	while p do

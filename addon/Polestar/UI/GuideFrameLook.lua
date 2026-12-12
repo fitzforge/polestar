@@ -202,8 +202,8 @@ ns.UI.GuideFrame.Part(function(GF)
 		local clear = transparent()
 		-- Bare: the transparent style, and the pill bar while it stands on the world (GF.PillBare).
 		F.psBare = clear or GF.PillBare()
-		-- Super compact: its buttons are their glyph alone, every look's art off (W.PlainIcons).
-		W.PlainIcons(F, GF.Minimal())
+		-- Super compact and the transparent style: its buttons are their glyph alone, every look's art off (W.PlainIcons).
+		W.PlainIcons(F, clear or GF.Minimal())
 		-- This window's own ground and border (guideWindow.border).
 		F.psNoBorder = not GF.On("border") or nil
 		GF.ApplyGround()
