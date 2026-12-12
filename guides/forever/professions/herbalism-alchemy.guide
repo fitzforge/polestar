@@ -1105,7 +1105,6 @@ step Use Recipe: Nature Protection Potion
   use 6057
 
 step Train Artisan Herbalism
-  when !knows 7259
   train Herbalism Artisan
 
 step Craft 36 Nature Protection Potions until 225

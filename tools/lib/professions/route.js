@@ -581,7 +581,9 @@ function routeGuide(name, data, opts = {}) {
 		if (who === false) return;
 		const text = [`step ${title}`, ...[...when, ...also].map((w) => `  when ${w}`), ...(who ? [`  only ${who}`] : []), ...(t ? [`  tip ${t}`] : []), ...lines];
 		out.push('', ...text);
-		blocks.push({ kind, title, lines: text, when: [...when, ...also], way: curWay, only: who, group: curOnly, ...extra });
+		// `onWay`: the fork way's own `when` lines, apart from the step's gates (`also`), for the steps pairs.js
+		// adds after this one (pairs.js, wayOf).
+		blocks.push({ kind, title, lines: text, when: [...when, ...also], onWay: [...when], way: curWay, only: who, group: curOnly, ...extra });
 		lastKind = kind;
 		if (kind !== 'craft' && kind !== 'station') lastFocus = null;
 	};

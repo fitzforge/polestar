@@ -622,7 +622,6 @@ step Learn Fine Leather Belt
   learn 3763 npc 5564,5127,11081,3365,4588,11084
 
 step Train Expert Skinning
-  when !knows 3763
   train Skinning Expert
 
 step Craft 22 Fine Leather Belts · keep 20 for the Dark Leather Belts
@@ -893,7 +892,6 @@ step Learn Hillman's Leather Gloves
   learn 3764 npc 5564,5127,11081,3365,4588,11084
 
 step Train Artisan Skinning
-  when !knows 3764
   train Skinning Artisan
 
 step Craft 8 Hillman's Leather Gloves until 150

@@ -280,10 +280,12 @@ professions' ranks trained on one visit when both are due.
   cumulative within a crafting section, as the engine's section counts expect. The gathering skill
   reaches 300 before the last crafting stretch (a section the crafting skill has passed is done).
 - **Trainers.** A gathering rank or smelt that falls due is trained at the next crafting trainer visit
-  (one trip); otherwise it gets its own step where the gathering guide trains it. The smelts a bar needs
-  are learned before the stretch that smelts it. A bar is two actions: **Mine N <ore>** (its loops, or the
-  ore bought), then **Go to a forge** and **Smelt N <bars>**, one smelt a step (Copper and Tin before Bronze).
-  A skill-only step names what its loops are worked for: **Mine Copper until Mining 50**.
+  (one trip); otherwise it gets its own step where the gathering guide trains it. Those steps are on the
+  visit's fork way, never under the crafting step's own gate: a player who knows the recipe already still
+  sees the rank trained (#5848). The smelts a bar needs are learned before the stretch that smelts it.
+  A bar is two actions: **Mine N <ore>** (its loops, or the ore bought), then **Go to a forge** and
+  **Smelt N <bars>**, one smelt a step (Copper and Tin before Bronze). A skill-only step names what its
+  loops are worked for: **Mine Copper until Mining 50**.
 - **Tailoring + Enchanting** flows the other way: both guides are built from their route files and kept as
   their steps are; each rank bracket runs Tailoring's steps, then Enchanting's. Learn Enchanting comes with
   Learn Tailoring, an Enchanting rank with the Tailoring rank of the same bracket (one trip; Annora's keeps its
