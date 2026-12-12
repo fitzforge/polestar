@@ -210,7 +210,7 @@ end
 -- where the instance has one per wing (Dungeons.EntranceFor: Dire Maul's, #5460).
 local function entranceOf(key, wing)
 	local inst = key and Dungeons.Get(key)
-	local e = inst and Dungeons.EntranceFor(key, wing)
+	local e = inst and Dungeons.EntranceFor(key, wing, true)
 	if not located(e) then return nil end
 	return { map = e.map, x = e.x, y = e.y, f = e.f, name = inst.name }
 end
@@ -258,7 +258,7 @@ local function itemPoint(s, inside)
 	local who = s.npc or s.object
 	local inst = s.instance and Dungeons.Get(s.instance)
 	if located(who) then return who, inst and inst.name end
-	local e = inst and Dungeons.EntranceFor(s.instance, who and Dungeons.WingOf(s.npc and "npc" or "object", who.id))
+	local e = inst and Dungeons.EntranceFor(s.instance, who and Dungeons.WingOf(s.npc and "npc" or "object", who.id), true)
 	if located(e) then return { map = e.map, x = e.x, y = e.y, f = e.f, name = inst.name }, inst.name end
 	local p = who and inside(s.npc and "npc" or "object", who.id)
 	if p then return p, p.name end
