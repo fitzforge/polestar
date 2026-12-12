@@ -331,3 +331,38 @@ ForeverLevelingBiS_API = {
 	assert_eq!(out[3], json!(["Polestar | +20.0 (+25%) upgrade · Head", scored]), "the helm a quest in the log only asks for keeps its line");
 	assert_eq!(out[4], json!(["Polestar | +15.0 upgrade (empty slot)", scored]), "A Lost Master abandoned: the line is back");
 }
+
+#[test]
+fn trainer_recipe_tooltip_shows_upgrade_information_for_the_crafted_item_issue_5145() {
+	let out = run(
+		r#"
+		g.equip(1, "item:9001")
+		local links = { [1] = "item:9002", [2] = nil }
+		GetTrainerServiceItemLink = function(i) return links[i] end
+		local function show(i)
+			GameTooltip:ClearLines()
+			Polestar.Hooks.OnTrainerTooltip(GameTooltip, i)
+			local copy = {}
+			for k, v in ipairs(GameTooltip.lines) do copy[k] = v end
+			return copy
+		end
+		local up = show(1)
+		local nonItem = show(2)
+		-- Codex spell fallback when GetTrainerServiceItemLink returns nil.
+		GameTooltip.GetSpell = function() return "Fine Helm", 50001 end
+		Polestar.Codex = { IsLoaded = function() return true end, Spell = function(id) return id == 50001 and { item = 9002 } or nil end }
+		local fallback = show(2)
+		-- Respects Polestar.SetHidden(true).
+		Polestar.SetHidden(true)
+		local hidden = show(1)
+		Polestar.SetHidden(false)
+		emit({ up = up, nonItem = nonItem, fallback = fallback, hidden = hidden })
+	"#,
+		Opts::default(),
+	);
+	let scored = "Scored for Arms until you spend talent points";
+	assert_eq!(out[0]["up"], json!(["Polestar | +56% upgrade · Head", scored]), "trainer recipe shows crafted item upgrade");
+	assert_eq!(out[0]["nonItem"], json!({}), "non-item trainer service adds nothing");
+	assert_eq!(out[0]["fallback"], json!(["Polestar | +56% upgrade · Head", scored]), "Codex.Spell fallback resolves crafted item");
+	assert_eq!(out[0]["hidden"], json!({}), "hidden Polestar adds no trainer tooltip lines");
+}

@@ -165,11 +165,14 @@ function Gear.TooltipLines(link)
 	return out
 end
 
-ns.Hooks.ItemLines("Gear", function(tooltip, link, itemID)
+local function addGearLines(tooltip, link, itemID)
 	if type(link) ~= "string" then link = itemID and ("item:" .. itemID) or nil end
 	if not link then return end
 	local H = ns.Hooks
 	for _, l in ipairs(Gear.TooltipLines(link)) do
 		H.AddLine(tooltip, l[1], l[2], l[3], l[4], l[5], l[6], l[7], l[8])
 	end
-end)
+end
+
+ns.Hooks.ItemLines("Gear", addGearLines)
+ns.Hooks.TrainerLines("Gear", function(tooltip, _, link, itemID) addGearLines(tooltip, link, itemID) end)

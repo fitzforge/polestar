@@ -4,6 +4,7 @@
 -- "Lookup".
 --
 --   Hooks.ItemLines(owner, fn(tooltip, link, itemID))   -- item tooltips (GameTooltip, ItemRefTooltip)
+--   Hooks.TrainerLines(owner, fn(tooltip, index, link, itemID)) -- profession trainer recipes (GameTooltip:SetTrainerService)
 --   Hooks.UnitLines(owner, fn(tooltip, unit))           -- unit tooltips (GameTooltip)
 --   Hooks.ObjectLines(owner, fn(tooltip, objectID, name)) -- game object tooltips (GameTooltip);
 --       objectID and name may each be nil (never both)
@@ -63,7 +64,7 @@ local function report(err)
 end
 
 -- owner -> fn lists, in registration order: { { owner = ..., fn = ... }, ... }
-local lists = { item = {}, unit = {}, object = {}, click = {}, row = {} }
+local lists = { item = {}, unit = {}, object = {}, click = {}, row = {}, trainer = {} }
 
 local installers = {}
 
@@ -91,6 +92,7 @@ local function register(kind, owner, fn)
 end
 
 function Hooks.ItemLines(owner, fn) return register("item", owner, fn) end
+function Hooks.TrainerLines(owner, fn) return register("trainer", owner, fn) end
 function Hooks.UnitLines(owner, fn) return register("unit", owner, fn) end
 function Hooks.ObjectLines(owner, fn) return register("object", owner, fn) end
 function Hooks.ItemClick(owner, fn) return register("click", owner, fn) end
@@ -215,6 +217,48 @@ local function itemTooltip(tooltip, data)
 	return decorate("item", tooltip, link or id, link, id)
 end
 Hooks.OnItemTooltip = itemTooltip
+
+-- Crafted item of a profession trainer service (GetTrainerServiceItemLink,
+-- else the tooltip's displayed item, else the displayed spell in Codex.Spell).
+local function trainerItemOf(tooltip, index)
+	local link
+	if type(GetTrainerServiceItemLink) == "function" then
+		local ok, l = pcall(GetTrainerServiceItemLink, index)
+		if ok and type(l) == "string" and not secret(l) then link = l end
+	end
+	local id = idOfLink(link)
+	if id then return link, id end
+	link = linkOf(tooltip)
+	id = idOfLink(link)
+	if id then return link, id end
+	local X = ns.Codex
+	if X and X.IsLoaded and X.IsLoaded() and X.Spell then
+		local spellID
+		if TooltipUtil and TooltipUtil.GetDisplayedSpell then
+			local ok, _, s = pcall(TooltipUtil.GetDisplayedSpell, tooltip)
+			if ok and type(s) == "number" and not secret(s) then spellID = s end
+		end
+		if not spellID and tooltip.GetSpell then
+			local ok, _, s = pcall(tooltip.GetSpell, tooltip)
+			if ok and type(s) == "number" and not secret(s) then spellID = s end
+		end
+		local sp = spellID and X.Spell(spellID)
+		if sp and type(sp.item) == "number" then return "item:" .. sp.item, sp.item end
+	end
+	return nil, nil
+end
+
+local function trainerTooltip(tooltip, index)
+	if tooltip ~= GameTooltip or forbidden(tooltip) or #lists.trainer == 0 then return 0 end
+	if type(index) ~= "number" or secret(index) then return 0 end
+	local link, id = trainerItemOf(tooltip, index)
+	if not id then return 0 end
+	local key = link or id
+	local last = added[tooltip]
+	if last and last.kind == "item" and last.key == key then return 0 end
+	return decorate("trainer", tooltip, key, index, link, id)
+end
+Hooks.OnTrainerTooltip = trainerTooltip
 
 -- The item under the cursor, for a key pressed over it (QoL/Marks.lua): the
 -- one GameTooltip shows while it is shown (a bag or loot slot, a merchant's,
@@ -382,6 +426,14 @@ installers.object = function()
 	local P, T = postCalls()
 	if P and T.Object then
 		P.AddTooltipPostCall(T.Object, ns.Hook("tooltip object", function(tooltip, data) objectTooltip(tooltip, data) end))
+	end
+end
+
+installers.trainer = function()
+	if GameTooltip and type(GameTooltip.SetTrainerService) == "function" and hooksecurefunc then
+		hooksecurefunc(GameTooltip, "SetTrainerService", ns.Hook("tooltip trainer", function(tt, index)
+			showIfAdded(tt, trainerTooltip(tt, index))
+		end))
 	end
 end
 
