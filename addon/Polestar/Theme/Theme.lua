@@ -225,39 +225,41 @@ Theme.SKIN_PALETTES = SKIN_PALETTES
 Theme.SKIN_ORDER = { "polestar", "halo", "hearth", "forever", "blizzard", "classic" }
 -- Curated look lineup: ordered Polestar looks (9), Class looks (9), then
 -- authentic WoW-asset Game looks (3).
-local CURATED_ORDER = {
-	-- Polestar Looks (Signature & Editorial)
-	"celestial", "obsidian", "folio", "tactical", "halo_craft",
-	"rose_pine", "nord", "ember", "mocha",
-	-- Class Looks (All 9 Classes)
-	"forest", "class_warrior", "class_paladin", "class_hunter", "class_rogue",
-	"class_priest", "class_shaman", "class_mage", "class_warlock",
-	-- Authentic WoW-Asset Game Looks (built-in GameSkins.lua)
-	"forever", "blizzard", "classic",
+local CURATED = {
+	order = {
+		-- Polestar Looks (Signature & Editorial)
+		"celestial", "obsidian", "folio", "tactical", "halo_craft",
+		"rose_pine", "nord", "ember", "mocha",
+		-- Class Looks (All 9 Classes)
+		"forest", "class_warrior", "class_paladin", "class_hunter", "class_rogue",
+		"class_priest", "class_shaman", "class_mage", "class_warlock",
+		-- Authentic WoW-Asset Game Looks (built-in GameSkins.lua)
+		"forever", "blizzard", "classic",
+	},
+	group = {
+		celestial = "polestar", obsidian = "polestar", folio = "polestar",
+		tactical = "polestar", halo_craft = "polestar",
+		rose_pine = "polestar", nord = "polestar", ember = "polestar", mocha = "polestar",
+		forest = "class", class_warrior = "class", class_paladin = "class",
+		class_hunter = "class", class_rogue = "class", class_priest = "class",
+		class_shaman = "class", class_mage = "class", class_warlock = "class",
+		forever = "game", blizzard = "game", classic = "game",
+	},
+	upgrade = {
+		polestar = "celestial",
+		halo = "halo_craft",
+		hearth = "folio",
+		forever_craft = "forever",
+		blizzard_craft = "blizzard",
+		classic_craft = "classic",
+	},
+	retired = {
+		vellum = true, lumen = true, beacon = true, aurora = true, hairline = true,
+		umbra = true, waymark = true, lanterns = true, sheen = true, atlas = true,
+		forever_craft = true, blizzard_craft = true, classic_craft = true,
+	},
 }
-local CURATED_GROUP = {
-	celestial = "polestar", obsidian = "polestar", folio = "polestar",
-	tactical = "polestar", halo_craft = "polestar",
-	rose_pine = "polestar", nord = "polestar", ember = "polestar", mocha = "polestar",
-	forest = "class", class_warrior = "class", class_paladin = "class",
-	class_hunter = "class", class_rogue = "class", class_priest = "class",
-	class_shaman = "class", class_mage = "class", class_warlock = "class",
-	forever = "game", blizzard = "game", classic = "game",
-}
-local SKIN_UPGRADE = {
-	polestar = "celestial",
-	halo = "halo_craft",
-	hearth = "folio",
-	forever_craft = "forever",
-	blizzard_craft = "blizzard",
-	classic_craft = "classic",
-}
-local LEGACY_RETIRED = {
-	vellum = true, lumen = true, beacon = true, aurora = true, hairline = true,
-	umbra = true, waymark = true, lanterns = true, sheen = true, atlas = true,
-	forever_craft = true, blizzard_craft = true, classic_craft = true,
-}
-Theme.SKIN_UPGRADE = SKIN_UPGRADE
+Theme.SKIN_UPGRADE = CURATED.upgrade
 -- Skins hidden from the picker while their issues are fixed. A saved value
 -- naming a hidden skin resolves to the house style at load; the raw saved
 -- value is left alone so the player's choice restores when the skin returns.
@@ -725,7 +727,7 @@ function Theme.SkinId()
 	if drawing.id then return drawing.id end
 	if skinMemo and skinMemo.id then return skinMemo.id end
 	local k = get("ui.skin")
-	local up = SKIN_UPGRADE[k]
+	local up = CURATED.upgrade[k]
 	if up and SKINS[up] and not FAILED[up] and (Theme._testShowHidden or not HIDDEN_SKINS[up]) then
 		k = up
 	end
@@ -753,21 +755,21 @@ function Theme.SkinChoices()
 		if not (s and (Theme._testShowHidden or not HIDDEN_SKINS[id])) then return end
 		added[id] = true
 		if s.builtin then
-			out[#out + 1] = { value = id, text = s.label(), group = CURATED_GROUP[id] }
+			out[#out + 1] = { value = id, text = s.label(), group = CURATED.group[id] }
 		else
 			out[#out + 1] = {
 				value = id, text = s.name, addon = s.addon,
-				desc = s.desc, author = s.author, group = CURATED_GROUP[id],
+				desc = s.desc, author = s.author, group = CURATED.group[id],
 			}
 		end
 	end
-	for _, id in ipairs(CURATED_ORDER) do
+	for _, id in ipairs(CURATED.order) do
 		addChoice(id)
 	end
 	for _, id in ipairs(Theme.SKIN_ORDER) do
-		local up = SKIN_UPGRADE[id]
+		local up = CURATED.upgrade[id]
 		local superseded = up and SKINS[up] and not FAILED[up] and not Theme._testShowHidden
-		local retired = LEGACY_RETIRED[id] and SKINS["celestial"] and not Theme._testShowHidden
+		local retired = CURATED.retired[id] and SKINS["celestial"] and not Theme._testShowHidden
 		if not superseded and not retired then
 			addChoice(id)
 		end
