@@ -1445,3 +1445,21 @@ test('Lookup points to the recorded placements for all three Valuable Vantages v
 		['event', 1424, 74.1, 73.4, 'l'],
 	]);
 });
+
+test('Blacksmith weapon mastery quests (5305-5307) require Weaponsmith (9787) and no competing mastery (#5921)', () => {
+	const { mergeCodex } = require('../tools/lib/codex/build');
+	const expected = {
+		5305: [17039, 17041],
+		5306: [17039, 17040],
+		5307: [17040, 17041],
+	};
+	for (const [id, exclSpells] of Object.entries(expected)) {
+		const set = corrections.quests[id]?.set;
+		assert.ok(set, `quest ${id} correction present`);
+		assert.equal(set.reqSpell, 9787);
+		assert.deepEqual(set.exclSpells, exclSpells);
+		const built = mergeCodex({ forever: { quests: { [id]: { id: Number(id), title: `Q${id}`, ...set } } } }).quests[id];
+		assert.equal(built.reqSpell, 9787);
+		assert.deepEqual(built.exclSpells, exclSpells);
+	}
+});

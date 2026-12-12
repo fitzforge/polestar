@@ -28,7 +28,7 @@ function steps(faction, race, smith) {
 local w = stub.world
 w.level, w.race, w.raceName, w.faction = 60, "${race}", "${race}", "${faction}"
 w.class, w.className = "WARRIOR", "WARRIOR"
-${smith ? 'w.learnSkill(164, "Blacksmithing", 300, 300)' : ''}
+${smith ? 'w.learnSkill(164, "Blacksmithing", 300, 300)\nw.learnSpell(9787)' : ''}
 Polestar.Dungeons.Load()
 Polestar.Compat.MapToWorld = function(m, x, y) return 0, (x or 0) * 10, (y or 0) * 10 end
 local def = Polestar.Dungeons.PickupGuide("stratholme")
@@ -51,7 +51,7 @@ for (const [faction, race] of [['Horde', 'Orc'], ['Alliance', 'Human']]) {
 		assert.ok(has('Lilith the Lithe', 'Seril Scourgebane'), JSON.stringify(list));
 		// Not one step for them all: the two places are a continent apart.
 		assert.ok(!has('Betina Bigglezink', 'Lilith the Lithe'));
-		// Not a blacksmith: their Blacksmithing quests are not offered, so neither giver is a stop.
+		// Not a blacksmith (or missing Weaponsmith): their Blacksmithing weapon mastery quests are not offered.
 		const plain = steps(faction, race, false).flat();
 		assert.ok(!plain.includes('Lilith the Lithe') && !plain.includes('Seril Scourgebane'), JSON.stringify(plain));
 	});

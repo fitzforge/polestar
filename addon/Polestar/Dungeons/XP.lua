@@ -156,7 +156,7 @@ function Dungeons.JournalQuests(key, side, focus)
 			local _
 			_, why = Dungeons.QuestFor(q)
 		end
-		local unavailable = why == "class" or why == "race" or why == "profession" or why == "faction"
+		local unavailable = why == "class" or why == "race" or why == "profession" or why == "spell" or why == "faction"
 		if not unavailable or q.id == focus or inLog(K, q.id) then
 			eligible[#eligible + 1] = q
 		end

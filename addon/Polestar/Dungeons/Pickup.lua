@@ -424,10 +424,10 @@ local function hasClass(list, class)
 	return false
 end
 
--- Profession: a quest for a profession the character has not learned (The
--- Demon Forge, Sweet Serenity: blacksmiths; The Spectral Chalice: miners)
--- is offered only to one who has it (Lookup.QuestBlock, as #2118's follow-ups).
-local NOT_YOURS = { faction = true, race = true, class = true, profession = true }
+-- Profession / spell: a quest for a profession or specialization the character
+-- lacks (The Demon Forge, Sweet Serenity: blacksmiths / Weaponsmith; The
+-- Spectral Chalice: miners) is offered only to one who holds it.
+local NOT_YOURS = { faction = true, race = true, class = true, profession = true, spell = true }
 
 -- Whether a chain quest is an errand: nothing to do but talk (no
 -- objectives, and any standing it names already held), given (not by an

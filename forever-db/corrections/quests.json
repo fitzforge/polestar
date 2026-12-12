@@ -2644,6 +2644,48 @@
 		],
 		"note": "The Art of the Armorsmith for the Horde (Okothos Ironrager, Orgrimmar) is every Horde blacksmith's at Blacksmithing 200 and level 40; the merged data limited it to Warriors and Paladins, so the Armorsmith steps of the Blacksmithing guide hid its accept from every other class."
 	},
+	"5305": {
+		"set": {
+			"reqSpell": 9787,
+			"exclSpells": [
+				17039,
+				17041
+			]
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' recordings (#5921): Kilram refuses the sibling weapon mastery quest Snakestone of the Shadow Huntress (5306) without Weaponsmith (9787) or with another weapon mastery"
+		},
+		"note": "Sweet Serenity (5305, Master Hammersmith) requires Weaponsmith (spell 9787) and no competing weapon mastery (Master Swordsmith 17039 or Master Axesmith 17041), not only Blacksmithing 250 (#5921)."
+	},
+	"5306": {
+		"set": {
+			"reqSpell": 9787,
+			"exclSpells": [
+				17039,
+				17040
+			]
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' in-game recordings (#5921): Kilram (11192) refuses Snakestone of the Shadow Huntress (5306) for 10 players (8 established) without Weaponsmith (9787) or with another weapon mastery"
+		},
+		"note": "Snakestone of the Shadow Huntress (5306, Master Axesmith) requires Weaponsmith (spell 9787) and no competing weapon mastery (Master Swordsmith 17039 or Master Hammersmith 17040), not only Blacksmithing 250 (#5921)."
+	},
+	"5307": {
+		"set": {
+			"reqSpell": 9787,
+			"exclSpells": [
+				17040,
+				17041
+			]
+		},
+		"source": {
+			"kind": "recording",
+			"ref": "players' recordings (#5921): Kilram refuses the sibling weapon mastery quest Snakestone of the Shadow Huntress (5306) without Weaponsmith (9787) or with another weapon mastery"
+		},
+		"note": "Corruption (5307, Master Swordsmith) requires Weaponsmith (spell 9787) and no competing weapon mastery (Master Hammersmith 17040 or Master Axesmith 17041), not only Blacksmithing 250 (#5921)."
+	},
 	"5321": {
 		"set": {
 			"objectives": [

@@ -1285,6 +1285,10 @@ function mergeCodex(inputs) {
 			if (int(q.xp) > 0) quests[id].xp = int(q.xp);
 			// The profession it needs (Badlands Reagent Run II 2501: Alchemy 210, #1913): skill line and rank.
 			if (int(q.skill) > 0) Object.assign(quests[id], { skill: int(q.skill), skillLevel: int(q.skillLevel) > 0 ? int(q.skillLevel) : null });
+			// Spell required to take it and spells that bar taking it (#5921: Weaponsmith 9787 and competing masteries).
+			if (int(q.reqSpell) > 0) quests[id].reqSpell = int(q.reqSpell);
+			const exclSpells = Array.isArray(q.exclSpells) ? q.exclSpells.map(int).filter((s) => s > 0) : [];
+			if (exclSpells.length) quests[id].exclSpells = exclSpells;
 			// The standing its rewards need (questRep): an unmet one blocks its reward row.
 			const gate = questRep(q);
 			if (gate) Object.assign(quests[id], { repFaction: gate.faction, repStanding: gate.standing });
