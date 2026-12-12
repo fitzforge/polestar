@@ -2797,3 +2797,70 @@ emit({{ lines = lines, calls = table.concat(calls, ", "), refusal = E.AcceptRefu
 	let fresh_57 = run(57, false);
 	assert!(!fresh_57["calls"].as_str().unwrap().contains("AcceptQuest 92592"), "57: not taken early: {fresh_57}");
 }
+
+// #4283: inside a capital city (Own.CITY_WATERS: Stormwind, Ironforge, Orgrimmar, Thunder Bluff, Darnassus,
+// Undercity), "While you're here" covers the entire capital map rather than stopping at HERE_TOWN / HERE_FAR,
+// while leaving outdoor zones outside the gates untouched and clearing once the player leaves the capital.
+#[test]
+fn while_youre_here_covers_entire_capital_city_4283() {
+	let before = r#"
+local w = stub.world
+w.addMap(1453, { name = "Stormwind City", c = 0, left = 1380.971, right = 36.701, top = -8278.851, bottom = -9175.205 })
+w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 946.875, right = -2521.875, top = -7966.667, bottom = -10279.167 })
+w.race, w.raceName, w.faction, w.class = "Human", "Human", "Alliance", "MAGE"
+w.level = 20
+w.resting = true
+w.moveTo(1453, 66.3, 62.1)
+"#;
+	let guide = r#"
+assert(Polestar.RegisterGuide({
+	id = "test/sw-capital", pack = "test", title = "Stormwind capital", faction = "Alliance", minLevel = 15, maxLevel = 25,
+	steps = {
+		{ title = "Live step", goals = {
+			{ t = "goto", map = 1429, x = 42.1, y = 65.9 },
+		} },
+		{ title = "Cathedral turn-in", goals = {
+			{ t = "turnin", quest = 1001, title = "Cathedral Report", npc = 12001, npcName = "Bishop Farthing", map = 1453, x = 38.0, y = 26.0 },
+		} },
+		{ title = "Mage Quarter pickup", goals = {
+			{ t = "accept", quest = 1002, title = "Arcane Errand", npc = 12002, npcName = "High Sorcerer Andromath", map = 1453, x = 39.0, y = 84.0 },
+		} },
+		{ title = "Goldshire turn-in", goals = {
+			{ t = "turnin", quest = 1003, title = "Goldshire Report", npc = 12003, npcName = "Marshal Dughan", map = 1429, x = 42.1, y = 65.9 },
+		} },
+	},
+}))
+"#;
+	let script = format!(
+		r#"{TEST_PACK}
+{TEST_SOURCE}
+{guide}
+stub.login()
+{HELPERS}
+w.accept(1001, {{ 1 }}); w.progress(1001, 1, 1)
+w.accept(1003, {{ 1 }}); w.progress(1003, 1, 1)
+stub.fire("QUEST_LOG_UPDATE")
+E.SetGuide("test/sw-capital"); flush()
+local function quests()
+	local out = {{}}
+	for _, row in ipairs(E.GetWhileHereList()) do out[#out + 1] = row.quest end
+	table.sort(out)
+	return table.concat(out, ",")
+end
+local c, x, y = Polestar.Compat.GetPlayerWorldPosition()
+E.WhileHereTick(c, x, y)
+local in_sw = quests()
+-- Leave Stormwind into Elwynn Forest (far from Goldshire too): the Stormwind capital lines clear.
+w.resting = false
+w.moveTo(1429, 75.0, 80.0)
+stub.fire("ZONE_CHANGED_NEW_AREA"); flush()
+c, x, y = Polestar.Compat.GetPlayerWorldPosition()
+E.WhileHereTick(c, x, y)
+local left_sw = quests()
+emit({{ in_sw = in_sw, left_sw = left_sw }})
+"#
+	);
+	let out = emitted(&RunAddon { stubs: vec!["stub_world.lua"], before: before.into(), addons: vec![Addon::name("Polestar")], script, ..Default::default() }).remove(0);
+	assert_eq!(out["in_sw"], json!("1001,1002"), "both distant Stormwind districts show, Elwynn does not: {out}");
+	assert_eq!(out["left_sw"], json!(""), "leaving Stormwind clears the capital lines: {out}");
+}
