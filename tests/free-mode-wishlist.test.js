@@ -270,3 +270,35 @@ emit({ wished = wished, after = { pick = q.pick, wish = q.wish or false } })`);
 	assert.deepEqual(o.wished, { pick: 2, wish: true, upgrade: false });
 	assert.deepEqual(o.after, { pick: 1, wish: false });
 });
+
+test('in Gear advice, the reward pick stands under the wish list switch, Use Forever Leveling BiS beside it', () => {
+	// The real settings page (Polestar_Options/Gear/Options.lua), Forever Leveling BiS installed and the switch on:
+	// children open in the left column under their parent's line, so the switch starts its line in that column.
+	const ALL = ['Core/Core.xml', 'Theme/Theme.xml', 'Nav/Nav.xml', 'Quests/Quests.xml', 'Gear/Gear.xml', 'Maps/Maps.xml',
+		'QoL/QoL.xml', 'Lookup/Lookup.xml', 'Dungeons/Dungeons.xml', 'UI/UI.xml', 'Rares/Rares.xml', 'Alts/Alts.xml'];
+	const [o] = runAddon({
+		stubs: ['stub_world.lua', 'stub_ui.lua'],
+		addons: [{ name: 'Polestar', files: ALL }],
+		script: `stub.addonsLoaded.ForeverLevelingBiS = true
+			Polestar.UI.LoadOptions()
+			uistub.install()
+			stub.login()
+			Polestar.Set("free.wishlist", true)
+			Polestar.UI.ShowOptions("questing")
+			local O = Polestar.UI.Options
+			O.Select("questing", Polestar.L["Rewards & gear"])
+			local r = O.Controls("questing", Polestar.L["Rewards & gear"])
+			local function at(w)
+				if not w then return { shown = false } end
+				local _, _, _, x = w:GetPoint(1)
+				return { x = x, top = w.psTop, shown = w:IsShown() }
+			end
+			emit({ wish = at(r["free.wishlist"]), pick = at(r["free.wishlistReward"]), flb = at(r["gear.useFlbis"]) })`,
+	}).emitted;
+	assert.equal(o.wish.shown, true, JSON.stringify(o));
+	assert.equal(o.pick.shown, true, 'the switch on: its child shows');
+	assert.equal(o.flb.top, o.wish.top, 'Use Forever Leveling BiS on the switch\'s line');
+	assert.ok(o.flb.x > o.wish.x, 'beside it, in the right column');
+	assert.ok(o.pick.top > o.wish.top, 'the reward pick under the switch\'s line');
+	assert.equal(o.pick.x, o.wish.x + 24, 'in the switch\'s column, indented as a child');
+});

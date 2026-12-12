@@ -1283,7 +1283,8 @@ fn the_reward_pick_s_click_hint_reads_on_the_game_s_tooltip_in_a_light_look() {
 fn options_the_gear_advice_on_questing_with_the_class_spec_dropdown_registered_once() {
 	// The rows are the settings' addon's (Polestar_Options/Gear/Options.lua), run here as it loads: one section, the
 	// feature's switch in its header, the comparison's threshold and pairing beside the rest, and Free mode's wish
-	// list switch beside the other Forever Leveling BiS row (its reward pick a child row of it).
+	// list switch beside the other Forever Leveling BiS row, before it so its child row (its reward pick) stands
+	// under it in the left column.
 	let file = forge_addontest::run::addons_dir().join("Polestar_Options/Gear/Options.lua").to_string_lossy().into_owned();
 	let out = run(
 		&[
@@ -1318,8 +1319,8 @@ fn options_the_gear_advice_on_questing_with_the_class_spec_dropdown_registered_o
 			"gear.enabled=header:help",
 			"gear.spec.WARRIOR=dropdown:help",
 			"gear.mode.WARRIOR=dropdown:help",
-			"gear.useFlbis=toggle:help",
 			"free.wishlist=toggle:help",
+			"gear.useFlbis=toggle:help",
 			"Adjust weights=button:help",
 			"Manage custom weights=button:help",
 			"gear.tooltip=toggle:help",
