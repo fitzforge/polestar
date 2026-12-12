@@ -12,11 +12,16 @@ local I = ns and ns.ThemeInternal
 if not (Theme and I and Theme.METRICS) then return end
 
 -- The client's sizes (the Settings panel's rows and controls, the 14-high
--- status bar). A tab's title ends 6 clear of its close (guideTabClosePad: the
--- room kept right of the text for the close, 3 in from the tab's side, and the
--- gap): the red button's 14 in Classic, bare 9-unit glyphs in Forever and
--- Blizzard. Classic's red button rests at full strength (guideTabCloseRest),
--- as the game draws it; faded it went to mud.
+-- status bar); WoW Forever's guide window keeps its rows and the lit goal
+-- clear of its bronze border (#306), its tab strip is 30 high so the
+-- Settings tab outlines stand clear of the window's edge (#312, GameSkins'
+-- tabClear), and a tab's close button and text stay inside its outline, 5
+-- in from the tab's sides (guideTabInset: GameSkins' tabGap). A tab's title
+-- ends 6 clear of its close (guideTabClosePad: the room kept right of the
+-- text for the close, 3 in from the tab's side, and the gap): the red
+-- button's 14 in WoW Forever and Classic, Blizzard's 9-unit glyph. Classic's
+-- red button rests at full strength (guideTabCloseRest), as the game draws
+-- it; faded it went to mud.
 local GAME_ROLES = { hero = { "semibold", 24 } }
 local GAME_METRICS = {
 	row = 28, menuRow = 22, menuPad = 6, menuWidth = 260, servicesWidth = 290,
@@ -38,8 +43,9 @@ end
 -- forever/blizzard (top border sits ~1-4px above y = 0) and a thicker tooltip
 -- rope edge in classic; legendEdge/legendEdgeY tell W.LegendHeader where to
 -- break the card's top border (#4312).
-METRICS.forever = setmetatable({ guidePad = 10, guideTabClosePad = 22, guideTitleSpace = 12, legendEdge = 6, legendEdgeY = 5 }, { __index = GAME_METRICS })
-METRICS.blizzard = setmetatable({ guideTabClosePad = 22, legendEdge = 6, legendEdgeY = 5 }, { __index = GAME_METRICS })
+METRICS.forever = setmetatable({ guidePad = 18, guideLitInset = 10, guideRowPad = 4, guideCheckIn = 10, guideCheckMiddle = true, guideTabs = 30,
+	guideTabInset = 3, legendEdge = 6, legendEdgeY = 5 }, { __index = GAME_METRICS })
+METRICS.blizzard = setmetatable({ guideTabClosePad = 22, guideTabInset = 3, legendEdge = 6, legendEdgeY = 5 }, { __index = GAME_METRICS })
 METRICS.classic = setmetatable({ guideTabCloseRest = 1, legendEdge = 8, legendEdgeY = 2 }, { __index = GAME_METRICS })
 
 -- Each game look's waypoint arrow and map pins: its dart and the medallion

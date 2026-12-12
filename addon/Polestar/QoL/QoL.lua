@@ -83,6 +83,7 @@ local defaults = {
 	stepGossip = true,       -- pick the gossip option the live step asks for, open goods or training for its buy and train goals (QoL/Gossip.lua)
 	autoBind = false,        -- bind the Hearthstone at the step's innkeeper
 	autoReplaceEnchant = false, -- answer "Replace enchant?" on your own gear (QoL/Enchant.lua, #3126)
+	disenchantTooltip = true, -- "Disenchants into: ..." on item tooltips for Enchanters (QoL/Disenchant.lua, #5901)
 	deathHelper = true,
 	breathWarning = false,   -- red screen edge, sound and taskbar flash as breath runs out (QoL/Breath.lua)
 	breathWarningSound = true, -- the breath warning's raid-warning sound (QoL/Breath.lua)
@@ -108,6 +109,7 @@ ns.RegisterDefaults("qol", defaults)
 local paths = {}
 -- Setting "qol.<key>" as a boolean.
 function QoL.On(key)
+	if ns.LiteMode and ns.LiteMode() then return false end
 	local p = paths[key]
 	if not p then
 		p = "qol." .. key
@@ -172,7 +174,7 @@ ns.OnInit(function()
 end)
 
 ns.On("SETTING_CHANGED", function(path)
-	if not initialized or not (path == "" or path == "qol" or path:sub(1, 4) == "qol.") then return end
+	if not initialized or not (path == "" or path == "qol" or path == "ui" or path == "ui.mode" or path:sub(1, 4) == "qol.") then return end
 	for i = 1, #watches do sync(watches[i]) end
 end)
 
@@ -304,13 +306,50 @@ local function logVersionNow()
 	return logVersion
 end
 
--- Recompute fn once on the next frame after any number of calls. The
--- refresh runs from a timer of its own, with its errors caught and noted as
--- ns.Safe does, but in the moment it finds (ns.Moment): the refreshes of one
--- frame then share the step view the first of them builds (QoL.CurrentStep,
--- Engine.GetStepView shared). Anything between them that changes what the
--- view shows (a game event, a message, an Engine request, another timer of
--- Polestar's) starts a new moment, and the next refresh builds a fresh one.
+-- The refreshes asked for (QoL.Coalesce) run in one pass on the next frame,
+-- in the order asked, for at most QoL.PASS_MS of it (debugprofilestop); the
+-- rest run first in the next frame's pass, and so on. A kill and its loot
+-- ask for most of them in the same frame or two (the step key and item
+-- buttons, the bag glow, quest loot, bag space, gear, restock), at 2-8 ms
+-- each in the client: all in one frame stuttered (0.4.5 RC3, Fitz's
+-- probe). One always runs, so the pass never stalls. A refresh asked while
+-- the pass runs waits for the next one, as its own C_Timer.After(0) did. The
+-- pass is the client's timer, not ns.Safe's: no new moment (ns.Moment)
+-- between the refreshes of one pass.
+QoL.PASS_MS = 2
+local passQueue, passFirst, passLast, passArmed = {}, 1, 0, false
+local pass
+local function armPass()
+	if passArmed then return end
+	passArmed = true
+	C_Timer.After(0, pass)
+end
+pass = function()
+	passArmed = false
+	local stop = passLast
+	local clock = debugprofilestop
+	local start = clock and clock()
+	while passFirst <= stop do
+		local run = passQueue[passFirst]
+		passQueue[passFirst] = nil
+		passFirst = passFirst + 1
+		ns.SafeCall(run)
+		if start and clock() - start >= QoL.PASS_MS then break end
+	end
+	if passFirst > passLast then
+		passFirst, passLast = 1, 0
+	else
+		armPass()
+	end
+end
+
+-- Recompute fn once, in the next pass (above), after any number of calls.
+-- The refresh runs with its errors caught and noted as ns.Safe does, but in
+-- the moment it finds (ns.Moment): the refreshes of one pass then share the
+-- step view the first of them builds (QoL.CurrentStep, Engine.GetStepView
+-- shared). Anything between them that changes what the view shows (a game
+-- event, a message, an Engine request, another timer of Polestar's) starts a
+-- new moment, and the next refresh builds a fresh one.
 -- A kill's burst asked for two views, one per refresh (#2555).
 -- -> soon(), and onLog() for QUEST_LOG_REFRESH. Many client log updates
 -- leave the step unchanged (several per kill, some per loot, fifty in a
@@ -336,11 +375,13 @@ function QoL.Coalesce(fn)
 	end
 	-- The perf probe's report names each by the line that made it.
 	ns.NoteMadeAt(run, ADDON .. "/QoL/QoL.lua")
-	local function due() ns.SafeCall(run) end
 	local function schedule()
 		if scheduled then return end
 		scheduled = true
-		if C_Timer and C_Timer.After then C_Timer.After(0, due) else run() end
+		if not (C_Timer and C_Timer.After) then return run() end
+		passLast = passLast + 1
+		passQueue[passLast] = run
+		armPass()
 	end
 	return function()
 		other = true

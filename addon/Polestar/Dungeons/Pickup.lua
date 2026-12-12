@@ -346,6 +346,8 @@ function Dungeons.StartDrops(key, pq, rec)
 	local id = startItemOf(pq, rec)
 	local item = id and C.Item(id)
 	if not item then return nil end
+	local wing, parent = Dungeons.Profile(key)
+	local side = wing and (wing.codexWing or wing.base or (wing.activity and wing.id))
 	local out = { item = id, itemName = item.name, inside = {}, outside = {} }
 	for _, src in ipairs(item.sources or {}) do
 		local kind, sid, r
@@ -357,8 +359,10 @@ function Dungeons.StartDrops(key, pq, rec)
 		if r then
 			local d = { kind = kind, id = sid, name = r.name, chance = src.chance, spawns = r.spawns, faction = r.faction,
 				requiresQuests = src.requiresQuests }
-			if (src.instance or r.instance) == key then
-				out.inside[#out.inside + 1] = d
+			if (src.instance or r.instance) == (parent or key) then
+				if not side or not r.wing or r.wing == side then
+					out.inside[#out.inside + 1] = d
+				end
 			elseif not (src.instance or r.instance) and r.spawns and #r.spawns > 0 then
 				out.outside[#out.outside + 1] = d
 			end
@@ -2004,6 +2008,7 @@ function Dungeons.RunPlan(key, plan)
 	if type(plan) ~= "table" then return nil end
 	local C, Lk = ns.Codex, LK()
 	local p = Lk.PlayerInfo()
+	local instance = Dungeons.ParentKey(key)
 	-- One nothing gives (no NPC, object or item starts it: Blackfathom Deeps' second Amongst the Ruins, 908,
 	-- beside the one Je'neu Sancrea gives) is no chain either.
 	local function given(r)
@@ -2038,11 +2043,11 @@ function Dungeons.RunPlan(key, plan)
 	local function after(ph) return ph == 0 and 2 or ph end
 	for _, t in ipairs(plan.take or {}) do
 		local r = t.rec or C.Quest(t.quest.id)
-		if r and not seen[r.id] then add(r, after((phases(r, 0, key)))) end
+		if r and not seen[r.id] then add(r, after((phases(r, 0, instance)))) end
 	end
 	for _, pq in ipairs(plan.carried or {}) do
 		local r = C.Quest(pq.id)
-		if r and not seen[r.id] then add(r, after((phases(r, 0, key, true)))) end
+		if r and not seen[r.id] then add(r, after((phases(r, 0, instance, true)))) end
 	end
 	-- What the guide hands in before the way in counts as behind from the start (phase 0): the takes'
 	-- prerequisites and the key or attunement steps (Naxxramas: The Dread Citadel before Omarion's Handbook,
@@ -2077,14 +2082,15 @@ function Dungeons.RunPlan(key, plan)
 		end
 		for _, pq in ipairs(Dungeons.Quests(key) or {}) do cand[#cand + 1] = C.Quest(pq.id) end
 		for _, f in ipairs(cand) do
-			if f and not seen[f.id] and not late[f.id] and takeable(f) and sideInstance(f, "start") == key and ready(f) then
-				local ph = phases(f, avail(f, P), key)
+			if f and not seen[f.id] and not late[f.id] and takeable(f) and sideInstance(f, "start") == instance and ready(f)
+				and (instance == key or Dungeons.Quest(key, f.id, true)) then
+				local ph = phases(f, avail(f, P), instance)
 				if ph <= 2 then
 					add(f, ph)
 					grew = true
 				else
 					late[f.id] = true
-					lateOrder[#lateOrder + 1] = { r = f, where = key }
+					lateOrder[#lateOrder + 1] = { r = f, where = instance }
 				end
 			end
 		end
@@ -2109,7 +2115,7 @@ function Dungeons.RunPlan(key, plan)
 				if where then
 					anchors[#anchors + 1] = { r = f, where = where }
 				elseif from.hops < CHAIN_GAP then
-					PH[f.id] = phases(f, avail(f, PH), key)
+					PH[f.id] = phases(f, avail(f, PH), instance)
 					frontier[#frontier + 1] = { r = f, hops = from.hops + 1 }
 				end
 			end
@@ -2121,7 +2127,7 @@ function Dungeons.RunPlan(key, plan)
 		if not seen[a.r.id] then
 			local where = a.where
 			local ph = {}
-			if where == key then for id, v in pairs(PH) do ph[id] = v end end
+			if where == instance then for id, v in pairs(PH) do ph[id] = v end end
 			local nodes, parent, gap, keep = { a.r }, {}, { [a.r.id] = 0 }, {}
 			local last, j = 0, 0
 			while j < #nodes do
@@ -2147,7 +2153,7 @@ function Dungeons.RunPlan(key, plan)
 					end
 				end
 			end
-			local runs = where == key and last - 1 or last
+			local runs = where == instance and last - 1 or last
 			local title = ns.Compat.GetQuestTitle(a.r.id) or a.r.title
 			-- One chain a title: a quest's class variants (Dire Maul's Libram of Rapidity) are one.
 			if runs > 0 and not titles[title] then
@@ -2824,12 +2830,110 @@ local function titleTwice(a, b)
 end
 -- open: the route has no fixed end (several dungeons' pick-ups, Dungeons.PickupsGuide): it ends at its
 -- last stop, and the order is kept as CharState().dungeonPickups[key]. start: where it starts instead of
+local function hasEliteGoal(goals)
+	for _, g in ipairs(goals or {}) do
+		if type(g.group) == "table" and g.group.kind == "elite" then return true end
+	end
+	return false
+end
+
+-- Per-quest `when group` gates for outdoor elite prerequisites (#5090):
+--   gates[questId] -> sorted list of elite prerequisite quest IDs (or nil)
+local function eliteGates(plan, whole)
+	local recById, sets = {}, {}
+	local function addGate(qid, gid)
+		local s = sets[qid]
+		if not s then
+			s = {}
+			sets[qid] = s
+		end
+		if not s[gid] then
+			s[gid] = true
+			return true
+		end
+		return false
+	end
+	for _, s in ipairs(whole) do
+		if s.work and s.rec then
+			recById[s.rec.id] = s.rec
+			if hasEliteGoal(s.work.goals) then addGate(s.rec.id, s.rec.id) end
+		elseif s.giver then
+			for _, t in ipairs(s.accepts or {}) do
+				if t.rec then recById[t.quest.id] = t.rec end
+			end
+		elseif s.rec then
+			recById[s.rec.id] = s.rec
+			if hasEliteGoal(s.step and s.step.goals) then addGate(s.rec.id, s.rec.id) end
+		end
+	end
+	for _, t in ipairs(plan.take or {}) do
+		if t.rec then recById[t.quest.id] = t.rec end
+		for _, r in ipairs(t.pre or {}) do recById[r.id] = r end
+	end
+	if not next(sets) then return {} end
+	local changed = true
+	while changed do
+		changed = false
+		for qid, rec in pairs(recById) do
+			for _, pid in ipairs(rec.pre or {}) do
+				if sets[pid] then
+					for gid in pairs(sets[pid]) do
+						if addGate(qid, gid) then changed = true end
+					end
+				end
+			end
+			local any = rec.preAny
+			if type(any) == "table" and #any > 0 then
+				local free = false
+				for _, pid in ipairs(any) do
+					if done(pid) or (recById[pid] and not sets[pid]) then
+						free = true
+						break
+					end
+				end
+				if not free then
+					for _, pid in ipairs(any) do
+						if sets[pid] then
+							for gid in pairs(sets[pid]) do
+								if addGate(qid, gid) then changed = true end
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+	local out = {}
+	for qid, s in pairs(sets) do
+		local list = {}
+		for gid in pairs(s) do list[#list + 1] = gid end
+		table.sort(list)
+		out[qid] = list
+	end
+	return out
+end
+
+local function gateKey(list)
+	if not list or #list == 0 then return "" end
+	local out = {}
+	for i, gid in ipairs(list) do out[i] = tostring(gid) end
+	return table.concat(out, ",")
+end
+
+local function gateWhen(list)
+	if not list or #list == 0 then return nil end
+	local w = {}
+	for i, gid in ipairs(list) do w[i] = { k = "group", q = gid } end
+	return w
+end
+
 -- the player (the instance's door, for a dungeon to go inside once first, #5278).
 local function route(key, plan, outside, open, start)
 	local from = start or ns.PlayerPoint()
 	local whole = stopsOf(plan, from, outside)
 	local finish = not open and finishOf(plan) or nil
 	local stops, parts = splitStops(whole, from)
+	local gates = eliteGates(plan, stops)
 	local cached = cachedTravel()
 	local opts = { travel = cached }
 	if from then
@@ -2854,30 +2958,48 @@ local function route(key, plan, outside, open, start)
 	for _, i in ipairs(order) do
 		local s = stops[i]
 		if s.kind == "giver" then
-			local u = { npcKey = s.giverKey, lone = true, title = s.giver.name or L["Quest giver"], goals = {} }
-			if s.giver.kind == "drop" then u.goals[#u.goals + 1] = collectGoal(s.giver) end
+			-- Split accepts with different `when group` gates into separate steps (#5090).
+			local groups, byGate = {}, {}
 			for _, t in ipairs(s.accepts) do
-				-- A carried quest (plan.fetch) only collects its items here.
-				local a = not t.fetch and acceptGoal(t.quest, t.rec, s.giver) or nil
-				if a then
-					-- How a quest with no work step is done beyond its rows (the Codex's `how`: Data Rescue's
-					-- first punch card terminal, outside Gnomeregan), under its accept, where compact mode shows it too.
-					local how = t.rec and type(t.rec.how) == "string" and t.rec.how ~= "" and not worked[t.quest.id] and t.rec.how or nil
-					if how then a.note = a.note and (a.note .. " " .. how) or how end
-					u.goals[#u.goals + 1] = a
+				local gl = gates[t.quest.id]
+				local gk = gateKey(gl)
+				local grp = byGate[gk]
+				if not grp then
+					grp = { key = gk, list = gl, accepts = {} }
+					byGate[gk] = grp
+					groups[#groups + 1] = grp
 				end
-				for _, g in ipairs(atGiver(t.rec, s.giver)) do u.goals[#u.goals + 1] = g end
-				-- One quest several NPCs give: the step is named after it, not after
-				-- the giver the Engine may pick another over (#3368).
-				if a and a.candidates and #s.accepts == 1 then u.title = t.quest.title or (t.rec and t.rec.title) or u.title end
+				grp.accepts[#grp.accepts + 1] = t
 			end
-			units[#units + 1] = u
+			for _, grp in ipairs(groups) do
+				local u = { npcKey = s.giverKey, lone = true, title = s.giver.name or L["Quest giver"], goals = {},
+					gateKey = grp.key, when = gateWhen(grp.list) }
+				if s.giver.kind == "drop" then u.goals[#u.goals + 1] = collectGoal(s.giver) end
+				for _, t in ipairs(grp.accepts) do
+					-- A carried quest (plan.fetch) only collects its items here.
+					local a = not t.fetch and acceptGoal(t.quest, t.rec, s.giver) or nil
+					if a then
+						-- How a quest with no work step is done beyond its rows (the Codex's `how`: Data Rescue's
+						-- first punch card terminal, outside Gnomeregan), under its accept, where compact mode shows it too.
+						local how = t.rec and type(t.rec.how) == "string" and t.rec.how ~= "" and not worked[t.quest.id] and t.rec.how or nil
+						if how then a.note = a.note and (a.note .. " " .. how) or how end
+						u.goals[#u.goals + 1] = a
+					end
+					for _, g in ipairs(atGiver(t.rec, s.giver)) do u.goals[#u.goals + 1] = g end
+					-- One quest several NPCs give: the step is named after it, not after
+					-- the giver the Engine may pick another over (#3368).
+					if a and a.candidates and #grp.accepts == 1 then u.title = t.quest.title or (t.rec and t.rec.title) or u.title end
+				end
+				units[#units + 1] = u
+			end
 			last = nil
 		elseif s.kind == "work" then
 			-- The quest's work out in the world: its goals as a step of their own.
 			local goals = {}
 			for _, g in ipairs(s.work.goals) do goals[#goals + 1] = g end
-			units[#units + 1] = { quest = s.rec.id, title = s.work.title, goals = goals, note = s.work.note }
+			local gl = gates[s.rec.id]
+			units[#units + 1] = { quest = s.rec.id, title = s.work.title, goals = goals, note = s.work.note,
+				gateKey = gateKey(gl), when = gateWhen(gl) }
 			last = nil
 		else
 			local r = s.rec
@@ -2895,8 +3017,9 @@ local function route(key, plan, outside, open, start)
 				u = last
 				u.lone = false
 			else
+				local gl = gates[r.id]
 				u = { quest = r.id, title = (s.step and s.step.title) or r.title, goals = {}, npcKey = s.npcKey,
-					lone = s.kind == "a" or s.kind == "t" }
+					lone = s.kind == "a" or s.kind == "t", gateKey = gateKey(gl), when = gateWhen(gl) }
 				units[#units + 1] = u
 			end
 			u.kind = s.kind
@@ -2950,11 +3073,12 @@ local function route(key, plan, outside, open, start)
 		end
 		local join = u.lone and prev and ((prev.lone and prev.npcKey and prev.npcKey == u.npcKey) or sameStop(prev.step.goals, u.goals))
 			and not titleTwice(prev.step.goals, u.goals)
+			and (prev.gateKey or "") == (u.gateKey or "")
 		if join then
 			for _, g in ipairs(u.goals) do prev.step.goals[#prev.step.goals + 1] = g end
 			if u.note then prev.step.note = prev.step.note and (prev.step.note .. " " .. u.note) or u.note end
 		else
-			local step = { title = (u.lone and u.quest and name) or u.title, goals = u.goals, note = u.note }
+			local step = { title = (u.lone and u.quest and name) or u.title, goals = u.goals, note = u.note, when = u.when }
 			steps[#steps + 1] = step
 			u.step = step
 			prev = u

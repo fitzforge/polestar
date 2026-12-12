@@ -660,18 +660,7 @@ if O and O.PresetCards and O.Ref then
 		{ value = "large", label = L["Large"], set = large, draw = drawTrackerCard,
 			help = L["Every tracker bigger, its text with it."] },
 	}
-	local function off(key) return function() return not ns.Get(key) end end
-	local ESSENTIALS = L["Essentials"]
-	register({ tab = ESSENTIALS, lead = true, section = L["Presets"], preview = function(view) return TR.Preview(view, "all") end,
+	local PRESETS_TAB = L["Presets"]
+	register({ tab = PRESETS_TAB, lead = true, section = L["Presets"], preview = function(view) return TR.Preview(view, "all") end,
 		controls = { O.PresetCards({ presets = PRESETS }) } })
-	register({ tab = ESSENTIALS, section = L["Trackers"], jump = { tab = TRAVEL, section = L["Flight timer"] }, controls = {
-		R("slider", "trackers.flight.scale", { label = L["Flight timer"], disabled = off("maps.flightTimer"), extras = { R("toggle", "maps.flightTimer") } }),
-		R("slider", "trackers.instances.scale", { label = L["Instance tracker"], disabled = off("maps.instances"), extras = { R("toggle", "maps.instances") } }),
-		R("slider", "trackers.party.scale", { label = L["Party panel"], disabled = off("party.panel"), extras = { R("toggle", "party.panel") } }),
-		R("slider", "trackers.dungeon.scale", { label = L["Dungeon tracker"], disabled = function() return TR.Get("dungeon", "enabled") == false end,
-			extras = { R("toggle", "trackers.dungeon.enabled") } }),
-		R("dropdown", "trackers.flight.format"),
-		R("slider", "trackers.journey.rows", { label = L["Journey"], disabled = off("nav.journeySteps"), extras = { R("toggle", "nav.journeySteps", { label = L["Journey"] }) } }),
-		R("toggle", "qol.xpTargetMark", { label = L["Guide level"] }),
-	} })
 end

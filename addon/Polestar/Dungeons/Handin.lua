@@ -908,6 +908,7 @@ end
 -- counts it whatever is done by now, and run, of: the run of `where` it is done in, of how many
 -- (Dungeons.ChainRun's rest, run and of); without them, this quest alone in the next run.
 local function nextRun(rec, where, key)
+	key = Dungeons.ParentKey(key)
 	local title = ns.Compat.GetQuestTitle(rec.id) or rec.title
 	local run, of, _, rest = Dungeons.ChainRun(rec.id)
 	local n, xp
@@ -928,7 +929,7 @@ local function startOf(keys)
 	if #keys > 1 and ns.Compat.IsInInstance() then
 		local here = Dungeons.Run and Dungeons.Run.Key and Dungeons.Run.Key()
 		for _, k in ipairs(keys) do
-			if k == here then return startPoint(k) end
+			if Dungeons.ParentKey(k) == here then return startPoint(k) end
 		end
 	end
 	return startPoint(keys[1])

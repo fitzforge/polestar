@@ -250,17 +250,41 @@ local layoutId, layoutHooks
 -- settings show it. A setting the player set keeps its value.
 local liveDefaults
 local function applyDefaults(defs)
-	if not ns.SetLayoutDefaults then return end
+	if not ns.SetLayoutDefaults then return nil end
 	local paths, old = {}, {}
 	for p in pairs(liveDefaults or {}) do paths[p] = true end
 	for p in pairs(defs or {}) do paths[p] = true end
 	for p in pairs(paths) do old[p] = ns.Get(p) end
 	ns.SetLayoutDefaults(defs)
 	liveDefaults = defs
+	local changed
 	for p in pairs(paths) do
-		local v = ns.Get(p)
-		if v ~= old[p] and ns.Fire then ns.Fire("SETTING_CHANGED", p, v) end
+		if ns.Get(p) ~= old[p] then
+			changed = changed or {}
+			changed[#changed + 1] = p
+		end
 	end
+	return changed
+end
+
+-- Announce every changed default key on SETTING_CHANGED (the layout defaults
+-- contract) inside Theme's batch so Theme.Refresh, GuideFrame and Widgets
+-- coalesce into a single pass at the end instead of repainting once per key.
+-- -> true when Theme.Refresh already ran at batch end.
+local function fireDefaults(changed)
+	if not (changed and #changed > 0 and ns.Fire) then return false end
+	if #changed == 1 then
+		local p = changed[1]
+		ns.Fire("SETTING_CHANGED", p, ns.Get(p))
+		return Theme.IsLook ~= nil and Theme.IsLook(p) and not (ns.SettingLive and ns.SettingLive())
+	end
+	local _, _, refreshed = I.batch(function()
+		for i = 1, #changed do
+			local p = changed[i]
+			ns.Fire("SETTING_CHANGED", p, ns.Get(p))
+		end
+	end)
+	return refreshed == true
 end
 
 -- A layout's hook or its onApply or onLeave failed: noted, and the layout is
@@ -273,7 +297,7 @@ local function failLayout(id, err)
 	if ns.NoteError then ns.NoteError(format("layout %s (%s): %s", tostring(id), l and tostring(l.addon) or "?", tostring(err))) end
 	if layoutId == id then
 		layoutId, layoutHooks = nil, nil
-		applyDefaults(nil)
+		fireDefaults(applyDefaults(nil))
 		if ns.After then ns.After(0, function() Theme.Refresh() end) end
 	end
 end
@@ -548,17 +572,27 @@ function Theme.LoadInstalledSkins()
 end
 
 -- The saved skin and scheme, and the player's pick, from an addon not loaded
--- yet: load it (it registers, and the choice shows).
-local function wantSaved()
-	local skin, scheme = get("ui.skin"), get("ui.scheme")
-	if type(skin) == "string" and not SKINS[skin] then Theme.LoadSkinAddon(skin) end
-	if type(scheme) == "string" and not SCHEME_INFO[scheme] and scheme ~= "ellesmere" then Theme.LoadSkinAddon(scheme) end
+-- yet: load it (it registers, and the choice shows). The arrow's own skin
+-- and scheme too (nav.arrowTheme, nav.arrowScheme; "" is the windows').
+local function wantSkin(skin)
+	if type(skin) == "string" and skin ~= "" and not SKINS[skin] then Theme.LoadSkinAddon(skin) end
 end
+local function wantScheme(scheme)
+	if type(scheme) == "string" and scheme ~= "" and not SCHEME_INFO[scheme] and scheme ~= "ellesmere" then Theme.LoadSkinAddon(scheme) end
+end
+local function wantSaved()
+	if ns.IsLoggedIn and not ns.IsLoggedIn() then return end
+	wantSkin(get("ui.skin"))
+	wantScheme(get("ui.scheme"))
+	wantSkin(get("nav.arrowTheme"))
+	wantScheme(get("nav.arrowScheme"))
+end
+I.ensureSaved = wantSaved
 if ns.OnLogin then ns.OnLogin(wantSaved) end
 if ns.On then
 	ns.On("SETTING_CHANGED", function(path)
-		if path == "ui.skin" or path == "ui.scheme" or path == "ui" or path == "" then
-			if not (ns.IsLoggedIn and not ns.IsLoggedIn()) then wantSaved() end
+		if path == "ui.skin" or path == "ui.scheme" or path == "nav.arrowTheme" or path == "nav.arrowScheme" or path == "ui" or path == "nav" or path == "" then
+			wantSaved()
 		end
 	end)
 end
@@ -603,10 +637,10 @@ local function switchLayout()
 	local want = get("ui.layout")
 	local l = type(want) == "string" and not LAYOUT_FAILED[want] and LAYOUTS[want] or nil
 	local id = l and want or nil
-	if id == layoutId then return false end
+	if id == layoutId then return false, false end
 	local was = layoutId and LAYOUTS[layoutId]
 	layoutId, layoutHooks = id, l and l.hooks or nil
-	applyDefaults(l and l.defaults or nil)
+	local changed = applyDefaults(l and l.defaults or nil)
 	-- The layout leaving: onLeave(id, parts, live) once per guide window it
 	-- dressed, the live window's parts first, then each copy's that draws
 	-- with the layout in use (UI.GuideFrame.copies); once with no parts
@@ -633,18 +667,27 @@ local function switchLayout()
 		local ok, err = pcall(l.onApply, l.id)
 		if not ok then failLayout(l.id, err) end
 	end
-	return true
+	local refreshed = fireDefaults(changed)
+	return true, refreshed
 end
 -- The checks call it when the saved layout registers (its addon loaded late).
 I.layoutRegistered = function(id)
-	if get("ui.layout") == id and not (ns.IsLoggedIn and not ns.IsLoggedIn()) and switchLayout() then Theme.Refresh() end
+	if get("ui.layout") == id and not (ns.IsLoggedIn and not ns.IsLoggedIn()) then
+		I.batch(function()
+			local changed = switchLayout()
+			if changed and I.markRefresh then I.markRefresh() end
+		end)
+	end
 end
 
 -- The saved layout: its addon loaded when it is not yet, and put in use.
 local function wantLayout()
 	local id = get("ui.layout")
 	if type(id) == "string" and not LAYOUTS[id] then Theme.LoadLayoutAddon(id) end
-	if switchLayout() then Theme.Refresh() end
+	I.batch(function()
+		local changed = switchLayout()
+		if changed and I.markRefresh then I.markRefresh() end
+	end)
 end
 if ns.OnLogin then ns.OnLogin(wantLayout) end
 if ns.On then
@@ -662,7 +705,10 @@ function Theme.SetLayout(id)
 		local ok, why = Theme.LoadLayoutAddon(id)
 		if not ok then return false, why end
 	end
-	ns.Set("ui.layout", id or nil)
+	local ok, err = I.batch(function()
+		ns.Set("ui.layout", id or nil)
+	end)
+	if not ok then error(err, 0) end
 	return true
 end
 

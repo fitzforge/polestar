@@ -1,0 +1,5 @@
+{
+	"_about": "The release data the self-hosted runners must have (docs/CI.md, \"Reference data\"): the live release's data/forever and its Codex, named by their build time (data/forever/meta.json and Polestar_Codex/Meta.lua builtAt). The post-merge gates refuse other data. Updated with each release (RELEASING.md, step 11).",
+	"release": "0.4.5",
+	"builtAt": "2026-12-09T12:57:44.000Z"
+}

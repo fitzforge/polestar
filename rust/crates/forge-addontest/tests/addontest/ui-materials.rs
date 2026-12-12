@@ -217,3 +217,124 @@ fn the_shopping_list_totals_the_materials_it_has_prices_for_4274() {
 	let all = out["all"].as_str().unwrap();
 	assert!(all.starts_with("Materials: about ") && !all.contains(" of "), "{all}");
 }
+
+// #3650: a get step warns when the free standard bag slots cannot hold the stacks it still gathers or buys.
+#[test]
+fn get_step_warns_when_bags_cannot_hold_materials_3650() {
+	let out = run(r#"
+		local GF = Polestar.UI.GuideFrame
+		local free = 1
+		C_Container = C_Container or {}
+		C_Container.GetContainerNumFreeSlots = function(bag) return bag == 0 and free or 0, 0 end
+		-- Step 2 gathers 40 Linen Cloth (2 stacks of 20 = 2 slots needed).
+		E.Goto(2); stub.advance(0.5)
+		local function warn()
+			GF.Render(); GF.Layout()
+			local f = GF.RegionFrame("get")
+			local bw = f and rawget(f, "BagWarn")
+			return bw and bw:IsShown() and plain(bw.Text:GetText()) or false
+		end
+		r.short = warn()
+		free = 0
+		r.full = warn()
+		free = 2
+		r.enough = warn()
+		"#);
+	assert_eq!(out["short"], json!("Needs 2 bag slots (1 free)"));
+	assert_eq!(out["full"], json!("Needs 2 bag slots (bags are full)"));
+	assert_eq!(out["enough"], json!(false));
+}
+
+#[test]
+fn freeing_unrelated_bag_slot_clears_get_step_warning_automatically_3650() {
+	let out = run(r#"
+		local GF = Polestar.UI.GuideFrame
+		local free = 1
+		C_Container = C_Container or {}
+		C_Container.GetContainerNumFreeSlots = function(bag) return bag == 0 and free or 0, 0 end
+		-- Step 2 gathers 40 Linen Cloth (2 stacks of 20 = 2 slots needed).
+		E.Goto(2); stub.advance(0.5)
+		local function shownWarn()
+			local f = GF.RegionFrame("get")
+			local bw = f and rawget(f, "BagWarn")
+			return bw and bw:IsShown() and plain(bw.Text:GetText()) or false
+		end
+		r.initial = shownWarn()
+		-- Free an unrelated bag slot without touching Linen Cloth: BAG_UPDATE_DELAYED must clear the warning.
+		free = 2
+		stub.fire("BAG_UPDATE_DELAYED"); stub.advance(0.5)
+		r.afterFree = shownWarn()
+		-- Fill bags back up with unrelated items: BAG_UPDATE_DELAYED must show the full warning again.
+		free = 0
+		stub.fire("BAG_UPDATE_DELAYED"); stub.advance(0.5)
+		r.afterFull = shownWarn()
+		"#);
+	assert_eq!(out["initial"], json!("Needs 2 bag slots (1 free)"));
+	assert_eq!(out["afterFree"], json!(false), "freeing an unrelated bag slot clears the warning without manual GF.Render()");
+	assert_eq!(out["afterFull"], json!("Needs 2 bag slots (bags are full)"), "filling unrelated bag slots refreshes the warning automatically");
+}
+
+// #3649: the guide menu's details card shows a Materials row for a profession guide (what you still need), before the
+// guide is loaded, updating as prices, bags or skill rank change, and listing the items on hover.
+#[test]
+fn picker_details_shows_materials_row_for_unloaded_profession_guide_3649() {
+	let out = emitted(&RunAddon {
+		stubs: vec!["stub_world.lua"],
+		before: WORLD.into(),
+		addons: vec![Addon::name("Polestar")],
+		saved: vec![("Polestar".into(), r#"PolestarCharDB = { schema = 1 }"#.into())],
+		script: [
+			TEST_PACK,
+			TEST_SOURCE,
+			GUIDE,
+			"stub.login()",
+			"stub.advance(1)",
+			HELPERS,
+			r#"
+			local P = Polestar.UI.Picker
+			local function matFact()
+				local d = P.detail
+				if not (d and d.facts) then return false, false end
+				for i, f in ipairs(d.facts) do
+					if f[1] == "Materials" then
+						local row = P.details.Facts[i]
+						return plain(f[2]), row and row.Hit and row.Hit.psTipLines or false
+					end
+				end
+				return false, false
+			end
+			Polestar.UI.ShowPicker()
+			P.SetCategory("Professions")
+			P.Select(ID)
+			P.Render()
+			r.loaded = E.GetGuide() and E.GetGuide().id or false
+			r.initial, r.tip = matFact()
+			M.NoteSearch(2318, { { price = 100, quantity = 20 } })
+			r.onePriced = matFact()
+			M.NoteSearch(2592, { { price = 50, quantity = 60 } })
+			r.allPriced = matFact()
+			-- Pass section 1 (Tailoring 75) and put all remaining Wool Cloth in the bags: all in hand.
+			w.learnSkill(197, "Tailoring", 75, 150)
+			P.Render()
+			r.passedSec1 = matFact()
+			w.addItem(2592, 50)
+			P.Render()
+			r.allInHand = matFact()
+			"#,
+			"emit(r)",
+		]
+		.join("\n"),
+		..Default::default()
+	})
+	.remove(0);
+	assert_eq!(out["loaded"], json!(false), "guide is not loaded yet");
+	assert_eq!(out["initial"], "2 to buy, 1 to gather");
+	assert_eq!(out["tip"], json!(["40 Linen Cloth", "10 Light Leather", "50 Wool Cloth"]));
+	let one = out["onePriced"].as_str().unwrap();
+	assert!(one.starts_with("2 to buy, 1 to gather") && one.contains("about ") && one.ends_with("(1 of 2 priced)"), "{one}");
+	let all = out["allPriced"].as_str().unwrap();
+	assert!(all.starts_with("2 to buy, 1 to gather") && all.contains("about ") && !all.contains(" of "), "{all}");
+	let sec1 = out["passedSec1"].as_str().unwrap();
+	assert!(sec1.starts_with("1 to buy") && sec1.contains("about "), "only Wool Cloth left after passing 1-75: {sec1}");
+	assert_eq!(out["allInHand"], "All in hand");
+}

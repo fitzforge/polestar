@@ -928,6 +928,15 @@ test("Burkrum's stock at Splintertree Post has no ammunition or ammo bags (#3189
 	}
 });
 
+// #5894 (Insom): Lookup for Jagged Arrow (11285) in Darnassus led to Ellandrieth (4170), a general goods vendor who
+// does not sell it. Her recorded windows (27 people) and Mydrannul's (4241, 16 people) never list it; Landria (4173),
+// the bow merchant, does and stays on the list.
+test('Jagged Arrow is off the Darnassus general goods vendors, Landria still sells it (#5894)', () => {
+	const gone = corrections.items[11285].removeVendors;
+	for (const npc of [4170, 4241]) assert.ok(gone.includes(npc), `npc ${npc} still sells Jagged Arrow`);
+	assert.ok(!gone.includes(4173), 'Landria keeps it');
+});
+
 test("Champion's Hall quartermasters sell and repair gear, but offer no inn or auction services (#2984, #3168)", () => {
 	for (const npc of [12777, 12782]) assert.deepEqual(corrections.npcs[npc].set.roles, ['repair', 'vendor']);
 });
@@ -1098,14 +1107,27 @@ test("MgM's report: the corrections leave Nalpak and Verna Furlbrow as the only 
 // 441248, for Legends of the Tidesages) as a second giver, so a guide built from the data said to accept the quest at
 // the book. The book only gives the item (its StartQuestID is 0 in the client); the librarian (Owen Thadd, Garion
 // Wendell), or for the level 60 books Oran Snakewrithe or Jennea Cannon, offers the quest while it is in your bags.
-// Every quest those four NPCs give is checked, so a new book listed the same way fails here too.
+// The published data carries the corrections, so every quest those four NPCs give is checked there for any giver but
+// them: a new book listed the same way fails here too. The corrections keep it so when a publish merges the sources
+// again.
 test("Mateojr007's report: library books are given by the librarian or Oran Snakewrithe and Jennea Cannon, never by the book's object (#4593)", (t) => {
 	const rows = (table) => fs.readFileSync(path.join(PUBLIC_DIR, '..', 'data', `${table}.jsonl`), 'utf8').trim().split('\n').map((l) => JSON.parse(l));
 	const givers = new Set([211022, 211033, 5497, 7825]); // Owen Thadd, Garion Wendell, Jennea Cannon, Oran Snakewrithe
 	const starts = rows('quest_start');
-	const books = [...new Set(starts.filter((r) => r.kind === 'npc' && givers.has(r.id)).map((r) => r.quest))]
-		.filter((q) => starts.some((r) => r.quest === q && r.kind === 'object'));
-	assert.ok(books.includes(81949), 'Legends of the Tidesages is one of them');
+	const theirs = new Set(starts.filter((r) => r.kind === 'npc' && givers.has(r.id)).map((r) => r.quest));
+	assert.ok(theirs.has(81949), 'Legends of the Tidesages is one of their quests');
+	assert.deepEqual(starts.filter((r) => r.kind !== 'npc' && theirs.has(r.quest)).map((r) => `${r.quest}: ${r.kind} ${r.id}`), [], 'givers in the published data');
+	// Keep the 40 books fixed in #4593 under test alongside any other corrected quest from these four NPCs.
+	const reportedBooks = [
+		78124, 78127, 78142, 78143, 78145, 78146, 78147, 78148, 78149,
+		79091, 79092, 79093, 79094, 79095, 79096, 79097, 79535, 79947,
+		79948, 79949, 79950, 79951, 79952, 79953, 81947, 81949, 81951,
+		81952, 81953, 81954, 81955, 81956, 84395, 84396, 84397, 84398,
+		84399, 84400, 84401, 84402,
+	];
+	const corrected = [...theirs].filter((q) => corrections.quests[q] && corrections.quests[q].set.start);
+	const books = [...new Set([...reportedBooks, ...corrected])];
+	assert.ok(books.includes(81949), 'Legends of the Tidesages is corrected');
 	for (const q of books) {
 		const npc = starts.filter((r) => r.quest === q && r.kind === 'npc').map((r) => r.id);
 		assert.deepEqual(corrections.quests[q] && corrections.quests[q].set.start, { npc, object: [], item: [] }, `${q} in the corrections`);
@@ -1238,6 +1260,11 @@ test('Seeking the Kor Gem counts as done by An Underrated Talent; Zorbin sells a
 	assert.equal(corrections.npcs[14637].set.vendorAfter, 7003);
 	for (const q of [96075, 96076, 96087, 96088]) assert.equal(corrections.quests[q].set.rotation, 'pix-weekly', `quest ${q}`);
 	assert.equal(corrections.npcs[8888].set.ghostOnly, true);
+});
+
+// #4705: Gaeriyan (Meet at the Grave) is seen only by the dead, so the death arrow leads to him, not the corpse.
+test('Gaeriyan is a ghost (#4705)', () => {
+	assert.equal(corrections.npcs[9299].set.ghostOnly, true);
 });
 
 // Everlast (#3301): Melizza offers her escort in the Maraudine camp, not along its path.
@@ -1394,4 +1421,27 @@ test('Bloodpetal Sprouts says what the sprouts are for and that Muigin takes the
 	assert.deepEqual([step.action, step.target.type, step.target.id, step.item, step.count], ['collect', 'object', 164958, 11315, 3]);
 	assert.match(step.fact, /follow-up to Haze of Evil/);
 	assert.match(step.fact, /never shows in your log/);
+});
+
+// badwater37's report: the merged object data only carried 3 Oily Blackmouth School (180582) and Floating Debris
+// (180655) spawns on The Barrens coast (around 63.0,52.8), missing all 18 Ratchet & Merchant Coast spawns.
+test('Oily Blackmouth School (180582) and Floating Debris (180655) carry all 21 Ratchet and Barrens coast spawns (badwater37)', () => {
+	for (const id of [180582, 180655]) {
+		const sp = corrections.objects[id]?.addSpawns?.['1413'];
+		assert.ok(sp && sp.f === 'e', `object ${id} Barrens addSpawns`);
+		assert.equal(sp.pts.length, 21, `object ${id} has all 21 Ratchet and Merchant Coast spawns`);
+		assert.ok(sp.pts.some(([x, y]) => x >= 62.5 && x <= 65 && y >= 36 && y <= 40), `object ${id} covers Ratchet coast`);
+		assert.ok(sp.pts.some(([x, y]) => x >= 63 && x <= 65.5 && y >= 45 && y <= 51), `object ${id} covers Merchant Coast`);
+	}
+});
+
+test('Lookup points to the recorded placements for all three Valuable Vantages vials (#5687)', () => {
+	const { mergeCodex } = require('../tools/lib/codex/build');
+	const quest = { id: 98095, title: 'Valuable Vantages', ...corrections.quests[98095].set };
+	const { objectives } = mergeCodex({ forever: { quests: { 98095: quest } } }).quests[98095];
+	assert.deepEqual(objectives.map(({ type, map, x, y, f }) => [type, map, x, y, f]), [
+		['event', 1416, 38.6, 94.8, 'l'],
+		['event', 1424, 71.6, 30.2, 'l'],
+		['event', 1424, 74.1, 73.4, 'l'],
+	]);
 });

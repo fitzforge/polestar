@@ -34,10 +34,15 @@ local function trackerQuest()
 	end
 end
 
--- No Polestar entry while Polestar is hidden.
+-- Blizzard menu layout can invoke protected Smart Navigation.
+local function canUseMenu()
+	return not C.InCombat() and not ns.GamepadUI()
+		and not (InputUtil and InputUtil.IsGamepadUIEnabled and InputUtil.IsGamepadUIEnabled())
+end
+
 local function add(root, id)
-	if not id or ns.Hidden() then return end
-	if not (C and C.InCombat and C.InCombat()) then root:QueueDivider() end
+	if not canUseMenu() or not id or ns.Hidden() then return end
+	root:QueueDivider()
 	root:CreateButton(L["Polestar"] .. ": " .. L["Show in Guides"], function()
 		UI.Picker.ShowQuest(id)
 	end)
@@ -94,28 +99,34 @@ local function setupDetails()
 		return questID(details.questID) or questID(C_QuestLog and C_QuestLog.GetSelectedQuest and C_QuestLog.GetSelectedQuest())
 	end
 	local function refresh()
-		button:SetShown(details:IsShown() and selectedQuest() ~= nil and not ns.Hidden())
+		button:SetShown(details:IsShown() and selectedQuest() ~= nil and not ns.Hidden() and not (ns.LiteMode and ns.LiteMode()))
 	end
-	button:SetScript("OnClick", function(self)
+	button:SetScript("OnClick", ns.Hook("click QuestLinks button", function(self)
+		if not canUseMenu() then return end
 		local id = selectedQuest()
-		if not id or ns.Hidden() then return end
+		if not id or ns.Hidden() or (ns.LiteMode and ns.LiteMode()) then return end
 		MenuUtil.CreateContextMenu(self, function(_, root)
 			add(root, id)
 		end)
-	end)
+	end))
 	details:HookScript("OnShow", function()
 		ns.After(0, refresh)
 	end)
 	ns.On("POLESTAR_HIDDEN", refresh)
+	ns.On("MODE_CHANGED", refresh)
 	refresh()
 end
 
 ns.OnLogin(function()
 	if ns.GamepadUI() or not (Menu and Menu.ModifyMenu) then return end
 	Menu.ModifyMenu("MENU_QUEST_MAP_LOG_TITLE", function(owner, root)
+		if not canUseMenu() then return end
+		if ns.LiteMode and ns.LiteMode() then return end
 		add(root, ownerQuest(owner))
 	end)
 	Menu.ModifyMenu("MENU_QUEST_OBJECTIVE_TRACKER", function(owner, root)
+		if not canUseMenu() then return end
+		if ns.LiteMode and ns.LiteMode() then return end
 		add(root, trackerQuest() or ownerQuest(owner))
 	end)
 	setupDetails()

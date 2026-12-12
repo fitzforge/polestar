@@ -16,7 +16,9 @@
 //!   `use … quest 4506.1`, and the saber is clicked beside Winna).
 //! - **guide-fixes**: step content that is neither data nor route, at a goal's step:
 //!   `{ id, at: { quest, goal: "accept" | "turnin" | "complete" | "objective", objective? }, tip }`
-//!   A `collect` anchor names `quest` and `item` for a `goalNote` on that item's collection line.
+//!   A `collect` anchor names `quest` and `item` for a `goalNote` or `rows` on that item's collection line
+//!   (`collect <item> … quest <quest>`; for a quest handed in straight from the bags, `turnin <quest>
+//!   direct`, with no such line: the item's lines that name no quest, as the Scourgestones', #3917).
 //!   The `tip` field sets the step's `tip`; `goalNote` replaces only the goal's inline note; `optional: true` marks
 //!   only the goal optional, including its along copies (each change uses a separate record).
 //!   `level: N` puts a `level N` gate right before the anchor goal (with `after: true`, right after
@@ -54,7 +56,7 @@
 //! already say it: the seed carries the fix), `not for this start` (no line to anchor it on, and its
 //! quest is not in the route), `stale` (the quest is in the route but the written guides have no line
 //! to anchor it on) and
-//! `conflicting` (two records want different things on one anchor; neither is applied).
+//! `conflicting` (two records disagree on one anchor, or a path would replace another goal’s loop).
 
 use std::collections::{BTreeMap, HashSet};
 
@@ -63,6 +65,7 @@ use rustc_hash::FxHashSet;
 use serde::Serialize;
 use serde_json::Value;
 
+use crate::guide::{has_keyword, loop_goal};
 use crate::input::Data;
 use crate::jsre::{is_step, split_comment, trim, trim_end};
 use crate::re;
@@ -183,7 +186,17 @@ fn anchor_lines(lines: &[String], a: &Anchor) -> Vec<usize> {
 	let code = |l: &String| split_comment(l).0.to_string();
 	let find = |f: &dyn Fn(&str) -> bool| -> Vec<usize> { lines.iter().enumerate().filter(|(_, l)| f(&code(l))).map(|(i, _)| i).collect() };
 	match a {
-		Anchor::Collect(q, item) => find(&|c| re!(r"^\s+collect\s+(\d+)\b.*?\bquest\s+(\d+)(?:\.\d+)?(?:\s|$)").captures(c).is_some_and(|m| m[1] == item.to_string() && m[2] == q.to_string())),
+		Anchor::Collect(q, item) => {
+			let exact = find(&|c| re!(r"^\s+collect\s+(\d+)\b.*?\bquest\s+(\d+)(?:\.\d+)?(?:\s|$)").captures(c).is_some_and(|m| m[1] == item.to_string() && m[2] == q.to_string()));
+			// A quest handed in straight from the bags (`turnin Q direct`, never in the log) has its items
+			// gathered on lines that name no quest (the Scourgestones, #3917): in a guide with that hand-in
+			// and no line naming the quest, the item's quest-less lines.
+			let direct = !find(&|c| re!(r"^\s+turnin\s+(\d+)\b.*\bdirect\b").captures(c).is_some_and(|m| m[1] == q.to_string())).is_empty();
+			if !exact.is_empty() || !direct {
+				return exact;
+			}
+			find(&|c| re!(r"^\s+collect\s+(\d+)(?:\s|$)").captures(c).is_some_and(|m| m[1] == item.to_string()) && !re!(r"\bquest\s+\d").is_match(c))
+		}
 		Anchor::Giver(q) => find(&|c| re!(r"^\s+accept\s+(\d+)(?:\s|$)").captures(c).is_some_and(|m| m[1] == *q.to_string())),
 		Anchor::Ender(q) => find(&|c| re!(r"^\s+turnin\s+(\d+)(?:\s|$)").captures(c).is_some_and(|m| m[1] == *q.to_string())),
 		Anchor::Complete(q) => find(&|c| re!(r"^\s+complete\s+(\d+)(?:\.\d+)?(?:\s|$)").captures(c).is_some_and(|m| m[1] == *q.to_string())),
@@ -259,7 +272,7 @@ fn at_of(v: &Value) -> Option<At> {
 /// The point typed on a line (`@x,y` on a goal, `x,y` after `goto`).
 fn typed_point(line: &str) -> Option<(f64, f64)> {
 	let code = split_comment(line).0;
-	let m = re!(r"^\s+goto\s+([\d.]+)\s*,\s*([\d.]+)").captures(code).or_else(|| re!(r"\s@\s*([\d.]+)\s*,\s*([\d.]+)").captures(code))?;
+	let m = re!(r"^\s+(?i:goto)\s+([\d.]+)\s*,\s*([\d.]+)").captures(code).or_else(|| re!(r"\s@\s*([\d.]+)\s*,\s*([\d.]+)").captures(code))?;
 	Some((m[1].parse().ok()?, m[2].parse().ok()?))
 }
 
@@ -350,7 +363,60 @@ fn labelled(line: &str, label: &str) -> String {
 	format!("{code}{rest}")
 }
 
-fn apply_place(lines: &mut Vec<String>, found: &[usize], r: &Value, data: Option<&Data>) -> Vec<usize> {
+/// Compare each point in its map and frame. None if a point's map is unknown.
+fn same_loop(lines: &[String], step: (usize, usize), pts: &[(f64, f64)], map: u64, frame: &str, data: Option<&Data>) -> Option<bool> {
+	let mut zone = None;
+	let mut coords = "era".to_string();
+	let mut points = pts.iter();
+	let mut same = true;
+	for (i, line) in lines[..step.1].iter().enumerate() {
+		let tokens = forge_guide::lexer::lex_line(line).tokens;
+		let Some(word) = tokens.first().filter(|t| !t.quoted).map(|t| t.text.to_ascii_lowercase()) else { continue };
+		match word.as_str() {
+			"zone" => {
+				let text = format!("guide forge/loop\n{}", line.trim_start());
+				let guide = forge_guide::parse::parse_guide(&text, "", &mut Default::default());
+				let spec = guide.get("header").get("zone");
+				zone = spec.get("map").as_num().map(|m| m as u64).or_else(|| {
+					let name = spec.get("name");
+					let name = name.as_str()?.to_lowercase();
+					data?.zones.iter().find(|(_, z)| z.name.to_lowercase() == name).map(|(&m, _)| u64::from(m))
+				});
+			}
+			"coords" => coords = tokens.get(1).map_or_else(String::new, |t| t.text.to_ascii_lowercase()),
+			"goto" if i > step.0 => {
+				let point_map = tokens.windows(2).find(|p| !p[0].quoted && p[0].text.eq_ignore_ascii_case("map")).and_then(|p| p[1].text.parse::<u64>().ok()).or(zone)?;
+				let point_frame = tokens.iter().find(|t| !t.quoted && (t.text.eq_ignore_ascii_case("live") || t.text.eq_ignore_ascii_case("era"))).map_or(coords.as_str(), |t| &t.text);
+				let point = points.next().zip(typed_point(line));
+				same &= point_map == map && point_frame.eq_ignore_ascii_case(frame) && point.is_some_and(|(p, v)| close(*p, v));
+			}
+			_ => {}
+		}
+	}
+	Some(same && points.next().is_none())
+}
+
+/// A roaming giver followed immediately by its own search work needs two steps:
+/// search goals take the loop ahead of NPC goals. Keep the first step's tip and
+/// copy the circuit verbatim, including its radii, for the following work.
+fn split_giver_road(lines: &mut Vec<String>, step: (usize, usize), giver: usize, quest: u32) -> bool {
+	let bare = |line: &str| line.trim().is_empty() || line.trim_start().starts_with('#');
+	let circuit = |line: &str| has_keyword(line, "loop") || has_keyword(line, "goto");
+	let before = &lines[step.0 + 1..giver];
+	let after = &lines[giver + 1..step.1];
+	if split_comment(&lines[giver]).0.trim() != format!("accept {quest}")
+		|| !before.iter().all(|l| bare(l) || circuit(l) || has_keyword(l, "zone") || has_keyword(l, "tip"))
+		|| !after.iter().filter(|l| !bare(l)).all(|l| loop_goal(l) == Some((crate::guide::LoopGoal::Search, true)) && crate::apply::quest_of(l) == Some(quest))
+	{
+		return false;
+	}
+	let mut next = vec![String::new(), lines[step.0].clone()];
+	next.extend(before.iter().filter(|l| circuit(l) || has_keyword(l, "zone")).cloned());
+	lines.splice(giver + 1..giver + 1, next);
+	true
+}
+
+fn apply_place(lines: &mut Vec<String>, found: &[usize], r: &Value, data: Option<&Data>, conflicts: &mut Vec<String>) -> Vec<usize> {
 	let mut changed = Vec::new();
 	let mut found = found.to_vec();
 	if r["write"] == true {
@@ -374,7 +440,6 @@ fn apply_place(lines: &mut Vec<String>, found: &[usize], r: &Value, data: Option
 			}
 		}
 	}
-	let found = &found[..];
 	if let Some(at) = at_of(&r["at"]) {
 		for &i in found.iter().rev() {
 			let step = step_of(lines, i);
@@ -392,29 +457,97 @@ fn apply_place(lines: &mut Vec<String>, found: &[usize], r: &Value, data: Option
 			changed.push(target);
 		}
 	} else if let Some(path) = r["path"].as_object() {
+		found.sort_unstable();
 		let (map, frame) = (path.get("map").and_then(Value::as_u64).unwrap_or(0), path.get("frame").and_then(Value::as_str).unwrap_or("era"));
 		let pts: Vec<(f64, f64)> = path.get("points").and_then(Value::as_array).into_iter().flatten().filter_map(|p| Some((p[0].as_f64()?, p[1].as_f64()?))).collect();
 		let indent = |l: &str| l[..l.len() - l.trim_start().len()].to_string();
+		let points = |ind: &str| pts.iter().map(|&(x, y)| format!("{ind}goto {},{} map {map} {frame}", num(x), num(y))).collect::<Vec<_>>();
+		let unplace = |line: &str| {
+			let (code, rest) = split_comment(line);
+			format!("{}{rest}", trim_end(&strip_place(code)))
+		};
+		let mut handled = lines.len();
 		for &i in found.iter().rev() {
-			// The loop of gotos right before the goal, if any (replaced), and the goal without its own point.
+			if i >= handled {
+				continue;
+			}
 			let Some(step) = step_of(lines, i) else { continue };
+			let body = step.0 + 1..step.1;
 			let mut from = i;
-			while from > step.0 + 1 && re!(r"^\s+goto\s").is_match(&lines[from - 1]) {
+			while from > body.start && has_keyword(&lines[from - 1], "goto") {
 				from -= 1;
 			}
-			if from > step.0 + 1 && re!(r"^\s+loop\s*$").is_match(&lines[from - 1]) {
-				from -= 1;
+			// The adjacent points already satisfy a path when no map check is possible.
+			let adjacent_matches = || {
+				let old = lines[from..i].iter().filter_map(|l| typed_point(l)).collect::<Vec<_>>();
+				old.len() == pts.len() && old.iter().zip(&pts).all(|(a, b)| close(*a, *b)) && typed_point(&lines[i]).is_none()
+			};
+			let circuit = body.clone().find(|&k| has_keyword(&lines[k], "loop"));
+			let restricted = |line: &str| forge_guide::lexer::lex_line(line).tokens.iter().any(|t| !t.quoted && (t.text.eq_ignore_ascii_case("only") || t.text.eq_ignore_ascii_case("optional")));
+			if circuit.is_none() && adjacent_matches() && !lines[from..i].iter().any(|l| restricted(l)) && same_loop(lines, (from - 1, i), &pts, map, frame, data) == Some(true) {
+				// Plain waypoints can already lead to the objective, including a non-search goal.
+				continue;
+			}
+			let same = circuit.and_then(|_| same_loop(lines, step, &pts, map, frame, data));
+			let targets = body.clone().filter_map(|k| loop_goal(&lines[k]).map(|(kind, uses)| (k, kind, uses))).collect::<Vec<_>>();
+			let top = targets.iter().map(|&(_, kind, _)| kind).max();
+			let takes_path = |line: &str| loop_goal(&unplace(line)).is_some_and(|(kind, uses)| Some(kind) == top && uses);
+			if !takes_path(&lines[i]) {
+				if same == Some(true) && circuit.is_some() && r["objective"] == "giver" && r["quest"].as_u64().is_some_and(|q| split_giver_road(lines, step, i, q as u32)) {
+					changed.push(i);
+				} else {
+					conflicts.push(format!("the target cannot use the search path in {}", lines[step.0]));
+				}
+				continue;
+			}
+			if let Some(circuit) = circuit {
+				if same.is_none() && adjacent_matches() {
+					continue;
+				}
+				let unpin = |lines: &mut [String], k: usize| {
+					let goal = unplace(&lines[k]);
+					if loop_goal(&goal).is_some_and(|(kind, uses)| Some(kind) == top && uses) && goal != lines[k] {
+						lines[k] = goal;
+						true
+					} else {
+						false
+					}
+				};
+				if same == Some(true) {
+					if typed_point(&lines[i]).is_some() && unpin(lines, i) {
+						changed.push(i);
+					}
+					continue;
+				}
+				handled = step.0;
+				let gotos = body.filter(|&k| has_keyword(&lines[k], "goto")).collect::<Vec<_>>();
+				if same.is_some() && targets.iter().any(|&(k, kind, uses)| uses && Some(kind) == top && !found.contains(&k)) {
+					let first = gotos.first().map_or("", |&k| lines[k].trim());
+					conflicts.push(format!("the path conflicts with the loop in {} starting at {first}", lines[step.0]));
+					continue;
+				}
+				for &k in found.iter().filter(|&&k| k > step.0 && k < step.1) {
+					unpin(lines, k);
+				}
+				let first = gotos.first().copied().unwrap_or(circuit + 1);
+				let replacement = points(&indent(&lines[circuit]));
+				for k in gotos.into_iter().rev() {
+					lines.remove(k);
+				}
+				lines.splice(first..first, replacement);
+				changed.push(first);
+				continue;
+			}
+			// A new loop consumes every goto in the step. Only replace an adjacent
+			// unrestricted run; other waypoints must keep their travel semantics.
+			if body.filter(|&k| has_keyword(&lines[k], "goto")).any(|k| !(from..i).contains(&k) || restricted(&lines[k])) {
+				conflicts.push(format!("the path would take a travel waypoint in {}", lines[step.0]));
+				continue;
 			}
 			let ind = indent(&lines[i]);
 			let mut block = vec![format!("{ind}loop")];
-			block.extend(pts.iter().map(|&(x, y)| format!("{ind}goto {},{} map {map} {frame}", num(x), num(y))));
-			let old: Vec<(f64, f64)> = lines[from..i].iter().filter_map(|l| typed_point(l)).collect();
-			let same = old.len() == pts.len() && old.iter().zip(&pts).all(|(a, b)| close(*a, *b)) && typed_point(&lines[i]).is_none();
-			if same {
-				continue;
-			}
-			let (code, rest) = split_comment(&lines[i]);
-			let goal = format!("{}{rest}", trim_end(&strip_place(code)));
+			block.extend(points(&ind));
+			let goal = unplace(&lines[i]);
 			let n = block.len();
 			lines.splice(from..=i, block.into_iter().chain(std::iter::once(goal)));
 			changed.push(from + n);
@@ -1486,6 +1619,7 @@ pub fn apply(tree: &mut BTreeMap<String, String>, files: &[String], quests: &Has
 			continue;
 		}
 		let (mut found_any, mut changed_any, mut guide_here) = (false, false, false);
+		let mut conflicts = Vec::new();
 		if x.r.get("step").is_some() {
 			// (Across guides: its source in one, its place in another.)
 			(found_any, changed_any, guide_here) = apply_step(tree, files, x.r, anchor);
@@ -1516,7 +1650,12 @@ pub fn apply(tree: &mut BTreeMap<String, String>, files: &[String], quests: &Has
 				continue;
 			}
 			let changed = if x.file == "places" {
-				apply_place(&mut lines, &found, x.r, data)
+				let first = conflicts.len();
+				let changed = apply_place(&mut lines, &found, x.r, data, &mut conflicts);
+				for detail in &mut conflicts[first..] {
+					detail.push_str(&format!(" ({f})"));
+				}
+				changed
 			} else if x.r.get("background").is_some() {
 				apply_background(&mut lines, x.r, data)
 			} else if x.r.get("early").is_some() {
@@ -1547,7 +1686,9 @@ pub fn apply(tree: &mut BTreeMap<String, String>, files: &[String], quests: &Has
 			Some(q) => quests.is_empty() || quests.contains(&q),
 			None => guide_here && x.r["at"]["guide"].is_string(),
 		};
-		row.state = if !found_any && !in_route {
+		row.state = if !conflicts.is_empty() {
+			"conflicting"
+		} else if !found_any && !in_route {
 			"not for this start"
 		} else if !found_any {
 			"stale"
@@ -1557,7 +1698,9 @@ pub fn apply(tree: &mut BTreeMap<String, String>, files: &[String], quests: &Has
 			"redundant"
 		}
 		.into();
-		if !found_any && !in_route {
+		if !conflicts.is_empty() {
+			row.detail = conflicts.join("; ");
+		} else if !found_any && !in_route {
 			row.detail = match anchor.quest() {
 				Some(q) => format!("quest {q} is not in the route"),
 				None => x.r["at"]["guide"].as_str().map_or_else(|| format!("{} is not in this start", anchor.describe()), |guide| format!("guide {guide} is not written here")),
@@ -1597,12 +1740,133 @@ mod tests {
 	fn run_on(text: &str, places: Value, fixes: Value, quests: &[u32], objectives: Value) -> (String, Vec<FixRow>) {
 		let mut tree = BTreeMap::from([("forever/a.guide".to_string(), text.to_string())]);
 		let quest: crate::input::Quest = serde_json::from_value(json!({ "objectives": objectives })).unwrap();
-		let data = Data { quests: BTreeMap::from([(93461, quest)]), ..Default::default() };
+		let zones = serde_json::from_value(json!({"1432":{"name":"Loch Modan"}})).unwrap();
+		let data = Data { quests: BTreeMap::from([(93461, quest)]), zones, ..Default::default() };
 		let rows = apply(&mut tree, &["forever/a.guide".into()], &quests.iter().copied().collect(), Some("Horde"), Records { places: Some(&places), guide_fixes: Some(&fixes) }, Some(&data));
 		(tree["forever/a.guide"].clone(), rows)
 	}
 
 	const SEED: &str = "guide forever/a\nzone Azshara\n\nstep Magus Rimtori's camp\n  accept 3505\n  complete 3505\n  turnin 3505                 -- Magus\n\nstep Injured Deathguard\n  only Paladin\n  tip Old tip.\n  goto 31.8,63.9 \"Injured Deathguard\"\n  complete 90902\n\nstep Gordo\n  collect 286202 quest 99141.3 npc 10666 @43.1,54.7 -- Ask Gordo for his report\n";
+
+	#[test]
+	fn path_records_reuse_the_steps_loop() {
+		let seed = "guide forever/a\nzone map 1\nstep Camps\n  loop\n  goto 10,20 r 60\n  goto 30,40 r 50\n  kill 3\n  kill 5\n  collect 4 quest 1.1 @11,22\n";
+		let record = |frame| json!({"places":[{"id":"camp", "quest":1, "objective":1, "path":{"map":1, "frame":frame, "points":[[10,20],[30,40]]}}]});
+		for (text, frame, same) in [
+			(seed.to_string(), "era", true),
+			(seed.replace("step Camps", "step Camps\n  zone map 2"), "era", false),
+			(seed.replace("step Camps", "coords live\nstep Camps"), "era", false),
+			(seed.to_string(), "live", false),
+			(seed.replace("step Camps", "coords live\nstep Camps"), "live", true),
+		] {
+			let expected = if same { text.replace(" @11,22", "") } else { text.clone() };
+			assert_eq!(run(&text, record(frame), json!({}), &[1]).0, expected);
+		}
+	}
+
+	#[test]
+	fn path_records_resolve_named_zones() {
+		let seed = "guide forever/a\nzone map 1\nstep First\n  ZoNe\t\"Loch Modan\" # map in force after this step\n  kill 3\nstep Camps\n  loop\n  goto 50,60 r 60\n  goto 70,80 r 50\n  kill 5\n  kill 6 quest 1.3\n";
+		let places = json!({"places":[{"id":"camp", "quest":1, "objective":3, "path":{"map":1432, "points":[[50,60],[70,80]]}}]});
+		let (out, rows) = run(seed, places, json!({}), &[1]);
+		assert_eq!(out, seed);
+		assert_eq!(rows[0].state, "redundant", "{rows:?}");
+	}
+
+	#[test]
+	fn path_records_with_unknown_maps_keep_the_previous_status() {
+		let seed = "guide forever/a\nzone Unknown\nstep Camps\n  kill 5\n  loop\n  goto 50,60 r 60\n  goto 70,80 r 50\n  kill 6 quest 1.3\n";
+		let places = json!({"places":[{"id":"camp", "quest":1, "objective":3, "path":{"map":1432, "points":[[50,60],[70,80]]}}]});
+		let (out, rows) = run(seed, places, json!({}), &[1]);
+		assert_eq!(out, seed);
+		assert_eq!(rows[0].state, "redundant", "{rows:?}");
+	}
+
+	#[test]
+	fn path_records_keep_the_point_of_a_goal_outside_the_loop() {
+		let seed = "guide forever/a\nzone map 1432\nstep Camps\n  loop\n  goto 50,60 r 60\n  goto 70,80 r 50\n  accept 1 \"Quest\" @11,22\n  kill 6 quest 1.3\n";
+		let places = json!({"places":[{"id":"camp", "quest":1, "objective":"giver", "path":{"map":1432, "points":[[50,60],[70,80]]}}]});
+		let (out, rows) = run(seed, places, json!({}), &[1]);
+		assert_eq!(out, seed);
+		assert_eq!(rows[0].state, "conflicting", "{rows:?}");
+	}
+
+	#[test]
+	fn path_records_leave_matching_waypoints_without_a_loop() {
+		let seed = "guide forever/a\nzone map 1432\nstep Camps\n  goto 50,60 r 60\n  goto 70,80 r 50\n  kill 6 quest 1.3\n";
+		let places = json!({"places":[{"id":"camp", "quest":1, "objective":3, "path":{"map":1432, "points":[[50,60],[70,80]]}}]});
+		let (out, rows) = run(seed, places, json!({}), &[1]);
+		assert_eq!(out, seed);
+		assert_eq!(rows[0].state, "redundant", "{rows:?}");
+	}
+
+	#[test]
+	fn path_records_leave_unrelated_or_restricted_travel_alone() {
+		let record = json!({"places":[{"id":"camp","quest":33,"objective":1,"path":{"map":1429,"points":[[50,60],[70,80]]}}]});
+		for travel in ["  goto 45,45 map 1426\n  accept 33", "  goto 45,45 optional", "  goto 45,45 only Human"] {
+			let seed = format!("guide t/a\nzone map 1429\nstep Camp\n{travel}\n  collect 750 quest 33.1\n");
+			let (out, rows) = run(&seed, record.clone(), json!({}), &[33]);
+			assert_eq!(rows[0].state, "conflicting");
+			assert_eq!(out, seed);
+		}
+	}
+
+	#[test]
+	fn path_records_compare_the_map_and_frame_of_plain_waypoints() {
+		let record = json!({"places":[{"id":"camp","quest":33,"objective":1,"path":{"map":1429,"points":[[50,60],[70,80]]}}]});
+		for place in ["map 1426 era", "map 1429 live"] {
+			let seed = format!("guide t/a\nzone map 1429\nstep Camp\n  goto 50,60 {place}\n  goto 70,80 {place}\n  collect 750 quest 33.1\n");
+			let (out, rows) = run(&seed, record.clone(), json!({}), &[33]);
+			assert_eq!(rows[0].state, "applied");
+			assert!(out.contains("  loop\n  goto 50,60 map 1429 era\n  goto 70,80 map 1429 era\n"));
+			assert_eq!(run(&out, record.clone(), json!({}), &[33]).1[0].state, "redundant");
+		}
+	}
+
+	#[test]
+	fn path_records_give_a_roaming_giver_and_its_collect_the_same_road() {
+		let road = "  loop\n  goto 10,20 r 45\n  goto 30,40 r 60\n";
+		let seed = format!("guide t/a\nzone map 1420\nstep Gordo\n{road}  accept 5481\n  collect 12737 quest 5481.1\n");
+		let record = json!({"places":[{"id":"gordo","quest":5481,"objective":"giver","path":{"map":1420,"points":[[10,20],[30,40]]}}]});
+		let (out, rows) = run(&seed, record.clone(), json!({}), &[5481]);
+		assert_eq!(rows[0].state, "applied");
+		assert_eq!(out, seed.replace("  collect", &format!("\nstep Gordo\n{road}  collect")));
+		let (again, rows) = run(&out, record.clone(), json!({}), &[5481]);
+		assert_eq!(again, out);
+		assert_eq!(rows[0].state, "redundant");
+		let guarded = seed.replace("step Gordo\n", "step Gordo\n  when onquest 33\n");
+		let (out, rows) = run(&guarded, record, json!({}), &[5481]);
+		assert_eq!(out, guarded);
+		assert_eq!(rows[0].state, "conflicting");
+	}
+
+	#[test]
+	fn path_records_keep_the_first_circuit() {
+		let seed = "guide forever/a\nzone map 1\nstep Camps\n  kill 2 quest 1.1\n  kill 3 quest 1.2 @55,65\n";
+		let places = json!({"places": [
+			{"id":"south", "quest":1, "objective":1, "path":{"map":1, "points":[[10,20],[30,40]]}},
+			{"id":"north", "quest":1, "objective":2, "path":{"map":1, "points":[[50,60],[70,80]]}}
+		]});
+		let expected = seed.replace("  kill 2", "  loop\n  goto 10,20 map 1 era\n  goto 30,40 map 1 era\n  kill 2");
+		for (input, state) in [(seed, "applied"), (expected.as_str(), "redundant")] {
+			let (out, rows) = run(input, places.clone(), json!({}), &[1]);
+			assert_eq!(out, expected);
+			assert_eq!(rows[0].state, state);
+			assert_eq!(rows[1].state, "conflicting", "{rows:?}");
+			assert!(rows[1].detail.contains("step Camps") && rows[1].detail.contains("goto 10,20"), "{rows:?}");
+		}
+	}
+
+	#[test]
+	fn path_records_replace_a_loop_used_only_by_the_matching_goals() {
+		let seed = "guide forever/a\nzone map 1\nstep Camps\n  LOOP # search\n  GOTO 10,20\n  goto 30,40\n  kill 2 quest 1.1\n";
+		let places = json!({"places":[{"id":"camp", "quest":1, "objective":1, "path":{"map":1, "points":[[50,60],[70,80]]}}]});
+		let expected = seed.replace("  GOTO 10,20\n  goto 30,40", "  goto 50,60 map 1 era\n  goto 70,80 map 1 era");
+		let (out, rows) = run(seed, places.clone(), json!({}), &[1]);
+		assert_eq!(out, expected);
+		assert_eq!(rows[0].state, "applied");
+		assert_eq!(run(&out, places, json!({}), &[1]).1[0].state, "redundant");
+	}
 
 	#[test]
 	fn places_put_the_point_on_the_goal_or_its_goto() {
@@ -1829,6 +2093,39 @@ mod tests {
 		let (again, rows) = run(&out, json!({}), fixes, &[654]);
 		assert_eq!(again, out, "each line once");
 		assert!(rows.iter().all(|r| r.state == "redundant"), "{rows:?}");
+	}
+
+	#[test]
+	fn scourgestone_steps_ask_for_the_commission_worn() {
+		// #3917: Scourgestones drop only while the Argent Dawn Commission (12846) is worn. Their collect lines
+		// name no quest (each is handed in straight from the bags, `turnin Q direct`), so the records' collect
+		// anchors land on the item's quest-less lines; the Commission's hand-in gets the trinket put on.
+		let all: Value = serde_json::from_str(include_str!("../../../../data/guide-fixes.json")).unwrap();
+		let fixes = json!({ "fixes": all["fixes"].as_array().unwrap().iter().filter(|r| r["issue"] == 3917).cloned().collect::<Vec<_>>() });
+		let data = Data::default();
+		let run_as = |text: &str, faction: &str| {
+			let mut tree = BTreeMap::from([("g.guide".to_string(), text.to_string())]);
+			let rows = apply(&mut tree, &["g.guide".into()], &[5401, 5402, 5403, 5405, 5510].into_iter().collect(), Some(faction), Records { places: None, guide_fixes: Some(&fixes) }, Some(&data));
+			(tree["g.guide"].clone(), rows.into_iter().filter(|r| r.state != "not for this start").collect::<Vec<_>>())
+		};
+		let alliance = "guide forever/alliance/50-60/04-western-plaguelands\n\nstep Argent Officer Pureheart\n  when !turnedin 5503\n  tip No Argent Dawn Commission yet? Pureheart gives you one here: the scourgestone quests need it.\n  turnin 5401 direct\n\nstep Sorrow Hill: kill these as you meet them\n  zone Western Plaguelands\n  collect 12840 x20 -- Minion's Scourgestone\n\nstep The Writhing Haunt: kill these as you meet them\n  zone Western Plaguelands\n  collect 12841 x10 -- Invader's Scourgestone\n  kill 1817 quest 4984.1\n\nstep Argent Officer Pureheart\n  when has 12840 x20\n  turnin 5402 direct\n\nstep Argent Officer Pureheart\n  when has 12841 x10\n  turnin 5403 direct\n";
+		let (out, rows) = run_as(alliance, "Alliance");
+		assert!(out.contains("  tip No Argent Dawn Commission yet? Pureheart gives you one here. Wear it in a trinket slot: the Scourge drop Scourgestones only while it is worn.\n  turnin 5401 direct\n  equip 12846\n"), "{out}");
+		assert!(out.contains("  zone Western Plaguelands\n  equip 12846 -- Scourgestones drop only while you wear it\n  collect 12840 x20 -- Minion's Scourgestone\n"), "{out}");
+		assert!(out.contains("  equip 12846 -- Scourgestones drop only while you wear it\n  collect 12841 x10 -- Invader's Scourgestone\n  kill 1817"), "{out}");
+		assert_eq!(rows.len(), 4, "{rows:?}");
+		assert!(rows.iter().all(|r| r.state == "applied"), "{rows:?}");
+		let (again, rows) = run_as(&out, "Alliance");
+		assert_eq!(again, out, "each line once");
+		assert!(rows.iter().all(|r| r.state == "redundant"), "{rows:?}");
+
+		let horde = "guide forever/horde/50-60/05-eastern-plaguelands\n\nstep Pestilent Scar\n  collect 12840 x20 optional\n\nstep Back to Light's Hope Chapel\n  turnin 5510 direct optional\n\nstep Terrordale: kill these as you meet them\n  collect 15043 quest 5901\n  collect 12840 x20 optional -- Minion's Scourgestones\n";
+		let (out, rows) = run_as(horde, "Horde");
+		assert_eq!(out.matches("  equip 12846 optional -- Scourgestones drop only while you wear it\n  collect 12840 x20 optional").count(), 2, "{out}");
+		assert!(rows.iter().any(|r| r.id == "3917-horde-minions-scourgestones-equip" && r.state == "applied"), "{rows:?}");
+		// A guide without the direct hand-in keeps its quest-less collect lines as they are.
+		let (out, _) = run_as(&horde.replace("turnin 5510 direct optional", "turnin 5510"), "Horde");
+		assert!(!out.contains("equip 12846"), "{out}");
 	}
 
 	#[test]

@@ -184,11 +184,11 @@ fn reads() -> Value {
 		"WorldMapFrame": ["AddCanvasClickHandler", "GetCanvas", "GetCanvasScale", "GetCanvasZoomPercent", "GetChildren", "GetGlobalAlpha", "GetGlobalPinScale", "GetMapID",
 			"GetNormalizedCursorPosition", "GetPinFrameLevelsManager", "HasZoomLevels", "IsCanvasMouseFocus", "IsShown", "ScrollContainer"],
 		"WorldMapFrame.ScrollContainer": ["GetBottom", "GetEffectiveScale", "GetFrameLevel", "GetLeft", "GetRight", "GetSize", "GetTop"],
-		"WorldMapFrame.canvas": ["GetEffectiveScale", "GetHeight", "GetLeft", "GetParent", "GetTop", "GetWidth"],
+		"WorldMapFrame.canvas": ["GetEffectiveScale", "GetHeight", "GetLeft", "GetParent", "GetScale", "GetTop", "GetWidth"],
 		"WorldMapFrame.pinFrameLevelsManager": ["GetValidFrameLevel"],
 		"BattlefieldMapFrame": ["GetCanvas", "GetCanvasScale", "GetCanvasZoomPercent", "GetGlobalAlpha", "GetGlobalPinScale", "GetMapID",
 			"GetPinFrameLevelsManager", "HasZoomLevels"],
-		"BattlefieldMapFrame.canvas": ["GetHeight", "GetWidth"],
+		"BattlefieldMapFrame.canvas": ["GetHeight", "GetScale", "GetWidth"],
 		"BattlefieldMapFrame.pinFrameLevelsManager": ["GetValidFrameLevel"],
 	})
 }

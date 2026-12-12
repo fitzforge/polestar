@@ -110,7 +110,8 @@ impl Engine {
 		}
 		let (updates, auto_install, running) = {
 			let state = self.lock();
-			let updates: Vec<(&'static str, &'static str, String)> = view(&state).products.into_iter().filter(|p| p.status == "update").filter_map(|p| p.latest.map(|l| (p.id, p.name, l.version))).collect();
+			let updates: Vec<(&'static str, &'static str, String)> =
+				view(&state).products.into_iter().filter(|p| p.status == "update").filter_map(|p| p.latest.map(|l| (p.id, p.name, l.version))).collect();
 			(updates, state.settings.auto_install, state.game_running)
 		};
 		if updates.is_empty() {
@@ -181,9 +182,11 @@ impl Engine {
 		if self.lock().catalog.is_none() && action != "uninstall" {
 			self.fetch_catalog().await;
 		}
-		let (dir, release) = {
+		let (flavor_dir, dir, release) = {
 			let mut state = self.lock();
-			let dir = state.install.as_ref().map(|i| i.addons_dir()).ok_or("Find the game folder first (Settings > Game).")?;
+			let install = state.install.as_ref().ok_or("Find the game folder first (Settings > Game).")?;
+			let flavor_dir = install.flavor_dir.clone();
+			let dir = install.addons_dir();
 			if state.busy.contains_key(product.id) {
 				return Err(format!("{} is busy already.", product.name));
 			}
@@ -199,7 +202,7 @@ impl Engine {
 				}
 			};
 			state.busy.insert(product.id, action);
-			(dir, release)
+			(flavor_dir, dir, release)
 		};
 		self.publish();
 		let before = addons::installed_version(&dir, product);
@@ -214,12 +217,13 @@ impl Engine {
 				self.publish();
 			}
 		};
+		let locales = if product.folders == addons::Folders::Polestar { addons::wanted_locales(&flavor_dir) } else { addons::LocaleFilter::All };
 		let result = match &release {
-			Some(release) => addons::install(&self.http(), product, release, &dir, &report).await.map(|(_, set_aside)| (release.version.clone(), set_aside)),
+			Some(release) => addons::install(&self.http(), product, release, &dir, &self.addons_fs_lock, locales, &report).await.map(|(_, set_aside)| (release.version.clone(), set_aside)),
 			None => {
 				report(addons::Progress::step("remove"));
 				let dir = dir.clone();
-				tauri::async_runtime::spawn_blocking(move || addons::uninstall(product, &dir)).await.map_err(|e| e.to_string()).and_then(|r| r).map(|_| (String::new(), None))
+				self.with_addons_fs(move || addons::uninstall(product, &dir)).await.map(|_| (String::new(), None))
 			}
 		};
 		{
@@ -351,5 +355,17 @@ mod tests {
 		let three = installed(&names(&["Polestar 0.4.2.2", "Polestar Recorder 0.4.2.2", "Forever Dungeon Quests 2.28.2"]));
 		assert_eq!(three, "Polestar 0.4.2.2, Polestar Recorder 0.4.2.2 and Forever Dungeon Quests 2.28.2 installed. Restart the game (or /reload) to load them.");
 		assert_eq!(three.matches("Restart the game").count(), 1);
+	}
+
+	#[test]
+	fn arcade_status_handles_existing_install_and_missing_release() {
+		use super::status;
+		// An Arcade folder from an older Polestar zip updates when a newer release exists.
+		assert_eq!(status(true, false, true, Some("0.5.0"), Some("0.4.5")), "update");
+		assert_eq!(status(true, false, true, Some("0.5.0"), Some("0.5.0")), "upToDate");
+		// When no Arcade asset is published yet, it says unavailable rather than erroring or removing.
+		assert_eq!(status(true, false, true, None, Some("0.4.5")), "unavailable");
+		assert_eq!(status(true, false, true, None, None), "unavailable");
+		assert_eq!(status(true, false, true, Some("0.5.0"), None), "install");
 	}
 }

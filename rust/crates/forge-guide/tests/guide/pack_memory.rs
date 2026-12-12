@@ -114,22 +114,32 @@ fn our_pack_s_side_shelf_guides_ship_their_steps_as_source_read_when_opened() {
 }
 
 #[test]
-fn our_pack_with_baked_legs_is_format_8_its_legs_in_the_faction_part_one_file_per_race() {
-	let list = guides();
+fn our_pack_with_baked_legs_is_format_8_shared_legs_in_legs_lua_and_race_only_per_race() {
+	let mut list = guides();
 	list[1].set_hidden("_legs", v(&json!({ "1": "CgA" })));
 	list[1].set_hidden("_legsGrid", "test");
+	let human_only = guide("forever/alliance/human-starter", Some("Alliance"));
+	human_only.set("races", v(&json!(["Human"])));
+	human_only.set_hidden("_legs", v(&json!({ "1": "DgA" })));
+	human_only.set_hidden("_legsGrid", "test");
+	list.push(human_only);
 	let files = pack_files(&list, &manifest("guides", "Polestar_Guides"), &fixture_data());
 	assert_match(&files["Polestar_Guides.toc"], r"## X-Polestar-Format: 8\n");
 	assert_match(&files["Pack.lua"], r"format = 8,");
 	assert_match(&files["../Polestar_Guides_Alliance/Guides.lua"], r#"id = "forever/alliance/elwynn""#);
-	// The faction's guide's legs ride in its faction part (#3507): a Legs_<race>.lua per Alliance race, after the
-	// guides, each returning at once for a player of another race; no race part.
-	assert_match(&files["../Polestar_Guides_Alliance/Polestar_Guides_Alliance.toc"], r"\n\nGuides\.lua\nLegs_Dwarf\.lua\nLegs_Gnome\.lua\nLegs_Human\.lua\nLegs_NightElf\.lua\nLegs_Skyborne\.lua\n$");
+	// The faction's shared legs ride once in Legs.lua (guarded by IsPlayerFaction), and race-only legs
+	// ride in Legs_<race>.lua (guarded by IsPlayerRace); no duplicate Legs_<race>.lua for other races, no race part.
+	assert_match(&files["../Polestar_Guides_Alliance/Polestar_Guides_Alliance.toc"], r"\n\nGuides\.lua\nLegs\.lua\nLegs_Human\.lua\n$");
 	assert!(files.keys().all(|k| !k.starts_with("../Polestar_Guides_Human/")), "no race part: {:?}", files.keys().collect::<Vec<_>>());
 	assert_match(
-		&files["../Polestar_Guides_Alliance/Legs_Human.lua"],
-		r#"^-- [^\n]*\nif not Polestar\.IsPlayerRace\("Human"\) then return end\n\nPolestar\.RegisterLegs\("guides", "test", \{\n\t\["forever/alliance/elwynn"\] = \{ \[1\] = "CgA" \},\n\}\)"#,
+		&files["../Polestar_Guides_Alliance/Legs.lua"],
+		r#"^-- [^\n]*\nif Polestar\.IsPlayerFaction and not Polestar\.IsPlayerFaction\("Alliance"\) then return end\n\nPolestar\.RegisterLegs\("guides", "test", \{\n\t\["forever/alliance/elwynn"\] = \{ \[1\] = "CgA" \},\n\}\)"#,
 	);
+	assert_match(
+		&files["../Polestar_Guides_Alliance/Legs_Human.lua"],
+		r#"^-- [^\n]*\nif not Polestar\.IsPlayerRace\("Human"\) then return end\n\nPolestar\.RegisterLegs\("guides", "test", \{\n\t\["forever/alliance/human-starter"\] = \{ \[1\] = "DgA" \},\n\}\)"#,
+	);
+	assert!(files.keys().all(|k| !k.ends_with("/Legs_Dwarf.lua")), "no empty Legs_Dwarf.lua when Dwarf has no race-specific legs");
 	assert!(files.keys().all(|k| !k.ends_with("/Legs_Orc.lua")), "no Horde race carries the Alliance guide's legs");
 	assert_match(&files["LICENSE-DATA.txt"], r"Credit: Leffe's navigation maps\.");
 	// Each faction part carries the same notice as Polestar_Guides, the Leffe credit included.

@@ -124,7 +124,7 @@ return {
 
 	-- Step 23: Argent Officer Pureheart
 	-- {quest:5401} Argent Dawn Commission
-	["No {quest:5401} yet? Pureheart gives you one here: the scourgestone quests need it."] = "",
+	["No {quest:5401} yet? Pureheart gives you one here. Wear it in a trinket slot: the Scourge drop Scourgestones only while it is worn."] = "",
 
 	-- Step 24: The Andorhal watchtowers
 	["The Andorhal watchtowers"] = "安多哈爾哨塔",
@@ -165,9 +165,10 @@ return {
 	-- Step 27: Sorrow Hill: kill these as you meet them
 	-- {area:197} Sorrow Hill
 	["{area:197}: kill these as you meet them"] = "{area:197}：遇到就殺",
-	-- {quest:5401} Argent Dawn Commission · {npc:10411} Eye of Naxxramas
+	-- {item:12846} Argent Dawn Commission · {npc:10411} Eye of Naxxramas
 	-- plural, as words: Skeletal Flayers = {npc:1783} Skeletal Flayer · Slavering Ghouls = {npc:1791} Slavering Ghoul · Rockwing Gargoyles = {npc:10408} Rockwing Gargoyle
-	["Skeletal Flayers and Slavering Ghouls roam the fields north of the camp; all the Scourge here drop Scourgestones while you wear the {quest:5401} (equip it as a trinket first).\nCareful: These undead notice you from far away, and other undead nearby join the fight when one is pulled.\nCareful: The {npc:10411} (3 spawns, 15 min respawn) turns invisible when out of combat and calls in Rockwing Gargoyles once a fight starts."] = "骷髏撕掠者和被奴役的食屍鬼在營地北邊的田野遊蕩；裝備{quest:5401}時，這裡所有天譴軍都會掉落天譴石（先把它裝備在飾品欄）。\n小心：這些不死生物很遠就會發現你，拉到一隻時附近其他不死生物也會加入戰鬥。\n小心：{npc:10411}（3個重生點，15分鐘重生）脫戰時會隱形，戰鬥開始後會召喚石翼石像鬼。",
+	["Skeletal Flayers and Slavering Ghouls roam the fields north of the camp; all the Scourge here drop Scourgestones while you wear the {item:12846} (equip it as a trinket first).\nCareful: These undead notice you from far away, and other undead nearby join the fight when one is pulled.\nCareful: The {npc:10411} (3 spawns, 15 min respawn) turns invisible when out of combat and calls in Rockwing Gargoyles once a fight starts."] = "骷髏撕掠者和被奴役的食屍鬼在營地北邊的田野遊蕩；裝備{item:12846}時，這裡所有天譴軍都會掉落天譴石（先把它裝備在飾品欄）。\n小心：這些不死生物很遠就會發現你，拉到一隻時附近其他不死生物也會加入戰鬥。\n小心：{npc:10411}（3個重生點，15分鐘重生）脫戰時會隱形，戰鬥開始後會召喚石翼石像鬼。",
+	["Scourgestones drop only while you wear it"] = "",
 
 	-- Step 28: Marlene Redpath
 	-- {area:3197} Chillwind Camp · {npc:10927} Marlene Redpath · {area:197} Sorrow Hill · {quest:5142} Little Pamela · {area:2262} Darrowshire
@@ -218,8 +219,8 @@ return {
 	-- Step 35: Writhing Haunt: kill these as you meet them
 	-- {area:202} Writhing Haunt
 	["{area:202}: kill these as you meet them"] = "{area:202}：遇到就殺",
-	-- {item:12841} Invader's Scourgestone · {quest:5401} Argent Dawn Commission
-	["{item:12841}: wear the {quest:5401} while you kill"] = "{item:12841}：擊殺時要裝備{quest:5401}",
+	-- {item:12841} Invader's Scourgestone · {item:12846} Argent Dawn Commission
+	["{item:12841}: wear the {item:12846} while you kill"] = "{item:12841}：擊殺時要裝備{item:12846}",
 
 	-- Step 37: Diseased Grizzlies
 	["Diseased Grizzlies"] = "生病的灰熊",
@@ -561,6 +562,7 @@ return {
 	-- ["Ride west past {area:541} and south down the western side to {area:543}: {npc:10302} the goblin sits by the water."] = "向西經過{area:541}，再沿西側向南前往{area:543}：哥布林{npc:10302}坐在水邊。",
 	-- ["Ride west to {area:2627}. Plaguehound Runts, Plaguebats and Carrion Grubs roam its woods; fill the {item:15042} at the big termite mounds and kill the Frenzied Plaguehounds further north."] = "向西騎往{area:2627}。瘟疫幼犬、瘟疫蝙蝠和腐肉蟲在樹林中遊蕩；在大白蟻丘裝滿{item:15042}，並擊殺更北邊的狂怒的瘟疫犬。",
 	-- ["Scare {npc:7583} with {item:12928}"] = "用{item:12928}嚇唬{npc:7583}",
+	-- ["Skeletal Flayers and Slavering Ghouls roam the fields north of the camp; all the Scourge here drop Scourgestones while you wear the {quest:5401} (equip it as a trinket first).\nCareful: These undead notice you from far away, and other undead nearby join the fight when one is pulled.\nCareful: The {npc:10411} (3 spawns, 15 min respawn) turns invisible when out of combat and calls in Rockwing Gargoyles once a fight starts."] = "骷髏撕掠者和被奴役的食屍鬼在營地北邊的田野遊蕩；裝備{quest:5401}時，這裡所有天譴軍都會掉落天譴石（先把它裝備在飾品欄）。\n小心：這些不死生物很遠就會發現你，拉到一隻時附近其他不死生物也會加入戰鬥。\n小心：{npc:10411}（3個重生點，15分鐘重生）脫戰時會隱形，戰鬥開始後會召喚石翼石像鬼。",
 	-- ["Skeletal Flayers and Slavering Ghouls roam the fields north of the camp; all the Scourge here drop Scourgestones."] = "骷髏剝皮者和被奴役的食屍鬼在營地北邊的田野中遊蕩；這裡所有的天譴軍都會掉落天譴石。",
 	-- ["Small lockboxes lie in the rubble all over Andorhal; each holds a watch."] = "安多哈爾各處的瓦礫堆中散落著小型保險箱；每個裡面都有一只懷錶。",
 	-- ["Take the boat to the mainland and ride north-east past the {area:1119} to {npc:7775}'s camp. He brews the {item:11243} from an {item:11242}: take his errand for one."] = "搭船回到大陸，向東北騎過{area:1119}，前往{npc:7775}的營地。他用{item:11242}釀製{item:11243}：接下他的差事來換一瓶。",
@@ -618,6 +620,7 @@ return {
 	-- ["{item:11478}; below ground"] = "{item:11478}；地下",
 	-- ["{item:11479}; below ground"] = "{item:11479}；地下",
 	-- ["{item:11480}; below ground"] = "{item:11480}；地下",
+	-- ["{item:12841}: wear the {quest:5401} while you kill"] = "{item:12841}：擊殺時要裝備{quest:5401}",
 	-- ["{item:12954} lies in the town hall of {area:190}, west of {npc:1855}: the Scarlet guards stand close together."] = "{item:12954}在{npc:1855}西邊{area:190}的市政廳裡：血色衛兵站得很密集。",
 	-- ["{item:12955} lies east of the barn at {area:201}."] = "{item:12955}在{area:201}穀倉的東邊。",
 	-- ["{item:13320}, from {npc:11056}"] = "{item:13320}，來自{npc:11056}",

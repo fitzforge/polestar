@@ -28,6 +28,34 @@ pub fn is_goal(text: &str) -> bool {
 	head(text).is_some_and(|h| GOAL_WORDS.contains(&h))
 }
 
+pub fn has_keyword(line: &str, keyword: &str) -> bool {
+	forge_guide::lexer::lex_line(line).tokens.first().is_some_and(|t| !t.quoted && t.text.eq_ignore_ascii_case(keyword))
+}
+
+/// Whether the goal takes a loop's points (search work first, then roaming NPCs).
+#[derive(Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum LoopGoal {
+	Npc,
+	Search,
+}
+
+pub fn loop_goal(line: &str) -> Option<(LoopGoal, bool)> {
+	let verb = head(line)?.to_ascii_lowercase();
+	let kind = match verb.as_str() {
+		"kill" | "collect" | "interact" | "skill" | "use" => LoopGoal::Search,
+		"accept" | "turnin" | "talk" => LoopGoal::Npc,
+		_ => return None,
+	};
+	let text = format!("guide forge/loop\nstep Search\n{line}");
+	let guide = forge_guide::parse::parse_guide(&text, "", &mut Default::default());
+	let goal = guide.get("steps").at(0).get("goals").at(0);
+	if goal.is_nullish() || (verb == "use" && goal.get("oi").is_undef()) {
+		return None;
+	}
+	let pinned = ["explicitCoords", "nearest", "anywhere"].iter().any(|key| goal.get(key).truthy());
+	Some((kind, !pinned))
+}
+
 pub fn kind_of(text: &str) -> Kind {
 	match head(text) {
 		Some(h) if GOAL_WORDS.contains(&h) => Kind::Goal,
@@ -35,6 +63,17 @@ pub fn kind_of(text: &str) -> Kind {
 		Some("tip" | "label" | "along" | "image") => Kind::First,
 		_ => Kind::Other,
 	}
+}
+
+/// Parse a step condition with the guide lexer's comment and keyword rules.
+pub(crate) fn when_line(text: &str) -> Option<forge_guide::js::V> {
+	let line: Vec<u16> = text.encode_utf16().collect();
+	let lex = forge_guide::lexer::lex_units(&line);
+	let [head, predicate, ..] = lex.tokens.as_slice() else { return None };
+	if lex.error.is_some() || head.quoted || !head.text.eq_ignore_ascii_case("when") || !text.starts_with([' ', '\t']) {
+		return None;
+	}
+	forge_guide::when::parse_when(&String::from_utf16_lossy(&line[predicate.start..lex.end])).ok()
 }
 
 /// A step line: 1-based line `n` of guide `file` (its index in the chain), the zone it is read in.

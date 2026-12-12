@@ -85,7 +85,7 @@ function C.rewardAutoPick()
 end
 function C.rewardEquip()
 	return { kind = "toggle", key = "qol.rewardEquip", label = L["Wear reward upgrades"],
-		help = L["Puts on what a turn-in gives when it is an upgrade for your spec (with Gear advice on), once it reaches your bags and you are out of combat. Hold Shift at the turn-in to skip."],
+		help = L["Puts on what a turn-in gives when ForeverLevelingBiS calls it an upgrade (with Gear advice on), once it reaches your bags and you are out of combat. Hold Shift at the turn-in to skip."],
 		search = "auto equip, equip upgrades, wear gear, put on" }
 end
 function C.hideQuestTracker()
@@ -227,12 +227,12 @@ register(QUESTING, L["Buttons"], L["Targeting"], {
 -- Questing > Rewards & gear: the reward panel, and gear offered after a kill, a chest or a merchant.
 register(QUESTING, L["Rewards & gear"], L["Quest rewards"], {
 	{ kind = "toggle", key = "qol.rewardHighlight", label = L["Mark quest rewards"],
-		help = L["On the reward choices, a green arrow marks each upgrade for your spec (with Gear advice on), a thin frame in your accent colour the one to take, and a coin the one that sells for most."],
+		help = L["On the reward choices, a green arrow marks each ForeverLevelingBiS upgrade (with Gear advice on), a thin frame in your accent colour the one to take, and a coin the one that sells for most."],
 		search = "highlight reward, best reward, vendor price, upgrade" },
 	C.rewardAutoPick(),
 	C.rewardEquip(),
 	{ kind = "toggle", key = "qol.wearOffer", label = L["Offer gear upgrades"],
-		help = L["When gear from a kill, a chest or a merchant is an upgrade for your spec (with Gear advice on), the guide window offers to put it on. Nothing goes on until you press Wear it; Not this one stops it asking about that item."],
+		help = L["When gear from a kill, a chest or a merchant is a ForeverLevelingBiS upgrade (with Gear advice on), the guide window offers to put it on. Nothing goes on until you press Wear it; Not this one stops it asking about that item."],
 		search = "equip upgrades, loot upgrade, wear gear" },
 })
 
@@ -268,14 +268,7 @@ register(QUESTING, L["Quests"], L["Quest items"], {
 		search = "auction house, ah, auctioneer, buy, materials, shopping list, quest items, reagents" },
 })
 
--- References to the questing helpers' rows on Questing and Game, on Quality of Life's Quests tab.
-register(QOL, L["Quests"], L["Faster questing"], {
-	Ref("toggle", "behavior.autoAccept"), Ref("toggle", "behavior.autoTurnin"), Ref("toggle", "qol.skipGossip"),
-})
-register(QOL, L["Quests"], L["Rewards, buttons and tracker"], {
-	Ref("toggle", "qol.rewardAutoPick"), Ref("toggle", "qol.rewardEquip"), Ref("toggle", "qol.itemButton"),
-	Ref("toggle", "qol.questLoot", { child = true }), Ref("toggle", "qol.stepInteract"), Ref("toggle", "qol.instanceTrack"),
-})
+-- (QoL > Quests duplicate tab removed: all questing toggles live cleanly on Guiding > Questing.)
 
 -- Tooltips: a reference to every setting that adds a line to a game tooltip,
 -- by what the tooltip is of, each with the link to its home (`essentials`,
@@ -293,7 +286,7 @@ do
 		local rr, rg, rb = col(rc or lc)
 		return { left, right, lr, lg, lb, rr, rg, rb, own = true }
 	end
-	local GREY, WHITE, HOSTILE, FRIEND = { 0.62, 0.62, 0.62 }, { 1, 1, 1 }, { 1, 0.13, 0.13 }, { 0.13, 1, 0.13 }
+	local GREY, WHITE, UNCOMMON, HOSTILE, FRIEND = { 0.62, 0.62, 0.62 }, { 1, 1, 1 }, { 0.12, 1, 0 }, { 1, 0.13, 0.13 }, { 0.13, 1, 0.13 }
 	local function title(text, c) return { text, c[1], c[2], c[3] } end
 	local function base(text) return { text, nil, 1, 1, 1 } end
 	-- The game's names in the client's language (Names.Or), as each sample is drawn.
@@ -328,6 +321,10 @@ do
 		["qol.itemMarks"] = function()
 			return { title = title(nm("item", 7073, "Broken Fang"), GREY), lines = { own(L["Polestar"], L["Marked as junk"], "textDim", "danger") } }
 		end,
+		["qol.disenchantTooltip"] = function()
+			return { title = title(nm("item", 4314, "Double-stitched Woolen Shoulders"), UNCOMMON), lines = {
+				own(QoL.DisenchantText and QoL.DisenchantText(4, 2, 20) or string.format(L["Disenchants into: %s"], "2\226\128\1473 " .. nm("item", 10940, "Strange Dust")), nil, "textDim") } }
+		end,
 	}
 	-- Whether a setting's home is registered in this build: the talent plan's
 	-- only while it is out (Talents.SOON); every other always.
@@ -352,7 +349,7 @@ do
 	-- Items, mounts and the talent plan in one section: a section of one row
 	-- breaks the page's layout rules (ui_options).
 	section(L["Items"], { { "gear.tooltip" }, { "gear.pickTooltip" }, { "lookup.tooltip" }, { "qol.itemMarks" },
-		{ "lookup.mounts" }, { "talents.tooltip" } })
+		{ "qol.disenchantTooltip" }, { "lookup.mounts" }, { "talents.tooltip" } })
 end
 
 -- Flight masters, after the flight timer (Maps/Options.lua). The route's
@@ -373,7 +370,7 @@ register(QOL, L["Travel"], L["Death"], {
 		help = L["As a ghost, points the arrow at the faster way back: your corpse or the nearest Spirit Healer."], search = "death, die, dead, ghost, corpse run, graveyard, spirit healer" },
 	{ kind = "toggle", key = "qol.breathWarning", label = L["Warn when out of breath"],
 		help = L["Under water, a red edge round the screen, a sound and a taskbar flash with 10 seconds of breath left, and again at 4."], search = "breath, drowning, underwater, swim" },
-	-- Its home is Setup > General > Sounds (UI/Sounds.lua).
+	-- Its home is Setup > Sounds (UI/Sounds.lua).
 	Ref("toggle", "qol.breathWarningSound", { label = L["Sound"], child = true }),
 	{ kind = "toggle", key = "qol.autoReleasePvP", label = L["Release in battlegrounds"],
 		help = L["Releases your spirit at once when you die in a battleground, unless you can resurrect yourself or someone offers to. Hold Shift to stay."], search = "auto release, pvp, battleground, bg, release spirit" },
@@ -412,6 +409,7 @@ register(QOL, L["Vendors"], L["Merchants"], {
 local function restockSlider(kind, label, step, help)
 	local R = QoL.Restock
 	return { kind = "slider", label = label, min = 0, max = R.LIMITS[kind], step = step,
+		search = "restock, buy, vendor, supplies, water, drinks, food, arrows, bullets, ammo, consumables",
 		format = function(v) return v > 0 and tostring(math.floor(v + 0.5)) or L["Off"] end,
 		get = function() return R.Get(kind) end, set = function(v) R.Set(kind, v) end,
 		disabled = function() return not QoL.On("restock") end, help = help }
@@ -567,8 +565,11 @@ register(QOL, L["Game"], L["Game options"], {
 		end,
 		set = setSharpen },
 	C.instantQuestText(), C.hideErrors(), C.fastLoot(), C.hideQuestTracker(),
-	-- Enchanting your own gear (QoL/Enchant.lua).
+	-- Enchanting your own gear (QoL/Enchant.lua) and what items disenchant into (QoL/Disenchant.lua).
 	{ kind = "toggle", key = "qol.autoReplaceEnchant", label = L["Replace enchants without asking"],
 		help = L["When you enchant your own gear and the item already has an enchant, replaces it without the game's question and names both enchants in chat. Never in a trade window. Hold Shift to be asked."],
 		search = "enchant, enchanting, replace enchant, overwrite, confirm, scroll, professions" },
+	{ kind = "toggle", key = "qol.disenchantTooltip", label = L["Disenchanting on item tooltips"],
+		help = L["For characters with Enchanting, shows on uncommon and rare gear tooltips what disenchanting it gives."],
+		search = "disenchant, disenchanting, enchanting, dust, essence, shard, tooltip, item tooltip, professions" },
 })

@@ -515,6 +515,52 @@ emit(out)`,
 	assert.equal(out.skipLabel, false, 'Skip is its glyph alone under Atlas');
 });
 
+// Super compact under Atlas: Hide details leaves the goal alone on its line (Atlas adds no quest line back), and a
+// notice stays plain text (Atlas shows no fill behind it).
+test('super compact under Atlas: Hide details keeps the quest line off, and a notice has no fill', () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
+		script: `
+local w = stub.world
+w.addMap(1429, { name = "Elwynn Forest", c = 0, left = 1500, right = -1500, top = 500, bottom = -1500 })
+w.setZone("Elwynn Forest", "")
+w.moveTo(1429, 47.6, 37.6)
+w.onQuest(7, { { required = 10, fulfilled = 8 } }, "Kobold Camp Cleanup")
+Polestar.RegisterPack({ addon = "Polestar_Test", id = "test", format = 1, title = "Test", author = "Test", version = "1", license = "MIT" })
+Polestar.RegisterGuide({ id = "test/mini", pack = "test", title = "Mini", minLevel = 1, maxLevel = 10, steps = {
+	{ title = "Vermin", goals = { { t = "kill", target = "Kobold Vermin", npc = 6, count = 10, quest = 7, oi = 1, map = 1429, x = 47.6, y = 35.1 } } },
+} })
+Polestar.CharState().welcomeSeen = 1
+stub.login()
+Polestar.Engine.SetGuide("test/mini")
+stub.fire("QUEST_LOG_UPDATE")
+stub.advance(0.6)
+Polestar.Set("ui.shown", true)
+Polestar.Theme.SetLayout("atlas")
+local GF = Polestar.UI.GuideFrame
+local function sub()
+	GF.Render(); GF.Layout(); stub.advance(1)
+	local r = GF.rows[1]
+	return r.Sub:IsShown() and r.Sub:GetText() or false
+end
+local out = { full = sub() }
+Polestar.Set("ui.minimal", true)
+out.mini = sub()
+Polestar.Set("ui.minimalDetailTip", true)
+out.tip = sub()
+Polestar.Fire("TAB_CLOSED", "test/gone")
+sub()
+local banner = GF.parts.banner
+out.banner = { banner:IsShown(), banner.Fill:IsShown(), banner.Rule:IsShown() }
+emit(out)`,
+	}).emitted;
+	assert.match(String(out.full), /Kobold Camp Cleanup/, 'the full window: Atlas names the quest under its objective');
+	assert.match(String(out.mini), /Kobold Camp Cleanup/, 'super compact, details shown: the quest line stays');
+	assert.equal(out.tip, false, 'Hide details: the goal alone on its line');
+	assert.deepEqual(out.banner, [true, false, false], 'the closed tab notice: plain text, no fill or rule');
+});
+
 // The layout's hooks, captured from a stand-in RegisterLayout, with the
 // window on screen: `h` the hooks, `parts` the window's parts.
 const HOOKS = `${GUIDE}
@@ -1252,7 +1298,11 @@ local function state()
 	GF.xp.psHas = true
 	GF.Layout()
 	return { along = GF.Shows("along", not Polestar.Get("ui.compact")), xpShows = GF.Shows("xp", not Polestar.Get("ui.compact")), journey = GF.Shows("journey", not Polestar.Get("ui.compact")),
-		xp = GF.xp:IsShown(), done = GF.Shows("done", false) }
+		xp = GF.xp:IsShown(), done = GF.Shows("done", false), tick = GF.rows[1].Check:IsShown(),
+		cardX = select(2, GF.HookValue("guideInset", "card")) or 0,
+		-- The window's room under the card and what follows it (While you're here).
+		under = math.floor(PolestarGuideFrame:GetHeight() + select(5, GF.parts.card:GetPoint(1)) - GF.parts.card:GetHeight()
+			- (GF.here:IsShown() and GF.here:GetHeight() or 0) + 0.5) }
 end
 Polestar.Set("ui.shown", true)
 Polestar.Set("ui.skin", "atlas")
@@ -1267,6 +1317,11 @@ Polestar.Set("guideWindow.foldDone", false)
 Polestar.Set("ui.compact", true)
 draw()
 out.compact = state()
+-- Super compact (ui.minimal): the step's goals alone, under Atlas as well.
+Polestar.Set("ui.minimal", true)
+draw()
+out.minimal = state()
+Polestar.Set("ui.minimal", false)
 T.SetLayout()
 draw()
 out.house = state()
@@ -1281,31 +1336,74 @@ emit(out)`,
 	assert.equal(out.compact.done, false, 'Atlas compact: done goals fold into the done line, as Polestar\'s own');
 	assert.equal(out.fullFold, false, 'full mode with Fold finished goals on: done goals fold too');
 	assert.deepEqual([out.house.along, out.house.xpShows, out.house.journey, out.house.xp], [false, false, false, false], "Polestar's own compact: none");
+	assert.deepEqual([out.minimal.along, out.minimal.xpShows, out.minimal.journey, out.minimal.xp], [false, false, false, false], 'Atlas super compact: none');
+	assert.deepEqual([out.full.tick, out.compact.tick, out.minimal.tick, out.house.tick], [false, false, true, true], 'Atlas compact hides the tick for its count column; super compact keeps it (no header to tick from)');
+	assert.deepEqual([out.compact.cardX, out.minimal.cardX], [22, 0], "Atlas compact sets the card in from its rail; super compact (no node to show) at the window's edge");
+	assert.equal(out.minimal.under, 0, 'Atlas super compact ends on its goal: no room under it');
 });
 
-// The Atlas card in Presets carries a Beta tag, from its TOC
-// (## X-Polestar-Layout-Stage: beta), loaded or not.
-test('the Atlas layout preset is tagged beta', () => {
+// Super compact under Atlas: the journey is Polestar's to stack in the player's order (ui.minimalOrder), not
+// Atlas's card joined to the window's foot; the folded style keeps its one line naming the leg.
+test("Atlas super compact stacks the journey in the Order setting, its folded line kept", () => {
+	const [out] = runAddon({
+		stubs: ['stub_world.lua'],
+		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
+		script: `${GUIDE}
+local T, GF = Polestar.Theme, Polestar.UI.GuideFrame
+local route = {
+	{ kind = "walk", label = "Walk to the pier", seconds = 30, rest = 60, yards = 200, from = { c = 0, wx = 0, wy = 0 }, to = { c = 0, wx = 200, wy = 0 } },
+	{ kind = "walk", label = "Walk to the inn", seconds = 30, rest = 0, yards = 200, from = { c = 0, wx = 200, wy = 0 }, to = { c = 0, wx = 400, wy = 0 } },
+}
+Polestar.Nav.GetRoute = function() return route, 1 end
+Polestar.Nav.travel.Active = function() return true end
+Polestar.Set("ui.shown", true)
+Polestar.Set("ui.skin", "atlas")
+T.SetLayout("atlas")
+Polestar.Set("ui.minimal", true)
+Polestar.Set("nav.journeyOpen", false)
+Polestar.Fire("ROUTE_CHANGED", route)
+local JF = Polestar.UI.JourneyPanel.frame
+local function look()
+	GF.Layout(); stub.advance(1); GF.Layout()
+	local _, rel, _, _, jy = JF:GetPoint(1)
+	local cy = select(5, GF.parts.card:GetPoint(1))
+	return { shown = JF:IsShown(), inBody = rel == GF.parts.body, over = jy > cy, head = JF.Head.Label:GetText() }
+end
+local out = { default = look() }
+Polestar.Set("ui.minimalOrder", "otherTab,notice,journey,here,goal")
+out.mine = look()
+out.failed = T.LayoutInfo("atlas").failed or false
+emit(out)`,
+	}).emitted;
+	assert.equal(out.failed, false, 'no hook failed');
+	assert.deepEqual([out.default.shown, out.default.inBody, out.default.over], [true, true, false], 'the default order: the journey under the goal, in the window');
+	assert.deepEqual([out.mine.shown, out.mine.inBody, out.mine.over], [true, true, true], 'the goal last: the journey over it');
+	assert.match(out.mine.head, /pier/, `the folded line names the leg (${out.mine.head})`);
+});
+
+// A layout's TOC stage (## X-Polestar-Layout-Stage: beta) tags its card in
+// the settings and the install, loaded or not; Atlas has none.
+test('a layout preset carries the stage its TOC gives it, and Atlas none', () => {
 	const toc = require('node:fs').readFileSync(SKINS_TOC, 'utf8');
 	const fields = [...toc.matchAll(/^## (X-[\w-]+):\s*(.*?)\s*$/gm)].map((m) => `[${JSON.stringify(m[1])}] = ${JSON.stringify(m[2])}`);
-	const [out] = runAddon({
+	const stageOf = (extra) => runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar', own(LAYOUT_ATLAS)],
 		login: true,
 		script: `
 stub.addons = { { name = "Polestar", loaded = true }, { name = "Polestar_Skins", loaded = true } }
-stub.addonMeta["Polestar_Skins"] = { ${fields.join(', ')} }
+stub.addonMeta["Polestar_Skins"] = { ${[...fields, ...extra].join(', ')} }
 local stage
 for _, lp in ipairs(Polestar.Theme.LayoutPresets()) do if lp.id == "atlas" then stage = lp.stage end end
 emit({ stage = stage or false })`,
-	}).emitted;
-	assert.deepEqual(out, { stage: 'beta' });
+	}).emitted[0];
+	assert.deepEqual(stageOf([]), { stage: false });
+	assert.deepEqual(stageOf(['["X-Polestar-Layout-Stage"] = "Beta"']), { stage: 'beta' });
 });
 
 // The install's look page offers the guide window's layout when a layout
-// addon is installed: Polestar's own, then Atlas tagged Beta; picking it
-// puts it on.
-test('the install offers Atlas as the guide window layout, tagged Beta', () => {
+// addon is installed: Polestar's own, then Atlas; picking it puts it on.
+test('the install offers Atlas as the guide window layout', () => {
 	const toc = require('node:fs').readFileSync(SKINS_TOC, 'utf8');
 	const fields = [...toc.matchAll(/^## (X-[\w-]+):\s*(.*?)\s*$/gm)].map((m) => `[${JSON.stringify(m[1])}] = ${JSON.stringify(m[2])}`);
 	const [out] = runAddon({
@@ -1329,7 +1427,7 @@ end
 if atlas then atlas:GetScript("OnClick")(atlas, "LeftButton") end
 emit({ names = names, layout = Polestar.Theme.LayoutId() or false })`,
 	}).emitted;
-	assert.deepEqual(out.names, ['Polestar', 'Atlas (Beta)'], JSON.stringify(out));
+	assert.deepEqual(out.names, ['Polestar', 'Atlas'], JSON.stringify(out));
 	assert.equal(out.layout, 'atlas');
 });
 
@@ -1382,8 +1480,7 @@ emit({ layout = T.LayoutId() or false, fresh = fresh, again = shown() })`,
 	assert.deepEqual(out.again, out.fresh);
 });
 
-// Large text, then Atlas, then the text sizes back (the Atlas card in
-// Presets puts the Large text preset's sizes back): the goal row takes the
+// Bigger text, then Atlas, then the text sizes back: the goal row takes the
 // new size at once, not the one it had when Atlas first dressed it.
 test('under Atlas a goal row follows a text size changed after Atlas dressed it', () => {
 	const [out] = runAddon({
@@ -1425,7 +1522,7 @@ emit({ plain = plain, large = large, atlasLarge = atlasLarge, after = goalSize()
 // lights with its own selected card (Theme.KitRowLit) wears that card alone:
 // the mark's wash over it ran out past the card's inset.
 test('under Atlas a game look draws no title band and no wash over its lit goal', () => {
-	const run = (skin, layout) => runAddon({
+	const run = (layout) => runAddon({
 		stubs: ['stub_world.lua'],
 		addons: ['Polestar', own(SKIN_ATLAS, LAYOUT_ATLAS)],
 		script: `${GUIDE}
@@ -1435,7 +1532,7 @@ local header
 local kitHeader = T.KitHeader
 T.KitHeader = function(f, shown) if f == T.GuideParts().person then header = shown end return kitHeader(f, shown) end
 Polestar.Set("ui.shown", true)
-Polestar.Set("ui.skin", "${skin}")
+Polestar.Set("ui.skin", "forever")
 ${layout ? `T.SetLayout("${layout}")` : ''}
 GF.Layout(); if GF.Render then GF.Render() end; stub.advance(1)
 GF.ApplyStyle()
@@ -1457,21 +1554,17 @@ end
 emit({ kit = T.Kit() ~= nil, header = header, kitLit = rawget(r, "psKitLit") or false, wash = l and l:IsShown() or false, mark = r.Mark:IsShown(),
 	count = count, inset = T.Metric("guideLitInset", 4), litInset = GF.LookSpace("litInset", T.Metric("guideLitInset", 4)) })`,
 	}).emitted[0];
-	const atlas = run('forever', 'atlas');
+	const atlas = run('atlas');
 	assert.equal(atlas.kit, true, 'the Forever kit is in use');
 	assert.equal(atlas.header, false, 'Atlas: no quest tracker band behind the title');
+	assert.equal(atlas.kitLit, true, 'the kit lights the goal to do now');
+	assert.equal(atlas.mark, true, 'the goal is marked');
+	assert.equal(atlas.wash, false, 'no wash over the kit-lit goal');
 	assert.equal(atlas.count.top, true, "the count sits on the text's first line");
-	const plain = run('forever', null);
+	assert.equal(atlas.litInset, 0, "the layout sets where the kit's card stands: the row's edges");
+	const plain = run(null);
 	assert.equal(plain.header, true, "Polestar's own layout keeps the band");
-	// A game look with a kit-lit goal (Blizzard, Classic): no wash over its art,
-	// and the layout sets its inset to the row's edges.
-	const lit = run('blizzard', 'atlas');
-	assert.equal(lit.kitLit, true, 'the kit lights the goal to do now');
-	assert.equal(lit.mark, true, 'the goal is marked');
-	assert.equal(lit.wash, false, 'no wash over the kit-lit goal');
-	assert.equal(lit.litInset, 0, "the layout sets where the kit's card stands: the row's edges");
-	const litPlain = run('blizzard', null);
-	assert.equal(litPlain.litInset, litPlain.inset, "Polestar's own layout keeps the look's inset");
+	assert.equal(plain.litInset, plain.inset, "Polestar's own layout keeps the look's inset");
 });
 
 // Still to do's carried row reads as Optional's rows do: one line, the XP on

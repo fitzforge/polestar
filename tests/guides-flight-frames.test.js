@@ -10,6 +10,7 @@ const { test } = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
+const { filesUnder } = require('./helpers/files');
 
 const ROOT = path.join(__dirname, '..');
 const NEAR = 0.15; // map percent: the same point, rounded
@@ -24,15 +25,7 @@ function taxiNodes() {
 	return nodes;
 }
 
-function guideFiles(dir) {
-	const out = [];
-	for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-		const p = path.join(dir, e.name);
-		if (e.isDirectory()) out.push(...guideFiles(p));
-		else if (e.name.endsWith('.guide')) out.push(p);
-	}
-	return out;
-}
+const guideFiles = (dir) => filesUnder(dir, '.guide');
 
 test('a flight master point from the taxi nodes reads in the Era frame in every guide (#5188)', () => {
 	const nodes = taxiNodes();

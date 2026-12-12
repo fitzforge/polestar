@@ -181,9 +181,7 @@ local function build(art)
 	p.world:SetAllPoints(art)
 	p.world:SetVertexColor(0.055, 0.065, 0.085, 1)
 	local win = CreateFrame("Frame", nil, art)
-	-- psMiniGuide lets frameless game kits (Forever) render the preview card
-	-- miniature frameless like the live guide window rather than as a boxed toast.
-	win.psGuide, win.psMiniGuide = true, true
+	win.psGuide = true
 	p.win = win
 	-- Under a game look's window, on the card itself (so under all of the
 	-- window's art): its ground and its gold edge, which the client's frame
@@ -383,11 +381,9 @@ local function paintMini(p, w, h, alone, fit)
 	win:SetPoint("TOPLEFT", win:GetParent(), "TOPLEFT", floor((w - MINI_W * k) / 2 + 0.5) / k, -floor((h - winH * k) / 2 + 0.5) / k)
 	p.world:SetShown(not alone)
 	paint(win, "window")
-	-- Frameless kits have no outer window box, so hide the card's backing hint.
-	local framedGame = game and not (kit and kit.frameless)
-	p.hint:SetShown(framedGame)
-	for _, t in ipairs(p.hintEdge) do t:SetShown(framedGame) end
-	if framedGame then
+	p.hint:SetShown(game)
+	for _, t in ipairs(p.hintEdge) do t:SetShown(game) end
+	if game then
 		p.hint:SetVertexColor(Theme.Color("panel"))
 		local er, eg, eb = Theme.Color("frameEdge")
 		for _, t in ipairs(p.hintEdge) do t:SetVertexColor(er, eg, eb, 1) end
@@ -638,9 +634,213 @@ end, true)
 -- one in use. Drawn again on its own after every live repaint. fit: the
 -- whole window shrunk to a small card, never cropped (Install's looks).
 function Theme.DrawSkinCard(card, id, variant, fit)
+	if not SKINS[id] and Theme.LoadSkinAddon then Theme.LoadSkinAddon(id) end
 	if not SKINS[id] then return end
 	if type(card) == "table" then card.psCardFit = fit and true or nil end
 	draw(card, id, variant, nil)
+end
+
+-- Sleek compact material & palette swatch for the Theme skin picker:
+-- reads each skin's OWN native palette directly (never inheriting the active
+-- skin or custom user overrides) and displays each skin's distinct emblem or
+-- WoW Class icon, ground gradient, border, top accent edge, 4-colour palette
+-- DNA chips, and miniature progress bar so all 21 skins read at a glance.
+local SWATCH_ICONS = {
+	-- Class looks (authentic WoW class icons)
+	forest        = "Interface\\Icons\\ClassIcon_Druid",
+	class_warrior = "Interface\\Icons\\ClassIcon_Warrior",
+	class_paladin = "Interface\\Icons\\ClassIcon_Paladin",
+	class_hunter  = "Interface\\Icons\\ClassIcon_Hunter",
+	class_rogue   = "Interface\\Icons\\ClassIcon_Rogue",
+	class_priest  = "Interface\\Icons\\ClassIcon_Priest",
+	class_shaman  = "Interface\\Icons\\ClassIcon_Shaman",
+	class_mage    = "Interface\\Icons\\ClassIcon_Mage",
+	class_warlock = "Interface\\Icons\\ClassIcon_Warlock",
+	-- Polestar looks
+	obsidian      = "Interface\\Icons\\INV_Misc_Gem_Amethyst_01",
+	folio         = "Interface\\Icons\\INV_Misc_Map_01",
+	tactical      = "Interface\\Icons\\INV_Misc_Spyglass_03",
+	halo_craft    = "Interface\\Icons\\Spell_Holy_PowerInfusion",
+	halo          = "Interface\\Icons\\Spell_Holy_PowerInfusion",
+	rose_pine     = "Interface\\Icons\\INV_Misc_Flower_02",
+	nord          = "Interface\\Icons\\Spell_Frost_FrostNova",
+	ember         = "Interface\\Icons\\Spell_Fire_FlameShock",
+	mocha         = "Interface\\Icons\\Spell_Nature_StarFall",
+	-- Game looks
+	forever       = "Interface\\Icons\\INV_Misc_Book_09",
+	blizzard      = "Interface\\Icons\\INV_Shield_06",
+	classic       = "Interface\\Icons\\INV_Misc_Note_01",
+}
+
+local function rgbOf(c, fr, fg, fb)
+	if type(c) == "table" and type(c[1]) == "number" then
+		return c[1], c[2], c[3]
+	end
+	return fr, fg, fb
+end
+
+-- Extract a skin's own native palette tokens (bg, panel, panelAlt, accent,
+-- accent2, border) without applying the player's active skin or custom
+-- accent/background overrides.
+local function nativeSwatchColors(id, variant)
+	local s = SKINS[id]
+	local baseKey = (s and s.base) or id
+	local base = (I.SKIN_PALETTES and (I.SKIN_PALETTES[id] or I.SKIN_PALETTES[baseKey]))
+		or SCHEMES.dusk
+	local schKey = s and s.scheme
+	local sch = schKey and SCHEMES[schKey]
+	local schInfo = schKey and I.SCHEME_INFO and I.SCHEME_INFO[schKey]
+	local toks = s and s.tokens
+	local vtoks = (s and variant and s.variantBy and s.variantBy[variant] and s.variantBy[variant].tokens) or nil
+
+	local function pick(key, fallbackKey, dr, dg, db)
+		local c = (vtoks and vtoks[key]) or (toks and toks[key])
+			or (key == "accent" and schInfo and schInfo.accent)
+			or (sch and sch[key]) or (base and base[key])
+		if not c and fallbackKey then
+			c = (vtoks and vtoks[fallbackKey]) or (toks and toks[fallbackKey])
+				or (fallbackKey == "accent" and schInfo and schInfo.accent)
+				or (sch and sch[fallbackKey]) or (base and base[fallbackKey])
+		end
+		return rgbOf(c, dr, dg, db)
+	end
+
+	local bgR, bgG, bgB = pick("bg", nil, 0.07, 0.09, 0.14)
+	local panR, panG, panB = pick("panel", "bg", bgR, bgG, bgB)
+	local altR, altG, altB = pick("panelAlt", "panel", panR, panG, panB)
+	local accR, accG, accB = pick("accent", nil, 0.88, 0.72, 0.34)
+	local acc2R, acc2G, acc2B = pick("accent2", "sky", accR, accG, accB)
+	if math.abs(acc2R - bgR) + math.abs(acc2G - bgG) + math.abs(acc2B - bgB) < 0.12 then
+		acc2R, acc2G, acc2B = pick("quest", "npc", accR, accG, accB)
+	end
+	local bdrR, bdrG, bdrB = pick("windowBorder", "frameEdge", accR, accG, accB)
+	return bgR, bgG, bgB, panR, panG, panB, altR, altG, altB, accR, accG, accB, acc2R, acc2G, acc2B, bdrR, bdrG, bdrB
+end
+
+local swatchDrawn = setmetatable({}, { __mode = "k" })
+local function paintSwatch(art, id, variant)
+	art.psSkinCard = true
+	local s = art.psSwatch
+	if not s then
+		s = {}
+		s.bg = tex(art, "BACKGROUND", -6)
+		s.bg:SetAllPoints(art)
+		s.panel = tex(art, "BACKGROUND", -5)
+		s.panel:SetPoint("TOPLEFT", art, "TOPLEFT", 1, -1)
+		s.panel:SetPoint("BOTTOMRIGHT", art, "BOTTOMRIGHT", -1, 1)
+		s.topRim = tex(art, "BORDER", 1)
+		s.topRim:SetPoint("TOPLEFT", art, "TOPLEFT", 1, -1)
+		s.topRim:SetPoint("TOPRIGHT", art, "TOPRIGHT", -1, -1)
+		s.topRim:SetHeight(2)
+		s.border = {}
+		for i, at in ipairs({
+			{ "TOPLEFT", "TOPRIGHT" }, { "BOTTOMLEFT", "BOTTOMRIGHT" },
+			{ "TOPLEFT", "BOTTOMLEFT" }, { "TOPRIGHT", "BOTTOMRIGHT" },
+		}) do
+			local b = tex(art, "BORDER", 0)
+			b:SetPoint(at[1], art, at[1], 0, 0)
+			b:SetPoint(at[2], art, at[2], 0, 0)
+			if i <= 2 then b:SetHeight(1) else b:SetWidth(1) end
+			s.border[i] = b
+		end
+		s.badgeRim = tex(art, "ARTWORK", -1)
+		s.badgeRim:SetSize(30, 30)
+		s.badgeRim:SetPoint("LEFT", art, "LEFT", 8, -1)
+		s.badgeBg = tex(art, "ARTWORK", 0)
+		s.badgeBg:SetSize(28, 28)
+		s.badgeBg:SetPoint("CENTER", s.badgeRim, "CENTER", 0, 0)
+		s.medallion = art:CreateTexture(nil, "ARTWORK", nil, 2)
+		s.medallion:SetSize(26, 26)
+		s.medallion:SetPoint("CENTER", s.badgeBg, "CENTER", 0, 0)
+		s.dot = tex(art, "ARTWORK", 2)
+		s.dot:SetSize(12, 12)
+		s.dot:SetPoint("CENTER", s.badgeBg, "CENTER", 0, 0)
+		s.chips = {}
+		s.chipRims = {}
+		for i = 1, 4 do
+			local r = tex(art, "ARTWORK", 0)
+			r:SetSize(20, 12)
+			r:SetPoint("TOPLEFT", art, "TOPLEFT", 45 + (i - 1) * 23, -9)
+			s.chipRims[i] = r
+			local c = tex(art, "ARTWORK", 1)
+			c:SetSize(18, 10)
+			c:SetPoint("CENTER", r, "CENTER", 0, 0)
+			s.chips[i] = c
+		end
+		s.barBg = tex(art, "ARTWORK", 0)
+		s.barBg:SetPoint("BOTTOMLEFT", art, "BOTTOMLEFT", 46, 10)
+		s.barBg:SetPoint("BOTTOMRIGHT", art, "BOTTOMRIGHT", -10, 10)
+		s.barBg:SetHeight(4)
+		s.barFill = tex(art, "ARTWORK", 1)
+		s.barFill:SetPoint("TOPLEFT", s.barBg, "TOPLEFT", 0, 0)
+		s.barFill:SetPoint("BOTTOMLEFT", s.barBg, "BOTTOMLEFT", 0, 0)
+		art.psSwatch = s
+	end
+
+	local bgR, bgG, bgB, panR, panG, panB, altR, altG, altB, accR, accG, accB, acc2R, acc2G, acc2B, bdrR, bdrG, bdrB =
+		nativeSwatchColors(id, variant)
+
+	s.bg:SetVertexColor(bgR, bgG, bgB, 1)
+	gradient(s.panel, { panR, panG, panB }, { bgR, bgG, bgB })
+	s.topRim:SetVertexColor(accR, accG, accB, 0.95)
+	for i = 1, 4 do s.border[i]:SetVertexColor(bdrR, bdrG, bdrB, 0.78) end
+	s.badgeRim:SetVertexColor(accR, accG, accB, 0.72)
+
+	local skinObj = SKINS[id]
+	local wowIcon = SWATCH_ICONS[id]
+	local ownMed = skinObj and skinObj.media and skinObj.media.medallion
+	if wowIcon then
+		s.badgeBg:SetVertexColor(bgR * 0.5, bgG * 0.5, bgB * 0.5, 0.9)
+		s.medallion:SetTexture(wowIcon)
+		s.medallion:SetTexCoord(0.07, 0.93, 0.07, 0.93)
+		s.medallion:SetVertexColor(1, 1, 1, 1)
+		s.medallion:Show()
+		s.dot:Hide()
+	elseif ownMed then
+		s.badgeBg:SetVertexColor(bgR * 0.7, bgG * 0.7, bgB * 0.7, 0.85)
+		s.medallion:SetTexture(ownMed)
+		s.medallion:SetTexCoord(0, 1, 0, 1)
+		s.medallion:SetVertexColor(1, 1, 1, 1)
+		s.medallion:Show()
+		s.dot:Hide()
+	else
+		s.badgeBg:SetVertexColor(altR, altG, altB, 0.9)
+		s.medallion:Hide()
+		s.dot:SetVertexColor(accR, accG, accB, 1)
+		s.dot:Show()
+	end
+
+	for i = 1, 4 do
+		s.chipRims[i]:SetVertexColor(accR, accG, accB, 0.28)
+	end
+	s.chips[1]:SetVertexColor(bgR, bgG, bgB, 1)
+	s.chips[2]:SetVertexColor(panR, panG, panB, 1)
+	s.chips[3]:SetVertexColor(accR, accG, accB, 1)
+	s.chips[4]:SetVertexColor(acc2R, acc2G, acc2B, 1)
+
+	s.barBg:SetVertexColor(altR, altG, altB, 0.95)
+	s.barFill:SetVertexColor(accR, accG, accB, 0.95)
+	local bw = max(30, (art:GetWidth() or 156) - 56)
+	s.barFill:SetWidth(floor(bw * 0.68 + 0.5))
+end
+
+local function drawSwatch(art, id, variant)
+	if type(art) ~= "table" or not art.CreateTexture then return end
+	if not SKINS[id] and Theme.LoadSkinAddon then Theme.LoadSkinAddon(id) end
+	if not SKINS[id] then return end
+	swatchDrawn[art] = { id = id, variant = variant }
+	local ok, err = pcall(paintSwatch, art, id, variant)
+	if not ok then error(err, 0) end
+end
+
+Theme.OnChanged(function()
+	for art, d in pairs(swatchDrawn) do
+		if art:IsVisible() then pcall(drawSwatch, art, d.id, d.variant) end
+	end
+end, true)
+
+function Theme.DrawSkinSwatch(card, id, variant)
+	drawSwatch(card, id, variant)
 end
 
 -- A scheme's card: Polestar's own look in that scheme, the player's own
@@ -655,6 +855,7 @@ end
 -- `frame`, drawn once; its caller draws it again when it needs to.
 if UI then
 	function UI.SkinWindow(frame, id, variant)
+		if not SKINS[id] and Theme.LoadSkinAddon then Theme.LoadSkinAddon(id) end
 		if not SKINS[id] then return end
 		draw(frame, id, variant, nil, true)
 	end

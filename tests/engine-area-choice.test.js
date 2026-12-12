@@ -77,7 +77,7 @@ stub.advance(0.6)
 function choices()
 	local v = E.AreaChoices(1, 1)
 	local names, maps, here, minutes = {}, {}, {}, {}
-	local out = { best = false, safeFrom = v and v.safeFrom or false, safeZone = v and v.safeZone or false, out = v and v.out or false, picked = v and v.picked or false }
+	local out = { best = false, safeFrom = v and v.safeFrom or false, safeZone = v and v.safeZone or false, skillFrom = v and v.skillFrom or false, out = v and v.out or false, picked = v and v.picked or false }
 	for k, e in ipairs(v and v.list or {}) do
 		names[k], maps[k], here[k], minutes[k] = e.name, tostring(e.map), tostring(e.here), tostring(e.minutes or "")
 		if e.best then out.best = k end
@@ -684,4 +684,141 @@ emit(r)`);
 	assert.equal(out.again.names[0], 'Skywatcher Plateau', 'back to 18%: not within 10%, so it does not take the lead back');
 	assert.equal(out.picked.names[0], 'Red Cloud Mesa', 'the player\'s pick comes first, however far behind');
 	assert.equal(out.picked.picked, 1);
+});
+
+// #6072: Skinning areas whose beasts ask a higher skill rank than the character's are skipped, and unlock as soon
+// as the skill reaches what their lowest-level beasts ask (1-10: 1, 11-20: (L-10)*10, 21+: L*5).
+test('skinning: areas whose beasts are above the player\'s Skinning skill are skipped until the skill reaches them (#6072)', () => {
+	const MARSH = withMiddle(area(1412, 'The Marshlands', 50, box(40, 78, 50, 90), ', levels = { min = 48, max = 49 }'));
+	const VALE = withMiddle(area(1412, 'Feral Scar Vale', 45, box(20, 30, 28, 40), ', levels = { min = 41, max = 45 }'));
+	const GROLDOM = withMiddle(area(1412, 'Grol\'dom Farm', 15, box(60, 60, 70, 70), ', levels = { min = 15, max = 17 }'));
+	const out = engine([MARSH, VALE], { level: 50, at: [1412, 45, 84] }, `
+local rank = 230
+Polestar.Compat.GetSkillRank = function(line) if line == 393 then return rank, 300 end end
+Polestar.RegisterGuide({ id = "test/skin", pack = "test", title = "Skinning 250-275", category = "Professions", minLevel = 1, maxLevel = 60,
+	sections = { { skill = "Skinning", skillLine = 393, from = 225, to = 275 } }, steps = {
+	{ title = "Skin beasts of level 40-50 until 275", section = 1, goals = {
+		{ t = "skill", skill = "Skinning", skillLine = 393, level = 275, candidates = { ${MARSH}, ${VALE} } },
+	} },
+	{ title = "Skin beasts of level 15-17 until 100", section = 1, goals = {
+		{ t = "skill", skill = "Skinning", skillLine = 393, level = 100, candidates = { ${GROLDOM} } },
+	} },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+E.SetGuide("test/skin"); stub.advance(0.6)
+local r = {}
+r.at230 = choices()
+rank = 240
+stub.fire("CHAT_MSG_SKILL"); stub.advance(0.6)
+r.at240 = choices()
+-- None skinnable yet: skillFrom reports the lowest rank that opens an area.
+rank = 200
+stub.fire("CHAT_MSG_SKILL"); stub.advance(0.6)
+r.at200 = choices()
+-- Level 11-20 rule: level 15 beasts require (15 - 10) * 10 = 50.
+E.Goto(2); stub.advance(0.6)
+rank = 45
+stub.fire("CHAT_MSG_SKILL"); stub.advance(0.6)
+local v45 = E.AreaChoices(2, 1)
+r.at45 = { count = #(v45 and v45.list or {}), skillFrom = v45 and v45.skillFrom or false }
+rank = 50
+stub.fire("CHAT_MSG_SKILL"); stub.advance(0.6)
+local v50 = E.AreaChoices(2, 1)
+r.at50 = { count = #(v50 and v50.list or {}), skillFrom = v50 and v50.skillFrom or false }
+emit(r)`);
+	assert.deepEqual(out.at230.names, ['Feral Scar Vale'], 'at 230, The Marshlands (48-49, needs 240) is excluded');
+	assert.ok(out.at240.names.includes('The Marshlands'), 'at 240, The Marshlands opens immediately on skill-up');
+	assert.deepEqual(out.at200.names, [], 'at 200, neither area is skinnable');
+	assert.equal(out.at200.skillFrom, 205, 'Feral Scar Vale (41-45) opens at Skinning 205');
+	assert.equal(out.at200.safeFrom, false);
+	assert.equal(out.at45.count, 0, 'at 45, level 15-17 beasts (need 50) are excluded');
+	assert.equal(out.at45.skillFrom, 50);
+	assert.equal(out.at50.count, 1, 'at 50, level 15-17 beasts open');
+});
+
+test('banked gathering-area material (#6049): drops area choices, roam, lure, beasts, and labels the arrow for the banker', () => {
+	const LAKE_A = withMiddle(area(1412, 'Lordamere Lake', 1, box(40, 78, 50, 90), ', aid = 404, stands = "45,84;50,88"'));
+	const LAKE_B = withMiddle(area(1412, 'Fenris Isle', 1, box(20, 30, 28, 40), ', stands = "22,32;26,38"'));
+	const SKIN_A = withMiddle(area(1412, 'The Sepulcher', 1, box(40, 78, 50, 90), ', aid = 404, beasts = "1765:15,1766:10"'));
+	const out = engine([LAKE_A, LAKE_B], { level: 20, at: [1412, 45, 84] }, `
+Polestar.Compat.GetSkillRank = function(line) if line == 356 or line == 393 then return 130, 150 end end
+local itemName = Polestar.Compat.GetItemName
+Polestar.Compat.GetItemName = function(id)
+	if id == 6289 then return "Raw Longjaw Mud Snapper" end
+	if id == 2319 then return "Medium Leather" end
+	return itemName(id)
+end
+Polestar.Materials.Nearest = function(kind)
+	if kind == "bank" then return { id = 8123, name = "Rickle Goldgrubber", map = 1411, x = 26.51, y = 76.47 } end
+end
+Polestar.RegisterGuide({ id = "test/fishbank", pack = "test", title = "Fishing + Cooking 1-300", category = "Professions", kind = "profession", minLevel = 1, maxLevel = 60, steps = {
+	{ title = "Fish 28 Raw Longjaw Mud Snapper", goals = {
+		{ t = "collect", item = 6289, itemName = "Raw Longjaw Mud Snapper", count = 28, gather = { rank = 130, skill = "Fishing", skillLine = 356 }, candidates = { ${LAKE_A}, ${LAKE_B} } },
+		{ t = "use", item = 6530, itemName = "Nightcrawlers", optional = true, lure = true },
+	} },
+	{ title = "Skin 10 Medium Leather", goals = {
+		{ t = "collect", item = 2319, itemName = "Medium Leather", count = 10, gather = { rank = 75, skill = "Skinning", skillLine = 393 }, candidates = { ${SKIN_A} } },
+	} },
+	{ goals = { { t = "level", level = 60 } } },
+} })
+w.bank[6289] = 28
+E.SetGuide("test/fishbank"); stub.advance(0.6)
+local function snap()
+	local t = N.GetTarget()
+	local v = E.GetStepView(1)
+	local gv = v and v.goals[1]
+	local ch = E.AreaChoices(1, 1)
+	return {
+		map = t and t.map or false, x = t and t.x or false, y = t and t.y or false,
+		label = t and t.label or false,
+		areaCand = t and t.areaCand ~= nil or false,
+		place = t and t.place or false,
+		wants = #E.StepNodeWants(1),
+		choices = ch ~= nil and #ch.list or false,
+		roam = E.AreaRoam() ~= nil,
+		lure = v and v.goals[2] and v.goals[2].status or false,
+		farm = gv and gv.farm ~= nil or false,
+		alts = gv and gv.alternatives ~= nil or false,
+		lvl = gv and gv.lvl ~= nil or false,
+	}
+end
+local banked = snap()
+local pickRet = E.PickArea(1, 1, 2)
+local cycleRet = E.CycleCandidate(1, 1) or false
+stub.advance(0.6)
+local afterPick = snap()
+w.bank[6289] = 0
+stub.fire("BANKFRAME_OPENED"); stub.fire("BANKFRAME_CLOSED"); stub.advance(0.6); stub.advance(0.6)
+local fishing = snap()
+E.PickArea(1, 1, 2); stub.advance(0.6)
+local picked = snap()
+w.bank[2319] = 10
+stub.fire("BANKFRAME_OPENED"); stub.fire("BANKFRAME_CLOSED")
+E.Goto(2); stub.advance(0.6)
+local beastsBank = E.AreaBeasts(2, 1)
+beastsBank = beastsBank and table.concat(beastsBank, ",") or false
+w.bank[2319] = 0
+stub.fire("BANKFRAME_OPENED"); stub.fire("BANKFRAME_CLOSED"); stub.advance(0.6)
+local beastsEmpty = E.AreaBeasts(2, 1)
+beastsEmpty = beastsEmpty and table.concat(beastsEmpty, ",") or false
+emit({ banked = banked, pickRet = pickRet, cycleRet = cycleRet, afterPick = afterPick, fishing = fishing, picked = picked, beastsBank = beastsBank, beastsEmpty = beastsEmpty })`);
+	assert.deepEqual(out.banked, {
+		map: 1411, x: 26.51, y: 76.47,
+		label: 'Take Raw Longjaw Mud Snapper',
+		areaCand: false, place: false, wants: 0,
+		choices: false, roam: false, lure: 'na',
+		farm: false, alts: false, lvl: false,
+	});
+	assert.equal(out.pickRet, false, 'PickArea refuses while the remaining count is held in bank');
+	assert.equal(out.cycleRet, false, 'CycleCandidate refuses while the remaining count is held in bank');
+	assert.deepEqual(out.afterPick, out.banked, 'picking another fishing area still keeps the waypoint cleanly on the banker');
+	assert.equal(out.fishing.areaCand, true, 'with the bank empty while inside the area, fishing area resumes');
+	assert.equal(out.fishing.roam, true, 'roam line returns once the bank is empty');
+	assert.equal(out.fishing.lure, 'active', 'lure row returns once the bank is empty');
+	assert.equal(out.fishing.choices, 2);
+	assert.equal(out.fishing.wants, 1);
+	assert.equal(out.picked.place, 'Fenris Isle');
+	assert.match(out.picked.label, /^Fish for Raw Longjaw Mud Snapper in /);
+	assert.equal(out.beastsBank, false, 'AreaBeasts returns nil while leather is waiting in bank');
+	assert.equal(out.beastsEmpty, '1765,1766', 'AreaBeasts returns the area beasts once bank is empty');
 });

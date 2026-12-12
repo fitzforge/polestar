@@ -79,7 +79,7 @@ return {
 
 	-- Step 12: The dam in Loch Modan
 	-- {area:836} Dun Algaz
-	["Careful: Mountaineers (level 30) guard both ends of the {area:836} pass and stand along the top of the dam, and they attack Horde. Most Horde players below level 27 died to them here: come at 27 or later and run straight through without stopping. The figurine is on a ledge just below the top of the dam, on its north face. Step off slowly; walking backwards keeps you from overshooting the ledge."] = "",
+	["Careful: Mountaineers (level 30) guard both ends of the {area:836} pass and stand along the top of the dam, and they attack Horde. Most Horde players below level 27 died to them here: come at 27 or later and run straight through without stopping. The figurine is on a ledge just below the top of the dam, on its north face. Step off slowly; walking backwards keeps you from overshooting the ledge."] = "Cuidado: los montañeros (nivel 30) custodian los dos extremos del paso de {area:836} y están a lo largo de la parte alta de la presa, y atacan a la Horda. La mayoría de los jugadores de la Horda por debajo del nivel 27 murieron aquí por ellos: ven a nivel 27 o más y pasa corriendo sin detenerte. La estatuilla está en una cornisa justo debajo de lo alto de la presa, en su cara norte. Bájate despacio; caminar hacia atrás evita que te pases de la cornisa.",
 
 	-- Step 13: Out of the river
 	["Out of the river"] = "Fuera del río",
@@ -90,8 +90,7 @@ return {
 
 	-- Step 14: Out of the river
 	-- {zone:1437} Wetlands · {area:880} Thandol Span · {area:272} Tarren Mill
-	-- was: ["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Then head north-west to the road and follow it north over {area:880} into Arathi, or hearth if your Hearthstone is set at {area:272}."] = "Cuidado: al saltar de la cornisa de la presa caes al río de abajo, en {zone:1437}. Sal por su orilla oeste mucho antes de la cascada, aprox. en 65,77: la caída mata. Luego ve al noroeste hasta el camino y síguelo al norte por {area:880} hasta Arathi, o usa la piedra de hogar si la tienes vinculada en {area:272}."
-	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "",
+	["Careful: off the dam's ledge you land in the river below it, in the {zone:1437}. Climb out on its west bank well before the waterfall at about 65,77: the fall kills. Your Hearthstone isn't ready yet: head north-west to the road and follow it north over {area:880} into Arathi, or hearth to {area:272} once it is."] = "Cuidado: al saltar de la cornisa de la presa caes al río de abajo, en {zone:1437}. Sal por su orilla oeste mucho antes de la cascada, aprox. en 65,77: la caída mata. Tu piedra de hogar todavía no está lista: ve al noroeste hasta el camino y síguelo al norte por {area:880} hasta Arathi, o usa la piedra de hogar hacia {area:272} cuando lo esté.",
 
 	-- Step 15: Thoradin's Wall
 	-- {area:1057} Thoradin's Wall · {area:287} Hillsbrad

@@ -202,8 +202,9 @@ function ns.Upper(s)
 	return (s:upper():gsub("([\192-\223])([\128-\191])", upperChar))
 end
 
--- The interface's translations made with AI (tools/lib/i18n/locales.js,
--- status "ai"; tests/i18n.test.js keeps the two lists equal).
+-- The interface's translations made with AI (rust/crates/forge-guide/src/locales.rs,
+-- status "ai"; the forge-i18n test the_lua_list_of_ai_made_locales_is_locales_rs
+-- keeps the two lists equal).
 ns.AI_LOCALES = { koKR = true, ptBR = true, ruRU = true, trTR = true, zhCN = true, zhTW = true }
 
 -- True when Polestar shows an AI-made translation: the language it shows
@@ -637,7 +638,7 @@ local function loadHidden()
 end
 
 -- Polestar's sounds, each tied to something it shows, go through these:
--- silent with "Polestar sounds" off (ui.sounds, Setup > General > Sounds)
+-- silent with "Polestar sounds" off (ui.sounds, Setup > Sounds)
 -- and while Polestar is hidden. `kind` "arrow" (the arrival chime) is silent
 -- only while hiding takes the arrow; "game" (a game in the Arcade) keeps the
 -- game's own sound switch and plays whatever ui.sounds says.
@@ -953,12 +954,13 @@ end
 -- handler Polestar runs to timed(fn, kind, where, ...), which runs
 -- call(fn, ...) and times it: a game event's on any bus (kind PROBE.EVENT,
 -- where the event), a message's (PROBE.MESSAGE, the message), an OnUpdate
--- script's or timer's made with ns.Safe (PROBE.SAFE) and ns.SafeCall's
--- (PROBE.CALL), the last two with where nil. ns.SetProbe(nil) puts the plain
+-- script's or timer's made with ns.Safe (PROBE.SAFE), ns.SafeCall's
+-- (PROBE.CALL), the last two with where nil, and a client hook's made with
+-- ns.Hook (PROBE.HOOK, where its name). ns.SetProbe(nil) puts the plain
 -- ones back.
 ---------------------------------------------------------------------------
 
-ns.PROBE = { EVENT = 1, MESSAGE = 2, SAFE = 3, CALL = 4 }
+ns.PROBE = { EVENT = 1, MESSAGE = 2, SAFE = 3, CALL = 4, HOOK = 5 }
 local probe
 local plainFire = ns.Fire
 
@@ -985,6 +987,23 @@ function ns.SetProbe(timed)
 	ns.Fire = timed and probedFire or plainFire
 	ns.SafeCall = timed and probedCall or call
 	run = timed and probedSafe or call
+end
+
+-- A client hook of Polestar's (hooksecurefunc, a tooltip post-call, a click
+-- script that is not W.Button's, a size script, which the client runs as it
+-- lays a resized frame out in the next frame, an OnUpdate script not made
+-- with ns.Safe): fn itself while the probe is off; while it is on, timed as
+-- `name` ("hook GetQuestReward Equip", "tooltip item", "click GuideFrame
+-- r.Skip", "size W.Scroll"). The game's profiler counts such code to Polestar, and
+-- unwrapped the probe's report could only call it "outside the handlers"
+-- (0.4.5 RC3: frames of 1.6 and 2.4 s in the Undercity named nothing).
+-- Timed, its returns are dropped (no hook here returns one) and its error is
+-- reported as a handler's.
+function ns.Hook(name, fn)
+	return function(...)
+		if probe then return probe(fn, 5, name, ...) end
+		return fn(...)
+	end
 end
 
 -- For the probe's labels: where fn stands among the live handlers of an
@@ -1251,12 +1270,15 @@ end
 -- button, the timers, the rare alert; the action buttons through
 -- ns.StartDrag) move this way. opts: locked() (true: the press does
 -- nothing; the guide window's lock, ns.DragLocked), onStart(frame) (at the
--- first pixel it moves), onStop(frame) (after a move that changed it: save
+-- first pixel it moves past the click's slop), onStop(frame) (after a move that changed it: save
 -- the spot, re-record an Anim anchor). A handle with a click of its own
--- skips it after a move (ns.DragMoved).
-local dragging -- the move under way: { frame, handle, opts, x0, y0 (the pointer, physical px), left, top, moved }
+-- skips it after a move (ns.DragMoved). A press that wanders under DRAG_SLOP physical pixels in all is a click:
+-- the window follows it from the first pixel, and the release puts it back where it stood, nothing saved (a hand's
+-- jitter put the heads-up card on its own "free" spot and moved the guide window a pixel).
+local dragging -- the move under way: { frame, handle, opts, x0, y0 (the pointer, physical px), left, top, points, moved, past }
 local dragDriver = CreateFrame("Frame")
 dragDriver:Hide()
+local DRAG_SLOP = 4
 
 local function dragTo(d)
 	local f = d.frame
@@ -1264,9 +1286,10 @@ local function dragTo(d)
 	if not s or s <= 0 then return end
 	local cx, cy = GetCursorPosition()
 	local dx, dy = (cx - d.x0) / s, (cy - d.y0) / s
-	if not d.moved and dx == 0 and dy == 0 then return end
-	if not d.moved then
-		d.moved = true
+	if dx == 0 and dy == 0 and not d.moved then return end
+	d.moved = true
+	if not d.past and (cx - d.x0) ^ 2 + (cy - d.y0) ^ 2 >= DRAG_SLOP * DRAG_SLOP then
+		d.past = true
 		d.handle.psDragMoved = true
 		if d.opts.onStart then d.opts.onStart(f) end
 	end
@@ -1287,16 +1310,22 @@ local function dragEnd()
 	if not d then return end
 	dragging = nil
 	dragDriver:Hide()
-	if d.moved and d.opts.onStop then d.opts.onStop(d.frame) end
+	if d.past then
+		if d.opts.onStop then d.opts.onStop(d.frame) end
+	elseif d.moved then
+		local f = d.frame
+		f:ClearAllPoints()
+		for _, p in ipairs(d.points) do f:SetPoint(unpack(p)) end
+	end
 end
 
-dragDriver:SetScript("OnUpdate", function()
+dragDriver:SetScript("OnUpdate", ns.Hook("update Init dragDriver", function()
 	local d = dragging
 	if not d then return end
 	dragTo(d)
 	-- A release the handle did not hear (the pointer let go over another window).
 	if IsMouseButtonDown and not IsMouseButtonDown("LeftButton") then dragEnd() end
-end)
+end))
 
 -- ns.StartDrag(handle, frame, opts, x0, y0): `frame` follows the pointer from
 -- (x0, y0) (physical px, default where it is now) until the release, as
@@ -1311,7 +1340,9 @@ function ns.StartDrag(handle, frame, opts, x0, y0)
 	if not (left and top) then return false end
 	if not (x0 and y0) then x0, y0 = GetCursorPosition() end
 	handle.psDragMoved = nil
-	dragging = { frame = frame, handle = handle, opts = opts or {}, x0 = x0, y0 = y0, left = left, top = top, moved = false }
+	local points = {}
+	for i = 1, frame:GetNumPoints() do points[i] = { frame:GetPoint(i) } end
+	dragging = { frame = frame, handle = handle, opts = opts or {}, x0 = x0, y0 = y0, left = left, top = top, points = points, moved = false }
 	dragDriver:Show()
 	return true
 end
@@ -1350,8 +1381,10 @@ function ns.DragWindow(handle, frame, opts)
 	opts = opts or {}
 	handle:EnableMouse(true)
 	handle:SetScript("OnMouseDown", function(self, button)
-		if button ~= "LeftButton" or dragging then return end
+		if dragging then return end
+		-- Any new press forgets the last move (ns.DragMoved): a right-click after a drag is a click.
 		self.psDragMoved = nil
+		if button ~= "LeftButton" then return end
 		if opts.locked and opts.locked() then return end
 		ns.StartDrag(self, frame, opts)
 	end)
@@ -1453,7 +1486,7 @@ function sight.show(self) if ns.OutOfSight(self) then sight.soon() end end
 -- OnShow is set: the client's SetScript drops a hooked script.
 function ns.WatchSight(frame, role)
 	sight[role] = frame
-	hooksecurefunc(frame, "SetScale", sight.scale)
+	hooksecurefunc(frame, "SetScale", ns.Hook("hook SetScale Init", sight.scale))
 	frame:HookScript("OnShow", sight.show)
 end
 
@@ -1657,10 +1690,37 @@ end
 -- reward, buttons upgraded, junk sold): silent with Settings > Guide >
 -- Window > Show and hide > Chat messages off (#2527). Errors and command replies use
 -- ns.Print.
+-- Mode: "full" (everything Polestar ships) or "lite" (routes, guide window and
+-- pathing only; QoL, alerts, gear advice, Lookup, Group Finder and other
+-- extras stay off). Stored in PolestarDB.settings.ui.mode so switching back to
+-- Full Mode keeps every previous setting intact. MODE_CHANGED(lite) fires
+-- whenever the effective mode flips (a toggle, a profile switch or a reset).
 ns.RegisterDefaults("ui", {
+	mode = "full",
 	chatMessages = true,
 	sounds = true, -- "Polestar sounds": every sound ns.PlaySound plays (the Arcade's games apart)
 })
+local lastLite = false
+function ns.LiteMode()
+	return ns.Get("ui.mode") == "lite"
+end
+function ns.Mode()
+	return ns.LiteMode() and "lite" or "full"
+end
+function ns.SetLiteMode(on)
+	ns.Set("ui.mode", on and "lite" or "full")
+end
+ns.OnInit(function()
+	lastLite = ns.LiteMode()
+end)
+ns.On("SETTING_CHANGED", function(path)
+	if not (path == "" or path == "ui" or path == "ui.mode") then return end
+	local now = ns.LiteMode()
+	if now == lastLite then return end
+	lastLite = now
+	ns.Fire("MODE_CHANGED", now)
+	if path ~= "" then ns.Fire("SETTING_CHANGED", "", nil) end
+end)
 function ns.Notice(...)
 	if ns.Get("ui.chatMessages") == false then return end
 	ns.Print(...)

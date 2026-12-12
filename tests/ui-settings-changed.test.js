@@ -48,10 +48,12 @@ function run(script) {
 				for _, card in ipairs(cards()) do if card.psPage and card.psPage.key == page then return card end end
 			end
 			-- The test login (an account from before them) stores a line style, turns the spawn markers off and keeps
-			-- Skip grey quests off; every setting starts at its default here.
+			-- Skip grey quests and Group Finder off; every setting starts at its default here.
 			Polestar.Set("nav.lineStyle", nil)
 			Polestar.Set("mobMarkers.enabled", nil)
 			Polestar.Set("behavior.skipGrey", nil)
+			Polestar.Set("groupFinder.enabled", nil)
+			Polestar.Set("groupFinder.autoReply", nil)
 			Polestar.UI.ShowOptions("qualityoflife")
 			${script}`,
 	}).emitted;
@@ -145,9 +147,9 @@ test('Esc and close return to the page you came from', () => {
 		if key then key(O.frame, "ESCAPE") end
 		emit({ inView = inView, back = back, closed = closed, page = O.frame.Title:GetText() })`);
 	assert.equal(out.inView, 'Changed');
-	assert.equal(out.back, 'Quality of Life › Essentials');
-	assert.deepEqual(out.closed, { title: 'Quality of Life › Essentials', shown: true });
-	assert.equal(out.page, 'Quality of Life › Essentials');
+	assert.equal(out.back, 'Quality of Life › Vendors');
+	assert.deepEqual(out.closed, { title: 'Quality of Life › Vendors', shown: true });
+	assert.equal(out.page, 'Quality of Life › Vendors');
 });
 
 test('turning the switch off in the Changed view returns to the current page at the same page and tab', () => {
@@ -166,7 +168,7 @@ test('turning the switch off in the Changed view returns to the current page at 
 		local _, onTab = G.Current()
 		emit({ inView = inView, off = off, second = tabs[2].name, on = { title = O.frame.Title:GetText(), tab = onTab.name } })`);
 	assert.equal(out.inView, 'Changed');
-	assert.deepEqual(out.off, { layout: false, page: 'guidewindow', tab: out.second });
+	assert.deepEqual(out.off, { layout: 'classic', page: 'guidewindow', tab: out.second });
 	assert.deepEqual(out.on, { title: 'Look › Guide window', tab: out.second }, 'switched back on, the page is on screen, not Changed');
 });
 
@@ -247,8 +249,8 @@ test('Reset this page leaves the settings homed on other pages alone', () => {
 		O.ResetPage(K.pageByKey("guide"))
 		local kept = { kit = Polestar.GetStored("rares.soundKit") ~= nil, chime = Polestar.GetStored("nav.arrivalSound") ~= nil }
 		O.ResetPage(K.pageByKey("discovery"))
-		O.ResetPage(K.pageByKey("language"))
+		O.ResetPage(K.pageByKey("sounds"))
 		emit({ kept = kept, cleared = { kit = Polestar.GetStored("rares.soundKit") ~= nil, chime = Polestar.GetStored("nav.arrivalSound") ~= nil } })`);
-	assert.deepEqual(out.kept, { kit: true, chime: true }, 'Alerts, Arrow and Guide keep what Discovery and General > Sounds hold');
+	assert.deepEqual(out.kept, { kit: true, chime: true }, 'Alerts, Arrow and Guide keep what Discovery and Setup > Sounds hold');
 	assert.deepEqual(out.cleared, { kit: false, chime: false }, 'their home pages put them back');
 });

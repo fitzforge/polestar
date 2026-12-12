@@ -231,7 +231,7 @@ fn previews_are_sandbox_copies_that_fire_nothing_play_sound_only_on_play_and_run
 			s:Layout(640)
 			return { h = h, want = want, element = (eh or 0) > 0 }
 		end
-		for _, tab in ipairs({ "rare", "transport", "headsup", "classcard" }) do
+		for _, tab in ipairs({ "rare", "transport", "headsup", "classcard", "whilehere" }) do
 			local s = TS.Preview(host, tab)
 			heights[#heights + 1] = band(s)
 			stages[tab] = s
@@ -248,6 +248,7 @@ fn previews_are_sandbox_copies_that_fire_nothing_play_sound_only_on_play_and_run
 			banner = stages.transport.Card:GetName() == nil and stages.transport.Card.Title:GetText(),
 			heads = stages.headsup.Card.Title:GetText(),
 			card = stages.classcard.Card.Title:GetText(),
+			here = (stages.whilehere.Card.psHouse or stages.whilehere.Card).Text:GetText(),
 			flight = stages.flight.Tracker.Dest:GetText(),
 			instances = stages.instances.Tracker.Count:GetText(),
 			party = stages.party.Tracker.rows[2] and stages.party.Tracker.rows[2].Step:GetText() or false,
@@ -267,10 +268,10 @@ fn previews_are_sandbox_copies_that_fire_nothing_play_sound_only_on_play_and_run
 		stages.rare:Layout(640, 400)
 		emit({ fit = r2(rare:GetScale()) < 2, note = stages.rare.Hint:IsShown() and stages.rare.Hint:GetText() or "" })
 
-		-- Play: on the four single tabs, not on Essentials; its foot on the card's, right of it. A click: the
+		-- Play: on the five single tabs, not on Essentials; its foot on the card's, right of it. A click: the
 		-- entrance again, and the sound only while it is on.
 		local plays = {}
-		for _, tab in ipairs({ "rare", "transport", "headsup", "classcard" }) do plays[tab] = rawget(stages[tab], "Play") ~= nil end
+		for _, tab in ipairs({ "rare", "transport", "headsup", "classcard", "whilehere" }) do plays[tab] = rawget(stages[tab], "Play") ~= nil end
 		plays.essentials = rawget(TS.Preview(host, "all"), "Play") ~= nil
 		local pp, _, prp = stages.transport.Play:GetPoint(1)
 		stages.rare.Play:Click()
@@ -307,7 +308,7 @@ fn previews_are_sandbox_copies_that_fire_nothing_play_sound_only_on_play_and_run
 		first["live"],
 		json!({
 			"sandbox": true, "name": "Thuros Lightfingers", "banner": "Boat to Menethil Harbor",
-			"heads": "The Deadmines is open to you", "card": "The Binding", "flight": "Sentinel Hill", "instances": "3/5 this hour", "party": "Step 39",
+			"heads": "The Deadmines is open to you", "card": "The Binding", "here": "Learn the flight path at Menethil Harbor", "flight": "Sentinel Hill", "instances": "3/5 this hour", "party": "Step 39",
 			"xp": "Guide: 14 (2 levels)",
 			"hots": [
 				"toasts.classcard.bodySize", "toasts.classcard.glow", "toasts.classcard.stripe", "toasts.classcard.titleSize",
@@ -326,7 +327,7 @@ fn previews_are_sandbox_copies_that_fire_nothing_play_sound_only_on_play_and_run
 	assert_eq!(
 		out[2],
 		json!({ "sounds": 1, "quiet": 1, "entering": true,
-		"plays": { "rare": true, "transport": true, "headsup": true, "classcard": true, "essentials": false }, "foot": ["BOTTOMLEFT", "TOPLEFT"] })
+		"plays": { "rare": true, "transport": true, "headsup": true, "classcard": true, "whilehere": true, "essentials": false }, "foot": ["BOTTOMLEFT", "TOPLEFT"] })
 	);
 	assert_eq!(out[3], json!({ "updates": 0, "anim": 0, "waiting": 1, "shown": 0.5 }));
 }
@@ -343,8 +344,8 @@ fn the_look_pages_list_their_tabs_and_the_settings_they_hold() {
 	assert_eq!(
 		out[0],
 		json!({
-			"alerts": ["Essentials", "Rare alert", "Heads-up card", "Transport alert", "Class quest card"],
-			"trackers": ["Essentials", "Travel", "Instances & XP", "Party panel", "Dungeon tracker"]
+			"alerts": ["All alerts", "Rare alert", "Heads-up card", "Transport alert", "Class quest card", "Guide"],
+			"trackers": ["Presets", "Travel", "Instances & XP", "Party panel", "Dungeon tracker"]
 		})
 	);
 }
@@ -368,7 +369,7 @@ fn the_look_pages_put_switches_in_section_headers_colours_beside_their_sliders_a
 		-- Essentials (the alerts' line, All alerts) are checked and kept too.
 		Polestar.Widgets.OnOptionsRegistered(function(spec)
 			if spec.key ~= "alerts" and spec.key ~= "trackers" then return end
-			if spec.tab == "Essentials" then
+			if spec.tab == "All alerts" or spec.tab == "Presets" then
 				for _, c in ipairs(spec.controls or {}) do
 					if c.key and not c.ref then
 						check(c, true)
@@ -413,6 +414,7 @@ fn the_look_pages_put_switches_in_section_headers_colours_beside_their_sliders_a
 		json!({
 			"alerts/Rare alert/Rare alert": "rares.alerts",
 			"alerts/Transport alert/Transport alert": "nav.alerts",
+			"alerts/Guide/While you're here": "behavior.whileHerePopups",
 			"trackers/Travel/Flight timer": "maps.flightTimer",
 			"trackers/Instances & XP/Instance tracker": "maps.instances",
 			"trackers/Party panel/Party panel": "party.panel",
@@ -434,10 +436,12 @@ fn the_look_pages_put_switches_in_section_headers_colours_beside_their_sliders_a
 			assert!(keys.contains(&key.as_str()), "{key} is on the page");
 		}
 	}
-	for prop in ["scale", "alpha", "bgAlpha", "bg", "border", "borderSize", "enter", "speed", "titleSize", "bodySize", "accent", "seconds"] {
+	for prop in ["scale", "alpha", "bgAlpha", "bg", "border", "borderSize", "enter", "speed", "titleSize", "bodySize", "accent"] {
 		let key = format!("toasts.whilehere.{prop}");
 		assert!(!keys.contains(&key.as_str()), "{key} is not on the page");
 	}
+	// The Guide tab: how long the While you're here toast stays, a reference to its row on the Guide page.
+	assert!(keys.contains(&"toasts.whilehere.seconds"), "toasts.whilehere.seconds is on the Guide tab");
 	for kind in ["flight", "instances", "party"] {
 		for prop in ["scale", "width", "alpha", "bgAlpha", "bg", "border", "borderSize", "titleSize", "bodySize", "outline"] {
 			let key = format!("trackers.{kind}.{prop}");
@@ -501,9 +505,9 @@ fn on_the_rare_alert_tab_the_header_switch_the_inline_swatch_and_the_cog_are_the
 		Polestar.Set("toasts.rare.bg", { 0.2, 0.1, 0.3 })
 		c["toasts.rare.bg"]:Click("RightButton")
 		local bg = Polestar.Get("toasts.rare.bg")
-		-- The alerts' line has its home on Essentials (All alerts): its cog is there.
-		O.Select("alerts", "Essentials")
-		O.Controls("alerts", "Essentials")["toasts.stack"].Cog:Click()
+		-- The alerts' line has its home on All alerts: its cog is there.
+		O.Select("alerts", "All alerts")
+		O.Controls("alerts", "All alerts")["toasts.stack"].Cog:Click()
 		local more = O.MoreControls()
 		emit({ found = found, off = off, on = Polestar.Get("rares.alerts"), bg = bg, speed = more["toasts.spacing"] ~= nil })
 	"#);

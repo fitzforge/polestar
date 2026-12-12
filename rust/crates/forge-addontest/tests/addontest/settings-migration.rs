@@ -109,7 +109,7 @@ emit({ count = n, wrong = check("after login"), unknown = unknown, profile = Pol
 	let wrong = list(&out["wrong"]);
 	assert!(wrong.is_empty(), "{} settings lost their saved value:\n{}", wrong.len(), wrong.join("\n"));
 	let retired = crate::settings_coverage::retired();
-	let unknown: Vec<String> = list(&out["unknown"]).into_iter().filter(|k| !retired.contains(k)).collect();
+	let unknown: Vec<String> = list(&out["unknown"]).into_iter().filter(|k| !retired.contains(k) && !retired.iter().any(|r| r.starts_with(&format!("{k}.")))).collect();
 	assert!(unknown.is_empty(), "{} settings are no longer settings of this Polestar (retired without a migration):\n{}", unknown.len(), unknown.join("\n"));
 	assert_eq!(out["profile"], "Default", "the settings saved before profiles are the profile Default, where they are");
 	assert_eq!(out["moved"], false, "nothing moved into another profile");
@@ -520,4 +520,165 @@ fn the_hand_in_rows_saved_switch_is_dropped_from_every_profile_and_the_rest_stay
 	assert_eq!(out["plain"], 1.2, "a profile without it is untouched");
 	assert_eq!(out["marked"], true);
 	assert_eq!(out["registered"], false, "no setting by that name any more");
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// Group Finder (groupFinder.enabled and groupFinder.autoReply) is on by default (while shareCoords
+// and autoGroup stay off): a fresh install and profiles made later start with both on and join its channel after
+// login. An account Polestar saw before keeps what it had in every profile: off where nothing was stored (whether
+// untouched or turned back off), whatever the player stored where they did, joining no channel and sending
+// nothing while off. Once per account, so turning them off or back on afterwards keeps the player's choice. A
+// profile string from before leaves them untouched.
+// ---------------------------------------------------------------------------------------------------------------
+
+fn gf_session(saved: Option<&str>, script: &str) -> Value {
+	emitted(&RunAddon {
+		stubs: vec!["stub_world.lua", "stub_encoding.lua", "stub_party.lua", "stub_groupfinder.lua"],
+		addons: vec![Addon::name("Polestar")],
+		saved: saved.map(|s| ("Polestar".to_string(), s.to_string())).into_iter().collect(),
+		login: true,
+		script: format!("stub.advance(8)\n{script}"),
+		..Default::default()
+	})
+	.remove(0)
+}
+
+const GF_REPORT: &str = r#"local P = Polestar.Profiles
+local function stored(t, k) if type(t) == "table" and type(t.groupFinder) == "table" then return t.groupFinder[k] end end
+local function report(extra)
+	local out = {
+		enabled = Polestar.Get("groupFinder.enabled"),
+		autoReply = Polestar.Get("groupFinder.autoReply"),
+		shareCoords = Polestar.Get("groupFinder.shareCoords"),
+		autoGroup = Polestar.Get("groupFinder.autoGroup"),
+		defaultEnabled = Polestar.GetDefault("groupFinder.enabled"),
+		defaultAutoReply = Polestar.GetDefault("groupFinder.autoReply"),
+		loaded = Polestar.GroupFinder.loaded == true,
+		joined = stub.groupfinder.channels.PSGroupFinder ~= nil,
+		sent = #stub.party.sent,
+		marked = PolestarDB.migrations and PolestarDB.migrations.groupFinderOn or false,
+		storedEnabled = stored(PolestarDB.settings, "enabled") == nil and "none" or stored(PolestarDB.settings, "enabled"),
+		storedAutoReply = stored(PolestarDB.settings, "autoReply") == nil and "none" or stored(PolestarDB.settings, "autoReply"),
+		profiles = {},
+	}
+	for name, t in pairs(PolestarDB.profiles or {}) do
+		local e, r = stored(t, "enabled"), stored(t, "autoReply")
+		out.profiles[name] = { enabled = e == nil and "none" or e, autoReply = r == nil and "none" or r }
+	end
+	for k, v in pairs(extra or {}) do out[k] = v end
+	emit(out)
+end
+"#;
+
+#[test]
+fn group_finder_is_on_for_a_fresh_install_and_its_new_profiles() {
+	let out = gf_session(
+		None,
+		&format!(
+			r#"{GF_REPORT}
+			assert(P.New("Second"))
+			assert(P.Switch("Second"))
+			local second = {{ enabled = Polestar.Get("groupFinder.enabled"), autoReply = Polestar.Get("groupFinder.autoReply") }}
+			assert(P.Switch("Default"))
+			report({{ second = second }})"#
+		),
+	);
+	assert_eq!(out["defaultEnabled"], true);
+	assert_eq!(out["defaultAutoReply"], true);
+	assert_eq!(out["enabled"], true, "a fresh install starts with Group Finder on");
+	assert_eq!(out["autoReply"], true, "a fresh install starts with Let others find me on");
+	assert_eq!(out["shareCoords"], false, "shareCoords stays off by default");
+	assert_eq!(out["autoGroup"], false, "autoGroup stays off by default");
+	assert_eq!(out["loaded"], true, "Group Finder is loaded with Polestar");
+	assert_eq!(out["joined"], true, "Group Finder joins its channel after login when enabled");
+	assert_eq!(out["sent"], 0, "nothing sent on its own");
+	assert_eq!(out["storedEnabled"], "none", "at the default: nothing written");
+	assert_eq!(out["storedAutoReply"], "none", "at the default: nothing written");
+	assert_eq!(out["marked"], true);
+	assert_eq!(out["second"], json!({ "enabled": true, "autoReply": true }));
+	assert_eq!(out["profiles"], json!({ "Second": { "enabled": "none", "autoReply": "none" } }));
+}
+
+#[test]
+fn an_account_saved_before_0_4_6_keeps_group_finder_as_it_had_it_in_every_profile() {
+	let saved = r#"PolestarDB = { schema = 1, welcomeSeen = 1, profileActive = "Default", profile = "Default",
+		migrations = { guideTextSize = true, skipGreyOn = true },
+		settings = { behavior = { autoAccept = false } },
+		profiles = {
+			Untouched = { ui = { scale = 1.2 } },
+			EnabledOnly = { groupFinder = { enabled = true } },
+			BothOn = { groupFinder = { enabled = true, autoReply = true } },
+			ExplicitOff = { groupFinder = { enabled = false, autoReply = false } },
+		} }"#;
+	let out = gf_session(
+		Some(saved),
+		&format!(
+			r#"{GF_REPORT}
+			local joinedAtLogin = stub.groupfinder.channels.PSGroupFinder ~= nil
+			local kept = {{}}
+			for _, name in ipairs({{ "Untouched", "EnabledOnly", "BothOn", "ExplicitOff" }}) do
+				assert(P.Switch(name))
+				kept[name] = {{ enabled = Polestar.Get("groupFinder.enabled"), autoReply = Polestar.Get("groupFinder.autoReply") }}
+			end
+			assert(P.New("Fresh")); assert(P.Switch("Fresh"))
+			kept.Fresh = {{ enabled = Polestar.Get("groupFinder.enabled"), autoReply = Polestar.Get("groupFinder.autoReply") }}
+			assert(P.Switch("Default"))
+			report({{ joinedAtLogin = joinedAtLogin, kept = kept }})"#
+		),
+	);
+	assert_eq!(out["enabled"], false, "pre-0.5.0 active profile keeps Group Finder off");
+	assert_eq!(out["autoReply"], false, "pre-0.5.0 active profile keeps Let others find me off");
+	assert_eq!(out["joinedAtLogin"], false, "Group Finder did not join its channel at login while kept off");
+	assert_eq!(out["sent"], 0, "nothing sent while off");
+	assert_eq!(out["storedEnabled"], false, "stored explicitly now that off is no longer the default");
+	assert_eq!(out["storedAutoReply"], false);
+	assert_eq!(out["marked"], true);
+	assert_eq!(
+		out["kept"],
+		json!({
+			"Untouched": { "enabled": false, "autoReply": false },
+			"EnabledOnly": { "enabled": true, "autoReply": false },
+			"BothOn": { "enabled": true, "autoReply": true },
+			"ExplicitOff": { "enabled": false, "autoReply": false },
+			"Fresh": { "enabled": true, "autoReply": true },
+		})
+	);
+}
+
+#[test]
+fn group_finder_turned_off_or_back_on_after_0_4_6_keeps_its_choice() {
+	// Explicit false survives reload and joins no channel / sends nothing at login.
+	let off = gf_session(
+		Some(r#"PolestarDB = { schema = 1, welcomeSeen = 1, migrations = { groupFinderOn = true }, settings = { groupFinder = { enabled = false, autoReply = false } } }"#),
+		&format!("{GF_REPORT}\nreport()"),
+	);
+	assert_eq!(off["enabled"], false);
+	assert_eq!(off["autoReply"], false);
+	assert_eq!(off["loaded"], true);
+	assert_eq!(off["joined"], false);
+	assert_eq!(off["sent"], 0);
+
+	// Turned back on after update (back at default: nothing stored) stays on across reload.
+	let on = gf_session(Some(r#"PolestarDB = { schema = 1, welcomeSeen = 1, migrations = { groupFinderOn = true }, settings = {} }"#), &format!("{GF_REPORT}\nreport()"));
+	assert_eq!(on["enabled"], true);
+	assert_eq!(on["autoReply"], true);
+	assert_eq!(on["loaded"], true);
+	assert_eq!(on["joined"], true);
+	assert_eq!(on["sent"], 0);
+	assert_eq!(on["storedEnabled"], "none");
+	assert_eq!(on["storedAutoReply"], "none");
+}
+
+#[test]
+fn a_profile_string_from_before_0_4_6_leaves_group_finder_untouched() {
+	let saved = r#"PolestarDB = { schema = 1, welcomeSeen = 1, settings = {} }"#;
+	let out = grey_session(
+		Some(saved),
+		r#"local P = Polestar.Profiles
+		local old = assert(P.Import(P.Pack('{"format":1,"categories":["fonts"],"migrations":["guideTextSize","skipGreyOn"],"settings":{"ui.textSize":1.3}}')))
+		emit({ enabled = Polestar.Get("groupFinder.enabled"), autoReply = Polestar.Get("groupFinder.autoReply"), old = old.settings })"#,
+	);
+	assert_eq!(out["enabled"], false, "this pre-0.5.0 account kept Group Finder off");
+	assert_eq!(out["autoReply"], false);
+	assert_eq!(out["old"], json!({ "ui.textSize": 1.3 }), "nothing added to the imported profile string");
 }

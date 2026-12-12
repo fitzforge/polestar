@@ -56,7 +56,7 @@ return {
 
 	-- Step 7: Winterfall Ritual Totem
 	-- {npc:11558} Kernda
-	["{npc:11558} takes the totem only from Neutral with the Timbermaw; otherwise skip it."] = "",
+	["{npc:11558} takes the totem only from Neutral with the Timbermaw; otherwise skip it."] = "{npc:11558} nimmt das Totem nur ab Neutral bei der Holzschlundfeste an; sonst überspringe es.",
 	-- {npc:11558} Kernda · {area:1769} Timbermaw Hold
 	["For {npc:11558} in {area:1769}, later in this guide: keep it"] = "Für {npc:11558} in {area:1769}, später in diesem Guide: behalte es",
 
@@ -159,15 +159,15 @@ return {
 
 	-- Step 27: A-Me 01, with a Mithril Casing
 	-- {npc:9623} A-Me 01 · {item:10561} Mithril Casing
-	["{npc:9623}, with a {item:10561}"] = "",
+	["{npc:9623}, with a {item:10561}"] = "{npc:9623}, mit einem {item:10561}",
 	-- {npc:9623} A-Me 01 · {item:10561} Mithril Casing · {npc:9618} Karna Remtravel · {area:541} Marshal's Refuge
-	["{npc:9623} takes your {item:10561}, then asks you to see her back to {npc:9618} at {area:541}."] = "",
+	["{npc:9623} takes your {item:10561}, then asks you to see her back to {npc:9618} at {area:541}."] = "{npc:9623} nimmt dein {item:10561} und bittet dich dann, sie zurück zu {npc:9618} bei {area:541} zu begleiten.",
 
 	-- Step 28: Escort A-Me 01
 	-- {npc:9623} A-Me 01
-	["Escort {npc:9623}"] = "",
+	["Escort {npc:9623}"] = "{npc:9623} eskortieren",
 	-- {npc:9623} A-Me 01 · {area:541} Marshal's Refuge
-	["Stay with {npc:9623} on the walk down to {area:541}: the plateau's gorillas and the crater's beasts go for her on the way."] = "",
+	["Stay with {npc:9623} on the walk down to {area:541}: the plateau's gorillas and the crater's beasts go for her on the way."] = "Bleib bei {npc:9623} auf dem Weg hinunter nach {area:541}: Die Gorillas des Plateaus und die Tiere des Kraters greifen sie unterwegs an.",
 
 	-- Step 29: Ironstone Plateau: kill these as you meet them
 	-- {area:1943} Ironstone Plateau
@@ -370,13 +370,13 @@ return {
 
 	-- Step 71: Kernda
 	-- {npc:11558} Kernda · {area:1769} Timbermaw Hold
-	["{npc:11558} stands just inside the {area:1769} cave: she takes the totem only from Neutral with the Timbermaw; otherwise skip it."] = "",
+	["{npc:11558} stands just inside the {area:1769} cave: she takes the totem only from Neutral with the Timbermaw; otherwise skip it."] = "{npc:11558} steht gleich hinter dem Eingang der Höhle von {area:1769}: Sie nimmt das Totem nur ab Neutral bei der Holzschlundfeste an; sonst überspringe es.",
 	-- {npc:11558} Kernda
 	["{npc:11558}: walks around here: look inside the circle on the map"] = "{npc:11558}: läuft hier umher: Schau in den Kreis auf der Karte",
 
 	-- Step 73: Meilosh
 	-- {npc:11557} Meilosh · {npc:11558} Kernda · {quest:6031} Runecloth
-	["{npc:11557}, just inside the cave beside {npc:11558}, takes thirty {quest:6031} only from Friendly with the Timbermaw; otherwise skip it."] = "",
+	["{npc:11557}, just inside the cave beside {npc:11558}, takes thirty {quest:6031} only from Friendly with the Timbermaw; otherwise skip it."] = "{npc:11557}, gleich hinter dem Eingang der Höhle neben {npc:11558}, nimmt dreißig {quest:6031} nur ab Freundlich bei der Holzschlundfeste an; sonst überspringe es.",
 	-- {npc:11557} Meilosh
 	["{npc:11557}; below ground"] = "{npc:11557}; unterirdisch",
 

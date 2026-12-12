@@ -68,6 +68,7 @@ local added = {} -- MapCanvas.Add's maps, watched as the world map is
 local scratch = {}
 
 local function mode()
+	if ns.LiteMode and ns.LiteMode() then return "off" end
 	local m = ns.Get("maps.reveal")
 	if m == "on" or m == "tint" then return m end
 	return "off"

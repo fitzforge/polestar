@@ -210,6 +210,7 @@ local SIGHT_AHEAD = 150 -- yards along the path past the projection the sight ai
 local SIGHT_GAP = 8    -- yards along the path between the closest sight candidates
 local SIGHT_MOVE = 2   -- yards the player moves before the sight aim is looked for again
 local REACH_MOVE = 1   -- yards the player or the corridor's aim moves before its reach is looked for again
+local REACH_RELEASE = 6.5 -- yards: release a wall-clamped aim ~0.9 s before reaching it so curved corners ease smoothly before arrival
 local SHUT_LOOKS = 4   -- looks running (REACH_MOVE yards apart) a point held in reach may be shut before the aim comes back from it (2 let posts in Goldshire swing it back)
 local SIGHT_HOLD = 12  -- yards the player may move with the point last seen in sight held while it is not seen again
 local SIGHT_NEAR = BODY - 5 -- yards beside the path: a point held in sight stays the sight aim until the player comes this near
@@ -764,8 +765,21 @@ function Follow.Step(xs, ys, zs, left, n, S, px, py, stop, join, sight, hill, re
 		-- line fails at each step, and the arrow stood on the player's feet): the
 		-- corridor's stands, and the player on the next point, the piece after it
 		-- takes over (in Ban'ethil Barrow Den's hairpin the arrow swung between the
-		-- two, the player walking back and forth past the point).
-		if want and (wx - px) ^ 2 + (wy - py) ^ 2 > REACH * REACH then
+		-- two, the player walking back and forth past the point). On a level curved
+		-- wall (same floor from here to the corridor's aim, not a doubled-back
+		-- hairpin), release REACH_RELEASE yards early so corners ease smoothly;
+		-- never cut early across stairs or a floor change (Undercity's Magic
+		-- Quarter ramp).
+		local level = true
+		if z or marks then
+			for j = idx, qSeg + 1 do
+				local zj = zs[j]
+				if (z and zj and abs(zj - z) >= FLOOR_STEP) or (marks and marks[j]) then level = false break end
+			end
+		end
+		local rel = level and start - far > REACH and want and want > next + 0.5 and REACH_RELEASE or REACH
+		local w2 = want and (wx - px) ^ 2 + (wy - py) ^ 2
+		if w2 and w2 > rel * rel then
 			S.reachHeld = want
 			qx, qy = wx, wy
 			qAlong, open, joined = want - S.along, false, false
@@ -777,7 +791,7 @@ function Follow.Step(xs, ys, zs, left, n, S, px, py, stop, join, sight, hill, re
 			end
 		else
 			S.reachHeld = far
-			if want then takeX, takeY = xs[idx], ys[idx] end
+			if w2 and w2 <= REACH * REACH then takeX, takeY = xs[idx], ys[idx] end
 		end
 	else
 		S.reachHeld = nil

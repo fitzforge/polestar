@@ -107,7 +107,7 @@ end
 
 local function on()
 	local Dg = D()
-	return Dg and Dg.IsEnabled and Dg.IsEnabled() and ns.Get("dungeons.headsUp") and true or false
+	return not (ns.LiteMode and ns.LiteMode()) and Dg and Dg.IsEnabled and Dg.IsEnabled() and ns.Get("dungeons.headsUp") and true or false
 end
 
 -- At login, before any plan is made: whether dungeon d can have come due
@@ -361,11 +361,15 @@ local function checkSoon(level, mode, questId, done)
 		end
 		passes = passes + 1
 		if passes < MAX_PASSES then
-			local _, whole = Dg.WithKept(kept, PLANS_PER_FRAME, DT.Candidates, level, mode, questId)
+			local cands, whole = Dg.WithKept(kept, PLANS_PER_FRAME, DT.Candidates, level, mode, questId)
 			if not whole then
 				ns.After(0, step)
 				return
 			end
+			local c = type(cands) == "table" and cands[1] or nil
+			local shown = c ~= nil and DT.Show(c) or false
+			if done then done(shown) end
+			return
 		end
 		local shown = Dg.WithKept(kept, nil, DT.Check, level, mode, questId)
 		if done then done(shown) end
@@ -638,20 +642,34 @@ end
 -- level-up or the settings: worked out again, and the card filled again
 -- when it shows the grind step last asked about (no other card can gain or
 -- lose the line). grindSeen: the level-up's level (UnitLevel can lag the event).
-local function grindAgain()
-	grindGen = grindGen + 1
+local GRIND_DELAY = 0.6 -- defer level-up grind-line refill off the PLAYER_LEVEL_UP burst frame (#4082)
+local grindPending = false
+local function grindRefill()
 	local GF, E = UI.GuideFrame, ns.Engine
 	if not (grind.guide and GF and GF.Refill and GF.ShownStep and E and E.GetGuide) then return end
 	if GF.ShownStep() == grind.step and E.GetGuide() == grind.guide then GF.Refill() end
+end
+local function grindAgain()
+	grindGen = grindGen + 1
+	grindRefill()
+end
+local function grindLater()
+	grindGen = grindGen + 1
+	if grindPending then return end
+	grindPending = true
+	ns.After(GRIND_DELAY, function()
+		grindPending = false
+		if grind.gen ~= grindGen then grindRefill() end
+	end)
 end
 ns.On("CODEX_LOADED", grindAgain)
 ns.On("NAMES_LOADED", grindAgain)
 ns.RegisterEvent("PLAYER_LEVEL_UP", function(_, level)
 	grindSeen = math.max(grindSeen, tonumber(level) or 0)
-	grindAgain()
+	grindLater()
 end)
 ns.On("SETTING_CHANGED", function(path)
-	if path == "dungeons.headsUp" or path == "dungeons.enabled" or path == "" then grindAgain() end
+	if path == "dungeons.headsUp" or path == "dungeons.enabled" or path == "ui.mode" or path == "" then grindAgain() end
 end)
 
 ---------------------------------------------------------------------------
@@ -679,12 +697,22 @@ ns.On("CODEX_LOADED", function()
 	ns.After(DELAY, function() checkSoon(nil, "login") end)
 end)
 
--- A level-up's check covers a login check still due.
+-- A level-up's check covers a login check still due; back-to-back level-ups
+-- coalesce into one check at the highest level reached.
+local levelUpPending, levelUpSeq = nil, 0
 ns.RegisterEvent("PLAYER_LEVEL_UP", function(_, level)
 	local n = tonumber(level)
 	if not n then return end
 	loginDue = false
-	ns.After(DELAY, function() checkSoon(n, "levelup") end)
+	levelUpPending = math.max(levelUpPending or 0, n)
+	levelUpSeq = levelUpSeq + 1
+	local seq = levelUpSeq
+	ns.After(DELAY, function()
+		if levelUpSeq ~= seq then return end
+		local target = levelUpPending
+		levelUpPending = nil
+		if target then checkSoon(target, "levelup") end
+	end)
 end)
 
 -- A quest of a dungeon's page handed in may open its follow-ups there.

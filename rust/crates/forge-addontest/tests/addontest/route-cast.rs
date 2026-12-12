@@ -91,9 +91,15 @@ function journeyWait()
 	local tip = N.travel.WaitText and N.travel.WaitText(left[1]) or false
 	return { grey = r.Icon.desaturated or false, warn = warn, time = r.Time:GetText() or false, tip = tip }
 end
--- The arrow: its mode, its caption, its leg icon and whether that is greyed.
+-- The arrow: its mode, its caption, its leg glyph, whether that is greyed (tinted the dim text colour while the leg
+-- waits), and the travel button's words under the text (Nav/Prompts.lua; false when it is hidden).
 function arrow()
-	return { A.GetMode() or false, A.distText:GetText() or false, A.legIcon:GetTexture() or false, A.legIcon.desaturated or false }
+	local r, g, b = A.legIcon:GetVertexColor()
+	local dr, dg, db = N.RGB("textDim")
+	local grey = math.abs(r - dr) < 0.01 and math.abs(g - dg) < 0.01 and math.abs(b - db) < 0.01
+	local P = N.prompts
+	local said = P and P.Shown and P.Shown() and P.button and P.button.Label:GetText() or false
+	return { A.GetMode() or false, A.distText:GetText() or false, A.legIcon:GetTexture() or false, grey, said }
 end
 function plan(spec)
 	local t = trial(spec)
@@ -337,9 +343,9 @@ fn a_druid_s_teleport_moonglade_and_a_shaman_s_astral_recall_take_the_slot_and_t
 
 // The planner hearths when waiting out the Hearthstone's cooldown is faster (p.hearthWait). While it waits, the
 // Journey's hearth row (the Hearthstone's icon) and the route's caption read "Wait 0:12 for your Hearthstone, then
-// hearth to Razor Hill", counting down; the arrow points nowhere and says "Hearthstone ready in 0:12" over the greyed
-// Hearthstone; the slot holds the Hearthstone greyed with its sweep and the step key leaves it. At 0 it all reads
-// "Hearth to Razor Hill", the slot is ready and the key uses the stone.
+// hearth to Razor Hill", counting down; the arrow points nowhere, its hearth glyph greyed, and the travel button
+// under its text says "Hearthstone ready in 0:12"; the slot holds the Hearthstone greyed with its sweep and the step
+// key leaves it. At 0 it all reads "Hearth to Razor Hill", the slot is ready and the key uses the stone.
 #[test]
 fn a_hearth_leg_waiting_on_its_cooldown_counts_down_in_the_journey_and_on_the_arrow_then_turns_into_hearth_to() {
 	let Some(out) = run(
@@ -373,13 +379,17 @@ fn a_hearth_leg_waiting_on_its_cooldown_counts_down_in_the_journey_and_on_the_ar
 	assert!(w["journey"][1].as_str().unwrap().starts_with("Hearth to Razor Hill"), "the row's own line: {out}");
 	assert_eq!(json!([w["wait"]["grey"], w["wait"]["warn"], w["wait"]["tip"]]), json!([true, true, "Hearthstone ready in 0:11"]), "{out}");
 	assert_eq!(w["label"], "Wait 0:11 for your Hearthstone, then hearth to Razor Hill", "{out}");
-	assert_eq!(w["arrow"], json!(["instruction", "Hearthstone ready in 0:11", 134414, true]), "the arrow waits with the greyed stone: {out}");
+	// The dial wears the house's hearth glyph, greyed; the travel button under the text says the wait and the caption
+	// keeps the leg's own words (#5486).
+	let wa = &w["arrow"];
+	assert_eq!(json!([wa[0], wa[3], wa[4]]), json!(["instruction", true, "Hearthstone ready in 0:11"]), "the arrow waits with the greyed glyph: {out}");
+	assert!(wa[1].as_str().unwrap().starts_with("Hearth to Razor Hill") && wa[2].as_str().unwrap().ends_with("travel-hearth"), "{out}");
 	assert_eq!(w["button"]["item"], "item:6948", "{out}");
 	assert_eq!(w["button"]["grey"], true, "{out}");
 	assert_eq!(w["button"]["sweep"], 12, "the cooldown's sweep: {out}");
 	assert_eq!(w["key"], json!([false, false, false, false]), "the key leaves a stone on its cooldown: {out}");
 	assert!(out["later"]["journey"][1].as_str().unwrap().starts_with("Hearth to Razor Hill"), "the line stays put while the wait counts down: {out}");
-	assert_eq!(out["later"]["arrow"][1], "Hearthstone ready in 0:08", "{out}");
+	assert_eq!(out["later"]["arrow"][4], "Hearthstone ready in 0:08", "the travel button counts down: {out}");
 	let r = &out["ready"];
 	assert_eq!(r["first"], "hearth", "{out}");
 	// The leg's own caption once ready ("Hearth to Razor Hill: saves 9 min": the planner's saving).
@@ -387,7 +397,9 @@ fn a_hearth_leg_waiting_on_its_cooldown_counts_down_in_the_journey_and_on_the_ar
 	assert_eq!(r["journey"][0], 134414, "{out}");
 	assert!(plain(&r["journey"][1]), "{out}");
 	assert!(plain(&r["label"]), "{out}");
-	assert_eq!(json!([r["arrow"][0], r["arrow"][2], r["arrow"][3]]), json!(["instruction", 134414, false]), "{out}");
+	assert_eq!(json!([r["arrow"][0], r["arrow"][3]]), json!(["instruction", false]), "{out}");
+	assert!(r["arrow"][2].as_str().unwrap().ends_with("travel-hearth"), "{out}");
+	assert!(!r["arrow"][4].as_str().unwrap_or("").contains("ready in"), "the button acts again: {out}");
 	assert_eq!(json!([r["wait"]["grey"], r["wait"]["warn"]]), json!([false, false]), "ready: the row's own colours: {out}");
 	assert!(plain(&r["arrow"][1]), "the arrow says the leg again: {out}");
 	assert_eq!(r["button"]["grey"], false, "ready: {out}");
@@ -425,7 +437,9 @@ fn astral_recall_waiting_on_its_cooldown_counts_down_the_same_way() {
 	assert_eq!(w["journey"][0], 900556, "{out}");
 	assert!(w["journey"][1].as_str().unwrap().starts_with("Cast Astral Recall"), "the row's own line, the wait in its time: {out}");
 	assert_eq!(w["label"], "Wait 0:11, then cast Astral Recall", "{out}");
-	assert_eq!(w["arrow"], json!(["instruction", "Astral Recall ready in 0:11", 900556, true]), "{out}");
+	let wa = &w["arrow"];
+	assert_eq!(json!([wa[0], wa[3], wa[4]]), json!(["instruction", true, "Astral Recall ready in 0:11"]), "{out}");
+	assert!(wa[1].as_str().unwrap().starts_with("Cast Astral Recall") && wa[2].as_str().unwrap().ends_with("travel-recall"), "{out}");
 	assert_eq!(w["button"]["spell"], "Astral Recall", "{out}");
 	assert_eq!(w["button"]["grey"], true, "{out}");
 	assert_eq!(w["button"]["sweep"], 12, "{out}");
@@ -434,7 +448,8 @@ fn astral_recall_waiting_on_its_cooldown_counts_down_the_same_way() {
 	let plain = |v: &Value| v.as_str().unwrap().starts_with("Cast Astral Recall");
 	assert_eq!(r["journey"][0], 900556, "{out}");
 	assert!(plain(&r["journey"][1]), "{out}");
-	assert_eq!(json!([r["arrow"][0], r["arrow"][2], r["arrow"][3]]), json!(["instruction", 900556, false]), "{out}");
+	assert_eq!(json!([r["arrow"][0], r["arrow"][3]]), json!(["instruction", false]), "{out}");
+	assert!(r["arrow"][2].as_str().unwrap().ends_with("travel-recall"), "{out}");
 	assert!(plain(&r["arrow"][1]), "{out}");
 	assert_eq!(r["button"]["grey"], false, "{out}");
 	assert_eq!(r["key"], json!(["spell", 556, "spell", "Astral Recall"]), "{out}");

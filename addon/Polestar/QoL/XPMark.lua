@@ -45,6 +45,37 @@ function Mark.Label(level, target, frac)
 	return format(L["Guide: %d (%d levels)"], target, target - level)
 end
 
+-- Whether `bar` is hidden only because UIParent itself is hidden (Alt+Z),
+-- with no hidden ancestor below UIParent.
+local function isAltZHidden(bar)
+	if not (UIParent and UIParent.IsShown and not UIParent:IsShown()) then return false end
+	local p = bar.GetParent and bar:GetParent()
+	while p and p ~= UIParent do
+		if p.IsShown and not p:IsShown() then return false end
+		p = p.GetParent and p:GetParent()
+	end
+	return true
+end
+
+local function pickHidden(hidden, bar)
+	if not hidden or isAltZHidden(bar) then return bar end
+	return hidden
+end
+
+local function managerXPBar(manager, exp, hidden)
+	local containers = exp and type(manager) == "table" and manager.barContainers
+	if type(containers) ~= "table" then return nil, hidden end
+	for i = 1, #containers do
+		local bars = containers[i].bars
+		local bar = type(bars) == "table" and bars[exp]
+		if type(bar) == "table" and type(bar.StatusBar) == "table" and bar.IsShown and bar:IsShown() then
+			if not bar.IsVisible or bar:IsVisible() then return bar, hidden end
+			hidden = pickHidden(hidden, bar)
+		end
+	end
+	return nil, hidden
+end
+
 -- FlareUI's own XP bar (FlareUI_XPBar.Left while showing XP), or nil.
 local function flareXPBar()
 	local flare = _G.FlareUI_XPBar
@@ -55,33 +86,124 @@ local function flareXPBar()
 	return left
 end
 
--- The experience bar shown on screen (Blizzard's, or FlareUI's when Blizzard's
--- is hidden), or nil. A shown bar under a hidden parent (Alt+Z / another UI)
--- is returned only when no visible XP bar exists, so Mark.Refresh keeps state.
+-- EllesmereUI Action Bars' XP data bar (EllesmereEAB_XPBar), or nil.
+local function ellesmereXPBar()
+	local bar = _G.EllesmereEAB_XPBar
+	if not (type(bar) == "table" and bar.IsShown and bar:IsShown()) then return nil end
+	return bar
+end
+
+-- ElvUI's Experience data bar holder (ElvUI_ExperienceBarHolder while its StatusBar is shown), or nil.
+local function elvuiXPBar()
+	local holder = _G.ElvUI_ExperienceBarHolder
+	if not (type(holder) == "table" and holder.IsShown and holder:IsShown()) then return nil end
+	local fill = _G.ElvUI_ExperienceBar
+	if type(fill) == "table" and fill.IsShown and not fill:IsShown() then return nil end
+	return holder
+end
+
+-- NDui's Experience/Reputation minimap bar (NDuiExpRepBar), or nil.
+local function nduiXPBar()
+	local bar = _G.NDuiExpRepBar
+	if not (type(bar) == "table" and bar.IsShown and bar:IsShown()) then return nil end
+	return bar
+end
+
+local function checkSuiteBar(bar, hidden)
+	if not bar then return nil, hidden end
+	if not bar.IsVisible or bar:IsVisible() then return bar, hidden end
+	return nil, pickHidden(hidden, bar)
+end
+
+-- The experience bar shown on screen (Blizzard's, Bartender4's, or a supported
+-- UI suite's when Blizzard's is hidden), or nil. A shown bar under a hidden
+-- parent (Alt+Z / another UI) is returned only when no visible XP bar exists,
+-- so Mark.Refresh keeps state.
 local function xpBar()
-	local hidden
+	local hidden, found
 	local info = StatusTrackingBarInfo
 	local exp = type(info) == "table" and type(info.BarsEnum) == "table" and info.BarsEnum.Experience
-	local manager = StatusTrackingBarManager
-	local containers = exp and type(manager) == "table" and manager.barContainers
-	if type(containers) == "table" then
-		for i = 1, #containers do
-			local bars = containers[i].bars
-			local bar = type(bars) == "table" and bars[exp]
-			if type(bar) == "table" and type(bar.StatusBar) == "table" and bar.IsShown and bar:IsShown() then
-				if not bar.IsVisible or bar:IsVisible() then return bar end
-				hidden = hidden or bar
-			end
-		end
+	if exp then
+		found, hidden = managerXPBar(StatusTrackingBarManager, exp, hidden)
+		if found then return found end
+		found, hidden = managerXPBar(_G.BT4StatusTrackingBarManager, exp, hidden)
+		if found then return found end
 	end
-	local flare = flareXPBar()
-	if flare then
-		if not flare.IsVisible or flare:IsVisible() then return flare end
-		hidden = flare
-	end
+	found, hidden = checkSuiteBar(flareXPBar(), hidden)
+	if found then return found end
+	found, hidden = checkSuiteBar(ellesmereXPBar(), hidden)
+	if found then return found end
+	found, hidden = checkSuiteBar(elvuiXPBar(), hidden)
+	if found then return found end
+	found, hidden = checkSuiteBar(nduiXPBar(), hidden)
+	if found then return found end
 	return hidden
 end
 Mark.Bar = xpBar
+
+-- The StatusBar (or bar frame itself) whose rect the XP mark and quest XP overlay span.
+function Mark.Fill(bar)
+	if type(bar) ~= "table" then return bar end
+	if type(bar.StatusBar) == "table" then return bar.StatusBar end
+	if type(bar._bar) == "table" then return bar._bar end
+	if bar == _G.ElvUI_ExperienceBarHolder and type(_G.ElvUI_ExperienceBar) == "table" then
+		return _G.ElvUI_ExperienceBar
+	end
+	return bar
+end
+
+-- The bar's own text/art overlay above its fill, when it keeps one separate from the fill.
+function Mark.Overlay(bar)
+	if type(bar) ~= "table" then return nil end
+	if type(bar.OverlayFrame) == "table" then return bar.OverlayFrame end
+	if type(bar._textHost) == "table" then return bar._textHost end
+	return nil
+end
+
+local function eachManagerBar(manager, exp, onBar)
+	local containers = exp and type(manager) == "table" and manager.barContainers
+	if type(containers) ~= "table" then return end
+	for i = 1, #containers do
+		local bars = containers[i].bars
+		local bar = type(bars) == "table" and bars[exp]
+		if type(bar) == "table" and bar.HookScript then onBar(bar) end
+	end
+end
+
+-- Visit every non-secure XP bar frame (and any outer container whose OnShow
+-- can reveal it) across Blizzard's UI and supported UI suites. Zero-allocation.
+function Mark.ForEachBar(onBar, onContainer)
+	local info = StatusTrackingBarInfo
+	local exp = type(info) == "table" and type(info.BarsEnum) == "table" and info.BarsEnum.Experience
+	if exp then
+		eachManagerBar(StatusTrackingBarManager, exp, onBar)
+		eachManagerBar(_G.BT4StatusTrackingBarManager, exp, onBar)
+	end
+	local flare = _G.FlareUI_XPBar
+	if type(flare) == "table" then
+		if onContainer and flare.HookScript then onContainer(flare) end
+		local left = flare.Left
+		if type(left) == "table" and left.HookScript then onBar(left) end
+	end
+	local eui = _G.EllesmereEAB_XPBar
+	if type(eui) == "table" and eui.HookScript then onBar(eui) end
+	local elv = _G.ElvUI_ExperienceBarHolder
+	if type(elv) == "table" and elv.HookScript then
+		onBar(elv)
+		local elvFill = _G.ElvUI_ExperienceBar
+		if onContainer and type(elvFill) == "table" and elvFill.HookScript then onContainer(elvFill) end
+	end
+	local ndui = _G.NDuiExpRepBar
+	if type(ndui) == "table" and ndui.HookScript then onBar(ndui) end
+end
+
+Mark.SUITE_ADDONS = {
+	EllesmereUIActionBars = true,
+	ElvUI = true,
+	Bartender4 = true,
+	FlareUI = true,
+	NDui = true,
+}
 
 -- PLAYER_LEVEL_UP's level: UnitLevel can lag the event.
 local levelSeen = 0
@@ -141,7 +263,7 @@ local function dress(m)
 	m.Tick, m.Label = tick, label
 	place(nil, m)
 	-- The bar resized (a new layout, a scale change): the share's tick follows.
-	m:SetScript("OnSizeChanged", function(self) place(self.share, self) end)
+	m:SetScript("OnSizeChanged", ns.Hook("size XPMark m", function(self) place(self.share, self) end))
 	paint(m)
 	return m
 end
@@ -168,40 +290,43 @@ end
 Mark.Paint = paint
 
 -- Over the bar's fill and frame art, as its own text is (OverlayFrame on
--- Blizzard's bar; above border, text holder and split pip on FlareUI_XPBar.Left).
+-- Blizzard's and Bartender4's bars; _textHost on EllesmereUI; above border,
+-- text holder and split pip on FlareUI_XPBar.Left and other suites).
 local function attach(bar)
 	if not frame then build(bar) end
-	if frame.bar ~= bar then
-		frame.bar = bar
+	local fill = Mark.Fill(bar)
+	if frame.bar ~= bar or frame.fill ~= fill then
+		frame.bar, frame.fill = bar, fill
 		frame:SetParent(bar)
 		frame:ClearAllPoints()
-		frame:SetAllPoints(type(bar.StatusBar) == "table" and bar.StatusBar or bar)
+		frame:SetAllPoints(fill)
 	end
 	frame:SetFrameStrata(bar.GetFrameStrata and bar:GetFrameStrata() or "MEDIUM")
-	local over = type(bar.OverlayFrame) == "table" and bar.OverlayFrame or nil
-	local level = over and over.GetFrameLevel and (over:GetFrameLevel() + 1) or ((bar:GetFrameLevel() or 1) + 4)
+	local over = Mark.Overlay(bar)
+	local baseLevel = max(bar.GetFrameLevel and bar:GetFrameLevel() or 1, fill.GetFrameLevel and fill:GetFrameLevel() or 1)
+	local level = over and over.GetFrameLevel and (over:GetFrameLevel() + 1) or (baseLevel + 4)
 	frame:SetFrameLevel(level)
 	return frame
 end
 
 local schedule
-local hookedFlare = {}
-local function hookFlare()
-	local flare = _G.FlareUI_XPBar
-	if type(flare) ~= "table" then return end
-	if flare.HookScript and not hookedFlare[flare] then
-		hookedFlare[flare] = true
-		flare:HookScript("OnShow", function() schedule() end)
+local hookedBars = {}
+local function hookShow(bar)
+	if not hookedBars[bar] and bar.HookScript then
+		hookedBars[bar] = true
+		pcall(bar.HookScript, bar, "OnShow", schedule)
 	end
-	local left = flare.Left
-	if type(left) == "table" and left.HookScript and not hookedFlare[left] then
-		hookedFlare[left] = true
-		left:HookScript("OnShow", function() schedule() end)
-	end
+end
+local function hookBars()
+	Mark.ForEachBar(hookShow, hookShow)
 end
 
 function Mark.Refresh()
-	hookFlare()
+	if not QoL.On("xpTargetMark") or ns.Hidden() then
+		if frame then frame:Hide() end
+		return
+	end
+	hookBars()
 	local text, share
 	-- No bar: nothing to mark.
 	local shown = xpBar()
@@ -216,15 +341,13 @@ function Mark.Refresh()
 		if frame and frame.bar ~= shown then frame:Hide() end
 		return
 	end
-	if QoL.On("xpTargetMark") and not ns.Hidden() then
-		local level = playerLevel()
-		local cap = readable(GetMaxPlayerLevel and GetMaxPlayerLevel())
-		local E = ns.Engine
-		if level > 0 and not (cap and level >= cap) and E and E.LevelTarget then
-			local target, _, frac = E.LevelTarget(level)
-			text = Mark.Label(level, target, frac)
-			if text and target == level then share = frac end
-		end
+	local level = playerLevel()
+	local cap = readable(GetMaxPlayerLevel and GetMaxPlayerLevel())
+	local E = ns.Engine
+	if level > 0 and not (cap and level >= cap) and E and E.LevelTarget then
+		local target, _, frac = E.LevelTarget(level)
+		text = Mark.Label(level, target, frac)
+		if text and target == level then share = frac end
 	end
 	local bar = text and xpBar()
 	if not bar then
@@ -248,10 +371,20 @@ ns.RegisterEvent("PLAYER_LEVEL_UP", function(_, level)
 end)
 QoL.WhileOn("xpTargetMark", "PLAYER_XP_UPDATE", schedule)
 QoL.WhileOn("xpTargetMark", "PLAYER_ENTERING_WORLD", schedule)
+QoL.WhileOn("xpTargetMark", "ADDON_LOADED", function(_, name)
+	if Mark.SUITE_ADDONS[name] then schedule() end
+end)
 QoL.OnStep(schedule)
-ns.OnLogin(schedule)
+ns.OnLogin(function()
+	schedule()
+	-- EllesmereUI Action Bars builds its XP bar on a 0.5s timer after PLAYER_LOGIN.
+	if C_Timer and C_Timer.After and not _G.EllesmereEAB_XPBar
+		and ns.Compat and ns.Compat.AddOnPresent and ns.Compat.AddOnPresent("EllesmereUIActionBars") then
+		C_Timer.After(1, function() if QoL.On("xpTargetMark") then schedule() end end)
+	end
+end)
 ns.On("SETTING_CHANGED", function(path)
-	if path == "qol.xpTargetMark" or path == "qol" or path == "" then schedule() end
+	if path == "qol.xpTargetMark" or path == "qol" or path == "" or path == "ui" or path == "ui.mode" then schedule() end
 	if (path == "" or path == "trackers" or path:sub(1, 12) == "trackers.xp.") and frame then paint() end
 end)
 -- Hidden: no mark (Polestar.Hidden); back with Polestar.

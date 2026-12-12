@@ -1,5 +1,5 @@
 -- env: ui
--- Setup > General > Sounds (Polestar_Options/UI/Sounds.lua): "Polestar sounds" (ui.sounds, Core/Init.lua's
+-- Setup > Sounds (Polestar_Options/UI/Sounds.lua): "Polestar sounds" (ui.sounds, Core/Init.lua's
 -- Polestar.PlaySound) and the sounds of the windows Polestar draws over the game, on the live UI as ui-game-menu.rs,
 -- ui-guide-end.rs and qol-spells.rs play them: Polestar's button in the game menu clicked (UI/GameMenu.lua), a
 -- guide's end (UI/GuideEnd.lua), a heads-up card (UI/ClassToast.lua). Each reads the sounds the client was asked to
@@ -12,13 +12,16 @@ local function played(fn)
 	return #stub.sounds - n
 end
 local function menuClick()
-	return played(function()
+	if PolestarPicker then PolestarPicker:Hide() end
+	local n = played(function()
 		GameMenuFrame:Show()
 		stub.advance(0.1)
 		PolestarGameMenuButton:Click()
 		stub.advance(0.1)
 		GameMenuFrame:Hide()
 	end)
+	if PolestarPicker then PolestarPicker:Hide() end
+	return n
 end
 -- The end window opens only for the guide in the tab the player is in (UI/GuideEnd.lua's inFront).
 local function guideEnd()

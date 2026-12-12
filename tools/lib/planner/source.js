@@ -184,8 +184,16 @@ function analyze(text, file) {
 	return { doc, diag, guide, info, header, coords, steps, errors: diag.errors };
 }
 
+let analyzedCache = null;
+function cachedAnalyze(text, file) {
+	if (analyzedCache && analyzedCache.text === text && analyzedCache.file === file) return analyzedCache.value;
+	const value = analyze(text, file);
+	analyzedCache = { text, file, value };
+	return value;
+}
+
 function model(text, file = 'guide') {
-	const a = analyze(text, file);
+	const a = cachedAnalyze(text, file);
 	return {
 		ok: !a.errors.length,
 		diagnostics: a.diag.sorted(),
@@ -357,9 +365,11 @@ function setCoords(a, op) {
 	const back = parseGoalLine(next);
 	// A minimal edit that reads back differently (a bare `note` text swallows
 	// what follows it) falls back to writing the whole goal.
-	if (!back.goal || fieldDiff(want, back.goal)) next = rewriteGoal(lines[i], want);
+	let validated = !back.errors.length && !!back.goal && !fieldDiff(want, back.goal);
+	if (!validated) next = rewriteGoal(lines[i], want);
 	lines[i] = next;
 	a.doc.mark = i;
+	return validated && /^[ \t]/.test(next) && !LINE_BREAK.test(next) ? 'validated' : null;
 }
 
 function setRadius(a, op) {
@@ -382,9 +392,11 @@ function setRadius(a, op) {
 	const i = goal.line - 1;
 	let next = editLine(a.doc.lines[i], repl, appends);
 	const back = parseGoalLine(next);
-	if (!back.goal || fieldDiff(want, back.goal)) next = rewriteGoal(a.doc.lines[i], want);
+	let validated = !back.errors.length && !!back.goal && !fieldDiff(want, back.goal);
+	if (!validated) next = rewriteGoal(a.doc.lines[i], want);
 	a.doc.lines[i] = next;
 	a.doc.mark = i;
+	return validated && /^[ \t]/.test(next) && !LINE_BREAK.test(next) ? 'validated' : null;
 }
 
 // A goal line rewritten from fields, keeping its indent and its note's
@@ -466,8 +478,11 @@ function moveGoal(a, op) {
 function setStep(a0, op, file) {
 	let a = a0;
 	const index = stepAt(a, op.step).index;
+	let dirty = false;
 	const reread = () => {
+		if (!dirty) return a.steps[index];
 		a = rescan(a, file);
+		dirty = false;
 		return a.steps[index];
 	};
 	const firstGoalLine = (step) => (step.goals.length ? step.goals[0].line : step.end + 1);
@@ -481,6 +496,7 @@ function setStep(a0, op, file) {
 			const at = old[0].line - 1;
 			for (const d of [...old].reverse()) removeLines(a.doc, d.line - 1, 1);
 			insertLines(a.doc, at, lines);
+			dirty = true;
 			return;
 		}
 		if (!lines.length) return;
@@ -488,6 +504,7 @@ function setStep(a0, op, file) {
 		const order = ['zone', 'only', 'tip'];
 		const before = leading(step).filter((d) => order.indexOf(d.kind) <= order.indexOf(kind));
 		insertLines(a.doc, before.length ? before[before.length - 1].line : step.line, lines);
+		dirty = true;
 	};
 	const empty = (v) => v === null || v === '';
 	oneLine(op.zone && typeof op.zone === 'object' ? op.zone.name : op.zone, 'the zone');
@@ -678,22 +695,41 @@ const OPS = { setCoords, setRadius, setGoal, insertGoal, deleteGoal, moveGoal, s
 
 function apply(text, op, file = 'guide', track = []) {
 	if (!op || typeof op !== 'object' || !Object.hasOwn(OPS, op.op)) throw new EditError(`unknown op "${op && op.op}"`);
-	const before = analyze(text, file);
-	const work = analyze(text, file);
-	work.doc.track = track.map((ln) => (ln === null ? null : ln - 1));
+	const before = cachedAnalyze(text, file);
+	const work = {
+		...before,
+		doc: { ...before.doc, lines: before.doc.lines.slice(), mark: null, track: track.map((ln) => (ln === null ? null : ln - 1)) },
+	};
 	const map = OPS[op.op](work, op, file);
-	let after = rescan(work, file);
-	if (Array.isArray(map)) after = keepZones(before, after, map, file);
-	const out = joinText(after.doc);
-	if (after.errors.length > before.errors.length) {
+	let out;
+	let afterDoc;
+	let afterErrors;
+	if (Array.isArray(map)) {
+		let after = rescan(work, file);
+		after = keepZones(before, after, map, file);
+		out = joinText(after.doc);
+		afterDoc = after.doc;
+		afterErrors = after.errors;
+	} else {
+		out = joinText(work.doc);
+		afterDoc = work.doc;
+		if (out === text || (map === 'validated' && before.errors.length === 0)) {
+			afterErrors = before.errors;
+		} else {
+			const diag = new Diagnostics();
+			parseGuide(out, file, diag);
+			afterErrors = diag.errors;
+		}
+	}
+	if (afterErrors.length > before.errors.length) {
 		const known = new Set(before.errors.map((d) => d.message));
-		const fresh = after.errors.find((d) => !known.has(d.message)) || after.errors[0];
+		const fresh = afterErrors.find((d) => !known.has(d.message)) || afterErrors[0];
 		throw new EditError(`the edit would not parse: line ${fresh.line}: ${fresh.message}`);
 	}
 	return {
 		text: out,
-		select: after.doc.mark === null ? null : { line: after.doc.mark + 1 },
-		track: after.doc.track.map((t) => (t === null ? null : t + 1)),
+		select: afterDoc.mark === null ? null : { line: afterDoc.mark + 1 },
+		track: afterDoc.track.map((t) => (t === null ? null : t + 1)),
 		steps: Array.isArray(map) ? map : null,
 	};
 }

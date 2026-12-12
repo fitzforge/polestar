@@ -13,9 +13,9 @@
 --   Dungeons.Load() -> ok, reason   -- "off" (dungeons.enabled false), Data.Pack's reasons
 --                                     ("missing", "disabled", "combat", ...), "nodata" (pack built without Dungeons)
 --   Dungeons.IsEnabled() ; Dungeons.Meta()
---   Dungeons.List() -> { { key, name, kind, forever, minLevel, maxLevel, floor, players, playersMax,
+--   Dungeons.List([split]) -> { { key, name, kind, forever, minLevel, maxLevel, floor, players, playersMax,
 --       map, zone, zoneName, entrance = { map, x, y, f, z? } | nil, quests = { A = n, H = n }, bosses = n,
---       attune = { A = n, H = n } } }   -- level order, no page decoded
+--       attune = { A = n, H = n } } }   -- level order; split decodes the pages with separate activities
 --       (name and zoneName in the client's language when it has them; map: the instance's Map id;
 --       floor: the level its run in the route starts at, the Codex's (its range's bottom or players'
 --       recorded entries, whichever is higher), minLevel without one; playersMax: the largest wing's
@@ -124,6 +124,17 @@ local function wingOf(key)
 	for _, wing in ipairs(Dungeons.Wings(parent) or {}) do
 		if wing.id == id then return wing, parent end
 	end
+end
+
+Dungeons.Profile = wingOf
+
+function Dungeons.ChoosePage(key)
+	local wing, parent = wingOf(key)
+	if wing then
+		Dungeons.SelectWing(parent, key)
+		return key
+	end
+	return Dungeons.SelectedWing(key) or key
 end
 
 function Dungeons.ParentKey(key)
@@ -262,6 +273,10 @@ local function basePage(key)
 	p.chain = p.chain or {}
 	p.bosses = p.bosses or {}
 	p.attunement = p.attunement or {}
+	local roles = Dungeons.WingRoles and Dungeons.WingRoles[key]
+	if roles then
+		for _, boss in ipairs(p.bosses) do boss.role = boss.role or roles[boss.npc] end
+	end
 	for _, extra in ipairs(Dungeons.ExtraWingBosses and Dungeons.ExtraWingBosses[key] or {}) do
 		local found
 		for _, boss in ipairs(p.bosses) do
@@ -295,11 +310,19 @@ local function page(key)
 	end
 	for id in pairs(needed) do p.chain[id] = base.chain[id] or byId[id] end
 	for _, b in ipairs(base.bosses) do
-		if (not wing.bosses and not wing.npcs and not wing.objects and not wing.encounters)
-			or (wing.bosses and wing.bosses[b.order]) or (wing.npcs and wing.npcs[b.npc])
+		if wing.entranceOnly or (wing.npcs and wing.npcs[b.npc])
 			or (wing.objects and wing.objects[b.object]) or (wing.encounters and wing.encounters[b.encounter]) then
 			p.bosses[#p.bosses + 1] = b
 		end
+	end
+	-- Keep the original order as the saved kill ID, even when a wing has its own encounter sequence.
+	if wing.activity or wing.base then
+		sort(p.bosses, function(a, b)
+			local left, right = wing.npcs[a.npc], wing.npcs[b.npc]
+			if left and right then return left < right end
+			if left or right then return left ~= nil end
+			return wing.objects[a.object] < wing.objects[b.object]
+		end)
 	end
 	for _, a in ipairs(base.attunement) do
 		if not wing.attunements or wing.attunements[a.id] then p.attunement[#p.attunement + 1] = a end
@@ -374,6 +397,13 @@ local function entranceOf(s, wings, matchOnly)
 	return best or first
 end
 
+local function portal(key, s, wings)
+	local shared = Dungeons.SharedPortals and Dungeons.SharedPortals[key]
+	-- Older packs point to the mountain approaches, before the shared portal floor was known.
+	if shared and not (s.entrance and s.entrance.z) then return shared end
+	return entranceOf(s, wings)
+end
+
 local function wingEntrance(s, wing)
 	local e = wing.entrance
 	if not e then return nil end
@@ -424,19 +454,40 @@ local function summary(key, s)
 		key = key, name = (localised and s.map and N.Instance(s.map)) or s.name or key, kind = s.kind or "dungeon", forever = s.forever and true or false,
 		minLevel = s.minLevel, maxLevel = s.maxLevel, floor = s.floor or s.minLevel, players = s.players, playersMax = s.playersMax,
 		map = s.map, zone = s.zone, zoneName = zoneName,
-		entrance = entranceOf(s),
+		entrance = portal(Dungeons.ParentKey(key), s),
 		quests = { A = s.quests and s.quests.A or 0, H = s.quests and s.quests.H or 0 }, bosses = s.bosses or 0,
 		attune = { A = s.attune and s.attune.A or 0, H = s.attune and s.attune.H or 0 },
 	}
 end
 
-function Dungeons.List()
+local function wingName(parent, name, wing, english)
+	local label = english and wing.name or L[wing.name]
+	if parent == "blackrock-spire" then return label .. " " .. name end
+	return name .. (wing.activity and ": " or " — ") .. label
+end
+
+function Dungeons.List(split)
 	if not ready() then return {} end
 	local out = {}
-	for key, s in pairs(summaries) do out[#out + 1] = summary(key, s) end
+	for key, s in pairs(summaries) do
+		local wings = split and Dungeons.Wings(key)
+		if wings and wings[1].activity and sources[key] then
+			for _, wing in ipairs(wings) do
+				if wing.activity then
+					out[#out + 1] = Dungeons.Get(wing.key)
+					Dungeons.BestAt(wing.key)
+				end
+			end
+		else
+			out[#out + 1] = summary(key, s)
+		end
+	end
 	sort(out, function(a, b)
 		local la, lb = a.minLevel or 99, b.minLevel or 99
 		if la ~= lb then return la < lb end
+		local na, nb = a.parentName or a.name, b.parentName or b.name
+		if na ~= nb then return na < nb end
+		if a.activity and b.activity then return a.activity < b.activity end
 		if a.name ~= b.name then return a.name < b.name end
 		return a.key < b.key
 	end)
@@ -448,8 +499,17 @@ function Dungeons.Get(key)
 	local s = key ~= nil and ready() and summaries[parent or key]
 	if not s then return nil end
 	local d = summary(key, s)
-	if not wing then return d end
-	d.name = d.name .. " — " .. L[wing.name]
+	if not wing then
+		if Dungeons.ExtraWingBosses and Dungeons.ExtraWingBosses[key] then
+			local p = page(key)
+			if p then d.bosses = #p.bosses end
+		end
+		return d
+	end
+	d.parentName = d.name
+	d.name = wingName(parent, d.name, wing)
+	d.activity = wing.activity
+	d.floor = wing.minLevel or d.floor
 	d.entrance = wingEntrance(s, wing) or d.entrance
 	d.access = wing.access
 	d.minLevel, d.maxLevel = wing.minLevel or d.minLevel, wing.maxLevel or d.maxLevel
@@ -503,13 +563,13 @@ local function pageFacts(key)
 	return ok and type(p) == "table" and p or nil
 end
 
-local function deriveBestAt(key, s)
+local function deriveBestAt(key, s, p)
 	local lo, hi = s.minLevel, s.maxLevel or s.minLevel
 	if type(lo) ~= "number" then return nil end
 	-- From the floor up (the level its run in the route starts at): a dungeon never suits best below it.
 	if type(s.floor) == "number" then lo = math.max(lo, math.ceil(s.floor)) end
 	if hi <= lo then return lo end
-	local p = pageFacts(key)
+	p = p or pageFacts(key)
 	local encounters, bosses, quests = {}, {}, {}
 	for _, b in ipairs(p and p.bosses or {}) do
 		if type(b.level) == "number" then
@@ -529,12 +589,14 @@ local function deriveBestAt(key, s)
 end
 
 function Dungeons.BestAt(key)
-	key = Dungeons.ParentKey(key)
-	local s = key ~= nil and ready() and summaries[key]
+	local wing, parent = wingOf(key)
+	if wing and wing.entranceOnly then return Dungeons.BestAt(parent) end
+	local s = key ~= nil and ready() and summaries[parent or key]
 	if not s then return nil end
 	local v = bestAt[key]
 	if v == nil then
-		v = deriveBestAt(key, s) or false
+		if wing and wing.minLevel then s = wing end
+		v = deriveBestAt(key, s, wing and page(key)) or false
 		bestAt[key] = v
 	end
 	return v or nil
@@ -544,8 +606,8 @@ function Dungeons.EntranceFor(key, wings)
 	local wing, parent = wingOf(key)
 	local s = key ~= nil and ready() and summaries[parent or key]
 	if not s then return nil end
-	if wing then return wingEntrance(s, wing) or entranceOf(s) end
-	return entranceOf(s, wings)
+	if wing then return wingEntrance(s, wing) or portal(parent, s) end
+	return portal(key, s, wings)
 end
 
 function Dungeons.Entrance(key, wings)
@@ -608,6 +670,12 @@ end
 function Dungeons.QuestWings(key, q)
 	local C = ns.Codex
 	if not (C and type(q) == "table") then return nil end
+	local wing, parent = wingOf(key)
+	if wing and (wing.activity or wing.base) then
+		if wing.quests[q.id] then return { [wing.codexWing or wing.base or wing.id] = true } end
+		return nil
+	end
+	key = parent or key
 	local out
 	local function add(kind, id)
 		local rec = id and (kind == "npc" and C.Npc(id) or kind == "object" and C.Object(id)) or nil
@@ -669,19 +737,26 @@ local function fill(s)
 	return s
 end
 
+function Dungeons.ObjectiveFilter(key, id, count)
+	local wing = wingOf(key)
+	local visible = wing and wing.objectives and wing.objectives[id]
+	if visible then
+		for i = 1, count do if visible[i] then return visible end end
+	end
+end
+
 function Dungeons.ObjectiveText(q, key)
 	local list = type(q) == "table" and q.objectives
 	if type(list) ~= "table" or #list == 0 then
 		return type(q) == "table" and type(q.objective) == "string" and q.objective ~= "" and q.objective or nil
 	end
-	local wing = wingOf(key)
-	local visible = wing and wing.objectives and wing.objectives[q.id]
+	local visible = Dungeons.ObjectiveFilter(key, q.id, #list)
 	if visible then
 		local scoped = {}
 		for i, o in ipairs(list) do
 			if visible[i] then scoped[#scoped + 1] = o end
 		end
-		if #scoped > 0 then list = scoped else visible = nil end
+		list = scoped
 	end
 	local N = ns.Names
 	local lines, summaryDone = {}, false
@@ -715,6 +790,20 @@ function Dungeons.Attunements(key, faction)
 	return out
 end
 
+function Dungeons.Matches(d, want)
+	if find(lower(d.name), want, 1, true) or d.key == want then return true end
+	local wing, parent = wingOf(d.key)
+	if wing and wing.aliases and wing.aliases[want] then return true end
+	local s = summaries[parent or d.key]
+	local en = s and (s.name or parent or d.key)
+	if not en then return false end
+	if wing then
+		if find(lower(en .. " " .. wing.name), want, 1, true) then return true end
+		en = wingName(parent, en, wing, true)
+	end
+	return find(lower(en), want, 1, true) ~= nil
+end
+
 -- By name in the client's language or in English, or by key.
 function Dungeons.Find(text)
 	if type(text) ~= "string" or text == "" then return nil end
@@ -722,7 +811,13 @@ function Dungeons.Find(text)
 	for _, d in ipairs(Dungeons.List()) do
 		local n, en = lower(d.name), lower(summaries[d.key].name or d.key)
 		if n == want or en == want or d.key == want then return d.key end
-		if not hit and (find(n, want, 1, true) or find(en, want, 1, true)) then hit = d.key end
+		if not hit and Dungeons.Matches(d, want) then hit = d.key end
+		for _, wing in ipairs(Dungeons.Wings(d.key) or {}) do
+			local name = wingName(d.key, d.name, wing)
+			if wing.key == want or lower(name) == want or (wing.aliases and wing.aliases[want])
+				or lower(en .. " " .. wing.name) == want then return wing.key end
+			if not hit and Dungeons.Matches({ key = wing.key, name = name }, want) then hit = wing.key end
+		end
 	end
 	return hit
 end

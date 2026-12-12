@@ -221,9 +221,9 @@ fn the_theme_page_lays_its_settings_out_by_element_in_full_rows_short_labels_too
 			if switches > 1 or swatches > 1 then bad[#bad + 1] = name .. ": more than one switch or swatch beside it" end
 			for _, x in ipairs(c.more or {}) do check(x) end
 		end
-		-- The deep tabs' registrations (Essentials stands for their rows: settings-essentials.rs).
+		-- The deep tabs' registrations (the Skin tab's page spec first).
 		for _, spec in ipairs(W.OptionsRegistry) do
-			if spec.page == "Theme" and spec.tab ~= "Essentials" then
+			if spec.page == "Theme" then
 				first = first or spec
 				if not tabs[spec.tab] then tabs[spec.tab] = true; tabs[#tabs + 1] = spec.tab end
 				if spec.preview then previews[spec.tab] = true end
@@ -235,7 +235,9 @@ fn the_theme_page_lays_its_settings_out_by_element_in_full_rows_short_labels_too
 					if c.wide then rows = rows + 1 else halves = halves + 1 end
 				end
 				rows = rows + math.ceil(halves / 2)
-				if rows < 2 then bad[#bad + 1] = spec.tab .. " > " .. spec.section .. ": one row" end
+				-- More looks (the skins from addons) is their cards alone, under the main skins; Accent is the accent
+				-- and Class colour, above the scheme's cards.
+				if rows < 2 and spec.section ~= "More looks" and spec.section ~= "Accent" then bad[#bad + 1] = spec.tab .. " > " .. spec.section .. ": one row" end
 			end
 		end
 		local withPreview = 0
@@ -286,14 +288,14 @@ fn the_theme_page_lays_its_settings_out_by_element_in_full_rows_short_labels_too
 	}
 	assert_eq!(out["bad"], "");
 	assert!(n(&out["news"]) >= 25.0, "many new controls: {}", out["news"]);
-	assert_eq!(out["tabs"], json!(["Colour", "Text", "Names", "Frames"]));
-	assert_eq!(out["withPreview"], 4, "every tab pins the live preview");
+	assert_eq!(out["tabs"], json!(["Skin", "Colour", "Text", "Names", "Frames"]));
+	assert_eq!(out["withPreview"], 0, "Theme swatch cards replace the redundant preview band");
 	// The Look pages in the player's journey: Theme after Guide window.
 	assert_eq!(out["page"], json!({ "key": "theme", "order": 21, "group": "look" }));
 	assert!(n(&out["infos"]) <= 2.0, "an (i) on at most two rows");
 	assert_eq!(out["toggles"], json!({}), "no header switches: each on/off sits beside its own row");
 	assert_eq!(out["extras"], json!(["ui.bgColor", "ui.border", "ui.borderColor", "ui.shadow", "ui.band"]), "an element's on/off and colour beside its slider");
-	assert_eq!(out["wides"], json!(["ui.skin", "ui.scheme"]), "the picture cards span the row");
+	assert_eq!(out["wides"], json!(["ui.skin"]), "the skin swatch cards span the row");
 }
 
 // The preview is Theme v2, a band of the three surfaces the theme styles, drawn by their own code: the guide window
@@ -559,8 +561,8 @@ fn a_skin_addon_s_card_shows_its_name_alone_and_its_folder_in_the_tooltip() {
 		assert(T.RegisterSkin("umbra", { name = "Umbra", addon = "Polestar_Skin_Umbra", desc = "Deep shade, soft light." }))
 		local O = Polestar.UI.Options
 		Polestar.UI.ShowOptions("theme")
-		O.Select("theme", "Colour")
-		local row = O.Controls("theme", "Colour")["ui.skin"]
+		O.Select("theme", "Skin")
+		local row = O.Controls("theme", "Skin")["More looks"]
 		local card = row.psCardBy.umbra
 		emit({ name = card.Name:GetText(), note = card.Note:GetText(), tip = card.psTipLines and card.psTipLines[1] or false })"#);
 	assert_eq!(out["name"], "Umbra");

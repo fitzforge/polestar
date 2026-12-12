@@ -125,13 +125,29 @@ register({
 local CATEGORIES = Maps.ServiceCategories
 if CATEGORIES then
 	local function servicesOff() return not ns.Get("maps.servicePins") end
+	local SERVICE_SEARCH = {
+		repair = "repair, blacksmith, durability, anvil, vendor, map pin",
+		mailbox = "mail, mailbox, mailboxes, post, letter, map pin",
+		class = "class trainer, skills, spells, learn, trainer, map pin",
+		weapon = "weapon master, weapon skill, swords, axes, bows, trainer, map pin",
+		auctioneer = "auction, auctioneer, auction house, ah, map pin",
+		banker = "bank, banker, vault, storage, map pin",
+		battlemaster = "pvp, battleground, bg, battlemaster, warsong, arathi, map pin",
+		spirithealer = "spirit healer, graveyard, death, res, map pin",
+		stablemaster = "stable, hunter, pet, stable master, map pin",
+		transmogrifier = "transmog, appearance, wardrobe, transmogrifier, map pin",
+		trainer = "profession trainer, crafting, alchemy, blacksmithing, enchanting, herb, mining, map pin",
+		vendor = "vendor, merchant, shop, sell, buy, repair, map pin",
+	}
 	local controls = {
 		{ kind = "toggle", key = "maps.serviceMinimap", label = L["Service icons on the minimap"],
+			search = "minimap, npc services, mailbox, bank, repair, trainer, vendor, auction",
 			help = L["Shows the enabled NPC service categories on the minimap as well."],
 			disabled = servicesOff },
 	}
 	for _, category in ipairs(CATEGORIES) do
 		controls[#controls + 1] = { kind = "toggle", key = "maps.serviceFilters." .. category.key, label = category.label,
+			search = SERVICE_SEARCH[category.key] or "npc service, map pin, city, town",
 			help = category.key == "class" and L["Shows trainers for your character's class."] or L["Shows this service category on the map."],
 			disabled = servicesOff }
 	end

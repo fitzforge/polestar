@@ -76,7 +76,7 @@ local TRADEABLE_BIND = { [0] = true, [2] = true, [3] = true }
 -- (skill line 182), metal and stone (7) with Mining (186).
 local GATHER = { [9] = 182, [7] = 186 }
 
-function AB.On() return ns.Get("qol.auctionBuys") and true or false end
+function AB.On() return not (ns.LiteMode and ns.LiteMode()) and ns.Get("qol.auctionBuys") and true or false end
 
 local function C() return ns.Compat end
 
@@ -442,7 +442,8 @@ end
 -- before or during it reads the same now (judged again by a reader since): the
 -- guide window then keeps its card (a step change's judging again mostly finds
 -- the lists as they were).
-local announcing, arrivals, rejudged, moved = false, false, false, false
+local announcing, arrivals, moved, nonStepChanged, bagRecounted = false, false, false, false, false
+local stepGuide, stepLive, stepBack = nil, nil, false
 local counted -- scope -> { list, pending }: each list as first handed out in this burst
 local function sameQuests(a, b)
 	if a == b then return true end
@@ -466,13 +467,16 @@ local function sameHit(a, b) return a == b or a.pending == b.pending and sameLis
 -- judgement of its own: that asks the client for items and may load the Codex),
 -- else reads as changed. A list this compare counts is a probe, handed out to
 -- no one until a reader asks for it: keep() leaves it out.
-local function unchanged(before)
+local function unchanged(before, forwardStepOnly)
 	for scope, hit in pairs(before) do
-		if not judged[scope] then return false end
-		local had = cache[scope]
-		local list, pending = AB.List(scope)
-		if not had then cache[scope].probe = true end
-		if not sameHit(hit, { list = list, pending = pending }) then return false end
+		if not judged[scope] then
+			if not (forwardStepOnly and not hit.pending and #hit.list == 0) then return false end
+		else
+			local had = cache[scope]
+			local list, pending = AB.List(scope)
+			if not had then cache[scope].probe = true end
+			if not sameHit(hit, { list = list, pending = pending }) then return false end
+		end
 	end
 	return true
 end
@@ -498,40 +502,54 @@ local function announce()
 	announcing = true
 	ns.After(0.2, function()
 		announcing = false
-		local arrived, judgedAgain, before, shifted = arrivals, rejudged, counted, moved
-		arrivals, rejudged, counted, moved = false, false, nil, false
-		local same = not shifted and before ~= nil and unchanged(before)
-		if not judgedAgain and same then return end
+		local arrived, nonStep, recounted, back, before, shifted = arrivals, nonStepChanged, bagRecounted, stepBack, counted, moved
+		arrivals, nonStepChanged, bagRecounted, stepBack, counted, moved = false, false, false, false, nil, false
+		local hasBefore = before ~= nil and next(before) ~= nil
+		local forwardStepOnly = not nonStep and not recounted and not back
+		local same = not shifted and before ~= nil and (hasBefore or not nonStep) and unchanged(before, forwardStepOnly)
+		if not arrived and same then return end
 		ns.Fire("AUCTION_BUYS_CHANGED", arrived, same and not arrived)
 	end)
 end
 -- What the quests want, or what the rule reads, changed.
-local function changed()
+local function changed(fromStep)
 	keep()
 	judged, cache = {}, {}
-	rejudged = true
+	local E = ns.Engine
+	local g = E and E.GetGuide and E.GetGuide()
+	local live = E and E.GetLiveStep and E.GetLiveStep()
+	if fromStep == true then
+		if g ~= stepGuide or (live and stepLive and live < stepLive) or (live and not stepLive) then stepBack = true end
+	else
+		nonStepChanged = true
+	end
+	stepGuide, stepLive = g, live
 	announce()
 end
-AB.Changed = changed
+AB.Changed = function() changed(false) end
 -- Only what the character holds changed: counted again, not judged.
 local function recount()
 	keep()
 	cache = {}
+	bagRecounted = true
 	announce()
 end
 -- Something a judgement waited for came.
 local function arrived()
 	arrivals = true
-	changed()
+	changed(false)
 end
 
-for _, msg in ipairs({ "STEP_CHANGED", "GUIDE_CHANGED", "NAMES_LOADED" }) do ns.On(msg, changed) end
+local function stepChanged() changed(true) end
+local function otherChanged() changed(false) end
+ns.On("STEP_CHANGED", stepChanged)
+for _, msg in ipairs({ "GUIDE_CHANGED", "NAMES_LOADED" }) do ns.On(msg, otherChanged) end
 ns.On("MATERIALS_PRICES", arrived)
 for _, msg in ipairs({ "QUESTDB_STARTED", "CODEX_LOADED" }) do ns.On(msg, arrived) end
 ns.On("MATERIALS_COUNTS", recount)
 ns.RegisterEvent("BAG_UPDATE_DELAYED", recount)
 for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "SKILL_LINES_CHANGED" }) do
-	ns.RegisterEvent(event, changed)
+	ns.RegisterEvent(event, otherChanged)
 end
 ns.RegisterEvent("GET_ITEM_INFO_RECEIVED", function(_, id)
 	if id and waiting[id] then

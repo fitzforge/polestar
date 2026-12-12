@@ -33,6 +33,11 @@
 -- the What's new card's "Before Atlas", and the player's own look saved
 -- before a card of the row replaced it), newest first, each drawn with its
 -- values; a click puts back exactly the keys it holds. They are never lit.
+-- With opts.snapshots = false it leaves them to a row of their own
+-- (O.SetupCards).
+--
+--   O.SetupCards{ label?, help?, draw = fn(art, snapshot, values)? }
+--     -> a cards control of the saved setups alone, shown while there is one
 
 local ns = Polestar
 local UI, W = ns.UI, ns.Widgets
@@ -108,6 +113,16 @@ function O.PresetOf(list)
 	return nil
 end
 
+-- Whether layout preset p writes over a value the player set (one off its
+-- default that the preset changes).
+local function replaces(p)
+	for k, v in pairs(p.layout and p.set or {}) do
+		local now = ns.Get(k)
+		if not same(now, v) and not same(now, ns.GetDefault(k)) then return true end
+	end
+	return false
+end
+
 function O.ApplyPreset(list, value)
 	local p = list[1]
 	for _, x in ipairs(list) do
@@ -120,53 +135,55 @@ function O.ApplyPreset(list, value)
 		if LC then LC.Restore(p.snapshot) end
 		return
 	end
-	-- The player's own look (no card matches it) is saved before a card
-	-- replaces it, so a curious click is never a loss (#3629); not again
-	-- while the newest saved setup is this one.
-	if list.layouts and LC and O.PresetOf(list) == nil then
+	-- The player's own look (no card matches it), values of theirs a
+	-- layout's preset would write over, or Polestar's own layout left for
+	-- one, are saved before a card replaces them, so a curious click is
+	-- never a loss (#3629); not again while the newest saved setup is this
+	-- one.
+	if list.layouts and LC and (O.PresetOf(list) == nil or replaces(p) or (p.layout and not layoutInUse())) then
 		local newest = LC.Snapshots()[1]
 		if not (newest and LC.Matches(newest)) then
 			LC.Take(string.format(L["Before %s (%s)"], tostring(p.label), date and date("%Y-%m-%d") or "?"))
 		end
 	end
-	if list.layouts then
-		local T = ns.Theme
-		if p.layout then
-			local ok, why = T.SetLayout(p.layout)
-			if not ok then
-				if ns.Print then ns.Print(string.format(L["The layout %s could not be chosen: %s."], tostring(p.label), tostring(why))) end
-				return
-			end
-			-- Its values from its spec, now that its addon is loaded.
-			local info = T.LayoutInfo(p.layout)
-			local spec = info and info.preset
-			if spec then
-				local was = p
-				p = {}
-				for k, v in pairs(was) do p[k] = v end
-				p.set = spec.set
-			end
-			-- A layout still in beta or alpha may not take over every part of
-			-- the window until the interface reloads.
-			if p.tag and ns.Print then
-				ns.Print(string.format(L["%s: /reload after picking it."], tostring(p.label)))
-			end
-		else
-			local id = layoutInUse() or ns.Get("ui.layout")
-			for _, x in ipairs(list) do
-				if x.layout and x.layout == id then
-					for k, v in pairs(x.set or {}) do
-						if same(ns.Get(k), v) then ns.Set(k, nil) end
+	local set, keys = unionOf(list)
+	local run = (ns.ThemeInternal and ns.ThemeInternal.batch) or ns.Batch
+	local ok, err = true, nil
+	local function apply()
+		if list.layouts then
+			local T = ns.Theme
+			if p.layout then
+				local lok, why = T.SetLayout(p.layout)
+				if not lok then
+					if ns.Print then ns.Print(string.format(L["The layout %s could not be chosen: %s."], tostring(p.label), tostring(why))) end
+					return
+				end
+				-- Its values from its spec, now that its addon is loaded.
+				local info = T.LayoutInfo(p.layout)
+				local spec = info and info.preset
+				if spec then
+					local was = p
+					p = {}
+					for k, v in pairs(was) do p[k] = v end
+					p.set = spec.set
+				end
+				-- A layout still in beta or alpha may not take over every part of
+				-- the window until the interface reloads.
+				if p.tag and ns.Print then
+					ns.Print(string.format(L["%s: /reload after picking it."], tostring(p.label)))
+				end
+			else
+				local id = layoutInUse() or ns.Get("ui.layout")
+				for _, x in ipairs(list) do
+					if x.layout and x.layout == id then
+						for k, v in pairs(x.set or {}) do
+							if same(ns.Get(k), v) then ns.Set(k, nil) end
+						end
 					end
 				end
+				if ns.Get("ui.layout") ~= nil then T.SetLayout() end
 			end
-			if ns.Get("ui.layout") ~= nil then T.SetLayout() end
 		end
-	end
-	local set, keys = unionOf(list)
-	-- One batch: the look and the window worked out again once (ns.Batch).
-	-- The layout is chosen before it, so its defaults are in place.
-	ns.Batch(function()
 		for _, k in ipairs(keys) do
 			local def = ns.GetDefault(k)
 			if def ~= nil then
@@ -183,7 +200,13 @@ function O.ApplyPreset(list, value)
 				if not set[k] and not same(ns.Get(k), v) then ns.Set(k, copy(v)) end
 			end
 		end
-	end)
+	end
+	if ns.ThemeInternal and ns.ThemeInternal.batch then
+		ok, err = run(apply)
+		if not ok then error(err, 0) end
+	else
+		run(apply)
+	end
 end
 
 -- A value as its control shows it: a slider's format, a choice's label,
@@ -268,15 +291,36 @@ end
 -- The cards drawn so far (art -> its draw): each is drawn again after every
 -- setting or theme change while it shows, after the elements' own repaints
 -- (this file registers after them), so a sandbox element a module repaints
--- from the live settings goes back to its preset's values.
+-- from the live settings goes back to its preset's values. Look changes
+-- repaint through Theme.OnChanged alone, and batched changes (layout defaults,
+-- skin presets) coalesce into a single pass at batch end.
 local arts = setmetatable({}, { __mode = "k" })
 local function redrawShown()
 	for art, draw in pairs(arts) do
 		if art:IsVisible() then draw() end
 	end
 end
-ns.On("SETTING_CHANGED", redrawShown)
-if ns.Theme and ns.Theme.OnChanged then ns.Theme.OnChanged(redrawShown) end
+do
+	local T = ns.Theme
+	local batchDirty = false
+	if T and T.OnBatchEnd then
+		T.OnBatchEnd(function(willRefresh)
+			if not batchDirty then return end
+			batchDirty = false
+			if not willRefresh then redrawShown() end
+		end)
+	end
+	ns.On("SETTING_CHANGED", function(path)
+		if ns.SettingLive and ns.SettingLive() then return end
+		if T and T.IsBatching and T.IsBatching() then
+			batchDirty = true
+			return
+		end
+		if type(path) == "string" and T and T.IsLook and T.IsLook(path) then return end
+		redrawShown()
+	end)
+	if T and T.OnChanged then T.OnChanged(redrawShown, true) end
+end
 
 -- A layout's stage (Theme.LayoutPresets' stage): the tag on its card.
 local STAGES = {
@@ -307,10 +351,12 @@ local function presetsOf(opts)
 			tag = stage and stage.tag, tagTip = tip }
 	end
 	-- The saved setups (look snapshots, newest first): a click puts one back.
-	local LC = UI.LayoutCard
-	for i, snap in ipairs(LC and LC.Snapshots() or {}) do
-		list[#list + 1] = { value = "snapshot:" .. i .. ":" .. tostring(snap.at), label = snap.name, snapshot = snap, set = snap.values,
-			draw = opts.presets[1] and opts.presets[1].draw, help = L["Your setup as it was saved: a click puts back every window setting it holds."] }
+	if opts.snapshots ~= false then
+		local LC = UI.LayoutCard
+		for i, snap in ipairs(LC and LC.Snapshots() or {}) do
+			list[#list + 1] = { value = "snapshot:" .. i .. ":" .. tostring(snap.at), label = snap.name, snapshot = snap, set = snap.values,
+				draw = opts.presets[1] and opts.presets[1].draw, help = L["Your setup as it was saved: a click puts back every window setting it holds."] }
+		end
 	end
 	return list
 end
@@ -346,6 +392,105 @@ function O.PresetCards(opts)
 				end
 				out[i] = { value = p.value, label = p.label, note = p.note, tag = p.tag, tagTip = p.tagTip, draw = draw, tip = O.PresetSummary(p) }
 			end
+			return out
+		end,
+	}
+end
+
+-- The saved setups alone (look snapshots, newest first), for a row with
+-- layout cards that leaves them out: a click puts one back, exactly the keys
+-- it holds; none is ever lit. Each card is drawn by opts.draw with the
+-- setup's stored values. Its last card, Save this setup, asks for a name and
+-- saves the window as it is now (LC.Take, kept until deleted); a saved one's
+-- trash button (on hover) or a right-click asks to delete it.
+local SAVE = "save"
+
+-- The Save card's picture: a plus on the card's ground.
+local function drawSaveCard(art)
+	if art.psPlus then return end
+	local plus = W.Tex(art, "ARTWORK", "plus", "textDim")
+	plus:SetSize(24, 24)
+	plus:SetPoint("CENTER", art, "CENTER", 0, 0)
+	art.psPlus = plus
+end
+
+function O.SetupCards(opts)
+	local function setups()
+		local LC = UI.LayoutCard
+		return LC and LC.Snapshots() or {}
+	end
+	local function valueOf(i, snap) return i .. ":" .. tostring(snap.at) end
+	local function find(v)
+		for i, snap in ipairs(setups()) do
+			if valueOf(i, snap) == v then return snap end
+		end
+	end
+	-- A setup saved or deleted: the row has a card more or less.
+	local function changed() if O.Relayout then O.Relayout() end end
+	local function save()
+		local n = 1
+		for _, snap in ipairs(setups()) do if snap.own then n = n + 1 end end
+		W.Modal({ title = L["Save this setup"], icon = "plus", action = L["Save"],
+			text = L["The guide window as it is now: its layout, mode, skin, size, place and parts. A click on its card puts it all back."],
+			input = { text = string.format(L["My setup %d"], n), hint = L["Name"] },
+			onAccept = function(name)
+				UI.LayoutCard.Take(name, true)
+				changed()
+			end })
+	end
+	-- A saved setup deleted, once asked.
+	local function delete(v)
+		local snap = find(v)
+		if not snap then return false end
+		W.Modal({ title = string.format(L["Delete %s?"], tostring(snap.name)), icon = "trash", danger = true, action = L["Delete"],
+			text = L["The saved setup goes; your settings stay as they are."],
+			onAccept = function()
+				UI.LayoutCard.Remove(snap)
+				changed()
+			end })
+		return true
+	end
+	return {
+		kind = "cards", label = opts.label or L["Saved setups"], wide = true,
+		-- A layout picked may have saved one: the row looks again.
+		watch = { ["ui.layout"] = true },
+		help = opts.help or L["Your setups, saved by you or before a layout replaced yours: a click puts back every window setting one holds. Save this setup adds the window as it is now; a saved one's trash button deletes it."],
+		search = opts.search or "saved setup, saved look, snapshot, before atlas, my old look, restore look, undo layout, save setup, save look, profile, delete setup",
+		needs = function() return UI.LayoutCard ~= nil end,
+		get = function() return nil end,
+		set = function(v)
+			if v == SAVE then return save() end
+			local snap = find(v)
+			if snap then return UI.LayoutCard.Restore(snap) end
+		end,
+		-- Right-click a saved setup: delete it, as its trash button does.
+		onCardRight = function(v)
+			if v == SAVE then return true end
+			return delete(v)
+		end,
+		choices = function()
+			local out = {}
+			for i, snap in ipairs(setups()) do
+				local draw
+				if opts.draw then
+					-- Its keys as stored, one stored as nil at its default.
+					local values = {}
+					for _, k in ipairs(snap.keys or {}) do
+						local v = snap.values and snap.values[k]
+						if v == nil then v = ns.GetDefault(k) end
+						values[k] = v
+					end
+					draw = function(art)
+						local function go() opts.draw(art, snap, values) end
+						arts[art] = go
+						go()
+					end
+				end
+				out[i] = { value = valueOf(i, snap), label = snap.name, draw = draw, remove = delete,
+					tip = L["Your setup as it was saved: a click puts back every window setting it holds."] }
+			end
+			out[#out + 1] = { value = SAVE, label = L["Save this setup"], draw = drawSaveCard,
+				tip = L["Save the guide window as it is now, under a name of yours."] }
 			return out
 		end,
 	}

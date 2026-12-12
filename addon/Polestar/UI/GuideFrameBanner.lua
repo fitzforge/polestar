@@ -175,24 +175,29 @@ ns.UI.GuideFrame.Part(function(GF)
 		local dr = ns.dungeonRoute and E and E.DungeonRun and E.DungeonRun()
 		local C = ns.Compat
 		if dr and not (C and C.IsInInstance and C.IsInInstance()) then return "dungeonRun", dr end
+		local lite = ns.LiteMode and ns.LiteMode()
 		-- The live step's accepts would not fit in the quest log (Core/RoutePlan.lua).
-		local lo = g ~= nil and view and E.GetLiveStep and view.index == E.GetLiveStep() and ns.RoutePlan and ns.RoutePlan.LogOverflow()
+		local lo = not lite and g ~= nil and view and E.GetLiveStep and view.index == E.GetLiveStep() and ns.RoutePlan and ns.RoutePlan.LogOverflow()
 		if lo and notices.logSeen ~= g.id .. ":" .. view.index then
 			lo.key = g.id .. ":" .. view.index
 			return "log", lo
 		end
 		local o = notices.outlevel
 		if o and g ~= nil and g.id == o.guideId and ns.Get("ui.outlevelNotice") then return "outlevel", o end
-		if notices.train then return "train", notices.train end
-		if notices.riding then return "riding", notices.riding end
-		if notices.classQuest then return "classQuest", notices.classQuest end
+		if not lite then
+			if notices.train then return "train", notices.train end
+			if notices.riding then return "riding", notices.riding end
+			if notices.classQuest then return "classQuest", notices.classQuest end
+		end
 		local tm = taxiMapNotice()
 		if tm then return "taxiMap", tm end
-		local Q = ns.QoL
-		local bags = Q and Q.Space and Q.Space.Banner and Q.Space.Banner()
-		if bags then return "bags", bags end
-		local wear = Q and Q.Wear and Q.Wear.Offer and Q.Wear.Offer()
-		if wear then return "wear", wear end
+		if not lite then
+			local Q = ns.QoL
+			local bags = Q and Q.Space and Q.Space.Banner and Q.Space.Banner()
+			if bags then return "bags", bags end
+			local wear = Q and Q.Wear and Q.Wear.Offer and Q.Wear.Offer()
+			if wear then return "wear", wear end
+		end
 		-- A newer Polestar (UI/UpdateCard.lua): last, so it waits for every other.
 		local UC = UI.UpdateCard
 		local up = UC and UC.Banner and UC.Banner()
@@ -248,12 +253,14 @@ ns.UI.GuideFrame.Part(function(GF)
 		return "asked"
 	end
 
-	-- Look at step i through Prev and Next, which change nothing (Goto would
-	-- un-skip a skipped step). Steps not for this character are passed over, so
-	-- it stops at the nearest one it can reach.
+	-- Look at step i without changing anything (Goto would un-skip a skipped
+	-- step): uses Engine.LookAt for a single jump/evaluation, falling back to
+	-- Prev/Next only for stub engines without it.
 	function GF.LookAt(i)
 		local E = Engine()
-		if not (E and E.GetStepIndex and E.Next and E.Prev and type(i) == "number") then return end
+		if not (E and type(i) == "number") then return end
+		if E.LookAt then return E.LookAt(i) end
+		if not (E.GetStepIndex and E.Next and E.Prev) then return end
 		for _ = 1, E.GetStepCount() do
 			local at = E.GetStepIndex()
 			if not at or at == i then return end
@@ -709,7 +716,15 @@ ns.UI.GuideFrame.Part(function(GF)
 					bodyParts[#bodyParts + 1] = L["10% off at Honored"]
 				end
 				-- Balance: in gold, as the prices are.
-				bodyParts[#bodyParts + 1] = string.format(L["You have %s."], gold(floor(copper / 10000)))
+				-- Short of the price: say how much more it takes, so the banner
+				-- does not read "you can learn to ride" over a purse that cannot.
+				local have = floor(copper / 10000)
+				local price = n.cost and floor(n.cost / 10000) or (n.tier == 1 and 100 or 1000)
+				if canAfford then
+					bodyParts[#bodyParts + 1] = string.format(L["You have %s."], gold(have))
+				else
+					bodyParts[#bodyParts + 1] = string.format(L["You have %s: %s more to go."], gold(have), gold(price - have))
+				end
 				body = table.concat(bodyParts, DOT)
 			end
 			banner.Text:SetText(title .. "\n" .. body)
@@ -797,10 +812,94 @@ ns.UI.GuideFrame.Part(function(GF)
 		return h
 	end
 
+	-- Super compact (GF.Minimal): the notice on one line of text, as the compact heads-up card is
+	-- (UI/ClassToast.lua): its glyph, its first line cut short (the whole text in the tooltip), its main action
+	-- the accent link on the right, a second one in the ⋯ menu, the × last. ONE_PAD: the room over and under it.
+	local ONE_PAD, ONE_SHARE = 6, 0.45
+	local function fullBanner()
+		banner.psOneLine = nil
+		banner.Icon:ClearAllPoints()
+		banner.Icon:SetPoint("TOPLEFT", banner, "TOPLEFT", PAD, -10)
+		banner.Text:ClearAllPoints()
+		banner.Text:SetPoint("TOPLEFT", banner, "TOPLEFT", PAD + 21, -9)
+		banner.Text:SetWordWrap(true)
+		banner.Close:ClearAllPoints()
+		banner.Close:SetPoint("TOPRIGHT", banner, "TOPRIGHT", -5, -3)
+		banner.OneMore:Hide()
+		banner.OneTip:Hide()
+	end
+	local function oneLine(width)
+		local W = ns.Widgets
+		if not rawget(banner, "OneMore") then
+			banner.OneMore = W.IconButton(banner, "menu", 24, L["More"], function(self)
+				W.ShowMenu(self, { { text = banner.Later.Label:GetText(), onClick = function() GF.LaterBanner() end } })
+			end)
+			-- The whole text on hover; a press there moves the window, as the goal's row does (GuideFrame.lua).
+			banner.OneTip = CreateFrame("Button", nil, banner)
+			banner.OneTip:SetAllPoints(banner.Text)
+			banner.OneTip:SetScript("OnEnter", function(self)
+				local first, rest = (banner.psFull or ""):match("^([^\n]*)\n?(.*)$")
+				W.Tooltip(self, "ANCHOR_TOP", first, rest ~= "" and { rest } or nil)
+				GF.HoverIn()
+			end)
+			banner.OneTip:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
+			ns.DragWindow(banner.OneTip, F, { locked = function() return ns.Get("ui.locked") or not GF.Minimal() end,
+				onStart = function() GF.DragStart() end, onStop = function() GF.DragStop() end })
+		end
+		banner.psOneLine = true
+		local full = banner.Text:GetText() or ""
+		banner.psFull = full
+		local jump = banner.Jump:IsShown() and banner.Jump or nil
+		local more = banner.Later:IsShown()
+		banner.Later:Hide()
+		local h = banner.Text:GetLineHeight() or 12
+		local right = 5
+		if banner.Close:IsShown() then right = right + banner.Close:GetWidth() + 2 end
+		local moreAt = right
+		banner.OneMore:SetShown(more)
+		if more then right = right + banner.OneMore:GetWidth() + 2 end
+		if jump then
+			-- A long label ("Choose where to level next") is cut short: the notice's own words keep most of the line.
+			local label = jump.Label
+			label:SetWidth(0)
+			local textW, cap = label:GetStringWidth(), floor(width * ONE_SHARE) - 16
+			if textW > cap then
+				label:SetWidth(math.max(1, cap))
+				textW = cap
+			end
+			jump:SetWidth(floor(textW + 16 + 0.5))
+			h = math.max(h, jump:GetHeight())
+		end
+		if banner.Close:IsShown() or more then h = math.max(h, 24) end
+		local mid = -(ONE_PAD + h / 2)
+		banner.Icon:ClearAllPoints()
+		banner.Icon:SetPoint("LEFT", banner, "TOPLEFT", PAD, mid)
+		banner.Close:ClearAllPoints()
+		banner.Close:SetPoint("RIGHT", banner, "TOPRIGHT", -5, mid)
+		banner.OneMore:ClearAllPoints()
+		banner.OneMore:SetPoint("RIGHT", banner, "TOPRIGHT", -moreAt, mid)
+		if jump then
+			jump:ClearAllPoints()
+			jump:SetPoint("RIGHT", banner, "TOPRIGHT", -(right + 4), mid)
+			right = right + 4 + jump:GetWidth()
+		end
+		banner.Text:SetWordWrap(false)
+		banner.Text:SetText(full:match("^[^\n]*"))
+		banner.Text:SetWidth(math.max(1, width - (PAD + 21) - right - 8))
+		banner.Text:ClearAllPoints()
+		banner.Text:SetPoint("LEFT", banner, "TOPLEFT", PAD + 21, mid)
+		banner.OneTip:SetShown(not banner.Item:IsShown())
+		local height = floor(ONE_PAD * 2 + h + 0.5)
+		banner:SetHeight(height)
+		return height
+	end
+
 	function GF.LayoutBanner(width, known, kind, n)
 		laterPlaced = false
+		if banner.psOneLine then fullBanner() end
 		local h = layoutBanner(width, known, kind, n)
 		if not laterPlaced then banner.Later:Hide() end
+		if GF.Minimal() then h = oneLine(width) end
 		return h
 	end
 

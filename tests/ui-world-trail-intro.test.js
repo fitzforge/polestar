@@ -99,7 +99,7 @@ test('four looks as cards: the one in use is marked, a click applies one without
 	assert.deepEqual(out.picked, { look: 'breadcrumbs', marked: [false, true, false, false], on: false, gap: 3, flow: 0 });
 	assert.deepEqual(out.ribbon, ['ribbon', 'arcane']);
 	assert.deepEqual(out.tuned, [false, false, false, false]);
-	assert.deepEqual(out.reset, { look: 'stardust', marked: [true, false, false, false], length: 20 });
+	assert.deepEqual(out.reset, { look: 'stardust', marked: [true, false, false, false], length: 30 });
 	assert.deepEqual(out.other, [false, false, false, false]);
 });
 
@@ -206,8 +206,10 @@ test('on request it opens at once, again and again: /polestar trail intro, the I
 		result.hint = PolestarTrailIntro.Hint:GetText():gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", "")
 		result.note = PolestarTrailIntro.Body.LookNote:GetText()
 		PolestarTrailIntro.Settings:Click()
-		local tab
-		for name, view in pairs(O.page.views) do if view == O.view then tab = name end end
+		local tab = O.view and rawget(O.view, "psTab") and O.view.psTab.name
+		if not tab and O.page.views then
+			for name, view in pairs(O.page.views) do if view == O.view then tab = name end end
+		end
 		result.settings = { closed = not shown(), options = PolestarOptions:IsShown(), page = O.page.key, tab = tab }
 		result.said = #stub.messages - said
 		emit(result)`);

@@ -362,7 +362,7 @@ fn the_settings_window_lays_the_page_out_by_element_with_inline_switches_swatche
 		O.Select("guidewindow", "Parts")
 		emit({ tabs = page and page.tabs or false, window = keysOf(window), parts = keysOf(O.Controls("guidewindow", "Parts")),
 			styleMore = styleMore })"#);
-	assert_eq!(out["tabs"], json!(["Essentials", "Window", "Parts"]), "Essentials, the frame as a whole, then its parts in the window's order");
+	assert_eq!(out["tabs"], json!(["Layout", "Window", "Parts", "Compact"]), "Layout, the frame as a whole, its parts in the window's order, then the smaller modes (Atlas only with Atlas on)");
 	let has = |list: &str, k: &str| out[list].as_array().unwrap().iter().any(|v| v == k);
 	for k in [
 		"ui.style",

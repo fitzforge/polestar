@@ -48,6 +48,8 @@ ns.RegisterDefaults("nav", {
 	tomtom = true,
 	useTomTomArrow = false,
 	blizzardWaypoint = false,
+	-- The game's own marker in the world shows the way in the arrow's place (Nav/Bridges.lua).
+	gameMarker = false,
 	-- Hide the arrow while an addon following Polestar shows the target itself (Nav.API.Follow, `shows`).
 	arrowToFollower = false,
 	arrivalSound = true,
@@ -115,20 +117,20 @@ end
 -- on a night zone (WORLD_NIGHT) at the subject colours' floor (4.5:1).
 local WORLD_NIGHT = { 0.086, 0.098, 0.122 }
 local PAPER_TEXT, LIFTED = { "text", "textDim" }, { "place", "arrowText", "arrowNearText" }
-local function overTheWorld(T)
+local function overTheWorld(T, pal)
 	local ok, light = pcall(function() return T.IsLightPalette(T.Palette()) end)
 	if not (ok and light) then return end
 	local pr, pg, pb = themeColor("panel")
 	if not pb then return end
 	-- The ink (the palette's text, read above) goes to the shadow first.
-	local ink, shade = palette.text, palette.shade
+	local ink, shade = pal.text, pal.shade
 	shade[1], shade[2], shade[3] = ink[1], ink[2], ink[3]
 	for _, name in ipairs(PAPER_TEXT) do
-		local c = palette[name]
+		local c = pal[name]
 		c[1], c[2], c[3] = pr, pg, pb
 	end
 	for _, name in ipairs(LIFTED) do
-		local c = palette[name]
+		local c = pal[name]
 		for _ = 1, 24 do
 			if T.Contrast(c, WORLD_NIGHT) >= 4.5 then break end
 			c[1], c[2], c[3] = c[1] + (pr - c[1]) * 0.15, c[2] + (pg - c[2]) * 0.15, c[3] + (pb - c[3]) * 0.15
@@ -136,14 +138,22 @@ local function overTheWorld(T)
 	end
 end
 
-local function refreshPalette()
+-- Nav's colours (`pal`: Nav's own, or a module's own table) read from the
+-- theme as it answers now. -> pal
+local function refreshPalette(pal)
+	pal = pal or palette
 	for name, fb in pairs(FALLBACK) do
 		local r, g, b = themeColor(name)
-		local c = palette[name]
+		local c = pal[name]
+		if not c then
+			c = {}
+			pal[name] = c
+		end
 		c[1], c[2], c[3] = r or fb[1], g or fb[2], b or fb[3]
 	end
 	local T = ns.Theme
-	if type(T) == "table" and T.IsLightPalette and T.Palette and T.Contrast then overTheWorld(T) end
+	if type(T) == "table" and T.IsLightPalette and T.Palette and T.Contrast then overTheWorld(T, pal) end
+	return pal
 end
 
 -- Whether the palette moved since the last theme change looked (the
@@ -170,29 +180,32 @@ function Nav.RGB(name)
 	return c[1], c[2], c[3]
 end
 
--- (): the theme's colours read again, as on every theme change; the skin
--- picker's cards read another skin's while they paint its arrow.
+-- (pal?) -> pal: the theme's colours read again into `pal`, as Nav's own on
+-- every theme change: the arrow keeps its own, read in its theme
+-- (nav.arrowTheme, Theme.DrawAs).
 Nav.ReadPalette = refreshPalette
 
--- An ink wash at one of the house alphas (Theme.Wash): r, g, b, a.
-function Nav.Wash(role)
+-- An ink wash at one of the house alphas (Theme.Wash): r, g, b, a; in
+-- `pal`'s ink (Nav.ReadPalette), Nav's own by default.
+function Nav.Wash(role, pal)
 	local T = ns.Theme
 	local a = type(T) == "table" and type(T.WASH) == "table" and T.WASH[role] or nil
 	if type(a) ~= "number" then a = FALLBACK_WASH[role] or FALLBACK_WASH.border end
-	local c = palette.ink
+	local c = (pal or palette).ink
 	return c[1], c[2], c[3], a
 end
 
 -- HUD text: the theme's typeface at a size chosen for reading over the 3D
--- world, outlined so it survives bright terrain; the shadow stays dark (shade).
-function Nav.SetHudFont(fs, role, size)
+-- world, outlined so it survives bright terrain; the shadow stays dark
+-- (shade, in `pal` as Nav.Wash).
+function Nav.SetHudFont(fs, role, size, pal)
 	local T = ns.Theme
 	if T and T.SetFace then
 		T.SetFace(fs, (T.FontSpec(role)), size, "OUTLINE")
 	else
 		fs:SetFont(STANDARD_TEXT_FONT, size, "OUTLINE")
 	end
-	local c = palette.shade
+	local c = (pal or palette).shade
 	fs:SetShadowColor(c[1], c[2], c[3], 0.8)
 	fs:SetShadowOffset(1, -1)
 end
@@ -218,8 +231,8 @@ function Nav.RegisterModule(m)
 	modules[#modules + 1] = m
 end
 
-function Nav.Refresh()
-	notify("Refresh")
+function Nav.Refresh(reason)
+	notify("Refresh", reason)
 end
 
 ---------------------------------------------------------------------------
@@ -325,9 +338,13 @@ end
 -- While a target exists, re-check the situation once a second: hidden
 -- frames run no OnUpdate, so this is what brings them back after a taxi
 -- ride, a boat to another continent or leaving an instance.
+local function tickRefresh()
+	notify("Refresh", "tick")
+end
+
 local function updateTicker()
 	if target and not ticker and C_Timer and C_Timer.NewTicker then
-		ticker = ns.NewTicker(1, Nav.Refresh)
+		ticker = ns.NewTicker(1, tickRefresh)
 	elseif not target and ticker then
 		ticker:Cancel()
 		ticker = nil
@@ -462,6 +479,11 @@ end
 
 function Nav.GetTarget()
 	return target
+end
+
+-- The pick waiting underneath a hold still belongs to whoever set it.
+function Nav.GetOverride()
+	return override
 end
 
 function Nav.IsOverride()
@@ -622,10 +644,11 @@ local function playArrival(here, r)
 	ns.PlaySound((SOUNDKIT and SOUNDKIT.MAP_PING) or 3175, "SFX", "arrow")
 end
 
-local function toward(C, px, py, ax, ay)
+local function toward(C, px, py, ax, ay, pf)
 	local dn, dw = ax - px, ay - py
 	local angle
-	local facing = C.GetPlayerFacing and C.GetPlayerFacing()
+	local facing = pf
+	if facing == nil then facing = C.GetPlayerFacing and C.GetPlayerFacing() end
 	if facing then angle = wrap(atan2(dw, dn) - facing) end
 	return sqrt(dn * dn + dw * dw), angle, dn, dw
 end
@@ -770,7 +793,10 @@ local function groundAim(C,pc,px,py,d,angle,dn,dw,measured)
 	return "travel",d,angle,dn,dw,measured,Nav.danger.NearEnemyGround(pc,px,py,C.GetPlayerFaction())
 end
 
-local function sample()
+-- Verified per-continent reuse of an outdoor UnitPosition reading already taken in the same tick.
+local unitCache = { verified = {} }
+
+local function sample(ux, uy, uc, pf)
 	floorHint, Nav.noWalk = nil, nil
 	if not target then return "none" end
 	local C = ns.Compat
@@ -781,7 +807,26 @@ local function sample()
 		resolve()
 		if not tC then return "unknown" end
 	end
-	local ok, pc, px, py = pcall(C.GetPlayerWorldPosition)
+	local ok, pc, px, py
+	if uc ~= nil and ux ~= nil and uy ~= nil and C.IsIndoors and C.IsIndoors() == false then
+		local wpFn, mpFn, mwFn = C.GetPlayerWorldPosition, C.GetPlayerMapPosition, C.MapToWorld
+		if UnitPosition ~= unitCache.uFn or wpFn ~= unitCache.wFn or mpFn ~= unitCache.mpFn or mwFn ~= unitCache.mwFn then
+			for k in pairs(unitCache.verified) do unitCache.verified[k] = nil end
+			unitCache.uFn, unitCache.wFn, unitCache.mpFn, unitCache.mwFn = UnitPosition, wpFn, mpFn, mwFn
+		end
+		if unitCache.verified[uc] == true then
+			ok, pc, px, py = true, uc, ux, uy
+		elseif unitCache.verified[uc] == nil then
+			ok, pc, px, py = pcall(wpFn)
+			if ok and number(pc) and number(px) and number(py) then
+				unitCache.verified[uc] = (pc == uc and abs(px - ux) <= 5 and abs(py - uy) <= 5)
+			end
+		else
+			ok, pc, px, py = pcall(wpFn)
+		end
+	else
+		ok, pc, px, py = pcall(C.GetPlayerWorldPosition)
+	end
 	if not (ok and number(pc) and number(px) and number(py)) then
 		-- No position, nothing to measure. A ride, flight or hearth on the
 		-- route is still what to do (the tram ride itself); else say so.
@@ -819,16 +864,16 @@ local function sample()
 		local mode, ac, ax, ay, left = T.Aim(pc, px, py)
 		-- The leg's walk still to come: straight to the leg's end meanwhile.
 		if mode == "routing" then
-			if ac == pc then return "routing", toward(C, px, py, ax, ay) end
+			if ac == pc then return "routing", toward(C, px, py, ax, ay, pf) end
 			return "routing"
 		end
 		if mode == "unmapped" then return mode end
 		if mode == "instruction" then
-			if ac == pc then return "instruction", toward(C, px, py, ax, ay) end
+			if ac == pc then return "instruction", toward(C, px, py, ax, ay, pf) end
 			return "instruction"
 		elseif mode == "walk" then
 			if ac ~= pc then return "far" end
-			local dist, angle, dn, dw = toward(C, px, py, ax, ay)
+			local dist, angle, dn, dw = toward(C, px, py, ax, ay, pf)
 			return groundAim(C,pc,px,py,left or dist,angle,dn,dw,left ~= nil)
 		end
 		-- nil: the last leg, straight to the target
@@ -838,17 +883,18 @@ local function sample()
 	if T and T.Waiting and T.Waiting() then
 		local W = Nav.walk
 		if W and W.Clear then W.Clear() end
-		if pc == tC then return "routing", toward(C, px, py, tX, tY) end
+		if pc == tC then return "routing", toward(C, px, py, tX, tY, pf) end
 		return "routing"
 	end
 
 	if pc ~= tC then return "far" end
-	local dist, angle, dn, dw = toward(C, px, py, tX, tY)
+	local dist, angle, dn, dw = toward(C, px, py, tX, tY, pf)
 	local area = tonumber(target.area)
 	if area and area > 0 then dist = dist > area and dist - area or 0 end
 	local r = target.r or Nav.DEFAULT_RADIUS
-	-- No height to use: as before heights were checked (heightless).
-	local flat = (exactPoint or wetReach ~= nil) and not (T and T.place) and heightless(C, pc)
+	-- No height to use: as before heights were checked (heightless). Only queried when close enough to matter.
+	local nearHeight = wetReach ~= nil or arrived or pointAnnounced or dist <= max(r * 2, 20)
+	local flat = nearHeight and (exactPoint or wetReach ~= nil) and not (T and T.place) and heightless(C, pc)
 	local wet = wetReach ~= nil and not (T and T.place) and not flat
 	if wet then
 		if dist <= 20 then return submergedSample(C) end
@@ -868,6 +914,7 @@ local function sample()
 	-- walking maps have no floor there: the Wizard's Sanctum's chamber, #1970).
 	if tZ and dist <= max(r * 2, 20) and not (T and T.place) and not (flat and target.kind == "goto") then
 		local W = Nav.walk
+		if arrived and W and W.Track then W.Track(pc, px, py) end
 		local z = W and W.Floor and W.Floor(pc, px, py)
 		stacked = number(z) and not (area and area > 0) and stackedAt(z, tZ, dist)
 		if number(z) and (stacked or abs(z - tZ) > FLOOR_GAP or (W.OnApproachFloor and W.OnApproachFloor(tC, tX, tY, tZ, z))) then
@@ -956,7 +1003,7 @@ local function sample()
 				end
 			end
 			if wet and (not left or (wx-tX)^2 + (wy-tY)^2 <= 20^2) then return "unmapped" end
-			local _, a2, dn2, dw2 = toward(C, px, py, wx, wy)
+			local _, a2, dn2, dw2 = toward(C, px, py, wx, wy, pf)
 			if area and area > 0 then return groundAim(C,pc,px,py,dist,a2,dn2,dw2) end
 			return groundAim(C,pc,px,py,left,a2,dn2,dw2,true)
 		end
@@ -1056,8 +1103,8 @@ local function toWork(state, dist, ...)
 	return state, dist, ...
 end
 
-function Nav.Sample()
-	return recordSample(target, toWork(sample()))
+function Nav.Sample(ux, uy, uc, pf)
+	return recordSample(target, toWork(sample(ux, uy, uc, pf)))
 end
 
 -- "up" or "down" while the player is near the target but a floor below or

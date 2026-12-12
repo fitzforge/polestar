@@ -3394,9 +3394,8 @@ fn readers_of_one_moment_share_a_step_view_and_any_change_gives_a_fresh_one() {
 }
 
 // The Quality of Life refreshes of one frame (QoL.Coalesce: the bag glow, the buttons...) share the step view the
-// first builds (#2555: a kill built one per refresh), and it reads as a fresh view; another timer of Polestar's
-// between two of them starts a new moment, so the second builds its own. Each refresh still runs once per frame,
-// in the order asked.
+// first builds (#2555: a kill built one per refresh), and it reads as a fresh view; a message one of them sends starts
+// a new moment, so the next builds its own. Each refresh still runs once per frame, in the order asked.
 #[test]
 fn the_quality_of_life_refreshes_of_one_frame_share_a_step_view() {
 	let out = run1(Run {
@@ -3410,25 +3409,57 @@ fn the_quality_of_life_refreshes_of_one_frame_share_a_step_view() {
 				for _, g in ipairs(v.goals) do s[#s + 1] = tostring(g.status) .. ":" .. tostring(g.text) end
 				return table.concat(s, "|")
 			end
-			local function reader(name)
+			local function reader(name, after)
 				return QoL.Coalesce(function()
 					order[#order + 1] = name
 					got[name] = QoL.CurrentStep()
 					if statuses(got[name]) ~= statuses(E.GetStepView(E.GetStepIndex())) then fresh = false end
+					if after then after() end
 				end)
 			end
-			local a, b, c = reader("a"), reader("b"), reader("c")
+			local a, b, c = reader("a"), reader("b", function() Polestar.Fire("TEST_SAID") end), reader("c")
 			a(); b(); a(); stub.advance(0.02)
 			local r = { shared = got.a ~= nil and got.a == got.b }
 			got = {}
-			a(); Polestar.After(0, function() end); c(); stub.advance(0.02)
-			r.timer = got.a ~= nil and got.c ~= nil and got.a ~= got.c
+			b(); c(); stub.advance(0.02)
+			r.message = got.b ~= nil and got.c ~= nil and got.b ~= got.c
 			r.order, r.fresh = table.concat(order), fresh
 			emit(r)
 		"#,
 		..Default::default()
 	});
-	assert_eq!(out, json!({ "shared": true, "timer": true, "order": "abac", "fresh": true }), "{out}");
+	assert_eq!(out, json!({ "shared": true, "message": true, "order": "abbc", "fresh": true }), "{out}");
+}
+
+// Fitz's 0.4.5 RC3 probe: a kill and its loot asked for most of the refreshes in one frame or two (the step key and
+// item buttons, the bag glow, quest loot, bag space, gear: 2-8 ms each in the client), and they ran in that one frame.
+// They share one pass a frame, which runs them in the order asked for at most QoL.PASS_MS (debugprofilestop) and
+// leaves the rest to the next frame's pass; one always runs, and one asked again while it waits still runs once.
+#[test]
+fn the_quality_of_life_refreshes_spread_over_frames_within_their_budget() {
+	let out = run1(Run {
+		full: true,
+		script: r#"
+			local QoL = Polestar.QoL
+			flush()
+			local fake = 0
+			debugprofilestop = function() return fake end
+			local frames, frame = {}, 1
+			local function reader(name, ms)
+				return QoL.Coalesce(function()
+					fake = fake + ms
+					frames[#frames + 1] = frame .. name
+				end)
+			end
+			local a, b, c, d = reader("a", 1.5), reader("b", 1.5), reader("c", 0.2), reader("d", 3)
+			a(); b(); c(); d(); b()
+			for f = 1, 4 do frame = f; stub.advance(0.02) end
+			emit({ ran = table.concat(frames, " "), budget = QoL.PASS_MS })
+		"#,
+		..Default::default()
+	});
+	assert_eq!(out["budget"], 2, "{out}");
+	assert_eq!(out["ran"], "1a 1b 2c 2d", "two of 1.5 ms fill a 2 ms pass, the rest go next frame, once each: {out}");
 }
 
 // The guide window reads the step views of a moment shared (Engine.GetStepView(i, true)), as the other readers do: a
@@ -3819,4 +3850,50 @@ Polestar.RegisterGuide({ id = "test/pole", pack = "test", title = "Fishing", cat
 			emit(at)
 		"#;
 	assert_eq!(run1(Run { guides: &guides, full: true, script, ..Default::default() }), json!([1, 2, 3]), "a Strong Fishing Pole in the bags, then in hand");
+}
+
+// #5999: an evaluation armed (ns.After) whose timer never ran left the Engine's flag set, so every later request
+// waited for it and the guide ignored quest accepts until a reload. Here the first request's timer is lost; the
+// accept comes `after` seconds later.
+fn lost_flush(after: f64) -> Value {
+	run1(Run {
+		script: &format!(
+			r#"
+			flush()
+			local real, held = Polestar.After, nil
+			Polestar.After = function(s, fn) held = fn Polestar.After = real end
+			E.RequestUpdate()
+			stub.advance({after})
+			local t0 = stub.now
+			stub.world.accept(783, {{}})
+			local at
+			for _ = 1, 60 do
+				stub.advance(0.05)
+				if E.GetStepIndex() == 2 then at = stub.now - t0 break end
+			end
+			local step = E.GetStepIndex()
+			if held then held() end
+			stub.advance(0.25)
+			emit({{ step = step, seconds = at, lost = held ~= nil, late = E.GetStepIndex() }})"#
+		),
+		..Default::default()
+	})
+}
+
+#[test]
+fn a_quest_accepted_long_after_an_evaluation_whose_timer_never_fired_still_moves_the_guide_on_5999() {
+	let got = lost_flush(5.0);
+	assert_eq!(got["lost"], true, "the first request's timer was held back: {got}");
+	assert_eq!(got["step"], 2, "the accept moves the guide on: {got}");
+	assert!(got["seconds"].as_f64().unwrap() <= 0.5, "at once: {got}");
+	assert_eq!(got["late"], 2, "the lost timer turning up after all changes nothing: {got}");
+}
+
+#[test]
+fn an_evaluation_whose_timer_never_fires_is_armed_again_by_the_watch_within_a_second_or_two_5999() {
+	// The accept comes while the lost evaluation is not yet late: no event asks again, the watch does.
+	let got = lost_flush(0.0);
+	assert_eq!(got["step"], 2, "the accept moves the guide on: {got}");
+	assert!(got["seconds"].as_f64().unwrap() <= 2.0, "within a second or two: {got}");
+	assert_eq!(got["late"], 2, "{got}");
 }

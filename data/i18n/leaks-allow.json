@@ -6,7 +6,8 @@
 		"patterns: regular expressions in JavaScript syntax for links, slash commands and format directives.",
 		"locales: per locale, names the game itself keeps in English on that client. Entries match whole words, case and all.",
 		"locales: per locale, names the game itself keeps in English on that client (dungeon names such as Uldaman) and words the language writes as English does (German Navigation, French Standard); match whole words, case and all.",
-		"slashArguments: the words a slash command takes besides the /polestar commands the addon registers (RegisterCommand); prose after a command is checked."
+		"slashArguments: the words a slash command takes besides the /polestar commands the addon registers (RegisterCommand); prose after a command is checked.",
+		"creditKeys: the About page's credit lines, by interface key (a key starting with one of these): names and licences shown as written, so the line is cut whole, in the language and in English."
 	],
 	"products": [
 		"Polestar",
@@ -161,6 +162,9 @@
 		"arcade",
 		"jewels",
 		"tetris"
+	],
+	"creditKeys": [
+		"Profession routes: based on the guides by "
 	],
 	"locales": {
 		"deDE": [

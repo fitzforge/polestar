@@ -207,10 +207,10 @@ emit({ dw = dw, dh = dh, pw = p:GetWidth(), sw = sw, side = p.Sidebar:GetWidth()
 	assert.equal(a.oside, a.side, JSON.stringify(a));
 });
 
-// The Guides scale is a button of sizes beside the close button: on Guides,
-// where the details pane holds the close button, on its art left of the star,
-// the star's dark ground widened for it; on Lookup in the header beside the
-// close button; in the game's looks (the frame's own close) the same places.
+// The Guides scale is a button beside the close button on every page: on the
+// details art on Guides (left of the star) and Lookup (left of close), the
+// dark ground widened for it; in the header beside close on pages without a
+// details pane; in the game's looks (the frame's own close) the same places.
 test('the Guides scale is a button beside the close button on every page: on the details art on Guides, in the header elsewhere', () => {
 	const [out] = runAddon({
 		stubs: ['stub_world.lua'],
@@ -222,30 +222,41 @@ UI.ShowPicker()
 local f, d = PolestarPicker, UI.Picker.details
 local t = f.HeaderTools
 local function at()
+	local ld = UI.Lookup and UI.Lookup.details
 	local p, rel, rp, x = t:GetPoint(1)
-	return { shown = t:IsVisible(), art = t:GetParent() == d.Art.Over, header = t:GetParent() == f.Header,
-		star = rel == d.Star, close = rel == f.Close, p = p, rp = rp, x = x, ground = d.Scrim:GetWidth(),
+	return { shown = t:IsVisible(), art = t:GetParent() == d.Art.Over,
+		lookupArt = ld ~= nil and t:GetParent() == ld.Art.Over or false,
+		header = t:GetParent() == f.Header,
+		star = rel == d.Star, close = rel == f.Close, p = p, rp = rp, x = x,
+		ground = d.Scrim:GetWidth(), lookupGround = ld and ld.Scrim:GetWidth() or 0,
 		button = t:GetObjectType() == "Button", slider = rawget(t, "Thumb") ~= nil }
 end
 local guides = at()
 UI.Picker.ShowSection("Lookup")
 local lookup = at()
+UI.Picker.ShowSection("Characters")
+local chars = at()
 UI.Picker.ShowSection(nil)
 local back = at()
 Polestar.Set("ui.skin", "blizzard")
 UI.Picker.ShowSection("Lookup")
 local gameLookup = at()
+UI.Picker.ShowSection("Characters")
+local gameChars = at()
 UI.Picker.ShowSection(nil)
 local game = at()
-emit({ guides = guides, lookup = lookup, back = back, gameLookup = gameLookup, game = game })`,
+emit({ guides = guides, lookup = lookup, chars = chars, back = back, gameLookup = gameLookup, gameChars = gameChars, game = game })`,
 	}).emitted;
 	const g = out.guides;
 	assert.deepEqual([g.shown, g.button, g.slider, g.art, g.star, g.p, g.rp, g.x], [true, true, false, true, true, 'RIGHT', 'LEFT', -4], JSON.stringify(g));
 	assert.equal(g.ground, 100, 'the star and close\'s ground (68) widened by the button\'s 32');
 	const l = out.lookup;
-	assert.deepEqual([l.shown, l.header, l.close, l.p, l.rp, l.x], [true, true, true, 'RIGHT', 'LEFT', -4], JSON.stringify(l));
+	assert.deepEqual([l.shown, l.lookupArt, l.close, l.p, l.rp, l.x, l.lookupGround], [true, true, true, 'RIGHT', 'LEFT', -4, 68], JSON.stringify(l));
+	const c = out.chars;
+	assert.deepEqual([c.shown, c.header, c.close, c.p, c.rp, c.x], [true, true, true, 'RIGHT', 'LEFT', -4], JSON.stringify(c));
 	assert.deepEqual([out.back.art, out.back.ground], [true, 100], 'back on the art with Guides');
-	assert.deepEqual([out.gameLookup.header, out.gameLookup.close], [true, true], 'the game\'s looks: where the frame\'s close is');
+	assert.deepEqual([out.gameLookup.lookupArt, out.gameLookup.close, out.gameLookup.lookupGround], [true, true, 36], 'the game\'s looks on Lookup: scrim around the scale button');
+	assert.deepEqual([out.gameChars.header, out.gameChars.close], [true, true], 'the game\'s looks on header-only pages: where the frame\'s close is');
 	assert.deepEqual([out.game.art, out.game.star, out.game.ground], [true, true, 68], 'the game\'s looks: the star\'s ground (36) widened by 32');
 });
 

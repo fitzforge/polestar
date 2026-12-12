@@ -166,19 +166,19 @@ const TEXT = {
 		},
 	},
 
-	// The group finder: players on the same quests, loaded while it is on.
-	Polestar_GroupFinder: {
-		title: { deDE: 'Polestar-Gruppensuche', esES: 'Polestar: buscador de grupo', esMX: 'Polestar: buscador de grupo', frFR: 'Polestar : recherche de groupe', koKR: 'Polestar 파티 찾기', ptBR: 'Polestar: localizador de grupo', ruRU: 'Polestar: поиск группы', zhCN: 'Polestar 队伍查找', zhTW: 'Polestar 隊伍搜尋' },
+	// The Language setting's early copy (Polestar_Language): loaded before Polestar, so its files load in that language.
+	Polestar_Language: {
+		title: { deDE: 'Polestar-Sprache', esES: 'Polestar: idioma', esMX: 'Polestar: idioma', frFR: 'Polestar : langue', koKR: 'Polestar 언어', ptBR: 'Polestar: idioma', ruRU: 'Polestar: язык', zhCN: 'Polestar 语言', zhTW: 'Polestar 語言' },
 		notes: {
-			deDE: 'Teil von Polestar: findet Spieler, die es nutzen und an deinen Quests sind, um mit ihnen eine Gruppe zu bilden. Wird geladen, solange es eingeschaltet ist.',
-			esES: 'Parte de Polestar: encuentra a los jugadores que lo usan y hacen tus misiones, para agruparte con ellos. Se carga mientras está activado.',
-			esMX: 'Parte de Polestar: encuentra a los jugadores que lo usan y hacen tus misiones, para agruparte con ellos. Se carga mientras está activado.',
-			frFR: 'Fait partie de Polestar : trouve les joueurs qui l\'utilisent et font vos quêtes, pour grouper avec eux. Chargé tant qu\'il est activé.',
-			koKR: 'Polestar의 일부: 같은 퀘스트를 하는 Polestar 사용자를 찾아 함께 파티를 맺습니다. 켜져 있는 동안 불러옵니다.',
-			ptBR: 'Parte do Polestar: encontra os jogadores que o usam e fazem suas missões, para formar grupo com eles. Carregado enquanto estiver ativado.',
-			ruRU: 'Часть Polestar: находит игроков с Polestar на ваших заданиях, чтобы собраться с ними в группу. Загружается, пока включён.',
-			zhCN: 'Polestar 的组成部分：寻找正在做你的任务、同样使用它的玩家，与他们组队。开启时加载。',
-			zhTW: 'Polestar 的一部分：尋找正在做你的任務、同樣使用它的玩家，與他們組隊。開啟時載入。',
+			deDE: 'Teil von Polestar: hält die in den Einstellungen gewählte Sprache bereit, schon während Polestar lädt, damit ganz Polestar in ihr erscheint.',
+			esES: 'Parte de Polestar: guarda el idioma elegido en la configuración para que Polestar lo lea ya al cargarse y se muestre entero en él.',
+			esMX: 'Parte de Polestar: guarda el idioma elegido en la configuración para que Polestar lo lea ya al cargarse y se muestre entero en él.',
+			frFR: 'Fait partie de Polestar : garde la langue choisie dans les réglages pour que Polestar la lise dès son chargement et s\'affiche entièrement dans cette langue.',
+			koKR: 'Polestar의 일부: 설정에서 고른 언어를 보관해 Polestar가 불러오는 순간부터 읽게 하여, Polestar 전체가 그 언어로 표시됩니다.',
+			ptBR: 'Parte do Polestar: guarda o idioma escolhido nas configurações para que o Polestar o leia já ao carregar e apareça todo nele.',
+			ruRU: 'Часть Polestar: хранит язык, выбранный в настройках, чтобы Polestar читал его уже при загрузке и весь отображался на нём.',
+			zhCN: 'Polestar 的组成部分：保存在设置中选择的语言，让 Polestar 加载时就能读取，使整个 Polestar 都以该语言显示。',
+			zhTW: 'Polestar 的一部分：保存在設定中選擇的語言，讓 Polestar 載入時就能讀取，使整個 Polestar 都以該語言顯示。',
 		},
 	},
 

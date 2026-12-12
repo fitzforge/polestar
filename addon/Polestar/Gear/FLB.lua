@@ -2,11 +2,10 @@
 -- scores from Forever Leveling BiS by Timearc when it is installed, through
 -- its public API. Nothing of that addon is copied into Polestar: every answer
 -- is asked of the copy the player runs, while gear advice and gear.useFlbis
--- are on (Settings > Questing > Rewards & gear > Gear advice); Gear.lua uses
--- the answers only while Stat weights is Automatic (Gear.UsesFLB). Every call
--- is guarded (pcall, a type check of each answer), so an API that changes or
--- errors leaves Polestar's own advice, and a value it does not know (a spec,
--- a weapon setup, a stat, a weights source) is left aside, as its terms ask.
+-- are on (Settings > Questing > Rewards & gear > Gear advice). Every call is
+-- guarded (pcall, a type check of each answer), so an API that changes or
+-- errors leaves no broken advice, and a value it does not know (a spec, a
+-- weapon setup, a stat, a weights source) is left aside, as its terms ask.
 --
 -- The API (its reference: https://github.com/thunder426/ForeverLevelingBiS-API,
 -- also its API.md), by its `version` field (none: 1):
@@ -230,7 +229,7 @@ function FLB.Weights(class, spec, level, setup)
 			elseif k == "hitPct" then
 				put(spells and "spellHit" or "hit", v)
 			elseif k == "exprtng" then
-				put("expertise", v * (Gear.RATING_RATE and Gear.RATING_RATE.expertise or 10))
+				put("expertise", v * 10)
 			end
 		end
 	end

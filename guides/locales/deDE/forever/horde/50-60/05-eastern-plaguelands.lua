@@ -110,6 +110,7 @@ return {
 	-- {npc:10411} Eye of Naxxramas
 	-- plural, as words: Rockwing Gargoyles = {npc:10408} Rockwing Gargoyle
 	["Careful: {npc:10411} goes invisible when out of combat and calls Rockwing Gargoyles once a fight starts. Only 3 exist and they respawn every 15 min."] = "Vorsicht: {npc:10411} wird außerhalb des Kampfes unsichtbar und ruft Felsschwingengargoyles herbei, sobald ein Kampf beginnt. Es gibt nur 3, und sie erscheinen alle 15 Min. neu.",
+	["Scourgestones drop only while you wear it"] = "Geißelsteine fallen nur, solange du sie trägst",
 
 	-- Step 28: Back to Light's Hope Chapel
 	-- {area:2268} Light's Hope Chapel
@@ -218,7 +219,7 @@ return {
 	-- plural, as words: Unseen Servants = {npc:8538} Unseen Servant
 	["{item:15447} spoils within ten minutes. Unseen Servants call for help within 25 yd at 40% health and turn invisible out of combat, so a call inside the town can pull many mobs."] = "{item:15447} verdirbt innerhalb von zehn Minuten. Unsichtbare Diener rufen bei 40 % Gesundheit innerhalb von 25 Yard nach Hilfe und werden außerhalb des Kampfes unsichtbar, so kann ein Ruf im Ort viele Gegner anziehen.",
 	-- {npc:8530} Cannibal Ghoul · {npc:8531} Gibbering Ghoul · {npc:8532} Diseased Flayer
-	["each spirit rises where a {npc:8530}, {npc:8531} or {npc:8532} dies: talk to it before it fades"] = "",
+	["each spirit rises where a {npc:8530}, {npc:8531} or {npc:8532} dies: talk to it before it fades"] = "Jeder Geist erhebt sich dort, wo ein {npc:8530}, {npc:8531} oder {npc:8532} stirbt: Sprich ihn an, bevor er verblasst",
 	-- plural, as words: Darrowshire Spirits = {npc:11064} Darrowshire Spirit
 	["Free Darrowshire Spirits: talk to them"] = "Befreie Geister von Darrowehr: Sprich mit ihnen",
 	-- {npc:8530} Cannibal Ghoul · {npc:11064} Darrowshire Spirit
@@ -390,7 +391,7 @@ return {
 	-- Step 85: Kernda
 	-- {quest:8471} Winterfall Ritual Totem · {npc:11558} Kernda · {zone:1448} Felwood · {area:1769} Timbermaw Hold
 	-- was: ["Only if a {quest:8471} dropped for you and you are Neutral with the Timbermaw (the {area:1769} reputation guide gets you there): {npc:11558} waits at the {zone:1448} entrance of {area:1769}."] = "Nur wenn dir ein {quest:8471} gefallen ist und du bei den Timbermaw neutral bist (der Rufguide von {area:1769} bringt dich dorthin): {npc:11558} wartet am Eingang von {area:1769} zur {zone:1448}."
-	["Only if a {quest:8471} dropped for you and you are Neutral with the Timbermaw: {npc:11558} waits at the {zone:1448} entrance of {area:1769}."] = "",
+	["Only if a {quest:8471} dropped for you and you are Neutral with the Timbermaw: {npc:11558} waits at the {zone:1448} entrance of {area:1769}."] = "Nur wenn dir eine {quest:8471} gedroppt ist und du Neutral bei der Holzschlundfeste bist: {npc:11558} wartet am Eingang von {zone:1448} zu {area:1769}.",
 	-- {npc:11558} Kernda
 	["{npc:11558} walks around here: look inside the circle on the map"] = "{npc:11558} läuft hier herum: schau in den Kreis auf der Karte",
 

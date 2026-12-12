@@ -6,6 +6,12 @@ local function set(...)
 	return ids
 end
 
+local function ranked(...)
+	local ranks = {}
+	for i, id in ipairs({ ... }) do ranks[id] = i end
+	return ranks
+end
+
 local function includeObjectives(wing, objectives)
 	for quest, ordinals in pairs(objectives) do
 		wing.quests[quest] = true
@@ -16,7 +22,10 @@ end
 local northEntrance = { map = 1444, x = 62.70, y = 24.90, z = 161.1, attunement = "crescent-key",
 	access = "A party member with the Crescent Key can open the North wing doors." }
 local westAccess = "A party member with the Crescent Key can open the West wing doors."
-local depthsEntrance = { map = 1427, x = 26.8, y = 72.6, z = 167 }
+ns.Dungeons.SharedPortals = {
+	["blackrock-spire"] = { map = 1427, x = 41.1, y = 95.3, z = 286 },
+	["blackrock-depths"] = { map = 1427, x = 26.8, y = 72.6, z = 167 },
+}
 
 -- Portal triggers projected onto Forever maps, with recorded Forever entries
 -- where available. Room names use the Forever WMO data.
@@ -28,8 +37,9 @@ local wings = {
 				{ name = "Other Main Gate Portal", map = 1423, x = 25.70, y = 10.43, z = 142.8 },
 			} },
 			subZones = set("King's Square", "Festival Lane", "Market Row", "Crusaders' Square", "The Scarlet Bastion", "The Crimson Throne", "The Hall of Lights", "The Hoard"),
-			npcs = set(10558, 10808, 11032, 10997, 10811, 10813, 10516, 11120, 11058, 11143, 10393, 11082, 14684),
-			objects = set(181083),
+			final = 10813, aliases = set("strat live", "strat living", "stratlive", "main gate"),
+			npcs = ranked(10393, 10558, 11058, 10516, 10808, 11032, 11143, 11120, 10997, 10811, 10813, 16101, 16102, 11082, 14684),
+			objects = ranked(181083),
 			quests = set(5063, 5122, 5212, 5214, 5243, 5251, 5262, 5282, 5305, 5848, 7642, 8869, 8968, 8991, 96087, 97179),
 			objectives = { [7642] = set(1), [96087] = set(3), [97179] = set(1) },
 			attunements = {},
@@ -39,7 +49,8 @@ local wings = {
 			entrance = { name = "Service Gate", map = 1423, x = 41.57, y = 16.04, z = 112.0, attunement = "key-to-the-city",
 				access = "A party member with the Key to the City can open the Service Gate." },
 			subZones = set("Elders' Square", "The Gauntlet", "Slaughter Square", "The Slaughter House"),
-			npcs = set(10436, 10437, 10438, 10435, 10439, 10440, 11121, 10809),
+			final = 10440, aliases = set("strat ud", "strat undead", "stratud", "service gate"),
+			npcs = ranked(10809, 10437, 10436, 11121, 10438, 10435, 10439, 10440),
 			quests = set(5063, 5067, 5068, 5122, 5125, 5166, 5212, 5213, 5243, 5263, 5282, 5307, 5463, 5464, 6163, 7480, 7642, 8829, 8945, 84330, 97179),
 			objectives = { [5063] = set(2), [5067] = set(2), [5068] = set(2), [5166] = set(4), [7480] = set(1), [7642] = set(1), [8829] = set(2), [97179] = set(1) },
 			attunements = set("key-to-the-city"),
@@ -53,7 +64,9 @@ local wings = {
 				{ name = "Lariss Pavilion", map = 1444, x = 76.51, y = 35.86, z = 26.8, attunement = "crescent-key",
 					access = "A party member with the Crescent Key can open the back door." },
 			} },
-			npcs = set(11490, 13280, 14327, 14354, 11492, 14349, 16097),
+			final = 11492, aliases = set("dme", "dm east", "dmeast"),
+			subZones = set("Warpwood Quarter", "The Hidden Reach", "The Conservatory", "The Shrine of Eldretharr"),
+			npcs = ranked(14354, 11490, 13280, 14327, 11492, 16097, 14349),
 			quests = set(5526, 7441, 7463, 7488, 7489, 7581, 8967, 8990, 96076),
 			objectives = { [96076] = set(1) },
 			attunements = set("crescent-key"),
@@ -61,7 +74,9 @@ local wings = {
 		{
 			id = "west", name = "West", activity = 814, minLevel = 56, maxLevel = 60, players = 5,
 			entrance = { map = 1444, x = 60.32, y = 30.06, z = 160, attunement = "crescent-key", access = westAccess },
-			npcs = set(11489, 11488, 11487, 11496, 11486, 14506, 11467),
+			final = 11486, aliases = set("dmw", "dm west", "dmwest"),
+			subZones = set("Capital Gardens", "Court of the Highborne", "Prison of Immol'thar", "The Athenaeum"),
+			npcs = ranked(11489, 11467, 11487, 11488, 11496, 14506, 11486),
 			quests = set(1318, 7461, 7462, 7463, 7478, 7479, 7480, 7481, 7482, 7483, 7484, 7485,
 				7498, 7499, 7500, 7501, 7502, 7503, 7504, 7505, 7506, 7507, 7508, 7631, 7643, 7703, 7877, 84555, 96076),
 			objectives = { [96076] = set(3) },
@@ -70,8 +85,10 @@ local wings = {
 		{
 			id = "north", name = "North", activity = 815, minLevel = 56, maxLevel = 60, players = 5,
 			entrance = northEntrance,
-			npcs = set(14326, 14322, 14321, 14323, 14325, 14324, 11501),
-			objects = set(179501, 179564),
+			final = 11501, aliases = set("dmn", "dm north", "dmnorth", "tribute"),
+			subZones = set("Gordok Commons", "The Gordok Commons", "Halls of Destruction"),
+			npcs = ranked(14326, 14322, 14321, 14323, 14325, 14324, 11501),
+			objects = ranked(179564, 179501),
 			quests = set(1193, 1318, 5518, 5519, 5525, 5528, 7429, 7463, 7478, 7479, 7480, 7481, 7482, 7483, 7484, 7485,
 				7498, 7499, 7500, 7501, 7502, 7503, 7504, 7505, 7506, 7507, 7508, 7703, 84555, 8948, 8949, 8950, 96076),
 			objectives = { [96076] = set(2) },
@@ -81,7 +98,7 @@ local wings = {
 			id = "tribute", name = "North Tribute", minLevel = 56, maxLevel = 60, players = 5,
 			manualOnly = true, base = "north", entrance = northEntrance,
 			access = "Spare the Gordok guards and Captain Kromcrush, then defeat King Gordok to claim the tribute.",
-			npcs = set(11501), objects = set(179501, 179564),
+			final = 11501, npcs = ranked(11501), objects = ranked(179564, 179501),
 			quests = set(1193, 5518, 5519, 5525, 5528, 7429, 7703, 96076),
 			objectives = { [96076] = set(2) },
 			attunements = set("crescent-key"),
@@ -89,36 +106,42 @@ local wings = {
 	},
 	["scarlet-monastery"] = {
 		{
-			id = "graveyard", name = "Graveyard", activity = 805, minLevel = 30, maxLevel = 38, players = 5,
+			id = "graveyard", uiMap = 302, name = "Graveyard", activity = 805, minLevel = 30, maxLevel = 38, players = 5,
 			entrance = { map = 1420, x = 84.80, y = 30.31, z = 161.6 },
 			subZones = set("Chamber of Atonement", "Forlorn Cloister", "Honor's Tomb"),
-			npcs = set(3983, 4543, 6488, 6489, 6490, 14693),
+			final = 4543, aliases = set("smgy", "sm gy", "sm graveyard", "gy"),
+			npcs = ranked(3983, 6490, 6488, 6489, 4543, 14693),
 			quests = set(1051, 1113, 78676),
 		},
 		{
-			id = "library", name = "Library", activity = 829, minLevel = 33, maxLevel = 41, players = 5,
+			id = "library", uiMap = 303, name = "Library", activity = 829, minLevel = 33, maxLevel = 41, players = 5,
 			entrance = { map = 1420, x = 85.38, y = 32.46, z = 162.1 },
 			subZones = set("Huntsman's Cloister", "Gallery of Treasures", "Athenaeum"),
-			npcs = set(3974, 6487),
-			objects = set(424373),
+			final = 6487, aliases = set("smlib", "sm lib", "sm library", "lib"),
+			npcs = ranked(3974, 6487),
+			objects = ranked(424373),
 			quests = set(1048, 1049, 1050, 1053, 1113, 1160, 1951, 78676, 96800),
 			objectives = { [1048] = set(4), [1053] = set(4) },
 			attunements = set("scarlet-key"),
 		},
 		{
-			id = "armory", name = "Armory", activity = 827, minLevel = 36, maxLevel = 44, players = 5,
+			id = "armory", uiMap = 304, name = "Armory", activity = 827, minLevel = 36, maxLevel = 44, players = 5,
 			entrance = { map = 1420, x = 85.70, y = 31.85, z = 163.0, attunement = "scarlet-key",
 				access = "A party member can open the Armory door with the Scarlet Key from the Library." },
-			npcs = set(3975),
+			final = 3975, aliases = set("smarm", "sm arm", "sm armory", "arm"),
+			subZones = set("Training Grounds", "Footman's Armory", "Crusader's Armory", "Hall of Champions"),
+			npcs = ranked(3975),
 			quests = set(1048, 1053, 1113),
 			objectives = { [1048] = set(3), [1053] = set(3) },
 			attunements = set("scarlet-key"),
 		},
 		{
-			id = "cathedral", name = "Cathedral", activity = 828, minLevel = 38, maxLevel = 46, players = 5,
+			id = "cathedral", uiMap = 305, name = "Cathedral", activity = 828, minLevel = 38, maxLevel = 46, players = 5,
 			entrance = { map = 1420, x = 85.29, y = 30.28, z = 161.6, attunement = "scarlet-key",
 				access = "A party member can open the Cathedral door with the Scarlet Key from the Library." },
-			npcs = set(4542, 3976, 3977, 242499, 242867),
+			final = 3977, aliases = set("smcath", "sm cath", "sm cathedral", "cath"),
+			subZones = set("Chapel Gardens", "Crusader's Chapel"),
+			npcs = ranked(4542, 3976, 3977, 242499, 242867),
 			quests = set(1048, 1053, 1113, 79946, 79963, 79970),
 			objectives = { [1048] = set(1, 2), [1053] = set(1, 2) },
 			attunements = set("scarlet-key"),
@@ -127,9 +150,10 @@ local wings = {
 	["blackrock-spire"] = {
 		{
 			id = "lower", name = "Lower", activity = 812, minLevel = 55, maxLevel = 60, players = 5,
-			subZones = set("Hordemar City", "Tazz'Alaor", "Tazz'Alor", "Skitterweb Tunnels", "Mok'Doom", "The Storehouse", "Halycon's Lair", "Chamber of Battle"),
-			npcs = set(9196, 9236, 9237, 10596, 10584, 9736, 10220, 10268, 9568, 9198, 9219, 10263, 9217,
-				9218, 9260, 9264, 9596, 9718, 10376, 16080),
+			subZones = set("Hordemar City", "Tazz'Alaor", "Tazz'Alor", "Skitterweb Tunnels", "Mok'Doom", "The Storehouse", "Halycon's Lair", "Chamber of Battle", "The Burning Shrine"),
+			final = 9568, aliases = set("lbrs", "lower spire", "lower blackrock"),
+			npcs = ranked(9219, 9218, 9217, 9196, 9236, 9237, 16080, 10596, 10376, 10584, 9596, 10263, 9736,
+				10220, 10268, 9718, 9568, 9198, 9260, 9264),
 			quests = set(4701, 4724, 4729, 4742, 4743, 4788, 4862, 4866, 4867, 4903, 4981, 4982, 4983,
 				5001, 5002, 5081, 5089, 5306, 8966, 8989, 96075),
 			objectives = { [96075] = set(2) },
@@ -137,9 +161,10 @@ local wings = {
 		{
 			id = "upper", name = "Upper", activity = 837, minLevel = 59, maxLevel = 60, players = 10,
 			access = "Use the Blackrock Spire portal, then head through the Upper Spire doorway inside the instance.",
-			subZones = set("Hall of Binding", "The Rookery", "Hall of Blackhand", "Blackrock Stadium", "Dragonspire Hall", "Spire Throne", "The Furnace"),
-			npcs = set(9816, 10429, 10430, 10363, 16042, 10509, 10264, 10318, 10899, 10339),
-			quests = set(4734, 4735, 4764, 4768, 4974, 5102, 5127, 5160, 5166, 5167, 6502, 6569, 6602,
+			subZones = set("Hall of Binding", "The Rookery", "Hall of Blackhand", "Blackrock Stadium", "Dragonspire Hall", "Spire Throne", "The Furnace", "The Beast's Lair"),
+			final = 10363, aliases = set("ubrs", "upper spire", "upper blackrock"),
+			npcs = ranked(9816, 10264, 10509, 10899, 10339, 10429, 10430, 16042, 10363, 10318),
+			quests = set(4734, 4735, 4764, 4768, 4974, 5047, 5102, 5127, 5160, 5166, 5167, 6502, 6569, 6602,
 				7761, 8961, 8995, 84377, 96075),
 			objectives = { [5166] = set(1, 2), [5167] = set(1, 2), [8961] = set(2), [96075] = set(1) },
 		},
@@ -173,26 +198,26 @@ local wings = {
 	-- These are runs through one instance and use the parent's portal.
 	["blackrock-depths"] = {
 		{
-			id = "prison", name = "Prison", entrance = depthsEntrance,
+			id = "prison", name = "Prison",
 			npcs = set(9018, 9025, 9319),
 			quests = set(3981, 3982, 4001, 4081, 4241, 4242, 4264, 4282, 4286, 4322, 4341, 4342, 4361),
 			attunements = set("prison-cell-key"),
 		},
 		{
-			id = "arena", name = "Arena", entrance = depthsEntrance,
+			id = "arena", name = "Arena",
 			objects = set(181074),
 			npcs = set(9025, 9319, 9024, 9027, 9028, 9029, 9030, 9031, 9032, 16059),
-			bosses = set(4), -- Ring of Law has no NPC or object in this Codex.
+			encounters = set(230), -- Ring of Law
 			quests = set(3802, 4081, 4082, 4286, 4463, 4481, 4482, 4483, 4484, 9015, 82062),
 			objectives = { [4463] = set(1), [4481] = set(1), [4482] = set(1), [4483] = set(1), [4484] = set(1) },
 			attunements = set("shadowforge-key"),
 		},
 		{
-			id = "emperor", name = "Emperor", entrance = depthsEntrance,
+			id = "emperor", name = "Emperor",
 			npcs = set(9017, 9041, 9056, 9016, 9033, 8983, 9537, 9502, 9543, 9499, 9156, 9938, 8929, 9019,
 				9034, 9042, 9437, 9438, 9439, 9441, 9442, 9443, 9476, 8923),
 			objects = set(169243, 161495),
-			bosses = set(16), -- The Vault is the encounter grouping.
+			encounters = set(2791), -- The Vault
 			quests = set(3802, 3907, 3911, 4003, 4004, 4024, 4063, 4081, 4082, 4083, 4123, 4126, 4132, 4134,
 				4136, 4201, 4263, 4282, 4286, 4295, 4362, 4363, 4463, 4481, 4482, 4483, 4484, 7201, 7604,
 				7737, 8961, 82062, 96075, 97197),
@@ -248,6 +273,14 @@ includeObjectives(wings["blackrock-spire"][2], {
 includeObjectives(wings["blackrock-depths"][3], { [84166] = set(2), [97412] = set(2) })
 
 ns.Dungeons.WingData = wings
+ns.Dungeons.WingRoles = {
+	stratholme = {
+		[10393] = "rare", [10558] = "rare", [10809] = "rare", [11058] = "optional",
+		[11032] = "optional", [11143] = "optional", [11120] = "optional", [11121] = "optional",
+	},
+	["dire-maul"] = { [11467] = "rare", [14506] = "event" },
+	["blackrock-spire"] = { [16042] = "event" },
+}
 ns.Dungeons.ExtraWingBosses = {
 	stratholme = {
 		{ name = "Jarien and Sothos", object = 181083, role = "event", loot = { 22301, 22327, 22328, 22329, 22334 },

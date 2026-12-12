@@ -515,21 +515,6 @@ local function with(values, fn)
 	return fn()
 end
 
--- Nav's colours (the arrow's dial reads them) as palette `pal` gives them, while fn runs.
-local function withPalette(pal, fn)
-	local Nav = ns.Nav
-	if not (pal and Nav and Nav.RGB) then return fn() end
-	local rgb = Nav.RGB
-	Nav.RGB = function(name)
-		local c = pal[name]
-		if type(c) == "table" then return c[1], c[2], c[3] end
-		return rgb(name)
-	end
-	local ok, err = pcall(fn)
-	Nav.RGB = rgb
-	if not ok and geterrorhandler then geterrorhandler()(err) end
-end
-
 local function artSize(art)
 	local w, h = art:GetWidth(), art:GetHeight()
 	if not (w and w > 0) then w = W.CARD_W - 2 end
@@ -560,10 +545,10 @@ local function paintWindow(art, values, w, h)
 	return pal
 end
 
--- The arrow's dial in the profile's style, size and colours, its text off.
-local function paintArrow(art, values, pal, w, h)
+-- The arrow's dial in the profile's style, size, colours and arrow theme, its text off.
+local function paintArrow(art, values, w, h)
 	local A = ns.Nav and ns.Nav.arrow
-	if not (A and A.BuildDial and A.PaintDial and A.ReadLook and A.StyleFor) then return end
+	if not (A and A.BuildDial and A.PaintDial and A.ReadLook) then return end
 	local c = art.psArrow
 	if not c then
 		local holder = CreateFrame("Frame", nil, art)
@@ -574,10 +559,10 @@ local function paintArrow(art, values, pal, w, h)
 	local scale = 1
 	with(values, function()
 		A.ReadLook(c.look)
+		-- Its own theme, else its windows' skin: read under its values (Theme.DrawAs).
+		c.look.theme = c.look.theme or ns.Get("ui.skin")
 		scale = tonumber(ns.Get("nav.arrowScale")) or 1
-		withPalette(pal, function()
-			A.PaintDial(c.dial, c.look, A.StyleFor(ns.Get("nav.arrowStyle")), "travel", 0.7, 400)
-		end)
+		A.PaintDial(c.dial, c.look, ns.Get("nav.arrowStyle"), "travel", 0.7, 400)
 	end)
 	for _, t in ipairs({ c.dial.distText, c.dial.labelText, c.dial.etaText }) do t:Hide() end
 	local s = max(0.36, min(0.7, 0.5 * scale))
@@ -620,7 +605,7 @@ local function paintArt(art, name)
 	local values = valuesOf(name)
 	local w, h = artSize(art)
 	local pal = paintWindow(art, values, w, h)
-	paintArrow(art, values, pal, w, h)
+	paintArrow(art, values, w, h)
 	paintPin(art, values, pal, w, h)
 end
 
@@ -1820,9 +1805,28 @@ end
 ns.On("PROFILES_CHANGED", changed)
 -- The card of the profile in use follows its settings; every card is drawn
 -- again after the theme's repaint (a new UI scale too), which hides the
--- game looks' and a skin's own pieces on their windows until then.
-ns.On("SETTING_CHANGED", changed)
-if Theme.OnChanged then Theme.OnChanged(changed) end
+-- game looks' and a skin's own pieces on their windows until then. Look
+-- changes repaint through Theme.OnChanged alone, and batched changes coalesce.
+do
+	local batchDirty = false
+	if Theme.OnBatchEnd then
+		Theme.OnBatchEnd(function(willRefresh)
+			if not batchDirty then return end
+			batchDirty = false
+			if not willRefresh then changed() end
+		end)
+	end
+	ns.On("SETTING_CHANGED", function(path)
+		if ns.SettingLive and ns.SettingLive() then return end
+		if Theme.IsBatching and Theme.IsBatching() then
+			batchDirty = true
+			return
+		end
+		if type(path) == "string" and Theme.IsLook and Theme.IsLook(path) then return end
+		changed()
+	end)
+	if Theme.OnChanged then Theme.OnChanged(changed, true) end
+end
 
 ns.RegisterOptions({ page = PAGE, key = "profiles", icon = "layers", order = 64, group = "setup", new = "0.3.8", tab = PROFILES,
 	subtitle = L["Named sets of settings: one per character, class or the whole account, and strings to share them."],

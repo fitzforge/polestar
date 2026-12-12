@@ -32,13 +32,16 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.HERE_TINT = 0.22
 	GF.HERE_CLEAR = 0.18
 	function GF.PaintHerePanel(t)
-		local raised, clear = Theme.House("raised"), GF.OnWorld and GF.OnWorld() or transparent()
+		local raised, clear = Theme.House("raised"), transparent()
+		-- Super compact (either bar): no panel; the heading is a dim line and the rows plain text (GF.LayoutHere).
+		local plain = GF.Minimal and GF.Minimal()
+		if plain then raised, clear = false, true end
 		if clear and raised then
 			local r, g, b = Theme.Color("scrim")
 			t:SetVertexColor(r, g, b, Theme.House("clearShade"))
 		elseif clear then
 			local r, g, b = Theme.Accent()
-			t:SetVertexColor(r, g, b, GF.HERE_CLEAR)
+			t:SetVertexColor(r, g, b, plain and 0 or GF.HERE_CLEAR)
 		elseif raised then
 			local r, g, b = Theme.Color("panelAlt")
 			t:SetVertexColor(r, g, b, raised)
@@ -58,17 +61,48 @@ ns.UI.GuideFrame.Part(function(GF)
 		elseif edge then
 			for _, e in ipairs(edge.psBorder or {}) do e:Hide() end
 		end
-		here.Edge:SetShown(not raised)
+		here.Edge:SetShown(not raised and not plain)
 		for _, r in ipairs(here.Rows) do Theme.Font(r.Text, raised and "body" or "goal") end
+	end
+	-- While you're here as Polestar paints it: the panel and its edge (a texture's alpha is its colour's, so a layout
+	-- that faded them and gives them back leaves them solid), the heading's words (here.psLabel, GF.FillHere) and
+	-- colour, dim in super compact, else the accent. For a layout that dressed it (Atlas in super compact).
+	function GF.HereLook()
+		local here = GF.here
+		GF.PaintHerePanel(here.Panel)
+		W.Color(here.Edge, "accent", 0.9)
+		if here.psLabel then here.Label:SetText(here.psLabel) end
+		W.Color(here.Label, GF.Minimal() and "textMuted" or "accent")
 	end
 	function GF.LayoutHere(width)
 		local here = GF.here
 		local hb = here.Body
 		local top = 3 + 6
+		-- Super compact (UI/GuideFramePill.lua's bar or the slim one): plain text by the goal, no panel and no
+		-- pill: a dim heading by a ring where the glyphs stand, then the rows, which a click on the heading folds
+		-- away and brings back (here.psFolded, for the session).
+		local plain = GF.Minimal()
+		if here.psPlain ~= plain then
+			here.psPlain = plain
+			GF.PaintHerePanel(here.Panel)
+			W.Color(here.Label, plain and "textMuted" or "accent")
+			if plain and not here.psRing then
+				here.psRing = W.Tex(hb, "ARTWORK", "ring", "textMuted")
+				here.psRing:SetSize(ICON - 3, ICON - 3)
+				here.psRing:SetPoint("CENTER", here.Label, "LEFT", -(TEXT_X - PAD - ICON / 2), 0)
+			end
+			if here.psRing then here.psRing:SetShown(plain) end
+		end
 		here.Label:ClearAllPoints()
-		here.Label:SetPoint("TOPLEFT", hb, "TOPLEFT", PAD, -top)
+		here.Label:SetPoint("TOPLEFT", hb, "TOPLEFT", plain and TEXT_X or PAD, -top)
 		local y = top + floor(here.Label:GetStringHeight() + 0.5) + ROW_PAD
+		local fold = here.Fold
+		fold:SetShown(plain)
+		fold:SetHeight(y)
+		local folded = plain and here.psFolded or false
+		fold.Icon:SetTexture(Theme.Media(folded and "chevron-down" or "chevron-up"))
 		for _, r in ipairs(here.Rows) do
+			if r.psView or r.psOff then r:SetShown(not folded) end
 			if r:IsShown() then
 				local closeW = r.Close:GetWidth()
 				local right = PAD - 4 + closeW + 4 + floor(r.Dist:GetStringWidth() + 1) + 8
@@ -134,7 +168,10 @@ ns.UI.GuideFrame.Part(function(GF)
 	GF.offs = {}
 
 	function GF.FillHere(E)
-		local list = E.GetWhileHereList()
+		-- Turned off (guideWindow.whileHere), the window lists none of it; the
+		-- arrow, the map and the toast still have the Engine's list, and a
+		-- timed quest's off-route line below stays.
+		local list = GF.On("whileHere") and E.GetWhileHereList() or {}
 		-- A guide whose kind has no quest rows here (a profession guide: Core/Guides.lua, GuideKinds) keeps
 		-- its own work and leaves out quests to take, do or hand in. `at`: each row's place in the Engine's
 		-- list, which Aim and Not now go by.
@@ -154,9 +191,11 @@ ns.UI.GuideFrame.Part(function(GF)
 		local offs = Timed and GF.offs or {}
 		local nOff = #offs
 		local tight = compact()
+		local mini = GF.Minimal()
 		local here = GF.here
 		local body = here.Body
-		if not ((list and list[1]) or nOff > 0) then
+		-- Hidden in super compact (the eye on its line in Settings > Order): as with nothing to show.
+		if mini and GF.MiniHidden("here") or not ((list and list[1]) or nOff > 0) then
 			local was = here.psKey
 			here.psKey = nil
 			for _, r in ipairs(here.Rows) do r.psView, r.psOff = nil, nil end
@@ -215,7 +254,12 @@ ns.UI.GuideFrame.Part(function(GF)
 			here.Rows[i].psView, here.Rows[i].psOff = nil, nil
 			here.Rows[i]:Hide()
 		end
-		here.Label:SetText(list[1] and L["While you're here"] or L["Timed quest"])
+		if mini then
+			here.psLabel = (list[1] and L["While you're here (%d)"] or L["Timed quest (%d)"]):format(nOff + #list)
+		else
+			here.psLabel = list[1] and L["While you're here"] or L["Timed quest"]
+		end
+		here.Label:SetText(here.psLabel)
 		-- The panel slides in when it comes; rows coming and going inside it do not.
 		local fresh = here.psKey == nil
 		local wasShown = here:IsShown()
@@ -285,7 +329,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		r = CreateFrame("Button", nil, here.Body)
 		r.psAt = i
 		r:RegisterForClicks("LeftButtonUp", "RightButtonUp", "MiddleButtonUp")
-		W.Hover(r)
+		r.psHover = W.Hover(r)
 		r.Icon = r:CreateTexture(nil, "ARTWORK")
 		r.Icon:SetSize(ICON, ICON)
 		W.Color(r.Icon, "textDim")
@@ -300,18 +344,25 @@ ns.UI.GuideFrame.Part(function(GF)
 		r.Text:SetWordWrap(true)
 		r.Text:SetJustifyV("TOP")
 		r.Sub = GF.SizeAs(T(r, "small", "textMuted"), "detail")
-		r:SetScript("OnClick", function(self, button)
+		r:SetScript("OnClick", ns.Hook("click GuideFrameHere r", function(self, button)
 			local q = self.psOff or (self.psView and self.psView.quest)
 			if ns.QuestRowClick and ns.QuestRowClick(q, button) then return end
 			if self.psOff then return GF.HereOff(self.psOff, button) end
 			local E = Engine()
 			if not (E and self.psAt) then return end
-			if button ~= "RightButton" then return E.AimWhileHere(self.psAt) end
+			-- The line's goal leads the arrow, over a point picked by hand too (as a step goal's row, GF.AimGoal).
+			if button ~= "RightButton" then
+				if not E.AimWhileHere(self.psAt) then return end
+				local nav = ns.Nav
+				if nav and nav.ReleaseTarget then nav.ReleaseTarget() end
+				if GF.UpdateTargets then GF.UpdateTargets() end
+				return
+			end
 			local v = self.psView
 			local show = v and ns.QuestLogMenuItem and ns.QuestLogMenuItem(v.quest)
 			if not show or show.disabled then return E.DismissWhileHere(self.psAt) end
 			W.ShowMenu(self, { show, { text = L["Not now"], icon = "close", onClick = function() E.DismissWhileHere(self.psAt) end } })
-		end)
+		end))
 		r:SetScript("OnEnter", function(self)
 			if self.psOff then
 				local lines = {
@@ -388,6 +439,25 @@ ns.UI.GuideFrame.Part(function(GF)
 		W.Painter(here.Panel, GF.PaintHerePanel)
 		here.Label = T(hb, "small", "accent")
 		here.Label:SetText(L["While you're here"])
+		-- Super compact counts the rows in the heading (GF.FillHere); a click on it folds them (GF.LayoutHere),
+		-- its chevron right of the words.
+		local fold = CreateFrame("Button", nil, hb)
+		fold:SetPoint("TOPLEFT", hb, "TOPLEFT", 0, 0)
+		fold:SetPoint("TOPRIGHT", hb, "TOPRIGHT", 0, 0)
+		fold:SetHeight(GF.HERE_H)
+		W.Hover(fold, 0.7)
+		fold.Icon = fold:CreateTexture(nil, "ARTWORK")
+		fold.Icon:SetSize(10, 10)
+		fold.Icon:SetPoint("LEFT", here.Label, "RIGHT", 5, 0)
+		W.Color(fold.Icon, "textMuted")
+		fold:SetScript("OnClick", ns.Hook("click GuideFrame here fold", function()
+			here.psFolded = not here.psFolded or nil
+			GF.Layout()
+		end))
+		fold:SetScript("OnEnter", function() W.Color(here.Label, "textDim"); GF.HoverIn() end)
+		fold:SetScript("OnLeave", function() W.Color(here.Label, "textMuted") end)
+		fold:Hide()
+		here.Fold = fold
 		here:Hide()
 	end
 	if GF.live then

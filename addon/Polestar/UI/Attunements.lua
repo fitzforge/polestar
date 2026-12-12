@@ -194,10 +194,10 @@ local function card(i)
 		local DS = UI.DungeonsSection
 		if DS and DS.Attune then DS.Attune(self.psId, self.psKey) end
 	end, { height = 28, icon = "icon-goto" })
-	c:SetScript("OnClick", function(self)
+	c:SetScript("OnClick", ns.Hook("click Attunements c", function(self)
 		local DS = UI.DungeonsSection
 		if DS and DS.Show then DS.Show(self.psKey, "attune") end
-	end)
+	end))
 	c:SetScript("OnEnter", W.SimpleTip)
 	c:SetScript("OnLeave", W.HideTip)
 	c.psTip = L["Every step, on the dungeon's page"]
@@ -316,6 +316,7 @@ function AT.Build(parent, shell)
 	root.EmptyTitle:SetPoint("TOPLEFT", body, "TOPLEFT", PAD, -28)
 	root.EmptyNote = W.Text(body, "note", "textDim")
 	root.EmptyNote:SetWordWrap(true)
+	root.EmptyNote:SetSpacing(3)
 	root.EmptyNote:SetJustifyH("LEFT")
 	root.EmptyNote:SetPoint("TOPLEFT", root.EmptyTitle, "BOTTOMLEFT", 0, -10)
 	return root
@@ -393,7 +394,7 @@ Theme.OnChanged(changed)
 
 if UI.RegisterSection then
 	UI.RegisterSection({
-		key = KEY, label = L["Attunements"], icon = "key", order = 31,
+		key = KEY, label = L["Attunements"], icon = "key", order = 31, lite = true,
 		build = AT.Build,
 		render = AT.Render,
 	})

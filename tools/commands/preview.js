@@ -706,7 +706,7 @@ const lookTab = (key, i) => `${FULL_PAGES}Polestar.UI.ShowOptions("${key}")
 for _, p in ipairs(Polestar.UI.Options.Pages()) do if p.key == "${key}" and p.tabs[${i}] then Polestar.UI.Options.Select("${key}", p.tabs[${i}]) end end`;
 // The Look pages and how many tabs each shows.
 const LOOK_PAGES = [
-	['theme', 'Settings: Theme (Colour, Text, Names, Frames): skin and scheme cards, accent and grounds; fonts, sizes, outline and shadow, text colours; name and status colours; frame, band, shadow and motion', 4],
+	['theme', 'Settings: Theme (Skin, Colour, Text, Names): skin cards, then the skins from addons; scheme cards, accent and grounds; fonts, sizes, outline and shadow, text colours; name and status colours', 4],
 	['guidewindow', 'Settings: Guide window (Window, Parts): style, size, its own background and border, visibility, motion; each part from the tabs to the progress bar', 2],
 	['arrow', 'Settings: Arrow (Look, Text): style cards drawn by the arrow itself, size and colour, glow, arrival; the distance, label and arrival-time text', 2],
 	['mappins', 'Settings: Map pins (Pins, Icons), the numbered pins on: the target pin, then the numbered step pins\' size, colour, numbers and fading (Silverina\'s request) with a size comparison in the preview; world-map and minimap icon sizes, medallions', 2, 'Polestar.Set("nav.upcomingPins", true)\n'],
@@ -2492,10 +2492,10 @@ end`,
 	},
 	{
 		file: 'options-sounds.svg',
-		title: 'Options: Setup > General: the language, then Sounds: Polestar sounds over every sound\'s own switch; with Polestar sounds off, every switch under it stopped',
+		title: 'Options: Setup > Sounds, its own page after General: Polestar sounds over every sound\'s own switch; with Polestar sounds off, every switch under it stopped',
 		panels: [
-			{ files: LOOK_FILES, roots: OPTIONS, script: 'Polestar.UI.ShowOptions("language")' },
-			{ files: LOOK_FILES, roots: OPTIONS, script: 'Polestar.Set("ui.sounds", false); Polestar.UI.ShowOptions("language")' },
+			{ files: LOOK_FILES, roots: OPTIONS, script: 'Polestar.UI.ShowOptions("sounds")' },
+			{ files: LOOK_FILES, roots: OPTIONS, script: 'Polestar.Set("ui.sounds", false); Polestar.UI.ShowOptions("sounds")' },
 		],
 	},
 	{

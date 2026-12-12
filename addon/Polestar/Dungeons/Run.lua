@@ -67,6 +67,7 @@ local key -- the instance the player is in
 local loot = {} -- the reminders, newest first
 local visitDead -- kills seen since this visit began, before the copy was necessarily known
 local visitWing, arrival
+local backKey, backAt, backAnswer
 
 local function C() return ns.Compat end
 local function now() return GetTime and GetTime() or 0 end
@@ -87,6 +88,7 @@ end
 local rev, memoAt, memoRev, memo = 0, nil, nil, nil
 
 local function changed()
+	backKey = nil
 	rev = rev + 1
 	ns.Fire("DUNGEON_RUN_CHANGED", key)
 end
@@ -103,20 +105,23 @@ function Run.HasWings()
 end
 
 local function knownWing(parent, candidate)
-	for _, wing in ipairs(Dungeons.Wings(parent) or {}) do
-		if not wing.entranceOnly and wing.key == candidate then return wing end
-	end
+	local wing, owner = Dungeons.Profile(candidate)
+	if wing and not wing.entranceOnly and owner == parent then return wing end
+end
+
+local function viewFor(parent, s)
+	if s.view == parent or knownWing(parent, s.view) then return s.view end
+	local detected = knownWing(parent, s.wing) and s.wing
+	local selected = knownWing(parent, Dungeons.SelectedWing(parent))
+	if selected and (not detected or (selected.base and detected == parent .. "/" .. selected.base)) then return selected.key end
+	local wings = Dungeons.Wings(parent)
+	if not (wings and wings[1].activity) then return detected or parent end
+	return detected
 end
 
 function Run.ViewKey()
 	local parent = Run.Key()
-	if not parent or not Run.HasWings() then return parent end
-	local override = Run.ViewOverride()
-	if override then return override end
-	local detected = Run.DetectedWing()
-	local selected = knownWing(parent, Dungeons.SelectedWing(parent))
-	if selected and (not detected or (selected.base and detected == parent .. "/" .. selected.base)) then return selected.key end
-	return detected
+	return parent and viewFor(parent, state())
 end
 
 function Run.OverrideView(view)
@@ -170,11 +175,10 @@ local function prune(t)
 end
 
 local function inferWing(boss)
-	local canReachUpper = key == "blackrock-spire" and visitWing == "blackrock-spire/lower"
-	if not boss or (visitWing and not canReachUpper) then return false end
+	if not boss then return false end
 	local match
 	for _, wing in ipairs(Dungeons.Wings(key) or {}) do
-		if wing.activity and not (wing.entranceOnly or wing.manualOnly) then
+		if wing.activity then
 			for _, candidate in ipairs(Dungeons.Bosses(wing.key)) do
 				if candidate == boss then
 					if match then return false end
@@ -278,22 +282,24 @@ local function pendingFor(reminders, quest, item)
 	return false
 end
 
-local function objectives(h, bosses, reminders)
-	local fs = facts(h.q)
+local function objectives(h, bosses, reminders, fs, visible)
 	local lines = C().GetQuestObjectives(h.id) or {}
 	local out = {}
 	for i, o in ipairs(lines) do
 		local label = C().ObjectiveLabel(o.text)
-		local f = (#fs == #lines) and fs[i] or nil
-		if not f then
-			for _, x in ipairs(fs) do
-				if x.name and label ~= "" and lower(x.name) == lower(label) then f = x; break end
+		local index = #fs == #lines and i or nil
+		if not index then
+			for j, x in ipairs(fs) do
+				if x.name and label ~= "" and lower(x.name) == lower(label) then index = j; break end
 			end
 		end
-		if label == "" then label = f and f.name or "" end
-		local b = bossFor(f, bosses)
-		out[#out + 1] = { text = label, cur = o.numFulfilled, max = o.numRequired, done = o.finished,
-			boss = b and b.name or nil, pending = (f and f.k == "item" and pendingFor(reminders, h.id, f.id)) or false }
+		if not visible or not index or visible[index] then
+			local f = fs[index]
+			if label == "" then label = f and f.name or "" end
+			local b = bossFor(f, bosses)
+			out[#out + 1] = { text = label, cur = o.numFulfilled, max = o.numRequired, done = o.finished,
+				boss = b and b.name or nil, pending = (f and f.k == "item" and pendingFor(reminders, h.id, f.id)) or false }
+		end
 	end
 	return out
 end
@@ -334,10 +340,15 @@ function build(t)
 	local m = { key = key, name = d.name, loot = reminders, quests = {}, use = {} }
 	for _, h in ipairs(hs) do
 		local done = C().IsQuestReadyForTurnIn(h.id) and true or false
-		m.quests[#m.quests + 1] = { id = h.id, title = titleOf(h.id, h.q), done = done, objectives = objectives(h, bosses, reminders) }
+		local fs = facts(h.q)
+		local visible = Dungeons.ObjectiveFilter(view, h.id, #fs)
+		m.quests[#m.quests + 1] = { id = h.id, title = titleOf(h.id, h.q), done = done,
+			objectives = objectives(h, bosses, reminders, fs, visible) }
 		if not done then
-			for _, f in ipairs(facts(h.q)) do
-				if f.useItem and itemCount(f.useItem) > 0 then m.use[#m.use + 1] = { item = f.useItem, quest = h.id } end
+			for i, f in ipairs(fs) do
+				if (not visible or visible[i]) and f.useItem and itemCount(f.useItem) > 0 then
+					m.use[#m.use + 1] = { item = f.useItem, quest = h.id }
+				end
 			end
 		end
 	end
@@ -410,17 +421,15 @@ end
 
 local function learnLocation(pos)
 	local wings = key and Dungeons.Wings(key)
-	local canReachUpper = key == "blackrock-spire" and visitWing == "blackrock-spire/lower"
-	if not wings or (visitWing and not canReachUpper and key ~= "scarlet-monastery") then return false end
+	if not wings or wings[1].entranceOnly then return false end
 	local zone, subzone = C().GetZoneText()
-	local match, portal, nearest, second
+	local uiMap = wings[1].uiMap and C_Map and C_Map.GetBestMapForUnit and C().Readable(C_Map.GetBestMapForUnit("player"))
+	local match, room, portal, nearest, second
 	for _, wing in ipairs(wings) do
 		if not (wing.entranceOnly or wing.manualOnly) then
-			if wing.subZones and (wing.subZones[subzone] or wing.subZones[zone]) then
-				match = wing.key
-				break
-			end
-			local distance = pos and not visitWing and wing.entrance and closestEntrance(Dungeons.EntranceFor(wing.key), pos)
+			if uiMap and wing.uiMap == uiMap then match = wing.key; break end
+			if wing.subZones and (wing.subZones[subzone] or wing.subZones[zone]) then room = wing.key end
+			local distance = pos and not visitWing and wing.entrance and closestEntrance(wing.entrance, pos)
 			if distance and (not nearest or distance < nearest) then
 				portal, nearest, second = wing.key, distance, nearest
 			elseif distance and (not second or distance < second) then
@@ -428,7 +437,7 @@ local function learnLocation(pos)
 			end
 		end
 	end
-	match = match or (portal and (not second or second - nearest >= 6) and portal)
+	match = match or room or (portal and (not second or second - nearest >= 6) and portal)
 	if not match or match == visitWing then return false end
 	visitWing = match
 	state().wing = visitWing
@@ -510,9 +519,6 @@ local function check(event, _, reloading)
 end
 Run.Check = check
 
--- The memo of Run.BackIn: one answer a frame (the Engine asks on each evaluation).
-local backKey, backAt, backAnswer
-
 -- Whether the run of dungeon k is over by its record: its instance run reset
 -- (Maps/Instances.lua's run record, matched by when it was entered), its last
 -- encounter boss down, or no quest of its page left in the log with
@@ -528,12 +534,21 @@ local function runOver(s, k)
 			end
 		end
 	end
+	local view = viewFor(k, s) or k
+	local wing = knownWing(k, view)
+	local final = wing and wing.final
+	local wings = Dungeons.Wings(k)
+	local wholeSplit = wings and wings[1].activity and not wing
 	local last
-	for _, b in ipairs(Dungeons.Bosses(k)) do
-		if not b.role and (not last or (b.order or 0) > (last.order or 0)) then last = b end
+	for _, b in ipairs(Dungeons.Bosses(view)) do
+		if final then
+			if b.npc == final then last = b; break end
+		elseif not wholeSplit and not b.role and (not last or (b.order or 0) > (last.order or 0)) then
+			last = b
+		end
 	end
 	if last and type(s.dead) == "table" and s.dead[last.order] then return true end
-	for _, q in ipairs(Dungeons.Quests(k)) do
+	for _, q in ipairs(Dungeons.Quests(view)) do
 		if held(q.id) and not C().IsQuestReadyForTurnIn(q.id) then return false end
 	end
 	return true
@@ -575,8 +590,9 @@ ns.RegisterEvent("ZONE_CHANGED_INDOORS", moved)
 ns.On("DUNGEON_WING_SELECTED", function(parent)
 	if parent == key and not Run.ViewOverride() then changed() end
 end)
+ns.On("MODE_CHANGED", check)
 ns.On("SETTING_CHANGED", function(path)
-	if path == "dungeons.enabled" then check() end
+	if path == "dungeons.enabled" or path == "" then check() end
 end)
 ns.On("INSTANCE_DUNGEON_COPY_CHANGED", function(mapID, entered)
 	if not key or mapID ~= C().GetInstanceMapID() then return end

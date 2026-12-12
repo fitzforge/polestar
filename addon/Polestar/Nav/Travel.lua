@@ -637,6 +637,10 @@ end
 -- Grenka Bloodscreech's mesa in Thousand Needles (26.5,55.5) in Un'Goro
 -- Crater, a zone whose map ends far south of it, and the travel arrow read
 -- "Un'Goro Crater" for her (#1918).
+-- And so does a target across an unconnected border (no crossing or open
+-- ground joins the two zones): Blackmaw Hold in northern Azshara lies under
+-- Winterspring's ridge, so the walking maps' 2D chunk reads Winterspring
+-- while only Azshara reaches the cave (#5993).
 local INNER_MAX = 1500
 -- Zone frame z is a city's (at most INNER_MAX across) or inside o's; true when either has no frame.
 local function inner(z, o)
@@ -659,6 +663,16 @@ local function mapZoneOf(map, c, wx, wy, target)
 			local at = D and D.ZoneAt and D.ZoneAt(c, wx, wy)
 			local o = at and at ~= map and zoneInfo[at]
 			if not o or o.c ~= c or inner(z, o) or not Travel.InBox(o, wx, wy) then return map end
+			if not ((openPair[map] and openPair[map][at]) or (openPair[at] and openPair[at][map])) then
+				local joined = false
+				for _, e in ipairs(crossEnds) do
+					if e.map == map and e.partner and e.partner.map == at then
+						joined = true
+						break
+					end
+				end
+				if not joined then return map end
+			end
 			return at
 		end
 		if wildZone[map] then return nil end
@@ -708,29 +722,35 @@ Travel.LIFT_CITIES = {
 	{ map = 1456, ground = 1412, c = 1, middle = 102, above = true, shafts = { -1032.7, -38.8, -1297.3, 187.5 } },
 	{ map = 1458, ground = 1420, c = 0, middle = 7.45, above = false, shafts = { 1595.3, 188.6, 1544.2, 240.8, 1596.2, 291.8 } },
 }
--- -> the city's map or its ground zone's for a point (height z) within the footprint of a lift city's shafts; nil elsewhere.
-function Travel.LiftSide(c, wx, wy, z)
-	if type(z) ~= "number" or not (c and wx and wy) then return nil end
+-- -> the lift city entry for (c, wx, wy) within its shafts' footprint (or on its own map when given); nil elsewhere.
+function Travel.LiftCity(c, wx, wy, map)
+	if not (c and wx and wy) then return nil end
 	local r2 = Travel.LIFT_FOOTPRINT * Travel.LIFT_FOOTPRINT
 	for _, city in ipairs(Travel.LIFT_CITIES) do
 		if city.c == c then
+			if map and city.map == map then return city end
 			local s = city.shafts
 			for i = 1, #s - 1, 2 do
 				local dx, dy = wx - s[i], wy - s[i + 1]
-				if dx * dx + dy * dy <= r2 then
-					if (z > city.middle) == city.above then return city.map end
-					return city.ground
-				end
+				if dx * dx + dy * dy <= r2 then return city end
 			end
 		end
 	end
 	return nil
 end
+-- -> the city's map or its ground zone's for a point (height z) within the footprint of a lift city's shafts; nil elsewhere.
+function Travel.LiftSide(c, wx, wy, z, map)
+	if type(z) ~= "number" then return nil end
+	local city = Travel.LiftCity(c, wx, wy, map)
+	if not city then return nil end
+	if (z > city.middle) == city.above then return city.map end
+	return city.ground
+end
 -- sideZ: the height Travel.LiftSide sides the point by when it is not z (false: none).
 function Travel.ZoneOf(map, c, wx, wy, target, z, area, sideZ)
 	local zone = mapZoneOf(map, c, wx, wy, target)
 	if sideZ == nil then sideZ = z end
-	local side = zone and Travel.LiftSide(c, wx, wy, sideZ or nil)
+	local side = zone and Travel.LiftSide(c, wx, wy, sideZ or nil, zone)
 	if side and zoneInfo[side] then zone = side end
 	local list = zone and areasIn[zone]
 	if list then
@@ -1688,7 +1708,11 @@ local function planBody(p, S)
 	local walkDanger = p.walkDanger
 	local function straight(u, v, s, du, tu, k)
 		local cost = s
-		if walkDanger and s < huge and (hooks or (du + s < dist[v + n] and du + s < dist[v])) then
+		-- A direct walk between a start and target in the same zone stays in that zone (which Danger.Table already
+		-- excludes): do not penalize a straight chord that clips a concave higher-level neighbour (Felwood across
+		-- Mount Hyjal, Thousand Needles across Tanaris/Feralas, Feralas across Silithus/Un'Goro).
+		local sameZone = u == 1 and v == 2 and vzone[1] ~= nil and vzone[1] == vzone[2]
+		if walkDanger and not sameZone and s < huge and (hooks or (du + s < dist[v + n] and du + s < dist[v])) then
 			local road = vkind[u] == CROSS and vkind[v] == CROSS and (vzone[u] ~= nil and vzone[u] == vzone[v] or vref[u].partner == vref[v])
 			local f = walkDanger(vc[u], vx[u], vy[u], vx[v], vy[v], road)
 			if type(f) == "number" and f > 1 and f < huge then cost = s * f end
@@ -1705,7 +1729,7 @@ local function planBody(p, S)
 	-- cliff no walk climbs (#5358). With nothing measured the straight walk still wins, as before.
 	local unmeasured = nw[1] and yards(vc[1], vx[1], vy[1], vc[2], vx[2], vy[2]) or nil
 	if unmeasured == huge then unmeasured = nil end
-	local noWalkK = unmeasured and Travel.NO_WALK or nil
+	local noWalkK = unmeasured and not p.noWalkScale and Travel.NO_WALK or nil
 	-- The target's own map, where it is a zone of the crossing data other than the one the walking maps put its
 	-- point in (#3018; below).
 	local mapZone = tg.map and tg.map ~= vzone[2] and zoneInfo[tg.map] and tg.map or nil
@@ -2183,7 +2207,7 @@ local function planBody(p, S)
 		legs[k].rest = rest
 		rest = rest + legs[k].seconds
 	end
-	return legs, nil, discounted
+	return legs, nil, discounted, noWalkK ~= nil
 end
 
 -- A plan (planBody) on the kept arrays, or on its own while another runs.
@@ -2192,14 +2216,14 @@ local function planRoute(p)
 	local S = planScratch
 	if p.work or S.busy then return planBody(p, nil) end
 	S.busy = true
-	local ok, legs, why, discounted = pcall(planBody, p, S)
+	local ok, legs, why, discounted, noWalk = pcall(planBody, p, S)
 	S.busy = false
 	if not ok then
 		-- A plan stopped part way: the next cleans every vertex written.
 		S.n, S.vn = #S.vc, #S.vc
 		error(legs, 0)
 	end
-	return legs, why, discounted
+	return legs, why, discounted, noWalk
 end
 
 ---------------------------------------------------------------------------
@@ -3075,8 +3099,14 @@ local function plan(target, held)
 		end
 	end
 	local live = W and W.LiveLeft and W.LiveLeft(tc, twx, twy) or nil
+	local pmap = playerMap()
+	local clientZ = Travel.ObservedFloor(pc)
+	if not clientZ and W and W.SurfaceSideZ then
+		local city = Travel.LiftCity(pc, px, py, pmap)
+		if city then clientZ = W.SurfaceSideZ(pc, px, py, city.middle) end
+	end
 	local plan = {
-		c = pc, wx = px, wy = py, map = playerMap(), z = pz, clientZ = Travel.ObservedFloor(pc), floors = pfloors, place = Travel.Inside(pc, px, py),
+		c = pc, wx = px, wy = py, map = pmap, z = pz, clientZ = clientZ, floors = pfloors, place = Travel.Inside(pc, px, py),
 		target = { c = tc, wx = twx, wy = twy, z = tz, label = target.label, place = target.place, map = target.map, x = target.x, y = target.y, f = target.f, kind = target.kind },
 		liveLeft = live,
 		-- The player's walk into the target, and other places', as the walking engine's paths measured them (#3920).
@@ -3227,7 +3257,7 @@ function Travel.Replan(now)
 		-- (floorless too: the fresh plan made without the player's floor is not the one kept, and planning once more
 		-- with the floor would take it after all.)
 		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless, board.ownMove = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless, oldMoveSince
-		if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
+		if pc then planAt, planC, planX, planY = GetTime(), pc, px, py end
 		return
 	end
 	-- The same way as the live route (a zone or a building crossed on the way): the live route stays and takes the
@@ -3236,7 +3266,7 @@ function Travel.Replan(now)
 	if soft and Travel.KeepSame(old, oldCi, legs, target) then
 		local fresh = legs
 		legs, ci, boarded, progressYards, legSince, remeasureOwed, floorless, board.ownMove = old, oldCi, oldBoarded, oldProgress, oldSince, oldOwed, oldFloorless, oldMoveSince
-		if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
+		if pc then planAt, planC, planX, planY = GetTime(), pc, px, py end
 		if Travel.TakePrices(fresh) then
 			Travel.version = Travel.version + 1
 			ns.Fire("ROUTE_CHANGED", legs)
@@ -3244,7 +3274,7 @@ function Travel.Replan(now)
 		return
 	end
 	legsFor = target
-	if pc then planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py) end
+	if pc then planAt, planC, planX, planY = GetTime(), pc, px, py end
 	pricePaths()
 	Travel.version = Travel.version + 1
 	if old or legs then ns.Fire("ROUTE_CHANGED", legs) end
@@ -3913,13 +3943,28 @@ local function total(legs)
 	return legs[1].seconds + legs[1].rest
 end
 function Nav.PlanRoute(p)
-	local legs, _, discounted = planRoute(p)
+	local legs, _, discounted, noWalk = planRoute(p)
 	if discounted and legs and legs[1] and not p.walkOnly and walksOnly(legs) then
 		local q = {}
 		for k, v in pairs(p) do q[k] = v end
 		q.timeWalks, q.places = true, nil -- places: the first plan listed them
 		local timed = planRoute(q)
 		if timed and timed[1] and not walksOnly(timed) and total(timed) < total(legs) then legs, p = timed, q end
+	end
+	-- Travel.NO_WALK (x3 on unmeasured walks into the target) lets a local portal climb a cliff (#5358),
+	-- but must not make a player standing on an off-mesh spot take a flight detour slower than walking directly.
+	if noWalk and legs and legs[1] and not p.walkOnly then
+		local flies = false
+		for _, l in ipairs(legs) do
+			if l.kind == "fly" then flies = true; break end
+		end
+		if flies then
+			local q = {}
+			for k, v in pairs(p) do q[k] = v end
+			q.noWalkScale, q.places = true, nil
+			local plain = planRoute(q)
+			if plain and plain[1] and walksOnly(plain) and total(legs) >= total(plain) then legs, p = plain, q end
+		end
 	end
 	local first = legs and legs[1]
 	if first and (first.kind == "hearth" or first.bind) then
@@ -4957,7 +5002,7 @@ function Travel.Remeasured()
 		return false
 	else
 		legs, ci, boarded, progressYards, legSince, board.ownMove = fresh, 1, false, nil, GetTime(), nil
-		planAt, planC, planX, planY, Travel.planSpot = GetTime(), pc, px, py, Travel.Spot(pc, px, py)
+		planAt, planC, planX, planY = GetTime(), pc, px, py
 		legsFor = target
 		pricePaths()
 	end
@@ -5094,27 +5139,7 @@ local function onInfoMessage(_, _, message)
 	Travel.LearnAt(pc, px, py)
 end
 
--- A subzone or indoor change in the zone the route was planned from (Travel.Spot), within REPLAN_MOVED of where it was planned: a
--- doorway or a building's stairs, where both events come with each step in or out (#5019: Southshore's Town Hall,
--- the whole journey to Silverpine planned twice a step). The route stands; walking on past REPLAN_MOVED, another map
--- or any other reason to plan (Travel:Refresh) plans as before.
--- The player's zone as a plan starts from it there: the map the client puts them on (playerMap) and the walking maps'
--- zone at the spot (Nav.danger.ZoneAt); a change in either is a change of where the plan starts (#1359).
-function Travel.Spot(pc, px, py)
-	local D = Nav.danger
-	local at = pc and D and D.ZoneAt and D.ZoneAt(pc, px, py)
-	return tostring(playerMap()) .. ":" .. tostring(at)
-end
-function Travel.SameSpot(event)
-	if event ~= "ZONE_CHANGED" and event ~= "ZONE_CHANGED_INDOORS" then return false end
-	if not (legs and planC and Travel.planSpot) then return false end
-	local C = ns.Compat
-	local pc, px, py
-	if C and C.GetPlayerWorldPosition then pc, px, py = C.GetPlayerWorldPosition() end
-	return pc ~= nil and yards(pc, px, py, planC, planX, planY) < REPLAN_MOVED and Travel.Spot(pc, px, py) == Travel.planSpot
-end
-
-local function onZone(event)
+local function onZone()
 	-- A new subzone may be newly explored: flight masters not explored yet are asked again (Travel.TaxiExplored).
 	local explored = Travel.exploredTaxi
 	for id, e in pairs(explored) do
@@ -5133,7 +5158,7 @@ local function onZone(event)
 			return
 		end
 	end
-	if not dirty and not Travel.SameSpot(event) then dirty = "zone" end
+	if not dirty then dirty = "zone" end
 	Travel:Refresh()
 end
 

@@ -260,7 +260,7 @@ end
 
 local function eligibleTracker(Dungeons)
 	if not (Dungeons and Dungeons.Run) or TR.Get("dungeon", "nativeObjectives") ~= true or TR.Get("dungeon", "enabled") == false
-		or not Dungeons.IsEnabled() or ns.Hidden() or ns.GamepadUI() then return end
+		or (ns.LiteMode and ns.LiteMode()) or not Dungeons.IsEnabled() or ns.Hidden() or ns.GamepadUI() then return end
 	local inside, kind = C.IsInInstance()
 	if not inside or kind ~= "party" then return end
 	local rule = Enum and Enum.GameRule and Enum.GameRule.ObjectiveTrackerDisabled
@@ -316,7 +316,8 @@ local function refresh()
 		panel.hasWingChoice = choice
 		if choice then
 			panel.wingChoice = panel.wingChoice or makeWingChoice()
-			panel.wingChoice.text:SetText(view and L["Change wing"] or L["Choose wing"])
+			local wings = Dungeons.Wings(key)
+			panel.wingChoice.text:SetText(wings[1].activity and (view and L["Change wing"] or L["Choose wing"]) or L["Change route"])
 		end
 		if panel.wingChoice then panel.wingChoice:SetShown(choice) end
 		local count = 0
@@ -356,6 +357,7 @@ local function refresh()
 end
 
 ns.On("DUNGEON_RUN_CHANGED", refresh)
+ns.On("MODE_CHANGED", refresh)
 ns.On("POLESTAR_HIDDEN", refresh)
 ns.On("NAMES_LOADED", refresh)
 ns.On("SETTING_CHANGED", function(path)

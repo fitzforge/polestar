@@ -98,6 +98,7 @@ function Hooks.QuestRows(owner, fn) return register("row", owner, fn) end
 
 -- Runs every callback of a kind; returns how many ran without error.
 local function run(kind, ...)
+	if ns.LiteMode and ns.LiteMode() then return 0 end
 	local list = lists[kind]
 	local n = #list
 	if n == 0 then return 0 end
@@ -310,6 +311,7 @@ Hooks.OnObjectTooltip = objectTooltip
 -- tooltip whose data cannot be read (secret values) keeps its rows.
 local ROW_TYPES = { "QuestTitle", "QuestObjective", "QuestPlayer" }
 local function questRow(tooltip, row, rowType)
+	if ns.LiteMode and ns.LiteMode() then return nil end
 	if tooltip ~= GameTooltip or forbidden(tooltip) or #lists.row == 0 then return nil end
 	if type(row) ~= "table" or secret(row) then return nil end
 	local info = tooltip.processingInfo
@@ -355,12 +357,12 @@ end
 installers.item = function()
 	local P, T = postCalls()
 	if P and T.Item then
-		P.AddTooltipPostCall(T.Item, function(tooltip, data) itemTooltip(tooltip, data) end)
+		P.AddTooltipPostCall(T.Item, ns.Hook("tooltip item", function(tooltip, data) itemTooltip(tooltip, data) end))
 		return
 	end
 	for _, tooltip in ipairs({ GameTooltip, ItemRefTooltip }) do
 		if tooltip and tooltip.HookScript then
-			tooltip:HookScript("OnTooltipSetItem", function(tt) showIfAdded(tt, itemTooltip(tt, nil)) end)
+			tooltip:HookScript("OnTooltipSetItem", ns.Hook("tooltip item", function(tt) showIfAdded(tt, itemTooltip(tt, nil)) end))
 		end
 	end
 end
@@ -368,18 +370,18 @@ end
 installers.unit = function()
 	local P, T = postCalls()
 	if P and T.Unit then
-		P.AddTooltipPostCall(T.Unit, function(tooltip, data) unitTooltip(tooltip, data) end)
+		P.AddTooltipPostCall(T.Unit, ns.Hook("tooltip unit", function(tooltip, data) unitTooltip(tooltip, data) end))
 		return
 	end
 	if GameTooltip and GameTooltip.HookScript then
-		GameTooltip:HookScript("OnTooltipSetUnit", function(tt) showIfAdded(tt, unitTooltip(tt, nil)) end)
+		GameTooltip:HookScript("OnTooltipSetUnit", ns.Hook("tooltip unit", function(tt) showIfAdded(tt, unitTooltip(tt, nil)) end))
 	end
 end
 
 installers.object = function()
 	local P, T = postCalls()
 	if P and T.Object then
-		P.AddTooltipPostCall(T.Object, function(tooltip, data) objectTooltip(tooltip, data) end)
+		P.AddTooltipPostCall(T.Object, ns.Hook("tooltip object", function(tooltip, data) objectTooltip(tooltip, data) end))
 	end
 end
 
@@ -409,6 +411,6 @@ Hooks.OnItemClick = itemClick
 
 installers.click = function()
 	if type(HandleModifiedItemClick) == "function" and hooksecurefunc then
-		hooksecurefunc("HandleModifiedItemClick", itemClick)
+		hooksecurefunc("HandleModifiedItemClick", ns.Hook("hook HandleModifiedItemClick Hooks", itemClick))
 	end
 end

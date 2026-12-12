@@ -103,10 +103,10 @@ pub const DATA_KEYS: &[(&str, &[&str])] = &[
 	("Gear/FLB.lua", &["Bear", "Survival (melee)"]),
 ];
 
-/// The spec labels of Gear/Weights.lua (`label = "..."` in a spec row), shown through L[spec.label].
+/// The spec labels of Gear/Gear.lua (or legacy Gear/Weights.lua) (`label = "..."` in a spec row), shown through L[spec.label].
 fn spec_labels(addon_dir: &Path) -> Vec<String> {
 	static RE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"\{\s*key\s*=\s*"[^"]+",\s*label\s*=\s*"((?:[^"\\]|\\.)*)""#).unwrap());
-	let Ok(src) = std::fs::read_to_string(addon_dir.join("Gear/Weights.lua")) else { return Vec::new() };
+	let Ok(src) = std::fs::read_to_string(addon_dir.join("Gear/Gear.lua")).or_else(|_| std::fs::read_to_string(addon_dir.join("Gear/Weights.lua"))) else { return Vec::new() };
 	RE.captures_iter(&src).map(|m| m[1].to_string()).collect()
 }
 
@@ -165,8 +165,8 @@ fn lua_files(dir: &Path, skip: &Path, out: &mut Vec<PathBuf>) -> Result<(), Stri
 /// games use Polestar's). Polestar_FreeMode holds the quest-log modes, Free mode and the finished-quest guide's
 /// planner, loaded when one of them opens. Polestar_Skins holds the looks and their layouts (Atlas), which show
 /// Polestar's texts through Core.tr. Polestar_GroundTrail holds the ground trail's painter and introduction,
-/// loaded when the trail is turned on or its introduction opens; Polestar_GroupFinder is the group finder, loaded while it is on.
-pub const PARTS: &[(&str, &[&str])] = &[("Polestar", &["Polestar_Options", "Polestar_Arcade", "Polestar_FreeMode", "Polestar_Skins", "Polestar_GroundTrail", "Polestar_GroupFinder"])];
+/// loaded when the trail is turned on or its introduction opens.
+pub const PARTS: &[(&str, &[&str])] = &[("Polestar", &["Polestar_Options", "Polestar_Arcade", "Polestar_FreeMode", "Polestar_Skins", "Polestar_GroundTrail"])];
 
 /// The keys of the .lua files under `dir` (its `Locales` folder skipped) into `keys`, each use under its
 /// path inside `dir`, in the order the folder loads them (TOC, XML manifests; a folder without a TOC, a
@@ -213,7 +213,7 @@ pub fn extract_keys(root: &Path, addon_dir: &Path) -> Result<Keys, String> {
 		}
 	}
 	for key in spec_labels(addon_dir) {
-		keys.add(key, data("Gear/Weights.lua"));
+		keys.add(key, data("Gear/Gear.lua"));
 	}
 	for key in talent_specs(addon_dir) {
 		keys.add(key, data("Talents/Builds.lua"));

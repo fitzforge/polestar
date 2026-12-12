@@ -33,7 +33,7 @@ function Gear.QuestPick(questID)
 	local D = ns.ItemDB
 	local q = D and D.Quest(questID)
 	local res = false
-	if q and #q.choices > 0 and Gear.GetWeights() then
+	if q and #q.choices > 0 then
 		local links = {}
 		for i, id in ipairs(q.choices) do links[i] = linkOf(id) end
 		local list, pick, _, pending, byValue = Gear.RankChoices(links)

@@ -14,12 +14,13 @@
 local ADDON, ns = ...
 local UI, Theme, W = ns.UI, ns.Theme, ns.Widgets
 local L = ns.L
-local floor, max, ipairs = math.floor, math.max, ipairs
+local ceil, floor, max, ipairs = math.ceil, math.floor, math.max, ipairs
 
 local SH = W.SHELL
 local COLS = 3
 local GAP = 24 -- between the columns, as the options grid
 local ROW = 22 -- a list row
+local RANK_MIN = 22 -- minimum rank column width (grows to fit 100+ ranks)
 local PANEL_HEAD = 58 -- a list panel's heading band: its title over its note
 local PANEL_PAD = 16 -- a list panel's inner edge
 local PODIUM_H = 140
@@ -109,7 +110,7 @@ function T.HeaderLink(f)
 		self.Line:Hide()
 		W.HideTip(self)
 	end)
-	b:SetScript("OnClick", function() if UI.ShowOptions then UI.ShowOptions("thanks") end end)
+	b:SetScript("OnClick", ns.Hook("click Thanks b", function() if UI.ShowOptions then UI.ShowOptions("thanks") end end))
 
 	local function place()
 		b:SetWidth(b.Lead:GetStringWidth() + 4 + b.Name:GetStringWidth())
@@ -284,11 +285,13 @@ local function panelRow(p, i)
 	r:SetPoint("TOPLEFT", p, "TOPLEFT", PANEL_PAD, -(PANEL_HEAD + 4 + (i - 1) * ROW))
 	r:SetPoint("TOPRIGHT", p, "TOPRIGHT", -PANEL_PAD, -(PANEL_HEAD + 4 + (i - 1) * ROW))
 	r.Rank = W.Text(r, "number", "textMuted")
+	r.Rank:SetWordWrap(false)
 	r.Rank:SetJustifyH("RIGHT")
-	r.Rank:SetWidth(22)
+	r.Rank:SetWidth(RANK_MIN)
 	r.Rank:SetPoint("LEFT", r, "LEFT", 0, 0)
 	r.Rank:SetShown(not p.unranked)
 	r.Count = W.Text(r, p.side, "textMuted")
+	r.Count:SetWordWrap(false)
 	r.Count:SetJustifyH("RIGHT")
 	r.Count:SetPoint("RIGHT", r, "RIGHT", 0, 0)
 	r.Name = W.Text(r, "body", "text")
@@ -308,17 +311,29 @@ end
 -- what its count leaves, so a long one ends in an ellipsis.
 local function fillPanel(p, rows, empty, width)
 	local inner = width - PANEL_PAD * 2
-	local lead = p.unranked and 0 or 22 + 10
+	local rankW = RANK_MIN
+	if not p.unranked then
+		for i = 1, #rows do
+			local r = panelRow(p, i)
+			r.Rank:SetText(i .. ".")
+			rankW = max(rankW, ceil(W.TextWidth(r.Rank)) + 1)
+		end
+	end
+	local lead = p.unranked and 0 or rankW + 10
 	p.Title:SetWidth(inner)
 	p.Note:SetWidth(inner)
 	for i, e in ipairs(rows) do
 		local r = panelRow(p, i)
-		r.Rank:SetText(p.unranked and "" or i .. ".")
+		if p.unranked then
+			r.Rank:SetText("")
+		else
+			r.Rank:SetWidth(rankW)
+		end
 		W.Color(r.Rank, i <= 3 and "accent" or "textMuted")
 		r.Count:SetText(e[2] and tostring(e[2]) or "")
-		r.Count:SetWidth(e[2] and W.TextWidth(r.Count) or 0)
+		r.Count:SetWidth(e[2] and (ceil(W.TextWidth(r.Count)) + 1) or 0)
 		r.Name:SetText(esc(e[1]))
-		r.Name:SetWidth(inner - lead - (e[2] and r.Count:GetWidth() + 8 or 0))
+		r.Name:SetWidth(max(0, inner - lead - (e[2] and r.Count:GetWidth() + 8 or 0)))
 		W.Color(r.Name, (i == 1 and not p.unranked) and "accent" or "text")
 		r:SetWidth(inner)
 		r:Show()

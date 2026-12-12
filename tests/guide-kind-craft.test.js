@@ -119,6 +119,68 @@ emit({ regions = { meter = shown("meter"), stretch = shown("stretch"), get = sho
 		'away from an Auction House the button leads the arrow there');
 });
 
+// Super compact: the skill is a plain line right over the goal, out of the card, as the journey's: its glyph and
+// name, the value and the cap at the right edge, and under them a bar the whole width. The card holds the get step
+// alone: the star on its right edge on its middle, the item's count a glyph gap (8) before the star's glyph, at the
+// skill's numbers' size. The card is one ground (a pill on the pill bar); the skill's line on none.
+test('super compact: the skill is a plain line with its bar right over the get step, which is the pill alone', () => {
+	const out = run('Polestar.Set("ui.minimal", true)', `
+local function size(fs) local _, s = fs:GetFont(); return s end
+local function pillOn(f) local pp = rawget(f, "psPill"); return pp and pp.ground.top:IsShown() and (pp.ground.psRound and "round" or "square") or false end
+local function bar()
+	GF.Layout(); stub.advance(1); GF.Layout()
+	local card, body, star = GF.parts.card, GF.parts.body, GF.mini.Menu
+	local meter, get = GF.RegionFrame("meter"), GF.RegionFrame("get")
+	local p, rel, rp, x = star:GetPoint(1)
+	local _, _, _, gInset = get:GetPoint(2)
+	local row = get.List[1]
+	local _, _, _, cntX = row.psCountCol:GetPoint(2)
+	local _, mrel, _, _, my = meter:GetPoint(1)
+	local _, _, _, _, cy = card:GetPoint(1)
+	local mp, _, mrp, mx = meter.Max:GetPoint(1)
+	local bp, _, _, bx, by = meter.Bar:GetPoint(1)
+	local m = GF.RegionModel("meter")
+	-- From the card's right edge (negative: left of it).
+	local glyph = x - star:GetWidth() / 2 - star.Icon:GetWidth() / 2
+	return { star = p .. " " .. (rel == card and "card" or "other") .. " " .. rp .. " " .. x,
+		countGap = glyph - (gInset + cntX),
+		line = { mrel == body, my - meter:GetHeight() == cy, plain(meter.Name:GetText()), meter.Value:GetText(), meter.Max:GetText(), mp .. " " .. mrp .. " " .. mx },
+		bar = { bp, bx, by, meter.Bar:IsShown(), meter.Bar:GetWidth() == card:GetWidth() - 2 * bx, math.abs(meter.Bar.Fill:GetWidth() - meter.Bar:GetWidth() * m.frac) < 0.01 },
+		sizes = { size(meter.Value), size(meter.Max), size(row.psCountCol) },
+		card = pillOn(card), meter = pillOn(meter), get = pillOn(get) }
+end
+local res = {}
+res.slim = bar()
+Polestar.Set("ui.minimalPill", true)
+res.pill = bar()
+Polestar.Set("ui.minimal", false)
+GF.Layout(); stub.advance(1)
+local _, mrel = GF.RegionFrame("meter"):GetPoint(1)
+res.full = mrel == GF.parts.card
+emit(res)`);
+	for (const [name, bar] of [['slim', out.slim], ['pill', out.pill]]) {
+		assert.equal(bar.star, 'RIGHT card RIGHT -11', `${name}: the star on the card's right edge, on its middle`);
+		assert.equal(bar.countGap, 8, `${name}: the item's count a glyph gap before the star`);
+		assert.deepEqual(bar.line, [true, true, 'Tailoring', '87', '/150', 'RIGHT TOPRIGHT -14'], `${name}: the skill's line out of the card, right over it, its numbers at the right edge`);
+		assert.deepEqual(bar.bar, ['TOPLEFT', 14, -24, true, true, true], `${name}: under it the bar the whole width, filled to the skill's progress`);
+		assert.equal(new Set(bar.sizes).size, 1, `${name}: the skill's numbers at the count's size (${bar.sizes})`);
+	}
+	assert.deepEqual([out.slim.card, out.slim.meter, out.slim.get], ['square', false, false], 'the slim bar: one square ground, the card\'s; the skill\'s line on none');
+	assert.deepEqual([out.pill.card, out.pill.meter, out.pill.get], ['round', false, false], 'the pill bar: one pill, the card\'s; the skill\'s line on none');
+	assert.equal(out.full, true, 'the full window: the skill line in the card again');
+});
+
+test('the Auction House way names the addon its price came from; a search of the player\'s own reads "at your last search"', () => {
+	const out = run(`TSM_API = { GetCustomPriceValue = function(_, s) if s == "i:2592" then return 10 end end }`, `${GET_ROWS}
+GF.Layout(); stub.advance(1)
+local tsm = getRows()[3].sub
+Polestar.Materials.NoteSearch(2592, { { price = 12, quantity = 500 } })
+E.RequestUpdate(); stub.advance(1); GF.Layout(); stub.advance(1)
+emit({ tsm = tsm, search = getRows()[3].sub, money = Polestar.MoneyText(197 * 10), own = Polestar.MoneyText(197 * 12) })`);
+	assert.equal(out.tsm, `197 more, about ${out.money} from TSM`);
+	assert.equal(out.search, `197 more, about ${out.own} at your last search`);
+});
+
 test('a way row\'s click picks it: the item takes that way, the arrow follows its goal, and the pick is kept', () => {
 	const out = run('', `${GET_ROWS}
 GF.Layout(); stub.advance(1)
@@ -1268,4 +1330,90 @@ emit({ text = plain(row.Text:GetText()), person = GF.parts.person:IsShown(), hea
 		assert.match(text, /^Bolts/, `${name}: the step's one row says the step`);
 		assert.deepEqual(rest, { person: false, head: true, node: true, titleSize: true, meterOut: true, meterTop: -8 }, name);
 	}
+});
+
+test('a gathering-area material held in the bank or mail (#6049): the get step shows the banker or mailbox instead of the areas', () => {
+	const FISHING = `{ id = "test/fishbank", pack = "test", title = "Fishing + Cooking 1-300", minLevel = 1, maxLevel = 60, category = "Professions",
+		steps = {
+			{ title = "Fish 28 Raw Longjaw Mud Snapper", goals = {
+				{ t = "collect", item = 6289, itemName = "Raw Longjaw Mud Snapper", count = 28, gather = { rank = 130, skill = "Fishing", skillLine = 356 }, candidates = {
+					{ map = 1429, x = 44, y = 64, f = "e", lvl = { min = 1, max = 1 }, lap = 300, yield = 10, count = 7, area = "Lordamere Lake", poly = "40,60;48,60;48,68;40,68", stands = "42,62" },
+					{ map = 1429, x = 54, y = 64, f = "e", lvl = { min = 1, max = 1 }, lap = 300, yield = 9, count = 10, area = "Fenris Isle", poly = "50,60;58,60;58,68;50,68", stands = "52,62" },
+				} },
+				{ t = "auction", item = 6289, itemName = "Raw Longjaw Mud Snapper", count = 28 },
+			} },
+		} }`;
+	const out = run(`
+C.GetSkillRank = function(line) if line == 356 then return 130, 150 end end
+C.GetSkillLineName = function(line) return line == 356 and "Fishing" or nil end
+local itemName = C.GetItemName
+C.GetItemName = function(id) if id == 6289 then return "Raw Longjaw Mud Snapper" end return itemName(id) end
+Polestar.Materials.Nearest = function(kind)
+	if kind == "bank" then return { id = 8123, name = "Rickle Goldgrubber", map = 1429, x = 48, y = 42 } end
+	if kind == "mailbox" then return { id = 144118, name = "Mailbox", map = 1429, x = 49, y = 42 } end
+end
+w.bank[6289] = 28
+`, `${GET_ROWS}
+local function shownAreas()
+	local f, n = GF.RegionFrame("get"), 0
+	for _, r in ipairs(f and f.Areas or {}) do if r:IsShown() then n = n + 1 end end
+	return n, f and f.psSpawns and f.psSpawns:IsShown() or false
+end
+GF.Layout(); stub.advance(1)
+local view = E.GetStepView(E.GetStepIndex())
+local bankModel = E.KindModel("get", view, "profession")
+local bankRows = getRows()
+local bankAreas, bankSpawns = shownAreas()
+w.bank[6289] = 0
+stub.fire("BANKFRAME_OPENED"); stub.fire("BANKFRAME_CLOSED")
+function GetInboxNumItems() return 1 end
+function GetInboxHeaderInfo() return nil, nil, nil, 0, 0, 0, 0, 1 end
+function GetInboxItem(i, a) if i == 1 and a == 1 then return "Raw Longjaw Mud Snapper", 6289, nil, 28 end end
+stub.fire("MAIL_INBOX_UPDATE"); stub.advance(1); GF.Layout(); stub.advance(0.5)
+view = E.GetStepView(E.GetStepIndex())
+local mailModel = E.KindModel("get", view, "profession")
+local mailRows = getRows()
+local mailAreas, mailSpawns = shownAreas()
+function GetInboxNumItems() return 0 end
+stub.fire("MAIL_INBOX_UPDATE"); stub.advance(1); GF.Layout(); stub.advance(0.5)
+view = E.GetStepView(E.GetStepIndex())
+local emptyModel = E.KindModel("get", view, "profession")
+local emptyAreas = shownAreas()
+emit({
+	bank = { ways = bankModel.items[1].ways, rows = bankRows, areas = bankAreas, spawns = bankSpawns },
+	mail = { ways = mailModel.items[1].ways, rows = mailRows, areas = mailAreas, spawns = mailSpawns },
+	empty = { ways = #emptyModel.items[1].ways, areas = emptyAreas },
+})`, FISHING, 'test/fishbank');
+	assert.deepEqual(out.bank.ways, [{ way: 'bank', npc: 'Rickle Goldgrubber', map: 1429, goalIndex: 1, current: true }]);
+	assert.equal(out.bank.areas, 0, 'no fishing areas listed when held in bank');
+	assert.equal(out.bank.spawns, false, 'no node spawns row when held in bank');
+	assert.deepEqual(out.bank.rows, [{
+		text: 'Get Raw Longjaw Mud Snapper',
+		sub: 'Take it from your bank  ·  Rickle Goldgrubber  ·  Elwynn Forest',
+		way: 'bank',
+		on: false,
+		button: 'Guide me',
+	}]);
+	assert.deepEqual(out.mail.ways, [{ way: 'mail', map: 1429, goalIndex: 1, current: true }]);
+	assert.equal(out.mail.areas, 0, 'no fishing areas listed when held in mail');
+	assert.equal(out.mail.spawns, false, 'no node spawns row when held in mail');
+	assert.deepEqual(out.mail.rows, [{
+		text: 'Get Raw Longjaw Mud Snapper',
+		sub: 'Take it from your mail  ·  Elwynn Forest',
+		way: 'mail',
+		on: false,
+		button: 'Guide me',
+	}]);
+	assert.equal(out.empty.ways, 2, 'gather and buy choices return once bank and mail are empty');
+	assert.equal(out.empty.areas, 2, 'fishing areas return once bank and mail are empty');
+});
+
+test('a way row\'s separator dot stays with the word before it, so a wrapped line never starts with a dot', () => {
+	const out = run('', `${GET_ROWS}
+GF.Layout(); stub.advance(1)
+local f, text = GF.RegionFrame("get"), nil
+for _, r in ipairs(f.List) do if r:IsShown() and r.psWay and r.psWay.way == "gather" then text = r.Sub:GetText() end end
+emit({ text = text })`);
+	assert.ok(out.text.includes('·'), 'the farm line has its separators');
+	assert.ok(!/ ·/.test(out.text.replaceAll(' ', '#')), 'no ordinary space sits before a dot');
 });

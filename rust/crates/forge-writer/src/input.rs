@@ -492,6 +492,8 @@ impl DObj {
 
 #[derive(Clone, Debug, Default, Deserialize)]
 pub struct Quest {
+	#[serde(default)]
+	pub source: Value,
 	#[serde(default, deserialize_with = "lenient_str")]
 	pub title: Option<String>,
 	#[serde(default, deserialize_with = "lenient_num")]
@@ -635,6 +637,8 @@ impl GameItem {
 
 #[derive(Clone, Debug, Default, Deserialize)]
 pub struct Zone {
+	#[serde(default)]
+	pub name: String,
 	#[serde(default, rename = "areaId", deserialize_with = "lenient_num")]
 	pub area_id: Option<f64>,
 }
@@ -642,6 +646,7 @@ pub struct Zone {
 /// data/forever's quests, npcs, objects, items and zones.
 #[derive(Clone, Debug, Default)]
 pub struct Data {
+	pub races: Value,
 	pub quests: BTreeMap<u32, Quest>,
 	pub npcs: BTreeMap<u32, Entity>,
 	pub objects: BTreeMap<u32, Entity>,

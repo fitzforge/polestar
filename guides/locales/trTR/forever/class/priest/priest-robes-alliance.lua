@@ -12,7 +12,7 @@ return {
 
 	-- Step 1: In Favor of the Light
 	-- {npc:375} Priestess Anetta · {area:24} Northshire Abbey · {npc:377} Priestess Josetta · {area:87} Goldshire · {spell:613} Lesser Heal
-	["At 5, {npc:375}, the priest trainer inside {area:24}, sends you to {npc:377} in {area:87}. Train {spell:613} (Rank 2) from Anetta while you are here: it opens at level 4 for 1 silver, and the next quest needs exactly that rank."] = "5. seviyede {area:24} içindeki Priest eğitmeni {npc:375} seni {area:87} kasabasındaki {npc:377} yanına gönderir. Buradayken Anetta'dan {spell:613} (Rank 2) öğren: 4. seviyede 1 gümüşe açılır ve sonraki görev tam olarak bu rank'i ister.",
+	["At 5, {npc:375}, the priest trainer inside {area:24}, sends you to {npc:377} in {area:87}. Train {spell:613} (Rank 2) from Anetta while you are here: it opens at level 4 for 1 silver, and the next quest needs exactly that rank."] = "5. seviyede {area:24} içindeki Priest eğitmeni {npc:375} seni {area:87} kasabasındaki {npc:377} yanına gönderir. Buradayken Anetta'dan {spell:613} (Rank 2) öğren: 4. seviyede 1 gümüşe açılır ve sonraki görev tam olarak bu rank'ı ister.",
 
 	-- Step 2: Priestess Josetta
 	-- {area:9} Northshire Valley · {area:87} Goldshire · {npc:377} Priestess Josetta
@@ -32,7 +32,7 @@ return {
 
 	-- Step 5: In Favor of the Light
 	-- {npc:837} Branstock Khalder · {area:77} Anvilmar · {area:132} Coldridge Valley · {npc:1226} Maxan Anvol · {area:131} Kharanos · {spell:613} Lesser Heal
-	["At 5, {npc:837}, the priest trainer inside {area:77} in {area:132}, sends you to {npc:1226} in {area:131}. Train {spell:613} (Rank 2) from him while you are here: it opens at level 4 for 1 silver, and the next quest needs exactly that rank."] = "5. seviyede {area:132} vadisindeki {area:77} içinde bulunan Priest eğitmeni {npc:837} seni {area:131} köyündeki {npc:1226} yanına gönderir. Buradayken ondan {spell:613} (Rank 2) öğren: 4. seviyede 1 gümüşe açılır ve sonraki görev tam olarak bu rank'i ister.",
+	["At 5, {npc:837}, the priest trainer inside {area:77} in {area:132}, sends you to {npc:1226} in {area:131}. Train {spell:613} (Rank 2) from him while you are here: it opens at level 4 for 1 silver, and the next quest needs exactly that rank."] = "5. seviyede {area:132} vadisindeki {area:77} içinde bulunan Priest eğitmeni {npc:837} seni {area:131} köyündeki {npc:1226} yanına gönderir. Buradayken ondan {spell:613} (Rank 2) öğren: 4. seviyede 1 gümüşe açılır ve sonraki görev tam olarak bu rank'ı ister.",
 
 	-- Step 6: Maxan Anvol
 	-- {area:132} Coldridge Valley · {area:131} Kharanos · {npc:1226} Maxan Anvol · {area:2102} Thunderbrew Distillery
@@ -52,7 +52,7 @@ return {
 
 	-- Step 9: In Favor of Elune
 	-- {npc:3595} Shanda · {area:256} Aldrassil · {area:188} Shadowglen · {npc:3600} Laurna Morninglight · {area:186} Dolanaar · {spell:613} Lesser Heal
-	["At 5, {npc:3595}, the priest trainer on the second level of {area:256}, the great tree in {area:188}, sends you to {npc:3600} in {area:186}. Train {spell:613} (Rank 2) from her while you are here: it opens at level 4 for 1 silver, and the next quest needs exactly that rank."] = "5. seviyede {area:188} vadisindeki büyük {area:256} ağacının ikinci katında duran Priest eğitmeni {npc:3595} seni {area:186} köyündeki {npc:3600} yanına gönderir. Buradayken ondan {spell:613} (Rank 2) öğren: 4. seviyede 1 gümüşe açılır ve sonraki görev tam olarak bu rank'i ister.",
+	["At 5, {npc:3595}, the priest trainer on the second level of {area:256}, the great tree in {area:188}, sends you to {npc:3600} in {area:186}. Train {spell:613} (Rank 2) from her while you are here: it opens at level 4 for 1 silver, and the next quest needs exactly that rank."] = "5. seviyede {area:188} vadisindeki büyük {area:256} ağacının ikinci katında duran Priest eğitmeni {npc:3595} seni {area:186} köyündeki {npc:3600} yanına gönderir. Buradayken ondan {spell:613} (Rank 2) öğren: 4. seviyede 1 gümüşe açılır ve sonraki görev tam olarak bu rank'ı ister.",
 
 	-- Step 10: Laurna Morninglight
 	-- {area:188} Shadowglen · {area:186} Dolanaar · {npc:3600} Laurna Morninglight

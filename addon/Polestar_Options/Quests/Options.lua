@@ -118,8 +118,10 @@ if Q then
 			page = L["Questing"], tab = L["Quests"], section = L["Quest items"],
 			controls = {
 				{ kind = "toggle", key = "qol.questBagMarks", label = L["Quest marks in bags"], disabled = dbOff, offWhy = dbWhy,
+					search = "bags, bag icon, quest items, mark, badge, inventory",
 					help = L["Mark bag items a quest still needs, in your log or ahead in your guide, until you hand the quest in."] },
-				{ kind = "toggle", key = "qol.questSellWarning", label = L["Offer to buy back quest items"], disabled = dbOff, offWhy = dbWhy,
+				{ kind = "toggle", key = "qol.questSellWarning", label = L["Warn before selling quest items"], disabled = dbOff, offWhy = dbWhy,
+					search = "buy back, buyback, sold quest item, vendor, protect quest items, accident",
 					help = L["If you sell an item a quest still needs, ask whether to buy it back from the vendor."] },
 			},
 		},
@@ -133,7 +135,7 @@ if Q then
 					help = L["Name the Polestar guides that pick up, work or hand in a quest: on its tooltips, under its details, and as a mark after its title in the quest log, the tracker and quest givers' lists."] },
 				{ kind = "toggle", key = "qol.questTimerAlerts", label = L["Timed quest alerts"], search = "timer, timed quest, countdown, time limit, time left, alarm",
 					help = L["A chat line and a sound when a timed quest has 5 minutes left, again at 1 minute, and if it fails. The guide window always shows the time left."] },
-				-- Its home is Setup > General > Sounds (UI/Sounds.lua).
+				-- Its home is Setup > Sounds (UI/Sounds.lua).
 				Ref("toggle", "qol.questTimerSound", { label = L["Sound"], child = true }),
 			},
 		},

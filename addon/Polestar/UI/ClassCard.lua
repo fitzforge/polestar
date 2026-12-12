@@ -76,7 +76,7 @@ end
 -- "compact" (a smaller ring, no trip or note) or "off" (no card: the accept
 -- reads as a row like any other).
 local function mode() return look("mode", "full") end
-local function compact() return mode() == "compact" or (ns.Get("ui.compact") and true or false) end
+local function compact() return mode() == "compact" or ((ns.Get("ui.compact") or ns.Get("ui.minimal")) and true or false) end
 local function stripe() return tonumber(look("stripe", STRIPE)) or STRIPE end
 
 ---------------------------------------------------------------------------
@@ -486,10 +486,10 @@ local function rewardHit(c)
 		if kind == "item" then W.ItemTip(self, id, nil, place) else W.SpellTip(self, id, nil, place) end
 	end)
 	b:SetScript("OnLeave", function(self) W.HideTooltip(self) end)
-	b:SetScript("OnClick", function()
+	b:SetScript("OnClick", ns.Hook("click ClassCard b", function()
 		local kind, id = CC.TipOf(c.psReward)
 		if kind == "item" then W.ItemClick(id) elseif kind == "spell" then W.SpellClick(id) end
-	end)
+	end))
 	return b
 end
 

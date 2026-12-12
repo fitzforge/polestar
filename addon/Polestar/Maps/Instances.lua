@@ -193,7 +193,7 @@ local function leave()
 end
 
 local function situation()
-	if not ns.Get("maps.instances") then
+	if (ns.LiteMode and ns.LiteMode()) or not ns.Get("maps.instances") then
 		leave()
 		return
 	end
@@ -404,7 +404,7 @@ end
 
 -- Not while Polestar is hidden: the frame goes with it and its ticker stops.
 local function wanted()
-	if not (ns.Get("maps.instances") and ns.Get("maps.instanceDisplay")) or ns.Hidden() then return false end
+	if (ns.LiteMode and ns.LiteMode()) or not (ns.Get("maps.instances") and ns.Get("maps.instanceDisplay")) or ns.Hidden() then return false end
 	-- In a fight or inside an instance, as the player asked (Options > Trackers).
 	local TR = trackers()
 	if TR and not TR.Allowed("instances") then return false end

@@ -69,6 +69,7 @@ test('a label on two lines makes its row taller, and the half beside it as tall'
 test('Move is a glyph in the extras column, and the label sits beside its control', () => {
 	const out = runAddon({
 		stubs: ['stub_ui.lua'],
+		saved: { Polestar: 'PolestarDB = { settings = {}, optionsLayout = "classic" }' },
 		addons: [{ name: 'Polestar', files: ALL }],
 		script: `Polestar.UI.LoadOptions()
 			uistub.install()
@@ -87,7 +88,9 @@ test('Move is a glyph in the extras column, and the label sits beside its contro
 			-- A half too narrow for the label column: the control back on the right edge.
 			Polestar.Widgets.LayoutRow(w, 300)
 			local np, nx = at()
-			emit({ glyph = m.psMove == true, text = rawget(m, "Text") ~= nil, icon = tostring(m.Icon:GetTexture()), inExtras = inExtras,
+			Polestar.Widgets.LayoutRow(w, 540)
+			local midLabel = w.Label:GetWidth()
+			emit({ midLabel = midLabel, glyph = m.psMove == true, text = rawget(m, "Text") ~= nil, icon = tostring(m.Icon:GetTexture()), inExtras = inExtras,
 				wide = wide, narrow = { np, nx } })`,
 	}).emitted[0];
 	assert.equal(out.glyph, true, 'Move is the extras column\'s glyph');
@@ -95,10 +98,11 @@ test('Move is a glyph in the extras column, and the label sits beside its contro
 	assert.match(out.icon, /move$/, 'it draws the move glyph');
 	assert.equal(out.inExtras, true, 'it stands with the row\'s extras');
 	const { width, track, move, label, switchW } = out.wide;
-	assert.equal(label, 196, 'the label takes its 196px column');
+	assert.equal(label, 248, 'a wide half gives the label its 248px column, so long names keep one line');
+	assert.equal(out.midLabel, 196, 'a half under 560px keeps the 196px column');
 	assert.equal(track[0], 'RIGHT');
 	const controlLeft = width + track[1] - switchW;
-	assert.equal(controlLeft, 16 + 196 + 10, 'the switch stands 10px after the label column');
+	assert.equal(controlLeft, 16 + 248 + 10, 'the switch stands 10px after the label column');
 	assert.equal(move[0], 'LEFT');
 	assert.ok(move[1] > controlLeft + 168, `Move stands right of the control zone (${move[1]})`);
 	assert.ok(move[1] + 20 <= width - 16, 'and inside the half');
@@ -108,6 +112,7 @@ test('Move is a glyph in the extras column, and the label sits beside its contro
 test('sidebar icons are unique: no two pages of the settings window share a glyph', () => {
 	const out = runAddon({
 		stubs: ['stub_ui.lua'],
+		saved: { Polestar: 'PolestarDB = { settings = {}, optionsLayout = "classic" }' },
 		addons: [{ name: 'Polestar', files: ALL }],
 		script: `Polestar.UI.LoadOptions()
 			uistub.install()
@@ -141,6 +146,7 @@ test('a card title is the heading 1px larger, and the window has no first-open h
 test('a card title takes the skin\'s cardTitle colour: brightened text by default, Hearth\'s gold title', () => {
 	const out = runAddon({
 		stubs: ['stub_ui.lua'],
+		saved: { Polestar: 'PolestarDB = { settings = {}, optionsLayout = "classic" }' },
 		addons: [{ name: 'Polestar', files: ALL }],
 		script: `Polestar.UI.LoadOptions()
 			uistub.install()

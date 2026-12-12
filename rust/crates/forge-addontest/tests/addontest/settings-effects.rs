@@ -887,7 +887,7 @@ fn general() {
 	check("general");
 }
 
-// Every sound Polestar plays has its switch on Setup > General > Sounds (Polestar_Options/UI/Sounds.lua), in this
+// Every sound Polestar plays has its switch on Setup > Sounds (Polestar_Options/UI/Sounds.lua), in this
 // order, after "Polestar sounds" (ui.sounds), the section's first row. The flight arcade's games keep the sound
 // switch in each game.
 const SOUNDS: &[&str] = &[
@@ -957,7 +957,7 @@ fn polestar_sounds_off_silences_every_sound() {
 			assert(Polestar.UI.LoadOptions())
 			local out = {}
 			for _, spec in ipairs(Polestar.Widgets.OptionsRegistry) do
-				if spec.page == "General" and spec.section == "Sounds" then
+				if spec.key == "sounds" and spec.section == "Sounds" then
 					for _, c in ipairs(spec.controls) do if not rawget(c, "ref") then out[#out + 1] = c.key end end
 				end
 			end
@@ -994,7 +994,7 @@ fn polestar_sounds_off_silences_every_sound() {
 	let mut want = vec!["ui.sounds"];
 	want.extend_from_slice(SOUNDS);
 	if rows != json!(want) {
-		wrong.push(format!("Setup > General > Sounds holds {rows}, not Polestar sounds then every sound's switch {want:?}"));
+		wrong.push(format!("Setup > Sounds holds {rows}, not Polestar sounds then every sound's switch {want:?}"));
 	}
 	assert!(wrong.is_empty(), "{}", wrong.join("\n"));
 }

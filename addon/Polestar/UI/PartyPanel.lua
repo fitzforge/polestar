@@ -54,6 +54,7 @@ end
 
 -- The rows to show (Party.Roster), or false when the panel should not show.
 local function wanted()
+	if ns.LiteMode and ns.LiteMode() then return false end
 	local P = ns.Party
 	if not (ns.Get("party.panel") and P and P.IsLive and P.IsLive()) then return false end
 	if not ns.GuideShown() then return false end
@@ -98,10 +99,10 @@ local function row(F, i)
 		F.rows[i] = r
 		return r
 	end
-	r:SetScript("OnClick", function(self)
+	r:SetScript("OnClick", ns.Hook("click PartyPanel r", function(self)
 		local P = ns.Party
 		if self.psUnit and P and P.PointAt then P.PointAt(self.psUnit) end
-	end)
+	end))
 	r:SetScript("OnEnter", function(self)
 		local where = self.psUnit and ns.Compat.GetUnitMapPosition(self.psUnit)
 		W.Tooltip(self, "ANCHOR_RIGHT", self.psName or "", {

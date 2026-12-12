@@ -172,7 +172,7 @@ local function unskipLink(r, onClick)
 	b.Label:SetText(L["Unskip it"])
 	b.Label:SetPoint("RIGHT", b, "RIGHT", 0, 0)
 	b:SetSize(floor(b.Label:GetStringWidth() + 0.5) + 4, TAB_H)
-	b:SetScript("OnClick", onClick)
+	b:SetScript("OnClick", ns.Hook("click StepList b", onClick))
 	b:SetScript("OnEnter", function(self)
 		W.Color(self.Label, "text")
 		local G = GF()
@@ -185,6 +185,26 @@ local function unskipLink(r, onClick)
 	end)
 	b:Hide()
 	return b
+end
+
+-- Optional controls share this placeholder until a card first needs them.
+local HIDDEN = { IsShown = function() return false end, Hide = function() end, SetShown = function() end }
+local function unskipClick(self)
+	local E = ns.Engine
+	local fix = self.psFix
+	-- A quest's unskip redraws the list through PLAYER_UNSKIPPED_QUEST.
+	if fix then
+		W.HideTooltip(self)
+		if UI.UnskipLeftOut(fix) and fix.step then SL.Refresh() end
+	elseif self.psQuest and E and E.SkipQuest then E.SkipQuest(self.psQuest, false)
+	elseif self.psStep and E and E.Unskip then E.Unskip(self.psStep); SL.Refresh() end
+end
+local function ensureUnskip(r, g)
+	if g.Unskip == HIDDEN then
+		g.Unskip = unskipLink(r, unskipClick)
+		g.Unskip.psTip = L["Bring it back"]
+	end
+	return g.Unskip
 end
 
 local function row(i)
@@ -213,30 +233,12 @@ local function row(i)
 	r.Tab:SetJustifyH("LEFT")
 	r.Tab:SetWordWrap(false)
 	r.Tab:SetMaxLines(1)
-	r.Live = T(r, "caption", "accent")
-	r.Live:SetText(ns.Upper(L["Live"]))
-	r.Live:Hide()
-	-- A step the player skipped: Unskip in the header's right end, where
-	-- LIVE stands on the live step (Engine.Unskip).
-	r.Unskip = unskipLink(r, function(self)
-		local E = ns.Engine
-		if self:GetParent().psIndex and E and E.Unskip then E.Unskip(self:GetParent().psIndex) end
-		SL.Refresh()
-	end)
+	r.Live, r.Head, r.More = HIDDEN, HIDDEN, HIDDEN
 	r.G = {} -- the goal lines, made as a step needs them
-	-- A skill range's heading, over the card (outside it).
-	r.Head = T(r, "caption", "textMuted")
-	r.Head:SetJustifyH("LEFT")
-	r.Head:SetWordWrap(false)
-	r.Head:SetMaxLines(1)
-	r.Head:Hide()
-	r.More = T(r, "small", "textMuted")
-	r.More:SetJustifyH("LEFT")
-	r.More:Hide()
 	r.Tick = W.Tex(r, "ARTWORK", "check", "success")
 	r.Tick:SetSize(12, 12)
 	r.Tick:Hide()
-	r:SetScript("OnClick", function(self, button)
+	r:SetScript("OnClick", ns.Hook("click StepList r", function(self, button)
 		if not self.psIndex then return end
 		if button == "RightButton" then
 			-- In Free mode (Lookup/Free.lua) a quest's card: pin it first or leave it out.
@@ -248,9 +250,13 @@ local function row(i)
 			end
 			return
 		end
+		local E = ns.Engine
+		local before = E and E.GetStepIndex and E.GetStepIndex()
+		SL.open, SL.height, SL.sig, SL.opened = false, nil, nil, false
 		GF().LookAt(self.psIndex)
-		SL.Toggle(false)
-	end)
+		local after = E and E.GetStepIndex and E.GetStepIndex()
+		if after == before then GF().Render() end
+	end))
 	r:SetScript("OnEnter", function(self)
 		local G = GF()
 		if self.psRun then
@@ -291,22 +297,7 @@ local function line(r, j)
 	g.Text:SetMaxLines(3)
 	g.Text:SetJustifyH("LEFT")
 	g.Text:SetJustifyV("TOP")
-	-- A profession guide's count ("0/20"), in a column at the line's right end, never inline (a wrap splits it).
-	g.Count = T(r, "label", "textDim")
-	g.Count:SetJustifyH("RIGHT")
-	g.Count:Hide()
-	-- A skipped quest's way back, at the line's right end (Engine.SkipQuest).
-	g.Unskip = unskipLink(r, function(self)
-		local E = ns.Engine
-		local fix = self.psFix
-		-- A quest's unskip redraws the list through PLAYER_UNSKIPPED_QUEST.
-		if fix then
-			W.HideTooltip(self)
-			if UI.UnskipLeftOut(fix) and fix.step then SL.Refresh() end
-		elseif self.psQuest and E and E.SkipQuest then E.SkipQuest(self.psQuest, false)
-		elseif self.psStep and E and E.Unskip then E.Unskip(self.psStep); SL.Refresh() end
-	end)
-	g.Unskip.psTip = L["Bring it back"]
+	g.Count, g.Unskip = HIDDEN, HIDDEN
 	r.G[j] = g
 	return g
 end
@@ -338,6 +329,24 @@ local function entries(v)
 		end
 	end
 	return list
+end
+
+local function showLines(r, n, more)
+	for j = 1, #r.G do
+		r.G[j].Icon:SetShown(j <= n)
+		r.G[j].Text:SetShown(j <= n)
+		r.G[j].Unskip:SetShown(j <= n and r.G[j].psUnskip == true)
+		r.G[j].Count:SetShown(j <= n and r.G[j].psCnt ~= nil)
+	end
+	r.psN = n
+	if more > 0 then
+		if r.More == HIDDEN then
+			r.More = T(r, "small", "textMuted")
+			r.More:SetJustifyH("LEFT")
+		end
+		r.More:SetText(string.format(L["+%d more"], more))
+	end
+	r.More:SetShown(more > 0)
 end
 
 -- Paint card r from step i's view v. -> a key of what it says
@@ -383,13 +392,18 @@ local function fillRow(r, v, i, live, at)
 	local mark, reason = UI.StepMark(v, guide and guide.steps and guide.steps[i])
 	r.Tab:SetText(no .. " \194\183 " .. (mark and (UI.StepMarkGlyph(mark) .. " ") or "") .. title)
 	W.Color(r.Tab, gone and "textMuted" or (i == live and "accent" or "textMuted"))
+	if i == live and not one and r.Live == HIDDEN then
+		r.Live = T(r, "caption", "accent")
+		r.Live:SetText(ns.Upper(L["Live"]))
+		r.Live:SetPoint("TOPRIGHT", r, "TOPRIGHT", -PX, -PT)
+	end
 	r.Live:SetShown(i == live and not one)
 	local why = {}
 	if mark then why[1] = { UI.StepMarkGlyph(mark) .. " " .. reason, Theme.TipColor(mark == "group" and "warning" or "textDim") } end
 	r.psWhy = why
-	r.Unskip:SetShown(false)
-	r.Unskip.psTip = L["Bring it back"]
-	for _, g in ipairs(r.G) do g.Unskip.psFix = nil end
+	for _, g in ipairs(r.G) do
+		if g.Unskip ~= HIDDEN then g.Unskip.psFix = nil end
+	end
 	local n, more, key = 0, 0, { (mine or back) and "unskip" or "" }
 	-- A profession guide's gathering step is one line, its action in its title's words with the count and what it
 	-- yields as its icon (as the step card's action row: KindCraft's GatherTitle and GatherItem), never a title over a
@@ -423,7 +437,17 @@ local function fillRow(r, v, i, live, at)
 		W.Color(g.Text, "textMuted")
 		key[1] = passed .. (back and "|unskip" or "")
 	end
-	for _, goal in ipairs((mine or passed) and {} or list) do
+	if one then
+		for _, goal in ipairs(list) do
+			if not goal.psPerson and goal.status == "skipped" and goal.unavailableText then
+				local qskip = goal.quest and E.IsQuestSkipped and E.IsQuestSkipped(goal.quest) or false
+				if not (qskip or goal.dismissed or v.skipped == true) then
+					why[#why + 1] = { UI.PlainGoalText(UI.ReadingGoal(v, goal)) .. ": " .. goal.unavailableText, Theme.TipColor("textDim") }
+				end
+			end
+		end
+	end
+	for _, goal in ipairs((one or mine or passed) and {} or list) do
 		if only and not mySkip(goal) then
 			-- Folded: only the player's skips show.
 		elseif n >= MAX_LINES then
@@ -462,7 +486,12 @@ local function fillRow(r, v, i, live, at)
 			end
 			g.Icon:SetTexture(done and Theme.Media("check") or (skip and Theme.Media("skip")) or Theme.VerbIcon(goal.t))
 			W.Color(g.Icon, done and "success" or (skip and "accent" or (off and "textMuted" or "textDim")), (done and gone) and 0.6 or 1)
-			g.Unskip.psQuest, g.Unskip.psStep = qskip and goal.quest or nil, nil
+			if qskip then
+				local u = ensureUnskip(r, g)
+				u.psQuest, u.psStep = goal.quest, nil
+			elseif g.Unskip ~= HIDDEN then
+				g.Unskip.psQuest, g.Unskip.psStep = nil, nil
+			end
 			g.psUnskip = qskip and true or nil
 			local text = (gone and not done) and UI.PlainGoalText(goal) or UI.GoalLine(goal, nil, nil, prof)
 			if gather and goal.t == "skill" and not titled then
@@ -491,14 +520,20 @@ local function fillRow(r, v, i, live, at)
 			-- A profession guide's count in its column (none once done: the tick says it).
 			local cnt = prof and not (done or skip or gone) and goal.progress ~= false and UI.GoalProgress(goal) or nil
 			g.psCnt = cnt
-			g.Count:SetText(cnt or "")
+			if cnt then
+				if g.Count == HIDDEN then
+					g.Count = T(r, "label", "textDim")
+					g.Count:SetJustifyH("RIGHT")
+				end
+				g.Count:SetText(cnt)
+			end
 			g.Text:SetText(text)
 			key[n] = text .. (qskip and "|unskip" or "") .. (cnt or "")
 		end
 	end
 	-- A step without goals: its summary under its first verb (none when the
 	-- title already says its one goal).
-	if n == 0 and not said then
+	if n == 0 and not said and not one then
 		n = 1
 		local g = line(r, 1)
 		g.psUnskip = nil
@@ -538,7 +573,8 @@ local function fillRow(r, v, i, live, at)
 			r.psOne = false
 			n = n + 1
 			local g = line(r, n)
-			g.psUnskip, g.Unskip.psFix = true, fix
+			g.psUnskip = true
+			ensureUnskip(r, g).psFix = fix
 			g.Icon:SetTexture(Theme.Media("skip"))
 			W.Color(g.Icon, "textMuted")
 			g.Text:SetText(o.text)
@@ -556,17 +592,10 @@ local function fillRow(r, v, i, live, at)
 	if (mine or back) and n > 0 then
 		local g = r.G[1]
 		g.psUnskip = true
-		g.Unskip.psQuest, g.Unskip.psStep = nil, i
+		local u = ensureUnskip(r, g)
+		u.psQuest, u.psStep = nil, i
 	end
-	for j = 1, #r.G do
-		r.G[j].Icon:SetShown(j <= n)
-		r.G[j].Text:SetShown(j <= n)
-		r.G[j].Unskip:SetShown(j <= n and r.G[j].psUnskip == true)
-		r.G[j].Count:SetShown(j <= n and r.G[j].psCnt ~= nil)
-	end
-	r.psN = n
-	r.More:SetText(more > 0 and string.format(L["+%d more"], more) or "")
-	r.More:SetShown(more > 0)
+	showLines(r, n, more)
 	r.Tick:SetShown(v.status == "done" and not held and not mine)
 	r.Mark:SetShown(i == live)
 	r.View:SetShown(i == at)
@@ -574,6 +603,12 @@ local function fillRow(r, v, i, live, at)
 	-- The skill range this card starts (Fill sets psHead: the step's section
 	-- when the card before it is under another one).
 	local head = r.psHead
+	if head and r.Head == HIDDEN then
+		r.Head = T(r, "caption", "textMuted")
+		r.Head:SetJustifyH("LEFT")
+		r.Head:SetWordWrap(false)
+		r.Head:SetMaxLines(1)
+	end
 	r.Head:SetShown(head ~= nil)
 	if head then
 		r.Head:SetText(head.title)
@@ -595,7 +630,6 @@ local function fillSkipped(r, run)
 	W.Color(r.Tab, "textMuted")
 	r.psSummary = #run.steps == 1 and L["This step does not apply to you now"] or string.format(L["These %d steps do not apply to you now"], #run.steps)
 	r.Live:Hide()
-	r.Unskip:Hide()
 	r.Head:Hide()
 	local n, more, key = 0, 0, { r.Tab:GetText() }
 	for _, why in ipairs(run.whys) do
@@ -612,15 +646,7 @@ local function fillSkipped(r, run)
 			key[#key + 1] = why
 		end
 	end
-	for j = 1, #r.G do
-		r.G[j].Icon:SetShown(j <= n)
-		r.G[j].Text:SetShown(j <= n)
-		r.G[j].Unskip:SetShown(j <= n and r.G[j].psUnskip == true)
-		r.G[j].Count:SetShown(j <= n and r.G[j].psCnt ~= nil)
-	end
-	r.psN = n
-	r.More:SetText(more > 0 and string.format(L["+%d more"], more) or "")
-	r.More:SetShown(more > 0)
+	showLines(r, n, more)
 	r.Tick:Hide()
 	r.Mark:Hide()
 	r.View:Hide()
@@ -659,16 +685,23 @@ function SL.Fill()
 	local names = ns.Names and ns.Names.revision or 0
 	-- Skip grey quests and the level change what a card says is left out (Engine.LeftOutHere).
 	local level = (ns.Compat.GetPlayerInfo() or {}).level or 0
-	local sig = table.concat({ guide.id or "", count, at or 0, live or 0, done or 0, total or 0, names, table.concat(gates, ","),
+	local sig = table.concat({ guide.id or "", count, live or 0, done or 0, total or 0, names, table.concat(gates, ","),
 		ns.Get("behavior.skipGrey") and 1 or 0, level, skippedKey() }, "|")
 	if sig == SL.sig then
-		for k = 1, 2 do
-			local i = k == 1 and live or (at ~= live and at)
-			local r = i and SL.rowOf and SL.rowOf[i]
-			local v = r and E.GetStepView(i)
-			if v then
-				local key = fillRow(r, v, i, live, at)
-				if key ~= r.psKey then r.psKey, SL.lsig = key, nil end
+		local prevAt = SL.at
+		SL.at = at
+		local seen
+		for k = 1, 3 do
+			local i = k == 1 and live or (k == 2 and prevAt) or at
+			if i and (not seen or not seen[i]) then
+				seen = seen or {}
+				seen[i] = true
+				local r = SL.rowOf and SL.rowOf[i]
+				local v = r and E.GetStepView(i)
+				if v then
+					local key = fillRow(r, v, i, live, at)
+					if key ~= r.psKey then r.psKey, SL.lsig = key, nil end
+				end
 			end
 		end
 		return
@@ -741,13 +774,9 @@ function SL.Layout(width, room, least)
 			r:SetPoint("TOPRIGHT", sc.Child, "TOPRIGHT", -IN, -y)
 			-- A card headed by its number alone (r.psNumCol) sets it in a 24-wide column on its first line.
 			local nc = (r.psNumCol and r.psN > 0) and 24 or 0
-			r.Tab:SetWidth(nc > 0 and nc or max(40, width - IN * 2 - PX * 2 - (r.Unskip:IsShown() and r.Unskip:GetWidth() + 8 or 34)))
-			r.Unskip:ClearAllPoints()
-			r.Unskip:SetPoint("TOPRIGHT", r, "TOPRIGHT", -PX, -(r.psOne and PT - 3 or PT) + 1)
+			r.Tab:SetWidth(nc > 0 and nc or max(40, width - IN * 2 - PX * 2 - 34))
 			r.Tab:ClearAllPoints()
 			r.Tab:SetPoint("TOPLEFT", r, "TOPLEFT", PX, -(r.psOne and PT - 3 or PT))
-			r.Live:ClearAllPoints()
-			r.Live:SetPoint("TOPRIGHT", r, "TOPRIGHT", -PX, -PT)
 			r.Tick:ClearAllPoints()
 			r.Tick:SetPoint("TOPRIGHT", r, "TOPRIGHT", -PX, -(r.psOne and PT - 2 or PT))
 			local ly = nc > 0 and PT or (PT + TAB_H + 3)
@@ -768,9 +797,11 @@ function SL.Layout(width, room, least)
 				g.Text:ClearAllPoints()
 				g.Text:SetPoint("TOPLEFT", r, "TOPLEFT", textX + nc, -ly)
 				local lh = g.Text:GetLineHeight()
-				g.Unskip:ClearAllPoints()
-				g.Unskip:SetPoint("TOPRIGHT", r, "TOPRIGHT", -PX, -ly + 1)
-				g.Unskip:SetHeight(lh + 2)
+				if g.Unskip ~= HIDDEN then
+					g.Unskip:ClearAllPoints()
+					g.Unskip:SetPoint("TOPRIGHT", r, "TOPRIGHT", -PX, -ly + 1)
+					g.Unskip:SetHeight(lh + 2)
+				end
 				g.Icon:ClearAllPoints()
 				g.Icon:SetPoint("TOPLEFT", r, "TOPLEFT", PX + nc, -(ly + floor(max(0, (lh - GLYPH) / 2) + 0.5)))
 				ly = ly + max(lh, floor(g.Text:GetStringHeight() + 0.5)) + LINE_GAP

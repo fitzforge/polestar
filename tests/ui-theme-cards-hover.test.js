@@ -3,7 +3,7 @@
 // - ThemePreview crops its guide window spotlight and window hotspot to the
 //   visible cut (`G.WindowBox`), never stretching down past the stage cut or
 //   over the "Guide window" caption underneath.
-// - W.Cards containers (such as Skin in Theme > Essentials) have no container
+// - W.Cards containers (such as Skin in Theme > Skin) have no container
 //   highlight wash and no blank-space OnEnter tooltip/preview focus; only
 //   individual cards highlight on hover and focus the preview.
 const { test } = require('node:test');
@@ -82,34 +82,44 @@ test('W.Cards container ignores blank-space hover while individual cards highlig
 		Polestar.Set("ui.optionsSize", { 1500, 900 })
 		Polestar.UI.ShowOptions()
 		stub.advance(0.5)
-		G.Select("theme", L["Essentials"])
+		G.Select("theme", L["Skin"])
 		local w
 		for c, row in pairs(O.view.cache or {}) do
 			if c.key == "ui.skin" then w = row break end
 		end
-		assert(w, "ui.skin row rendered on Theme > Essentials")
+		assert(w, "ui.skin row rendered on Theme > Skin")
 		local hasHighlightTex = false
 		for _, r in ipairs({ w:GetRegions() }) do
 			if r.GetDrawLayer and r:GetDrawLayer() == "HIGHLIGHT" then hasHighlightTex = true end
 		end
+		-- Entering/clicking a specific card highlights it cleanly.
+		local halo = w.psCardBy.halo
+		halo:GetScript("OnEnter")(halo)
+		local onCardHover = halo.psHover == true
+		halo:GetScript("OnLeave")(halo)
+		-- Gamepad A on the row itself still steps through skins.
+		local skinBefore = Polestar.Get("ui.skin")
+		w:Click("LeftButton")
+		local skinAfterClick = Polestar.Get("ui.skin")
+		-- On a page with a live preview (Arrow > Look), hovering a W.Cards card focuses the preview.
+		G.Select("arrow", L["Look"])
+		local aw
+		for c, row in pairs(O.view.cache or {}) do
+			if c.key == "nav.arrowStyle" then aw = row break end
+		end
+		assert(aw, "nav.arrowStyle row rendered on Arrow > Look")
 		local side = G._side()
 		local host
 		for _, c in ipairs({ side:GetChildren() }) do
 			if rawget(c, "psIsHost") and c:IsShown() then host = c end
 		end
 		local beforeLit = #(rawget(host, "psLitList") or {})
-		-- Entering/clicking a specific card lights it and focuses the preview cleanly.
-		local halo = w.psCardBy.halo
-		halo:GetScript("OnEnter")(halo)
-		local onCardHover = halo.psHover == true
+		local flat = aw.psCardBy.flat
+		flat:GetScript("OnEnter")(flat)
 		local onCardLit = #(rawget(host, "psLitList") or {})
-		halo:GetScript("OnLeave")(halo)
+		flat:GetScript("OnLeave")(flat)
 		stub.advance(0.25)
 		local afterLeaveLit = #(rawget(host, "psLitList") or {})
-		-- Gamepad A on the row itself still steps through skins.
-		local skinBefore = Polestar.Get("ui.skin")
-		w:Click("LeftButton")
-		local skinAfterClick = Polestar.Get("ui.skin")
 		emit({
 			hasHighlightTex = hasHighlightTex,
 			rowHasOnEnter = w:GetScript("OnEnter") ~= nil,
@@ -127,7 +137,7 @@ test('W.Cards container ignores blank-space hover while individual cards highlig
 	assert.equal(out.rowHasOnLeave, false, 'W.Cards container has no blank-space OnLeave handler');
 	assert.equal(out.beforeLit, 0, 'preview starts unlit');
 	assert.equal(out.onCardHover, true, 'hovering a card highlights that card');
-	assert.ok(out.onCardLit >= 2, 'hovering a Skin card focuses the preview surfaces');
+	assert.ok(out.onCardLit >= 1, 'hovering a card on a previewed page focuses the preview surfaces');
 	assert.equal(out.afterLeaveLit, 0, 'leaving the card turns preview lights off after grace');
 	assert.notEqual(out.skinAfterClick, out.skinBefore, 'clicking the cards row (gamepad A) still steps skins');
 });

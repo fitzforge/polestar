@@ -47,7 +47,7 @@ where the route comes from and why it goes the way it does. A fix that
 changes the route updates them too, so a later route refresh keeps it.
 Routes are refreshed by Polestar Forge (`forge build`, docs/FORGE.md), which
 starts from the guides' own order; an order players asked for that a
-refresh must keep gets its case in `tests/guides-reported.test.js` and the
+refresh must keep gets its case in `tests/guides-reported-*.test.js` and the
 same pair under `deliberate` in `data/route-fixes.json` (Forge's hard
 orders); a quest to always include or leave out goes under `overrides` in
 the same file (docs/forge/routes.md#11-overrides).
@@ -110,8 +110,8 @@ The rest of this step is for hand-edited guides.
 
 ## 4. Pin it with a test
 
-Add a case to `tests/guides-reported.test.js` (cave mouths go in
-`tests/guides-caves.test.js`). It checks what the player gets, such as the
+Add a case to the matching `tests/guides-reported-<area>.test.js` file (cave
+mouths go in `tests/guides-caves.test.js`). It checks what the player gets, such as the
 goal order or where the arrow leads, never the guide's wording. Name the
 report in the test's title, following the cases already there. On a
 hand-edited guide the test fails on the old guide and passes on the fixed
@@ -125,7 +125,7 @@ deliver it.
 ```sh
 forge guide lint
 polestar playtest --filter <guide file or id>
-node --test tests/guides-reported.test.js  # or tests/guides-caves.test.js for a cave mouth
+node --test "tests/guides-reported-*.test.js"  # or the matching area file, or tests/guides-caves.test.js for a cave mouth
 ```
 
 You don't need the whole suite; CI runs it on your pull request and tells
@@ -144,8 +144,8 @@ name it in `data/flow-diff-allow.json` with the reason the route is better
 that way for players (docs/ROUTE-FEEL.md, "Flow diff").
 
 **Commit the recompiled guides and their translation sync in the same pull
-request.** CI has no reference data and cannot compile guides, so a fix
-merged without them leaves `next` stale for every pull request after it.
+request when you have reference data.** CI checks guide translations and does
+not compile guides for a pull request, so a fix merged without them leaves `next` stale for every pull request after it.
 After your last guide edit (and after merging `next` into your branch):
 
 ```sh

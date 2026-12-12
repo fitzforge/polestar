@@ -688,6 +688,45 @@ emit(sq.hoverUnit(6, true))         -- GUID is a secret value (combat): no lines
 	assert_eq!(out[5], json!(["?"]));
 }
 
+// #5945: a kill in the data whose quest-log line does not name the mob (Kodo Roundup's "Kodos Tamed: 1/5" on an
+// Aged Kodo, tamed and talked to, never killed) reads as the log words it, not "Kill Aged Kodo"; a kill line that
+// names a group keeps its verb ("Gnolls slain"). "Kill <mob>" stays for a line that names the mob and a frFR kill
+// line (its verb a grammar escape). The words are the line the counts were read from, even once the log has moved on.
+#[test]
+fn a_mob_whose_objective_line_does_not_name_it_reads_as_the_quest_log_words_it_not_kill_5945() {
+	let db = fixture();
+	let out = run(
+		&db,
+		r#"
+local function hover(text)
+	w.accept(7, { { text = text, type = "monster", required = 10 } })
+	w.progress(7, 1, 3)
+	stub.advance(0.3)
+	local t = sq.hoverUnit(6)
+	w.abandon(7)
+	stub.advance(0.3)
+	return t[3]
+end
+emit({
+	hover("Kodos Tamed: 0/10"),
+	hover("Kobold Vermin slain: 0/10"),
+	hover("Gnolls slain: 0/10"),
+	hover("Vermines : 0/10 |4personnage tué:personnages tués;"),
+})
+-- The log's line swaps before the tracker reads it again (same total): the words stay those of the counts' line.
+w.accept(7, { { text = "Kodos Tamed: 0/10", type = "monster", required = 10 } })
+w.progress(7, 1, 3)
+stub.advance(0.3)
+w.log[7].objectives[1] = { text = "Large Candle: 2/10", type = "item", numRequired = 10, numFulfilled = 2, finished = false }
+stub.advance(0.01)
+emit(sq.hoverUnit(6)[3])
+"#,
+		"",
+	);
+	assert_eq!(out[0], json!(["  Kodos Tamed 3/10", "  Kill Kobold Vermin 3/10", "  Gnolls slain 3/10", "  Kill Kobold Vermin 3/10"]));
+	assert_eq!(out[1], json!("  Kodos Tamed 3/10"), "the words of the line the counts came from, not a later one's");
+}
+
 // #4945: a quest's name and its progress side by side on one double line made a mob's tooltip as wide as both
 // together. The progress goes on its own line under the name: no quest line is a double line, on a mob, an item,
 // an object or an NPC's own quests.
@@ -943,6 +982,49 @@ emit({ Q.IsItemNeeded(772) })
 	assert_eq!(out[3], json!([false]));
 }
 
+// An item a quest in the log hands over and no objective counts (A Lost Master,
+// 993, hands over the Enchanted Moonstalker Cloak, 5387, to take to Volcor) is
+// a quest item too: marked in the bags and kept from the sale and delete
+// guards while the quest is in the log, and free again once it leaves (#5557).
+#[test]
+fn an_item_a_quest_in_the_log_hands_over_is_flagged_while_the_quest_is_in_the_log_5557() {
+	let db = fixture();
+	let out = run(
+		&db,
+		r#"
+Q.AddChunk("quests", 993, 993, "\n993\t'A Lost Master;20;10;77;;1;3693;3692;;986;;;1439;;;;;1;5387\n")
+Polestar.Fire("QUESTDB_LOADED"); stub.advance(0.3)
+GetCursorInfo = function() return "item", 5387 end
+local function deleteText()
+	local text = { s = "Do you want to destroy Enchanted Moonstalker Cloak?" }
+	function text:GetText() return self.s end
+	function text:SetText(v) self.s = v end
+	function text:GetStringHeight() return 12 end
+	local dialog = { text = text, h = 100 }
+	function dialog:GetHeight() return self.h end
+	function dialog:SetHeight(h) self.h = h end
+	StaticPopup_FindVisible = function() return dialog end
+	Q.AddDeleteWarning("DELETE_GOOD_ITEM")
+	return (text.s:gsub("|c%x%x%x%x%x%x%x%x", ""):gsub("|r", ""):gsub("\n", "/"))
+end
+emit({ Q.IsItemNeeded(5387), Q.BagMarkShown(5387), deleteText() })
+w.accept(993); stub.advance(0.3)
+emit({ Q.IsItemNeeded(5387), Q.BagMarkShown(5387), Q.ObjectivesForItem(5387) == nil, deleteText() })
+w.turnIn(993); stub.advance(0.3)
+emit({ Q.IsItemNeeded(5387), Q.BagMarkShown(5387), deleteText() })
+"#,
+		"w.complete({ 986 })",
+	);
+	let plain = "Do you want to destroy Enchanted Moonstalker Cloak?";
+	assert_eq!(out[0], json!([false, false, plain]), "not in the log: the cloak is not a quest's");
+	assert_eq!(
+		out[1],
+		json!([true, true, true, format!("{plain}//Needed for: “A Lost Master”")]),
+		"A Lost Master in the log: marked and named on the delete dialog, though no objective counts the cloak"
+	);
+	assert_eq!(out[2], json!([false, false, plain]), "handed in: the mark and the line go");
+}
+
 // The guide-ahead list reads from the live step (not the one on screen),
 // leaves out steps that are not for this character, shows how many the bags
 // hold, and hiding the bag marks does not turn off the guards that ask it.
@@ -1035,9 +1117,11 @@ emit({ Q.IsItemNeeded(4536), sq.hoverItem(4536), deleteText() })
 	// The apples' count is the data's: 4 in a build that has it (Forever's quest data), else the objective reads 1/1.
 	let quests: Value = serde_json::from_str(&std::fs::read_to_string(root().join("data/forever/quests.json")).unwrap()).unwrap();
 	let n = quests["91736"]["objectives"][0]["count"].as_u64().unwrap_or(1).min(4);
+	// Its tooltip line reads the quest's level first (#4477), the data's, when the data has one.
+	let level = quests["91736"]["level"].as_u64().filter(|l| *l > 0).map(|l| format!("[{l}] ")).unwrap_or_default();
 	assert_eq!(
 		out[0],
-		json!([true, ["?", format!("Applejack Still{mark}:"), format!("  {n}/{n} (not accepted)")], "Do you want to destroy Shiny Red Apple?//Needed for: “Applejack Still”"]),
+		json!([true, ["?", format!("{level}Applejack Still{mark}:"), format!("  {n}/{n} (not accepted)")], "Do you want to destroy Shiny Red Apple?//Needed for: “Applejack Still”"]),
 		"bought at the Stonefield Farm: the still ahead needs them"
 	);
 	assert_eq!(out[1], json!([true]), "at the still");

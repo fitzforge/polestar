@@ -488,7 +488,9 @@ end
 -- picture's size (a registered control's `art`), W.CARD_W - 2 x W.CARD_ART
 -- else; opts.grid = true: the cards share the row's width, as many a line
 -- as fit at opts.art's width or more (up to GRID_MAX), the picture keeping
--- opts.art's proportions.
+-- opts.art's proportions. opts.onCardRight(value) -> true: a right-click on
+-- a card is the row's own (a saved setup's delete), not the default put back.
+-- A choice's remove(value): a trash button in its card's corner on hover.
 ---------------------------------------------------------------------------
 
 local CARD_W, CARD_ART, CARD_NAME, CARD_GAP = 156, 88, 30, 12
@@ -525,16 +527,38 @@ local function cardEnter(card)
 	card.psHover = true
 	paintCard(card)
 	simpleTip(card)
+	if card.Remove and card.psRemove then card.Remove:Show() end
 	local row = card.psRow
 	if row and row.psOnCardEnter then row.psOnCardEnter(card) end
 end
 
 local function cardLeave(card)
+	-- Onto its trash button: still the card's hover.
+	if card.Remove and card.Remove:IsShown() and card.Remove:IsMouseOver() then return end
 	card.psHover = nil
 	paintCard(card)
 	hideTip(card)
+	if card.Remove then card.Remove:Hide() end
 	local row = card.psRow
 	if row and row.psOnCardLeave then row.psOnCardLeave(card) end
+end
+
+-- A card that can go (ch.remove, a saved setup): a trash button in its
+-- corner while the pointer is on it; a click calls ch.remove(value).
+local function removeButton(card)
+	local b = W.IconButton(card, "trash", 22, L["Delete"], function(self)
+		local c = self:GetParent()
+		if c.psRemove and W.Enabled(c.psRow) then c.psRemove(c.psValue) end
+	end, 13)
+	W.Fill(b, "panel", "BACKGROUND")
+	b:SetPoint("TOPRIGHT", card, "TOPRIGHT", -5, -5)
+	b:SetFrameLevel(card.Art:GetFrameLevel() + 6)
+	b.psOnLeave = function(self)
+		local c = self:GetParent()
+		if not c:IsMouseOver() then cardLeave(c) end
+	end
+	b:Hide()
+	return b
 end
 
 local function pickCard(row, value)
@@ -558,7 +582,10 @@ end
 local function cardClick(card, button)
 	local row = card.psRow
 	if not W.Enabled(row) then return end
-	if button == "RightButton" then return resetCards(row) end
+	if button == "RightButton" then
+		if row.psCardRight and row.psCardRight(card.psValue) then return end
+		return resetCards(row)
+	end
 	if card.psOff then return end
 	pickCard(row, card.psValue)
 end
@@ -606,6 +633,7 @@ local function cardFor(row, ch)
 	tag.Text:SetPoint("CENTER", tag, "CENTER", 0, 0)
 	tag:Hide()
 	card.Tag = tag
+	card.Remove = removeButton(card)
 	card.psRow, card.psValue = row, ch.value
 	card:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 	card:SetScript("OnClick", cardClick)
@@ -706,6 +734,8 @@ local function cardsBelow(row, width, y)
 			card.Note:SetShown(noted)
 			card.Note:SetWidth(max(1, min(noteRoom, math.ceil(textWidth(card.Note)))))
 			card.psOff = cardOff(ch)
+			card.psRemove = ch.remove
+			if not ch.remove then card.Remove:Hide() end
 			local lines = {}
 			if ch.tip then lines[#lines + 1] = ch.tip end
 			if note ~= "" then lines[#lines + 1] = note end
@@ -733,7 +763,7 @@ end
 function W.Cards(parent, label, path, choices, desc, opts)
 	local row = settingRow(parent, label, desc, true)
 	row.psChoices = choices
-	row.psGet, row.psSet = opts and opts.get, opts and opts.set
+	row.psGet, row.psSet, row.psCardRight = opts and opts.get, opts and opts.set, opts and opts.onCardRight
 	-- opts.art = { w, h }: bigger pictures (the skin cards' miniatures);
 	-- opts.grid: the cards share the row's width (cardsBelow).
 	if opts and type(opts.art) == "table" then row.psCardW, row.psCardArt = opts.art[1] + 2, opts.art[2] end
@@ -753,6 +783,226 @@ function W.Cards(parent, label, path, choices, desc, opts)
 		end
 	end)
 	row.Refresh = cardsRefresh
+	return W.Bind(row, path)
+end
+
+-- An order: a list's parts top to bottom, a comma list in the setting (super
+-- compact's ui.minimalOrder), one line each under the label: a grip, the
+-- name, an eye, up and down. A line drags to its new place, or its arrows move
+-- it a step; its eye hides the part (its name after "-" in the setting) or
+-- shows it again; right-click on the row, the default order. A fixed item (the
+-- goal) has no grip, eye or arrows and never moves itself: the others move over
+-- or under it.
+local ORDER_H, ORDER_GAP, ORDER_W = 24, 2, 300
+
+-- The setting's names in its order, an unknown or repeated one left out, a
+-- missing one after the rest in the items' order. -> the names, the hidden ones as a set
+local function orderList(row)
+	local out, seen, hidden = {}, {}, {}
+	for k in tostring(ns.Get(row.psPath) or ""):gmatch("[^,%s]+") do
+		local off = k:sub(1, 1) == "-"
+		if off then k = k:sub(2) end
+		local it = row.psNames[k]
+		if it and not seen[k] then
+			seen[k] = true; out[#out + 1] = k
+			if off and not it.fixed then hidden[k] = true end
+		end
+	end
+	for _, it in ipairs(row.psItems) do
+		if not seen[it.value] then out[#out + 1] = it.value end
+	end
+	return out, hidden
+end
+
+local function orderSave(row, list, hidden)
+	local t = {}
+	for i, k in ipairs(list) do t[i] = hidden[k] and "-" .. k or k end
+	ns.Set(row.psPath, table.concat(t, ","))
+end
+
+-- The part at `from` moved to `to` (1 .. n), saved.
+local function orderMove(row, from, to)
+	local list, hidden = orderList(row)
+	if not W.Enabled(row) or from == to or to < 1 or to > #list or not list[from] then return end
+	table.insert(list, to, table.remove(list, from))
+	orderSave(row, list, hidden)
+end
+
+-- Part k hidden, or shown again, saved.
+local function orderEye(row, k)
+	local list, hidden = orderList(row)
+	if not W.Enabled(row) or row.psNames[k].fixed then return end
+	hidden[k] = not hidden[k] or nil
+	orderSave(row, list, hidden)
+end
+
+-- Where the dragged line lands: after every other line whose middle is over the pointer.
+local function orderTarget(row, from)
+	local _, cy = GetCursorPosition()
+	cy = cy / row:GetEffectiveScale()
+	local to = 1
+	for i, k in ipairs(row.psOrder) do
+		local line = row.psLineBy[k]
+		if i ~= from and line:GetTop() and (line:GetTop() + line:GetBottom()) / 2 > cy then to = to + 1 end
+	end
+	return to
+end
+
+-- The accent mark between the lines where the dragged one would land.
+local function orderTrack(row)
+	local d = row.psDragging
+	if not d then return end
+	local to = orderTarget(row, d)
+	local others = {}
+	for i, k in ipairs(row.psOrder) do if i ~= d then others[#others + 1] = row.psLineBy[k] end end
+	local mark = row.psDrop
+	mark:ClearAllPoints()
+	local at = others[to]
+	if at then
+		mark:SetPoint("BOTTOMLEFT", at, "TOPLEFT", 0, 0)
+		mark:SetPoint("BOTTOMRIGHT", at, "TOPRIGHT", 0, 0)
+	elseif others[#others] then
+		mark:SetPoint("TOPLEFT", others[#others], "BOTTOMLEFT", 0, 0)
+		mark:SetPoint("TOPRIGHT", others[#others], "BOTTOMRIGHT", 0, 0)
+	end
+	mark:Show()
+end
+
+local function orderDragStop(line)
+	local row = line.psRow
+	local d = row.psDragging
+	if not d then return end
+	row.psDragging = nil
+	row:SetScript("OnUpdate", nil)
+	row.psDrop:Hide()
+	line:SetAlpha(1)
+	orderMove(row, d, orderTarget(row, d))
+end
+
+local function orderLine(row, it)
+	local line = row.psLineBy[it.value]
+	if line then return line end
+	line = CreateFrame("Button", nil, row)
+	line.psRow, line.psValue = row, it.value
+	line:SetHeight(ORDER_H)
+	Theme.Border(line, Theme.Wash("border"))
+	hoverTexture(line)
+	line.Grip = line:CreateTexture(nil, "ARTWORK")
+	line.Grip:SetTexture(Theme.Media("move"))
+	line.Grip:SetSize(12, 12)
+	line.Grip:SetPoint("LEFT", line, "LEFT", 8, 0)
+	W.Color(line.Grip, "textDim")
+	line.Name = W.Text(line, "label", it.fixed and "accent" or "text")
+	line.Name:SetPoint("LEFT", line, "LEFT", 28, 0)
+	line.Name:SetText(it.text)
+	line.Down = W.IconButton(line, "chevron-down", 20, L["Move down"], function(self)
+		orderMove(row, self:GetParent().psIndex, self:GetParent().psIndex + 1)
+	end, 12)
+	line.Down:SetPoint("RIGHT", line, "RIGHT", -2, 0)
+	line.Up = W.IconButton(line, "chevron-up", 20, L["Move up"], function(self)
+		orderMove(row, self:GetParent().psIndex, self:GetParent().psIndex - 1)
+	end, 12)
+	line.Up:SetPoint("RIGHT", line.Down, "LEFT", -2, 0)
+	line.Eye = W.IconButton(line, "eye", 20, L["Show or hide"], function(self)
+		orderEye(row, self:GetParent().psValue)
+	end, 12)
+	line.Eye:SetPoint("RIGHT", line.Up, "LEFT", -6, 0)
+	line.Name:SetPoint("RIGHT", line.Eye, "LEFT", -4, 0)
+	line.psTip, line.psTipLines = it.text, it.tip and { it.tip } or nil
+	line.psFixed = it.fixed or nil
+	if it.fixed then
+		line.Grip:Hide()
+		line.Eye:Hide()
+		line.Up:Hide()
+		line.Down:Hide()
+	end
+	line:SetScript("OnEnter", simpleTip)
+	line:SetScript("OnLeave", hideTip)
+	line:RegisterForClicks("RightButtonUp")
+	line:SetScript("OnClick", function() if W.Enabled(row) then W.ResetSetting(row.psPath) end end)
+	line:RegisterForDrag("LeftButton")
+	line:SetScript("OnDragStart", function(self)
+		if self.psFixed or not W.Enabled(row) then return end
+		row.psDragging = self.psIndex
+		self:SetAlpha(0.5)
+		row:SetScript("OnUpdate", orderTrack)
+	end)
+	line:SetScript("OnDragStop", orderDragStop)
+	row.psLineBy[it.value] = line
+	return line
+end
+
+local function orderBelow(row, width, y)
+	row.psBelowAt = { width, y }
+	for _, line in pairs(row.psLineBy) do line:Hide() end
+	local list, hidden = orderList(row)
+	row.psOrder, row.psHidden = list, hidden
+	local inset, n = row.psInset or 12, #list
+	for i, k in ipairs(list) do
+		local line = orderLine(row, row.psNames[k])
+		line.psIndex = i
+		line:ClearAllPoints()
+		line:SetPoint("TOPLEFT", row, "TOPLEFT", inset, -(y + (i - 1) * (ORDER_H + ORDER_GAP)))
+		line:SetWidth(min(width - inset, ORDER_W))
+		line.Up:SetEnabled(i > 1)
+		line.Down:SetEnabled(i < n)
+		W.Color(line.Up.Icon, "icon", i > 1 and 1 or 0.35)
+		W.Color(line.Down.Icon, "icon", i < n and 1 or 0.35)
+		-- A hidden part: its eye and name dimmed.
+		W.Color(line.Eye.Icon, "icon", hidden[k] and 0.35 or 1)
+		line.Name:SetAlpha(hidden[k] and 0.45 or 1)
+		line:Show()
+	end
+	return n * ORDER_H + max(0, n - 1) * ORDER_GAP
+end
+
+local function orderRefresh(self)
+	local at = self.psBelowAt
+	if at then orderBelow(self, at[1], at[2]) end
+	dimRow(self, W.Enabled(self))
+end
+
+-- items: { { value, text, tip? }, ... } in the default order.
+function W.Order(parent, label, path, items, desc)
+	local row = settingRow(parent, label, desc, true)
+	row.psItems, row.psNames, row.psLineBy = items, {}, {}
+	for _, it in ipairs(items) do row.psNames[it.value] = it end
+	row.psDrop = row:CreateTexture(nil, "OVERLAY")
+	row.psDrop:SetTexture(WHITE)
+	row.psDrop:SetHeight(2)
+	W.Painter(row.psDrop, function(t) t:SetVertexColor(Theme.Accent()) end)
+	row.psDrop:Hide()
+	row.psBelow = orderBelow
+	row:RegisterForClicks("RightButtonUp")
+	row:SetScript("OnClick", function(self) if W.Enabled(self) then W.ResetSetting(self.psPath) end end)
+	row.Refresh = orderRefresh
+	return W.Bind(row, path)
+end
+
+-- Mode comparison cards (UI/Mode.lua): Full Mode vs Lite Mode side by side
+-- inside a standard Settings row (W.LayoutCompact's psBelow).
+function W.ModeCards(parent, label, path, desc, opts)
+	local row = settingRow(parent, label, desc, true)
+	local picker = ns.UI.Mode and ns.UI.Mode.Create(row, { note = opts and opts.note })
+	row.psMode = picker
+	row.psBelow = function(self, width, y)
+		if not picker then return 0 end
+		picker:ClearAllPoints()
+		picker:SetPoint("TOPLEFT", self, "TOPLEFT", 20, -y)
+		return picker:Layout(max(120, width - 4))
+	end
+	row:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+	row:SetScript("OnClick", function(self, button)
+		if not W.Enabled(self) then return end
+		if button == "RightButton" then
+			ns.Set(path, "full")
+		else
+			ns.Set(path, ns.LiteMode() and "full" or "lite")
+		end
+	end)
+	row.Refresh = function(self)
+		if picker then picker:Refresh() end
+	end
 	return W.Bind(row, path)
 end
 

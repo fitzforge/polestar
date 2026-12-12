@@ -265,20 +265,12 @@ mod gamepad;
 #[path = "gamepad-ui.rs"]
 mod gamepad_ui;
 mod gear;
-#[path = "gear-adjust.rs"]
-mod gear_adjust;
 #[path = "gear-bags.rs"]
 mod gear_bags;
 #[path = "gear-flbis.rs"]
 mod gear_flbis;
-#[path = "gear-forever.rs"]
-mod gear_forever;
-#[path = "gear-pawn.rs"]
-mod gear_pawn;
 #[path = "gear-upgrades.rs"]
 mod gear_upgrades;
-#[path = "gear-weights.rs"]
-mod gear_weights;
 #[path = "guide-end-quests.rs"]
 mod guide_end_quests;
 #[path = "guides-compiled.rs"]
@@ -538,6 +530,7 @@ mod skins_login;
 mod skins_sweep;
 mod stranded;
 mod syntax;
+mod taint;
 mod talents;
 mod tetris;
 mod theme;
@@ -633,6 +626,8 @@ mod ui_steplist;
 mod ui_switch;
 #[path = "ui-thanks.rs"]
 mod ui_thanks;
+#[path = "ui-train-row-faction.rs"]
+mod ui_train_row_faction;
 #[path = "ui-transparent.rs"]
 mod ui_transparent;
 #[path = "ui-update.rs"]

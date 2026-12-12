@@ -155,11 +155,11 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.QueueShades()
 		if GF.shadesQueued or not (GF.shadesOn or GF.SoftShade()) then return end
 		GF.shadesQueued = true
-		GF.shadeFrame:SetScript("OnUpdate", function(self)
+		GF.shadeFrame:SetScript("OnUpdate", ns.Hook("update GuideFrameLook GF.shadeFrame", function(self)
 			self:SetScript("OnUpdate", nil)
 			GF.shadesQueued = nil
 			GF.PaintShades()
-		end)
+		end))
 	end
 
 	function GF.ShadeAlpha(fs, a)
@@ -176,9 +176,9 @@ ns.UI.GuideFrame.Part(function(GF)
 			if on and not GF.shadeHooked[fs] then
 				GF.shadeHooked[fs] = true
 				for _, m in ipairs({ "SetText", "SetFormattedText", "SetWidth", "Show", "Hide", "SetShown" }) do
-					if fs[m] then hooksecurefunc(fs, m, GF.QueueShades) end
+					if fs[m] then hooksecurefunc(fs, m, ns.Hook("hook " .. m .. " GuideFrameLook", GF.QueueShades)) end
 				end
-				hooksecurefunc(fs, "SetAlpha", GF.ShadeAlpha)
+				hooksecurefunc(fs, "SetAlpha", ns.Hook("hook SetAlpha GuideFrameLook", GF.ShadeAlpha))
 			end
 			GF.ShadeText(fs, on)
 		end
@@ -200,12 +200,15 @@ ns.UI.GuideFrame.Part(function(GF)
 	function GF.ApplyStyle()
 		if not F then return end
 		local clear = transparent()
-		F.psBare = clear
+		-- Bare: the transparent style, and the pill bar while it stands on the world (GF.PillBare).
+		F.psBare = clear or GF.PillBare()
+		-- Super compact and the transparent style: its buttons are their glyph alone, every look's art off (W.PlainIcons).
+		W.PlainIcons(F, clear or GF.Minimal())
 		-- This window's own ground and border (guideWindow.border).
 		F.psNoBorder = not GF.On("border") or nil
 		GF.ApplyGround()
 		local skin = Theme.SkinKey()
-		band:SetShown(not clear and skin == "polestar")
+		band:SetShown(not clear and skin == "polestar" and not GF.Minimal())
 		local backing = GF.Backing() and true or false
 		GF.veil:SetShown(backing)
 		band.Veil:SetShown(backing)
@@ -217,18 +220,19 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- house state above: it may show the title bar (`bar`) and the close
 		-- square (`close`), hide the band and set `menuRight`, the menu's inset
 		-- from the right edge (room for the close square). The rule then takes
-		-- the bar's line (GF.PaintRule).
+		-- the bar's line (GF.PaintRule). Not on a bare window (psBare: the
+		-- transparent style, super compact on a step): it has no title, and a
+		-- skin's art for it (Aurora's curtain over the band) would stand on the world.
 		local title = GF.TitleParts(nav.TitleBar, nav.Close, nav.Rule, band)
-		if not clear then GF.Hook("guideTitle", nav, title) end
+		if not F.psBare then GF.Hook("guideTitle", nav, title) end
 		nav.Menu:ClearAllPoints()
 		nav.Menu:SetPoint("RIGHT", nav, "RIGHT", -(tonumber(title.menuRight) or 8), 0)
 		GF.PaintRule(nav.Rule)
-		-- Blizzard's damage meter header bar under the tabs; Forever's divider.
-		Theme.KitStrip(strip, not clear)
-		-- Forever's Tier 1 Quest Tracker primary header behind the navigator.
-		local navKit = Theme.KitNav and Theme.KitNav(nav, not clear) or false
-		-- The quest tracker's Tier 2 subheader behind the focus, unless the
-		-- layout leaves it out (GF.Shows "kitHeader").
+		-- Blizzard's damage meter header bar under the tabs; super compact has no
+		-- tabs or navigator for it to cover (it would sit behind the notice).
+		Theme.KitStrip(strip, not clear and not GF.Minimal())
+		-- The quest tracker's header behind the focus (Forever, Blizzard),
+		-- unless the layout leaves it out (GF.Shows "kitHeader").
 		Theme.KitHeader(person, not clear and GF.Shows("kitHeader", true))
 		-- The hairlines between the window's parts (guideWindow.rules): shown or hidden, never SetAlpha (their
 		-- strength is their colour's alpha, which SetAlpha replaces). The house look keeps them round the chrome and
@@ -236,16 +240,17 @@ ns.UI.GuideFrame.Part(function(GF)
 		-- the party) breathe on spacing (Theme.House "openSections"). The
 		-- transparent window draws none: no fills or borders on the world.
 		local rules = not clear and GF.On("rules")
-		local sections = rules and not Theme.House("openSections")
 		strip.Rule:SetShown(rules)
-		nav.Rule:SetShown(rules and not navKit)
+		nav.Rule:SetShown(rules)
+		local sections = rules and not Theme.House("openSections")
 		for _, part in ipairs({ after, along, upnext.Toggle, GF.party }) do part.Rule:SetShown(sections) end
 		GF.xp.Rule:SetShown(rules)
 		banner.Rule:SetShown(rules)
 		W.Painter(foot.Line.Track, paintTrack)
 		if GF.here then W.Painter(GF.here.Panel, GF.PaintHerePanel) end
 		if GF.PlayNext then GF.PlayNext.Style() end
-		local outline = (GF.OnWorld and GF.OnWorld() or clear) and GF.Outline()
+		-- Outlined on the world: the transparent style, and super compact's plain lines (F.psBare).
+		local outline = F.psBare and GF.Outline()
 		for i = 1, #texts do Theme.SetOutline(texts[i], outline) end
 		-- Tick boxes on the world: a scrim inside and an ink edge. The house
 		-- look's lit goal goes with the ground (GF.PaintMark).
@@ -470,15 +475,7 @@ ns.UI.GuideFrame.Part(function(GF)
 		W.Painter(nav.Rule, GF.PaintRule)
 		-- Hearth: the person's name over a gold separator.
 		person.Rule:SetShown(skin == "hearth")
-		-- Recolour the focus title on skin change (gold under Forever, kind colour elsewhere).
-		if person.psKind then
-			W.Color(person.Name, (kit and kit.goldHeader) and "personName" or (person.psKind == "here" and "text" or (person.psKind == "object" and "object" or "npc")))
-		end
-		-- The focus parts at the skin's paddings; stop the accent mark above
-		-- Forever's Tier 2 bottom bronze bar (+8) so it does not cross the rod.
-		person.Mark:ClearAllPoints()
-		person.Mark:SetPoint("TOPLEFT", person, "TOPLEFT", 0, -6)
-		person.Mark:SetPoint("BOTTOMLEFT", person, "BOTTOMLEFT", 0, (kit and kit.headerSub) and 8 or 4)
+		-- The focus parts at the skin's paddings.
 		person.Icon:SetSize(ICON + 1, ICON + 1)
 		person.Icon:SetPoint("TOPLEFT", person, "TOPLEFT", PAD - 1, -(11 + floor((GF.Num("titleSize") - 1) * 7 + 0.5)))
 		person.Name:SetPoint("TOPLEFT", person, "TOPLEFT", TEXT_X, -10)

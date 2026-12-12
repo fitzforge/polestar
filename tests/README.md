@@ -6,12 +6,12 @@ against a fake game client written in Lua.
 
 ```sh
 node --test "tests/**/*.test.js"                                   # everything (npm test does the same)
-node --test rust/crates/forge-addontest/tests/addontest/engine.rs                                   # one file
+(cd rust && cargo test -p forge-addontest --test addontest engine::)                              # the Rust addon tests of one module
 node --test --test-name-pattern="hand-over" tests/playtest.test.js # the tests in a file whose name matches
 ```
 
 Needs: Node 24 or newer; `lua5.1` (or LuaJIT, or a `lua` that is 5.1; `$LUA`
-picks one) for every addon test; `luac5.1` for `syntax.test.js`; `python3`
+picks one) for every addon test; `luac5.1` for the Rust `syntax` test (`rust/crates/forge-addontest/tests/addontest/syntax.rs`); `python3`
 for the zip checks in `pack.test.js`. `node tools/polestar.js doctor` checks
 Node and Lua.
 
@@ -34,7 +34,7 @@ push.
 `npm run test:reported` runs the reported-problems gate (`tools/reported-gate.js`,
 a release gate): for every confirmed player report that was fixed, the tests
 `reported-gate.json` names (node files and forge crates' tests), with the
-whole of `guides-reported.test.js`, the judge's player-report seeds on the
+whole of `guides-reported-*.test.js`, the judge's player-report seeds on the
 shipped guides and the danger gate (`--levels`, the release candidate's
 calibrated level model), then the reports whose tests fail. A fix for a
 report adds the report and its test to `reported-gate.json`;
@@ -48,8 +48,9 @@ requests) installs Lua 5.1, runs `npm test`, the translations check and
 `node tools/polestar.js media --offline` when a generator or its inputs
 change; the client tables it reads come from the Actions cache that
 `wago-cache.yml` fills weekly from wago.tools. The committed copies in
-`addon/Polestar/Media` and `docs/preview` are refreshed by the maintainer
-(`polestar regen`).
+`addon/Polestar/Media` and the two doc-embedded renders in `docs/preview`
+(`picker-packs.svg`, `options-packs.svg`; the rest are gitignored) are refreshed
+by the maintainer (`polestar regen`).
 
 The whole suite, the guide playtests and the gates also run on GitHub on any
 pushed branch, started by hand once per batch of work (the `ondemand-*.yml`
@@ -67,7 +68,7 @@ not the layer. They fall into these layers:
 | Commands | `node tools/polestar.js <command>` run as a child process (or in-process with its output captured), its exit code and output checked | `compile.test.js`, `lint*.test.js`, `install.test.js`, `pack.test.js`, `new.test.js`, `dev.test.js`, `record.test.js`, `release.test.js` (`version`), `play.test.js`, `cli-help.test.js` (`--help` prints the usage and does no work) |
 | Addon modules | The addon's own Lua under Lua 5.1, against the fake client, through `helpers/lua.js` | `core.test.js`, `engine*.test.js`, `nav*.test.js`, `quests*.test.js`, `gear*.test.js`, `maps*.test.js`, `qol.test.js`, `lookup*.test.js`, `dungeons-*.test.js`, `ui*.test.js`, `rares.test.js`, `recorder*.test.js` |
 | End to end | A guide compiled by the real compiler and played in the whole addon | `e2e.test.js`, `guides.test.js` (every authored guide, every class), `playtest.test.js`, `acceptance-packs.test.js` |
-| Static and docs | Checks over files rather than behaviour at run time | `syntax.test.js` (every addon file compiles, no stray globals, every file loaded by a manifest), `guides-parse.test.js` (every guide parses, and `Polestar_Guides` holds exactly those guides), `media-refs.test.js` (every texture in `Media` is named by the addon), `svg-assets.test.js` (every committed SVG is well-formed for a browser: no `--` in a comment), `wording.test.js` (no tracked file names another guide product or says a route was compared with one; the rules are `tools/lib/public-text.json`), `public-text.test.js` (the same rules over commit messages and pull request text: the commit-msg hook and the *Public text* check), `docs-packs.test.js` (the pack docs name every verb and key), `docs-cheatsheet.test.js`, `packs-parity.test.js` (lint and the runtime refuse the same guides), `text-fit.test.js` (text stays inside its window), `i18n.test.js` (every shipped locale file loads with no stale key or broken format, `i18n sync` keeps every translation, a translated client reads its language from the start), `workflows.test.js` (every job's own `defaults.run` names `shell: bash`, so a command piped through `tee` still fails its step) |
+| Static and docs | Checks over files rather than behaviour at run time | `syntax.rs` in forge-addontest (every addon file compiles, no stray globals, every file loaded by a manifest), `guides-parse.test.js` (every guide parses, and `Polestar_Guides` holds exactly those guides), `media-refs.test.js` (every texture in `Media` is named by the addon), `svg-assets.test.js` (every committed SVG is well-formed for a browser: no `--` in a comment), `wording.test.js` (no tracked file names another guide product or says a route was compared with one; the rules are `tools/lib/public-text.json`), `public-text.test.js` (the same rules over commit messages and pull request text: the commit-msg hook and the *Public text* check), `docs-packs.rs` in forge-addontest (the pack docs name every verb and key), `docs-cheatsheet.test.js`, `packs-parity.rs` in forge-addontest (lint and the runtime refuse the same guides), `text-fit.test.js` (text stays inside its window), the forge-i18n tests, `rust/crates/forge-i18n/tests/i18n/` (every shipped locale file loads with no stale key or broken format, `i18n sync` keeps every translation, a translated client reads its language from the start), `workflows.test.js` (every job's own `defaults.run` names `shell: bash`, so a command piped through `tee` still fails its step) |
 | Performance | CPU budgets: the whole addon with every module on, and the Recorder while it records. Memory budgets: what a compiled data pack costs resident, each the figure measured at the release's code freeze plus 3 % ([CI.md](../docs/CI.md#memory-budgets), "Memory budgets") | `perf.test.js`, `recorder-perf.test.js`, forge-addontest's `questdb-memory` (the quest database), `guides-memory.test.js` (the guide pack: what it costs resident, what one faction's share of it weighs, and what validating it allocates) |
 
 ## The fake client: tests/lua
@@ -99,6 +100,17 @@ client loads them.
 A module's tests fake its neighbours; `e2e.test.js` is where the real
 modules meet. New client APIs go in the stub of the module that needs them;
 `wow_stub.lua` keeps only what every module shares.
+
+**Strict mode.** The stub answers more than the client does: a capitalised
+method it lacks is a no-op, and it defines the game functions the tests need.
+`POLESTAR_STUB_STRICT=warn` (or `throw`) checks every call addon code makes
+into the stub against `wow_api_evidence.lua`, the game functions and widget
+methods Forever's own UI source shows (written by `node tools/wow-api.js`,
+in-game checks kept in `wow_api_hand.json`). A call with no evidence is
+reported with its file and line: `warn` writes each one once, to
+`POLESTAR_STUB_STRICT_LOG` (a file runs append to) or stderr; `throw` fails
+the run, through `pcall` too. It is off by default. Run it before relying on
+an API the stub provides: what it reports may not exist on Forever.
 
 ## Helpers
 
@@ -134,7 +146,7 @@ CI, they skip; everything else runs.
 
 | Local input | Built by | Tests that use it |
 |---|---|---|
-| `data/forever/*.json` (reference data) | `data build` and the other data commands | `guides.test.js`, `guides-caves.test.js`, `guides-floors.test.js` (goals upstairs where the walking maps have no way up come after a goto at the door) and `guides-reported.test.js` (player-reported guide fixes, one case per report), `guides-patterns.test.js` (the patterns behind those reports, across every guide: the first giver beside the spawn, class letters on a training visit, "Click X" only for clicks, quest clicks shown with their step's kills, vendor-only items bought), `lint-timed.test.js` (the old and fixed orders of timed quest items, every guide in time; needs item durations), `engine-placement.test.js`, `perf.test.js`, `acceptance-packs.test.js`, `playtest.test.js`, `play.test.js`, `play-pack.test.js`, `play-start.test.js`, `new.test.js`, `dev.test.js`, `dsl.test.js`, `maps-zonelevels.test.js`, `profession-gathering.test.js`, forge-data's `questdb` (the real database's size budget), `planner-timeline.test.js` (the Dwarf chain played to level 55; needs `travel.json` too) |
+| `data/forever/*.json` (reference data) | `data build` and the other data commands | `guides.test.js`, `guides-caves.test.js`, `guides-floors.test.js` (goals upstairs where the walking maps have no way up come after a goto at the door) and `guides-reported-*.test.js` (player-reported guide fixes, split by area/bracket, one case per report), `guides-patterns.test.js` (the patterns behind those reports, across every guide: the first giver beside the spawn, class letters on a training visit, "Click X" only for clicks, quest clicks shown with their step's kills, vendor-only items bought), `lint-timed.test.js` (the old and fixed orders of timed quest items, every guide in time; needs item durations), `engine-placement.test.js`, `perf.test.js`, `acceptance-packs.test.js`, `playtest.test.js`, `play.test.js`, `play-pack.test.js`, `play-start.test.js`, `new.test.js`, `dev.test.js`, `dsl.test.js`, `maps-zonelevels.test.js`, `profession-gathering.test.js`, forge-data's `questdb` (the real database's size budget), `planner-timeline.test.js` (the Dwarf chain played to level 55; needs `travel.json` too) |
 | Client map tables cached in `data/sources/wago` | `exploration build` | `exploration.test.js` |
 | Classic Era `TaxiPathNode` cached in `data/sources/wago` | `travel build` | `nav-transit.test.js` (the transport model against every sniffed CMaNGOS period) |
 | `addon/Polestar_QuestDB` | `forge data questdb` | forge-addontest `questdb-memory` (data/forever), forge-data `questdb` |

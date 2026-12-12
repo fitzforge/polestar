@@ -186,7 +186,7 @@ function DS.Choice.list()
 end
 function DS.Choice.has(key)
 	for _, k in ipairs(DS.Choice.list()) do
-		if k == key then return true end
+		if k == key or k == D().ParentKey(key) then return true end
 	end
 	return false
 end
@@ -348,7 +348,7 @@ local function forYouAs(d, plevel, f)
 end
 
 local function list()
-	if not listCache then listCache = D().List() end
+	if not listCache then listCache = D().List(true) end
 	return listCache
 end
 
@@ -362,7 +362,7 @@ end
 
 -- Whether dungeon d's name holds the search q (lower case; nil: no search).
 local function matches(d, q)
-	return not q or find(lower(d.name), q, 1, true) ~= nil
+	return not q or D().Matches(d, q)
 end
 
 -- The cards a sidebar key shows, in level order; For your level, the ones
@@ -559,7 +559,7 @@ local function card(i)
 	c.Stats:SetPoint("LEFT", c, "TOPLEFT", PAD - CARD_X, -(CARD_ART + 20))
 	c.Forever = W.Chip(c)
 	c.Yours = W.Chip(c)
-	c:SetScript("OnClick", function(self) DS.Open(self.psKey) end)
+	c:SetScript("OnClick", ns.Hook("click Dungeons c", function(self) DS.Open(self.psKey) end))
 	-- Chosen for one route with other dungeons (DS.Pick), in the painting's corner.
 	c.Pick = W.Checkbox(c, function(self) DS.Pick(c.psKey, self:GetChecked() and true or false) end)
 	c.Pick:SetFrameLevel(c.Art.Over:GetFrameLevel() + 2)
@@ -611,7 +611,7 @@ local function chainEnter(self)
 		local r, g, b = Theme.Color(kind == "success" and "success" or "textDim")
 		lines[#lines + 1] = { stateText, r, g, b }
 	end
-	local obj = D().ObjectiveText(q)
+	local obj = D().ObjectiveText(q, page)
 	if obj then lines[#lines + 1] = obj end
 	lines[#lines + 1] = { left = L["Starts"], right = pointText(startOf(q, ns.PlayerPoint())) }
 	if q.finish then lines[#lines + 1] = { left = L["Ends"], right = pointText(endOf(q, ns.PlayerPoint())) } end
@@ -692,7 +692,7 @@ local function tile(b, i)
 	t.Name:SetWidth(TILE_W - TILE_H - 14)
 	t:SetScript("OnEnter", tileEnter)
 	t:SetScript("OnLeave", tileLeave)
-	t:SetScript("OnClick", tileClick)
+	t:SetScript("OnClick", ns.Hook("click Dungeons t", tileClick))
 	b.Tiles[i] = t
 	return t
 end
@@ -715,7 +715,7 @@ local function block(i)
 	b.Header:SetPoint("TOPRIGHT", b, "TOPRIGHT")
 	b.Header:SetHeight(qpass.rowHeight)
 	local function toggleQuest() DS.ToggleQuest(b.psQuest) end
-	b.Header:SetScript("OnClick", toggleQuest)
+	b.Header:SetScript("OnClick", ns.Hook("click Dungeons b.Header", toggleQuest))
 	W.Hover(b.Header)
 	b.Chevron = W.Tex(b.Header, "ARTWORK", "chevron-right", "textDim")
 	b.Chevron:SetSize(12, 12)
@@ -744,6 +744,7 @@ local function block(i)
 	b.ObjLabel = label(details, L["Objective"])
 	b.Obj = W.Text(details, "note", "text")
 	b.Obj:SetWordWrap(true)
+	b.Obj:SetSpacing(2)
 	b.Obj:SetJustifyV("TOP")
 	b.StartLabel = label(details, L["Starts"])
 	b.StartPin = pin(details)
@@ -755,7 +756,7 @@ local function block(i)
 	b.StartLink:SetFrameLevel(b.StartPin:GetFrameLevel() + 1)
 	W.Hover(b.StartLink)
 	b.StartLink.psPin = b.StartPin
-	b.StartLink:SetScript("OnClick", guideTo)
+	b.StartLink:SetScript("OnClick", ns.Hook("click Dungeons b.StartLink", guideTo))
 	b.StartLink:SetScript("OnEnter", linkEnter)
 	b.StartLink:SetScript("OnLeave", linkLeave)
 	b.EndLabel = label(details, L["Ends"])
@@ -801,7 +802,7 @@ local function tie(i)
 	t.Glyph:SetPoint("LEFT", t, "LEFT", 4, 0)
 	t.Text = W.Text(t, "label", "textDim")
 	t.Text:SetPoint("LEFT", t, "LEFT", 24, 0)
-	t:SetScript("OnClick", function(self) DS.ShowQuest(self.psQuest) end)
+	t:SetScript("OnClick", ns.Hook("click Dungeons t", function(self) DS.ShowQuest(self.psQuest) end))
 	-- The quest's tooltip (UI.QuestTip), what a click does under it.
 	t:SetScript("OnEnter", function(self)
 		if self.psQuest then UI.QuestTip(self, self.psQuest, "ANCHOR_TOP", { { L["Show the quest"], Theme.Accent() } }, self.psTitle) end
@@ -858,7 +859,7 @@ local function attStep(i)
 	r.Text:SetPoint("LEFT", r, "LEFT", PAD, 0)
 	r.Sub = W.Text(r, "small", "textMuted")
 	r.Sub:SetPoint("LEFT", r.Text, "RIGHT", 10, 0)
-	r:SetScript("OnClick", guideTo)
+	r:SetScript("OnClick", ns.Hook("click Dungeons r", guideTo))
 	r:SetScript("OnEnter", W.SimpleTip)
 	r:SetScript("OnLeave", W.HideTip)
 	attSteps[i] = r
@@ -987,6 +988,7 @@ function DS.Build(parent, shell)
 	home.EmptyTitle:SetPoint("TOPLEFT", home.Body, "TOPLEFT", PAD, -28)
 	home.EmptyNote = W.Text(home.Body, "note", "textDim")
 	home.EmptyNote:SetWordWrap(true)
+	home.EmptyNote:SetSpacing(3)
 	home.EmptyNote:SetJustifyV("TOP")
 	home.EmptyNote:SetWidth(min(520, MW - PAD * 2))
 	home.EmptyNote:SetPoint("TOPLEFT", home.EmptyTitle, "BOTTOMLEFT", 0, -10)
@@ -1101,6 +1103,7 @@ function DS.Build(parent, shell)
 	pg.EmptyTitle = W.Text(pg.Body, "display", "text")
 	pg.EmptyNote = W.Text(pg.Body, "note", "textDim")
 	pg.EmptyNote:SetWordWrap(true)
+	pg.EmptyNote:SetSpacing(3)
 	pg.EmptyNote:SetJustifyV("TOP")
 	pg.EmptyNote:SetWidth(min(520, MW - PAD * 2))
 	pg.EmptyNote:SetPoint("TOPLEFT", pg.EmptyTitle, "BOTTOMLEFT", 0, -10)
@@ -1123,7 +1126,7 @@ function DS.Build(parent, shell)
 		b.Label:SetText(f == "All" and L["All"] or ns.FactionName(f))
 		b:SetWidth(floor(b.Label:GetStringWidth() + 20 + 0.5))
 		b:SetPoint("RIGHT", hub.TabRow, "RIGHT", x, 0)
-		b:SetScript("OnClick", function(self) DS.SetFaction(self.psKey) end)
+		b:SetScript("OnClick", ns.Hook("click Dungeons b", function(self) DS.SetFaction(self.psKey) end))
 		b.psTip = L["Faction filter"]
 		b:SetScript("OnEnter", W.SimpleTip)
 		b:SetScript("OnLeave", W.HideTip)
@@ -1447,7 +1450,9 @@ local function pageHeader(d)
 		for _, wing in ipairs(wings) do
 			if wing.key == d.key then current = L[wing.name]; break end
 		end
-		local label = wings[1] and wings[1].entranceOnly and L["Entrance"] or L["Route"]
+		local label = wings[1].entranceOnly and L["Entrance"] or wings[1].activity and L["Wing"] or L["Route"]
+		local profile = Dg.Profile(d.key)
+		if profile and profile.manualOnly then label = L["Route"] end
 		W.SetButtonText(pg.Wing, label .. " · " .. current)
 	end
 	local m = memoFor(d.key, factionKey())
@@ -2076,7 +2081,7 @@ local function renderBosses(key, f, plevel)
 		r:ClearAllPoints()
 		r:SetPoint("TOPLEFT", pg.Body, "TOPLEFT", 0, -y)
 		r:SetWidth(MW)
-		r.Num:SetText(tostring(boss.order or i))
+		r.Num:SetText(tostring(i))
 		r.Name:SetText(boss.name or L["Boss"])
 		r.Level:SetText(bossFacts(boss))
 		local h = 48
@@ -2640,7 +2645,7 @@ function DS.SetFaction(f)
 end
 
 function DS.Open(key)
-	key = D().SelectedWing(key) or key
+	key = D().ChoosePage(key)
 	page, tab, qpass.focus, qpass.expanded = key, "quests", nil, nil
 	lootBoss = nil
 	if pg then W.ScrollTo(pg.Scroll, 0) end
@@ -2788,7 +2793,14 @@ function DS.Pick(key, on)
 	if type(key) ~= "string" then return end
 	local chosen = DS.Choice.list()
 	for i = #chosen, 1, -1 do
-		if chosen[i] == key then table.remove(chosen, i) end
+		if chosen[i] == key then
+			table.remove(chosen, i)
+		elseif chosen[i] == D().ParentKey(key) then
+			local parent = table.remove(chosen, i)
+			for _, wing in ipairs(D().Wings(parent)) do
+				if wing.activity and wing.key ~= key then chosen[#chosen + 1] = wing.key end
+			end
+		end
 	end
 	if on then chosen[#chosen + 1] = key end
 	refresh()
@@ -2801,7 +2813,12 @@ function DS.Picked()
 	local Dg = D()
 	if not (Dg and Dg.Load and Dg.Load()) then return out end
 	for _, d in ipairs(list()) do
-		if set[d.key] then out[#out + 1] = d.key end
+		local parent = Dg.ParentKey(d.key)
+		if set[parent] then
+			out[#out + 1], set[parent] = parent, nil
+		elseif set[d.key] then
+			out[#out + 1] = d.key
+		end
 	end
 	return out
 end
@@ -2856,7 +2873,7 @@ end
 -- SHOW_DUNGEON(key): the hub at the page (nil: Home), on tab `tabKey`
 -- ("quests" when nil; "attune", "bosses", "map").
 function DS.Show(key, tabKey)
-	if key and tabKey ~= "attune" then key = D().SelectedWing(key) or key end
+	if key and tabKey ~= "attune" then key = D().ChoosePage(key) end
 	page, tab, qpass.focus, qpass.expanded = key, tabKey or "quests", nil, nil
 	setFilter("")
 	local P = UI.Picker
@@ -2913,7 +2930,7 @@ end
 
 if UI.RegisterSection then
 	UI.RegisterSection({
-		key = "Dungeons", label = L["Dungeons"], icon = "icon-dungeon", order = 30,
+		key = "Dungeons", label = L["Dungeons"], icon = "icon-dungeon", order = 30, lite = true,
 		build = DS.Build,
 		render = DS.Render,
 		nav = DS.Nav,

@@ -263,8 +263,13 @@ const dash = () => new Canvas(16, 4).fill(sdf.box(4, 2, 4, 1), WHITE, { feather:
 const corner = () => new Canvas(32, 32).fill(sdf.circle(32, 32, 32), WHITE);
 const cornerRim = () => new Canvas(32, 32).fill(sdf.ring(32, 32, 31, 2), WHITE);
 // The pill's cap (the left half of a capsule 32 high): tabs and buttons.
+// The cap is stretched to its pill's height, so its rim's line grows with
+// it while the 1-unit edges between the caps do not. Drawn 64 high, the
+// rim's 2 px come out near 1 unit on the pills Polestar has: 0.9 on a
+// 28-unit button, 1.25 on a 40-unit settings tab (drawn 32 high they were
+// 1.75 and 2.5, #5822).
 const cap = () => new Canvas(16, 32).fill(sdf.circle(16, 16, 16), WHITE);
-const capRim = () => new Canvas(16, 32).fill(sdf.ring(16, 16, 15, 2), WHITE);
+const capRim = () => new Canvas(32, 64).fill(sdf.ring(32, 32, 31, 2), WHITE);
 
 // Sheen's glare: light across a pane of glass, two diagonal bands (a broad
 // soft one and a narrow one beside it) from the top right toward the bottom

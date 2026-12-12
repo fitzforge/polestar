@@ -1320,3 +1320,100 @@ fn moving_minimap_pins_dots_areas_and_hulls_moves_each_one_s_single_anchor_with_
 	assert_eq!(out["hidden"], 0, "every drawn region is shown");
 	assert_eq!(out["quest"], json!([0, 29.75]), "85 yd north at 0.35 px a yard");
 }
+
+// #6092, #6125: minimap companion addons such as OpenMap - Minimap set Blizzard's Minimap to alpha 0 while keeping
+// Minimap:IsVisible() true so addon pins, trail dots, and cursor clicks keep rendering on top of their painted minimap.
+// Polestar must keep drawing and serving MinimapCursor at alpha 0, and pause only when Minimap is genuinely hidden
+// (Minimap:Hide() / IsVisible() == false), resuming immediately on Minimap:Show().
+#[test]
+fn an_alpha_zero_minimap_keeps_drawing_pins_trail_and_cursor_while_hidden_minimap_pauses_and_resumes() {
+	let out = run(&(READS.to_string()
+		+ r#"
+		nav.viewRadius = 200                             -- 140 px minimap: 0.35 px a yard
+		local pins = { at(100, 0) }
+		Pins.SetLayer("quests", pins, { world = false, minimap = true })
+		Pins.SetTrail({ { live = true, { c = 0, wx = 50, wy = 0 }, { c = 0, wx = 150, wy = 0 } } }, { world = false })
+		local watched, lastPx = 0, nil
+		Pins.WatchMinimapView("probe", function(_, px) watched = watched + 1; lastPx = px end)
+		stub.advance(1)                                  -- settle
+		local cx, cy = Minimap:GetCenter()
+		local scale = Minimap:GetEffectiveScale()
+		stub.cursor = { (cx + 14) * scale, (cy + 7) * scale } -- 14 px east, 7 px north -> 20 yd north, -40 yd west
+		local function cursor()
+			local dn, dw = Pins.MinimapCursor()
+			return dn and { round(dn), round(dw) } or false
+		end
+		local r = {
+			before = { pins = frames("quests"), dots = #Pins.GetTrailFrames("minimap"), cursor = cursor() },
+		}
+		-- OpenMap - Minimap pattern: Minimap stays shown/visible at alpha 0.
+		Minimap:SetAlpha(0)
+		stub.advance(0.2)
+		r.alphaZero = {
+			visible = Minimap:IsVisible(),
+			alpha = Minimap:GetEffectiveAlpha(),
+			pins = frames("quests"),
+			dots = #Pins.GetTrailFrames("minimap"),
+			cursor = cursor(),
+		}
+		stub.fire("PLAYER_STARTED_MOVING")
+		reads, watched = 0, 0
+		local draws = Pins.stats.draws
+		for i = 1, 60 do nav.place(i, 0); stub.advance(1 / 60) end -- 1 s, 60 yd north while alpha is 0
+		r.walkingAtAlphaZero = {
+			reads = reads,
+			draws = Pins.stats.draws - draws,
+			watched = watched,
+			lastPx = lastPx,
+			pins = frames("quests"),
+			dots = #Pins.GetTrailFrames("minimap"),
+		}
+		-- Truly hidden minimap: Minimap:Hide() pauses reads, draws, trail driver and cursor.
+		Minimap:Hide()
+		stub.advance(0.2)
+		r.hiddenState = {
+			visible = Minimap:IsVisible(),
+			cursor = cursor(),
+			trailDriver = Pins.trailDriver and Pins.trailDriver:IsShown() or false,
+		}
+		stub.fire("PLAYER_STARTED_MOVING")
+		reads, watched, draws = 0, 0, Pins.stats.draws
+		for i = 61, 120 do nav.place(i, 0); stub.advance(1 / 60) end -- 60 yd more while hidden
+		r.whileHidden = { reads, Pins.stats.draws - draws, watched }
+		-- Showing Minimap again (even still at alpha 0) resumes immediately at x = 120.
+		reads, draws, watched = 0, Pins.stats.draws, 0
+		Minimap:Show()
+		r.resumed = {
+			visible = Minimap:IsVisible(),
+			pins = frames("quests"),
+			dots = #Pins.GetTrailFrames("minimap"),
+			draws = Pins.stats.draws - draws,
+			watched = watched,
+			lastPx = lastPx,
+			cursor = cursor(),
+		}
+		emit(r)"#));
+	assert_eq!(out["before"]["pins"], 1, "baseline minimap pin drawn");
+	assert!(num(&out["before"]["dots"]) > 0.0, "baseline minimap trail drawn");
+	assert_eq!(out["before"]["cursor"], json!([20, -40]), "baseline MinimapCursor works");
+	assert_eq!(out["alphaZero"]["visible"], true, "Minimap:IsVisible() stays true");
+	assert_eq!(num(&out["alphaZero"]["alpha"]), 0.0, "Minimap:GetEffectiveAlpha() is 0");
+	assert_eq!(out["alphaZero"]["pins"], 1, "minimap pins stay drawn at alpha 0: {}", out["alphaZero"]);
+	assert!(num(&out["alphaZero"]["dots"]) > 0.0, "minimap trail stays drawn at alpha 0: {}", out["alphaZero"]);
+	assert_eq!(out["alphaZero"]["cursor"], json!([20, -40]), "MinimapCursor still works at alpha 0: {}", out["alphaZero"]);
+	assert!(num(&out["walkingAtAlphaZero"]["reads"]) > 0.0, "position reads continue at alpha 0: {}", out["walkingAtAlphaZero"]);
+	assert!(num(&out["walkingAtAlphaZero"]["draws"]) > 0.0, "minimap redraws while walking at alpha 0: {}", out["walkingAtAlphaZero"]);
+	assert!(num(&out["walkingAtAlphaZero"]["watched"]) > 0.0 && num(&out["walkingAtAlphaZero"]["lastPx"]) == 60.0, "watchers update while walking at alpha 0: {}", out["walkingAtAlphaZero"]);
+	assert_eq!(out["walkingAtAlphaZero"]["pins"], 1, "pins stay shown while walking at alpha 0");
+	assert!(num(&out["walkingAtAlphaZero"]["dots"]) > 0.0, "trail dots stay shown while walking at alpha 0");
+	assert_eq!(out["hiddenState"]["visible"], false, "Minimap:Hide() clears IsVisible()");
+	assert_eq!(out["hiddenState"]["cursor"], false, "MinimapCursor returns nil when Minimap is hidden");
+	assert_eq!(out["hiddenState"]["trailDriver"], false, "trail animation pauses when Minimap is hidden");
+	assert_eq!(out["whileHidden"], json!([0, 0, 0]), "no position read, draw, or watcher call while Minimap is hidden");
+	assert_eq!(out["resumed"]["visible"], true, "Minimap:Show() restores IsVisible()");
+	assert_eq!(out["resumed"]["pins"], 1, "minimap pins stay drawn on Show: {}", out["resumed"]);
+	assert!(num(&out["resumed"]["dots"]) > 0.0, "minimap trail stays drawn on Show: {}", out["resumed"]);
+	assert!(num(&out["resumed"]["draws"]) >= 1.0, "minimap redrew immediately on Show: {}", out["resumed"]);
+	assert!(num(&out["resumed"]["watched"]) >= 1.0 && num(&out["resumed"]["lastPx"]) == 120.0, "watchers hear updated player position on Show: {}", out["resumed"]);
+	assert_eq!(out["resumed"]["cursor"], json!([20, -40]), "MinimapCursor works again on Show");
+}

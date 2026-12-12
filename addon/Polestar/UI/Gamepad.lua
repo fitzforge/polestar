@@ -648,7 +648,7 @@ local function navButton(key)
 	if b then return b end
 	b = CreateFrame("Button", "PolestarPad" .. key, UIParent)
 	b:RegisterForClicks("AnyDown", "AnyUp")
-	b:SetScript("OnClick", function(_, _, down) G.Dispatch(key, down) end)
+	b:SetScript("OnClick", ns.Hook("click Gamepad b", function(_, _, down) G.Dispatch(key, down) end))
 	navButtons[key] = b
 	return b
 end
@@ -1065,6 +1065,8 @@ end
 local function setCaptureInput(frame, enabled)
 	if frame.EnableGamePadButton then pcall(frame.EnableGamePadButton, frame, enabled) end
 	if frame.EnableKeyboard then pcall(frame.EnableKeyboard, frame, enabled) end
+	if frame.EnableMouse then pcall(frame.EnableMouse, frame, enabled) end
+	if frame.EnableMouseWheel then pcall(frame.EnableMouseWheel, frame, enabled) end
 	-- out of combat: only as a capture starts (G.StartCapture checks), never as it stops
 	if enabled and frame.SetPropagateKeyboardInput then pcall(frame.SetPropagateKeyboardInput, frame, false) end
 end
@@ -1176,6 +1178,25 @@ local function onKeyUp(key)
 	if capture.held[baseKey(key)] then onPadUp(baseKey(key)) end
 end
 
+local function onMouseDown(button)
+	if not capture or type(button) ~= "string" then return end
+	if button == "RightButton" then
+		G.StopCapture(nil)
+		return
+	end
+	if button == "LeftButton" then return end
+	local key
+	if GetConvertedKeyOrButton then
+		local ok, converted = pcall(GetConvertedKeyOrButton, button)
+		if ok and type(converted) == "string" and converted ~= "" then key = converted end
+	end
+	if not key then
+		local n = button:match("^Button(%d+)$")
+		key = button == "MiddleButton" and "BUTTON3" or n and ("BUTTON" .. n) or button
+	end
+	onKeyDown(key)
+end
+
 local function onCaptureUpdate()
 	local c = capture
 	if not c then return end
@@ -1204,6 +1225,10 @@ function G.Capture(opts)
 		pcall(frame.SetScript, frame, "OnGamePadButtonUp", function(_, button) return onPadUp(button) end)
 		pcall(frame.SetScript, frame, "OnKeyDown", function(_, key) onKeyDown(key) end)
 		pcall(frame.SetScript, frame, "OnKeyUp", function(_, key) onKeyUp(key) end)
+		pcall(frame.SetScript, frame, "OnMouseDown", function(_, button) onMouseDown(button) end)
+		pcall(frame.SetScript, frame, "OnMouseWheel", function(_, delta)
+			if capture and type(delta) == "number" and delta ~= 0 then onKeyDown(delta > 0 and "MOUSEWHEELUP" or "MOUSEWHEELDOWN") end
+		end)
 		frame:SetScript("OnUpdate", ns.Safe(onCaptureUpdate))
 		frame:Hide()
 		G.captureFrame = frame
@@ -1579,14 +1604,25 @@ local function paint(e)
 	local hints = ns.Get("gamepad.hints")
 	local chip = theBadge()
 	local close = hints and closeButton(e)
+	-- The header's tools keep clear of the chip (Widgets' CloseRoom): they
+	-- stand 14 left of the close button, the chip 4 left of it.
+	local room = nil
 	if close then
 		chip:SetParent(close:GetParent())
-		chip:SetKeys("PAD2")
+		local w = chip:SetKeys("PAD2")
 		chip:ClearAllPoints()
 		chip:SetPoint("RIGHT", close, "LEFT", -4, 0)
 		chip:Show()
+		room = max(0, floor((tonumber(w) or chip:GetWidth() or 0) + 4 + 8 - 14 + 0.5))
+		if room == 0 then room = nil end
 	else
 		chip:Hide()
+	end
+	local mine = closeButton(e) or (e.frame and e.frame.Close)
+	if type(mine) == "table" and rawget(mine, "psPadRoom") ~= room then
+		mine.psPadRoom = room
+		local tools = rawget(e.frame, "HeaderTools")
+		if tools and tools.Place then tools.Place() end
 	end
 	local b = theBar()
 	if hints then

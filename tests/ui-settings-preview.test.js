@@ -41,13 +41,13 @@ test('the Preview panel and button appear only on pages that register a preview'
 		Polestar.Set("ui.optionsSize", { 1500, 900 })
 		Polestar.UI.ShowOptions()
 		local pages, has = {}, {}
-		for _, key in ipairs({ "guidewindow", "questing", "profiles" }) do
+		for _, key in ipairs({ "arrow", "questing", "profiles" }) do
 			O.Select(key)
 			pages[key] = buttonShown()
 			has[key] = G.HasPreview(G.Current())
 		end
-		O.Select("guidewindow")
-		local guidewindowBodyW = O.frame.BodyWidth
+		O.Select("arrow")
+		local arrowBodyW = O.frame.BodyWidth
 		local panel = panelShown()
 		-- The panel holds the preview alone: no line of text of its own.
 		local sideText = false
@@ -56,13 +56,13 @@ test('the Preview panel and button appear only on pages that register a preview'
 			if r.GetText and r:IsShown() and (r:GetText() or "") ~= "" then sideText = true end
 		end
 		O.Select("questing")
-		emit({ pages = pages, has = has, panelOnGuidewindow = panel, panelOnQuesting = panelShown(),
-			guidewindowBodyW = guidewindowBodyW, questingBodyW = O.frame.BodyWidth, sideText = sideText })`);
-	assert.deepEqual(out.pages, { guidewindow: true, questing: false, profiles: false });
-	assert.deepEqual(out.has, { guidewindow: true, questing: false, profiles: false });
-	assert.equal(out.panelOnGuidewindow, true);
+		emit({ pages = pages, has = has, panelOnArrow = panel, panelOnQuesting = panelShown(),
+			arrowBodyW = arrowBodyW, questingBodyW = O.frame.BodyWidth, sideText = sideText })`);
+	assert.deepEqual(out.pages, { arrow: true, questing: false, profiles: false });
+	assert.deepEqual(out.has, { arrow: true, questing: false, profiles: false });
+	assert.equal(out.panelOnArrow, true);
 	assert.equal(out.panelOnQuesting, false);
-	assert.ok(out.questingBodyW > out.guidewindowBodyW, 'rows take the width');
+	assert.ok(out.questingBodyW > out.arrowBodyW, 'rows take the width');
 	assert.equal(out.sideText, false, 'no description, no counts in the panel');
 });
 
@@ -70,7 +70,7 @@ test('the Preview button hides and shows the panel for the account and is lit wh
 	const [out] = run(`
 		Polestar.Set("ui.optionsSize", { 1500, 900 })
 		Polestar.UI.ShowOptions()
-		O.Select("guidewindow")
+		O.Select("arrow")
 		local states = {}
 		local b = G.PreviewButton()
 		states[1] = { on = b.psOn, shown = panelShown() }
@@ -96,7 +96,7 @@ test('the Preview button counts in the band\'s right end, after the filter', () 
 		Polestar.UI.ShowOptions()
 		O.Select("questing")
 		local without = O.frame.FolderTabs.psOpts.rightWidth
-		O.Select("guidewindow")
+		O.Select("arrow")
 		local with = O.frame.FolderTabs.psOpts.rightWidth
 		local b = G.PreviewButton()
 		local filters = G._filters()
@@ -112,7 +112,7 @@ test('optionsSideHidden migrates to optionsPreviewHidden once', () => {
 	const [first] = run(`
 		Polestar.Set("ui.optionsSize", { 1500, 900 })
 		Polestar.UI.ShowOptions()
-		O.Select("guidewindow")
+		O.Select("arrow")
 		local shownAtFirst = panelShown()
 		emit({ preview = PolestarDB.optionsPreviewHidden, side = PolestarDB.optionsSideHidden == nil and null or PolestarDB.optionsSideHidden,
 			shownAtFirst = shownAtFirst })`, 'PolestarDB = { settings = {}, optionsLayout = "grouped", optionsSideHidden = true }');
@@ -123,7 +123,7 @@ test('optionsSideHidden migrates to optionsPreviewHidden once', () => {
 	const [second] = run(`
 		Polestar.Set("ui.optionsSize", { 1500, 900 })
 		Polestar.UI.ShowOptions()
-		O.Select("guidewindow")
+		O.Select("arrow")
 		emit({ preview = PolestarDB.optionsPreviewHidden, side = PolestarDB.optionsSideHidden == nil, shown = panelShown() })`,
 		'PolestarDB = { settings = {}, optionsLayout = "grouped", optionsSideHidden = true, optionsPreviewHidden = false }');
 	assert.deepEqual(second, { preview: false, side: true, shown: true }, 'the choice stays, optionsSideHidden goes');
