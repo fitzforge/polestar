@@ -677,7 +677,7 @@ builders.drop = function(src, p, from, direct)
 	if inst then
 		-- The door of the dropper's wing where the instance has one per wing (Dire Maul's, #5460).
 		local D = ns.Dungeons
-		local e = npc and npc.wing and D and D.EntranceFor and D.EntranceFor(inst.key, npc.wing) or inst.entrance
+		local e = npc and npc.wing and D and D.EntranceFor and D.EntranceFor(inst.key, npc.wing, true) or inst.entrance
 		if e then
 			local t = measure(from, e, direct)
 			place(r, e, t)

@@ -1220,7 +1220,7 @@ function Dungeons.PickupPlan(key, offer)
 	end
 	for _, t in ipairs(plan.take) do addWings(t.quest) end
 	for _, pq in ipairs(plan.carried) do addWings(pq) end
-	if wings then plan.dungeon.entrance = Dungeons.EntranceFor(key, wings) or plan.dungeon.entrance end
+	if wings then plan.dungeon.entrance = Dungeons.EntranceFor(key, wings, true) or plan.dungeon.entrance end
 	-- A quest in the log whose items come from objects at its giver, missing
 	-- from the bags, still takes the guide to that giver (#4042: Blueleaf
 	-- Tubers carried, and the crate, manual and stick left in Ratchet). Not
