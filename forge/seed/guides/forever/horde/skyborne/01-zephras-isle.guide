@@ -3,7 +3,7 @@ guide forever/horde/skyborne/01-zephras-isle
 title Zephras Isle
 faction Horde
 race Skyborne
-levels 1-14
+levels 1-15
 zone Zephras Isle
 coords live
 next forever/horde/03-silverpine-forest
@@ -145,36 +145,43 @@ step Shen'dar Village
 
 step Camping 101: Skinning
   when skill Skinning 1
+  when !knows 1229517
   tip Mendalass Tattermend takes it once your Skinning skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97971                        -- Raan Wildwind
 
 step Camping 101: First Aid
   when skill "First Aid" 1
+  when !knows 1230117
   tip Naleeia Tattermend takes it once your First Aid skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97965                        -- Raan Wildwind
 
 step Camping 101: Leatherworking
   when skill Leatherworking 1
+  when !knows 1229432
   tip Indari Sunseam takes it once your Leatherworking skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97969                        -- Raan Wildwind
 
 step Camping 101: Mining
   when skill Mining 1
+  when !knows 1230161
   tip Messana Crestwind takes it once your Mining skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97970                        -- Raan Wildwind
 
 step Camping 101: Alchemy
   when skill Alchemy 1
+  when !knows 1230564
   tip Nyassa Swiftdraught takes it once your Alchemy skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97963                        -- Raan Wildwind
 
 step Camping 101: Blacksmithing
   when skill Blacksmithing 1
+  when !knows 1230171
   tip Aedi Thriceforged takes it once your Blacksmithing skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97964                        -- Raan Wildwind
 
 step Camping 101: Fishing
   when skill Fishing 1
+  when !knows 1229745
   tip Fenn Fairweather takes it once your Fishing skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97967                        -- Raan Wildwind
 
@@ -517,7 +524,7 @@ step Ayessa Dawnsinger
 step Zephras Isle
   only Shaman
   zone Zephras Isle
-  goto 51.2,86.2 "Zephras Isle" live
+  goto 51.2,86.2 "Olariaan Swiftburn" live
 
 step Olariaan Swiftburn
   zone Zephras Isle
@@ -530,7 +537,7 @@ step Olariaan Swiftburn
 step Zephras Isle
   only Shaman
   zone Zephras Isle
-  goto 51.2,86.2 "Zephras Isle" live
+  goto 51.2,86.2 "The Eternal Flame" live
 
 step The Eternal Flame
   zone Zephras Isle
@@ -843,4 +850,4 @@ step Rezlak
 step To Orgrimmar
   zone Orgrimmar
   tip Back north up the road to Orgrimmar's main gate, a few hundred yards away. The next guide starts in Orgrimmar: Thrall takes Welcome to Azeroth, and the zeppelin leaves for Tirisfal Glades and Silverpine Forest.
-  goto 55.6,72.3 "Orgrimmar's main gate"
+  goto 55.6,72.3 "Orgrimmar's Valley of Strength"

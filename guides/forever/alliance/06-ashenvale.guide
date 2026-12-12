@@ -238,6 +238,7 @@ step Stonetalon Peak
   tip North along the road to Stonetalon Peak: Keeper Albagorm stands by the flight master, Innkeeper Faralia in the inn just west of them.
   getfp "Stonetalon Peak"
   turnin 1056                             -- Keeper Albagorm
+  accept 1057                             -- Reclaiming the Charred Vale: cleared on the Desolace guide's pass through the vale
   turnin 86574                            -- Innkeeper Faralia, in the inn
 
 step Fly to Astranaar

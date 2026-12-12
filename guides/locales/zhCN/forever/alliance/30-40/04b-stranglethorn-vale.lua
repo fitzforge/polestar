@@ -10,24 +10,27 @@ return {
 	["For characters of 35 to 36, but several quests here are level 37-38: on purpose, for their experience. The water elementals are 36-37: pull them one at a time."] = "适合35到36级的角色，但这里有几个任务是37-38级：这是有意安排的，为了它们的经验值。水元素为36-37级：一次拉一只。",
 
 	-- Step 1: Collin Mauren
+	-- {npc:4078} Collin Mauren · {object:2164} Slaughtered Lamb · {object:2101} Mage Quarter
+	["{npc:4078} is in the {object:2164}, in the {object:2101}."] = "{npc:4078}在{object:2101}的{object:2164}里。",
 	-- {object:2164} Slaughtered Lamb
 	["In the {object:2164}, if you still carry it"] = "在{object:2164}里，如果还带着它",
 
-	-- Step 2: Fly to Darkshire
+	-- Step 2: Kimberly Grant
+	-- {npc:11827} Kimberly Grant · {object:28027} Dwarven District · {object:2096} Trade District · {zone:1453} Stormwind
+	["{npc:11827} stands in the {object:28027} / {object:2096} side of {zone:1453}."] = "",
+	-- {npc:11827} Kimberly Grant · {quest:98156} Packaged Pristine Pelts · {area:489} Thalanaar
+	["{npc:11827}: {quest:98156} from {area:489}"] = "",
+
+	-- Step 3: Class training
+	["Class training"] = "职业训练",
+	-- {object:2096} Trade District · {object:2100} Old Town · {object:2101} Mage Quarter · {npc:5504} Sheldras Moontree · {zone:1455} Ironforge
+	["Your level 34 ranks: the class trainers stand around the {object:2096}, {object:2100}, the Cathedral and the {object:2101}; {npc:5504}, the druid trainer, stands north-west of the {object:2101}. Shamans train in {zone:1455}, later in 30-40."] = "学习34级技能：职业训练师分布在{object:2096}、{object:2100}、大教堂和{object:2101}周围；德鲁伊训练师{npc:5504}在{object:2101}西北边。萨满祭司在{zone:1455}训练，在30-40级后段。",
+
+	-- Step 4: Fly to Darkshire
 	-- {area:42} Darkshire
 	["Fly to {area:42}"] = "飞往{area:42}",
 	-- {zone:1453} Stormwind
 	["{zone:1453} flight master"] = "{zone:1453}飞行管理员",
-
-	-- Step 3: Clerk Daltry
-	-- {npc:267} Clerk Daltry · {area:42} Darkshire · {npc:661} Jonathan Carevin
-	["{npc:267} works in {area:42}'s town hall, a short walk from the flight master; {npc:661} stands just east of it."] = "{npc:267}在{area:42}的市政厅工作，离飞行管理员不远；{npc:661}就站在市政厅东边。",
-	-- {npc:661} Jonathan Carevin · {area:121} Tranquil Gardens Cemetery · {zone:1435} Swamp of Sorrows
-	["{npc:661}: the evidence lies in the {area:121}, on the next guide's way to the {zone:1435}: keep it"] = "{npc:661}：证据在{area:121}，在下一份指南去{zone:1435}的路上：保留此任务",
-
-	-- Step 4: Clerk Daltry
-	-- {npc:267} Clerk Daltry · {area:42} Darkshire · {npc:661} Jonathan Carevin
-	["{npc:267} works in {area:42}'s town hall; {npc:661} stands just east of it."] = "{npc:267}在{area:42}的市政厅里工作；{npc:661}就站在它东边。",
 
 	-- Step 5: Stranglethorn Vale
 	-- {zone:1434} Stranglethorn Vale
@@ -42,6 +45,8 @@ return {
 	-- Step 7: Nesingwary's Expedition
 	-- {npc:717} Ajeck Rouack
 	["South along the road: the hunters' tents stand just west of it. {npc:717} and Hemet gave you these on the first loop: take them now only if you didn't."] = "沿道路向南：猎人的帐篷就在道路西边。{npc:717}和赫米特在第一轮已给过这些任务：只有当时没接才现在接取。",
+	-- {npc:715} Hemet Nesingwary · {zone:1441} Thousand Needles
+	["{npc:715}, from {zone:1441}"] = "{npc:715}，来自{zone:1441}",
 	-- {npc:717} Ajeck Rouack · {npc:729} Sin'Dall
 	["{npc:717}. Keep it for the later visit if you skip {npc:729} on the raptor hill."] = "{npc:717}。如果没打迅猛龙附近山丘上的{npc:729}，就把任务留到下次再做。",
 	-- {npc:715} Hemet Nesingwary
@@ -75,11 +80,7 @@ return {
 	-- {item:2006} The Second Troll Legend · {object:58} Gri'lek the Wanderer
 	["{item:2006}: {object:58}; underwater"] = "{item:2006}：在水下的{object:58}中寻找",
 
-	-- Step 12: Water Elementals
-	-- plural, as words: Lesser Water Elementals = {npc:691} Lesser Water Elemental
-	["The haunted island lies just off the shore west of the second tablet: the Lesser Water Elementals rise from the water around it."] = "闹鬼岛屿就在第二块石板以西的近海：次级水元素在周围水中出现。",
-
-	-- Step 13: The Ruins of Zul'Kunda
+	-- Step 12: The Ruins of Zul'Kunda
 	-- {area:102} Ruins of Zul'Kunda
 	["The {area:102}"] = "{area:102}",
 	-- {npc:268992} Zimmix Sputterspark · {item:277957} Primitive Key
@@ -90,13 +91,17 @@ return {
 	-- {item:277957} Primitive Key
 	["{item:277957}, from the Bloodscalp trolls"] = "{item:277957}：血顶巨魔掉落",
 
-	-- Step 14: Escort Zimmix Sputterspark
+	-- Step 13: Escort Zimmix Sputterspark
 	-- {npc:268992} Zimmix Sputterspark
 	["Escort {npc:268992}"] = "护送{npc:268992}",
 	-- {npc:268992} Zimmix Sputterspark · {npc:4631} Wharfmaster Lozgil · {area:35} Booty Bay
 	["Lead {npc:268992} out of the ruins and keep him alive: {npc:4631} in {area:35} takes the news at the end of this loop."] = "带{npc:268992}离开废墟并保护他活着：{area:35}的{npc:4631}会在这一轮结束时接收消息。",
 	-- {npc:4631} Wharfmaster Lozgil · {area:35} Booty Bay
 	["For {npc:4631} in {area:35}, at the end of this loop"] = "交给{area:35}的{npc:4631}，在这一圈结束时",
+
+	-- Step 14: Water Elementals
+	-- plural, as words: Lesser Water Elementals = {npc:691} Lesser Water Elemental
+	["South-west off the shore to the haunted island: the Lesser Water Elementals (36-37) rise from the water around it. Pull them one at a time."] = "",
 
 	-- Step 15: Sin'Dall on the raptor hill
 	-- {npc:729} Sin'Dall
@@ -112,7 +117,8 @@ return {
 	["The Lashtail raptors"] = "鞭尾迅猛龙",
 	-- {quest:187} Tiger Mastery · {npc:729} Sin'Dall
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
-	["East from the ruins, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "从废墟向东，到奈辛瓦里营地西南的山丘附近猎杀鞭尾迅猛龙。如果已接{quest:187}、至少36级，又看到{npc:729}（37级）落单，可以现在打她拿爪子，也可以留到下次再打。",
+	-- was: ["East from the ruins, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "从废墟向东，到奈辛瓦里营地西南的山丘附近猎杀鞭尾迅猛龙。如果已接{quest:187}、至少36级，又看到{npc:729}（37级）落单，可以现在打她拿爪子，也可以留到下次再打。"
+	["East from the coast, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "",
 
 	-- Step 17: Ajeck Rouack
 	-- {npc:717} Ajeck Rouack
@@ -163,9 +169,14 @@ return {
 	["\"Sea Wolf\" MacKinley, on the top floor"] = "“海狼”马克基雷，位于最顶层",
 	-- {npc:4631} Wharfmaster Lozgil
 	["{npc:4631}, on the docks"] = "{npc:4631}，在码头上",
+	-- {npc:4631} Wharfmaster Lozgil · {quest:1180} Goblin Sponsorship · {area:392} Ratchet
+	["{npc:4631}: {quest:1180} from {area:392}"] = "",
+	-- {npc:4631} Wharfmaster Lozgil · {npc:2496} Baron Revilgaz
+	["{npc:4631}: for {npc:2496}, upstairs in the tavern"] = "{npc:4631}：带给酒馆楼上的{npc:2496}",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["East from the ruins to the hilltop south-west of Nesingwary's camp: the Lashtail Raptors run in the jungle around it. Leave {npc:729}, the great tiger (37) on the hilltop, to the 40-50 Stranglethorn guide: you're about 35 here. Then on to the hunters' tents."] = "从废墟向东前往奈辛瓦里营地西南的山顶：鞭尾迅猛龙在周围丛林中游荡。山顶上的大老虎{npc:729}（37级）留给40-50级荆棘谷指南：你现在大约35级。然后前往猎人的帐篷。",
+	-- ["East from the ruins, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "从废墟向东，到奈辛瓦里营地西南的山丘附近猎杀鞭尾迅猛龙。如果已接{quest:187}、至少36级，又看到{npc:729}（37级）落单，可以现在打她拿爪子，也可以留到下次再打。",
 	-- ["East to the {area:99}, on the way back to Nesingwary's camp."] = "向东前往{area:99}，顺路返回奈辛瓦里营地。",
 	-- ["Follow the west coast north to the haunted island off the shore west of Nesingwary's camp: the Lesser Water Elementals rise from the water around it."] = "沿西海岸向北，前往赫米特·奈辛瓦里营地以西近海的闹鬼岛屿，次级水元素在周围水中出现。",
 	-- ["For characters of 35 to 36, but several quests here are level 37-41: on purpose, for their experience. {quest:205}'s Skullsplitter trolls are 39-42, so pull them one at a time."] = "适合35到36级的角色，但这里有几个任务是37-41级：这是有意安排的，为了它们的经验值。{quest:205}的劈颅巨魔为39-42级，所以一次拉一只。",
@@ -183,8 +194,12 @@ return {
 	-- ["South from the compound to {area:37}: the Venture Co. Geologists in the camps on its shore carry the Tumbled Crystals, and the Shadowmaw Panthers prowl stealthed in the jungle south and east of it."] = "从营地向南前往{area:37}：湖岸营地中的风险投资公司地质学家携带打磨过的水晶，深喉猎豹潜行在湖南边和东边的丛林中。",
 	-- ["South from the compound to {area:37}: the Venture Co. Geologists in the camps on its shore carry the Tumbled Crystals. Careful: Venture Co. Agents (39) walk among them: take the Geologists on the camps' edges, one at a time. Shadowmaw Panthers (37-38) prowl stealthed in the jungle south and east of the lake: keep to the shore camps."] = "从营地向南前往{area:37}：湖岸营地中的风险投资公司地质学家携带打磨过的水晶。小心：风险投资公司特工（39级）在他们中间走动：一次只打营地边缘的一个地质学家。深喉猎豹（37-38级）潜行在湖南边和东边的丛林中：沿湖岸营地行动。",
 	-- ["The Skullsplitter trolls hold the ruins east of the road between Nesingwary and {object:3202}."] = "劈颅巨魔占据奈辛瓦里和{object:3202}之间道路东边的废墟。",
+	-- ["The haunted island lies just off the shore west of the second tablet: the Lesser Water Elementals rise from the water around it."] = "闹鬼岛屿就在第二块石板以西的近海：次级水元素在周围水中出现。",
 	-- ["West across the jungle to the troll ruins: each holds one stone tablet of the troll legends, the first two in the ruins south-west of Nesingwary's camp, the last two on the hill in the north-west."] = "向西穿过丛林前往巨魔废墟：每处都有一块记载巨魔传说的石板，前两块在奈辛瓦里营地西南的废墟中，后两块在西北的山丘上。",
 	-- ["grind on {npc:1152}"] = "刷{npc:1152}升级",
+	-- ["{npc:267} works in {area:42}'s town hall, a short walk from the flight master; {npc:661} stands just east of it."] = "{npc:267}在{area:42}的市政厅工作，离飞行管理员不远；{npc:661}就站在市政厅东边。",
+	-- ["{npc:267} works in {area:42}'s town hall; {npc:661} stands just east of it."] = "{npc:267}在{area:42}的市政厅里工作；{npc:661}就站在它东边。",
+	-- ["{npc:661}: the evidence lies in the {area:121}, on the next guide's way to the {zone:1435}: keep it"] = "{npc:661}：证据在{area:121}，在下一份指南去{zone:1435}的路上：保留此任务",
 	-- ["{npc:715}, if 30-40/04 didn't give it: the Lashtail Raptors, after the jungle ruins"] = "{npc:715}，若30-40/04中未接取：鞭尾迅猛龙，在丛林废墟之后处理",
 	-- ["{npc:717}, if 30-40/04 didn't give it: {npc:729}, in the 40-50 Stranglethorn guide"] = "{npc:717}，若30-40/04中未接取：{npc:729}，在40-50级荆棘谷指南中处理",
 	-- ["{npc:718}: the Shadowmaw Panthers prowl around {area:37}, after {area:101}"] = "{npc:718}：完成{area:101}之后，深喉猎豹在{area:37}周围游荡",

@@ -103,7 +103,7 @@ return {
 
 	-- Step 16: Cerellean Whiteclaw
 	-- {npc:3644} Cerellean Whiteclaw · {npc:3667} Anaya Dawnrunner · {area:447} Ameth'Aran · {zone:1439} Darkshore
-	["{npc:3644} waits where the pier meets the shore. {npc:3667} (16), whose pendant he wants, walks {area:447} on the loop ahead: from level 14.5 you take it there, else on your next {zone:1439} visit."] = "{npc:3644} wartet, wo der Kai auf das Ufer trifft. {npc:3667} (16), deren Anhänger er möchte, läuft durch {area:447} auf der Schleife danach: ab Stufe 14.5 nimmst du es dort an, sonst bei deinem nächsten {zone:1439}-Besuch.",
+	["{npc:3644} waits where the pier meets the shore. {npc:3667} (16), whose pendant he wants, walks {area:447}: from level 15 you take it after the second loop, else on your next {zone:1439} visit."] = "",
 	-- {npc:3644} Cerellean Whiteclaw
 	["{npc:3644}, on the pier"] = "{npc:3644}, auf dem Steg",
 
@@ -140,38 +140,32 @@ return {
 	-- {area:447} Ameth'Aran
 	["The flame burns in the south of the {area:447} ruins, to the north."] = "Die Flamme brennt im Süden der Ruinen von {area:447}, im Norden.",
 
-	-- Step 23: Anaya's Pendant
-	-- {npc:3667} Anaya Dawnrunner · {npc:2184} Lady Moongazer
-	["Careful: {npc:3667} (16) is over you: pull her on her own at full health. {npc:2184}, a rare (17), also walks the ruins: leave her be."] = "Vorsicht: {npc:3667} (16) ist dir überlegen: zieh sie alleine bei voller Gesundheit. {npc:2184}, ein seltener Mob (17), läuft ebenfalls durch die Ruinen: lass sie in Ruhe.",
-	-- {item:5382} Anaya's Pendant · {npc:3667} Anaya Dawnrunner
-	["{item:5382}: {npc:3667}'s ghost walks the ruins"] = "{item:5382}: {npc:3667}s Geist spukt in den Ruinen",
-
-	-- Step 24: The red crystal
+	-- Step 23: The red crystal
 	["Back north-east into the mountains to the crystal."] = "Zurück nach Nordosten in die Berge zum Kristall.",
 
-	-- Step 26: Bashal'Aran
+	-- Step 25: Bashal'Aran
 	-- {npc:3650} Asterion · {area:456} Cliffspring River
 	["North along the hills to {npc:3650}, then on north-east to the {area:456}."] = "Nach Norden entlang der Hügel bis {npc:3650}, dann weiter nach Nordosten zum {area:456}.",
 
-	-- Step 27: Cliffspring Falls
+	-- Step 26: Cliffspring Falls
 	-- {area:456} Cliffspring River · {npc:6788} Den Mother
 	-- plural, as words: Encrusted Tide Crawlers = {npc:2233} Encrusted Tide Crawler
 	["North-east up the {area:456} to the falls: fill the sampler at the water there. Moonstalkers (14-15) roam the hills around the river.\nCareful: Encrusted Tide Crawlers (17-20) line the shore below the falls and the {npc:6788}'s bears (18-19) lair in the hills south of them: keep to the river."] = "Nach Nordosten den {area:456} hinauf zu den Wasserfällen: Fülle den Probensammler an dem Wasser dort. Moonstalkers (14-15) streifen durch die Hügel um den Fluss.\nVorsicht: Verkrustete Gezeitenkriecher (17-20) säumen das Ufer unterhalb der Fälle und die Bären von {npc:6788} (18-19) hausen in den Hügeln südlich davon: Bleibe am Fluss.",
 	-- {item:12349} Cliffspring River Sample
 	["{item:12349}, at the waterfall"] = "{item:12349}, am Wasserfall",
 
-	-- Step 28: Buzzbox 323
+	-- Step 27: Buzzbox 323
 	-- {quest:1002} Buzzbox 323 · {object:17185} Buzzbox 525 · {zone:1439} Darkshore
 	["{quest:1002} stands on the hill above the falls. He offers {object:17185} next: its bears are far south, for your next {zone:1439} visit."] = "{quest:1002} steht auf dem Hügel über dem Wasserfall. Er bietet als Nächstes {object:17185} an: Dessen Bären sind weit im Süden, für deinen nächsten Besuch im {zone:1439}.",
 	-- plural, as words: Moonstalker Fangs = {item:5413} Moonstalker Fang
 	["Moonstalker Fangs: the Moonstalkers around the river"] = "Mondpirscher-Fangzähne: die Mondpirscher um den Fluss",
 
-	-- Step 29: Beached Sea Turtle
+	-- Step 28: Beached Sea Turtle
 	-- {quest:4725} Beached Sea Turtle · {quest:954} Bashal'Aran · {area:442} Auberdine
 	-- plural, as words: Reef Crawlers = {npc:2235} Reef Crawler · Greymist Warriors = {npc:2205} Greymist Warrior
 	["West along the north shore: the {quest:4725} lies on the beach north of {quest:954}, among Reef Crawlers and Greymist Warriors (15). Then south-west down to {area:442}."] = "Westlich entlang der Nordküste: Die {quest:4725} liegt am Strand nördlich von {quest:954}, zwischen Riffkriechern und Krieger der Grauflossen (15). Dann nach Südwesten hinab bis {area:442}.",
 
-	-- Step 30: Auberdine
+	-- Step 29: Auberdine
 	-- {npc:3657} Sentinel Elissa Starbreeze · {npc:3693} Terenthis · {area:444} Tower of Althalaxx · {zone:1439} Darkshore
 	["{npc:3657}, beside {npc:3693}: for Balthule at the {area:444}, on your next {zone:1439} visit"] = "{npc:3657}, neben {npc:3693}: für Balthule am {area:444}, bei deinem nächsten Besuch in {zone:1439}",
 	-- {npc:3701} Tharnariun Treetender · {npc:6788} Den Mother · {zone:1439} Darkshore
@@ -181,22 +175,28 @@ return {
 	-- {npc:3649} Thundris Windweaver · {npc:1646} Baros Alexston · {zone:1453} Stormwind
 	["{npc:3649}: for {npc:1646} in {zone:1453}, on the walk from the boat"] = "{npc:3649}: für {npc:1646} in {zone:1453}, auf dem Spaziergang vom Boot",
 
-	-- Step 31: Elisa Steelhand
+	-- Step 30: Elisa Steelhand
 	["talk to the trainer"] = "Sprich mit dem Lehrer",
 
-	-- Step 32: Kurdram Stonehammer
+	-- Step 31: Kurdram Stonehammer
 	-- {npc:6297} Kurdram Stonehammer · {npc:6300} Elisa Steelhand · {quest:97948} Camping 101: Mining
 	["{npc:6297}, beside {npc:6300}: {quest:97948}"] = "{npc:6297}, neben {npc:6300}: {quest:97948}",
 
-	-- Step 33: Jenna Lemkenilli
+	-- Step 32: Jenna Lemkenilli
 	-- {npc:11037} Jenna Lemkenilli · {npc:6300} Elisa Steelhand · {quest:97941} Camping 101: Engineering
 	["{npc:11037}, beside {npc:6300}: {quest:97941}"] = "{npc:11037}, neben {npc:6300}: {quest:97941}",
 
-	-- Step 34: Thundris Windweaver
+	-- Step 33: Thundris Windweaver
 	-- {npc:3649} Thundris Windweaver · {quest:4763} The Blackwood Corrupted · {zone:1439} Darkshore
 	["From level 15 {npc:3649} also has {quest:4763}: its samples come from the northern Blackwood camp on your next {zone:1439} visit. Fill its bowl at the moonwell in the middle of the village now."] = "Ab Stufe 15 hat {npc:3649} auch {quest:4763}: Die Proben stammen aus dem nördlichen Blackwood-Lager bei deinem nächsten Besuch in {zone:1439}. Fülle seine Schale jetzt am Mondbrunnen in der Mitte des Dorfes.",
 	-- {item:12347} Filled Cleansing Bowl · {item:12346} Empty Cleansing Bowl · {object:174795} Auberdine Moonwell
 	["{item:12347}: fill the {item:12346} at the {object:174795}"] = "{item:12347}: Fülle die {item:12346} an der {object:174795}",
+
+	-- Step 34: Anaya's Pendant
+	-- {area:447} Ameth'Aran · {item:5382} Anaya's Pendant · {npc:3667} Anaya Dawnrunner · {npc:2184} Lady Moongazer
+	["From level 15: south-east to the {area:447} ruins for {item:5382} before the boat.\nCareful: {npc:3667} (16) walks the ruins: pull her on her own at full health. {npc:2184}, a rare (17), also walks the ruins: leave her be."] = "",
+	-- {item:5382} Anaya's Pendant · {npc:3667} Anaya Dawnrunner
+	["{item:5382}: {npc:3667}'s ghost walks the ruins"] = "{item:5382}: {npc:3667}s Geist spukt in den Ruinen",
 
 	-- Step 35: Cerellean Whiteclaw
 	-- {npc:3644} Cerellean Whiteclaw
@@ -251,6 +251,7 @@ return {
 	-- ["Back north to {area:447}: the flame burns in the south of the ruins."] = "Zurück nach Norden nach {area:447}: Die Flamme brennt im Süden der Ruinen.",
 	-- ["Blackwood Pathfinders and Windtalkers hold the camp south-east of {area:442}."] = "Pfadfinder und Windsprecher der Schwarzfelle halten das Lager südöstlich von {area:442}.",
 	-- ["Blackwood Pathfinders and Windtalkers hold the camp south-east of {area:442}.\nCareful: the Windtalkers (13-14) cast from range and the furbolgs stand in pairs: pull them one at a time."] = "Pfadfinder und Windsprecher der Schwarzfelle halten das Lager südöstlich von {area:442}.\nVorsicht: Die Windsprecher (13-14) wirken aus der Ferne und die Furbolgs stehen paarweise: Zieh sie einzeln.",
+	-- ["Careful: {npc:3667} (16) is over you: pull her on her own at full health. {npc:2184}, a rare (17), also walks the ruins: leave her be."] = "Vorsicht: {npc:3667} (16) ist dir überlegen: zieh sie alleine bei voller Gesundheit. {npc:2184}, ein seltener Mob (17), läuft ebenfalls durch die Ruinen: lass sie in Ruhe.",
 	-- ["Climb the eastern mountains east of {area:447}; the {object:175524} sits on a ledge."] = "Klettere östlich von {area:447} in die östlichen Berge; der {object:175524} liegt auf einem Felsvorsprung.",
 	-- ["Into {area:148}"] = "Nach {area:148}",
 	-- ["North along the hills to {npc:3650}, then west down to {area:442}."] = "Nördlich an den Hügeln entlang zu {npc:3650}, dann westlich hinunter nach {area:442}.",
@@ -260,6 +261,7 @@ return {
 	-- ["The boat docks west of the village. The flight master stands on the hill south of the inn; the quest givers are spread along the main street."] = "Das Boot legt westlich des Dorfes an. Der Flugmeister steht auf dem Hügel südlich des Gasthauses; die Questgeber sind entlang der Hauptstraße verteilt.",
 	-- ["{item:5382}: {npc:3667}, level 16; pull her away from the Highborne"] = "{item:5382}: {npc:3667}, Stufe 16; zieh sie von den Hochgeborenen weg",
 	-- ["{npc:1646} stands in {object:2098}, west of the {object:2096}: his compass is in his old house in {zone:1436}, on the way."] = "{npc:1646} steht in {object:2098}, westlich von {object:2096}: Sein Kompass liegt in seinem alten Haus in {zone:1436}, auf dem Weg.",
+	-- ["{npc:3644} waits where the pier meets the shore. {npc:3667} (16), whose pendant he wants, walks {area:447} on the loop ahead: from level 14.5 you take it there, else on your next {zone:1439} visit."] = "{npc:3644} wartet, wo der Kai auf das Ufer trifft. {npc:3667} (16), deren Anhänger er möchte, läuft durch {area:447} auf der Schleife danach: ab Stufe 14.5 nimmst du es dort an, sonst bei deinem nächsten {zone:1439}-Besuch.",
 	-- ["{npc:3644}, on the pier"] = "{npc:3644}, auf dem Steg",
 	-- ["{npc:3644}, where the pier meets the shore, on the way to the boat"] = "{npc:3644}, wo der Steg auf das Ufer trifft, auf dem Weg zum Boot",
 }

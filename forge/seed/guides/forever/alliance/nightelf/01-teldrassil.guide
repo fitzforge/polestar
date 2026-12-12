@@ -15,7 +15,9 @@ next forever/alliance/nightelf/02-darkshore
 # (98067) and Mist (938), with an early Darnassus visit on the west loop.
 # Also added: Tallonkai's second Twisted Hatred (98403), a group quest (Xethorr the Wicked is a level 12 elite), its
 # webwoods and Xethorr on the walk from Dolanaar to the Oracle Glade; Shayla's bounty (490) is handed in on the walk south
-# from the glade to Ursal, which is shorter for everyone (306 yd less without the webwoods).
+# from the glade to Dolanaar. Seek Redemption! (489) and Ferocitas (2459) come before Ban'ethil Barrow Den so players reach
+# level 9+ before Rageclaw (10), and Ursal the Mauler (486) with level 10 training comes before the Oracle Glade so players
+# reach level 11 before Lady Sathrah (12).
 
 # ---------------------------------------------------------------- Shadowglen
 
@@ -29,14 +31,14 @@ step Aldrassil
 
 step Shadowglen: kill these as you meet them
   zone Teldrassil
-  tip Young Nightsabers and Young Thistle Boars (level 1-2) roam around Aldrassil: start with them. The Gnarlpine Totems stand in the woods west of the tree, where the Grells (2-3) roam: take them once the beasts are done.
+  tip Young Nightsabers and Young Thistle Boars (level 1-2) roam around Aldrassil: kill them first before heading west into the Grells.
   kill 2031 quest 456.1
   kill 1984 quest 456.2
-  collect 279082 quest 97977.1
 
 step The grells west of the tree
   zone Teldrassil
-  tip Grells (level 2-3) carry Fel Moss in the woods west of the tree, by the totems. The Grellkin further north are level 3-4: the Grells by the totems are enough.
+  tip Grells (level 2-3) carry Fel Moss in the woods west of the tree, by the Gnarlpine Totems. The Grellkin further north are level 3-4: the Grells by the totems are enough.
+  collect 279082 quest 97977.1
   collect 3297 quest 459.1
 
 step Back at Aldrassil
@@ -90,6 +92,7 @@ step Webwood Egg and the antidote
 # onto the cave's indoor floor in the client's geometry (the navigation grid,
 # z 1338.6). A Classic comment's 57,32 is 29 yards south-east of it (#328).
 step Shadowthread Cave
+  keep door the work is inside the cave: its mouth first
   goto 56.69,31.29 "Shadowthread Cave"
 
 step Shadowglen
@@ -146,26 +149,31 @@ step The Great Outdoors
 
 step Camping 101: Alchemy
   when skill Alchemy 1
+  when !knows 1230564
   tip Cyndra Kindwhisper takes it once your Alchemy skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97938                                -- Lyreena Duskblade: for Cyndra Kindwhisper, beside Zarrin
 
 step Camping 101: Herbalism
   when skill Herbalism 1
+  when !knows 1229705
   tip Malorne Bladeleaf takes it once your Herbalism skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97944                                -- Lyreena Duskblade: for Malorne Bladeleaf, beside Zarrin
 
 step Camping 101: First Aid
   when skill "First Aid" 1
+  when !knows 1230117
   tip Byancie takes it once your First Aid skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97942                                -- Lyreena Duskblade: for Byancie in the inn
 
 step Camping 101: Skinning
   when skill Skinning 1
+  when !knows 1229517
   tip Radnaal Maneweaver takes it once your Skinning skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97949                                -- Lyreena Duskblade: for Radnaal Maneweaver, by the road west
 
 step Camping 101: Leatherworking
   when skill Leatherworking 1
+  when !knows 1229432
   tip Nadyia Maneweaver takes it once your Leatherworking skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97946                                -- Lyreena Duskblade: for Nadyia Maneweaver, by the road west
 
@@ -303,6 +311,22 @@ step Dolanaar
   train class
   turnin 5621 reward 16604 only Priest        -- Laurna Morninglight: Moon Robes of Elune
 
+step Seek Redemption!
+  tip Fel Cones lie under the trees all around Dolanaar and Zenn: pick them up on the road east and hand them to Zenn on the way to Ferocitas.
+  collect 3418 quest 489.1 @61.6,53.4 map 1438
+  turnin 489                                  -- Zenn Foulhoof
+
+step Ferocitas the Dream Eater
+  tip Gnarlpine Mystics and Ferocitas camp north-east of Starbreeze Village. Ferocitas drops the Gnarlpine Necklace: open it for the jewel.
+  tip Careful: Ferocitas waits near the camp fire with mystics around him, so pulling him without adds is hard.
+  kill 7235 quest 2459.1
+  collect 8049                                -- Gnarlpine Necklace, from Ferocitas
+  collect 8050 quest 2459.2 @69.4,53.4
+
+step Dolanaar
+  tip Back west to Dolanaar before heading into Ban'ethil Barrow Den: hand Tallonkai the jewel on the way.
+  turnin 2459                                 -- Tallonkai Swiftroot, upstairs
+
 # ---------------------------------------------------------------- West: Fel Rock to Gnarlpine Hold
 
 # Fel Rock's mouth: the last outdoor ground before the walk in from Dolanaar
@@ -312,6 +336,7 @@ step Dolanaar
 # is 30 yards west, on the hill, where the walking maps reach nothing, so the
 # arrow went straight at the hillside (#328).
 step Fel Rock's mouth
+  keep door the work is inside the cave: its mouth first
   goto 54.59,52.12 "Fel Rock"
 
 step Fel Rock
@@ -355,12 +380,14 @@ step Darnassus
 # Players' recordings: the barrow's mouth near 44.3,57.9, on its north-east side (18 people walked
 # in there); the walking maps have no way into the barrow, so the arrow would cross the hill (#1336).
 step Ban'ethil Barrow Den's entrance
+  keep door the walking maps have no way into the barrow: its mouth first (#1336)
   zone Teldrassil
   goto 44.3,57.9 live "Ban'ethil Barrow Den"
 
 step Ban'ethil Barrow Den
   zone Teldrassil
   tip The barrow is south of the road. Sentinel Lynessa Duskblossom is held inside, Oben Rageclaw sleeps in its depths, and the four relic chests sit in the lower rooms. Its furbolgs drop Shayla's fangs.
+  tip Careful: the barrow's Gnarlpine Defenders, Augurs and Shamans (7-9) stand in threes in the narrow tunnels: pull each group back toward the entrance before you go deeper.
   collect 5220 quest 490.1                    -- Gnarlpine Fang: any Gnarlpine furbolg
   collect 3405 quest 483.1            -- Below ground
   accept 2541                                 -- Oben Rageclaw, below ground
@@ -398,7 +425,7 @@ step Gnarlpine Hold
 # ---------------------------------------------------------------- Back to Dolanaar
 
 step Dolanaar
-  tip Moon Priestess Amara patrols the road west of the village: if she isn't at the arrow, follow the road until you meet her.
+  tip Moon Priestess Amara patrols the road west of the village: if she isn't at the arrow, follow the road until you meet her. Train your level 10 spells before heading north-west to the Oracle Glade.
   turnin 487                                  -- Moon Priestess Amara
   turnin 932                                  -- Tallonkai Swiftroot, upstairs
   turnin 483                                  -- Athridas Bearmantle
@@ -406,22 +433,7 @@ step Dolanaar
   turnin 99053                                -- Sentinel Kyra Starsong
   turnin 933                                  -- Corithras Moonrage
   accept 7383
-
-step Seek Redemption!
-  tip Fel Cones lie under the trees all around Dolanaar and Zenn: pick them up on the road east and hand them to Zenn on the way to Ferocitas.
-  collect 3418 quest 489.1 @61.6,53.4 map 1438
-  turnin 489                                  -- Zenn Foulhoof
-
-step Ferocitas the Dream Eater
-  tip Gnarlpine Mystics and Ferocitas camp north-east of Starbreeze Village. Ferocitas drops the Gnarlpine Necklace: open it for the jewel.
-  tip Careful: Ferocitas waits near the camp fire with mystics around him, so pulling him without adds is hard.
-  kill 7235 quest 2459.1
-  collect 8049                                -- Gnarlpine Necklace, from Ferocitas
-  collect 8050 quest 2459.2 @69.4,53.4
-
-step Dolanaar
-  tip The road west to the Oracle Glade runs through Dolanaar: hand Tallonkai the jewel on the way.
-  turnin 2459                                 -- Tallonkai Swiftroot, upstairs
+  train class
 
 step Tallonkai Swiftroot
   when group 98403
@@ -464,31 +476,17 @@ step Sentinel Arynia Cloudsbreak
   accept 98392
 
 step Hatescreech and Windmistress Gaedress
-  tip Hatescreech and Windmistress Gaedress (level 10) fly just west of the moonwell. Witchmother Arysa (12) waits further north for the walk back from Lady Sathrah.
+  tip Hatescreech and Windmistress Gaedress (level 10) fly just west of the moonwell, and the Strange Fronded Plant grows at the glade's north end. Lady Sathrah and Witchmother Arysa (level 12) wait until you are level 11, after Dolanaar and Ursal.
   collect 280831 quest 98392.1                -- Hatescreech's Amulet
   collect 280832 quest 98392.2                -- Windmistress Gaedress' Amulet
-
-step Lady Sathrah
-  tip The Strange Fronded Plant grows at the glade's north end, on the way: then north along the island's northern edge by Wellspring Lake, Lady Sathrah, a level 12 spider, lurks.
   accept 931                                  -- Strange Fronded Plant
-  collect 8344 quest 2518.1                   -- Silvery Spinnerets: Lady Sathrah
-
-step Witchmother Arysa
-  tip On the way back south to the glade: Witchmother Arysa (level 12) flies on the slopes north-west of the moonwell, among Bloodfeather Matriarchs (11). Pull the harpies around her first.
-  collect 280834 quest 98392.3                -- Witchmother Arysa's Amulet
-
-step Sentinel Arynia again
-  turnin 98392
-  accept 98398
-  turnin 98398                                -- Oracle Tree Bark, just west of the moonwell
-  accept 940 object 673378                    -- the same Oracle Tree Bark: Fandral in Darnassus takes it
 
 step Sentinel Shayla Nightbreeze
   tip South from the glade to the road: Shayla walks the road west of Dolanaar, from where the path down from the glade meets it south-west to the bend at about 38,54 and back.
   turnin 490
 
 step Dolanaar
-  tip East along the road to Dolanaar.
+  tip South from the glade to the road, then east to Dolanaar.
   turnin 99047                                -- Byancie, inside
   accept 99050
   buy 3371 x1 npc 3614                        -- Empty Vial from Narret Shadowgrove, beside Byancie
@@ -507,21 +505,14 @@ step Tallonkai Swiftroot
   turnin 98403                                -- Tallonkai Swiftroot, upstairs
 
 step Lake Al'Ameth
-  tip South-east of Dolanaar, to Denalan. Lasher Sproutlings wander around him on the shore.
+  tip South-east of Dolanaar, to Denalan: hand in both plants and take the Sprouted Fronds beside him. Lasher Sproutlings wander around him on the shore.
   turnin 930                                  -- Denalan
-  turnin 931
-  accept 2399                                 -- Sprouted Frond, beside him
-  turnin 2399
+  turnin 931                                  -- Denalan
+  turnin 2399 direct
   collect 286017 quest 99050.1                -- Dewy Lasher Frond
 
-step Ursal the Mauler
-  tip South-west from Lake Al'Ameth, past the Pools of Arlithrien: Ursal prowls the far south of the island.
-  tip Careful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal.
-  kill 2039 quest 486.1
-
 step Dolanaar again
-  tip North-east from Ursal's den, back to Dolanaar. Byancie takes a Refreshing Spring Water with the fronds and the vial: if you drank yours, buy another from Innkeeper Keldamyr in this inn before you hand in.
-  turnin 486                                  -- Athridas Bearmantle
+  tip North-west from Lake Al'Ameth, back to Dolanaar. Byancie takes a Refreshing Spring Water with the fronds and the vial: if you drank yours, buy another from Innkeeper Keldamyr in this inn before you hand in.
   turnin 99050                                -- Byancie, inside
   accept 99073
 
@@ -541,9 +532,32 @@ step Taming the Beast
   turnin 6102                                 -- Tame Beast
   accept 6103                                 -- Jocaste in Darnassus takes it
 
+step Ursal the Mauler
+  tip South-west from Dolanaar, past the Pools of Arlithrien: Ursal prowls the far south of the island.
+  tip Careful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal.
+  kill 2039 quest 486.1
+
+step Dolanaar
+  tip North-east from Ursal's den back to Dolanaar: hand in Ursal before heading west toward Darnassus.
+  turnin 486                                  -- Athridas Bearmantle
+
 step Sentinel Eralya Leafshadow
-  tip Take the road north-west from Dolanaar again; she still lies beside it, on the way to Darnassus.
+  tip Take the road north-west from Dolanaar; she still lies beside it, where the path turns north to the Oracle Glade.
   turnin 99073
+
+step Lady Sathrah
+  tip North from Eralya back past the Oracle Glade along the island's northern edge by Wellspring Lake, where Lady Sathrah, a level 12 spider, lurks.
+  collect 8344 quest 2518.1                   -- Silvery Spinnerets: Lady Sathrah
+
+step Witchmother Arysa
+  tip On the way back south to the glade: Witchmother Arysa (level 12) flies on the slopes north-west of the moonwell, among Bloodfeather Matriarchs (11). Pull the harpies around her first.
+  collect 280834 quest 98392.3                -- Witchmother Arysa's Amulet
+
+step Sentinel Arynia again
+  turnin 98392
+  accept 98398
+  turnin 98398                                -- Oracle Tree Bark, just west of the moonwell
+  accept 940 object 673378                    -- the same Oracle Tree Bark: Fandral in Darnassus takes it
 
 step Into Darnassus
   only Warrior
@@ -554,7 +568,7 @@ step Into Darnassus
 step Darnassus
   only Warrior
   zone Darnassus
-  goto 57.3,34.6 "Darnassus"
+  goto 57.3,34.6 "Elanaria"
 
 # ---------------------------------------------------------------- Darnassus and Rut'theran
 
@@ -575,7 +589,7 @@ step Vorlus Vilehoof
 step Back to Darnassus
   only Warrior
   zone Darnassus
-  goto 70.7,45.4 "Darnassus"
+  goto 70.7,45.4 "Elanaria"
 
 step Darnassus
   zone Darnassus
@@ -597,6 +611,7 @@ step Warrior trainer
 # Before each of them, a goto at the building's door on its south side, 35.8,11.6 (players'
 # recordings walk in there), makes the arrow point straight at him from there.
 step Cenarion Enclave
+  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
   zone Darnassus
   goto 35.8,11.6 "Cenarion Enclave"
 
@@ -620,6 +635,7 @@ step Cenarion Enclave trainers
 
 step Cenarion Enclave
   only Druid
+  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
   zone Darnassus
   goto 35.8,11.6 "Cenarion Enclave"
 
@@ -762,6 +778,7 @@ step Back to Darnassus
 
 step Cenarion Enclave
   only Druid
+  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
   zone Darnassus
   goto 35.8,11.6 "Cenarion Enclave"
 

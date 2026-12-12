@@ -2,7 +2,7 @@
 guide forever/horde/40-50/01-stranglethorn-vale
 title Stranglethorn Vale & Swamp of Sorrows
 faction Horde
-levels 39-42
+levels 38-40
 zone Stranglethorn Vale
 next forever/horde/40-50/01b-riverglades
 
@@ -25,86 +25,173 @@ next forever/horde/40-50/01b-riverglades
 # Bubbling Cauldron on 02's Grom'gol landing, right before its Skullsplitters, instead of carried from here; Skullsplitter
 # Tusks (209), taken on this guide's Booty Bay stops, is handed in on that stop's Booty Bay call, where Krazek's
 # Tran'rek (2864) is taken, so this guide makes no Booty Bay flight of its own for them.
-# Riding at 40: the Grom'gol stop after Zul'Kunda (about 41) offers each race's riding trainer by zeppelin, before the
+# Riding at 40: the Grom'gol stop after Booty Bay and Zul'Mamwe offers each race's riding trainer by zeppelin, before the
 # Riverglades, a zone you cross on foot otherwise.
-
-step Fly to the Undercity
-  only Warrior,Paladin,Rogue,Priest,Mage,Warlock
-  tip Your level 40 training is in the Undercity: fly there from Kargath, train, and take the zeppelin from the towers outside the city to Grom'gol.
-  fly "Undercity"
-  zone Undercity
-
-step Genavie Callow
-  only Warrior,Paladin,Rogue,Priest,Mage,Warlock
-  when complete 1164
-  zone Undercity
-  tip Genavie Callow stands beside the flight master you land at: the Dabyrie heads from the Arathi Highlands.
-  turnin 1164                           -- Genavie Callow, beside the flight master
-
-step Undercity trainers
-  only Warrior,Paladin,Rogue,Priest,Mage,Warlock
-  zone Undercity
-  train class only Warrior,Paladin,Rogue,Priest,Mage,Warlock
-
-step Riding at 40
-  only Undead,Warrior,Paladin,Rogue,Priest,Mage
-  zone Tirisfal Glades
-  when level>=40
-  tip Riding needs level 40 and costs 100 gold, and your first mount is free: take the trainer's quest, Learning to Ride, as you train, then the mount quest at the stables beside the trainer. Each race learns it from its own race's trainer: yours is Velma Warnam in Brill, a short ride north of the zeppelin towers, with Zachariah Post's skeletal horses (more colours 20 gold each) beside her. Ride back to the towers for the Grom'gol zeppelin.
-  accept 97203 optional                 -- Learning to Ride: take it as you train
-  train 4773 optional                   -- Velma Warnam, riding trainer
-  note "Skeletal horses: Zachariah Post, beside Velma Warnam in Brill."
-
-step Learning to Ride to Zachariah Post
-  only Undead,Warrior,Paladin,Rogue,Priest,Mage
-  zone Tirisfal Glades
-  when level>=40
-  when complete 97203
-  tip Zachariah Post takes Learning to Ride once you have trained, then gives you your first skeletal horse for free through the next quest.
-  turnin 97203                        -- Zachariah Post
-
-step Your free skeletal horse
-  only Undead,Warrior,Paladin,Rogue,Priest,Mage
-  zone Tirisfal Glades
-  when level>=40
-  when turnedin 97203
-  when !turnedin 96997
-  tip Zachariah Post's A Steed in Death as They Were in Life: talk to each skeletal horse on show, then go back to Zachariah Post and pick the one you like as your reward. It's free, one first mount per character.
-  accept 96997                        -- Zachariah Post: A Steed in Death as They Were in Life
-  talk 267357 quest 96997.1           -- Red Skeletal Horse
-  talk 267364 quest 96997.2           -- Brown Skeletal Horse
-  talk 267358 quest 96997.3           -- Blue Skeletal Horse
-  talk 267354 quest 96997.4           -- Black Skeletal Horse
-  turnin 96997                        -- pick your skeletal horse
-
-step Zeppelin to Grom'gol
-  only Warrior,Paladin,Rogue,Priest,Mage,Warlock
-  zone Tirisfal Glades
-  goto 61.8,59.2 "Zeppelin to Grom'gol"
+# Direct flight from Kargath to Grom'gol: every class flies Kargath -> Grom'gol directly instead of bouncing via the
+# Undercity for To Steal From Thieves (1164) and training (players arrive at about 38.2-38.5, before level 40 spells).
+# Level 39-40 ordering (Routes v2): deferred northern Stranglethorn quests (570, 582, 596, 97453, 192, 188), Locating the
+# Lost City (95770) and Bloodsail Correspondence (595-599) run first so every branch reaches level 39+ before Jungle
+# Stalkers (572/196, 40-41), Venture Co. Strip Miners (600, 40-41) and Elder Mistvale Gorillas (571/606, 40-41).
+# Bloodscalp Clan Heads (584, Gan'zulah 41), Speaking with Nezzliok (585) and Lack of Surplus part 2 (699, Sawtooth
+# Snappers 41-42) defer to 40-50/02-feralas where players are 42.5-43.5+. Rumors for Kravel (1117, after 1116) is picked
+# up from Krazek in Booty Bay for the Mirage Raceway stop in 40-50/02-feralas.
 
 step Fly to Grom'gol
-  only Hunter,Shaman,Druid
   zone Badlands
-  goto 4.1,44.9 "Kargath flight master"
   fly "Grom'gol"
   zone Stranglethorn Vale
 
 step Grom'gol Base Camp
   sethome "Grom'gol Base Camp" npc 5814 -- Innkeeper Thulbek, by the flight master: hearth back here after the trainer trip at 40
   turnin 1240                           -- Kin'weelay
-  accept 95748 npc 2519                 -- Kin'weelay: the legend lies in Zul'Kunda, where this guide goes for Gan'zulah
   accept 1261                           -- the Bubbling Cauldron beside Kin'weelay: Marg Speaks, for Nazeer Bloodpike in Brackenwall Village on the Dustwallow guide, where the crabs drop the pendant
-  accept 598                            -- Kin'weelay: Split Bone Necklace, the trophy skulls stand in the Skullsplitter ruins, on this guide's second loop
   accept 2932                           -- Nimboya: Grim Message, for the Hinterlands, around level 48
+  accept 570                            -- Far Seer Mok'thardin: Mok'thardin's Enchantment (deferred from 30-40/03 to run on-level)
+  accept 582                            -- Nimboya: Headhunting (deferred from 30-40/03 to run on-level)
+  accept 596                            -- Kin'weelay: Bloody Bone Necklaces (deferred from 30-40/03 to run on-level)
+  accept 97453                          -- Nerrist: Weed Whacked (deferred from 30-40/03 to run on-level)
 
-step Jungle Stalkers
-  tip The Jungle Stalkers (40-41) hunt the coast south of Grom'gol. They are well above you: pull one at a time and rest between fights.
-  tip Careful: Tethis, a level 43 elite raptor, roams among the stalkers: leave him for Raptor Mastery's group step.
-  collect 3863 quest 572
+step Kin'weelay: The Gurubashi Legends of Old
+  when !turnedin 95748
+  zone Stranglethorn Vale
+  accept 95748 npc 2519                 -- Kin'weelay: catch-up if not completed in 30-40/05
 
-step Far Seer Mok'thardin
-  turnin 572
-  accept 571
+step Kin'weelay: Locating the Lost City
+  when turnedin 95748
+  when !turnedin 95770
+  zone Stranglethorn Vale
+  accept 95770 npc 2519                 -- Kin'weelay: the cavern entrance under the Vile Reef, west of Grom'gol
+
+step The Vile Reef
+  zone Stranglethorn Vale
+  when onquest 95770
+  when !complete 95770
+  tip Locating the Lost City: west of Grom'gol, swim out over the Vile Reef and dive to the cavern entrance in the reef; the quest completes as you find it. Leave the cavern for now.
+  complete 95770 @21.8,27.6 map 1434   -- the Drowned City's entrance, underwater
+
+step Northern Stranglethorn: Bloodscalps, Weeds and Shadowmaw
+  when onquest 582,596,97453,570
+  zone Stranglethorn Vale
+  tip Clear the deferred 36-38 northern Stranglethorn quests on-level before heading south: Bloodscalp Headhunters along the southern edge of Zul'Kunda, Carnivorous Weeds west of Mosh'Ogg, and Shadowmaw Panthers and Tigresses south-east of Grom'gol.
+  collect 3915 quest 596 @20.1,13.5 map 1434
+  collect 1532 quest 582 @20.1,13.5 map 1434
+  kill 269175 quest 97453 @35.7,27.3 map 1434
+  collect 3838 quest 570.1 @40.3,31.7 map 1434
+  collect 3839 quest 570.2 @40.3,31.7 map 1434
+
+step Zul'Kunda: Fall of Gurubashi
+  when onquest 95748
+  zone Stranglethorn Vale
+  collect 2007 quest 95748.1 @23.0,12.0 map 1434 -- from the Fall of Gurubashi, in the ruins
+
+step Shadowmaw Panthers
+  when onquest 192
+  zone Stranglethorn Vale
+  tip Panther Mastery is still open: finish the Shadowmaw Panthers (37-38) in the same hills north-east of Grom'gol. They use Sneak, so they show only when you are close: pull them one at a time, and leave the Elder Shadowmaw Panthers (42-43) alone.
+  kill 684 quest 192 @41.3,34.8 map 1434
+
+step Lashtail Raptors
+  when onquest 195
+  tip Raptor Mastery is still open: the Lashtail Raptors (35-36) hunt the jungle between Grom'gol and Nesingwary's camp, on your way north.
+  kill 686 quest 195 @32.4,23.2 map 1434
+
+step Nesingwary's camp: Raptor Mastery
+  when onquest 195
+  zone Stranglethorn Vale
+  turnin 195                          -- Hemet Nesingwary (catch-up if not handed in on 30-40/05)
+
+step Nesingwary's camp
+  tip Head north up the road; the hunters camp on the hill above the river.
+  accept 196                            -- Hemet Nesingwary
+  turnin 192                          -- Sir S. J. Erlgadin
+
+step Sin'Dall
+  when onquest 188
+  tip Sin'Dall, the tiger Ajeck sent you after on your last visit, prowls the hilltop just south-west of the camp.
+  collect 3879 quest 188 @31.8,16.4
+
+step Nesingwary's camp
+  when onquest 188
+  turnin 188                          -- Ajeck Rouack
+
+step Nesingwary's camp
+  when group 193
+  accept 193
+
+step Nesingwary's camp
+  when !turnedin 583
+  tip You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.
+  accept 583                          -- Barnil Stonepot
+  turnin 583                          -- Hemet Nesingwary
+
+step The Green Hills of Stranglethorn
+  when turnedin 583
+  tip Barnil Stonepot collects the pages of The Green Hills of Stranglethorn: the trolls of the vale drop them now and then. Take his quest; each chapter he takes once you have all its pages.
+  accept 338 optional                 -- Barnil Stonepot
+
+step Chapter I
+  when onquest 338
+  when has 2725
+  when has 2728
+  when has 2730
+  when has 2732
+  accept 339                           -- Barnil Stonepot: every page of chapter I is in your bags
+  turnin 339
+
+step Chapter II
+  when onquest 338
+  when has 2734
+  when has 2735
+  when has 2738
+  when has 2740
+  accept 340                           -- Barnil Stonepot: every page of chapter II is in your bags
+  turnin 340
+
+step Chapter III
+  when onquest 338
+  when has 2742
+  when has 2744
+  when has 2745
+  when has 2748
+  accept 341                           -- Barnil Stonepot: every page of chapter III is in your bags
+  turnin 341
+
+step Chapter IV
+  when onquest 338
+  when has 2749
+  when has 2750
+  when has 2751
+  accept 342                           -- Barnil Stonepot: every page of chapter IV is in your bags
+  turnin 342
+
+step The Green Hills of Stranglethorn
+  when onquest 338
+  when has 2756
+  when has 2757
+  when has 2758
+  when has 2759
+  turnin 338                          -- Barnil Stonepot: the four chapters
+
+step Grom'gol Base Camp: northern hand-ins
+  when onquest 570,582,596,97453
+  zone Stranglethorn Vale
+  turnin 582                            -- Nimboya
+  accept 584                            -- Nimboya: Bloodscalp Clan Heads (Gan'zulah 41 waits for 40-50/02's Grom'gol landing at 42.5+)
+  turnin 596                            -- Kin'weelay
+  accept 598                            -- Kin'weelay: Split Bone Necklace, the northern Skullsplitter ruins later in this guide
+  turnin 97453                          -- Nerrist
+  turnin 570                            -- Far Seer Mok'thardin
+  accept 572                            -- Far Seer Mok'thardin: Jungle Stalkers next
+
+step Kin'weelay: The Gurubashi Legends of Old
+  when complete 95748
+  zone Stranglethorn Vale
+  turnin 95748 npc 2519                 -- Kin'weelay
+
+step Kin'weelay: Locating the Lost City
+  when complete 95770
+  zone Stranglethorn Vale
+  turnin 95770 npc 2519                 -- Kin'weelay
 
 step Fly to Booty Bay
   zone Stranglethorn Vale
@@ -120,7 +207,7 @@ step Drizzlik
 step Booty Bay
   zone Stranglethorn Vale
   tip Gringer, the flight master, waits on Booty Bay's upper deck. The quest givers stand on the boardwalks around the harbour and in the inn.
-  accept 628                          -- Drizzlik: the Elder Saltwater Crocolisk suns on the coast between Zul'Kunda and Grom'gol, later on this loop
+  accept 628 optional                   -- Drizzlik: the Elder Saltwater Crocolisk suns on the coast north of Grom'gol (optional)
 
 step Kebok
   zone Stranglethorn Vale
@@ -132,6 +219,12 @@ step Kebok
   when turnedin 189
   tip Kebok, upstairs, has his next errand now: the Skullsplitter tusks come from the trolls of Zul'Mamwe, later on this loop.
   accept 209                            -- Kebok, upstairs
+
+step Krazek: Rumors for Kravel
+  when turnedin 1116
+  zone Stranglethorn Vale
+  tip Krazek, upstairs in the inn, sends word back to Kravel Koalbeard at the Mirage Raceway (handed in on the Feralas & Tanaris guide's raceway stop).
+  accept 1117                           -- Krazek
 
 step Booty Bay
   turnin 1180                         -- Wharfmaster Lozgil, on the docks: Gazlowe's letter, if you carry it
@@ -251,11 +344,35 @@ step Booty Bay
 
 # ---------------------------------------------------------------- North through the jungle
 
+step Jungle Stalkers
+  zone Stranglethorn Vale
+  tip North out of Booty Bay and west of the road, the Jungle Stalkers (40-41) hunt the coast south of Grom'gol: take them for both Mok'thardin and Hemet Nesingwary in one pass. Pull one at a time and rest between fights.
+  tip Careful: Tethis, a level 43 elite raptor, roams among the stalkers: leave him for Raptor Mastery's group step.
+  collect 3863 quest 572
+  kill 687 quest 196.1
+  note The naga explorers on the coast south of here (42-43) are for Bloads and Mok'thardin: keep both quests for your Stranglethorn stop at about 43.
+
+step Far Seer Mok'thardin
+  when onquest 572
+  zone Stranglethorn Vale
+  turnin 572
+  accept 571
+
+step Venture Co. mine
+  zone Stranglethorn Vale
+  tip East of the road, the goblins of the Venture Co. dig at the mine; work the Strip Miners (40-41) on the western slope and leave the level 42 Foremen and Surveyors further inside.
+  tip Careful: Stealthed Shadowmaw Panthers and Stranglethorn Tigresses roam the area around the camp.
+  collect 3917 quest 600.1 @41.7,43.9 map 1434 era
+
+step Foreman Cozzle's house
+  when onquest 1182
+  tip North-east of Grom'gol: Foreman Cozzle's house stands on the north shore of Lake Nazferiti. Foreman Cozzle (38) carries the key to his footlocker, inside the house; the Venture Co. Agents (39) stand in and around it: pull them one at a time.
+  collect 5851 "Cozzle's Key" @42.6,18.4 map 1434 -- Foreman Cozzle
+  collect 5852 quest 1182.1 @43.3,20.4 map 1434 -- Cozzle's Footlocker, inside the house
+
 step Mistvale gorillas
-  when level>=40
-  when onquest 571
-  when !complete 571
-  tip The gorillas roam the valley around Unbagwa. The elders drop the giblets; any of them can drop a fang: if you will take Stranglethorn Fever with a group, keep ten for Unbagwa, whose Mokk (44) waits for your Stranglethorn stop at about 45.
+  when onquest 571,606
+  tip South of Grom'gol into Mistvale Valley: the Elder Mistvale Gorillas (40-41) roam around Unbagwa and drop both the sinew and the giblets. Any of them can drop a fang: if you will take Stranglethorn Fever with a group, keep ten for Unbagwa, whose Mokk (44) waits for your Stranglethorn stop after the Riverglades.
   tip Careful: the Elder Mistvale Gorillas (40-41) stand close together in the valley: pull one at a time.
   loop
   goto 33.03,66.12 map 1434 era r 22
@@ -264,135 +381,65 @@ step Mistvale gorillas
   collect 3862 quest 571 @33.0,66.1 map 1434
   collect 3919 quest 606.1 @33.03,66.12 map 1434 era
 
-step Mistvale giblets
+step Booty Bay
+  tip Head south to Booty Bay. Shaky Phillipe waits on the docks.
+  turnin 606                            -- "Shaky" Phillipe
+  accept 607
+  turnin 600                          -- Inside
+  turnin 1182                         -- Baron Revilgaz, on the balcony
+  accept 1183                         -- Baron Revilgaz: for Pozzik at the Mirage Raceway, on the Feralas & Tanaris guide's way
+  accept 209                            -- Kebok, upstairs: the tusks come from the Skullsplitters, later on this loop
+  turnin 607                            -- "Sea Wolf" MacKinley, on the top floor
+  accept 609                            -- MacKinley: keep it, the ghost pirates (43-44) wait for your Stranglethorn stop after the Riverglades
+  accept 576                            -- Dizzy One-Eye: keep it for the Wild Shore after the Riverglades
+  accept 604                            -- Fleet Master Seahorn: keep it for the Wild Shore after the Riverglades
+  accept 587                            -- Deeg, on the top floor: keep it for the Wild Shore after the Riverglades
+  vendor nearest
+
+step Whiskey Slim and Fin Fizracket
   when level>=40
-  when onquest 606
-  when !complete 606
-  collect 3919 quest 606.1 npc 1557 @33.03,66.12 map 1434 era
+  tip Whiskey Slim, in the inn, and "Sea Wolf" MacKinley, on the top floor, offer these quests from level 40: pick them up now. Under 40, the Feralas & Tanaris guide's Booty Bay stop offers them again.
+  accept 580                            -- Whiskey Slim, in the inn: his bottles wash up on the Hinterlands coast, around level 48
+  accept 2872                           -- MacKinley, on the top floor: Stoley's Debt, for Stoley in Tanaris
 
-step Mistvale gorillas at 39
-  when level>=39
-  when level<40
-  when onquest 571,606
-  tip Look for lone level 40 elders in this same camp for the sinew and giblets. Leave level 41 gorillas alone; don't stay just for extra fangs.
-  loop
-  goto 33.03,66.12 map 1434 era r 22
-  goto 32.57,66.64 map 1434 era r 22
-  collect 3862 quest 571 npc 1557
-  collect 3919 quest 606.1 npc 1557
+step Fin Fizracket
+  when level>=40
+  when group 348
+  tip Group quest: Stranglethorn Fever ends at Witch Doctor Unbagwa in Mistvale. Hand him ten gorilla fangs and he calls three waves of gorillas (41-42), one after another, then Mokk the Savage (44). In players' recordings, 12 of the 27 people who started it died there. Take it if you have a friend or two along.
+  accept 348                            -- Fin Fizracket, beside the inn: Unbagwa's part on the Feralas guide's Grom'gol stop
 
-step Venture Co. mine
-  tip Further north, the goblins of the Venture Co. dig at the mine east of the road; miners, foremen, surveyors and tinkerers all drop the crystals.
-  tip Careful: Stealthed Shadowmaw Panthers and Stranglethorn Tigresses roam the area around the camp.
-  collect 3917 quest 600.1 @41.7,43.9 map 1434 era
+step The Bloodsail ships
+  when group 624
+  tip The scroll, Cortello's Riddle, lies on the decks of the three ships off the Wild Shore, crewed by pirates of 42-45 who come in pairs, with captains of 45-48: take it with a group. Its chain runs on through the Swamp of Sorrows, Dustwallow Marsh and the Hinterlands.
+  collect 4056 "Cortello's Riddle"
+  accept 624                            -- for a later stop in the Swamp of Sorrows
 
-step Shadowmaw Panthers
-  when onquest 192
-  tip Panther Mastery is still open: the Shadowmaw Panthers (37-38) stalk the jungle north of the mine, towards the Mosh'Ogg hills. They use Sneak, so they show only when you are close: pull them one at a time, and leave the Elder Shadowmaw Panthers (42-43) alone.
-  kill 684 quest 192 @41.3,34.8 map 1434
+step Fly to Grom'gol
+  zone Stranglethorn Vale
+  tip Fly back to Grom'gol: Zul'Mamwe's Skullsplitters are just east of it.
+  goto 26.8,77.0 "Booty Bay flight master"
+  fly "Grom'gol"
 
 step Grom'gol Base Camp
   turnin 571                          -- Far Seer Mok'thardin
   accept 573                            -- Far Seer Mok'thardin
 
-step Lashtail Raptors
-  when onquest 195
-  tip Raptor Mastery is still open: the Lashtail Raptors (35-36) hunt the jungle between Grom'gol and Nesingwary's camp, on your way north.
-  kill 686 quest 195 @32.4,23.2 map 1434
+step Zul'Mamwe
+  zone Stranglethorn Vale
+  when level>=39
+  when onquest 209,598
+  tip The warriors in the northern ruins (39-40) drop both tusks and necklaces. Pull from the edge; leave the chief and his two guards to the south alone.
+  collect 1524 quest 209.1 npc 667 @45.06,34.07 map 1434 era
+  collect 3916 quest 598.1 npc 667 @45.06,34.07 map 1434 era
 
-step Foreman Cozzle's house
-  when onquest 1182
-  tip On the way north, a short way east of the road: Foreman Cozzle's house stands on the north shore of Lake Nazferiti. Foreman Cozzle (38) carries the key to his footlocker, inside the house; the Venture Co. Agents (39) stand in and around it: pull them one at a time. Then on north-west to Nesingwary's camp.
-  collect 5851 "Cozzle's Key" @42.6,18.4 map 1434 -- Foreman Cozzle
-  collect 5852 quest 1182.1 @43.3,20.4 map 1434 -- Cozzle's Footlocker, inside the house
+step Kin'weelay
+  when complete 598
+  tip Head west to Grom'gol.
+  turnin 598                            -- Kin'weelay
 
-step Nesingwary's camp
-  turnin 195                          -- Hemet Nesingwary
-  tip Head north up the road; the hunters camp on the hill above the river.
-  accept 196                            -- Hemet Nesingwary
-  turnin 192                          -- Sir S. J. Erlgadin
-
-step Sin'Dall
-  when onquest 188
-  tip Sin'Dall, the tiger Ajeck sent you after on your last visit, prowls the hilltop just south-west of the camp.
-  collect 3879 quest 188 @31.8,16.4
-
-step Nesingwary's camp
-  when onquest 188
-  turnin 188                          -- Ajeck Rouack
-
-step Nesingwary's camp
-  when group 193
-  accept 193
-
-step Nesingwary's camp
-  when !turnedin 583
-  tip You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.
-  accept 583                          -- Barnil Stonepot
-  turnin 583                          -- Hemet Nesingwary
-
-step The Green Hills of Stranglethorn
-  when turnedin 583
-  tip Barnil Stonepot collects the pages of The Green Hills of Stranglethorn: the trolls of the vale drop them now and then. Take his quest; each chapter he takes once you have all its pages.
-  accept 338 optional                 -- Barnil Stonepot
-
-step Chapter I
-  when onquest 338
-  when has 2725
-  when has 2728
-  when has 2730
-  when has 2732
-  accept 339                           -- Barnil Stonepot: every page of chapter I is in your bags
-  turnin 339
-
-step Chapter II
-  when onquest 338
-  when has 2734
-  when has 2735
-  when has 2738
-  when has 2740
-  accept 340                           -- Barnil Stonepot: every page of chapter II is in your bags
-  turnin 340
-
-step Chapter III
-  when onquest 338
-  when has 2742
-  when has 2744
-  when has 2745
-  when has 2748
-  accept 341                           -- Barnil Stonepot: every page of chapter III is in your bags
-  turnin 341
-
-step Chapter IV
-  when onquest 338
-  when has 2749
-  when has 2750
-  when has 2751
-  accept 342                           -- Barnil Stonepot: every page of chapter IV is in your bags
-  turnin 342
-
-step The Green Hills of Stranglethorn
-  when onquest 338
-  when has 2756
-  when has 2757
-  when has 2758
-  when has 2759
-  turnin 338                          -- Barnil Stonepot: the four chapters
-
-step Zul'Kunda
-  tip West of the expedition, the Bloodscalp chiefs Gan'zulah and Nezzliok stand together in the ruins of Zul'Kunda. Clear their guards first, then pull them.
-  collect 3904 quest 584.1
-  collect 2007 quest 95748.1 @23.0,12.0 map 1434 -- from the Fall of Gurubashi, in the ruins
-  collect 3905 quest 584.2
-  tip On the coast between Zul'Kunda and Grom'gol an Elder Saltwater Crocolisk (level 38 elite) shares the spawns of the ordinary crocolisks: kill it if it is up and take its skin for Drizzlik.
-  collect 4105 quest 628.1 optional @29.3,22.3 map 1434 -- Elder Saltwater Crocolisk
-
-step Grom'gol
-  turnin 584                            -- the Bubbling Cauldron, beside Nimboya
-  turnin 95748 npc 2519                 -- Kin'weelay
-  accept 585
-  accept 598                            -- Kin'weelay, if you didn't take it on the first stop: the trophy skulls stand in the Skullsplitter ruins, later on this loop
-  accept 95770 npc 2519                 -- Kin'weelay: the cavern entrance under the Vile Reef, west of the camp
+step Grom'gol Base Camp
+  accept 95141                          -- Commander Aggro'gosh: for Krom'rosh in Rog'mar, the Riverglades' Horde fort, in the next guide
+  note Keep Bloodscalp Clan Heads (584), Mok'thardin's Enchantment, Zanzil's Secret and Kebok's tusks: Zul'Kunda's chiefs (41), Zanzil's camps, the naga coast and Booty Bay come on your Stranglethorn stop after the Riverglades.
 
 step Riding at 40
   only Orc,!Warlock
@@ -530,98 +577,6 @@ step Your mount at 40
   tip Warlocks don't buy riding: your mount is the Felsteed, from your class quest. Zevrost in Orgrimmar's Cleft of Shadow starts it and Strahad Farsan in Ratchet teaches it, both on the Feralas guide's Orgrimmar stop at about 45.
   note "Felsteed: Zevrost in Orgrimmar, then Strahad Farsan in Ratchet, on the Feralas guide's Orgrimmar stop."
 
-step The Vile Reef
-  zone Stranglethorn Vale
-  when onquest 95770
-  when !complete 95770
-  tip Locating the Lost City: west of Grom'gol, swim out over the Vile Reef and dive to the cavern entrance in the reef; the quest completes as you find it. Leave the cavern for now: the jungle stalkers are south along the coast.
-  complete 95770 @21.8,27.6 map 1434   -- the Drowned City's entrance, underwater
-
-# ---------------------------------------------------------------- South to Booty Bay
-
-step Jungle stalkers
-  zone Stranglethorn Vale
-  tip The stalker raptors hunt the jungle south of Grom'gol, out towards the west coast.
-  tip Careful: the Jungle Stalkers (40-41) are thick here: pull one at a time and rest between fights.
-  kill 687 quest 196.1
-  note The naga explorers on the coast south of here (43-44) are for Bloads and Mok'thardin: keep both quests for your Stranglethorn stop at about 45.
-
-step Booty Bay
-  tip Head south to Booty Bay. Shaky Phillipe waits on the docks.
-  turnin 606                            -- "Shaky" Phillipe
-  accept 607
-  turnin 600                          -- Inside
-  turnin 1182                         -- Baron Revilgaz, on the balcony
-  accept 1183                         -- Baron Revilgaz: for Pozzik at the Mirage Raceway, on the Feralas & Tanaris guide's way
-  accept 209                            -- Kebok, upstairs: the tusks come from the Skullsplitters, later on this loop
-  turnin 607                            -- "Sea Wolf" MacKinley, on the top floor
-  accept 609                            -- MacKinley: keep it, the ghost pirates (43-44) wait for your Stranglethorn stop at about 45
-  turnin 628 optional                   -- Drizzlik, inside: the Elder Crocolisk Skin
-  accept 576                            -- Dizzy One-Eye: keep it for the Wild Shore at about 45
-  accept 604                            -- Fleet Master Seahorn: keep it for the Wild Shore at about 45
-  accept 587                            -- Deeg, on the top floor: keep it for the Wild Shore at about 45
-  vendor nearest
-
-step Whiskey Slim and Fin Fizracket
-  when level>=40
-  tip Whiskey Slim, in the inn, and "Sea Wolf" MacKinley, on the top floor, offer these quests from level 40: pick them up now. Under 40, the Feralas & Tanaris guide's Booty Bay stop offers them again.
-  accept 580                            -- Whiskey Slim, in the inn: his bottles wash up on the Hinterlands coast, around level 48
-  accept 2872                           -- MacKinley, on the top floor: Stoley's Debt, for Stoley in Tanaris
-
-step Fin Fizracket
-  when level>=40
-  when group 348
-  tip Group quest: Stranglethorn Fever ends at Witch Doctor Unbagwa in Mistvale. Hand him ten gorilla fangs and he calls three waves of gorillas (41-42), one after another, then Mokk the Savage (44). In players' recordings, 12 of the 27 people who started it died there. Take it if you have a friend or two along.
-  accept 348                            -- Fin Fizracket, beside the inn: Unbagwa's part on the Feralas guide's Grom'gol stop
-
-step The Bloodsail ships
-  when group 624
-  tip The scroll, Cortello's Riddle, lies on the decks of the three ships off the Wild Shore, crewed by pirates of 42-45 who come in pairs, with captains of 45-48: take it with a group. Its chain runs on through the Swamp of Sorrows, Dustwallow Marsh and the Hinterlands.
-  collect 4056 "Cortello's Riddle"
-  accept 624                            -- for a later stop in the Swamp of Sorrows
-
-step Fly to Grom'gol
-  zone Stranglethorn Vale
-  tip Fly back to Grom'gol: Zul'Mamwe's Skullsplitters are just east of it.
-  goto 26.8,77.0 "Booty Bay flight master"
-  fly "Grom'gol"
-
-step Zul'Mamwe
-  zone Stranglethorn Vale
-  when level>=39
-  when onquest 209,598
-  tip The warriors in the northern ruins (39-40) drop both tusks and necklaces. Pull from the edge; leave the chief and his two guards to the south alone.
-  collect 1524 quest 209.1 npc 667 @45.06,34.07 map 1434 era
-  collect 3916 quest 598.1 npc 667 @45.06,34.07 map 1434 era
-
-step Zul'Mamwe and Balia'mah trophy skulls
-  zone Stranglethorn Vale
-  tip Look for the trophy skulls in the small ruins north of Zul'Mamwe's warriors.
-  tip The last skulls are in the ruins a short walk west, on the way back to Grom'gol.
-  collect 3908 quest 585.3
-  collect 3906 quest 585.1
-  collect 3907 quest 585.2
-
-step Kin'weelay
-  when complete 598
-  when complete 95770
-  tip Head west to Grom'gol.
-  turnin 598                            -- Kin'weelay
-  turnin 95770 npc 2519                 -- Kin'weelay
-
-step Kin'weelay
-  when complete 598
-  turnin 598
-
-step Kin'weelay
-  when complete 95770
-  turnin 95770 npc 2519                 -- Kin'weelay
-
-step Grom'gol Base Camp
-  turnin 585
-  accept 95141                          -- Commander Aggro'gosh: for Krom'rosh in Rog'mar, the Riverglades' Horde fort, in the next guide
-  note Keep Mok'thardin's Enchantment, Zanzil's Secret and Kebok's tusks: the Skullsplitter chief, Zanzil's camps, the naga coast and Booty Bay come on your Stranglethorn stop at about 45, after the Riverglades.
-
 step Stranglethorn Vale
   zone Stranglethorn Vale
   goto 35.7,10.8 "Nesingwary's Expedition"
@@ -681,6 +636,7 @@ step Swamp of Sorrows
 # ---------------------------------------------------------------- Swamp of Sorrows
 
 step Into the Swamp of Sorrows
+  when !turnedin 1389
   zone Swamp of Sorrows
   tip Follow the road east from Duskwood through Deadwind Pass into the swamp. Magtoor waits at the Harborage, the draenei camp just off the road where it comes in from Deadwind Pass.
   accept 1389                           -- Magtoor
@@ -706,22 +662,29 @@ step Noboru the Cudgel
   accept 1392
 
 step Draenethyst crystals
+  when onquest 1389
   tip Head north-east to the Fallow Sanctuary. The crystals stand along the way up to Galen Goodward's cage.
   collect 6071 x6 quest 1389.1          -- Draenethyst Crystals
 
 step Galen's Escape
+  when !turnedin 1393
   tip Galen Goodward is held in the Fallow Sanctuary in the swamp's north-east. Free him and follow him out, fighting off the swamp creatures that chase him.
   accept 1393
   complete 1393
 
 step Galen's Strongbox
+  when complete 1393
   tip His strongbox waits at his old camp north of Stonard, on the way back west.
   turnin 1393
 
 step The Harborage
   tip Head west along the road to the draenei camp at the Harborage, near the way in from Deadwind Pass.
   turnin 1392                           -- Magtoor
-  turnin 1389
+
+step The Harborage: Draenethyst Crystals
+  when complete 1389
+  zone Swamp of Sorrows
+  turnin 1389                           -- Magtoor
 
 # ---------------------------------------------------------------- Pool of Tears and Misty Reed Post
 
@@ -732,22 +695,11 @@ step Pool of Tears
 
 step Misty Reed Post
   zone Swamp of Sorrows
-  tip Follow the road south-east to the small Horde post on the shore: Tok'Kar takes the crocolisk flanks, and Katar stands beside him.
+  tip Follow the road south-east to the small Horde post on the shore: Tok'Kar takes the crocolisk flanks. The Sawtooth Snappers (41-42) and Katar's murlocs wait for your next swamp visit.
   turnin 698                            -- Tok'Kar
-  accept 699
-
-step Sawtooth snappers
-  tip The Sawtooth Snappers (41-42) line the strand south of the post; nearly every one drops a claw. Leave the murlocs further along the shore for your next swamp visit.
-  tip Careful: a Methuselah Crab (level 60) walks the south-east strand: give it a wide berth.
-  collect 6168 quest 699.1
-
-step Misty Reed Post
-  turnin 699                            -- Tok'Kar
-  accept 1422                           -- Tok'Kar
-  turnin 1422                           -- Katar
-  accept 1426                           -- Katar: the murlocs (41-44) wait for your next swamp visit
+  accept 699                            -- Tok'Kar: the Sawtooth Snappers (41-42) wait for your next swamp visit
 
 step Stonard
   zone Swamp of Sorrows
-  tip Back north-west along the road to Stonard: Fel'zerul, on the top floor, takes the artifacts. Fresh Meat's crawlers and Katar's murlocs wait for your next swamp visit.
+  tip Back north-west along the road to Stonard: Fel'zerul, on the top floor, takes the artifacts. Lack of Surplus' snappers, Fresh Meat's crawlers and Katar's murlocs wait for your next swamp visit.
   turnin 1424                           -- Fel'zerul, on the top floor

@@ -96,17 +96,35 @@ return {
 	-- {item:3713} Soothing Spices · {npc:2393} Christoph Jeffcoat
 	["{item:3713}, from {npc:2393}"] = "{item:3713}, de {npc:2393}",
 
-	-- Step 17: High Executor Darthalia
+	-- Step 17: Apothecary Lydon: Blood of Innocents
+	-- {item:5628} Zamah's Note · {npc:2216} Apothecary Lydon · {quest:1066} Blood of Innocents · {area:275} Durnholde Keep
+	-- plural, as words: Syndicate Shadow Mages = {npc:2244} Syndicate Shadow Mage
+	["Hand {item:5628} to {npc:2216} inside the inn and take {quest:1066} for the Syndicate Shadow Mages east at {area:275}."] = "",
+	-- {quest:1066} Blood of Innocents · {area:275} Durnholde Keep
+	-- plural, as words: Syndicate Shadow Mages = {npc:2244} Syndicate Shadow Mage
+	["{quest:1066}: Syndicate Shadow Mages at {area:275}"] = "",
+
+	-- Step 18: Apothecary Lydon: Blood of Innocents
+	-- {item:5628} Zamah's Note · {quest:1066} Blood of Innocents · {npc:2216} Apothecary Lydon
+	["If you already handed {item:5628} in earlier, take {quest:1066} from {npc:2216} inside the inn."] = "",
+
+	-- Step 19: High Executor Darthalia
 	-- {area:287} Hillsbrad
 	["You missed Darthalia's first errands, from the 23-25 {area:287} guide. They come along on this guide's loops: the fields on the way to {area:287} town, the peasants on the yeti loop, the smithy on the way to the mine."] = "",
 
-	-- Step 18: Krusk
+	-- Step 20: Krusk
 	-- {npc:2229} Krusk · {area:275} Durnholde Keep
 	["{npc:2229}, inside the inn, wants his two scouts freed from {area:275}: it is on the river loop, east of the river."] = "",
 	-- {npc:2229} Krusk
 	["{npc:2229}, inside"] = "{npc:2229}, lá dentro",
 
-	-- Step 20: The river south of Tarren Mill: kill these as you meet them
+	-- Step 22: High Executor Darthalia: Scout Support
+	-- {npc:2215} High Executor Darthalia · {npc:270438} Deathstalker Masoj · {item:3502} Mudsnout Blossoms
+	["{npc:2215} sends you south along the river to {npc:270438}, right on the way to the {item:3502}."] = "",
+	-- {npc:2215} High Executor Darthalia · {quest:98094} Scout Support · {npc:270438} Deathstalker Masoj · {area:272} Tarren Mill
+	["{npc:2215}: {quest:98094}, for {npc:270438} south of {area:272}"] = "",
+
+	-- Step 23: The river south of Tarren Mill: kill these as you meet them
 	-- {area:272} Tarren Mill
 	["The river south of {area:272}: kill these as you meet them"] = "O rio ao sul de {area:272}: vá matando estes pelo caminho",
 	-- {area:272} Tarren Mill · {area:271} Southshore · {item:3712} Turtle Meat
@@ -115,7 +133,21 @@ return {
 	-- {item:3712} Turtle Meat
 	["{item:3712}, from the Snapjaws"] = "{item:3712}, das Mordedoras",
 
-	-- Step 21: Durnholde Keep
+	-- Step 24: Deathstalker Masoj
+	-- {npc:270438} Deathstalker Masoj
+	["{npc:270438} scouts the hills south of the river bend, just north of the Mudsnout gnolls."] = "",
+	-- {npc:270438} Deathstalker Masoj · {quest:98095} Valuable Vantages
+	["{npc:270438}: {quest:98095}, three vials placed on this guide's loops"] = "",
+
+	-- Step 25: Durnholde Keep: Blood of Innocents
+	-- {area:275} Durnholde Keep
+	-- plural, as words: Syndicate Shadow Mages = {npc:2244} Syndicate Shadow Mage
+	["East of the river at {area:275}, collect five Vials of Innocent Blood from the Syndicate Shadow Mages (level 21-22)."] = "",
+	-- {item:5620} Vial of Innocent Blood
+	-- plural, as words: Syndicate Shadow Mages = {npc:2244} Syndicate Shadow Mage
+	["{item:5620}, from Syndicate Shadow Mages"] = "",
+
+	-- Step 26: Durnholde Keep
 	-- {area:275} Durnholde Keep · {npc:2238} Tog'thar · {npc:2427} Jailor Eston · {item:3467} Dull Iron Key · {npc:2428} Jailor Marlgen · {item:3499} Burnished Gold Key
 	-- was: ["South-east of Tarren Mill. Drull and {npc:2238} are chained in the keep's courtyard buildings, and each lock needs its key: {npc:2427} carries the {item:3467} for Drull's, {npc:2428} the {item:3499} for {npc:2238}'s, both in the keep. Kill them first, then open both locks."] = "A sudeste de Tarren Mill. Drull e {npc:2238} estão acorrentados nas construções do pátio da fortaleza, e cada cadeado precisa da sua chave: {npc:2427} carrega a {item:3467} para o de Drull, {npc:2428} a {item:3499} para o de {npc:2238}, ambos na fortaleza. Mate-os primeiro e depois abra os dois cadeados."
 	["From the river, east to {area:275}. Drull and {npc:2238} are chained in the keep's courtyard buildings, and each lock needs its key: {npc:2427} carries the {item:3467} for Drull's, {npc:2428} the {item:3499} for {npc:2238}'s, both in the keep. Kill them first, then open both locks; then south-west to the Mudsnout gnolls."] = "",
@@ -127,22 +159,28 @@ return {
 	["{npc:2238}'s ball and chain"] = "Bola e corrente de {npc:2238}",
 	["Drull's ball and chain"] = "Bola e corrente de Drull",
 
-	-- Step 22: Mudsnout Blossoms
+	-- Step 27: Mudsnout Blossoms
 	-- {area:290} Dun Garok
 	["South of the river's bend, the Mudsnout gnolls (26-28) camp in the hills above {area:290}; the blossoms grow among their tents. The Shamans heal and call their friends: pull them first."] = "Ao sul da curva do rio, os gnolls Focinho-de-lama (26-28) acampam nas colinas acima de {area:290}; as flores crescem entre as tendas deles. Os Xamãs curam e chamam os companheiros: puxe-os primeiro.",
 
-	-- Step 23: North of Southshore
+	-- Step 28: Southern vantage
+	["Southern vantage"] = "",
+	-- {area:290} Dun Garok
+	["Just east of the Mudsnout gnolls, climb the ridge above {area:290} and place Masoj's southern vial."] = "",
+	["Southern vial placed"] = "",
+
+	-- Step 29: North of Southshore
 	["North of Southshore"] = "Ao norte da Costa Sul",
 	-- {area:287} Hillsbrad · {area:271} Southshore
 	["From the blossoms, back north along the river and then west to {area:287} town, well north of {area:271} (its guards are 55)."] = "Das flores, volte ao norte ao longo do rio e depois a oeste até a cidade de {area:287}, bem ao norte de {area:271} (os guardas de lá são nível 55).",
 
-	-- Step 24: Hillsbrad Fields
+	-- Step 30: Hillsbrad Fields
 	-- {area:287} Hillsbrad · {npc:232} Farmer Ray · {npc:2403} Farmer Getz · {npc:2451} Farmer Kalaba · {quest:567} Dangerous!
 	-- plural, as words: Kirin Tor Guards = {npc:246848} Kirin Tor Guard
 	-- was: ["West past the hills to the farms east of {area:287} town. {npc:232} works the field by the northern farmhouse, {npc:2403} the one further south-east; Farmhands and Farmers are everywhere.\nCareful: Kirin Tor Guards (55) patrol {area:287}'s fields and roads and attack the Horde: keep an eye out for them and stay out of their way."] = "Para oeste, passando as colinas, até as fazendas a leste da cidade de {area:287}. {npc:232} cuida do campo junto à casa de fazenda do norte, {npc:2403} do que fica mais a sudeste; Lavradores e Fazendeiros estão por toda parte.\nCuidado: Guardas do Kirin Tor (55) patrulham os campos e estradas de {area:287} e atacam a Horda: fique de olho neles e saia do caminho deles."
 	["West to the farms east of {area:287} town. {npc:232} works the field by the northern farmhouse, {npc:2403} the one further south-east; Farmhands and Farmers are everywhere. {npc:2451}, for {quest:567}, works the field south-east of the town.\nCareful: Kirin Tor Guards (55) patrol {area:287}'s fields and roads and attack the Horde: keep an eye out for them and stay out of their way."] = "",
 
-	-- Step 25: The smithy
+	-- Step 31: The smithy
 	["The smithy"] = "A ferraria",
 	-- {area:287} Hillsbrad · {npc:2404} Blacksmith Verringtan · {object:1736} Shipment of Iron · {npc:2449} Citizen Wilkes · {npc:2451} Farmer Kalaba
 	["West across the foothills to {area:287} town: the smithy stands in the middle of it. {npc:2404} and his apprentices work at the forge; the {object:1736} is stacked beside it. {npc:2449} walks the west side of the town; {npc:2451} works the field south-east of the town."] = "Para o oeste, atravessando os contrafortes, até a vila de {area:287}: a ferraria fica no meio dela. {npc:2404} e os aprendizes dele trabalham na forja; o {object:1736} está empilhado ao lado. {npc:2449} anda pelo lado oeste da vila; {npc:2451} trabalha no campo a sudeste da vila.",
@@ -150,36 +188,37 @@ return {
 	-- {npc:2449} Citizen Wilkes
 	["{npc:2449}, on the west side of the town"] = "{npc:2449}, no lado oeste da vila",
 
-	-- Step 26: Krusk
+	-- Step 32: Krusk
 	-- {area:272} Tarren Mill · {npc:2229} Krusk
 	["Back east to {area:272}: {npc:2229} is inside the inn."] = "",
 
-	-- Step 27: High Executor Darthalia
+	-- Step 33: High Executor Darthalia
 	-- {area:272} Tarren Mill
 	["Back east to {area:272}."] = "Volte para leste até {area:272}.",
 	["the peasants, on the yeti loop"] = "",
 
-	-- Step 29: Tarren Mill
+	-- Step 35: Tarren Mill
 	-- {npc:2055} Master Apothecary Faranell · {zone:1458} Undercity
 	["for {npc:2055}, on the {zone:1458} stop at the end of this guide"] = "para {npc:2055}, na parada em {zone:1458} no fim deste guia",
-	-- {npc:2429} Novice Thaivand · {item:3708} Helcular's Rod
-	["{npc:2429}, in the town: {item:3708}, from the yetis on the way to the town hall"] = "{npc:2429}, na vila: {item:3708}, dos yetis no caminho para a prefeitura",
+	-- {npc:2429} Novice Thaivand · {item:3708} Helcular's Rod · {area:288} Azurelode Mine
+	["{npc:2429}, in the town: {item:3708}, worked after {area:288} at the end of this guide"] = "",
 	-- {npc:2418} Deathguard Samsa · {npc:2393} Christoph Jeffcoat
 	-- plural, as words: Hillsbrad Human Skulls = {item:3692} Hillsbrad Human Skull
 	["{npc:2418}, beside {npc:2393}: Hillsbrad Human Skulls, from the townsfolk and miners this guide fights next"] = "",
 
-	-- Step 30: Helcular's Rod
-	-- {area:277} Foothill Caverns
-	-- plural, as words: Ferocious Yetis = {npc:2249} Ferocious Yeti · Giant Yetis = {npc:2251} Giant Yeti
-	["West of Tarren Mill, the Cave and Ferocious Yetis (30-32) fill the {area:277} in the hills; about one in sixteen carries the rod. Stay in these caverns: the Mountain and Giant Yetis (32-34) of the cave further north carry it too, but they hit hard and come in pairs."] = "A oeste da Serraria Tarren, os Yetis das Cavernas e Yetis Ferozes (30-32) enchem {area:277}, nas colinas; cerca de um em cada dezesseis carrega o bastão. Fique nessas cavernas: os Yetis das Montanhas e Yetis Gigantes (32-34) da caverna mais ao norte também o carregam, mas eles batem forte e vêm em pares.",
+	-- Step 36: Apothecary Lydon: Blood of Innocents hand-in
+	-- {npc:2216} Apothecary Lydon · {quest:1066} Blood of Innocents
+	["{npc:2216}: {quest:1066} hand-in"] = "",
+	-- {npc:2216} Apothecary Lydon · {zone:1456} Thunder Bluff
+	["{npc:2216}, inside (skip Return to {zone:1456})"] = "",
 
-	-- Step 31: Hillsbrad Peasants
+	-- Step 37: Hillsbrad Peasants
 	-- plural, as words: Hillsbrad Peasants = {npc:2267} Hillsbrad Peasant
 	["Hillsbrad Peasants"] = "Camponeses de Eira dos Montes",
 	-- {area:287} Hillsbrad
-	["South-west from the caverns to the fields east of {area:287} town: the Peasants work south of the farmhouses. Careful: A fleeing peasant that reaches the town hall can bring back adds; snares or roots keep them from escaping. Their skulls count for Samsa."] = "",
+	["West to the eastern fields north of the road, away from {area:287} town hall. Careful: A fleeing peasant that reaches the town hall can bring back adds; snares or roots keep them from escaping. Their skulls count for Samsa."] = "",
 
-	-- Step 32: Town hall
+	-- Step 38: Town hall
 	["Town hall"] = "Prefeitura",
 	-- {area:287} Hillsbrad · {npc:2335} Magistrate Burnside · {npc:2448} Clerk Horrace Whitesteed
 	-- was: ["On to {area:287} town, south-west of the yeti caves. The town hall is on the town's west side: {npc:2335} (30) and {npc:2448} are inside with the Town Registry; the Proclamation is pinned up beside it. Councilmen walk the town."] = "Siga para a vila de {area:287}, a sudoeste das cavernas dos yetis. A prefeitura fica no lado oeste da vila: {npc:2335} (30) e {npc:2448} estão lá dentro com o Cartório; a Proclamação está afixada ao lado. Conselheiros andam pela vila."
@@ -187,138 +226,251 @@ return {
 	-- {object:1761} Hillsbrad Proclamation
 	["{object:1761}, inside"] = "{object:1761}, lá dentro",
 
-	-- Step 33: Clerk Horrace Whitesteed
+	-- Step 39: Clerk Horrace Whitesteed
 	-- {area:287} Hillsbrad · {npc:2448} Clerk Horrace Whitesteed · {quest:567} Dangerous!
 	["On into {area:287} town: {npc:2448}, for {quest:567}, is inside the town hall on the town's west side. Every {area:287} human you kill can drop a skull for Samsa: keep them."] = "",
 
-	-- Step 34: High Executor Darthalia
+	-- Step 40: High Executor Darthalia
 	["the smithy, on the way to the mine"] = "",
 
-	-- Step 36: Tarren Mill
-	-- {area:271} Southshore
-	-- plural, as words: Giant Yetis = {npc:2251} Giant Yeti
-	["Thaivand's next errand, the flames, sends you among the Mountain and Giant Yetis (32-34) and to Helcular's grave inside {area:271}: leave it."] = "A próxima tarefa de Trevando, as chamas, manda você para o meio dos Yetis das Montanhas e Yetis Gigantes (32-34) e até o túmulo de Helcolar dentro de {area:271}: deixe essa de lado.",
-
-	-- Step 37: Melisara
+	-- Step 42: Melisara
 	-- {npc:2278} Melisara · {area:272} Tarren Mill · {npc:2410} Magus Wordeen Voidglare
 	["For your City of Dalaran run, later in this guide: {npc:2278} stands in {area:272}, a short walk east of {npc:2410}."] = "Para a masmorra Cidade de Dalaran, mais adiante neste guia: {npc:2278} fica em {area:272}, a uma curta caminhada a leste de {npc:2410}.",
 
-	-- Step 38: City of Dalaran
+	-- Step 43: City of Dalaran
 	["City of Dalaran"] = "Cidade de Dalaran",
 	-- {item:277507} Dalaran Sewer Key · {npc:247126} Atrexis the Grave Knight · {npc:2278} Melisara · {npc:268743} Rexxie Copperclutch
 	["The City of Dalaran is a dungeon for a group of five, about levels 28 to 33, under the violet dome. Without the {item:277507}, go in through the sewer pipe north-west of the crater: the arrow leads there.\nInside: {npc:247126} is {npc:2278}'s. {npc:268743}, in the sewer, gives Opportunistic Education and takes it back there."] = "A Cidade de Dalaran é uma masmorra para um grupo de cinco, por volta dos níveis 28 a 33, sob a cúpula violeta. Sem a {item:277507}, entre pelo cano de esgoto a noroeste da cratera: a seta leva até lá.\nLá dentro: {npc:247126} é de {npc:2278}. {npc:268743}, no esgoto, dá Opportunistic Education e a recebe de volta ali mesmo.",
 	-- {quest:96986} The Grave Knight
 	["{quest:96986}: Atrexis, inside"] = "",
 
-	-- Step 39: The smithy
+	-- Step 44: The smithy
 	-- {area:287} Hillsbrad · {npc:2404} Blacksmith Verringtan · {object:1736} Shipment of Iron · {npc:2449} Citizen Wilkes
 	["West across the foothills to {area:287} town, on the way to the mine: the smithy stands in the middle of it. {npc:2404} and his apprentices work at the forge; the {object:1736} is stacked beside it. {npc:2449} walks the west side of the town."] = "",
 
-	-- Step 40: Azurelode Mine
+	-- Step 45: Azurelode Mine
 	-- {area:287} Hillsbrad · {area:288} Azurelode Mine · {npc:2305} Foreman Bonds · {npc:2450} Miner Hackett
 	["Head south-west past {area:287} town to the {area:288}. The miners work inside the {area:288}, below the hill: go in at its mouth on the west side, where the arrow leads first. Miners (26-27) work the tunnels; {npc:2305} (30) and {npc:2450} (29) are deep inside. Keep killing Miners until Samsa's thirty skulls are in your bags: most {area:287} humans drop one."] = "Siga para sudoeste passando pela cidade de {area:287} até {area:288}. Os mineiros trabalham dentro de {area:288}, embaixo da colina: entre pela boca do lado oeste, para onde a seta leva primeiro. Mineiros (26-27) trabalham nos túneis; {npc:2305} (30) e {npc:2450} (29) ficam no fundo. Continue matando mineiros até ter as trinta caveiras de Samsa nas bolsas: a maioria dos humanos de {area:287} solta uma.",
 	-- {item:3692} Hillsbrad Human Skull · {area:287} Hillsbrad
 	["{item:3692}, from the Miners and every {area:287} human"] = "",
 
-	-- Step 41: Foreman Bonds
+	-- Step 46: Foreman Bonds
 	-- {npc:2305} Foreman Bonds · {area:288} Azurelode Mine
 	["The same tunnels: Darthalia's Miners and {npc:2305} (30), deep inside. The miners work inside the {area:288}, below the hill: go in at its mouth on the west side, where the arrow leads first."] = "",
 	-- {area:288} Azurelode Mine
 	["Inside {area:288}"] = "Dentro de {area:288}",
 
-	-- Step 42: Finish the Turtle Meat
+	-- Step 47: Helcular's Rod
+	-- {area:272} Tarren Mill · {area:277} Foothill Caverns
+	-- plural, as words: Cave Yetis = {npc:2248} Cave Yeti · Hulking Mountain Lions = {npc:2407} Hulking Mountain Lion · Giant Yetis = {npc:2251} Giant Yeti
+	["On your way back north-east to {area:272}, work the lower mouth of {area:277} where Cave Yetis (30-31) spawn; about one in sixteen carries the rod. Stay in these caverns at the lower cave mouth: Hulking Mountain Lions (33-34) prowl the upper slope to the north-west, and Mountain and Giant Yetis (32-34) hold the cave further north."] = "",
+
+	-- Step 48: Western vantage
+	["Western vantage"] = "",
+	-- plural, as words: Mountain Lions = {npc:2406} Mountain Lion
+	["Climb the hill just north-west of the yeti caverns onto the Alterac border ridge, keeping clear of any Mountain Lions on the slope."] = "",
+	["Western vial placed"] = "",
+
+	-- Step 49: Finish the Turtle Meat
 	-- {item:3712} Turtle Meat
 	["Finish the {item:3712}"] = "Termine a {item:3712}",
 	-- {item:3712} Turtle Meat · {area:272} Tarren Mill
 	["Still short of ten {item:3712}? The Snapjaws line the river just east of {area:272}, a short way from town."] = "",
 
-	-- Step 43: High Executor Darthalia
+	-- Step 50: High Executor Darthalia
 	-- {area:272} Tarren Mill · {area:271} Southshore
 	["North-east back to {area:272}, passing well north of {area:271} (its guards are 55)."] = "Volte a nordeste até {area:272}, passando bem ao norte de {area:271} (os guardas de lá são 55).",
 	["Her next errands, the town hall and the mine's foreman, are two more walks out and back from here: this guide leaves them."] = "",
 
-	-- Step 44: High Executor Darthalia
+	-- Step 51: High Executor Darthalia
 	-- {npc:2215} High Executor Darthalia · {quest:539} Battle of Hillsbrad · {npc:2419} Deathguard Humbert · {area:290} Dun Garok
 	["{npc:2215}: her next {quest:539}, and {npc:2419}'s sword, are elite group quests at {area:290}: take them only with a group"] = "{npc:2215}: a próxima dela, {quest:539}, e a espada de {npc:2419} são missões de grupo elite em {area:290}: pegue-as só com um grupo",
 
-	-- Step 45: Tarren Mill
-	-- {npc:2229} Krusk
-	["{npc:2229}, inside: Infiltration, worked on the 38-39 visit (its Syndicate are 32-35)"] = "{npc:2229}, lá dentro: Infiltration, feita na visita do 38-39 (o Sindicato dela é 32-35)",
-	-- {area:272} Tarren Mill
-	["Keep Infiltration in your log: its Syndicate (32-35) are over you now, and the 38-39 guide (Alterac and Arathi) works it on its first {area:272} loop."] = "Mantenha Infiltration no seu Registro de Missões: o Sindicato dela (32-35) está acima de você agora, e o guia 38-39 (Alterac e Arathi) a faz na primeira volta por {area:272}.",
+	-- Step 52: Tarren Mill
+	-- {area:271} Southshore
+	["Thaivand's next errand, charging the three flames, waits for the 37-38 Alterac visit when the yetis and {area:271} guards are easier to skirt."] = "",
+	-- {npc:2229} Krusk · {item:3703} Southshore Stout · {npc:2333} Henchman Valik
+	["{npc:2229}, inside: buy {item:3703} from the innkeeper for {npc:2333} right north of town"] = "",
 
-	-- Step 46: Level 30
+	-- Step 53: Southshore Stout
+	-- {item:3703} Southshore Stout · {npc:2333} Henchman Valik
+	["{item:3703}, for {npc:2333}"] = "{item:3703}, para {npc:2333}",
+
+	-- Step 54: Henchman Valik
+	-- {area:272} Tarren Mill · {quest:535} Valik
+	-- was: ["Follow the road north out of {area:272} into the Alterac foothills. {quest:535} waits by the Syndicate camp; hand him the stout."] = "Siga a estrada para o norte saindo de {area:272} até o sopé de Alterac. {quest:535} espera perto do acampamento da Camarilha; entregue-lhe a cerveja."
+	["Follow the road north out of {area:272} into the Alterac foothills: {quest:535} waits by the Syndicate camp. Hand him the stout at once for the Syndicate Missive Krusk wants."] = "",
+
+	-- Step 55: Krusk
+	-- {npc:2229} Krusk · {area:272} Tarren Mill
+	["Back south to {npc:2229} inside {area:272}'s inn."] = "",
+	-- {npc:2229} Krusk · {npc:2316} Gol'dir
+	["{npc:2229}, inside (his follow-up {npc:2316} waits for the 37-39 Alterac visit)"] = "",
+
+	-- Step 56: Level 30
 	["Level 30"] = "Nível 30",
 	-- {npc:2410} Magus Wordeen Voidglare · {zone:1454} Orgrimmar · {area:272} Tarren Mill · {zone:1437} Wetlands
 	["{npc:2410}'s quests in the inn and Alliance Relations in {zone:1454}, the next guide's first stop, are offered from level 30. Still short of 30 after these hand-ins? The Snapjaws (29-31) line the river just east and south of {area:272}: kill them until level 30, then walk back into town. Or, with a group, run the Excavation Site dungeon (in the {zone:1437}) instead."] = "",
 	["Snapjaws"] = "Mordeliscas",
 	["grind on Snapjaw"] = "",
 
-	-- Step 47: Voidglare, Bel'varil and Tallow
+	-- Step 57: Voidglare, Bel'varil and Tallow
 	-- {npc:2770} Tallow
 	["Voidglare, Bel'varil and {npc:2770}"] = "Olharvazio, Bel'varão e {npc:2770}",
-	-- {npc:2410} Magus Wordeen Voidglare · {npc:2437} Keeper Bel'varil · {npc:2770} Tallow · {area:272} Tarren Mill
-	["{npc:2410} and {npc:2437} are inside the inn, {npc:2770} just outside it. Their quests are offered from level 30; below it, the 38-39 guide's first {area:272} stop takes them."] = "{npc:2410} e {npc:2437} estão dentro da estalagem, {npc:2770} logo do lado de fora. As missões deles são oferecidas a partir do nível 30; abaixo disso, a primeira parada do guia 38-39 em {area:272} as pega.",
+	-- {npc:2410} Magus Wordeen Voidglare · {npc:2437} Keeper Bel'varil · {npc:2229} Krusk · {npc:2770} Tallow · {area:272} Tarren Mill
+	-- was: ["{npc:2410} and {npc:2437} are inside the inn, {npc:2770} just outside it. Their quests are offered from level 30; below it, the 38-39 guide's first {area:272} stop takes them."] = "{npc:2410} e {npc:2437} estão dentro da estalagem, {npc:2770} logo do lado de fora. As missões deles são oferecidas a partir do nível 30; abaixo disso, a primeira parada do guia 38-39 em {area:272} as pega."
+	["{npc:2410}, {npc:2437} and {npc:2229} are inside the inn, {npc:2770} just outside it. Their quests are offered from level 30; below it, the 38-39 guide's first {area:272} stop takes them."] = "",
 	-- {npc:2410} Magus Wordeen Voidglare · {quest:544} Prison Break In · {area:279} Dalaran
 	["{npc:2410}, inside: {quest:544}, for the 38-39 visit (the {area:279} crater's traitors are 33-35)"] = "{npc:2410}, lá dentro: {quest:544}, para a visita do 38-39 (os traidores da cratera de {area:279} são 33-35)",
 	-- {npc:2410} Magus Wordeen Voidglare · {quest:93680} Key to the City · {quest:544} Prison Break In
 	["{npc:2410}: {quest:93680}, with {quest:544} on the 38-39 visit"] = "{npc:2410}: {quest:93680}, junto com {quest:544} na visita do 38-39",
-	-- {npc:2437} Keeper Bel'varil · {quest:556} Stone Tokens
-	["{npc:2437}, inside: {quest:556}, with the crater on the 38-39 visit"] = "{npc:2437}, lá dentro: {quest:556}, junto com a cratera na visita do 38-39",
+	-- {npc:2437} Keeper Bel'varil · {quest:556} Stone Tokens · {area:279} Dalaran
+	["{npc:2437}, inside: {quest:556} at the southern rim of the {area:279} crater next"] = "",
+	-- {npc:2229} Krusk · {quest:1361} Regthar Deathgate · {zone:1445} Dustwallow Marsh
+	["{npc:2229}, inside: {quest:1361}, handed in by the Crossroads on the way to {zone:1445}"] = "",
 	-- {npc:2770} Tallow
-	["{npc:2770}, outside the inn: the Boulderfist ogres (32-34) on the 38-39 Arathi visit"] = "{npc:2770}, fora da estalagem: os ogros Boulderfist (32-34) na visita a Arathi do 38-39",
-	-- {area:272} Tarren Mill · {area:321} Hammerfall
-	["Keep these in your log: their camps are two to four levels over you now, and the 38-39 guide works them on its first {area:272} loop and in {area:321}."] = "Mantenha estas no seu Registro de Missões: os acampamentos delas estão dois a quatro níveis acima de você agora, e o guia 38-39 as faz na primeira volta por {area:272} e em {area:321}.",
+	-- was: ["{npc:2770}, outside the inn: the Boulderfist ogres (32-34) on the 38-39 Arathi visit"] = "{npc:2770}, fora da estalagem: os ogros Boulderfist (32-34) na visita a Arathi do 38-39"
+	["{npc:2770}, outside the inn: the Boulderfist ogres (32-34) on the 37-39 Arathi visit"] = "",
+	-- {quest:544} Prison Break In · {quest:93680} Key to the City · {quest:1361} Regthar Deathgate · {area:321} Hammerfall
+	["Keep {quest:544}, {quest:93680}, {quest:1361} and {area:321} in your log for later visits."] = "",
 
-	-- Step 48: Melisara
+	-- Step 58: The Dalaran crater: Stone Tokens
+	-- {area:279} Dalaran · {quest:556} Stone Tokens
+	["The {area:279} crater: {quest:556}"] = "",
+	-- {area:279} Dalaran · {npc:2414} Kegan Darkmar
+	-- plural, as words: Kirin Tor Guards = {npc:246848} Kirin Tor Guard · Dalaran Shield Guards = {npc:2271} Dalaran Shield Guard · Worn Stone Tokens = {item:3714} Worn Stone Token
+	["West along the foothills to the outer south-west edge of the {area:279} crater (14.2,88.4 to 17.6,91.2), staying well clear of the violet dome, {npc:2414} and the level 55 Kirin Tor Guards and Enforcers: Dalaran Shield Guards (31-32) here drop the Worn Stone Tokens safely."] = "",
+
+	-- Step 59: Tarren Mill: Stone Tokens
+	-- {area:272} Tarren Mill · {quest:556} Stone Tokens
+	["Head back east to {area:272} to hand in Bel'varil's {quest:556} (Bracers of Binding waits for the 36-38 Alterac visit)."] = "",
+	-- {npc:2437} Keeper Bel'varil
+	["{npc:2437}, inside"] = "{npc:2437}, lá dentro",
+
+	-- Step 60: Melisara
 	-- {quest:96986} The Grave Knight · {npc:2278} Melisara · {npc:2410} Magus Wordeen Voidglare
 	["{quest:96986} from your City of Dalaran run: {npc:2278}, a short walk east of {npc:2410}."] = "{quest:96986}, da sua ida à masmorra Cidade de Dalaran: {npc:2278}, a uma curta caminhada a leste de {npc:2410}.",
 
-	-- Step 49: Battle of Hillsbrad with a group
+	-- Step 61: Battle of Hillsbrad with a group
 	-- {quest:539} Battle of Hillsbrad
 	["{quest:539} with a group"] = "{quest:539} com um grupo",
 	-- {area:290} Dun Garok · {area:271} Southshore · {npc:2304} Captain Ironhill
 	["Darthalia's last battle is at {area:290}, the dwarven keep south-east of {area:271}: every dwarf there is elite (28-32), {npc:2304} too. Great XP if you have a group for it."] = "A última batalha de Darthalia é em {area:290}, a fortaleza anã a sudeste de {area:271}: todo anão de lá é elite (28-32), {npc:2304} também. Ótima XP se você tiver um grupo.",
 
-	-- Step 50: Humbert's Sword with a group
+	-- Step 62: Humbert's Sword with a group
 	-- {quest:547} Humbert's Sword
 	["{quest:547} with a group"] = "{quest:547} com um grupo",
 	-- {npc:2419} Deathguard Humbert · {area:290} Dun Garok
 	["{npc:2419}'s sword drops from the same {area:290} dwarves (about one in twelve)."] = "A espada de {npc:2419} cai dos mesmos anões de {area:290} (cerca de um em doze).",
 
-	-- Step 51: Dun Garok
+	-- Step 63: Dun Garok
 	-- {area:290} Dun Garok
 	["Clear {area:290} from the gate in; the dwarves run for help at 30% health."] = "Limpe {area:290} do portão para dentro; os anões correm para pedir ajuda com 30% de vida.",
 
-	-- Step 52: Tarren Mill
+	-- Step 64: Tarren Mill
 	-- {npc:2425} Varimathras · {zone:1458} Undercity
 	["for {npc:2425} in the {zone:1458}, at the end of this guide"] = "para {npc:2425}, em {zone:1458}, no fim deste guia",
 
-	-- Step 54: Fly to Undercity
+	-- Step 66: Northern vantage
+	["Northern vantage"] = "",
+	-- {area:275} Durnholde Keep · {npc:270438} Deathstalker Masoj
+	["East of Tarren Mill on the ridge above {area:275}, then dip south to {npc:270438} before heading on into Arathi."] = "",
+	["Northern vial placed"] = "",
+
+	-- Step 67: Deathstalker Masoj
+	-- {npc:270438} Deathstalker Masoj · {quest:98095} Valuable Vantages · {area:1057} Thoradin's Wall · {zone:1417} Arathi Highlands
+	["Dip south to {npc:270438} to hand in {quest:98095}, then head north-east through {area:1057} into {zone:1417}."] = "",
+
+	-- Step 68: Hammerfall
+	-- {area:272} Tarren Mill · {area:1057} Thoradin's Wall · {area:321} Hammerfall · {area:313} Northfold Manor
+	-- plural, as words: Highland Striders = {npc:2559} Highland Strider · Plains Creepers = {npc:2563} Plains Creeper
+	["Head east out of {area:272} through {area:1057} and follow the road east to {area:321}, the orc stronghold. Take its flight path and its lower-level Arathi quests (Highland Striders 30-31, Plains Creepers 32-33, and {area:313} 30-32)."] = "",
+	-- {npc:2792} Gor'mul
+	["{npc:2792}, by the gate"] = "{npc:2792}, junto ao portão",
+	-- {npc:2706} Tor'gan
+	-- plural, as words: Highland Striders = {npc:2559} Highland Strider
+	["{npc:2706}: Highland Striders (30-31)"] = "",
+	-- {npc:2706} Tor'gan · {quest:671} Foul Magics · {area:313} Northfold Manor
+	["{npc:2706}: {quest:671} at {area:313} (30-32)"] = "",
+	-- {npc:12920} Doctor Gregory Victor
+	-- plural, as words: Plains Creepers = {npc:2563} Plains Creeper
+	["{npc:12920}, at the south gate: Plains Creepers (32-33). If he offers nothing, another player may be running Triage: wait a moment and talk to him again."] = "",
+
+	-- Step 69: Highland Striders
+	-- plural, as words: Highland Striders = {npc:2559} Highland Strider
+	["Highland Striders"] = "",
+	-- {area:321} Hammerfall
+	-- plural, as words: Highland Striders = {npc:2559} Highland Strider · Highland Thrashers = {npc:2560} Highland Thrasher
+	["Highland Striders (30-31) roam the hills south of {area:321}; stick to the Striders and leave the higher Highland Thrashers (33-34) alone."] = "",
+
+	-- Step 70: Hammerfall: Raising Spirits
+	-- {area:321} Hammerfall · {npc:2706} Tor'gan · {area:313} Northfold Manor
+	["Back north to {area:321} for {npc:2706}'s quick chain before heading west to {area:313}."] = "",
+
+	-- Step 71: Northfold Manor
+	-- {area:313} Northfold Manor · {npc:2706} Tor'gan
+	-- plural, as words: Bloodstone Amulets = {item:4495} Bloodstone Amulet
+	["Head west across the highlands to the north-western edge of {area:313} (29.1,28.4 to 29.3,26.9): Syndicate Highwaymen (30-31) hold the western yards and drop Bloodstone Amulets for {npc:2706}, clear of the rare mob Singer further south-east."] = "",
+	-- {item:4495} Bloodstone Amulet
+	["{item:4495}, north-west Northfold Manor Syndicate"] = "",
+
+	-- Step 72: Hammerfall: Foul Magics
+	-- {npc:2706} Tor'gan · {area:321} Hammerfall
+	-- plural, as words: Plains Creepers = {npc:2563} Plains Creeper
+	["Back east along the road to {npc:2706} in {area:321} before clearing the Plains Creepers south of town."] = "",
+
+	-- Step 73: Plains Creepers
+	-- plural, as words: Plains Creepers = {npc:2563} Plains Creeper
+	["Plains Creepers"] = "",
+	-- {item:278225} Surgical Spidersilk · {npc:12920} Doctor Gregory Victor
+	-- plural, as words: Plains Creepers = {npc:2563} Plains Creeper
+	["South of Hammerfall, Plains Creepers (32-33) spin their webs in the grass and drop {item:278225} for {npc:12920}."] = "",
+	-- {item:278225} Surgical Spidersilk
+	-- plural, as words: Plains Creepers = {npc:2563} Plains Creeper
+	["{item:278225}, from Plains Creepers"] = "{item:278225}, dos Rastejantes das Planícies",
+
+	-- Step 74: Hammerfall: Doctor Gregory Victor
+	-- {npc:12920} Doctor Gregory Victor · {area:321} Hammerfall
+	["Back north to {npc:12920} at the south gate of {area:321}."] = "",
+	-- {npc:12920} Doctor Gregory Victor · {item:278462} Packaged Tonics
+	["{npc:12920}: {item:278462} at Go'shek Farm, just south-west of the spiders"] = "",
+
+	-- Step 75: Go'shek Farm
+	["Go'shek Farm"] = "Fazenda Go'Shek",
+	-- {npc:2733} Apothecary Jorell · {item:278462} Packaged Tonics
+	["South-west to {npc:2733}'s lab shack at Go'shek Farm: the case of {item:278462} sits inside."] = "",
+
+	-- Step 76: Hammerfall
+	-- {npc:12920} Doctor Gregory Victor · {area:321} Hammerfall · {zone:1458} Undercity
+	["Back north-east to {npc:12920} at {area:321}'s south gate before flying to the {zone:1458}."] = "",
+	-- {npc:12920} Doctor Gregory Victor
+	["{npc:12920}, at the south gate"] = "{npc:12920}, no portão sul",
+
+	-- Step 77: Fly to Undercity
 	-- {area:1497} Undercity
 	["Fly to {area:1497}"] = "Voe para {area:1497}",
-	-- {area:272} Tarren Mill
-	["{area:272} flight master"] = "Mestre de voo de {area:272}",
+	-- {area:321} Hammerfall
+	["{area:321} flight master"] = "Mestre de voo de {area:321}",
 
-	-- Step 55: Master Apothecary Faranell
+	-- Step 78: Master Apothecary Faranell
 	-- {npc:2055} Master Apothecary Faranell · {object:36126} Royal Quarter (no name in this language: may be words)
 	["{npc:2055} stands in the Apothecarium, in the {object:36126}."] = "{npc:2055} fica no Apothecarium, em {object:36126}.",
 	-- {quest:513} Elixir of Agony · {item:3388} Lesser Troll's Blood Elixir · {skill:171} Alchemy · {area:287} Hillsbrad
 	["Faranell's next {quest:513} needs a {item:3388} ({skill:171}) and the {area:287} coast: leave it."] = "A próxima missão de Faranello, {quest:513}, exige um {item:3388} ({skill:171}) e a costa de {area:287}: deixe-a.",
 
-	-- Step 56: Varimathras
+	-- Step 79: Varimathras
 	-- {npc:2425} Varimathras · {object:36126} Royal Quarter (no name in this language: may be words)
 	["{npc:2425} stands beside Sylvanas in the {object:36126}."] = "{npc:2425} fica ao lado de Sylvana em {object:36126}.",
 	-- {npc:2425} Varimathras
 	["{npc:2425}: Darthalia's commendation"] = "{npc:2425}: a recomendação de Darthalia",
 
-	-- Step 57: Calder Gray
+	-- Step 80: Calder Gray
 	-- {npc:270038} Calder Gray · {quest:97985} Thundering Hearts · {area:484} Freewind Post · {area:439} Shimmering Flats
 	["{npc:270038} stands in the Apothecarium. His {quest:97985} is for Stormheart, a level 30 elite who walks the canyon east of {area:484}, on the next guide's way to the {area:439}."] = "{npc:270038} fica no Apothecarium. A {quest:97985} dele é para Stormheart, um elite de nível 30 que anda pelo cânion a leste de {area:484}, no caminho do próximo guia até {area:439}.",
 	-- {npc:270038} Calder Gray · {zone:1458} Undercity
 	["{npc:270038}: back to him on the next {zone:1458} stop, at about 38"] = "{npc:270038}: de volta a ele na próxima parada em {zone:1458}, por volta do nível 38",
 
-	-- Step 58: Undercity trainers
+	-- Step 81: Undercity trainers
 	-- {zone:1458} Undercity
 	["{zone:1458} trainers"] = "Instrutores de {zone:1458}",
 	-- {zone:1458} Undercity · {object:36070} War Quarter (no name in this language: may be words) · {object:36073} Rogues' Quarter (no name in this language: may be words) · {object:36082} Magic Quarter (no name in this language: may be words) · {npc:260093} Garen Largo
@@ -348,6 +500,8 @@ return {
 	-- ["Head south-west past {area:287} town to the {area:288}. Miners work the tunnels; {npc:2305} (30) and {npc:2450} (29) are deep inside."] = "Siga a sudoeste, passando pela vila de {area:287}, até {area:288}. Mineiros trabalham nos túneis; {npc:2305} (30) e {npc:2450} (29) estão bem lá no fundo.",
 	-- ["Head west along the foot of the mountains to the violet dome of {area:279}. {npc:2411}, {npc:2412} and {npc:2413} (33-34) stand together inside the crater's eastern rim, {npc:2414} (35) a little west of them; each carries one Bloodstone piece. The Shield Guards and Theurgists (31-33) around them drop the Worn Stone Tokens. Careful: Many guards stand in linked pairs and others patrol alone around the camp. Arcane Sentries (55, elite) and Kirin Tor Guards (55) stand around the violet dome itself: keep to the camp below the rim."] = "Siga para oeste pelo pé das montanhas até a cúpula violeta de {area:279}. {npc:2411}, {npc:2412} e {npc:2413} (33-34) ficam juntos na borda leste da cratera, {npc:2414} (35) um pouco a oeste deles; cada um carrega uma peça de Pedra-sangrenta. Os Escudeiros e Teurgos (31-33) em volta deles deixam cair as Fichas de Pedra Gastas. Cuidado: muitos guardas andam em duplas ligadas, e outros patrulham sozinhos em volta do acampamento. Sentinelas Arcanas (55, elite) e Guardas do Kirin Tor (55) ficam em volta da própria cúpula violeta: fique no acampamento abaixo da borda.",
 	-- ["Highland raptors and Plains Creepers"] = "Raptores do Planalto e Rastejantes das Planícies",
+	-- ["Keep Infiltration in your log: its Syndicate (32-35) are over you now, and the 38-39 guide (Alterac and Arathi) works it on its first {area:272} loop."] = "Mantenha Infiltration no seu Registro de Missões: o Sindicato dela (32-35) está acima de você agora, e o guia 38-39 (Alterac e Arathi) a faz na primeira volta por {area:272}.",
+	-- ["Keep these in your log: their camps are two to four levels over you now, and the 38-39 guide works them on its first {area:272} loop and in {area:321}."] = "Mantenha estas no seu Registro de Missões: os acampamentos delas estão dois a quatro níveis acima de você agora, e o guia 38-39 as faz na primeira volta por {area:272} e em {area:321}.",
 	-- ["Level 31"] = "Nível 31",
 	-- ["Lydon's next errand is a keg of Shindigger Stout from the cellar of {area:290}, the elite dwarven keep south-east of {area:271}: take it only if you go there with a group."] = "A próxima tarefa de Lindolfo é um barril de Stout do Festeiro da adega de {area:290}, a fortaleza anã de elite a sudeste de {area:271}: só pegue se for lá em grupo.",
 	-- ["North of Southshore's graveyard"] = "Ao norte do cemitério da Costa Sul",
@@ -364,6 +518,7 @@ return {
 	-- ["South-west, the Cave and Ferocious Yetis (30-32) fill the {area:277} in the hills west of {area:272}; about one in sixteen carries the rod. Stay in these caverns: the Mountain and Giant Yetis (32-34) of the cave further north carry it too, but at 29-30 they hit hard and come in pairs."] = "A sudoeste, os Yetis das Cavernas e Yetis Ferozes (30-32) enchem {area:277}, nas colinas a oeste de {area:272}; cerca de um em cada dezesseis carrega o bastão. Fique nessas cavernas: os Yetis das Montanhas e Yetis Gigantes (32-34) da caverna mais ao norte também o carregam, mas no nível 29-30 eles batem forte e vêm em pares.",
 	-- ["Still short of ten {item:3712}? The Snapjaws line the river east of {area:272}, on your way back from the mine."] = "Ainda não tem dez {item:3712}? As tartarugas Snapjaw ficam ao longo do rio a leste de {area:272}, no caminho de volta da mina.",
 	-- ["Syndicate missives"] = "Missivas da Camarilha",
+	-- ["Thaivand's next errand, the flames, sends you among the Mountain and Giant Yetis (32-34) and to Helcular's grave inside {area:271}: leave it."] = "A próxima tarefa de Trevando, as chamas, manda você para o meio dos Yetis das Montanhas e Yetis Gigantes (32-34) e até o túmulo de Helcolar dentro de {area:271}: deixe essa de lado.",
 	-- ["The Daggerspine naga line the shore south-east of the town."] = "As nagas Espinhadaga se enfileiram pela costa a sudeste da cidade.",
 	-- ["The Kegs of Shindigger Stout stand in the cellar of {area:290}, the dwarven keep south-east of {area:271}, beside {npc:2304} (32); every dwarf there is elite (28-32)."] = "Os Barris de Stout do Festeiro ficam na adega de {area:290}, a fortaleza anã a sudeste de {area:271}, ao lado de {npc:2304} (32); todo anão de lá é elite (28-32).",
 	-- ["The Syndicate Footpads and Thieves (32-34) around the camps west of the road carry the missives; about one in three drops one."] = "Os Salteadores e Ladrões da Camarilha (32-34) em volta dos acampamentos a oeste da estrada levam as missivas; cerca de um em três deixa cair uma.",
@@ -380,12 +535,14 @@ return {
 	-- ["Torn Fin murlocs"] = "Murlocs Rancapina",
 	-- ["West across the foothills to {area:287} town: the smithy stands in the middle of it. {npc:2404} and his apprentices work at the forge; the {object:1736} is stacked beside it."] = "Para oeste pelo sopé até a cidade de {area:287}: a ferraria fica no meio dela. {npc:2404} e os aprendizes dele trabalham na forja; {object:1736} está empilhado ao lado.",
 	-- ["West across the foothills to {area:287} town: the smithy stands in the middle of it. {npc:2404} and his apprentices work at the forge; the {object:1736} is stacked beside it. {npc:2449} walks by the smithy; {npc:2451} works the field south-east of the town."] = "Para oeste pelo sopé até a cidade de {area:287}: a ferraria fica no meio dela. {npc:2404} e os aprendizes dele trabalham na forja; {object:1736} está empilhado ao lado. {npc:2449} anda perto da ferraria; {npc:2451} cuida do campo a sudeste da cidade.",
+	-- ["West of Tarren Mill, the Cave and Ferocious Yetis (30-32) fill the {area:277} in the hills; about one in sixteen carries the rod. Stay in these caverns: the Mountain and Giant Yetis (32-34) of the cave further north carry it too, but they hit hard and come in pairs."] = "A oeste da Serraria Tarren, os Yetis das Cavernas e Yetis Ferozes (30-32) enchem {area:277}, nas colinas; cerca de um em cada dezesseis carrega o bastão. Fique nessas cavernas: os Yetis das Montanhas e Yetis Gigantes (32-34) da caverna mais ao norte também o carregam, mas eles batem forte e vêm em pares.",
 	-- ["West past the hills to the farms east of {area:287} town. {npc:232} works the field by the northern farmhouse, {npc:2403} the one further south-east; Farmhands and Farmers are everywhere.\nCareful: Kirin Tor Guards (55) patrol {area:287}'s fields and roads and attack the Horde: keep an eye out for them and stay out of their way."] = "Para oeste, passando as colinas, até as fazendas a leste da cidade de {area:287}. {npc:232} cuida do campo junto à casa de fazenda do norte, {npc:2403} do que fica mais a sudeste; Lavradores e Fazendeiros estão por toda parte.\nCuidado: Guardas do Kirin Tor (55) patrulham os campos e estradas de {area:287} e atacam a Horda: fique de olho neles e saia do caminho deles.",
 	-- ["With a {item:3388} in your bags, {npc:2055} offers {quest:513} in the Apothecarium; {npc:2216} takes the elixir in {area:272}."] = "Com um {item:3388} nas bolsas, {npc:2055} oferece {quest:513} no Apothecarium; {npc:2216} recebe o elixir em {area:272}.",
 	-- ["You missed Darthalia's first errands, from the 22-25 {area:287} guide: they come first now. They are a few levels below you and quick, and they open the rest of the {quest:527} in this guide."] = "Você perdeu as primeiras tarefas de Darthalia, do guia {area:287} 22-25: elas vêm primeiro agora. Estão alguns níveis abaixo de você e são rápidas, e abrem o resto de {quest:527} neste guia.",
 	-- ["grind on {npc:2248}"] = "mate {npc:2248} até subir",
 	-- ["grind on {npc:2375}"] = "mate {npc:2375} até subir",
 	-- ["grind on {npc:2562}"] = "mate {npc:2562} até subir",
+	-- ["{area:272} flight master"] = "Mestre de voo de {area:272}",
 	-- ["{area:272}'s {quest:544}, {quest:556} and {quest:676} are offered from level 30. Below it? Keep killing the yetis in these caves until level 30. Or, with a group, run the City of Dalaran dungeon instead."] = "As missões {quest:544}, {quest:556} e {quest:676} de {area:272} são oferecidas a partir do nível 30. Abaixo disso? Continue matando os yetis nestas cavernas até o nível 30. Ou, em grupo, faça a masmorra Cidade de Dalaran.",
 	-- ["{area:321} flight master"] = "Mestre de voo de {area:321}",
 	-- ["{area:321}'s quests are 32-36. Below 31? Keep killing the Boulderfist Ogres and Enforcers at this camp until level 31. Or, with a group, run the City of Dalaran dungeon instead."] = "As missões de {area:321} são de nível 32-36. Abaixo de 31? Continue matando os Ogros e Impositores Punho de Pedra neste acampamento até o nível 31. Ou, em grupo, faça a masmorra Cidade de Dalaran.",
@@ -398,17 +555,22 @@ return {
 	-- ["{npc:2229} now offers {npc:2316} (level 36), Bel'varil Bracers of Binding and Voidglare Dalaran Patrols: leave them for the 38-39 visit, which takes them on its first {area:272} stop."] = "{npc:2229} agora oferece {npc:2316} (nível 36), “Bel'varil Bracers of Binding” e “Voidglare Dalaran Patrols”: deixe-as para a visita dos níveis 38-39, que as pega na primeira parada em {area:272}.",
 	-- ["{npc:2229} wants his two scouts freed from {area:275} before he trusts you with Infiltration."] = "{npc:2229} quer os dois batedores dele libertados de {area:275} antes de confiar Infiltração a você.",
 	-- ["{npc:2229} wants his two scouts freed from {area:275}."] = "{npc:2229} quer os dois batedores dele libertados de {area:275}.",
+	-- ["{npc:2229}, inside: Infiltration, worked on the 38-39 visit (its Syndicate are 32-35)"] = "{npc:2229}, lá dentro: Infiltration, feita na visita do 38-39 (o Sindicato dela é 32-35)",
+	-- ["{npc:2410} and {npc:2437} are inside the inn, {npc:2770} just outside it. Their quests are offered from level 30; below it, the 38-39 guide's first {area:272} stop takes them."] = "{npc:2410} e {npc:2437} estão dentro da estalagem, {npc:2770} logo do lado de fora. As missões deles são oferecidas a partir do nível 30; abaixo disso, a primeira parada do guia 38-39 em {area:272} as pega.",
 	-- ["{npc:2410}'s quests on the next {area:272} stop and Alliance Relations in {zone:1454}, the next guide's first stop, are offered from level 30. Short of 30? The Torn Fin Muckdwellers and Coastrunners (28-30) crowd the coast south of the {area:288}, a short walk: kill them until level 30. Their Oracles (30-31) cast from the shore further east. Or, with a group, run the Excavation Site dungeon (in the {zone:1437}) instead."] = "As missões de {npc:2410} na próxima parada em {area:272} e Alliance Relations em {zone:1454}, a primeira parada do próximo guia, são oferecidas a partir do nível 30. Ainda não tem 30? Os Moralodos Rancapina e Correcostas Rancapina (28-30) lotam a costa ao sul de {area:288}, a uma curta caminhada: mate-os até o nível 30. Os Oráculos deles (30-31) lançam feitiços da praia mais a leste. Ou, com um grupo, faça a masmorra Excavation Site (em {zone:1437}).",
 	-- ["{npc:2410}, inside"] = "{npc:2410}, lá dentro",
 	-- ["{npc:2410}, inside: offered from level 30"] = "{npc:2410}, lá dentro: oferecida a partir do nível 30",
 	-- ["{npc:2410}: for the 38-39 visit to Alterac"] = "{npc:2410}: para a visita aos níveis 38-39 em Alterac",
 	-- ["{npc:2410}: he offers {quest:545} after it"] = "{npc:2410}: ele oferece {quest:545} depois disso",
 	-- ["{npc:2410}: {quest:93680}, the {item:279469} is by the traitors"] = "{npc:2410}: {quest:93680}; {item:279469} fica perto dos traidores",
+	-- ["{npc:2429}, in the town: {item:3708}, from the yetis on the way to the town hall"] = "{npc:2429}, na vila: {item:3708}, dos yetis no caminho para a prefeitura",
 	-- ["{npc:2437}, inside"] = "{npc:2437}, lá dentro",
 	-- ["{npc:2437}, inside: offered from level 30"] = "{npc:2437}, lá dentro: oferecida a partir do nível 30",
+	-- ["{npc:2437}, inside: {quest:556}, with the crater on the 38-39 visit"] = "{npc:2437}, lá dentro: {quest:556}, junto com a cratera na visita do 38-39",
 	-- ["{npc:2437}: for the 38-39 visit to Alterac"] = "{npc:2437}: para a visita aos níveis 38-39 em Alterac",
 	-- ["{npc:2706}'s Guile of the Raptor, {npc:2771}'s next {quest:677} and the doctor's Ward Restocking wait for the 38-39 visit."] = "A astúcia dos raptores de {npc:2706}, a próxima {quest:677} de {npc:2771} e o Reabastecimento de Proteção do doutor ficam para a visita dos níveis 38-39.",
 	-- ["{npc:2706}: its Syndicate are by the road in from {area:272}, on the 38-39 visit"] = "{npc:2706}: a Camarilha de lá fica junto à estrada que vem de {area:272}, na visita dos níveis 38-39",
+	-- ["{npc:2770}, outside the inn: the Boulderfist ogres (32-34) on the 38-39 Arathi visit"] = "{npc:2770}, fora da estalagem: os ogros Boulderfist (32-34) na visita a Arathi do 38-39",
 	-- ["{npc:2770}: for {npc:2771} in {area:321}, later in this guide (from level 30)"] = "{npc:2770}: para {npc:2771} em {area:321}, mais adiante neste guia (a partir do nível 30)",
 	-- ["{npc:2792}, by the gate"] = "{npc:2792}, junto ao portão",
 	-- ["{npc:3428} stands beside the Crossroads flight master."] = "{npc:3428} fica ao lado do mestre de voo da Encruzilhada.",

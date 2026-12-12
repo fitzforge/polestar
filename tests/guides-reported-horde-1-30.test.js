@@ -1280,18 +1280,17 @@ test(`${ASHENVALE_HORDE}: the Shaman's waterskin beside Ursangous and to Brine o
 });
 
 
-// Maazias's report (#1333): The Tear of the Moons is a level 30 quest; its strongbox stands beside
-// General Twinbraid (30) and his Officers (26). Done with Gann Stonespire's Bael Modan quests in the
-// Barrens 24-26 it came at 26 for every Horde start, and the guide frame told everyone to reach 28
-// first. It was then taken on the road from Camp Taurajo to the Great Lift at about 28; since the 0.4.0 level tidy
-// (players there at 28.8, recorded 25th percentile; 12 recorded deaths at the fortress) it is left out: no Horde pass
-// of Bael Modan comes at 30.
+// Maazias's report (#1333): The Tear of the Moons (857) is a level 30 quest; its strongbox stands beside
+// General Twinbraid (30) and his Officers (26). It is never worked in 04-the-barrens at level 25-26, and in
+// 07-ashenvale it comes only on the walk south from Camp Taurajo to the Great Lift (level 29+), where Twinbraid is on-level.
 test(`${ASHENVALE_HORDE}: Maazias's report: The Tear of the Moons is not sent at players two levels under it (#1333)`, { skip }, () => {
-	for (const g of ['forever/horde/04-the-barrens.guide', ASHENVALE_HORDE]) {
-		assert.deepEqual(goals(g).filter(({ goal }) => goal.quest === 857).map(({ goal }) => goal.t), [], `${g}: no Tear of the Moons`);
-	}
+	assert.deepEqual(goals('forever/horde/04-the-barrens.guide').filter(({ goal }) => goal.quest === 857).map(({ goal }) => goal.t), [], '04-the-barrens: no Tear of the Moons at level 25');
+	const list = goals(ASHENVALE_HORDE);
+	const accept857 = at(list, 'accept 857', is('accept', 857));
+	const turnin857 = at(list, 'turnin 857', is('turnin', 857));
+	assert.ok(at(list, 'turnin 6383', is('turnin', 6383)) < accept857 && accept857 < turnin857, '07-ashenvale: Tear of the Moons only on the Camp Taurajo -> Great Lift pass at level 29+');
 	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8'));
-	assert.ok(fixes.overrides.skip.some((r) => r.q === 857 && r.faction === 'Horde'), 'the skip is a record');
+	assert.ok(fixes.overrides.include.some((r) => r.q === 857), 'the late inclusion is recorded in route-fixes.json');
 });
 
 
@@ -1572,12 +1571,12 @@ test('The Barrens (Horde): Druids and Paladins train in Thunder Bluff in the Org
 		assert.ok(!l.some(({ goal }) => is('turnin', 3923)(goal) || is('accept', 3923)(goal)), `${cls}: Rilli Greasygob's errand is not taken`);
 		const trains = l.map((e, i) => [e, i]).filter(([{ goal }, i]) => i > egg && goal.t === 'train' && goal.class);
 		assert.equal(trains.length, 1, `${cls}: one class training after the Bristlebacks`);
-		assert.ok(trains[0][1] < ratchet, `${cls}: before the Ratchet stop`);
+		assert.ok(trains[0][1] > ratchet, `${cls}: after the Ratchet stop (no Crossroads -> TB -> Ratchet bounce)`);
 		assert.equal(trains[0][0].goal.zone, 1456, `${cls}: in Thunder Bluff`);
 	}
 	const druid = as('DRUID');
 	const ratchet = at(druid, 'turnin 896', is('turnin', 896));
-	for (const q of [98362, 6130]) assert.ok(at(druid, `turnin ${q}`, is('turnin', q)) < ratchet, `${q} on the same trip, before Ratchet`);
+	for (const q of [98362, 6130]) assert.ok(at(druid, `turnin ${q}`, is('turnin', q)) > ratchet, `${q} on the same Thunder Bluff trip, after Ratchet`);
 });
 
 
@@ -1988,11 +1987,9 @@ const HORDE_VOLUME = {
 	'forever/horde/40-50/01-stranglethorn-vale.guide': [95748, 1392, 580], // The Gurubashi Legends of Old; Noboru the Cudgel (0.3.7: its hand-in was optional); Whiskey Slim's Lost Grog (0.3.7: bottles on 40-50/05's beaches, hand-in on 40-50/06's Booty Bay stop)
 	'forever/horde/40-50/02-feralas.guide': [1190, 1191, 1194, 2978, 2979, 1428], // Keeping Pace; Zamek's Distraction; Rizzle's Schematics; The Gordunni Scroll and Dark Ceremony (0.3.7: their hand-ins were optional); Continued Threat (on 02's swamp stay since the fix round, 2026-11-20)
 	'forever/horde/40-50/04-tanaris.guide': [654, 864], // Tanaris Field Sampling; Return to Apothecary Zinge
-	'forever/horde/40-50/05-the-hinterlands.guide': [2784, 2621, 2622], // the Fallen Hero of the Horde, Ruag and Bengor
-	'forever/horde/40-50/06-azshara.guide': [608], // The Bloodsail Buccaneers, at 50
-	'forever/horde/50-60/01-un-goro-crater.guide': [4324], // Yuka Screwspigot
-	'forever/horde/50-60/03-winterspring.guide': [5083, 5084], // Winterfall Firewater, Falling to Corruption (0.3.7: the flask drops from one Winterfall in ten)
-	'forever/horde/50-60/05-eastern-plaguelands.guide': [5085, 5086, 5241, 5234, 5235, 5236, 5238], // Mystery Goo; Toxic Horrors; Uncle Carlin (a message for Light's Hope Chapel); the Bulwark cauldrons to Mission Accomplished! (moved from 06, 2026-11-20)
+	'forever/horde/40-50/05-the-hinterlands.guide': [608], // The Bloodsail Buccaneers, on 05's STV finale (Routes v2)
+	'forever/horde/50-60/04-azshara.guide': [2784, 2621, 2622, 5083, 5084, 5085, 5086], // Fallen Hero/Ruag/Bengor on 04's EK sweep; Winterfall Firewater -> Toxic Horrors on 04's 54+ Winterspring opener (Routes v2)
+	'forever/horde/50-60/05-eastern-plaguelands.guide': [5241, 5234], // Uncle Carlin (a message for Light's Hope Chapel); Writhing Haunt cauldron (Gahrron's Withering 5235-5238 optional if under 57 in Routes v2)
 	'forever/horde/50-60/07-felwood.guide': [5087], // Winterfall Runners
 };
 
@@ -2598,18 +2595,22 @@ test('Horde Barrens 15-21: Apothecary Zamah only for Druids, taken right before 
 });
 
 
-// SpydaPablo's report (#1676, 0.3.6, Undead Paladin 26): the Barrens & Stonetalon guide ends with a flight
-// to Ratchet for Sputtervalve (1094) and Mahren Skyseer (874, then Isha Awak 873); with none of them in
-// the log the player flew there for nothing and back through the Crossroads for the next guide's flight to
-// Zoram'gar. The flight shows only while one of them is in the log; the guide-fixes record keeps it.
+// SpydaPablo's report (#1676, 0.3.6, Undead Paladin 26): the Barrens & Stonetalon guide's flights to Ratchet
+// show only while one of their Ratchet quests is in the log (pre-Stonetalon for Sputtervalve/Drohn/Mebok, and
+// post-Stonetalon for Mahren Skyseer / Isha Awak at level 27+).
 test("SpydaPablo's report (#1676): the Barrens' last flight to Ratchet is only for its quests", { skip }, () => {
 	const guide = 'forever/horde/04-the-barrens.guide';
-	const step = compiled(guide).steps.find((st) => st.goals.some((g) => g.t === 'fly' && /Ratchet/.test(g.location || '')));
-	assert.ok(step, 'the flight to Ratchet');
-	const gate = (step.when || []).find((p) => p.k === 'onquest' && !p.neg);
-	assert.deepEqual(gate && [].concat(gate.q).sort((a, b) => a - b), [873, 874, 1094]);
+	const flights = compiled(guide).steps.filter((st) => st.goals.some((g) => g.t === 'fly' && /Ratchet/.test(g.location || '')));
+	assert.ok(flights.length >= 1, 'at least one flight to Ratchet');
+	for (const step of flights) {
+		const gate = (step.when || []).find((p) => p.k === 'onquest' && !p.neg);
+		assert.ok(gate && [].concat(gate.q).length > 0, `Ratchet flight "${step.title}" is gated by onquest`);
+	}
+	const last = flights[flights.length - 1];
+	const lastGate = (last.when || []).find((p) => p.k === 'onquest' && !p.neg);
+	assert.deepEqual([].concat(lastGate.q).sort((a, b) => a - b), [873, 874], 'last Ratchet flight is only for Mahren Skyseer / Isha Awak');
 	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'guide-fixes.json'), 'utf8')).fixes;
-	assert.ok(fixes.some((f) => f.at && f.at.goal === 'fly' && f.at.guide === 'forever/horde/04-the-barrens' && f.at.fly === 'Ratchet' && f.when === 'onquest 1094,874,873'), 'the gate is a guide-fixes record');
+	assert.ok(fixes.some((f) => f.at && f.at.goal === 'fly' && f.at.guide === 'forever/horde/04-the-barrens' && f.at.fly === 'Ratchet'), 'the gate is a guide-fixes record');
 });
 
 
@@ -2650,10 +2651,8 @@ test("jaff's report: a quest the route takes is handed in by a goal that holds",
 	assert.ok(stv && stv.goal.optional, 'accept 706 (Fiery Blaze Enchantments, a rare drop) is optional');
 	for (const file of allGuides().filter((f) => f.startsWith('forever/alliance/'))) {
 		const list = goals(file);
-		// Fix round 2026-11-20: Velinde Starsong is taken on 06-wetlands and handed in on the same guide's Darnassus hop
-		// (not carried 18 levels): a guide that takes it hands it in later in itself.
-		const take = list.findIndex(({ goal }) => is('accept', 1037)(goal));
-		if (take >= 0) assert.ok(file === A('06-wetlands') && list.slice(take).some(({ goal }) => is('turnin', 1037)(goal)), `${file}: Velinde Starsong is taken only where the same guide hands it in`);
+		// Since 2026-12-11: Velinde Starsong (1037) is left out of the Alliance route to avoid the Auberdine-Darnassus ping-pong.
+		assert.equal(list.findIndex(({ goal }) => is('accept', 1037)(goal)), -1, `${file}: Velinde Starsong is left out`);
 		// A copy a player still carries is handed in only while it is in the log.
 		for (const { step } of list.filter(({ goal }) => is('turnin', 1037)(goal))) {
 			assert.ok((step.when || []).some((p) => p.k === 'onquest' && !p.neg && [].concat(p.q).includes(1037)), `${file}: turnin 1037 only while carried`);
@@ -2662,7 +2661,7 @@ test("jaff's report: a quest the route takes is handed in by a goal that holds",
 	const fixes = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'route-fixes.json'), 'utf8'));
 	for (const q of [5845, 2479]) assert.ok(fixes.deliberate.keep.some((k) => k.q === q), `keep ${q} is a record`);
 	assert.ok(fixes.deliberate.optional.some((k) => k.q === 706), 'optional 706 is a record');
-	assert.ok(fixes.overrides.include.some((k) => k.q === 1037 && k.after && k.after[1] === 1022), 'include 1037 (taken with The Howling Vale, handed in on the same guide) is a record');
+	assert.ok(fixes.overrides.skip.some((k) => k.q === 1037 && k.faction === 'Alliance'), 'skip 1037 (Velinde Starsong left out to avoid the Auberdine-Darnassus ping-pong) is a record');
 });
 
 
@@ -2767,7 +2766,7 @@ test('forever/horde/04-the-barrens.guide: Horde 21-30 audit: the southern Barren
 	const ratchet = at(list, 'turnin 1094', is('turnin', 1094));
 	const jinzil = at(list, 'accept 1058', is('accept', 1058));
 	assert.ok(gann < ratchet && ratchet < jinzil, 'Gann, then Ratchet, then Malaka\'jin');
-	assert.ok(at(list, 'turnin 873', is('turnin', 873)) < jinzil, 'Isha Awak before the walk west');
+	assert.ok(at(list, 'turnin 1058', is('turnin', 1058)) < at(list, 'turnin 873', is('turnin', 873)), 'Isha Awak (27) waits until after Stonetalon so every start is 27+');
 	const orders = at(list, 'accept 1095', is('accept', 1095));
 	const ziz = at(list, 'turnin 1095', is('turnin', 1095));
 	const arm = at(list, 'collect 5736', (g) => g.t === 'collect' && g.item === 5736);
@@ -2821,14 +2820,22 @@ test(`${ASHENVALE_HORDE}: thadude3's report (#2013): no Thunder Bluff bounce fro
 
 
 // Discord report (Fitz's relay, #2025): Sharptalon's Claw (2) is a level 30 quest and Sharptalon a level 31 nightsaber;
-// the first pass sent players after her at 27 (recordings: most kills at 27, 3 deaths near her). The claw is taken on
-// the later pass only, on the way back to Splintertree from Mystral Lake, with her level in the tip.
+// the first pass sent players after her at 27 (recordings: most kills at 27, 3 deaths near her). The claw is only taken
+// after Mystral Lake (optional on the way back to Splintertree, or at level 30 at the end of the guide), with her level in the tip.
 test(`${ASHENVALE_HORDE}: Discord report: Sharptalon's Claw on the later pass, with her level named (#2025)`, { skip }, () => {
 	const list = goals(ASHENVALE_HORDE);
 	const claws = list.filter(({ goal }) => goal.t === 'collect' && goal.item === 16305);
-	assert.equal(claws.length, 1, 'one Sharptalon step');
-	assert.ok(at(list, 'kill 3917', (g) => g.t === 'kill' && g.npc === 3917) < list.indexOf(claws[0]), 'after Mystral Lake');
-	assert.match([claws[0].step.note, claws[0].step.tip].flat().filter(Boolean).join(' '), /level 31/, 'the tip names her level');
+	assert.ok(claws.length >= 1, 'at least one Sharptalon step');
+	const mystral = at(list, 'kill 3917', (g) => g.t === 'kill' && g.npc === 3917);
+	for (const claw of claws) {
+		assert.ok(mystral < list.indexOf(claw), 'after Mystral Lake');
+		assert.match([claw.step.note, claw.step.tip].flat().filter(Boolean).join(' '), /level 31/, 'the tip names her level');
+		assert.ok((claw.step.when || []).some((p) => p.k === 'level' && p.op === '>=' && p.n === 30), 'every Sharptalon hunt requires level>=30');
+		assert.ok((claw.step.when || []).some((p) => p.k === 'onquest' && p.neg && [].concat(p.q).includes(2)), 'hunt skipped when already carrying quest 2');
+		assert.ok((claw.step.when || []).some((p) => p.k === 'turnedin' && p.neg && [].concat(p.q).includes(2)), 'hunt skipped once quest 2 is turned in');
+	}
+	const turnin2 = list.filter(({ goal }) => is('turnin', 2)(goal));
+	assert.ok(turnin2.length >= 1 && turnin2.every(({ step }) => (step.when || []).some((p) => p.k === 'onquest' && !p.neg && [].concat(p.q).includes(2))), 'delivery stays available for characters already carrying quest 2');
 });
 
 

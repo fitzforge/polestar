@@ -79,9 +79,15 @@ return {
 	-- Step 17: Raven Hill Cemetery: kill these as you meet them
 	-- {area:492} Raven Hill Cemetery
 	["{area:492}: kill these as you meet them"] = "{area:492}: 만나는 대로 처치하세요",
-	-- {area:492} Raven Hill Cemetery · {npc:522} Mor'Ladim · {npc:311} Sven Yorgen
-	-- plural, as words: Plague Spreaders = {npc:604} Plague Spreader · Skeletal Raiders = {npc:1110} Skeletal Raider
-	["The Plague Spreaders walk the northern half of the {area:492}. {npc:522}, an elite, wanders the graves: keep away from him.\nSkeletal Raiders, Healers and Warders hold the west part of the cemetery, just east of {npc:311}'s camp.\nCareful: The skeletons in the catacombs are packed close together, so you can easily pull extra mobs."] = "역병 전파자가 {area:492} 북반부를 돌아다닙니다. 정예 {npc:522}이(가) 묘지를 배회하니 멀리하세요.\n해골 약탈자, 치유자, 수호자가 {npc:311} 야영지 바로 동쪽 묘지 서쪽을 지킵니다.\n주의: 지하 묘지의 해골들이 바글거려 쉽게 추가 몹을 끌어올 수 있습니다.",
+	-- {area:492} Raven Hill Cemetery · {npc:522} Mor'Ladim · {npc:771} Commander Felstrom
+	-- plural, as words: Plague Spreaders = {npc:604} Plague Spreader · Skeletal Warders = {npc:785} Skeletal Warder
+	["The Plague Spreaders walk the northern half of the {area:492}. Work the Skeletal Warders, Raiders and Healers on the northern graves and crypt edge, well north of {npc:522}'s (35, elite) southern patrol loop and away from {npc:771} (32, rare).\nCareful: The skeletons in the catacombs are packed close together, so pull them one at a time on the northern edge."] = "",
+	-- {npc:785} Skeletal Warder · {npc:522} Mor'Ladim
+	["{npc:785} (northern graves, away from {npc:522})"] = "",
+	-- {npc:1110} Skeletal Raider
+	["{npc:1110} (northern graves)"] = "",
+	-- {npc:787} Skeletal Healer
+	["{npc:787} (northern graves)"] = "",
 	-- {npc:272291} Lost Knight · {quest:79362} Grant's Shield
 	["Only if a {npc:272291} dropped {quest:79362}: right-click it"] = "",
 	-- {item:281146} Grant's Mace
@@ -167,6 +173,7 @@ return {
 	-- ["The Defias camp lies in the south-west of {area:10}, south of {area:94} near the {zone:1436} border. The strongbox stands among the tents."] = "데피아즈단 야영지는 {area:10} 남서쪽, {area:94} 남쪽의 {zone:1436} 경계 근처에 있습니다. 금고는 천막들 사이에 있습니다.",
 	-- ["The Dragonmaw orcs camp east of the excavation site. Raiders and Swamprunners carry the war banners."] = "용아귀부족 오크는 발굴 현장 동쪽에 진을 치고 있습니다. 약탈자와 늪길잡이가 전투 깃발을 가지고 있습니다.",
 	-- ["The Plague Spreaders walk the northern half of the {area:492}. {npc:522}, an elite, wanders the graves: keep away from him."] = "{npc:604}은(는) {area:492} 북쪽 절반을 걸어다닙니다. 정예인 {npc:522}이(가) 무덤 사이를 배회하니 가까이 가지 마세요.",
+	-- ["The Plague Spreaders walk the northern half of the {area:492}. {npc:522}, an elite, wanders the graves: keep away from him.\nSkeletal Raiders, Healers and Warders hold the west part of the cemetery, just east of {npc:311}'s camp.\nCareful: The skeletons in the catacombs are packed close together, so you can easily pull extra mobs."] = "역병 전파자가 {area:492} 북반부를 돌아다닙니다. 정예 {npc:522}이(가) 묘지를 배회하니 멀리하세요.\n해골 약탈자, 치유자, 수호자가 {npc:311} 야영지 바로 동쪽 묘지 서쪽을 지킵니다.\n주의: 지하 묘지의 해골들이 바글거려 쉽게 추가 몹을 끌어올 수 있습니다.",
 	-- ["The captain walks the deck of the wrecked ship; his strongbox sits in the hold."] = "선장은 난파선 갑판을 걸어다니고, 그의 금고는 선창에 있습니다.",
 	-- ["The dig and {npc:1353}"] = "발굴지와 {npc:1353}",
 	-- ["The next step, Defeat Nek'rosh, pits you against an elite chieftain: skip it."] = "다음 단계인 네크로쉬 처치는 정예 족장과 싸워야 합니다. 건너뛰세요.",

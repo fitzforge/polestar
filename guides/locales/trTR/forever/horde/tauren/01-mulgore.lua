@@ -180,6 +180,8 @@ return {
 	-- Step 33: Poison Water
 	-- plural, as words: Wiry Swoops = {npc:2969} Wiry Swoop · Adult Plainstriders = {npc:2956} Adult Plainstrider · Elder Plainstriders = {npc:2957} Elder Plainstrider · Prairie Wolf Alphas = {npc:2960} Prairie Wolf Alpha
 	["Prairie Wolves, Wiry Swoops and Adult Plainstriders roam the plains around the village; the plains just south of it, toward the well, hold them without the Elder Plainstriders (8-9) and Prairie Wolf Alphas (9-10) that roam farther out."] = "Prairie Wolf'lar, Wiry Swoop'lar ve Adult Plainstrider'lar köyün çevresindeki ovalarda dolaşır; köyün hemen güneyinde, kuyuya doğru uzanan ovalarda bunları, daha uzakta dolaşan Elder Plainstrider'lar (8-9) ve Prairie Wolf Alpha'lar (9-10) olmadan bulursun.",
+	-- plural, as words: Wiry Swoops = {npc:2969} Wiry Swoop
+	["Wiry Swoops south-east of the village"] = "",
 	-- {object:2910} Well Stone
 	["{object:2910}, 170 yd east"] = "{object:2910}, 170 yd doğuda",
 
@@ -211,72 +213,72 @@ return {
 	-- {npc:277182} Ahab Wheathoof
 	["{npc:277182}, at the north end of the village"] = "{npc:277182}, köyün kuzey ucunda",
 
-	-- Step 41: The Ravaged Caravan
+	-- Step 41: Dwarven Digging
+	-- {area:222} Bloodhoof Village · {area:404} Bael'dun Digsite
+	-- plural, as words: Prospector's Picks = {item:4702} Prospector's Pick
+	["Head west from {area:222} to the {area:404}: the dwarves (level 7-9) carry the Prospector's Picks."] = "",
+	-- {item:4703} Broken Tools
+	["{item:4703}, at the digsite forge"] = "{item:4703}, kazı alanındaki demirhanede",
+
+	-- Step 42: Sharing the Land
+	-- {area:818} Palemane Rock · {npc:272203} Perith Stormhoof
+	["South of the digsite, the Palemane gnolls (level 5-8) hold {area:818}. {npc:272203} is held in their camp: lead him out."] = "",
+	-- {npc:2950} Palemane Skinner · {area:16677} Bristleback Retreat
+	["{npc:2950} walks around {area:16677}: look inside the circle on the map"] = "{npc:2950}, {area:16677} çevresinde dolaşır: haritadaki çemberin içine bak",
+	-- {npc:2951} Palemane Poacher
+	["{npc:2951}, below ground"] = "{npc:2951}, yerin altında",
+
+	-- Step 44: The Ravaged Caravan
 	-- {zone:1456} Thunder Bluff
 	["The wrecked caravan lies north-east of the village, east of the road to {zone:1456}."] = "Parçalanmış kervan köyün kuzeydoğusunda, {zone:1456}'a giden yolun doğusundadır.",
 
-	-- Step 42: Morin Cloudstalker
+	-- Step 45: Morin Cloudstalker
 	-- {area:396} Winterhoof Water Well
 	["South to the {area:396}, south-east of the village."] = "Güneye, köyün güneydoğusundaki {area:396}'e git.",
 
-	-- Step 43: Venture Co. Workers
+	-- Step 46: Venture Co. Workers
 	-- plural, as words: Venture Co. Workers = {npc:2978} Venture Co. Worker
 	["Venture Co. Workers"] = "Venture Co. Worker'lar",
 	-- {quest:764} The Venture Co. · {npc:3051} Supervisor Fizsprocket
 	-- plural, as words: Prairie Wolf Alphas = {npc:2960} Prairie Wolf Alpha
 	["The goblins work the hills north-east of the well, around the mine's mouth: the Workers and Supervisors outside are all {quest:764} needs. Prairie Wolf Alphas roam among the wolves on the plains on the way.\nCareful: stay out of the mine itself, where the goblins stand close together and {npc:3051} is level 12."] = "Goblinler kuyunun kuzeydoğusundaki tepelerde, maden ağzının çevresinde çalışır: {quest:764} için dışarıdaki Worker'lar ve Supervisor'lar yeterli. Yolda ovalardaki kurtların arasında Prairie Wolf Alpha'lar da dolaşır.\nDikkat: madenin içine girme; orada goblinler birbirine yakın durur ve {npc:3051} 12. seviyedir.",
 
-	-- Step 44: Galak centaurs
+	-- Step 47: Galak centaurs
 	["Galak centaurs"] = "Galak centaur'ları",
 	-- {npc:275767} Herak the Pillager
 	["South-east to the Galak camp on the plains east of the well; Herak leads them.\nCareful: {npc:275767} is level 11: clear the centaurs around him first and fight him alone."] = "Güneydoğuya, kuyunun doğusundaki ovada bulunan Galak kampına git; onları Herak yönetir.\nDikkat: {npc:275767} 11. seviye: önce çevresindeki centaur'ları temizle ve onunla yalnız savaş.",
 
-	-- Step 45: Morin Cloudstalker
+	-- Step 48: Morin Cloudstalker
 	-- {area:396} Winterhoof Water Well
 	["Back west to the {area:396}."] = "Batıya, {area:396}'e geri dön.",
 
-	-- Step 46: Bloodhoof Village
+	-- Step 49: Bloodhoof Village
 	-- {npc:2993} Baine Bloodhoof · {npc:3057} Cairne Bloodhoof · {zone:1456} Thunder Bluff
 	["{npc:2993}, for {npc:3057} in {zone:1456}"] = "{npc:2993}, {zone:1456}'taki {npc:3057} için",
 
-	-- Step 47: Wildmane Water Well
+	-- Step 50: Wildmane Water Well
 	-- {zone:1456} Thunder Bluff · {area:398} Wildmane Water Well · {zone:1412} Mulgore
 	["Cross north-west past {zone:1456} to the {area:398} in the far north of {zone:1412}."] = "Kuzeybatıya, {zone:1456}'u geçerek {zone:1412} bölgesinin en kuzeyindeki {area:398}'e git.",
 
-	-- Step 48: Seer Wiserunner
+	-- Step 51: Seer Wiserunner
 	-- {npc:2984} Seer Wiserunner · {area:404} Bael'dun Digsite
 	["{npc:2984} stands at the edge of the {area:404}, south of the well."] = "{npc:2984}, kuyunun güneyinde, {area:404}'ın kenarında durur.",
 
-	-- Step 49: Dangers of the Windfury
+	-- Step 52: Dangers of the Windfury
 	-- {area:819} Windfury Ridge
 	["The Windfury harpies hold {area:819}, north and west of the well."] = "Windfury harpy'leri kuyunun kuzeyindeki ve batısındaki {area:819}'i tutar.",
 
-	-- Step 50: Dwarven Digging
-	-- {area:404} Bael'dun Digsite
-	-- plural, as words: Prospector's Picks = {item:4702} Prospector's Pick
-	["The dwarves of the {area:404} carry the Prospector's Picks."] = "{area:404}'taki cüceler Prospector's Pick taşır.",
-	-- {item:4703} Broken Tools
-	["{item:4703}, at the digsite forge"] = "{item:4703}, kazı alanındaki demirhanede",
-
-	-- Step 51: Sharing the Land
-	-- {area:818} Palemane Rock · {npc:272203} Perith Stormhoof
-	["The Palemane gnolls hold {area:818}, south of the digsite and west of Bloodhoof. {npc:272203} is held in their camp: lead him out."] = "Palemane gnoll'ları, kazı alanının güneyinde ve Bloodhoof'un batısında, {area:818}'u tutar. {npc:272203} onların kampında tutsak: onu dışarı çıkar.",
-	-- {npc:2950} Palemane Skinner · {area:16677} Bristleback Retreat
-	["{npc:2950} walks around {area:16677}: look inside the circle on the map"] = "{npc:2950}, {area:16677} çevresinde dolaşır: haritadaki çemberin içine bak",
-	-- {npc:2951} Palemane Poacher
-	["{npc:2951}, below ground"] = "{npc:2951}, yerin altında",
-
-	-- Step 52: Bloodhoof Village
+	-- Step 53: Bloodhoof Village
 	-- {npc:2948} Mull Thunderhorn · {zone:1456} Thunder Bluff
 	["{npc:2948}, for Hamuul in {zone:1456}"] = "{npc:2948}, {zone:1456}'taki Hamuul için",
 
-	-- Step 53: Yaw Sharpmane
+	-- Step 54: Yaw Sharpmane
 	-- {npc:3065} Yaw Sharpmane · {area:222} Bloodhoof Village · {item:15908} Taming Rod · {npc:2956} Adult Plainstrider · {npc:2959} Prairie Stalker · {npc:2970} Swoop
 	["{npc:3065} stands at the north end of {area:222}. Tame with the {item:15908}: an {npc:2956} on the plains, a {npc:2959} north of the village, a {npc:2970} to the north-west."] = "{npc:3065}, {area:222}'in kuzey ucunda durur. {item:15908} ile evcilleştir: ovalarda bir {npc:2956}, köyün kuzeyinde bir {npc:2959}, kuzeybatıda bir {npc:2970}.",
 	-- {item:15908} Taming Rod
 	["Tame it with the {item:15908}"] = "{item:15908} ile evcilleştir",
 
-	-- Step 54: Red Rocks
+	-- Step 55: Red Rocks
 	-- {area:225} Red Rocks · {zone:1456} Thunder Bluff · {npc:3233} Lorekeeper Raintotem · {npc:2994} Ancestral Spirit
 	-- plural, as words: Bristleback Interlopers = {npc:3232} Bristleback Interloper
 	["Head north to {area:225}, east of {zone:1456}. {npc:3233} stands at the foot of the rocks; the Bristleback Interlopers dig at the burial ground and the {npc:2994} waits on top."] = "Kuzeye, {zone:1456}'un doğusundaki {area:225}'a git. {npc:3233} kayaların eteğinde durur; Bristleback Interloper'lar mezarlık alanını kazar, {npc:2994} de tepede bekler.",
@@ -284,15 +286,17 @@ return {
 	-- plural, as words: Flatland Prowlers = {npc:3566} Flatland Prowler
 	["{item:5203}: Flatland Prowlers roam the plains around {area:225}"] = "{item:5203}: Flatland Prowler'lar {area:225} çevresindeki ovalarda dolaşır",
 
-	-- Step 55: Thunder Bluff
+	-- Step 56: Thunder Bluff
 	-- {npc:3057} Cairne Bloodhoof
 	["{npc:3057}'s tent"] = "{npc:3057}'un çadırı",
 
-	-- Step 56: Thunder Bluff
+	-- Step 57: Thunder Bluff
 	-- {npc:2995} Tal · {npc:3057} Cairne Bloodhoof
 	["Ride a lift up to the mesas. {npc:2995} keeps the wind riders on the central rise; {npc:3057} stands in the great tent there."] = "Bir asansörle platolara çık. {npc:2995} orta tepede rüzgâr binicilerine bakar; {npc:3057} oradaki büyük çadırda durur.",
+	-- {npc:3057} Cairne Bloodhoof · {npc:3058} Arra'chea · {zone:1456} Thunder Bluff
+	["{npc:3057}: {npc:3058} roams the plains east of {zone:1456}"] = "",
 
-	-- Step 57: Traditions of the Bluff
+	-- Step 58: Traditions of the Bluff
 	-- {npc:269068} Eylah Sunhorn · {npc:3014} Nida Winterhoof · {npc:3012} Nata Dawnstrider · {npc:3005} Mahu · {npc:3027} Naal Mistrunner
 	["{npc:269068} wants tauren incense, made from four parts that {npc:3014} the herbalist, {npc:3012} the enchanting supplier, {npc:3005} the leatherworking supplier and {npc:3027} the cooking supplier sell."] = "{npc:269068} tauren tütsüsü istiyor; tütsü, şifalı ot satıcısı {npc:3014}, Enchanting malzemecisi {npc:3012}, Leatherworking malzemecisi {npc:3005} ve Cooking malzemecisi {npc:3027}'ın sattığı dört parçadan yapılır.",
 	-- {npc:2987} Eyahn Eagletalon · {npc:269068} Eylah Sunhorn
@@ -310,7 +314,7 @@ return {
 	-- {npc:6746} Innkeeper Pala · {quest:5926} Heeding the Call · {npc:3033} Turak Runetotem · {area:1639} Elder Rise
 	["{npc:6746}: {quest:5926}, for {npc:3033} on {area:1639}"] = "{npc:6746}: {quest:5926}, {area:1639}'daki {npc:3033} için",
 
-	-- Step 64: Hunter Rise
+	-- Step 65: Hunter Rise
 	-- {item:278078} Prepared Incense · {area:1641} Hunter Rise
 	["Use the {item:278078} at the ceremonial mat and burner on the south-facing cliff of {area:1641}."] = "{area:1641}'ın güneye bakan yamacındaki tören hasırı ve buhurdanın yanında {item:278078}'i kullan.",
 	-- {item:278078} Prepared Incense · {area:1641} Hunter Rise
@@ -320,66 +324,74 @@ return {
 	-- {npc:3039} Holt Thunderhorn · {npc:3041} Torm Ragetotem
 	["{npc:3039}, beside {npc:3041}"] = "{npc:3039}, {npc:3041}'ın yanında",
 
-	-- Step 66: Ansekhwa
+	-- Step 67: Ansekhwa
 	-- {spell:199} Two-Handed Maces · {npc:11869} Ansekhwa
 	["While you're here: learn {spell:199} from {npc:11869} (10 silver); two-handers level a Warrior fastest."] = "Buradayken {spell:199} becerisini {npc:11869} adlı eğitmenden öğren (10 gümüş); Warrior en hızlı iki elli silahla seviye atlar.",
 
-	-- Step 67: Ansekhwa
+	-- Step 68: Ansekhwa
 	-- {npc:11869} Ansekhwa
 	["While you're here: learn Staves from {npc:11869} (10 silver); a Hunter's melee weapon is mostly its stats, and two-handers carry the most."] = "Hazır buradayken: {npc:11869}'dan Staves öğren (10 gümüş); bir Hunter'ın yakın dövüş silahında asıl önemli olan statlarıdır ve en çok stat iki elli silahlardadır.",
 
-	-- Step 68: Class trainer
+	-- Step 69: Class trainer
 	["Class trainer"] = "Sınıf eğitmeni",
 
-	-- Step 69: Rogue trainer
+	-- Step 70: Rogue trainer
 	["Rogue trainer"] = "Rogue eğitmeni",
 	-- {npc:3155} Rwag · {zone:1411} Durotar · {zone:1412} Mulgore
 	["{npc:3155} in {zone:1411}; {zone:1412} has no rogue trainer"] = "{zone:1411}'daki {npc:3155}; {zone:1412}'da Rogue eğitmeni yok",
 
-	-- Step 70: Warlock trainer
+	-- Step 71: Warlock trainer
 	["Warlock trainer"] = "Warlock eğitmeni",
 	-- {npc:3156} Nartok · {zone:1411} Durotar · {zone:1412} Mulgore
 	["{npc:3156} in {zone:1411}; {zone:1412} has no warlock trainer"] = "{zone:1411}'daki {npc:3156}; {zone:1412}'da Warlock eğitmeni yok",
 
-	-- Step 72: Clarice Foster
+	-- Step 73: Arra'chea
+	-- {npc:3058} Arra'chea · {zone:1456} Thunder Bluff · {area:225} Red Rocks
+	["{npc:3058} (level 11), a black kodo, roams the plains east of {zone:1456} between {area:225} and the cliffs: kill him for his horn before heading back up the lift."] = "",
+
+	-- Step 74: Clarice Foster
 	-- {npc:5543} Clarice Foster · {area:2197} Pools of Vision · {area:1640} Spirit Rise
 	["{npc:5543} stands in the {area:2197}, the cave under {area:1640}: go down inside, the arrow cannot tell the floors apart."] = "{npc:5543}, {area:1640}'ın altındaki mağara olan {area:2197}'da durur: içeriden aşağı in, ok katları ayırt edemez.",
 	-- {npc:5906} Xanis Flameweaver · {npc:5543} Clarice Foster · {area:1640} Spirit Rise
 	["{npc:5906}, a few steps from {npc:5543} on {area:1640}"] = "{npc:5906}, {area:1640}'da {npc:5543}'dan birkaç adım ötede",
 
-	-- Step 74: Elder Rise
+	-- Step 75: Eyahn Eagletalon
+	-- {npc:3057} Cairne Bloodhoof
+	["{npc:3057}, in the great tent nearby"] = "",
+
+	-- Step 76: Elder Rise
 	-- {npc:5769} Arch Druid Hamuul Runetotem · {npc:3448} Tonga Runetotem
 	["{npc:5769}: for {npc:3448} at the Crossroads"] = "{npc:5769}: Crossroads'taki {npc:3448} için",
 
-	-- Step 75: Turak Runetotem
+	-- Step 77: Turak Runetotem
 	-- {npc:3033} Turak Runetotem · {area:1639} Elder Rise
 	["{npc:3033} trains druids in the Cenarion Circle's tent on {area:1639}."] = "{npc:3033}, {area:1639}'daki Cenarion Circle çadırında Druid'lere eğitim verir.",
 
-	-- Step 76: Moonglade
+	-- Step 78: Moonglade
 	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven · {quest:5930} Great Bear Spirit
 	["Cast {spell:18960}. {npc:11802} is in {area:2361}; the {quest:5930} sits in the north-western woods. {npc:11802} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{spell:18960} kullan. {npc:11802}, {area:2361}'de; {quest:5930} kuzeybatıdaki ormanda. {npc:11802} binasının üst katında durur: içeriden yukarı çık, ok katları ayırt edemez.",
 
-	-- Step 77: Back to Thunder Bluff
+	-- Step 79: Back to Thunder Bluff
 	-- {area:1639} Elder Rise
 	["Cross to {area:1639}."] = "{area:1639}'a geç.",
 
-	-- Step 78: The Moonkin Stone
+	-- Step 80: The Moonkin Stone
 	-- {object:177525} Moonkin Stone
 	["The {object:177525}"] = "{object:177525}",
 	-- {zone:1412} Mulgore · {item:15710} Cenarion Lunardust
 	["The stone stands in the pass out of {zone:1412}, on your way east. Use the {item:15710} there and defeat Lunaclaw."] = "Taş, doğuya giderken {zone:1412}'dan çıkan geçitte durur. Orada {item:15710}'u kullan ve Lunaclaw'ı yen.",
 
-	-- Step 79: Into Mulgore
+	-- Step 81: Into Mulgore
 	-- {zone:1412} Mulgore
 	["Into {zone:1412}"] = "{zone:1412} bölgesine",
 	-- {area:1639} Elder Rise · {zone:1456} Thunder Bluff · {zone:1412} Mulgore · {zone:1413} Barrens
 	["From {area:1639}, take {zone:1456}'s north lift down: at its foot the way runs east along the ledge, then south-east across {zone:1412} to the {zone:1413}."] = "{area:1639}'dan {zone:1456}'un kuzey asansörüyle aşağı in: dibinde yol çıkıntı boyunca doğuya, ardından {zone:1412} boyunca güneydoğuya, {zone:1413} bölgesine uzanır.",
 
-	-- Step 80: Into Barrens
+	-- Step 83: Into Barrens
 	-- {zone:1413} Barrens
 	["Into {zone:1413}"] = "{zone:1413}'a gir",
 
-	-- Step 81: Kirge Sternhorn
+	-- Step 84: Kirge Sternhorn
 	-- {npc:3418} Kirge Sternhorn · {area:378} Camp Taurajo · {zone:1412} Mulgore · {area:458} Gold Road
 	["{npc:3418} stands at {area:378}, where the road from {zone:1412} meets the {area:458} north to the Crossroads."] = "{npc:3418}, {zone:1412}'dan gelen yolun kuzeyde Crossroads'a giden {area:458}'a kavuştuğu {area:378}'da durur.",
 	-- {npc:3418} Kirge Sternhorn · {npc:3429} Thork
@@ -387,7 +399,7 @@ return {
 	-- {npc:10378} Omusa Thunderhorn · {npc:3418} Kirge Sternhorn
 	["{npc:10378}, beside {npc:3418}"] = "{npc:10378}, {npc:3418}'un yanında",
 
-	-- Step 84: The Crossroads
+	-- Step 86: The Crossroads
 	-- {zone:1412} Mulgore · {npc:3448} Tonga Runetotem · {quest:860} Sergra Darkthorn · {npc:3615} Devrak · {area:380} The Crossroads · {zone:1421} Silverpine Forest · {zone:1413} Barrens
 	["Leave {zone:1412} by the south-eastern pass and follow the road to the Crossroads. {npc:3448} stands at the south gate, {quest:860} by the inn, {npc:3615} on the tower platform. {area:380}' own quests come after {zone:1421}, in the {zone:1413} guide."] = "{zone:1412}'dan güneydoğu geçidinden çık ve yolu Crossroads'a kadar izle. {npc:3448} güney kapıda, {quest:860} hanın yanında, {npc:3615} kule platformunda durur. {area:380}'ın kendi görevleri {zone:1421} bölgesinden sonra, {zone:1413} rehberinde gelir.",
 	-- {npc:3429} Thork
@@ -395,52 +407,56 @@ return {
 	-- {npc:3615} Devrak
 	["{npc:3615}, the wind rider master"] = "Rüzgâr binicisi ustası {npc:3615}",
 
-	-- Step 85: Jahan Hawkwing
+	-- Step 87: Jahan Hawkwing
 	-- {npc:3483} Jahan Hawkwing · {npc:3615} Devrak · {zone:1456} Thunder Bluff · {npc:3033} Turak Runetotem
 	["{npc:3483} sells armor on the north side of the Crossroads. His bundle goes to {npc:3615}, who sends it with you on the flight to {zone:1456} you take for {npc:3033} anyway."] = "{npc:3483}, Crossroads'ın kuzey yakasında zırh satar. Onun paketi {npc:3615}'a gider; o da paketi, zaten {npc:3033} için yapacağın {zone:1456} uçuşunda seninle gönderir.",
 
-	-- Step 86: Class turn-in in Thunder Bluff
+	-- Step 88: Class turn-in in Thunder Bluff
 	-- {area:1638} Thunder Bluff
 	["Class turn-in in {area:1638}"] = "{area:1638}'ta sınıf görevi teslimi",
 	-- {npc:8359} Ahanu
 	["{npc:8359}, by the wind riders on the central rise"] = "{npc:8359}, orta tepede rüzgâr binicilerinin yanında",
 
-	-- Step 91: Kranal Fiss
+	-- Step 93: Kranal Fiss
 	-- {npc:5907} Kranal Fiss · {area:379} Far Watch Post
 	["{npc:5907} stands alone on the ridge above the Razormane camp, north-east of the Crossroads on the road to {area:379}."] = "{npc:5907}, Crossroads'ın kuzeydoğusunda, {area:379}'a giden yol üzerinde, Razormane kampının yukarısındaki sırtta tek başına durur.",
 
-	-- Step 92: Uzzek
+	-- Step 94: Uzzek
 	-- {area:379} Far Watch Post · {area:814} Southfury River · {zone:1454} Orgrimmar · {npc:5810} Uzzek · {npc:3337} Kargal Battlescar
 	["{area:379} sits above the {area:814} bridge on the road to {zone:1454}: {npc:5810} stands beside {npc:3337}."] = "{area:379}, {zone:1454}'a giden yolda {area:814} köprüsünün yukarısındadır: {npc:5810}, {npc:3337}'ın yanında durur.",
 
-	-- Step 93: Telf Joolam
+	-- Step 95: Telf Joolam
 	-- {area:379} Far Watch Post · {zone:1411} Durotar · {npc:5900} Telf Joolam
 	["Over the bridge below {area:379} and south along the {zone:1411} bank of the river to where a narrow trail climbs the mountain: {npc:5900} keeps the shrine at the top. Mind the edges on the way up, and come back down the same trail."] = "{area:379}'un aşağısındaki köprüden geç ve nehrin {zone:1411} kıyısı boyunca güneye, dar bir patikanın dağa tırmandığı yere git: tepedeki tapınağı {npc:5900} bekler. Yukarı çıkarken kenarlara dikkat et ve aynı patikadan geri in.",
 
-	-- Step 94: Thunder lizards on the way north
+	-- Step 96: Thunder lizards on the way north
 	["Thunder lizards on the way north"] = "Kuzeye giderken thunder lizard'lar",
 	-- {area:369} Thunder Ridge · {zone:1454} Orgrimmar · {item:6486} Singed Scale · {npc:5810} Uzzek · {area:379} Far Watch Post
 	-- plural, as words: Thunder Lizards = {npc:3130} Thunder Lizard · Lightning Hides = {npc:3131} Lightning Hide
 	["Thunder Lizards and Lightning Hides graze on {area:369}, beside the road north to {zone:1454}; any of them can drop a {item:6486}. {npc:5810} takes them when the next guide passes {area:379}.\nCareful: Halikor, a level 12 elite, roams {area:369} among the lizards: watch for him before you pull."] = "Thunder Lizard'lar ve Lightning Hide'lar, {zone:1454}'a giden kuzey yolunun kenarında, {area:369}'de otlar; herhangi biri {item:6486} düşürebilir. Onları, bir sonraki rehber {area:379}'tan geçerken {npc:5810} alır.\nDikkat: 12. seviye elit Halikor, {area:369}'de kertenkelelerin arasında dolaşır: çekmeden önce nerede olduğuna bak.",
 
-	-- Step 95: Rezlak
+	-- Step 97: Rezlak
 	-- {npc:3293} Rezlak · {zone:1454} Orgrimmar · {area:370} Drygulch Ravine
 	["{npc:3293} camps beside the road north to {zone:1454}, below {area:370}. The stolen sacks lie along the road just east of him."] = "{npc:3293}, {area:370}'in altında, {zone:1454}'a giden kuzey yolunun kenarında kamp kurmuş. Çalınan çuvallar onun hemen doğusunda, yol boyunca durur.",
 
-	-- Step 96: Drygulch Ravine
+	-- Step 98: Drygulch Ravine
 	-- {area:370} Drygulch Ravine · {npc:3293} Rezlak · {item:277661} Dull Storm Orb · {quest:97281} A Simmering Storm · {area:371} Dustwind Cave · {item:6652} Reagent Pouch · {item:5026} Fire Tar
 	-- plural, as words: Burning Blade Cultists = {npc:3199} Burning Blade Cultist
 	["Savages and Storm Witches nest in {area:370}, east of {npc:3293}. A Storm Witch drops the {item:277661}, which starts {quest:97281}.\nShamans: the Burning Blade Cultists by {area:371}, at the ravine's south end, drop the {item:6652}. The {item:5026} comes from the Razormane on the next guide's first visit to their camp."] = "Savage'lar ve Storm Witch'ler {npc:3293}'ın doğusundaki {area:370}'de yuvalanır. Bir Storm Witch {item:277661} düşürür; bu eşya {quest:97281} görevini başlatır.\nShaman'lar: vadinin güney ucunda, {area:371} yakınındaki Burning Blade Cultist'ler {item:6652} düşürür. {item:5026}, bir sonraki rehberin Razormane kampına ilk uğrayışında Razormane'lerden çıkar.",
 
-	-- Step 97: Rezlak
+	-- Step 99: Rezlak
 	-- {npc:3293} Rezlak
 	["Back to {npc:3293} by the road."] = "Yol kenarındaki {npc:3293}'ın yanına geri dön.",
 
-	-- Step 98: To Orgrimmar
+	-- Step 100: To Orgrimmar
 	-- {zone:1454} Orgrimmar
 	["To {zone:1454}"] = "{zone:1454}'a",
 	-- {npc:3293} Rezlak · {zone:1454} Orgrimmar · {zone:1420} Tirisfal Glades · {zone:1421} Silverpine Forest
 	["From {npc:3293}'s camp, go on to {zone:1454}'s main gate, a few hundred yards away. The next guide starts in {zone:1454} and takes the zeppelin to {zone:1420} and {zone:1421}."] = "{npc:3293}'ın kampından birkaç yüz yard ötedeki {zone:1454} ana kapısına devam et. Bir sonraki rehber {zone:1454}'da başlar ve zeplinle {zone:1420} ve {zone:1421} bölgelerine gider.",
 	-- {zone:1454} Orgrimmar · {object:172982} Valley of Strength
 	["{zone:1454}'s {object:172982}"] = "{zone:1454}, {object:172982}",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["The Palemane gnolls hold {area:818}, south of the digsite and west of Bloodhoof. {npc:272203} is held in their camp: lead him out."] = "Palemane gnoll'ları, kazı alanının güneyinde ve Bloodhoof'un batısında, {area:818}'u tutar. {npc:272203} onların kampında tutsak: onu dışarı çıkar.",
+	-- ["The dwarves of the {area:404} carry the Prospector's Picks."] = "{area:404}'taki cüceler Prospector's Pick taşır.",
 }

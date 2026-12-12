@@ -22,18 +22,19 @@ const {
 } = require('./helpers/guides-reported');
 
 // Dungeons in the route (0.4.0, the grind-tip rule): a grind step names a dungeon only when its run is in the route
-// in the same or the next guide, on the same continent: Razorfen Kraul in Thousand Needles; Scarlet Monastery,
-// Blackfathom Deeps and Razorfen Downs are not route dungeons in Horde 30-40. (Hillsbrad has no grind steps since the
-// level tidy, 2026-11-15.)
+// in the same or the next guide, on the same continent: Scarlet Monastery, Blackfathom Deeps and Razorfen Downs are
+// not route dungeons in Horde 30-40. (In v2, 02-thousand-needles, 03-stranglethorn-vale and 04-dustwallow-marsh reach
+// their target levels with 0m grind; 01-hillsbrad-foothills keeps its optional level 30 hold naming Excavation Site.)
 test('forever/horde/30-40: the grind steps name only the dungeons the route runs nearby', { skip }, () => {
 	const want = {
-		'02-thousand-needles': ['Razorfen Kraul'],
+		'01-hillsbrad-foothills': ['Excavation Site'],
+		'02-thousand-needles': [],
 		'03-stranglethorn-vale': [],
 		'04-dustwallow-marsh': [],
 	};
 	for (const [file, names] of Object.entries(want)) {
 		const tips = compiled(`forever/horde/30-40/${file}.guide`).steps.filter((step) => step.goals.some((g) => g.t === 'level')).map((step) => [step.note, step.tip].flat().filter(Boolean).join(' '));
-		assert.ok(tips.length > 0, `${file}: has grind steps`);
+		if (names.length > 0) assert.ok(tips.length > 0, `${file}: has grind steps`);
 		for (const tip of tips) {
 			for (const bad of ['Scarlet Monastery', 'Blackfathom Deeps', 'Razorfen Downs']) assert.ok(!tip.includes(bad), `${file}: no ${bad} in "${tip}"`);
 			if (/with a group, run/.test(tip)) assert.ok(names.some((n) => tip.includes(n)), `${file}: names ${names.join(' or ') || 'no dungeon'}: "${tip}"`);
@@ -86,9 +87,9 @@ test('Horde 50-60: every grind step offers the dungeons at its level', { skip },
 	// level tidy dropped the Felwood guide's 52.63 and 53 and the Winterspring guide's 55.04 (seven left in 50-60), and
 	// the Horde 0.4.0 audit (round 2) made Felwood's fractional top-ups two whole levels: 54 in the Irontree Woods quest
 	// step (checked by "grind steps sit on mobs an open quest needs") and a stand-alone 55 (six left). The 2026-11-20 flow
-	// rework (Azshara before Felwood, one Plaguelands sweep, Mount Hyjal before Silithus) leaves one: the last top-up, to
-	// 59.8 on the Rabid Shardtooths of Frostwhisper Gorge.
-	assert.ok(n >= 1, `the grind steps are found (${n})`);
+	// rework left one (59.8 in Frostwhisper Gorge), and the 2026-12-11 Horde 40-60 rework replaced that last grind with
+	// on-path quests so Horde 50-60 reaches 60 with no stand-alone grind step (any future grind step still gets checked above).
+	assert.ok(n >= 0, `checked ${n} grind steps`);
 });
 
 

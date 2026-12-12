@@ -2,9 +2,9 @@
 guide forever/alliance/30-40/01-hillsbrad-foothills
 title Wetlands & Hillsbrad Foothills
 faction Alliance
-levels 31-32
+levels 32-33
 zone Wetlands
-next forever/alliance/30-40/03-ashenvale
+next forever/alliance/30-40/04-stranglethorn-vale
 
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
@@ -30,7 +30,9 @@ next forever/alliance/30-40/03-ashenvale
 # Wetlands visit; since the 2026-11-20 round 06-wetlands takes 290 on its first Menethil stop and works it from 29, and
 # this guide's Menethil and Stormwind lines for them (293 to Archbishop Benedictus) are catch-ups. The Syndicate camp (Syndicate Assassins 505, 510, 511) is worked in 05-arathi-highlands at
 # about 37: its Thieves are 33-34 and its Wizards 34-35, two and three levels over players here. Magistrate Maleb's quest is
-# taken on this Southshore stop, where the route already passes him, and carried to that trip.
+# Since 2026-12-11: Brewer's Trade (98071, Southshore -> Dun Garok) and Hillsbrad's Hoard (98059) are core zero-combat
+# Hillsbrad errands (both confirmed solo in players' recordings), and Ironforge -> Stormwind uses the Deeprun Tram
+# instead of flying.
 
 step Angerfang Encampment
   when onquest 465,474
@@ -60,12 +62,29 @@ step Ados
   tip North-east to the Dragonmaw Gates: Ados stands at the gates (use the Goaz Stone).
   collect 280395 quest 98310.1        -- Heart of Ados
 
+step Crimson Whelps
+  zone Wetlands
+  loop
+  tip Work the Crimson Whelps along this northern hill loop away from the elite Dragonmaw patrols to the south and east.
+  goto 61.30,33.87 map 1437 r 25
+  goto 61.99,33.13 map 1437 r 25
+  goto 62.80,34.07 map 1437 r 25
+  goto 62.04,34.76 map 1437 r 25
+  collect 279385 quest 98072.1 npc 1069 -- Pristine Crimson Scale
+
+step Maddened Rotclaws
+  zone Wetlands
+  loop
+  tip Optional: work the Maddened Rotclaws along this northern ridge beside the whelp area for the Malignant Rotclaw Flesh that calls Carnage out, staying away from the Dragonmaw elites south and east and the Dun Modr elites north. Carnage is elite: grouping up is advised.
+  goto 60.89,33.28 map 1437 r 25
+  goto 60.52,34.59 map 1437 r 25
+  goto 61.39,34.45 map 1437 r 25
+  goto 65.54,36.97 map 1437 r 25
+  collect 280331 quest 98283.1 optional -- Malignant Rotclaw Flesh, for Carnage
+
 step Dragonmaw Gates: kill these as you meet them
   zone Wetlands
-  tip The whelps nest in the hills north-east of the Angerfang Encampment, and the Razormaw raptors hunt the highlands on the way north to Dun Modr. The Maddened Rotclaws that roam these hills and the Green Belt drop the Malignant Rotclaw Flesh that calls Carnage out.
-  tip Carnage is elite: grouping up is advised.
-  collect 279385 quest 98072.1        -- Pristine Crimson Scale
-  collect 280331 quest 98283.1 optional -- Malignant Rotclaw Flesh, for Carnage
+  tip The Razormaw raptors hunt the highlands on the way north to Dun Modr.
   collect 280103 quest 98245.1        -- Razormaw Incisor
 
 step Carnage
@@ -93,8 +112,9 @@ step Rethiel the Greenwarden
 # ---------------------------------------------------------------- Dun Modr
 
 step Dun Modr
-  tip North along the road to Dun Modr. Longbraid the Grim and Rhag Garmason stand together in the dwarves' camp on the east side of the road; the Dark Iron ruins west of it are full of elites.
+  tip North along the road to Dun Modr. Longbraid the Grim, Ashlan Stonesmirk and Rhag Garmason stand together in the dwarves' camp on the east side of the road; the Dark Iron ruins west of it are full of elites.
   turnin 472                              -- Longbraid the Grim
+  turnin 161 optional                     -- Ashlan Stonesmirk, if you still carry it from Loch Modan
   accept 631                          -- Rhag Garmason
 
 step Motley Garmason
@@ -278,6 +298,7 @@ step Southshore
   turnin 98219 npc 2228               -- Lieutenant Farren Orinelle, inside
   accept 536                          -- Lieutenant Farren Orinelle
   sethome "Southshore" npc 2352       -- Innkeeper Anderson
+  accept 98071                        -- Brewmeister Bilger, in the inn: Dun Garok lies just east of the naga shore
   accept 98463 optional               -- Barkeep Kelly, in the inn: for Booty Bay (the Stranglethorn Vale guide)
   accept 555                          -- Chef Jessen, upstairs
   accept 564                          -- Darren Malvew: the lions come later
@@ -321,9 +342,16 @@ step Daggerspine naga
   kill 2369 quest 562.1               -- Daggerspine Shorehunter
   kill 2371 quest 562.2               -- Daggerspine Siren
 
+step Dun Garok
+  zone Hillsbrad Foothills
+  tip East from the naga shore to the Alliance dwarves' fortress at Dun Garok: deliver the Fallrook Varietal and pick up the Sack of Homebrew Hops inside.
+  use 279390 quest 98071.1 @72.0,80.5 map 1424 -- Fallrook Varietal
+  collect 279389 quest 98071.2 @72.0,80.5 map 1424 -- Sack of Homebrew Hops
+
 step Farren
   turnin 562                          -- Inside
   accept 563                          -- A report for Stormwind Keep; inside
+  turnin 98071                        -- Brewmeister Bilger, in the same inn
 
 step Southshore
   buy 3713 x1 npc 2381                -- Soothing Spices, from Micha Yance
@@ -332,7 +360,7 @@ step Southshore
   zone Hillsbrad Foothills
   tip Captain McManus stands north-west of the flight master, on the way north to the yeti cave.
   tip Hillsbrad's Hoard: Captain McManus hands you a Sealed Company Request for the Hillsbrad council, in the farms west of Southshore.
-  accept 98059 optional               -- Captain McManus
+  accept 98059                        -- Captain McManus
 
 step Yeti cave
   when onquest 565
@@ -363,7 +391,7 @@ step Snapjaws
 step Southshore
   buy 3713 x1 npc 2381                -- Soothing Spices, from Micha Yance
   turnin 555                          -- Chef Jessen, upstairs
-  turnin 98059 optional               -- Captain McManus
+  turnin 98059                        -- Captain McManus
 
 step Fly to Ironforge
   zone Hillsbrad Foothills
@@ -397,11 +425,16 @@ step Sara Balloo
 step King Magni Bronzebeard
   when onquest 683
   turnin 683
+  accept 686                          -- King Magni Bronzebeard: for Grand Mason Marblesten, next door in Ironforge
 
-step Fly to Stormwind
+step Grand Mason Marblesten
+  when onquest 686
+  turnin 686
+  accept 689                          -- Grand Mason Marblesten: for Alterac Mountains in 30-40/05
+
+step Tram to Stormwind
   zone Ironforge
-  goto 55.9,47.9 "Ironforge flight master"
-  fly "Stormwind"
+  goto 78.0,51.4 "Tram to Stormwind"
 
 # ---------------------------------------------------------------- Stormwind
 

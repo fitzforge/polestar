@@ -7,35 +7,75 @@
 -- The comments are rewritten by sync.
 return {
 	-- Guide
-	-- {zone:1451} Silithus · {area:3425} Cenarion Hold
-	["{zone:1451}: {area:3425}'s quests, to 60."] = "{zone:1451}: {area:3425} 퀘스트, 60레벨까지.",
+	-- {area:2255} Everlook · {zone:1451} Silithus · {area:493} Moonglade · {zone:1457} Darnassus
+	["{area:2255} follow-ups and {zone:1451} to 60, finishing in {area:493} and {zone:1457}."] = "",
 
 	-- Step 1: Innkeeper Vizzie
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {npc:11118} Innkeeper Vizzie
 	["Back from {zone:2482} in {area:2255}: {npc:11118}'s mail went astray in the hills east of town, where the Ice Thistle yetis carry it off."] = "",
 
-	-- Step 2: Missing Mail
-	-- {area:2255} Everlook · {item:258323} Missing Mail
-	["The Ice Thistle yetis (53-57) in the hills east of {area:2255} carry the {item:258323}: take it from the ones at the edge of the hills."] = "",
+	-- Step 2: Everlook
+	-- {quest:969} Luck Be With You · {npc:10307} Witch Doctor Mau'ari
+	["Take {quest:969} from {npc:10307} before heading east and south."] = "",
 
-	-- Step 4: Fly to Marshal's Refuge
+	-- Step 3: Missing Mail
+	-- {item:258323} Missing Mail
+	["East of Everlook: loot {item:258323} from the Ice Thistle yetis along the hills."] = "",
+
+	-- Step 4: Frostwhisper Gorge: Frostmaul Shards
+	-- {area:2255} Everlook · {area:2249} Frostwhisper Gorge · {item:12334} Frostmaul Shards
+	-- plural, as words: Frostmaul Giants = {npc:7428} Frostmaul Giant
+	["Ride south from {area:2255} along the northern lip of {area:2249} for four {item:12334}, keeping clear of the Frostmaul Giants and Preservers (59-60, elite) deeper in the gorge."] = "",
+	-- {item:12334} Frostmaul Shards
+	["{item:12334}, northern lip of the gorge"] = "",
+
+	-- Step 5: Everlook hand-ins
+	-- {area:2255} Everlook
+	["{area:2255} hand-ins"] = "",
+
+	-- Step 6: Fly to Gadgetzan
+	-- {area:976} Gadgetzan
+	-- was: ["Fly to {area:976}"] = "{area:976}(으)로 날아가기"
+	["Fly to {area:976}"] = "",
+	-- {area:2255} Everlook · {area:976} Gadgetzan · {zone:1446} Tanaris
+	["Fly south from {area:2255} to {area:976} in {zone:1446}."] = "",
+	["Maethrya, the Alliance flight master"] = "메스리아, 얼라이언스 비행 마스터",
+
+	-- Step 7: Gadgetzan: Sprinkle
+	-- {npc:7583} Sprinkle · {area:976} Gadgetzan
+	["{npc:7583} stands in the northern half of {area:976}."] = "",
+	-- {npc:7583} Sprinkle · {area:976} Gadgetzan
+	["{npc:7583}, in {area:976}"] = "",
+
+	-- Step 8: Fly to Marshal's Refuge from Tanaris
+	-- {area:541} Marshal's Refuge · {zone:1446} Tanaris
+	["Fly to {area:541} from {zone:1446}"] = "",
+	-- {area:976} Gadgetzan · {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
+	["Fly west from {area:976} to {area:541} in {zone:1449}, the way into {zone:1451}."] = "",
+
+	-- Step 9: Marshal's Refuge: Quixxil
+	-- {npc:10977} Quixxil · {area:541} Marshal's Refuge · {zone:1451} Silithus
+	["{npc:10977} stands near the tents of {area:541} on your way west to {zone:1451}."] = "",
+	-- {npc:10977} Quixxil · {area:541} Marshal's Refuge
+	["{npc:10977}, in {area:541}"] = "",
+
+	-- Step 10: Fly to Marshal's Refuge
 	-- {area:541} Marshal's Refuge
 	["Fly to {area:541}"] = "{area:541}(으)로 날아가기",
 	-- {area:541} Marshal's Refuge · {zone:1449} Un'Goro Crater · {zone:1451} Silithus
 	["Fly to {area:541} in {zone:1449}, the way into {zone:1451}."] = "",
-	["Maethrya, the Alliance flight master"] = "메스리아, 얼라이언스 비행 마스터",
 
-	-- Step 5: Into Silithus
+	-- Step 12: Into Silithus
 	-- {zone:1451} Silithus
 	["Into {zone:1451}"] = "{zone:1451}(으)로",
 	-- {area:541} Marshal's Refuge · {zone:1451} Silithus
 	["Ride west from {area:541} to the crater's north-western pass into {zone:1451}."] = "",
 
-	-- Step 6: Layo Starstrike
+	-- Step 13: Layo Starstrike
 	-- {npc:13220} Layo Starstrike · {area:3077} Valor's Rest
 	["{npc:13220} stands at {area:3077}, where the pass comes out."] = "",
 
-	-- Step 9: Cenarion Hold
+	-- Step 16: Cenarion Hold
 	-- {area:3425} Cenarion Hold · {npc:15189} Beetix Ficklespragg
 	["Ride on west to {area:3425}. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "",
 	-- {npc:15183} Geologist Larksbane
@@ -43,26 +83,26 @@ return {
 	-- {npc:15306} Bor Wildmane
 	["{npc:15306}: his Twilight texts come from the dig"] = "",
 
-	-- Step 10: Silithus: kill these as you meet them
+	-- Step 17: Silithus: kill these as you meet them
 	-- {zone:1451} Silithus
 	["{zone:1451}: kill these as you meet them"] = "{zone:1451}: 길에서 만나는 대로 잡으세요",
-	-- {npc:15185} Brood of Nozdormu
+	-- {npc:15185} Brood of Nozdormu · {area:2300} Caverns of Time
 	-- plural, as words: Dredge Strikers = {npc:11740} Dredge Striker · Stonelash Scorpids = {npc:11735} Stonelash Scorpid · Sand Skitterers = {npc:11738} Sand Skitterer
-	["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the Caverns of Time's mouth in the south-west, around 21,82: stay out of there."] = "",
+	["Dredge Strikers dig in the dunes north-west of the hold; Stonelash Scorpids and Sand Skitterers roam all around.\nCareful: {npc:15185} (62, elite) guard the {area:2300}'s mouth in the south-west, around 21,82: stay out of there."] = "",
 
-	-- Step 11: Cenarion Hold
+	-- Step 18: Cenarion Hold
 	-- {area:3425} Cenarion Hold · {npc:15189} Beetix Ficklespragg
 	["Back to {area:3425}. {npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "",
 	-- {npc:15189} Beetix Ficklespragg
 	["{npc:15189}, upstairs"] = "{npc:15189}, 위층",
 
-	-- Step 12: Silithus: kill these as you meet them
+	-- Step 19: Silithus: kill these as you meet them
 	-- plural, as words: Dredge Crushers = {npc:11741} Dredge Crusher · Stonelash Pincers = {npc:11736} Stonelash Pincer · Rock Stalkers = {npc:11739} Rock Stalker
 	["From the hold, west into the sands: Dredge Crushers dig there; Stonelash Pincers, Flayers and Rock Stalkers hunt the same sands."] = "요새에서 서쪽 모래밭으로 가세요. 망치미늘벌레가 그곳을 파고 있으며, 돌꼬리집게전갈, 가죽벗기기전갈, 긴다리 바위거미도 같은 모래밭에서 사냥합니다.",
 	-- {npc:11741} Dredge Crusher
 	["{npc:11741} walks around here: look inside the circle on the map"] = "{npc:11741}이(가) 여기 돌아다닙니다: 지도에서 원 안을 보세요",
 
-	-- Step 13: Cenarion Hold
+	-- Step 20: Cenarion Hold
 	-- {npc:15189} Beetix Ficklespragg
 	["{npc:15189} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{npc:15189}은(는) 자기 건물 위층에 서 있습니다: 안쪽으로 올라가세요. 화살표는 층을 구분하지 못합니다.",
 	-- {npc:15190} Noggle Ficklespragg · {npc:15189} Beetix Ficklespragg
@@ -70,7 +110,7 @@ return {
 	-- {npc:15181} Commander Mar'alith
 	["{npc:15181} (from level 58): Bronzebeard's Encampment comes later, on the way south"] = "",
 
-	-- Step 14: Hive'Ashi: kill these as you meet them
+	-- Step 21: Hive'Ashi: kill these as you meet them
 	-- {area:2742} Hive'Ashi
 	["{area:2742}: kill these as you meet them"] = "{area:2742}: 만나는 대로 처치하세요",
 	-- {item:20404} Encrypted Twilight Text · {npc:15306} Bor Wildmane · {npc:15194} Hermit Ortell · {area:2742} Hive'Ashi · {quest:8308} Brann Bronzebeard's Lost Letter
@@ -83,60 +123,88 @@ return {
 	-- {quest:8323} True Believers
 	["Ten more for {quest:8323}"] = "{quest:8323}에 10개 더",
 
-	-- Step 16: Southwind Village
+	-- Step 23: Southwind Village
 	["The tortured druids and sentinels haunt the ruined village east of the hold."] = "",
 
-	-- Step 17: Layo Starstrike
+	-- Step 24: Layo Starstrike
 	-- {npc:13220} Layo Starstrike · {area:3077} Valor's Rest
 	["Ride north-east to {npc:13220} at {area:3077}."] = "",
 
-	-- Step 18: The Hive'Ashi tower
+	-- Step 25: The Hive'Ashi tower
 	-- {area:2742} Hive'Ashi
 	["The {area:2742} tower"] = "{area:2742} 탑",
 	-- {area:2742} Hive'Ashi · {area:2738} Southwind Village
 	["Ride back south-west to the {area:2742} tower in {area:2738}; climb it and kill the ambushers that rise for the encrusted object."] = "남서쪽으로 돌아가 {area:2738}의 {area:2742} 탑으로 가세요. 탑에 올라 딱딱한 실리시드 조각을 노리고 나타나는 잠복꾼을 처치하세요.",
 
-	-- Step 19: Layo Starstrike
-	-- {npc:13220} Layo Starstrike · {zone:1450} Moonglade
-	["{npc:13220}'s next task goes to {zone:1450}: skip it."] = "",
+	-- Step 26: Layo Starstrike
+	-- {quest:6844} Umber, Archivist · {area:2361} Nighthaven · {area:493} Moonglade
+	["{quest:6844}: for {area:2361}, {area:493} at the end of this guide"] = "",
 
-	-- Step 20: Hermit Ortell
+	-- Step 27: Hermit Ortell
 	-- {area:2738} Southwind Village
 	["The hermit hides among the rocks south-east of {area:2738}."] = "은둔자는 {area:2738} 남동쪽 바위 사이에 숨어 있습니다.",
 	["Below ground"] = "지하",
 
-	-- Step 21: Bronzebeard's Encampment
+	-- Step 28: Bronzebeard's Encampment
 	["Bronzebeard's Encampment"] = "브론즈비어드 야영지",
 	-- {npc:15171} Frankal Stonebridge · {npc:15170} Rutgar Glyphshaper · {npc:15190} Noggle Ficklespragg
 	["Ride south-west to the dwarves' camp near the southern mountains and question {npc:15171} and {npc:15170}. {npc:15190}'s satchel lies in the sand south-east of the camp, where Deathclasp, an elite scorpid, patrols: grab it while he is away."] = "남서쪽으로 남쪽 산맥 근처의 드워프 야영지에 가서 {npc:15171}와(과) {npc:15170}에게 물어보세요. {npc:15190}의 가방은 야영지 남동쪽 모래 속에 있는데, 그곳에는 정예 전갈 Deathclasp이(가) 순찰합니다. 그가 자리를 비운 사이에 챙기세요.",
 
-	-- Step 22: Brann Bronzebeard's Lost Letter
+	-- Step 29: Brann Bronzebeard's Lost Letter
 	-- {area:2742} Hive'Ashi · {npc:15170} Rutgar Glyphshaper
 	["From a {area:2742} silithid: for {npc:15170} at Bronzebeard's Encampment"] = "",
 
-	-- Step 24: The Twilight Post
+	-- Step 31: The Twilight Post
 	-- {area:3098} Twilight Post
 	["The {area:3098}"] = "{area:3098}",
 	-- {npc:11803} Twilight Keeper Exeter
 	-- was: ["Careful: the Twilight Keepers are level 60, a level or two over you: clear the cultists around each one first and fight the keeper at full health.\n{npc:11803} holds the cultists' camp in the far south-west."] = "주의: 황혼의 문지기는 60레벨로 1~2레벨 높습니다. 각 문지기 주변의 이교도를 먼저 처리하고 생명력이 가득 찬 상태에서 싸우세요.\n{npc:11803}은(는) 남서쪽 끝의 이교도 야영지를 지키고 있습니다."
 	["Careful: the Twilight Keepers are level 60: clear the cultists around each one first and fight the keeper at full health.\n{npc:11803} holds the cultists' camp in the far south-west."] = "",
 
-	-- Step 25: Twilight Keeper Mayna
+	-- Step 32: Twilight Keeper Mayna
 	["Ride north along the west side to Mayna's small camp.\nCareful: Mayna is level 60: clear her camp first and fight her at full health."] = "서쪽을 따라 북쪽으로 마이나의 작은 야영지로 가세요.\n주의: 마이나는 60레벨입니다. 야영지를 먼저 정리하고 생명력이 가득 찬 상태에서 싸우세요.",
 
-	-- Step 26: Twilight Keeper Havunth
+	-- Step 33: Twilight Keeper Havunth
 	-- {area:3425} Cenarion Hold
 	["Havunth's camp sits just west of {area:3425}.\nCareful: Havunth is level 60: clear his camp first and fight him at full health."] = "하분스의 야영지는 {area:3425} 바로 서쪽에 있습니다.\n주의: 하분스는 60레벨입니다. 야영지를 먼저 정리하고 생명력이 가득 찬 상태에서 싸우세요.",
 
-	-- Step 27: Hermit Ortell
+	-- Step 34: Hermit Ortell
 	["Ride back south-east to the hermit."] = "남동쪽으로 은둔자에게 돌아가세요.",
 	["Hand him the ten texts you kept"] = "보관해 둔 문서 10개를 그에게 건네세요",
 
-	-- Step 28: Cenarion Hold
+	-- Step 35: Cenarion Hold
 	-- {npc:15190} Noggle Ficklespragg
 	["{npc:15190} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{npc:15190}은(는) 자기 건물 위층에 서 있습니다: 안쪽으로 올라가세요. 화살표는 층을 구분하지 못합니다.",
 
-	-- Step 29: Level 60
+	-- Step 36: Fly to Everlook: Umi Rumplesnicker
+	-- {area:2255} Everlook · {npc:10305} Umi Rumplesnicker
+	["Fly to {area:2255}: {npc:10305}"] = "",
+	-- {area:2255} Everlook · {area:493} Moonglade · {item:12928} Umi's Mechanical Yeti
+	["Hop north to {area:2255} on your way to {area:493} to return {item:12928}."] = "",
+
+	-- Step 38: Fly to Moonglade
+	-- {area:493} Moonglade
+	["Fly to {area:493}"] = "",
+	-- {area:493} Moonglade · {zone:1457} Darnassus
+	["Fly north to {area:493}, then hop to {zone:1457} for your final deliveries past 60."] = "",
+
+	-- Step 39: Nighthaven
+	-- {npc:11939} Umber · {area:2361} Nighthaven · {npc:11801} Rabine Saturna
+	["{npc:11939} stands near the south side of {area:2361} and {npc:11801} stands in the village to the east."] = "",
+
+	-- Step 40: Fly to Rut'theran Village
+	-- {area:702} Rut'theran Village
+	["Fly to {area:702}"] = "{area:702}(으)로 날아가기",
+
+	-- Step 42: Erelas Ambersky
+	-- {quest:4902} Wildkin of Elune · {npc:3516} Arch Druid Fandral Staghelm · {zone:1457} Darnassus
+	["{quest:4902}: for {npc:3516} in {zone:1457}"] = "",
+
+	-- Step 46: Arch Druid Fandral Staghelm
+	-- {npc:3516} Arch Druid Fandral Staghelm
+	["{npc:3516}, upstairs"] = "",
+
+	-- Step 47: Level 60
 	["Level 60"] = "60레벨",
 	-- {area:3425} Cenarion Hold · {area:2057} Scholomance · {area:2279} Stratholme · {area:3197} Chillwind Camp · {area:2268} Light's Hope Chapel · {zone:1451} Silithus
 	-- plural, as words: Twilight Avengers = {npc:11880} Twilight Avenger · Stonelash Flayers = {npc:11737} Stonelash Flayer · Rock Stalkers = {npc:11739} Rock Stalker
@@ -363,6 +431,7 @@ return {
 	-- ["{zone:1451}, {area:361}, {area:618} & the Plaguelands"] = "{zone:1451}, {area:361}, {area:618}와(과) 역병지대",
 	-- ["{zone:1451}, {zone:1448}, {zone:1452} & the Plaguelands"] = "{zone:1451}, {zone:1448}, {zone:1452}와(과) 역병지대",
 	-- ["{zone:1451}, {zone:1448}, {zone:1452} and the Plaguelands."] = "{zone:1451}, {zone:1448}, {zone:1452}, 역병지대.",
+	-- ["{zone:1451}: {area:3425}'s quests, to 60."] = "{zone:1451}: {area:3425} 퀘스트, 60레벨까지.",
 	-- ["{zone:1452}: kill these as you meet them"] = "{zone:1452}: 길에서 만나는 대로 잡으세요",
 	-- ["{zone:1453} has no shaman trainer"] = "{zone:1453}에는 주술사 상급자가 없습니다",
 	-- ["{zone:1453} has no shaman trainer: take the {area:2257} from the {object:28027} to {zone:1455} and train your level 60 spells with {npc:258098}."] = "{zone:1453}에는 주술사 상급자가 없습니다. {object:28027}에서 {area:2257}을(를) 타고 {zone:1455}(으)로 가서 {npc:258098}에게 60레벨 주문을 배우세요.",

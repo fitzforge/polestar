@@ -18,6 +18,12 @@ next forever/alliance/06-ashenvale
 # Glaive, Remtravel's dig, Murkdeep's beach -> the Grove -> Auberdine ->
 # the naga and the Ruins of Mathystra -> back south (Auberdine, the Grove) -> Volcor -> Auberdine
 # (Druids: Cat Form), then Kerlonian's escort south through Darkshore (06-ashenvale).
+#
+# Blackfathom Deeps (`when dungeon "Blackfathom Deeps"`, dungeons in the route): for a character who chose
+# it, Gershala Nightwhisper's Researching the Corruption (1275) is taken on the Auberdine stop after the
+# Grove, at about 22; the run is on the Zoram Strand in forever/alliance/06-ashenvale. The Corruption
+# Abroad (3765, Argos Nightwhisper in Stormwind, taken on 03-loch-modan's way to the harbour) goes to her on the
+# first Auberdine stop, beside Terenthis (fix round 2026-11-20); players take her own quest without it.
 
 # ---------------------------------------------------------------- Auberdine
 
@@ -121,6 +127,12 @@ step Auberdine
   accept 993
   vendor nearest optional
 
+step Gershala Nightwhisper
+  when dungeon "Blackfathom Deeps"
+  zone Darkshore
+  tip For your Blackfathom Deeps run, on the Zoram Strand in the next guide: Gershala Nightwhisper stands a short walk west of Terenthis.
+  accept 1275                         -- Gershala Nightwhisper
+
 # ---------------------------------------------------------------- The north coast
 
 step On the way
@@ -196,8 +208,9 @@ step The Great Cat Spirit
 # this goto is its door on the south side (players' recordings walk in there), not his spot (#1338).
 step Darnassus
   only NightElf,Skyborne,Druid
+  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
   zone Darnassus
-  goto 35.8,11.6 "Darnassus"
+  goto 35.8,11.6 "Mathrengyl Bearwalker"
 
 step The Great Cat Spirit
   only Druid
@@ -288,8 +301,9 @@ step Back to Dendrite
 # The druids' building's door, as above (#1338).
 step Darnassus
   only NightElf,Skyborne,Druid
+  keep door the walking maps have no way up inside the druids' building: its south door first (#1338)
   zone Darnassus
-  goto 35.8,11.6 "Darnassus"
+  goto 35.8,11.6 "Mathrengyl Bearwalker"
 
 step Mathrengyl Bearwalker: Aquatic Form
   only NightElf,Skyborne,Druid

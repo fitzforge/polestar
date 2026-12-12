@@ -7,66 +7,65 @@
 -- The comments are rewritten by sync.
 return {
 	-- Guide
-	-- {area:976} Gadgetzan · {zone:1451} Silithus · {zone:1446} Tanaris
-	["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446}."] = "Сначала {area:976}, затем {zone:1451}, Ун'Горо и обратно в {zone:1446}.",
+	-- {area:976} Gadgetzan · {zone:1451} Silithus · {zone:1446} Tanaris · {zone:1454} Orgrimmar
+	-- was: ["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446}."] = "Сначала {area:976}, затем {zone:1451}, Ун'Горо и обратно в {zone:1446}."
+	["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446} and {zone:1454}."] = "",
 
-	-- Step 1: Innkeeper Vizzie
-	-- {npc:11118} Innkeeper Vizzie · {area:2255} Everlook · {area:2249} Frostwhisper Gorge
-	-- plural, as words: Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti
-	["{npc:11118}, in {area:2255}'s inn, has more mail for you: the Ice Thistle Yetis in the hills south-east of town carry it. Keep it for the last guide, whose ride back north from {area:2249} crosses those hills."] = "",
-
-	-- Step 2: Back from Mount Hyjal
+	-- Step 1: Back from Mount Hyjal
 	-- {zone:2482} Mount Hyjal
 	["Back from {zone:2482}"] = "Обратно из {zone:2482}",
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {area:976} Gadgetzan · {npc:9299} Gaeriyan · {npc:7583} Sprinkle · {area:541} Marshal's Refuge · {zone:1451} Silithus
-	["Back from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "",
+	["If you came straight from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "",
 	["Yugrek, the Horde flight master"] = "",
 
-	-- Step 3: Gaeriyan
+	-- Step 2: Gaeriyan
 	-- {item:11243} Videre Elixir · {area:976} Gadgetzan · {npc:9299} Gaeriyan
 	["Drink the {item:11243} at the graveyard just east of {area:976}: it kills you, and only as a ghost can you see {npc:9299}, in a rocky crevice in the hills due north of it. Talk to him there, then run back to your body and resurrect: the Conspicuous Gravestone he sends you to stands in that graveyard."] = "Выпейте {item:11243} на кладбище чуть к востоку от места {area:976}: он вас убьет, и только в облике призрака можно увидеть {npc:9299} – в скальной расщелине в холмах прямо к северу от кладбища. Поговорите с ним там, затем бегите обратно к телу и воскресните: приметное надгробие, к которому он вас отправит, стоит на том же кладбище.",
 
-	-- Step 4: Gaeriyan
+	-- Step 3: Gaeriyan
 	-- {npc:9299} Gaeriyan · {item:11243} Videre Elixir · {area:976} Gadgetzan
 	["{npc:9299} has already met you. He is seen only as a ghost, after the {item:11243}, in the rocky crevice due north of the graveyard just east of {area:976}."] = "",
 
-	-- Step 5: Sprinkle
-	-- {item:12928} Umi's Mechanical Yeti · {npc:7583} Sprinkle · {area:976} Gadgetzan · {npc:10977} Quixxil · {npc:10978} Legacki
-	["Use {item:12928} on {npc:7583}, the goblin girl in {area:976}. {npc:10977} and {npc:10978} are scared later in the route."] = "Используйте игрушку {item:12928} на гоблинше {npc:7583} ({area:976}). {npc:10977} и {npc:10978} – позже по маршруту.",
+	-- Step 4: Sprinkle
+	-- {npc:7583} Sprinkle · {area:976} Gadgetzan
+	["Only if you carry Umi's third prank: {npc:7583} stands in {area:976}."] = "",
 	-- {npc:7583} Sprinkle · {item:12928} Umi's Mechanical Yeti
 	["Scare {npc:7583} with {item:12928}"] = "Напугайте {npc:7583} с помощью предмета {item:12928}",
 
-	-- Step 6: Alchemist Pestlezugg
+	-- Step 5: Alchemist Pestlezugg
 	-- {quest:4493} March of the Silithid · {zone:1454} Orgrimmar · {zone:1447} Azshara
 	["Inside: {quest:4493}, if you took it in {zone:1454} on the {zone:1447} guide"] = "Внутри: {quest:4493}, если вы взяли его в городе {zone:1454} во время гайда по зоне {zone:1447}",
 
-	-- Step 7: Alchemist Pestlezugg
+	-- Step 6: Alchemist Pestlezugg
 	["Inside"] = "Внутри",
 
-	-- Step 9: Gaeriyan
+	-- Step 8: Gaeriyan
 	-- {object:148504} A Conspicuous Gravestone · {area:976} Gadgetzan · {npc:8737} Linken
 	["Alive again, go to {object:148504} in the graveyard just east of {area:976} and use it: it takes the quest. {npc:8737}'s sword goes back to {npc:8737} in Un'Goro: keep it."] = "",
 	-- {quest:3914} Linken's Sword · {npc:8737} Linken
 	["{quest:3914} goes back to {npc:8737} in Un'Goro: keep it."] = "{quest:3914} сдается {npc:8737}у в Ун'Горо: сохраните задание.",
 
-	-- Step 10: Marvon Rivetseeker
+	-- Step 9: Marvon Rivetseeker
 	-- {npc:7771} Marvon Rivetseeker · {area:1336} Lost Rigger Cove · {area:976} Gadgetzan
 	["{npc:7771} camps by the {area:1336} road, south of {area:976}."] = "{npc:7771} стоит лагерем у дороги к месту {area:1336}, к югу от места {area:976}.",
 
-	-- Step 11: Fly to Marshal's Refuge
+	-- Step 10: Fly to Marshal's Refuge
 	-- {area:541} Marshal's Refuge
 	["Fly to {area:541}"] = "Летите сюда: {area:541}",
 	-- {area:976} Gadgetzan
 	["{area:976} flight master"] = "Распорядитель полетов: {area:976}",
 
-	-- Step 12: Marshal's Refuge
+	-- Step 11: Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {npc:8737} Linken · {npc:9117} J.D. Collie
 	["The flight lands at {area:541}. {npc:8737} stands by the cave a few steps from the flight master, and {npc:9117} is inside it."] = "",
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, под землей",
-	-- {quest:3942} Linken's Memory · {npc:9116} Eridan Bluewind · {area:2479} Emerald Sanctuary · {zone:1448} Felwood
-	-- was: ["Keep {quest:3942}: {npc:9116} is at the {area:2479}, on the next guide's way through {zone:1448}."] = "Сохраните задание {quest:3942}: {npc:9116} – здесь: {area:2479}, по пути следующего руководства через край {zone:1448}."
-	["Keep {quest:3942}: {npc:9116} is at the {area:2479}, on the last guide's way through {zone:1448}."] = "",
+	-- {npc:8737} Linken · {npc:9116} Eridan Bluewind · {zone:1448} Felwood
+	["{npc:8737}'s next errand goes north to {npc:9116} in {zone:1448}, off this final southern route: leave it."] = "",
+
+	-- Step 12: Quixxil
+	-- {npc:10977} Quixxil · {item:12928} Umi's Mechanical Yeti
+	["Only if you carry Umi's third prank: scare {npc:10977} with {item:12928}."] = "",
 	-- {item:12928} Umi's Mechanical Yeti · {npc:10977} Quixxil
 	["Use {item:12928} on {npc:10977}"] = "",
 	-- {npc:10977} Quixxil · {item:12928} Umi's Mechanical Yeti
@@ -213,6 +212,8 @@ return {
 	-- Step 43: Layo Starstrike
 	-- {area:3077} Valor's Rest · {zone:1451} Silithus
 	["Ride north-east to {area:3077}; you leave {zone:1451} through the pass beside it."] = "Езжайте на северо-восток сюда: {area:3077}; из края {zone:1451} вы уйдете через перевал рядом.",
+	-- {npc:13220} Layo Starstrike · {area:493} Moonglade
+	["{npc:13220}'s next errand sends you north to Umber in {area:493}, off this final southern route: leave it."] = "",
 
 	-- Step 45: Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {npc:9997} Spraggle Frock
@@ -226,10 +227,6 @@ return {
 	-- Step 47: Krakle's Thermometer
 	-- {area:537} Fire Plume Ridge · {npc:10302} Krakle
 	["The lava vent is near the top of {area:537}, east of {npc:10302}."] = "",
-
-	-- Step 48: Krakle
-	-- {npc:10302} Krakle · {npc:9298} Donova Snowden · {zone:1452} Winterspring
-	["{npc:10302} sends you to {npc:9298} in {zone:1452}: keep it."] = "{npc:10302} отправляет вас к персонажу {npc:9298} ({zone:1452}): сохраните задание.",
 
 	-- Step 49: Bungle in the Jungle
 	-- {quest:4496} Bungle in the Jungle · {area:976} Gadgetzan · {area:540} Slithering Scar · {area:537} Fire Plume Ridge · {item:11018} Un'Goro Soil
@@ -283,6 +280,18 @@ return {
 	["Paladin trainer"] = "",
 	-- {npc:246344} Alodan the Hopeful · {zone:1456} Thunder Bluff · {zone:1454} Orgrimmar
 	["{npc:246344} in {zone:1456}; {zone:1454} has no paladin trainer"] = "{npc:246344} – здесь: {zone:1456}; в городе {zone:1454} нет учителя паладинов",
+
+	-- Step 67: Fly to Everlook: Are We There, Yeti?
+	-- {area:2255} Everlook · {quest:5163} Are We There, Yeti?
+	["Fly to {area:2255}: {quest:5163}"] = "",
+	-- {zone:1451} Silithus · {area:2255} Everlook · {npc:10305} Umi Rumplesnicker
+	["Only if you carried Umi's third prank through {zone:1451}: fly north to {area:2255} to hand it in to {npc:10305}."] = "",
+
+	-- Step 69: Fly to Moonglade: A Reliquary of Purity
+	-- {area:493} Moonglade · {quest:5527} A Reliquary of Purity
+	["Fly to {area:493}: {quest:5527}"] = "",
+	-- {quest:5527} A Reliquary of Purity · {area:2577} Dire Maul · {area:493} Moonglade · {npc:11801} Rabine Saturna
+	["Only if you picked up {quest:5527} after visiting {area:2577}: fly north to {area:493} to return the reliquary to {npc:11801}."] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A torn scroll lies at the entrance of the {area:2261}, the crypt south of the {area:2260}."] = "Рваный свиток лежит у входа сюда: {area:2261} – склеп к югу от места {area:2260}.",
@@ -350,13 +359,16 @@ return {
 	-- ["Top up here to level 58 before Ortell's Rock Stalkers (57-59) and the south; {npc:15181}'s {quest:8304}, back at {area:3425}, needs level 58 too. The Dredge Crushers (57-58) on the way south-east are the ones {npc:15191} wants: leave the Twilight cultists around them be. Or, with a group, run the {area:1583} dungeon (Lower) or the {quest:838} dungeon instead."] = "Доберите здесь 58-й уровень, прежде чем идти к скальным паукам-скакунам Ортелла (57-59) и на юг; задание {quest:8304} от NPC {npc:15181} в месте {area:3425} тоже требует 58-го уровня. Земляные сокрушители (57-58) по пути на юго-восток – те, что нужны NPC {npc:15191}: сумеречных культистов вокруг не трогайте. Или пройдите с группой подземелье {area:1583} (нижнюю часть) или подземелье {quest:838}.",
 	-- ["Underwater"] = "Под водой",
 	-- ["Upstairs"] = "Наверху",
+	-- ["Use {item:12928} on {npc:7583}, the goblin girl in {area:976}. {npc:10977} and {npc:10978} are scared later in the route."] = "Используйте игрушку {item:12928} на гоблинше {npc:7583} ({area:976}). {npc:10977} и {npc:10978} – позже по маршруту.",
 	-- ["Use {npc:10980} on {npc:10977}"] = "Используйте игрушку {npc:10980} на персонаже {npc:10977}",
 	-- ["West to the {area:152}. The next guide starts in the {zone:1458}, a short ride west."] = "На запад к {area:152}. Следующее руководство начинается здесь: {zone:1458}, недалеко к западу.",
 	-- ["You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it."] = "Вы пропустили это при прошлом посещении этих мест по маршруту: теперь это идёт первым. Это быстро и открывает следующие задания.",
 	-- ["Zeppelin to {zone:1458}"] = "Дирижабль: {zone:1458}",
 	-- ["grind on {npc:11740}"] = "убивайте: {npc:11740}",
 	-- ["grind on {npc:11741}"] = "убивайте цель {npc:11741}",
+	-- ["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446}."] = "Сначала {area:976}, затем {zone:1451}, Ун'Горо и обратно в {zone:1446}.",
 	-- ["{item:20375} on the way"] = "{item:20375} по пути",
+	-- ["{npc:10302} sends you to {npc:9298} in {zone:1452}: keep it."] = "{npc:10302} отправляет вас к персонажу {npc:9298} ({zone:1452}): сохраните задание.",
 	-- ["{npc:10302} the goblin sits at {area:543}, just east of the pylon."] = "Гоблин {npc:10302} сидит здесь: {area:543}, чуть к востоку от пилона.",
 	-- ["{npc:10667}'s Battle of Darrowshire ends against elites. Skip it."] = "Битва за Дарроушир ({npc:10667}) заканчивается боем с элитой. Пропустите.",
 	-- ["{npc:10667}, upstairs"] = "{npc:10667}, наверху",

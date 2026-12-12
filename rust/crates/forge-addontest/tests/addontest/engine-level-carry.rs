@@ -287,12 +287,15 @@ Polestar.Set("behavior.autoAccept", false)
 E.SetGuide("{FW}"); stub.advance(0.25)
 stub.fire("QUEST_LOG_UPDATE"); stub.advance(11)
 local g = E.GetGuide()
-local at
+local at, erelas
 for i, step in ipairs(g.steps) do
 	if step.title == "Rut'theran Village" and E.Applies(i) and not at then at = i end
+	for _, goal in ipairs(step.goals) do
+		if goal.t == "accept" and goal.quest == 978 then erelas = i end
+	end
 end
 local sk = {{}}
-for i = 1, at - 1 do sk[i] = true end
+for i = 1, erelas - 1 do if i ~= at then sk[i] = true end end
 Polestar.CharState().skipped["{FW}"] = sk
 stub.fire("QUEST_LOG_UPDATE"); stub.advance(1)
 local r = {{ at = E.GetLiveStep() == at }}
@@ -304,7 +307,7 @@ local ends = {{}}
 for _, q in ipairs(E.WaitingQuests(g.id)) do ends[#ends + 1] = q.quest end
 r.ends = ends
 -- The rest of Felwood done; the guide-end window's Start.
-for i = at + 1, #g.steps do sk[i] = true end
+for i = erelas + 1, #g.steps do sk[i] = true end
 stub.fire("QUEST_LOG_UPDATE"); stub.advance(1)
 r.started = E.StartNext("{FW}"); stub.advance(1)
 g = E.GetGuide()
@@ -336,7 +339,7 @@ emit(r)"#
 	assert_eq!(out["ends"], json!([978]), "listed for Felwood's guide-end window: {out}");
 	assert_eq!(out["started"], true);
 	assert_eq!(out["guide"], "forever/alliance/50-60/03-winterspring");
-	assert_eq!(out["carry"], false, "Winterspring never passes Erelas: {out}");
+	assert!(out["carry"].as_u64().is_some(), "Winterspring keeps a catch-up Erelas accept on its end-of-guide Rut'theran stop: {out}");
 	// 52 in Winterspring brings the route back to Everlook's own accepts waiting for 52 (the flight there is a hidden via
 	// since #4467, so the guide had moved on past them), never to Erelas in Teldrassil.
 	assert_eq!(json!([out["backGuide"], out["backHas978"]]), json!(["forever/alliance/50-60/03-winterspring", false]), "52 in Winterspring: no jump back to Erelas: {out}");

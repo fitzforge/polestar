@@ -7,65 +7,66 @@
 -- The comments are rewritten by sync.
 return {
 	-- Guide
-	-- {area:976} Gadgetzan · {zone:1451} Silithus · {zone:1446} Tanaris
-	["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446}."] = "Önce {area:976}, ardından {zone:1451}, Un'Goro ve {zone:1446}'e dönüş.",
+	-- {area:976} Gadgetzan · {zone:1451} Silithus · {zone:1446} Tanaris · {zone:1454} Orgrimmar
+	-- was: ["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446}."] = "Önce {area:976}, ardından {zone:1451}, Un'Goro ve {zone:1446}'e dönüş."
+	["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446} and {zone:1454}."] = "",
 
-	-- Step 1: Innkeeper Vizzie
-	-- {npc:11118} Innkeeper Vizzie · {area:2255} Everlook · {area:2249} Frostwhisper Gorge
-	-- plural, as words: Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti
-	["{npc:11118}, in {area:2255}'s inn, has more mail for you: the Ice Thistle Yetis in the hills south-east of town carry it. Keep it for the last guide, whose ride back north from {area:2249} crosses those hills."] = "{area:2255} hanındaki {npc:11118}'de senin için daha fazla posta var: kasabanın güneydoğusundaki tepelerde dolaşan Ice Thistle Yeti'ler onu taşır. Son rehber için elinde tut; o rehberin {area:2249}'dan kuzeye dönüş yolu bu tepelerden geçer.",
-
-	-- Step 2: Back from Mount Hyjal
+	-- Step 1: Back from Mount Hyjal
 	-- {zone:2482} Mount Hyjal
 	["Back from {zone:2482}"] = "{zone:2482}'dan dönüş",
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {area:976} Gadgetzan · {npc:9299} Gaeriyan · {npc:7583} Sprinkle · {area:541} Marshal's Refuge · {zone:1451} Silithus
-	["Back from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "{zone:2482}'dan dönüşte: {npc:9299}, {npc:7583} ve Pestlezugg için {area:2255}'tan {area:976}'a uç, ardından {area:541}'a ve {zone:1451} bölgesine devam et.",
+	-- was: ["Back from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "{zone:2482}'dan dönüşte: {npc:9299}, {npc:7583} ve Pestlezugg için {area:2255}'tan {area:976}'a uç, ardından {area:541}'a ve {zone:1451} bölgesine devam et."
+	["If you came straight from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "",
 	["Yugrek, the Horde flight master"] = "Yugrek, Horde uçuş ustası",
 
-	-- Step 3: Gaeriyan
+	-- Step 2: Gaeriyan
 	-- {item:11243} Videre Elixir · {area:976} Gadgetzan · {npc:9299} Gaeriyan
 	["Drink the {item:11243} at the graveyard just east of {area:976}: it kills you, and only as a ghost can you see {npc:9299}, in a rocky crevice in the hills due north of it. Talk to him there, then run back to your body and resurrect: the Conspicuous Gravestone he sends you to stands in that graveyard."] = "{area:976}'ın hemen doğusundaki mezarlıkta {item:11243} iksirini iç: seni öldürür ve {npc:9299}'ı yalnızca hayaletken, mezarlığın tam kuzeyindeki tepelerde bir kaya yarığında görebilirsin. Orada onunla konuş, sonra bedenine koş ve diril: seni gönderdiği Conspicuous Gravestone o mezarlıkta durur.",
 
-	-- Step 4: Gaeriyan
+	-- Step 3: Gaeriyan
 	-- {npc:9299} Gaeriyan · {item:11243} Videre Elixir · {area:976} Gadgetzan
 	["{npc:9299} has already met you. He is seen only as a ghost, after the {item:11243}, in the rocky crevice due north of the graveyard just east of {area:976}."] = "{npc:9299} seninle zaten tanıştı. Yalnızca {item:11243} içtikten sonra, hayalet olarak görülür; {area:976}'ın hemen doğusundaki mezarlığın tam kuzeyindeki kayalık yarıkta.",
 
-	-- Step 5: Sprinkle
-	-- {item:12928} Umi's Mechanical Yeti · {npc:7583} Sprinkle · {area:976} Gadgetzan · {npc:10977} Quixxil · {npc:10978} Legacki
-	["Use {item:12928} on {npc:7583}, the goblin girl in {area:976}. {npc:10977} and {npc:10978} are scared later in the route."] = "{area:976}'daki goblin kız {npc:7583} üzerinde {item:12928}'yi kullan. {npc:10977} ve {npc:10978} rotanın ilerisinde korkutulacak.",
+	-- Step 4: Sprinkle
+	-- {npc:7583} Sprinkle · {area:976} Gadgetzan
+	["Only if you carry Umi's third prank: {npc:7583} stands in {area:976}."] = "",
 	-- {npc:7583} Sprinkle · {item:12928} Umi's Mechanical Yeti
 	["Scare {npc:7583} with {item:12928}"] = "{npc:7583}'ı {item:12928} ile korkut",
 
-	-- Step 6: Alchemist Pestlezugg
+	-- Step 5: Alchemist Pestlezugg
 	-- {quest:4493} March of the Silithid · {zone:1454} Orgrimmar · {zone:1447} Azshara
 	["Inside: {quest:4493}, if you took it in {zone:1454} on the {zone:1447} guide"] = "İçeride: {quest:4493} görevi, {zone:1447} rehberinde {zone:1454}'da aldıysan",
 
-	-- Step 7: Alchemist Pestlezugg
+	-- Step 6: Alchemist Pestlezugg
 	["Inside"] = "İçeride",
 
-	-- Step 9: Gaeriyan
+	-- Step 8: Gaeriyan
 	-- {object:148504} A Conspicuous Gravestone · {area:976} Gadgetzan · {npc:8737} Linken
 	["Alive again, go to {object:148504} in the graveyard just east of {area:976} and use it: it takes the quest. {npc:8737}'s sword goes back to {npc:8737} in Un'Goro: keep it."] = "Yeniden canlanınca {area:976}'ın hemen doğusundaki mezarlıkta bulunan {object:148504}'a git ve onu kullan: görevi o alır. {npc:8737}'in kılıcı Un'Goro'da {npc:8737}'e geri gider: elinde tut.",
 	-- {quest:3914} Linken's Sword · {npc:8737} Linken
 	["{quest:3914} goes back to {npc:8737} in Un'Goro: keep it."] = "{quest:3914} görevi Un'Goro'daki {npc:8737}'e geri gider: elinde tut.",
 
-	-- Step 10: Marvon Rivetseeker
+	-- Step 9: Marvon Rivetseeker
 	-- {npc:7771} Marvon Rivetseeker · {area:1336} Lost Rigger Cove · {area:976} Gadgetzan
 	["{npc:7771} camps by the {area:1336} road, south of {area:976}."] = "{npc:7771}, {area:976}'ın güneyinde, {area:1336} yolunun kenarında kamp kurmuş.",
 
-	-- Step 11: Fly to Marshal's Refuge
+	-- Step 10: Fly to Marshal's Refuge
 	-- {area:541} Marshal's Refuge
 	["Fly to {area:541}"] = "{area:541}'e uç",
 	-- {area:976} Gadgetzan
 	["{area:976} flight master"] = "{area:976} uçuş ustası",
 
-	-- Step 12: Marshal's Refuge
+	-- Step 11: Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {npc:8737} Linken · {npc:9117} J.D. Collie
 	["The flight lands at {area:541}. {npc:8737} stands by the cave a few steps from the flight master, and {npc:9117} is inside it."] = "Uçuş {area:541}'a iner. {npc:8737} uçuş ustasından birkaç adım ötedeki mağaranın yanında, {npc:9117} ise mağaranın içinde durur.",
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, yerin altında",
-	-- {quest:3942} Linken's Memory · {npc:9116} Eridan Bluewind · {area:2479} Emerald Sanctuary · {zone:1448} Felwood
-	["Keep {quest:3942}: {npc:9116} is at the {area:2479}, on the last guide's way through {zone:1448}."] = "{quest:3942} görevini elinde tut: {npc:9116}, {area:2479}'de, son rehberin {zone:1448} geçişinde.",
+	-- {npc:8737} Linken · {npc:9116} Eridan Bluewind · {zone:1448} Felwood
+	["{npc:8737}'s next errand goes north to {npc:9116} in {zone:1448}, off this final southern route: leave it."] = "",
+
+	-- Step 12: Quixxil
+	-- {npc:10977} Quixxil · {item:12928} Umi's Mechanical Yeti
+	["Only if you carry Umi's third prank: scare {npc:10977} with {item:12928}."] = "",
 	-- {item:12928} Umi's Mechanical Yeti · {npc:10977} Quixxil
 	["Use {item:12928} on {npc:10977}"] = "{npc:10977} üzerinde {item:12928}'yi kullan",
 	-- {npc:10977} Quixxil · {item:12928} Umi's Mechanical Yeti
@@ -209,6 +210,8 @@ return {
 	-- Step 43: Layo Starstrike
 	-- {area:3077} Valor's Rest · {zone:1451} Silithus
 	["Ride north-east to {area:3077}; you leave {zone:1451} through the pass beside it."] = "Kuzeydoğuya, {area:3077}'e git; {zone:1451} bölgesinden yanındaki geçitten çıkarsın.",
+	-- {npc:13220} Layo Starstrike · {area:493} Moonglade
+	["{npc:13220}'s next errand sends you north to Umber in {area:493}, off this final southern route: leave it."] = "",
 
 	-- Step 45: Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {npc:9997} Spraggle Frock
@@ -221,10 +224,6 @@ return {
 	-- Step 47: Krakle's Thermometer
 	-- {area:537} Fire Plume Ridge · {npc:10302} Krakle
 	["The lava vent is near the top of {area:537}, east of {npc:10302}."] = "Lav bacası {area:537}'in tepesine yakın, {npc:10302}'ın doğusunda.",
-
-	-- Step 48: Krakle
-	-- {npc:10302} Krakle · {npc:9298} Donova Snowden · {zone:1452} Winterspring
-	["{npc:10302} sends you to {npc:9298} in {zone:1452}: keep it."] = "{npc:10302} seni {zone:1452} bölgesindeki {npc:9298}'a gönderir: elinde tut.",
 
 	-- Step 49: Bungle in the Jungle
 	-- {quest:4496} Bungle in the Jungle · {area:976} Gadgetzan · {area:540} Slithering Scar · {area:537} Fire Plume Ridge · {item:11018} Un'Goro Soil
@@ -277,4 +276,24 @@ return {
 	["Paladin trainer"] = "Paladin eğitmeni",
 	-- {npc:246344} Alodan the Hopeful · {zone:1456} Thunder Bluff · {zone:1454} Orgrimmar
 	["{npc:246344} in {zone:1456}; {zone:1454} has no paladin trainer"] = "{zone:1456}'ta {npc:246344}; {zone:1454}'da Paladin eğitmeni yok",
+
+	-- Step 67: Fly to Everlook: Are We There, Yeti?
+	-- {area:2255} Everlook · {quest:5163} Are We There, Yeti?
+	["Fly to {area:2255}: {quest:5163}"] = "",
+	-- {zone:1451} Silithus · {area:2255} Everlook · {npc:10305} Umi Rumplesnicker
+	["Only if you carried Umi's third prank through {zone:1451}: fly north to {area:2255} to hand it in to {npc:10305}."] = "",
+
+	-- Step 69: Fly to Moonglade: A Reliquary of Purity
+	-- {area:493} Moonglade · {quest:5527} A Reliquary of Purity
+	["Fly to {area:493}: {quest:5527}"] = "",
+	-- {quest:5527} A Reliquary of Purity · {area:2577} Dire Maul · {area:493} Moonglade · {npc:11801} Rabine Saturna
+	["Only if you picked up {quest:5527} after visiting {area:2577}: fly north to {area:493} to return the reliquary to {npc:11801}."] = "",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["Back from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "{zone:2482}'dan dönüşte: {npc:9299}, {npc:7583} ve Pestlezugg için {area:2255}'tan {area:976}'a uç, ardından {area:541}'a ve {zone:1451} bölgesine devam et.",
+	-- ["Keep {quest:3942}: {npc:9116} is at the {area:2479}, on the last guide's way through {zone:1448}."] = "{quest:3942} görevini elinde tut: {npc:9116}, {area:2479}'de, son rehberin {zone:1448} geçişinde.",
+	-- ["Use {item:12928} on {npc:7583}, the goblin girl in {area:976}. {npc:10977} and {npc:10978} are scared later in the route."] = "{area:976}'daki goblin kız {npc:7583} üzerinde {item:12928}'yi kullan. {npc:10977} ve {npc:10978} rotanın ilerisinde korkutulacak.",
+	-- ["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446}."] = "Önce {area:976}, ardından {zone:1451}, Un'Goro ve {zone:1446}'e dönüş.",
+	-- ["{npc:10302} sends you to {npc:9298} in {zone:1452}: keep it."] = "{npc:10302} seni {zone:1452} bölgesindeki {npc:9298}'a gönderir: elinde tut.",
+	-- ["{npc:11118}, in {area:2255}'s inn, has more mail for you: the Ice Thistle Yetis in the hills south-east of town carry it. Keep it for the last guide, whose ride back north from {area:2249} crosses those hills."] = "{area:2255} hanındaki {npc:11118}'de senin için daha fazla posta var: kasabanın güneydoğusundaki tepelerde dolaşan Ice Thistle Yeti'ler onu taşır. Son rehber için elinde tut; o rehberin {area:2249}'dan kuzeye dönüş yolu bu tepelerden geçer.",
 }

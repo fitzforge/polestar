@@ -79,9 +79,15 @@ return {
 	-- Step 17: Raven Hill Cemetery: kill these as you meet them
 	-- {area:492} Raven Hill Cemetery
 	["{area:492}: kill these as you meet them"] = "{area:492}: bunları karşılaştıkça öldür",
-	-- {area:492} Raven Hill Cemetery · {npc:522} Mor'Ladim · {npc:311} Sven Yorgen
-	-- plural, as words: Plague Spreaders = {npc:604} Plague Spreader · Skeletal Raiders = {npc:1110} Skeletal Raider
-	["The Plague Spreaders walk the northern half of the {area:492}. {npc:522}, an elite, wanders the graves: keep away from him.\nSkeletal Raiders, Healers and Warders hold the west part of the cemetery, just east of {npc:311}'s camp.\nCareful: The skeletons in the catacombs are packed close together, so you can easily pull extra mobs."] = "Plague Spreaders, {area:492}'nin kuzey yarısında dolaşır. Elit {npc:522} mezarların arasında geziniyor: ondan uzak dur.\nSkeletal Raiders, Healers ve Warders mezarlığın batı kısmını, {npc:311}'in kampının hemen doğusunu tutuyor.\nDikkat: Katakomblardaki iskeletler birbirine çok yakın duruyor, bu yüzden kolayca fazladan yaratık çekebilirsin.",
+	-- {area:492} Raven Hill Cemetery · {npc:522} Mor'Ladim · {npc:771} Commander Felstrom
+	-- plural, as words: Plague Spreaders = {npc:604} Plague Spreader · Skeletal Warders = {npc:785} Skeletal Warder
+	["The Plague Spreaders walk the northern half of the {area:492}. Work the Skeletal Warders, Raiders and Healers on the northern graves and crypt edge, well north of {npc:522}'s (35, elite) southern patrol loop and away from {npc:771} (32, rare).\nCareful: The skeletons in the catacombs are packed close together, so pull them one at a time on the northern edge."] = "",
+	-- {npc:785} Skeletal Warder · {npc:522} Mor'Ladim
+	["{npc:785} (northern graves, away from {npc:522})"] = "",
+	-- {npc:1110} Skeletal Raider
+	["{npc:1110} (northern graves)"] = "",
+	-- {npc:787} Skeletal Healer
+	["{npc:787} (northern graves)"] = "",
 	-- {npc:272291} Lost Knight · {quest:79362} Grant's Shield
 	["Only if a {npc:272291} dropped {quest:79362}: right-click it"] = "Yalnızca bir {npc:272291} {quest:79362} düşürdüyse: ona sağ tıkla",
 	-- {item:281146} Grant's Mace
@@ -134,4 +140,7 @@ return {
 	["Fly to {area:150}"] = "{area:150}'a uç",
 	-- {area:42} Darkshire
 	["{area:42} flight master"] = "{area:42} uçuş ustası",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["The Plague Spreaders walk the northern half of the {area:492}. {npc:522}, an elite, wanders the graves: keep away from him.\nSkeletal Raiders, Healers and Warders hold the west part of the cemetery, just east of {npc:311}'s camp.\nCareful: The skeletons in the catacombs are packed close together, so you can easily pull extra mobs."] = "Plague Spreaders, {area:492}'nin kuzey yarısında dolaşır. Elit {npc:522} mezarların arasında geziniyor: ondan uzak dur.\nSkeletal Raiders, Healers ve Warders mezarlığın batı kısmını, {npc:311}'in kampının hemen doğusunu tutuyor.\nDikkat: Katakomblardaki iskeletler birbirine çok yakın duruyor, bu yüzden kolayca fazladan yaratık çekebilirsin.",
 }

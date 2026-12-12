@@ -144,8 +144,8 @@ return {
 
 	-- Step 25: Dry Branches
 	["Dry Branches"] = "干枯的树枝",
-	-- {area:159} Brill
-	["The Dry Branches lie on the ground around the south-west edge of {area:159}."] = "干枯的树枝散落在{area:159}西南边缘的地上。",
+	-- {area:159} Brill · {npc:36} Harvest Golem
+	["The Dry Branches lie on the ground around the west edge of {area:159} — stay along this north-west loop clear of the {npc:36} to the south."] = "",
 
 	-- Step 26: Eleanor Shackleton
 	-- {area:159} Brill · {zone:1458} Undercity
@@ -402,6 +402,8 @@ return {
 	["{npc:2128}: {npc:4568} in the {zone:1458} takes it"] = "{npc:2128}：交给{zone:1458}的{npc:4568}",
 	-- {npc:5724} Ageron Kargal · {npc:5675} Carendin Halgar · {zone:1458} Undercity
 	["{npc:5724}: {npc:5675} in the {zone:1458} takes it"] = "{npc:5724}：交给{zone:1458}的{npc:5675}",
+	-- {npc:1499} Magistrate Sevren · {area:158} Agamand Family Crypt
+	["{npc:1499}: {area:158}, on the way to Leonid"] = "",
 	-- {npc:1738} Deathguard Terrence · {area:159} Brill
 	["{npc:1738}, if you were below 10 on the last {area:159} visit"] = "{npc:1738}，如果上次拜访 {area:159} 时还没到10级",
 
@@ -466,19 +468,24 @@ return {
 	-- {npc:5690} Clyde Kellen · {area:159} Brill · {quest:97956} Camping 101: Fishing
 	["{npc:5690}, east of {area:159}: {quest:97956}"] = "{npc:5690}，在{area:159}东边：{quest:97956}",
 
-	-- Step 83: Leonid Barthalomew the Revered
+	-- Step 83: The Family Crypt
+	-- {area:157} Agamand Mills · {npc:1658} Captain Dargol
+	-- plural, as words: Rotting Ancestors = {npc:1530} Rotting Ancestor
+	["On the way north-west past {area:157} toward Leonid: enter the Family Crypt north of the mills. Clear the Wailing and Rotting Ancestors (9-11) on the way in, then defeat {npc:1658} (13) inside for his skull."] = "",
+
+	-- Step 84: Leonid Barthalomew the Revered
 	-- {area:159} Brill · {area:157} Agamand Mills · {area:16616} Whispering Forest · {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro · {quest:96896} A Righteous Cause · {area:16881} Shadowvale
 	["North-west from {area:159} past {area:157} to the {area:16616}. Leonid stands just north of {npc:246389}'s camp.\n{npc:246389} and {npc:259190} camp at the forest's edge just south of Leonid. Every class can take both quests once {quest:96896} is handed in (level 10). They send you into the cellar under {area:16881}, the next stop."] = "从{area:159}向西北走，经过{area:157}到{area:16616}。莱尼德·巴萨罗梅在{npc:246389}营地北边不远处。\n{npc:246389}和{npc:259190}在莱尼德南边不远处的森林边缘扎营。交还{quest:96896}（10级）后，所有职业都能接这两个任务。任务会让你进入{area:16881}下方的地窖，那里就是下一站。",
 	-- {npc:246378} Danitha Morr
 	["Listen to Leonid and {npc:246378}, then talk to him again"] = "听莱尼德·巴萨罗梅和{npc:246378}说话，然后再次与他交谈",
 
-	-- Step 84: Paladin: Bandarion Keep
+	-- Step 85: Paladin: Bandarion Keep
 	-- {quest:96899} Bandarion Keep
 	["Paladin: {quest:96899}"] = "圣骑士：{quest:96899}",
 	-- {npc:246349} Breton Samuels
 	["{npc:246349} waits at the keep's gate beside Leonid."] = "{npc:246349} 在城堡大门旁、莱昂尼德身边等候。",
 
-	-- Step 85: Paladin: Murlocs at the Gates
+	-- Step 86: Paladin: Murlocs at the Gates
 	-- {quest:91285} Murlocs at the Gates
 	["Paladin: {quest:91285}"] = "圣骑士：{quest:91285}",
 	-- {area:16881} Shadowvale
@@ -488,7 +495,7 @@ return {
 	-- plural, as words: Vile Fin Seers = {npc:250282} Vile Fin Seer
 	["Vile Fin Seers"] = "{npc:250282}",
 
-	-- Step 86: Shadowvale
+	-- Step 87: Shadowvale
 	-- {area:16881} Shadowvale · {area:16616} Whispering Forest
 	-- plural, as words: Shadowvale Lurchers = {npc:260428} Shadowvale Lurcher
 	["{area:16881} is the hollow at the west edge of the glades, south-west of the {area:16616}. Go down into the big basement under the ruined house (only a floor and a few pillars left, not the two-storey house): the bottles lie on its floor among the Shadowvale Lurchers and Mystics."] = "{area:16881} 是林地西边缘、{area:16616} 西南面的洼地。进入破屋下方的大地窖（破屋只剩地板和几根柱子，不是那栋两层房屋）：瓶子就在地窖地面上，周围有影谷潜伏者和秘法师雅尔金。",
@@ -498,23 +505,23 @@ return {
 	-- plural, as words: Shadowvale Lurchers = {npc:260428} Shadowvale Lurcher
 	["the Shadowvale Lurchers and Mystics drop the bones; below ground"] = "影谷潜伏者和秘法师掉落骨头；在地下",
 
-	-- Step 87: Hilda the Breaker and Ephram Barbaro
+	-- Step 88: Hilda the Breaker and Ephram Barbaro
 	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro
 	["{npc:246389} and {npc:259190}"] = "{npc:246389}和{npc:259190}",
 	-- {npc:246389} Hilda the Breaker · {npc:259190} Ephram Barbaro
 	["Back up to the forest's edge south of the keep's gate: {npc:246389} and {npc:259190} take the bones and the crystal."] = "返回城堡大门南边的森林边缘：把骸骨和水晶交给 {npc:246389} 和 {npc:259190}。",
 
-	-- Step 88: Paladin: Bandarion Keep
+	-- Step 89: Paladin: Bandarion Keep
 	-- {npc:259190} Ephram Barbaro · {npc:246389} Hilda the Breaker · {npc:246349} Breton Samuels · {npc:246393} Jorin Croge · {npc:246394} Ander Solliden · {npc:246378} Danitha Morr
 	["{npc:259190} and {npc:246389} at the forest's edge, {npc:246349} at the gate, {npc:246393} and {npc:246394} nearby, {npc:246378} inside."] = "{npc:259190} 和 {npc:246389} 在森林边缘，{npc:246349} 在大门处，{npc:246393} 和 {npc:246394} 在附近，{npc:246378} 在里面。",
 	-- {npc:246378} Danitha Morr
 	["{npc:246378}, inside the keep"] = "{npc:246378}，在城堡内",
 
-	-- Step 89: The Undercity
+	-- Step 90: The Undercity
 	-- {object:1661} The Undercity · {area:153} Ruins of Lordaeron · {npc:5675} Carendin Halgar · {object:36082} Magic Quarter · {item:6284} Runes of Summoning · {npc:4606} Aelthalyste · {object:36070} War Quarter · {npc:4568} Anastasia Hartwell
 	["{object:1661} is under the {area:153}, beside the zeppelin towers. {npc:5675} is in the {object:36082}: use the {item:6284} on the summoning circle beside him and defeat the voidwalker. {npc:4606} is in the {object:36070}. {npc:4568} is in the {object:36082} too."] = "{object:1661}在{area:153}下方，飞艇塔旁边。{npc:5675}在{object:36082}：在他旁边的召唤法阵上使用{item:6284}，击败虚空行者。{npc:4606}在{object:36070}。{npc:4568}也在{object:36082}。",
 
-	-- Step 91: Brill
+	-- Step 92: Brill
 	-- {npc:2132} Carolai Anise
 	["{npc:2132}, inside"] = "{npc:2132}：在屋内",
 	-- {area:159} Brill · {zone:1421} Silverpine Forest
@@ -561,6 +568,7 @@ return {
 	-- ["Scarlet Warriors guard the outpost just west of the pumpkin fields. {npc:275954} is held inside: talk to him and stay with him until he is out."] = "{npc:1535}守卫着南瓜田西边不远处的前哨。{npc:275954}被关在里面：和他交谈，一直跟着他直到他离开。",
 	-- ["Take the road south-east out of {area:159}; Terrence stands on it short of the zeppelin towers."] = "沿东南方的道路离开{area:159}；亡灵卫兵特伦斯站在飞艇塔之前的路上。",
 	-- ["Talk to {npc:265944}"] = "与{npc:265944}交谈",
+	-- ["The Dry Branches lie on the ground around the south-west edge of {area:159}."] = "干枯的树枝散落在{area:159}西南边缘的地上。",
 	-- ["The Rattlecage Skeletons in the ruined houses drop the skulls."] = "废弃房屋里的{npc:1890}掉落头骨。",
 	-- ["The Rot Hide Graverobbers dig through the graveyards north of {area:159}; all the Rot Hides drop the ichor."] = "{npc:1941}在{area:159}北边的墓地里挖掘；所有腐皮豺狼人都会掉落脓液。",
 	-- ["The Rot Hide Mongrels hold the hills further north. {npc:1753} (level 11) stands in their camp on the hill south of the shore: clear the gnolls around him first."] = "{npc:1675}占据着更北边的山丘。{npc:1753}（11级）站在海岸南边山丘上的营地里：先清理他周围的豺狼人。",

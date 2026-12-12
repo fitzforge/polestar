@@ -10,24 +10,27 @@ return {
 	["For characters of 35 to 36, but several quests here are level 37-38: on purpose, for their experience. The water elementals are 36-37: pull them one at a time."] = "35-36. seviye karakterler için; ama buradaki birkaç görev 37-38. seviye: verdikleri XP için bilerek seçildi. Su elementalleri 36-37: onları tek tek çek.",
 
 	-- Step 1: Collin Mauren
+	-- {npc:4078} Collin Mauren · {object:2164} Slaughtered Lamb · {object:2101} Mage Quarter
+	["{npc:4078} is in the {object:2164}, in the {object:2101}."] = "{npc:4078}, {object:2101}'daki {object:2164}'de.",
 	-- {object:2164} Slaughtered Lamb
 	["In the {object:2164}, if you still carry it"] = "{object:2164}'de, hâlâ üzerindeyse",
 
-	-- Step 2: Fly to Darkshire
+	-- Step 2: Kimberly Grant
+	-- {npc:11827} Kimberly Grant · {object:28027} Dwarven District · {object:2096} Trade District · {zone:1453} Stormwind
+	["{npc:11827} stands in the {object:28027} / {object:2096} side of {zone:1453}."] = "",
+	-- {npc:11827} Kimberly Grant · {quest:98156} Packaged Pristine Pelts · {area:489} Thalanaar
+	["{npc:11827}: {quest:98156} from {area:489}"] = "",
+
+	-- Step 3: Class training
+	["Class training"] = "Sınıf eğitimi",
+	-- {object:2096} Trade District · {object:2100} Old Town · {object:2101} Mage Quarter · {npc:5504} Sheldras Moontree · {zone:1455} Ironforge
+	["Your level 34 ranks: the class trainers stand around the {object:2096}, {object:2100}, the Cathedral and the {object:2101}; {npc:5504}, the druid trainer, stands north-west of the {object:2101}. Shamans train in {zone:1455}, later in 30-40."] = "34. seviye rank'ların: sınıf eğitmenleri {object:2096}, {object:2100}, Cathedral ve {object:2101} çevresinde duruyor; Druid eğitmeni {npc:5504}, {object:2101}'ın kuzeybatısında. Shaman'lar daha sonra, 30-40 içinde {zone:1455}'da eğitim alır.",
+
+	-- Step 4: Fly to Darkshire
 	-- {area:42} Darkshire
 	["Fly to {area:42}"] = "{area:42}'a uç",
 	-- {zone:1453} Stormwind
 	["{zone:1453} flight master"] = "{zone:1453} uçuş ustası",
-
-	-- Step 3: Clerk Daltry
-	-- {npc:267} Clerk Daltry · {area:42} Darkshire · {npc:661} Jonathan Carevin
-	["{npc:267} works in {area:42}'s town hall, a short walk from the flight master; {npc:661} stands just east of it."] = "{npc:267}, {area:42}'ın belediye binasında, uçuş ustasına kısa bir yürüyüş mesafesinde çalışır; {npc:661} binanın hemen doğusunda durur.",
-	-- {npc:661} Jonathan Carevin · {area:121} Tranquil Gardens Cemetery · {zone:1435} Swamp of Sorrows
-	["{npc:661}: the evidence lies in the {area:121}, on the next guide's way to the {zone:1435}: keep it"] = "{npc:661}: kanıt {area:121}'de, bir sonraki rehberde {zone:1435} bölgesine giden yolun üzerinde: görevi elinde tut",
-
-	-- Step 4: Clerk Daltry
-	-- {npc:267} Clerk Daltry · {area:42} Darkshire · {npc:661} Jonathan Carevin
-	["{npc:267} works in {area:42}'s town hall; {npc:661} stands just east of it."] = "{npc:267}, {area:42}'ın belediye binasında çalışır; {npc:661} binanın hemen doğusunda durur.",
 
 	-- Step 5: Stranglethorn Vale
 	-- {zone:1434} Stranglethorn Vale
@@ -42,6 +45,8 @@ return {
 	-- Step 7: Nesingwary's Expedition
 	-- {npc:717} Ajeck Rouack
 	["South along the road: the hunters' tents stand just west of it. {npc:717} and Hemet gave you these on the first loop: take them now only if you didn't."] = "Yol boyunca güneye: avcıların çadırları yolun hemen batısında. {npc:717} ve Hemet bunları sana ilk turda verdi: şimdi yalnızca almadıysan al.",
+	-- {npc:715} Hemet Nesingwary · {zone:1441} Thousand Needles
+	["{npc:715}, from {zone:1441}"] = "{npc:715}, {zone:1441}'dan",
 	-- {npc:717} Ajeck Rouack · {npc:729} Sin'Dall
 	["{npc:717}. Keep it for the later visit if you skip {npc:729} on the raptor hill."] = "{npc:717}. Raptor tepesindeki {npc:729}'ı atlarsan görevi sonraki ziyaret için elinde tut.",
 	-- {npc:715} Hemet Nesingwary
@@ -75,11 +80,7 @@ return {
 	-- {item:2006} The Second Troll Legend · {object:58} Gri'lek the Wanderer
 	["{item:2006}: {object:58}; underwater"] = "{item:2006}: {object:58}; su altında",
 
-	-- Step 12: Water Elementals
-	-- plural, as words: Lesser Water Elementals = {npc:691} Lesser Water Elemental
-	["The haunted island lies just off the shore west of the second tablet: the Lesser Water Elementals rise from the water around it."] = "Perili ada, ikinci tabletin batısında, kıyının hemen açığında: Lesser Water Elementals adanın çevresinde sudan yükselir.",
-
-	-- Step 13: The Ruins of Zul'Kunda
+	-- Step 12: The Ruins of Zul'Kunda
 	-- {area:102} Ruins of Zul'Kunda
 	["The {area:102}"] = "{area:102}",
 	-- {npc:268992} Zimmix Sputterspark · {item:277957} Primitive Key
@@ -90,13 +91,17 @@ return {
 	-- {item:277957} Primitive Key
 	["{item:277957}, from the Bloodscalp trolls"] = "{item:277957}, Bloodscalp trollerinden",
 
-	-- Step 14: Escort Zimmix Sputterspark
+	-- Step 13: Escort Zimmix Sputterspark
 	-- {npc:268992} Zimmix Sputterspark
 	["Escort {npc:268992}"] = "{npc:268992}'a eskortluk et",
 	-- {npc:268992} Zimmix Sputterspark · {npc:4631} Wharfmaster Lozgil · {area:35} Booty Bay
 	["Lead {npc:268992} out of the ruins and keep him alive: {npc:4631} in {area:35} takes the news at the end of this loop."] = "{npc:268992}'ı harabelerden çıkar ve hayatta tut: bu turun sonunda {area:35}'deki {npc:4631} haberi alır.",
 	-- {npc:4631} Wharfmaster Lozgil · {area:35} Booty Bay
 	["For {npc:4631} in {area:35}, at the end of this loop"] = "Bu turun sonunda {area:35}'deki {npc:4631} için",
+
+	-- Step 14: Water Elementals
+	-- plural, as words: Lesser Water Elementals = {npc:691} Lesser Water Elemental
+	["South-west off the shore to the haunted island: the Lesser Water Elementals (36-37) rise from the water around it. Pull them one at a time."] = "",
 
 	-- Step 15: Sin'Dall on the raptor hill
 	-- {npc:729} Sin'Dall
@@ -112,7 +117,8 @@ return {
 	["The Lashtail raptors"] = "Lashtail raptor'ları",
 	-- {quest:187} Tiger Mastery · {npc:729} Sin'Dall
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
-	["East from the ruins, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "Harabelerden doğuya git, Nesingwary'nin kampının güneybatısındaki tepenin çevresinde Lashtail Raptors avla. {quest:187} görevin varsa, en az 36. seviyedeysen ve {npc:729}'ı (37) yalnız görürsen pençesini burada alabilir ya da avı bir sonraki ziyaretine bırakabilirsin.",
+	-- was: ["East from the ruins, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "Harabelerden doğuya git, Nesingwary'nin kampının güneybatısındaki tepenin çevresinde Lashtail Raptors avla. {quest:187} görevin varsa, en az 36. seviyedeysen ve {npc:729}'ı (37) yalnız görürsen pençesini burada alabilir ya da avı bir sonraki ziyaretine bırakabilirsin."
+	["East from the coast, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "",
 
 	-- Step 17: Ajeck Rouack
 	-- {npc:717} Ajeck Rouack
@@ -163,4 +169,15 @@ return {
 	["\"Sea Wolf\" MacKinley, on the top floor"] = "\"Sea Wolf\" MacKinley, en üst katta",
 	-- {npc:4631} Wharfmaster Lozgil
 	["{npc:4631}, on the docks"] = "{npc:4631}, rıhtımda",
+	-- {npc:4631} Wharfmaster Lozgil · {quest:1180} Goblin Sponsorship · {area:392} Ratchet
+	["{npc:4631}: {quest:1180} from {area:392}"] = "",
+	-- {npc:4631} Wharfmaster Lozgil · {npc:2496} Baron Revilgaz
+	["{npc:4631}: for {npc:2496}, upstairs in the tavern"] = "{npc:4631}: hanın üst katındaki {npc:2496} için",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["East from the ruins, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "Harabelerden doğuya git, Nesingwary'nin kampının güneybatısındaki tepenin çevresinde Lashtail Raptors avla. {quest:187} görevin varsa, en az 36. seviyedeysen ve {npc:729}'ı (37) yalnız görürsen pençesini burada alabilir ya da avı bir sonraki ziyaretine bırakabilirsin.",
+	-- ["The haunted island lies just off the shore west of the second tablet: the Lesser Water Elementals rise from the water around it."] = "Perili ada, ikinci tabletin batısında, kıyının hemen açığında: Lesser Water Elementals adanın çevresinde sudan yükselir.",
+	-- ["{npc:267} works in {area:42}'s town hall, a short walk from the flight master; {npc:661} stands just east of it."] = "{npc:267}, {area:42}'ın belediye binasında, uçuş ustasına kısa bir yürüyüş mesafesinde çalışır; {npc:661} binanın hemen doğusunda durur.",
+	-- ["{npc:267} works in {area:42}'s town hall; {npc:661} stands just east of it."] = "{npc:267}, {area:42}'ın belediye binasında çalışır; {npc:661} binanın hemen doğusunda durur.",
+	-- ["{npc:661}: the evidence lies in the {area:121}, on the next guide's way to the {zone:1435}: keep it"] = "{npc:661}: kanıt {area:121}'de, bir sonraki rehberde {zone:1435} bölgesine giden yolun üzerinde: görevi elinde tut",
 }

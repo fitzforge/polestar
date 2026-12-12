@@ -2,19 +2,35 @@
 guide forever/alliance/40-50/06-searing-gorge
 title Searing Gorge
 faction Alliance
-levels 48-49
+levels 49-50
 zone Searing Gorge
 next forever/alliance/40-50/07-un-goro-crater
 
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Added here: WANTED: Overseer Maltorius (7701), The Flame's Casing (3452), The Horn of the Beast (3181).
+# Added here: WANTED: Overseer Maltorius (7701), The Flame's Casing (3452), The Horn of the Beast (3181), Ledger from
+# Tanaris (4450: Goodsteel Ledger, 20 Glassweb Spider leg shafts on the clean south-eastern hills, and Jarquia in Swamp
+# of Sorrows), Cortello's Riddle (624 -> 625 at A Soggy Scroll on the same Swamp of Sorrows -> Darkshire pass),
+# The Burning Beast (81900, Weathered Etching to Bloodmage Lynnore on the ride out of Nethergarde Keep), Dwarven Justice
+# (3371, Curator Thorius to the Dying Archaeologist, skipping group follow-up 3372), The Orphan hand-in (96797 at
+# Lieutenant Connar in Nethergarde Keep), and level-50 Priest/Mage Azshara breadcrumbs (8254, 8250) in Mystic Ward.
+# Solo changes: opens with Hearth to Ironforge (bound on the Hinterlands guide) before the short flight to Thelsamar,
+# avoiding the four-hop flight from Booty Bay; JOB OPPORTUNITY: Culling the Competition (7729, Dark Iron Taskmasters 46
+# and Slavers 44, non-elite) now runs solo; the three artificial group-compensation grinds (48.27, 48.66, 48.98) are removed.
 # A group that hands in The Flame's Casing carries on with Velarok's chain on the spot: The Torch of Retribution
 # (3453, 3454), Squire Maltrake (3462), Set Them Ablaze! (3463: the four Sentry Braziers on the southern rim, handed
 # in on the way back to Thorium Point) and Trinkets... (3481), 13,710 XP.
 
+step To Ironforge
+  when !zone "Ironforge"
+  when !zone "Loch Modan"
+  zone Ironforge
+  tip Your Hearthstone is set at Ironforge (the Hinterlands guide binds it there): hearth back to the inn for the short gryphon flight to Thelsamar.
+  goto 18.15,51.45 "Ironforge inn"
+
 step Fly to Thelsamar
+  zone Ironforge
   fly "Thelsamar"
   zone Loch Modan
 
@@ -36,13 +52,17 @@ step The Grimesilt outhouse
   kill 5839 quest 4449 @63.9,60.4 map 1427 -- Dark Iron Geologist
   collect 4306 x15 quest 4449 @63.9,60.4 map 1427 -- Silk Cloth
   turnin 4449
-  note The prisoner's next task, Ledger from Tanaris, sends you to the Swamp of Sorrows and Dustwallow Marsh: skip it.
+  accept 4450 object 173265           -- Ledger from Tanaris: Goodsteel Ledger right beside the outhouse
+  collect 11727 quest 4450 @65.3,62.1 map 1427 -- Goodsteel Ledger
 
-step Level 48.27
-  when level<48.27
-  tip If you skipped The Monogrammed Sash or Facing Negolash, grind here to level 48.27 to stay on the route's plan.
-  goto 63.3,60.6 map 1427 "Dark Iron Geologist"
-  level 48.27 grind 5839               -- grind on Dark Iron Geologist
+step Glassweb Spiders
+  zone Searing Gorge
+  tip Sweep the south-eastern hills just outside the Grimesilt Dig Site for Glassweb Spiders (43-45) until you have 20 Solid Crystal Leg Shafts.
+  loop
+  goto 60.58,68.75 map 1427 r 12
+  goto 62.43,71.03 map 1427 r 12
+  goto 64.01,67.98 map 1427 r 12
+  collect 11725 x20 quest 4450        -- Solid Crystal Leg Shaft
 
 step Dorius Stonetender
   tip Dorius stands by the road beside the Grimesilt Dig Site. The escort runs north-east to Dustfire Valley, and the Singed Letter he leaves on the road takes the hand-in.
@@ -62,11 +82,7 @@ step Thorium Point
   accept 7724
   accept 7723                         -- Hansel Heavyhands
   accept 7728 object 179827           -- The Wanted/Missing/Lost & Found board
-
-step Culling the Competition
-  when group 7729
-  tip Take the bounty from the board only if you want to hunt the linked dwarf packs with a group.
-  accept 7729 object 179827
+  accept 7729 object 179827           -- JOB OPPORTUNITY: Culling the Competition
 
 step Thorium Point
   when group 7701
@@ -92,10 +108,6 @@ step Prayer to Elune: the page
   tip The Twilight elites of Zamael's camp drop the Prayer to Elune page, about one in five: keep the group together here until one drops.
   collect 10458 quest 3378.1 @29.6,26.3 map 1427 group 4
 
-step Searing Lava Spiders
-  tip The spiders roam the plateaus and lava pools south of Zamael, on the way to Velarok.
-  kill 5858 quest 7724                -- Searing Lava Spider
-
 step Velarok Windblade
   tip Velarok stands on the rim of the Cauldron, south of Thorium Point. Listen to his story.
   accept 3441
@@ -108,33 +120,45 @@ step Velarok Windblade
   accept 3442
 
 # ---------------------------------------------------------------- The Cauldron
-step Golems and elementals
+step Heavy War Golems: Cauldron rim
   zone Searing Gorge
-  tip Heavy War Golems patrol the floor of the Cauldron below Velarok; Magma Elementals drift among them. Golems and elementals drop the oil, elementals the hearts.
-  collect 10509 quest 3442            -- Heart of Flame
-  collect 10511 quest 3442            -- Golem Oil
+  loop
+  tip Heavy War Golems patrol the upper Cauldron rim below Velarok along this four-point loop and drop Golem Oil too — pull the level 49 golems one at a time and watch for Slave Master Blackheart (rare, 50) patrolling the rim. If the rim is contested, you can optionally ride down the Cauldron ramp for extra golems on the floor, staying clear of Dark Iron Sentries and Scald (rare, 49).
+  goto 39.86,44.17 map 1427 r 25
+  goto 43.26,44.02 map 1427 r 25
+  goto 47.66,39.48 map 1427 r 25
+  goto 50.90,38.71 map 1427 r 25
   kill 5854 quest 7723                -- Heavy War Golem
+  collect 10511 quest 3442 npc 5854   -- Golem Oil
+
+step Magma and Blazing Elementals
+  zone Searing Gorge
+  loop
+  tip Magma and Blazing Elementals roam the open lava floor east of the Cauldron along this loop and drop Hearts of Flame, staying away from the Slag Pit elites and patrolling Infernus Siege Giants.
+  goto 45.49,47.81 map 1427 r 25
+  goto 53.78,47.2 map 1427 r 25
+  goto 57.56,46.7 map 1427 r 25
+  goto 57.56,45.02 map 1427 r 25
+  goto 55.57,40.62 map 1427 r 25
+  collect 10509 quest 3442            -- Heart of Flame
 
 step Velarok Windblade
   turnin 3442
   accept 3443
 
 step Dark Iron Taskmasters
-  when group 7729
   zone Searing Gorge
-  tip With your group, look for Taskmasters on the open ledges first. Last stop, if you still need some: take the lift (the scaffold cars) down into the Slag Pit below, where four more stand.
+  tip Pull Taskmasters (46-47) singly on the open ledges around the Cauldron first; if you still need a few, take the lift (the scaffold cars) down into the Slag Pit below, where four more stand.
   loop
   goto 43.12,40.38 map 1427 r 12
-  goto 45.68,39.66 map 1427 r 12
-  goto 49.15,39.93 map 1427 r 12
   goto 44.79,51.93 map 1427 r 12
-  goto 39.6,50.8 map 1427 r 12
+  goto 34.28,46.33 map 1427 r 12
+  goto 40.52,51.14 map 1427 r 12
   goto 40.6,53.6 map 1427 r 12
   kill 5846 quest 7729                -- Dark Iron Taskmaster
 
 step Dark Iron Slavers
-  when group 7729
-  tip Careful: Slavers can net you and call allies within 15 yards. A Taskmaster or Steamsmith may be standing beside one. Wait for a clear pull or leave the pack; don't descend into the Cauldron for this bounty.
+  tip Careful: Slavers (44-45) can net you and call allies within 15 yards. A Taskmaster or Steamsmith may stand beside one: wait for a clean solo pull from the outer edges.
   loop
   goto 42.81,40.54 map 1427 r 10
   goto 43.20,51.97 map 1427 r 10
@@ -142,8 +166,8 @@ step Dark Iron Slavers
   kill 5844 quest 7729                -- Dark Iron Slaver
 
 step The furnaces and southern ridges
-  tip The Steamsmiths at the furnaces carry the Smithing Tuyere; the Lookouts on the southern ridges carry the Spyglass. Keep the Grimesilt Outhouse Key if a dwarf drops it.
-  collect 18960 quest 7728            -- Lookout's Spyglass
+  tip The Steamsmiths at the furnaces carry the Smithing Tuyere; the Lookouts on the south-eastern ridge around 52.5,58.4 carry the Spyglass (keep clear of the level 48 elite Dark Iron Sentries by the four sentry towers and any patrolling siege giant). Keep the Grimesilt Outhouse Key if a dwarf drops it.
+  collect 18960 quest 7728 @52.5,58.4 map 1427 -- Lookout's Spyglass
   collect 11818 x1 optional           -- Grimesilt Outhouse Key
   accept 4451 optional
   collect 18959 quest 7728            -- Smithing Tuyere
@@ -159,6 +183,20 @@ step Thorium Plated Daggers
 
 step Velarok Windblade
   turnin 3443
+
+step Searing Lava Spiders
+  loop
+  tip Ride south-west onto the lava plateaus for the Searing Lava Spiders (47-49). Pull them one at a time, staying along this western stretch away from the Anvilrage elites to the east and Smoldar (rare, 50) to the north-east.
+  goto 26.04,69.17 map 1427 r 25
+  goto 22.84,74.89 map 1427 r 25
+  goto 22.03,77.29 map 1427 r 25
+  kill 5858 quest 7724                -- Searing Lava Spider
+
+step Weathered Etching
+  zone Searing Gorge
+  tip Just west of the lava plateaus, examine the Weathered Etching on the western slope: its note hands in to Bloodmage Lynnore on the road out of Nethergarde Keep at the end of this guide.
+  tip Careful: Twilight Geomancers (49-50, elite) and Highlord Mastrogonde (51, rare elite) hold Firewatch Ridge just north-east of the etching: approach from the lava slope and pull back west if a patrol nears.
+  accept 81900 object 441061          -- Weathered Etching: The Burning Beast
 
 step Taskmaster Scrange
   when complete 7729
@@ -183,14 +221,6 @@ step Searing Gorge: kill these as you meet them
 step Lookout Captain Lolo Longstriker
   when group 7701
   turnin 7701
-
-step Level 48.66
-  when !group 7701
-  when level<48.66
-  tip Still under level 48.66 after the Slag Pit (a solo player usually is; a group's Culling the Competition or WANTED: Overseer Maltorius covers it)? Top up on the Incendosaurs (47) in the Slag Pit's lava pools, pulled to the edge.
-  tip Careful: Overseer Maltorius (50, elite) and his elite guards hold the Slag Pit's depths: keep to the pools near the entrance and don't follow the tunnels in.
-  goto 46.0,22.0 map 1427 "Incendosaur"
-  level 48.66 grind 9318               -- grind on Incendosaur
 
 step Velarok Windblade
   when group 3452
@@ -233,14 +263,6 @@ step Sentry Braziers
   use 10515 quest 3463.3 @50.1,54.8 map 1427
   interact 149031 quest 3463.3 @50.1,54.8 map 1427
 
-step Level 48.98
-  when !group 3452
-  when level<48.98
-  tip Still under level 48.98 (a solo player usually is; a group's The Flame's Casing covers it)? Top up on the Searing Lava Spiders (47-48) of the western plateaus, away from the Dark Iron camps.
-  tip Careful: Magma Elementals (46-48) drift among the spiders: pull one at a time. Keep south of the Twilight camp at Firewatch Ridge, whose cultists are elites.
-  goto 28.5,51.0 map 1427 "Searing Lava Spider"
-  level 48.98 grind 5858               -- grind on Searing Lava Spider
-
 step Margol's Horn
   when group 3181
   tip These are elite mobs: grouping up is encouraged, look for people to do it with. The Horn of the Beast needs a group of 2. Skip it if you are alone: the route has you grind the XP back.
@@ -272,12 +294,19 @@ step Fly to Ironforge
 step Hall of Explorers
   accept 3448                         -- Historian Karnik
   turnin 3368                         -- Curator Thorius
+  accept 3371                         -- Curator Thorius: Dwarven Justice, for the Dying Archaeologist in the Slag Pit
   accept 4512                         -- Laris Geardawdle: the oozes are in Felwood, keep it
 
 step Mystic Ward
   turnin 3448                         -- Tymor
   accept 3449                         -- Four rune rubbings in Azshara: keep it
   accept 3450
+
+step Mystic Ward: Azshara class errands
+  only Priest,Mage
+  when level>=50
+  accept 8254 npc 11406 only Priest   -- High Priest Rohan: for Ogtinc in Azshara, keep it
+  accept 8250 npc 7312 only Mage      -- Dink, the mage trainer: for Sanath Lim-yo in Azshara, keep it
 
 step Class trainer
   only Warrior,Paladin,Hunter,Rogue,Priest,Shaman,Mage,Warlock
@@ -288,3 +317,61 @@ step Xiggs Fuselighter
   turnin 3450
   accept 3451
   turnin 3451
+
+# ---------------------------------------------------------------- Dwarven Justice & Swamp of Sorrows
+
+step Fly to Thorium Point
+  when onquest 3371
+  zone Ironforge
+  tip Fly back to Thorium Point for the quick hand-in to the Dying Archaeologist in the Slag Pit before heading south to Nethergarde Keep.
+  goto 55.9,47.9 "Ironforge flight master"
+  fly "Thorium Point"
+  zone Searing Gorge
+
+step Dying Archaeologist
+  when onquest 3371
+  zone Searing Gorge
+  tip Drop into the northern Slag Pit entrance and speak with the Dying Archaeologist at 41.0,25.7 (skip his group follow-up Release Them).
+  turnin 3371                         -- Dying Archaeologist, below ground
+
+step Fly to Nethergarde Keep
+  when onquest 4450,624,96797,81900
+  tip Fly down to Nethergarde Keep for the Blasted Lands hand-ins and Swamp of Sorrows on your way to Kalimdor.
+  fly "Nethergarde Keep"
+  zone Blasted Lands
+
+step Lieutenant Connar
+  when onquest 96797
+  zone Blasted Lands
+  tip Lieutenant Connar stands inside Nethergarde Keep where the gryphon lands (leave his Serpent's Coil follow-up for the later Blasted Lands pass at 55+).
+  turnin 96797                        -- Lieutenant Connar
+
+step Bloodmage Lynnore
+  when onquest 81900
+  zone Blasted Lands
+  tip On the ride north out of Nethergarde Keep toward the Swamp of Sorrows, stop by Bloodmage Lynnore at the camp beside the northern road (leave Chains That Bind for the later Blasted Lands pass).
+  turnin 81900                        -- Bloodmage Lynnore
+
+step Jarquia
+  when onquest 4450
+  zone Swamp of Sorrows
+  tip Ride north out of Blasted Lands and east to the Swamp of Sorrows coast around 91.2,65.4: kill Jarquia (level 46) for Goodsteel's Balanced Flameberge.
+  collect 11723 quest 4450 @91.2,65.4 map 1435 -- Goodsteel's Balanced Flameberge
+
+step A Soggy Scroll
+  when onquest 624
+  zone Swamp of Sorrows
+  tip Ride west across the Swamp of Sorrows to the bridge at the western border (22.7,48.1): A Soggy Scroll sits under the bridge.
+  turnin 624 object 2553 @22.7,48.1 map 1435
+
+step A Soggy Scroll
+  when turnedin 624
+  when available 625
+  zone Swamp of Sorrows
+  accept 625 object 2553 @22.7,48.1 map 1435 -- Cortello's Riddle: Musty Scroll in Dustwallow Marsh, next guide
+
+step Darkshire
+  when onquest 4450,625
+  zone Duskwood
+  tip Ride west through Deadwind Pass to Darkshire for the flight to Menethil Harbor.
+  goto 77.6,44.4 "Darkshire flight master"

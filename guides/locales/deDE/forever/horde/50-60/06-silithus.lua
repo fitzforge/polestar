@@ -7,65 +7,66 @@
 -- The comments are rewritten by sync.
 return {
 	-- Guide
-	-- {area:976} Gadgetzan · {zone:1451} Silithus · {zone:1446} Tanaris
-	["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446}."] = "Zuerst {area:976}, dann {zone:1451}, Un'Goro und zurück nach {zone:1446}.",
+	-- {area:976} Gadgetzan · {zone:1451} Silithus · {zone:1446} Tanaris · {zone:1454} Orgrimmar
+	-- was: ["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446}."] = "Zuerst {area:976}, dann {zone:1451}, Un'Goro und zurück nach {zone:1446}."
+	["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446} and {zone:1454}."] = "",
 
-	-- Step 1: Innkeeper Vizzie
-	-- {npc:11118} Innkeeper Vizzie · {area:2255} Everlook · {area:2249} Frostwhisper Gorge
-	-- plural, as words: Ice Thistle Yetis = {npc:7458} Ice Thistle Yeti
-	["{npc:11118}, in {area:2255}'s inn, has more mail for you: the Ice Thistle Yetis in the hills south-east of town carry it. Keep it for the last guide, whose ride back north from {area:2249} crosses those hills."] = "{npc:11118} im Gasthaus von {area:2255} hat mehr Post für dich: die Eisdistel-Yetis in den Hügeln südöstlich der Stadt tragen sie. Behalte sie für den letzten Guide, dessen Ritt zurück nach Norden von {area:2249} durch diese Hügel führt.",
-
-	-- Step 2: Back from Mount Hyjal
+	-- Step 1: Back from Mount Hyjal
 	-- {zone:2482} Mount Hyjal
 	["Back from {zone:2482}"] = "Zurück aus {zone:2482}",
 	-- {zone:2482} Mount Hyjal · {area:2255} Everlook · {area:976} Gadgetzan · {npc:9299} Gaeriyan · {npc:7583} Sprinkle · {area:541} Marshal's Refuge · {zone:1451} Silithus
-	["Back from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "Zurück von {zone:2482}: Flieg von {area:2255} nach {area:976} für {npc:9299}, {npc:7583} und Pestlezugg, dann weiter nach {area:541} und {zone:1451}.",
+	-- was: ["Back from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "Zurück von {zone:2482}: Flieg von {area:2255} nach {area:976} für {npc:9299}, {npc:7583} und Pestlezugg, dann weiter nach {area:541} und {zone:1451}."
+	["If you came straight from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "",
 	["Yugrek, the Horde flight master"] = "Yugrek, der Horde-Flugmeister",
 
-	-- Step 3: Gaeriyan
+	-- Step 2: Gaeriyan
 	-- {item:11243} Videre Elixir · {area:976} Gadgetzan · {npc:9299} Gaeriyan
 	["Drink the {item:11243} at the graveyard just east of {area:976}: it kills you, and only as a ghost can you see {npc:9299}, in a rocky crevice in the hills due north of it. Talk to him there, then run back to your body and resurrect: the Conspicuous Gravestone he sends you to stands in that graveyard."] = "Trink das {item:11243} auf dem Friedhof direkt östlich von {area:976}: Es tötet dich, und nur als Geist kannst du {npc:9299} sehen, in einer Felsspalte in den Hügeln genau nördlich davon. Sprich dort mit ihm, lauf dann zurück zu deinem Körper und belebe dich wieder: Der Auffällige Grabstein, zu dem er dich schickt, steht auf diesem Friedhof.",
 
-	-- Step 4: Gaeriyan
+	-- Step 3: Gaeriyan
 	-- {npc:9299} Gaeriyan · {item:11243} Videre Elixir · {area:976} Gadgetzan
 	["{npc:9299} has already met you. He is seen only as a ghost, after the {item:11243}, in the rocky crevice due north of the graveyard just east of {area:976}."] = "{npc:9299} ist dir bereits begegnet. Er ist nur als Geist zu sehen, nachdem du {item:11243} getrunken hast, in der Felsspalte direkt nördlich des Friedhofs gleich östlich von {area:976}.",
 
-	-- Step 5: Sprinkle
-	-- {item:12928} Umi's Mechanical Yeti · {npc:7583} Sprinkle · {area:976} Gadgetzan · {npc:10977} Quixxil · {npc:10978} Legacki
-	["Use {item:12928} on {npc:7583}, the goblin girl in {area:976}. {npc:10977} and {npc:10978} are scared later in the route."] = "Benutze {item:12928} an {npc:7583}, dem Goblinmädchen in {area:976}. {npc:10977} und {npc:10978} erschreckst du später auf der Route.",
+	-- Step 4: Sprinkle
+	-- {npc:7583} Sprinkle · {area:976} Gadgetzan
+	["Only if you carry Umi's third prank: {npc:7583} stands in {area:976}."] = "",
 	-- {npc:7583} Sprinkle · {item:12928} Umi's Mechanical Yeti
 	["Scare {npc:7583} with {item:12928}"] = "Verscheuche {npc:7583} mit {item:12928}",
 
-	-- Step 6: Alchemist Pestlezugg
+	-- Step 5: Alchemist Pestlezugg
 	-- {quest:4493} March of the Silithid · {zone:1454} Orgrimmar · {zone:1447} Azshara
 	["Inside: {quest:4493}, if you took it in {zone:1454} on the {zone:1447} guide"] = "Drinnen: {quest:4493}, falls du sie im Guide für {zone:1447} in {zone:1454} angenommen hast",
 
-	-- Step 7: Alchemist Pestlezugg
+	-- Step 6: Alchemist Pestlezugg
 	["Inside"] = "Drinnen",
 
-	-- Step 9: Gaeriyan
+	-- Step 8: Gaeriyan
 	-- {object:148504} A Conspicuous Gravestone · {area:976} Gadgetzan · {npc:8737} Linken
 	["Alive again, go to {object:148504} in the graveyard just east of {area:976} and use it: it takes the quest. {npc:8737}'s sword goes back to {npc:8737} in Un'Goro: keep it."] = "Wieder belebt, geh zu {object:148504} auf dem Friedhof direkt östlich von {area:976} und benutze es: Es nimmt die Quest an. {npc:8737}s Schwert geht zurück an {npc:8737} in Un'Goro: Behalte es.",
 	-- {quest:3914} Linken's Sword · {npc:8737} Linken
 	["{quest:3914} goes back to {npc:8737} in Un'Goro: keep it."] = "{quest:3914} geht zurück zu {npc:8737} in Un'Goro: Behalte sie.",
 
-	-- Step 10: Marvon Rivetseeker
+	-- Step 9: Marvon Rivetseeker
 	-- {npc:7771} Marvon Rivetseeker · {area:1336} Lost Rigger Cove · {area:976} Gadgetzan
 	["{npc:7771} camps by the {area:1336} road, south of {area:976}."] = "{npc:7771} lagert an der Straße zur {area:1336}, südlich von {area:976}.",
 
-	-- Step 11: Fly to Marshal's Refuge
+	-- Step 10: Fly to Marshal's Refuge
 	-- {area:541} Marshal's Refuge
 	["Fly to {area:541}"] = "Flieg nach {area:541}",
 	-- {area:976} Gadgetzan
 	["{area:976} flight master"] = "Flugmeister von {area:976}",
 
-	-- Step 12: Marshal's Refuge
+	-- Step 11: Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {npc:8737} Linken · {npc:9117} J.D. Collie
 	["The flight lands at {area:541}. {npc:8737} stands by the cave a few steps from the flight master, and {npc:9117} is inside it."] = "Der Flug landet in {area:541}: {npc:8737} steht ein paar Schritte vom Flugmeister entfernt bei der Höhle, {npc:9117} drinnen.",
 	-- {npc:9117} J.D. Collie
 	["{npc:9117}, below ground"] = "{npc:9117}, unter der Erde",
-	-- {quest:3942} Linken's Memory · {npc:9116} Eridan Bluewind · {area:2479} Emerald Sanctuary · {zone:1448} Felwood
-	["Keep {quest:3942}: {npc:9116} is at the {area:2479}, on the last guide's way through {zone:1448}."] = "Behalte {quest:3942}: {npc:9116} ist am {area:2479}, auf dem Weg des letzten Guides durch {zone:1448}.",
+	-- {npc:8737} Linken · {npc:9116} Eridan Bluewind · {zone:1448} Felwood
+	["{npc:8737}'s next errand goes north to {npc:9116} in {zone:1448}, off this final southern route: leave it."] = "",
+
+	-- Step 12: Quixxil
+	-- {npc:10977} Quixxil · {item:12928} Umi's Mechanical Yeti
+	["Only if you carry Umi's third prank: scare {npc:10977} with {item:12928}."] = "",
 	-- {item:12928} Umi's Mechanical Yeti · {npc:10977} Quixxil
 	["Use {item:12928} on {npc:10977}"] = "Benutze {item:12928} auf {npc:10977}",
 	-- {npc:10977} Quixxil · {item:12928} Umi's Mechanical Yeti
@@ -209,6 +210,8 @@ return {
 	-- Step 43: Layo Starstrike
 	-- {area:3077} Valor's Rest · {zone:1451} Silithus
 	["Ride north-east to {area:3077}; you leave {zone:1451} through the pass beside it."] = "Reite nach Nordosten zur {area:3077}; du verlässt {zone:1451} durch den Pass daneben.",
+	-- {npc:13220} Layo Starstrike · {area:493} Moonglade
+	["{npc:13220}'s next errand sends you north to Umber in {area:493}, off this final southern route: leave it."] = "",
 
 	-- Step 45: Marshal's Refuge
 	-- {area:541} Marshal's Refuge · {npc:9997} Spraggle Frock
@@ -221,10 +224,6 @@ return {
 	-- Step 47: Krakle's Thermometer
 	-- {area:537} Fire Plume Ridge · {npc:10302} Krakle
 	["The lava vent is near the top of {area:537}, east of {npc:10302}."] = "Der Lavaschlot liegt nahe dem Gipfel von {area:537}, östlich von {npc:10302}.",
-
-	-- Step 48: Krakle
-	-- {npc:10302} Krakle · {npc:9298} Donova Snowden · {zone:1452} Winterspring
-	["{npc:10302} sends you to {npc:9298} in {zone:1452}: keep it."] = "{npc:10302} schickt dich zu {npc:9298} in {zone:1452}: Behalte es.",
 
 	-- Step 49: Bungle in the Jungle
 	-- {quest:4496} Bungle in the Jungle · {area:976} Gadgetzan · {area:540} Slithering Scar · {area:537} Fire Plume Ridge · {item:11018} Un'Goro Soil
@@ -278,10 +277,23 @@ return {
 	-- {npc:246344} Alodan the Hopeful · {zone:1456} Thunder Bluff · {zone:1454} Orgrimmar
 	["{npc:246344} in {zone:1456}; {zone:1454} has no paladin trainer"] = "{npc:246344} in {zone:1456}; in {zone:1454} gibt es keinen Paladin-Lehrer",
 
+	-- Step 67: Fly to Everlook: Are We There, Yeti?
+	-- {area:2255} Everlook · {quest:5163} Are We There, Yeti?
+	["Fly to {area:2255}: {quest:5163}"] = "",
+	-- {zone:1451} Silithus · {area:2255} Everlook · {npc:10305} Umi Rumplesnicker
+	["Only if you carried Umi's third prank through {zone:1451}: fly north to {area:2255} to hand it in to {npc:10305}."] = "",
+
+	-- Step 69: Fly to Moonglade: A Reliquary of Purity
+	-- {area:493} Moonglade · {quest:5527} A Reliquary of Purity
+	["Fly to {area:493}: {quest:5527}"] = "",
+	-- {quest:5527} A Reliquary of Purity · {area:2577} Dire Maul · {area:493} Moonglade · {npc:11801} Rabine Saturna
+	["Only if you picked up {quest:5527} after visiting {area:2577}: fly north to {area:493} to return the reliquary to {npc:11801}."] = "",
+
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["A torn scroll lies at the entrance of the {area:2261}, the crypt south of the {area:2260}."] = "Eine zerrissene Schriftrolle liegt am Eingang von {area:2261}, der Gruft südlich von {area:2260}.",
 	-- ["Andorhal watchtowers and silos"] = "Wachtürme und Silos von Andorhal",
 	-- ["Back east past the {area:202} to {area:201}, the farm under the eastern hills: {npc:11078} guards its cauldron. Kill him for the key, then use the cauldron."] = "Zurück nach Osten an {area:202} vorbei zu {area:201}, der Farm unter den östlichen Hügeln: {npc:11078} bewacht ihren Kessel. Töte ihn für den Schlüssel und benutze dann den Kessel.",
+	-- ["Back from {zone:2482}: fly from {area:2255} to {area:976} for {npc:9299}, {npc:7583} and Pestlezugg, then on to {area:541} and {zone:1451}."] = "Zurück von {zone:2482}: Flieg von {area:2255} nach {area:976} für {npc:9299}, {npc:7583} und Pestlezugg, dann weiter nach {area:541} und {zone:1451}.",
 	-- ["Careful: Un'Goro Gorillas (level 50-51) call for help from allies within 20 yd once they drop to 25% health. There is a cave full of apes in the area, and fighting there brings many adds."] = "Vorsicht: Un'Goro Gorillas (Stufe 50-51) rufen Verbündete im Umkreis von 20 yd zu Hilfe, sobald sie auf 25% Gesundheit fallen. In der Gegend gibt es eine Höhle voller Affen, und ein Kampf dort bringt viele Adds.",
 	-- ["Collect twenty Encrypted Twilight Texts from the cultists here, ten for {npc:15306} and ten for Ortell."] = "Sammle zwanzig Encrypted Twilight Texts von den Kultisten hier, zehn für {npc:15306} und zehn für Ortell.",
 	-- ["Collect twenty Encrypted Twilight Texts from the cultists here, ten for {npc:15306} and ten for Ortell. Take them from the Twilight Avengers and Geolords; leave the Flamereavers and Stonecallers (59-60)."] = "Sammle zwanzig Verschlüsselte Texte der Twilight von den Kultisten hier, zehn für {npc:15306} und zehn für Ortell. Hol sie dir von den Rächern der Twilight und Geolords; lass die Flamereavers und Stonecallers (59-60) in Ruhe.",
@@ -302,6 +314,7 @@ return {
 	-- ["Into {zone:1422}"] = "Nach {zone:1422}",
 	-- ["Into {zone:1423}"] = "Nach {zone:1423}",
 	-- ["Keep the bait: {npc:9684} is level 56, and the second loop passes his lair."] = "Behalte den Köder: {npc:9684} ist Stufe 56, und die zweite Runde führt an seinem Unterschlupf vorbei.",
+	-- ["Keep {quest:3942}: {npc:9116} is at the {area:2479}, on the last guide's way through {zone:1448}."] = "Behalte {quest:3942}: {npc:9116} ist am {area:2479}, auf dem Weg des letzten Guides durch {zone:1448}.",
 	-- ["Keep {quest:3942}: {npc:9116} is at the {area:2479}, on the next guide's way through {zone:1448}."] = "Behalte {quest:3942}: {npc:9116} ist im Refugium ({area:2479}), auf dem Weg des nächsten Guides durch den {zone:1448}.",
 	-- ["Knights and magi work the {area:192}; the medics and hunters camp south of it. Set {npc:11615}'s termite barrel down in the middle of the lumber mill while you are there.\nCareful: a {npc:10996}, a level 58-59 elite, can stand at the lumber camp, as at many other spots of the {zone:1422}: give it room."] = "Ritter und Magier arbeiten im {area:192}; die Sanitäter und Jäger lagern südlich davon. Stell dabei {npc:11615}s Termitenfass mitten im Sägewerk ab.\nVorsicht: Ein {npc:10996}, ein Elite der Stufe 58-59, kann am Holzfällerlager stehen, wie an vielen anderen Stellen der {zone:1422}: Halte Abstand.",
 	-- ["Lead {npc:9999} north to {area:541}. When he faints, use {item:11804} on him to wake him."] = "Führ {npc:9999} nach Norden nach {area:541}. Wenn er ohnmächtig wird, benutze {item:11804} an ihm, um ihn zu wecken.",
@@ -361,6 +374,7 @@ return {
 	-- ["Top up here to level 58 before Ortell's Rock Stalkers (57-59) and the south; {npc:15181}'s {quest:8304}, back at {area:3425}, needs level 58 too. The Dredge Crushers (57-58) on the way south-east are the ones {npc:15191} wants: leave the Twilight cultists around them be. Or, with a group, run the {area:1583} dungeon (Lower) or the {quest:838} dungeon instead."] = "Steig hier auf Stufe 58 auf, bevor du zu Ortells Felspirschern (57-59) und in den Süden gehst; auch {quest:8304} von {npc:15181}, zurück in {area:3425}, braucht Stufe 58. Die Baggerbrecher (57-58) auf dem Weg nach Südosten sind die, die {npc:15191} will: Lass die Kultisten des Schattenhammers um sie herum in Ruhe. Oder geh mit einer Gruppe stattdessen in den Dungeon {area:1583} (unterer Teil) oder den Dungeon {quest:838}.",
 	-- ["Underwater"] = "Unter Wasser",
 	-- ["Upstairs"] = "Oben",
+	-- ["Use {item:12928} on {npc:7583}, the goblin girl in {area:976}. {npc:10977} and {npc:10978} are scared later in the route."] = "Benutze {item:12928} an {npc:7583}, dem Goblinmädchen in {area:976}. {npc:10977} und {npc:10978} erschreckst du später auf der Route.",
 	-- ["Use {npc:10980} on {npc:10977}"] = "Benutze {npc:10980} an {npc:10977}",
 	-- ["West to the {area:152} one last time."] = "Noch einmal nach Westen zu {area:152}.",
 	-- ["West to the {area:152}."] = "Nach Westen zu {area:152}.",
@@ -372,6 +386,8 @@ return {
 	-- ["grind on {npc:11740}"] = "Grinde an {npc:11740}",
 	-- ["grind on {npc:11741}"] = "grinde {npc:11741}",
 	-- ["{area:190}'s Scarlets are level 58-60. Ride in to the high point marked on your map, look over the town, and get out.\nCareful: Sentinels posted at the gate can detect stealthed players. Additional sentinels are found within the town, and an elite walks a patrol route nearby."] = "Die Scarlets von {area:190} sind Stufe 58-60. Reite zum auf deiner Karte markierten hohen Punkt, sieh dir die Stadt an und verschwinde wieder.\nVorsicht: Am Tor postierte Sentinels können getarnte Spieler entdecken. Weitere Sentinels stehen in der Stadt, und ein Elite läuft in der Nähe eine Patrouillenroute ab.",
+	-- ["{area:976} first, then {zone:1451}, Un'Goro and back to {zone:1446}."] = "Zuerst {area:976}, dann {zone:1451}, Un'Goro und zurück nach {zone:1446}.",
+	-- ["{npc:10302} sends you to {npc:9298} in {zone:1452}: keep it."] = "{npc:10302} schickt dich zu {npc:9298} in {zone:1452}: Behalte es.",
 	-- ["{npc:10302} the goblin sits at {area:543}, just east of the pylon."] = "Der Goblin {npc:10302} sitzt am Ort {area:543}, gleich östlich des Pylons.",
 	-- ["{npc:10667}'s Battle of Darrowshire ends against elites. Skip it."] = "Die Schlacht um Darrowshire von {npc:10667} endet gegen Elitegegner. Überspring sie.",
 	-- ["{npc:10667}, upstairs"] = "{npc:10667}, oben",
@@ -379,6 +395,7 @@ return {
 	-- ["{npc:10778}'s farm is the first one east of the {area:152}. Jabbering Ghouls on the farm carry the other half of her charm; {npc:11075} guards the cauldron in the field."] = "Der Hof von {npc:10778} ist der erste östlich vom {area:152}. Plappernde Ghule auf dem Hof tragen die andere Hälfte ihres Amuletts; {npc:11075} bewacht den Kessel auf dem Feld.",
 	-- ["{npc:10926} and the {area:2261}"] = "{npc:10926} und {area:2261}",
 	-- ["{npc:10926}'s own errand is not on this route. Skip it."] = "{npc:10926}s eigener Auftrag ist nicht auf dieser Route. Überspring ihn.",
+	-- ["{npc:11118}, in {area:2255}'s inn, has more mail for you: the Ice Thistle Yetis in the hills south-east of town carry it. Keep it for the last guide, whose ride back north from {area:2249} crosses those hills."] = "{npc:11118} im Gasthaus von {area:2255} hat mehr Post für dich: die Eisdistel-Yetis in den Hügeln südöstlich der Stadt tragen sie. Behalte sie für den letzten Guide, dessen Ritt zurück nach Norden von {area:2249} durch diese Hügel führt.",
 	-- ["{npc:11610} hides on the hill north-east of the {area:192}."] = "{npc:11610} versteckt sich auf dem Hügel nordöstlich vom {area:192}.",
 	-- ["{npc:11613} stands east of the lumber camp; {npc:11611} guards the road north-east of {npc:11610}, toward {area:190}.\nCareful: Guards stand at the tower's base and one more circles it on patrol. Clear them before you engage Durgen so they don't join the fight."] = "{npc:11613} steht östlich des Holzfällerlagers; {npc:11611} bewacht die Straße nordöstlich von {npc:11610}, in Richtung {area:190}.\nVorsicht: Wachen stehen am Fuß des Turms, und eine weitere kreist auf Patrouille darum. Räume sie weg, bevor du Durgen angreifst, damit sie nicht in den Kampf eingreifen.",
 	-- ["{npc:11803} walks the Vanguard camp in the far south-west. Every cultist here drops Encrypted Twilight Texts, quest or not: collect twenty, ten for {npc:15306} and ten for Ortell."] = "{npc:11803} läuft durch das Lager der Vorhut im äußersten Südwesten. Jeder Kultist hier lässt Verschlüsselte Texte der Twilight fallen, ob Quest oder nicht: Sammle zwanzig, zehn für {npc:15306} und zehn für Ortell.",

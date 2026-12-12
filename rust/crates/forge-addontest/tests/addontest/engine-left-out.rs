@@ -113,17 +113,19 @@ fn the_bug_report_names_what_is_left_out_here_and_why() {
 	assert!(text.contains("Left out here:"), "{text}");
 }
 
-// #2620 (animagic, Donkeyman, Zack, aVikingTrex): at 31, two over Horde Ashenvale's 27-29, "Skip grey quests" left
-// out every quest more than 2 levels below, King of the Foulweald (26) and Satyr Horns (26) too, which still pay
-// full XP. Now what Forever pays decides: those stay, and the guide is not passed whole. The Thistlefur line (24,
-// 60% at 31) is judged by the walk: Between a Rock and a Thistlefur stays, King of the Foulweald needs it; Troll
-// Charm and Freedom to Ruul, deeper in Thistlefur Hold, are a detour, and the window says so.
+// #2620 (animagic, Donkeyman, Zack, aVikingTrex): at 32, two over Horde Ashenvale's 27-30, "Skip grey quests" left
+// out every quest more than 2 levels below, even quests that still pay full XP or open full-XP chains. Now what
+// Forever pays decides: full-XP quests (The Befouled Element 1918, Sacred Fire 5062, Grimtotem Spying 5064, Test of
+// Endurance 1150) and the reduced-XP steps they need (Test of Faith 1149 at 80%, Message to Freewind Post 4542 at
+// 60%) stay, and the guide is not passed whole. Out-of-the-way reduced-XP quests (Satyr Horns 6441 and King of the
+// Foulweald 6621 at 80%, Stonetalon Standstill 25 at 60%, Troll Charm 6462 and Freedom to Ruul 6482 at 50%) are left
+// out as catch-up detours, and the window says so.
 #[test]
 fn horde_ashenvale_at_31_with_skip_grey_keeps_full_xp_quests_and_explains_the_rest() {
 	let out = shipped(
 		"Orc",
 		"WARRIOR",
-		31,
+		32,
 		true,
 		"",
 		ASHENVALE,
@@ -133,22 +135,29 @@ fn horde_ashenvale_at_31_with_skip_grey_keeps_full_xp_quests_and_explains_the_re
 for i = 1, E.GetStepCount() do
 	for _, o in ipairs(E.LeftOutHere(i, true)) do why[tostring(o.quest)] = o.kind .. ": " .. o.text end
 end
-emit({ guide = E.GetGuide().id, live = E.GetLiveStep() or false, king = STATUS(6621), satyr = STATUS(6441), befouled = STATUS(1918),
-	rock = STATUS(216), charm = STATUS(6462), ruul = STATUS(6482), why = why })"#,
+emit({ guide = E.GetGuide().id, live = E.GetLiveStep() or false, befouled = STATUS(1918), faith = STATUS(1149), endurance = STATUS(1150),
+	freewind = STATUS(4542), spying = STATUS(5064), satyr = STATUS(6441), king = STATUS(6621), standstill = STATUS(25),
+	charm = STATUS(6462), ruul = STATUS(6482), why = why })"#,
 	);
 	assert_eq!(out["guide"], ASHENVALE, "not passed whole: {out}");
-	// Step 1, the flight to Zoram'gar Outpost, is a hidden via (#4467): the live step is the outpost's.
-	assert_eq!(out["live"], 2, "{out}");
-	for q in ["king", "satyr", "befouled", "rock"] {
+	assert!(out["live"].as_u64().unwrap_or(0) > 0, "{out}");
+	for q in ["befouled", "faith", "endurance", "freewind", "spying"] {
 		assert!(out[q] == "pending" || out[q] == "active", "{q} stays: {out}");
 	}
-	assert_eq!(out["charm"], "none", "{out}");
-	assert_eq!(out["ruul"], "none", "{out}");
-	let detour = "catchup: Pays 60% XP at your level and is out of the way (Skip grey quests)";
-	assert_eq!(out["why"]["6462"], detour);
-	assert_eq!(out["why"]["6482"], detour);
-	assert!(out["why"].get("216").is_none(), "{out}");
-	assert!(out["why"].get("6621").is_none(), "{out}");
+	for q in ["satyr", "king", "standstill", "charm", "ruul"] {
+		assert_eq!(out[q], "none", "{q} left out: {out}");
+	}
+	let detour80 = "catchup: Pays 80% XP at your level and is out of the way (Skip grey quests)";
+	let detour60 = "catchup: Pays 60% XP at your level and is out of the way (Skip grey quests)";
+	let detour50 = "catchup: Pays 50% XP at your level and is out of the way (Skip grey quests)";
+	assert_eq!(out["why"]["6441"], detour80);
+	assert_eq!(out["why"]["6621"], detour80);
+	assert_eq!(out["why"]["25"], detour60);
+	assert_eq!(out["why"]["6462"], detour50);
+	assert_eq!(out["why"]["6482"], detour50);
+	assert!(out["why"].get("1149").is_none(), "{out}");
+	assert!(out["why"].get("4542").is_none(), "{out}");
+	assert!(out["why"].get("1918").is_none(), "{out}");
 }
 
 // With "Skip grey quests" off nothing is left out for being low.

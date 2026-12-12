@@ -141,6 +141,8 @@ return {
 	-- Step 29: Stonetalon Peak
 	-- {area:467} Stonetalon Peak · {npc:3994} Keeper Albagorm · {npc:16458} Innkeeper Faralia
 	["North along the road to {area:467}: {npc:3994} stands by the flight master, {npc:16458} in the inn just west of them."] = "",
+	-- {quest:1057} Reclaiming the Charred Vale · {zone:1443} Desolace
+	["{quest:1057}: cleared on the {zone:1443} guide's pass through the vale"] = "",
 	-- {npc:16458} Innkeeper Faralia
 	["{npc:16458}, in the inn"] = "",
 

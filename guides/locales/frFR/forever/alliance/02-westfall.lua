@@ -91,6 +91,9 @@ return {
 	-- {area:108} Sentinel Hill
 	-- plural, as words: Young Goretusks = {npc:454} Young Goretusk
 	["Young Goretusks root in the fields along the road south from Saldean's to {area:108}: take their snouts on the way."] = "De jeunes Broche-tripes fouillent les champs le long de la route qui descend vers le sud de chez Saldean jusqu'à {area:108} : prenez leurs groins en chemin.",
+	-- {item:731} Goretusk Snout · {area:107} Saldean's Farm
+	-- plural, as words: Young Goretusks = {npc:454} Young Goretusk
+	["{item:731}: Young Goretusks east of {area:107}"] = "",
 
 	-- Step 21: Sentinel Hill's tower and Thor
 	-- {area:108} Sentinel Hill · {npc:523} Thor
@@ -206,8 +209,9 @@ return {
 	-- {area:916} The Jansen Stead · {area:107} Saldean's Farm · {quest:9} The Killing Fields · {item:732} Okra · {item:255155} Precessive Autocognition Assembly · {npc:573} Foe Reaper 4000
 	-- plural, as words: Harvest Watchers = {npc:114} Harvest Watcher · Harvest Golems = {npc:36} Harvest Golem · Harvest Reapers = {npc:115} Harvest Reaper
 	["On the way south from the {area:916} to {area:107}: Harvest Watchers (level 14-15) work the fields west of the road. Stick to them: they are the only mechanicals that count for {quest:9}, and they drop everything else here too: the isosprings, gyrostabilizers, {item:732} and sometimes a {item:255155}. Harvest Golems drop some of the parts but don't count, and the Harvest Reapers (17) are too high. {npc:573}, a level 20 rare, walks these fields: leave it alone."] = "En descendant vers le sud depuis {area:916} jusqu'à {area:107} : les Gardiens des moissons ({npc:114}, niveau 14-15) travaillent les champs à l'ouest de la route. Tenez-vous-en à eux : ce sont les seuls automates qui comptent pour {quest:9}, et ils lâchent aussi tout le reste ici : les isoressorts, les gyrostabilisateurs, {item:732} et parfois {item:255155}. Les golems des moissons ({npc:36}) lâchent une partie des pièces mais ne comptent pas, et les faucheurs des moissons ({npc:115}, 17) sont trop hauts. {npc:573}, un rare de niveau 20, arpente ces champs : laissez-le tranquille.",
+	-- {area:107} Saldean's Farm · {npc:573} Foe Reaper 4000
 	-- plural, as words: Harvest Watchers = {npc:114} Harvest Watcher
-	["Harvest Watchers"] = "Gardiens des moissons",
+	["Harvest Watchers, by {area:107} away from {npc:573}"] = "",
 	-- {item:814} Flask of Oil · {npc:392} Captain Grayson · {area:115} Westfall Lighthouse
 	["{item:814}: keep five for {npc:392} at the {area:115}, later on the route"] = "{item:814} : gardez-en cinq pour {npc:392} au {area:115}, plus tard sur l'itinéraire",
 
@@ -229,8 +233,8 @@ return {
 	-- {quest:153} Red Leather Bandanas
 	["Finish the {quest:153}"] = "Terminez : {quest:153}",
 	-- {area:108} Sentinel Hill
-	-- plural, as words: Defias Trappers = {npc:504} Defias Trapper
-	["Still short of fifteen? Defias Trappers camp in the fields just west of {area:108}."] = "Pas encore quinze ? Des Trappeurs défias campent dans les champs juste à l'ouest de {area:108}.",
+	-- plural, as words: Defias Smugglers = {npc:95} Defias Smuggler
+	["Still short of fifteen? Defias Smugglers and Trappers camp in the fields west of {area:108}, away from Vultros."] = "",
 
 	-- Step 45: Sentinel Hill
 	-- {npc:266} Wiley the Black · {area:69} Lakeshire
@@ -274,8 +278,8 @@ return {
 	["{npc:6171} and {npc:6173} are in the Cathedral of Light; {npc:6174} stands in the {object:2096} and asks for ten {item:2589} (humanoids drop it; the Auction House sells it)."] = "{npc:6171} et {npc:6173} sont dans la Cathédrale de la Lumière ; {npc:6174} se tient dans {object:2096} et demande dix {item:2589} (les humanoïdes en lâchent, l'hôtel des ventes en vend).",
 	-- {quest:2998} Tome of Divinity
 	["Right-click the {quest:2998} he gives you"] = "Faites un clic droit sur le {quest:2998} qu'il vous donne",
-	-- {item:2589} Linen Cloth · {zone:1436} Westfall · {object:2096} Trade District · {object:2100} Old Town
-	["{item:2589}: you have it from {zone:1436}'s Defias; if not, the Auction House here in the {object:2096} (not the level 25 thugs in {object:2100})"] = "{item:2589} : vous en avez obtenu sur les Défias de {zone:1436} ; sinon, l'hôtel des ventes ici, dans le {object:2096} (pas les voyous de niveau 25 de la {object:2100})",
+	-- {item:2589} Linen Cloth · {zone:1436} Westfall · {object:2096} Trade District
+	["{item:2589}: you have it from {zone:1436}'s Defias; if not, buy it at the Auction House in the {object:2096}"] = "",
 	-- {npc:6172} Henze Faulk · {area:86} Stone Cairn Lake
 	["{npc:6172}, by {area:86} in Elwynn, on the road to Redridge"] = "{npc:6172}, près de {area:86} dans la forêt d'Elwynn, sur la route des Carmines",
 
@@ -342,6 +346,10 @@ return {
 	["{npc:1416}: his package for {npc:1343} in {zone:1432}, later on the route"] = "{npc:1416} : son colis pour {npc:1343} au {zone:1432}, plus tard sur l'itinéraire",
 	-- {npc:7232} Borgus Steelhand · {object:28027} Dwarven District · {area:442} Auberdine
 	["{npc:7232}, {object:28027}: for his brother in {area:442}"] = "{npc:7232}, {object:28027} : pour son frère à {area:442}",
+	-- {npc:268568} Roy Lewells
+	["{npc:268568}, in the Park: wrapped reading material for the Royal Library"] = "",
+	-- {npc:2504} Donyal Tovald · {object:2117} Stormwind Keep
+	["{npc:2504}, in {object:2117}'s Royal Library"] = "",
 
 	-- Step 68: Gelman Stonehand
 	["talk to the trainer"] = "parlez au maître",
@@ -395,6 +403,7 @@ return {
 	-- ["For {npc:11026} in {zone:1453}'s {object:28027}"] = "Pour {npc:11026} dans {object:28027} de {zone:1453}",
 	-- ["Further north along the road. The Furlbrows sit by their burned farm. Collect the oats from the Sacks of Oats in the fields as you go and fill the vial at the stead's well."] = "Plus au nord sur la route. Les Furlbrow sont assis près de leur ferme incendiée. En chemin, ramassez l'avoine des Sacs d'avoine dans les champs et remplissez la fiole au puits de la ferme.",
 	-- ["Further north along the road. The Furlbrows sit by their burned farm. Collect the oats from the Sacks of Oats in the fields as you go."] = "Plus au nord sur la route. Les Furlbrow sont assis près de leur ferme incendiée. En chemin, ramassez l'avoine des Sacs d'avoine dans les champs.",
+	-- ["Harvest Watchers"] = "Gardiens des moissons",
 	-- ["Harvest Watchers and Golems work the fields around {area:918}; they drop the isosprings, gyrostabilizers, {item:732} and sometimes a {item:255155}. {npc:573}, a level 20 rare, walks here: leave it alone."] = "Des Gardiens des moissons et des Golems des moissons travaillent les champs autour de {area:918} ; ils lâchent les isoressorts, les gyrostabiliseurs, du {item:732} et parfois un {item:255155}. {npc:573}, un rare de niveau 20, rôde ici : laissez-le tranquille.",
 	-- ["Hearth to {area:108}"] = "Pierre de foyer vers {area:108}",
 	-- ["Hearthstone on cooldown? Follow the road north-east."] = "Pierre de foyer en recharge ? Suivez la route vers le nord-est.",
@@ -411,6 +420,7 @@ return {
 	-- ["Riverpaw Gnolls and Scouts roam the hills between the coast and the {area:916}."] = "Des Gnolls Rivepatte et des Eclaireurs Rivepatte parcourent les collines entre la côte et la {area:916}.",
 	-- ["Sacks of Oats"] = "Sacs d'avoine",
 	-- ["South-west to the coast, west of {area:918}. Riverpaw Miners work the quarry."] = "Au sud-ouest vers la côte, à l'ouest de {area:918}. Des Mineurs Rivepatte travaillent dans la carrière.",
+	-- ["Still short of fifteen? Defias Trappers camp in the fields just west of {area:108}."] = "Pas encore quinze ? Des Trappeurs défias campent dans les champs juste à l'ouest de {area:108}.",
 	-- ["Stormwind City"] = "Cité de Hurlevent",
 	-- ["The gnoll hills"] = "Les collines des gnolls",
 	-- ["The mine is south-west of the gnoll camps. {item:247816} lie near the entrance; Kobold Geomancers hold the tunnels."] = "La mine se trouve au sud-ouest des camps gnolls. Les {item:247816} traînent près de l'entrée ; les Géomanciens kobolds occupent les tunnels.",
@@ -426,6 +436,7 @@ return {
 	-- ["{area:918}'s Harvest Watchers"] = "Gardiens des moissons de {area:918}",
 	-- ["{item:2449} for Gathering the Cure (6123) in {zone:1439}: {npc:1313}, {skill:171} Supplies; herbalists pick it there instead"] = "{item:2449} pour Rassembler les ingrédients du remède (6123) à {zone:1439} : {npc:1313}, fournitures d'{skill:171} ; les herboristes la cueillent plutôt sur place",
 	-- ["{item:254676}, from the crates around {area:20}"] = "{item:254676}, dans les caisses autour de {area:20}",
+	-- ["{item:2589}: you have it from {zone:1436}'s Defias; if not, the Auction House here in the {object:2096} (not the level 25 thugs in {object:2100})"] = "{item:2589} : vous en avez obtenu sur les Défias de {zone:1436} ; sinon, l'hôtel des ventes ici, dans le {object:2096} (pas les voyous de niveau 25 de la {object:2100})",
 	-- ["{item:6810} is already with {npc:6122}: take {quest:1689} from him in the cellar of the {object:2164}, in the {object:2101}. Use the {item:6928} at the summoning circle there and defeat the voidwalker it calls."] = "{item:6810} est déjà chez {npc:6122} : prenez {quest:1689} auprès de lui dans la cave de {object:2164}, dans {object:2101}. Utilisez {item:6928} au cercle d'invocation et vainquez le marcheur du Vide qu'il appelle.",
 	-- ["{item:731} on the way"] = "{item:731} en chemin",
 	-- ["{npc:234} and {npc:821} stand at the top of the stone tower. {npc:491} is in the tower, {npc:878} and {npc:253092} on the south side of the hill, next to the inn and {npc:523} the gryphon master."] = "{npc:234} et {npc:821} se tiennent au sommet de la tour de pierre. {npc:491} est dans la tour, {npc:878} et {npc:253092} sur le flanc sud de la colline, près de l'auberge et de {npc:523}, le maître des griffons.",

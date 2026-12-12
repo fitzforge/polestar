@@ -2,7 +2,7 @@
 guide forever/horde/40-50/03-feralas
 title Dustwallow Marsh
 faction Horde
-levels 47-47
+levels 45-46
 zone Dustwallow Marsh
 next forever/horde/40-50/04-tanaris
 pitch Orgrimmar's hand-ins, Camp Mojache's Muisek vessel, then Dustwallow's Wyrmbog and Brackenwall Village.
@@ -16,7 +16,10 @@ con Skips Shen'dralas: about a dozen fewer quests, a third of a level lower into
 # into this file.
 # Added here: Cortello's Riddle (626); Mudsprocket's three Wyrmbog quests (98205, 98215, 98231, level 44, #3656), taken at
 # Drazzit and Gizzix on the way into the Dragonmurk from the Musty Scroll and handed back before the ride north: the
-# Searing whelps and Firemane dragonkin are the ones Brackenwall's quests send you to.
+# Searing whelps and Firemane dragonkin are the ones Brackenwall's quests send you to; Skin Careful, Skin Sharp (98192,
+# Krak in Brackenwall Village, Bloodfen raptors 39-40 on the way to Mudsprocket).
+# The Writhing Deep (7730, 7731, Stinglasher 47) runs on the Camp Mojache hearth at the end of this guide (46.5+) so
+# Stinglasher stays within +1, and Zukk'ash Report (7732) hands in to Zilzibin Drumlore in Orgrimmar on 40-50/06.
 # Swamp of Sorrows (fix round, 2026-11-20): the second swamp stay (Misty Reed Post's murlocs, Fresh Meat, Stonard) and
 # the Undercity (Zinge's errands, Lines of Communication, the Undercity's classes' training) are on 40-50/02, right after
 # Stranglethorn's errands: Booty Bay -> Grom'gol -> fly Stonard -> the swamp -> fly the Undercity -> zeppelin to
@@ -25,7 +28,11 @@ con Skips Shen'dralas: about a dozen fewer quests, a third of a level lower into
 # vessel for the Hinterlands, Natural Materials taken for later); the loop it used to walk at 48 (sprites, hippogryphs,
 # Zorbin's first round, the Rage Scar yetis) is on 40-50/06's Feralas loop at about 51, over the same three areas, with
 # Vengeance on the Northspring (3063, taken there now) and Zorbin's second round. Screecher Spirits' screechers are on
-# 40-50/02's west sweep. The guide ends at Brackenwall Village; the Tanaris guide flies from there to Gadgetzan.
+# 40-50/02's west sweep.
+# Dustwallow before Camp Mojache: fly Orgrimmar (or Thunder Bluff) directly to Brackenwall Village, finish the Wyrmbog
+# loop, then hearth to Camp Mojache (still bound from 40-50/02) for Uzer'i's turn-in (3122) and accepts (3123, 3128).
+# The Tanaris guide then flies straight from Camp Mojache to Gadgetzan, cutting the 13.7-minute Orgrimmar -> Camp
+# Mojache -> Brackenwall flight bounce.
 # Orgrimmar first: the flight from Shadowprey after Shen'dralas lands there, so the Feralas guide's Orgrimmar hand-ins
 # (Neeru, Zilzibin, Belgrom, Uthel'nay) and training come on this stop; 40-50/02 rides from Camp Mojache straight into
 # Shen'dralas instead of flying to Orgrimmar and back out to Shadowprey.
@@ -38,12 +45,16 @@ step Orgrimmar
   tip From the flight master: the Cleft of Shadow, then the Drag, then the Valley of Honor.
   turnin 3121                           -- Neeru Fireblade, Cleft of Shadow
   accept 3122
-  turnin 7732                           -- Zilzibin Drumlore, the Drag
   accept 649                            -- Dran Droffers, the Drag
   turnin 649                            -- Malton Droffers
   accept 650                            -- for the Hinterlands, around level 49
   turnin 2976                           -- Belgrom Rockmaul, Valley of Honor
   train class only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock
+
+step Zilzibin Drumlore
+  when onquest 7732
+  zone Orgrimmar
+  turnin 7732                           -- Zilzibin Drumlore, the Drag (catch-up if you already finished Stinglasher)
 
 step Orgrimmar
   zone Orgrimmar
@@ -64,57 +75,40 @@ step Thunder Bluff
   zone Thunder Bluff
   train class
 
-step Fly to Camp Mojache
-  only Druid,Paladin
-  when onquest 3122
-  zone Thunder Bluff
-  goto 46.7,49.9 "Thunder Bluff flight master"
-  fly "Camp Mojache"
-  zone Feralas
-
-step Fly to Camp Mojache
-  only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock
-  when onquest 3122
-  zone Orgrimmar
-  tip Fly to Camp Mojache (or hearth there, if your hearthstone is ready: it is still bound there from the Feralas & Tanaris guide).
-  goto 45.3,63.7 "Orgrimmar flight master"
-  fly "Camp Mojache"
-  zone Feralas
-
-step Camp Mojache
-  when onquest 3122
-  zone Feralas
-  turnin 3122                           -- Witch Doctor Uzer'i
-  accept 3123                           -- for the Hinterlands owlbeasts, around level 49
-  accept 3128
-
 step Fly to Brackenwall Village
   skipto brackenwall when !onquest 625,1261,2976,3002,3121,7732
-  when !zone "Feralas"
-  tip No Muisek vessel to bring Uzer'i (you didn't take the Feralas & Tanaris guide's chain): fly from here straight to Brackenwall Village.
+  only Druid,Paladin
+  zone Thunder Bluff
+  goto 46.7,49.9 "Thunder Bluff flight master"
   fly "Brackenwall Village"
   zone Dustwallow Marsh
 
 step Fly to Brackenwall Village
   skipto brackenwall when !onquest 625,1261,2976,3002,3121,7732
-  when zone "Feralas"
-  zone Feralas
-  goto 75.4,44.3 "Camp Mojache flight master"
+  only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock
+  zone Orgrimmar
+  goto 45.3,63.7 "Orgrimmar flight master"
   fly "Brackenwall Village"
   zone Dustwallow Marsh
 
 step Brackenwall Village
   label brackenwall
   zone Dustwallow Marsh
-  tip Overlord Mok'Morokk, Tharg and Draz'Zilb (below ground) are in the village; their quests are for the Wyrmbog on this trip.
+  tip Overlord Mok'Morokk, Tharg, Krak and Draz'Zilb (below ground) are in the village; their quests are for the Bloodfen raptors and Wyrmbog on this trip.
   accept 1166                         -- Overlord Mok'Morokk
   accept 1168                         -- Tharg
+  accept 98192                        -- Krak: Skin Careful, Skin Sharp, Bloodfen raptors on the way south to Mudsprocket
   accept 1169                         -- Draz'Zilb, below ground
+
+step Bloodfen raptors
+  zone Dustwallow Marsh
+  tip Ride south-west toward the Musty Scroll and Mudsprocket: Bloodfen Razormaws and Lashtails (39-40) roam the marsh around Bloodfen Burrow.
+  collect 279601 x8 quest 98192.1 @33.1,65.2 map 1445 -- Intact Raptor Hide, from Bloodfen Razormaws and Lashtails
 
 step Dustwallow Marsh
   zone Dustwallow Marsh
   when onquest 625
-  goto 31.1,66.1 "Dustwallow Marsh"
+  goto 31.1,66.1 "The Musty Scroll"
 
 step The Musty Scroll
   when onquest 625
@@ -160,6 +154,7 @@ step Mudsprocket
 
 step Brackenwall Village
   tip Ride back north to Brackenwall.
+  turnin 98192                          -- Krak
   turnin 1169                           -- Draz'Zilb, below ground
   accept 1170
   turnin 1168                           -- Tharg
@@ -178,12 +173,17 @@ step Muckshell crabs
   tip On the way back north from the dragon caves, the Muckshell Razorclaws and Pincers (41-44) crowd the shallows just north of the caves; about one in twenty carries the Jeweled Pendant Marg Speaks asks for.
   collect 5942 quest 1261.1 @54.2,64.0 map 1445 -- Jeweled Pendant
 
-step Level 45.37
-  when !group 1173
-  when level<45.37
-  tip Overlord Mok'Morokk's challenge, back in Brackenwall, needs a group of three. Alone, grind the Firemane scouts here on the Wyrmbog's northern edge to level 45.37 before you ride back north, so you don't come back down for it. Or, with a group, run the Zul'Farrak dungeon instead.
-  goto 37.5,68.3 map 1445 "Firemane Scout"
-  level 45.37 grind 4329               -- grind on Firemane Scout
+step Gizmorium Shipping Crate
+  when onquest 1187
+  zone Dustwallow Marsh
+  tip Just north of the Muckshell shore, loot the Seaforium Booster from the Gizmorium Shipping Crate for Razzeric at Mirage Raceway (handed in on the next guide).
+  collect 5862 quest 1187.1 @54.06,56.54 map 1445 -- Seaforium Booster
+
+step Deadmire
+  when onquest 1205
+  zone Dustwallow Marsh
+  tip On the ride back north-west to Brackenwall Village, kill Deadmire (45) in the central marsh for Melor Stonehoof (handed in at Thunder Bluff on 40-50/06).
+  collect 5945 quest 1205.1 @50.2,52.7 map 1445 -- Deadmire's Tooth
 
 step Brackenwall Village
   tip Ride back north to Brackenwall.
@@ -199,3 +199,31 @@ step Challenge Overlord Mok'Morokk
   accept 1173                           -- Overlord Mok'Morokk
   complete 1173
   turnin 1173                           -- Draz'Zilb, below ground
+
+step Camp Mojache
+  when onquest 3122
+  zone Feralas
+  tip Hearth back to Camp Mojache (your Hearthstone is still bound there from the Feralas & Tanaris guide), or fly from Brackenwall Village if it is cooling down: Witch Doctor Uzer'i takes his delivery, then clear The Writhing Deep just south-east of camp before the Tanaris guide flies straight to Gadgetzan.
+  turnin 3122                           -- Witch Doctor Uzer'i
+  accept 3123                           -- for the Hinterlands owlbeasts, around level 49
+  accept 3128
+
+step The Writhing Deep
+  when onquest 7730,7731
+  zone Feralas
+  tip The Zukk'ash hive burrows into the hills just south-east of Camp Mojache; Stinglasher (47) waits in its deepest chamber. Clear the hive around him and pull him alone at full health.
+  collect 18961 quest 7730.1
+  collect 18962 quest 7731.1 @75.6,60.9
+
+step Camp Mojache: Zukk'ash Report
+  when onquest 7730,7731
+  zone Feralas
+  turnin 7730                           -- Hadoken Swiftstrider
+  turnin 7731
+
+step Hadoken Swiftstrider: Zukk'ash Report
+  when turnedin 7730
+  when turnedin 7731
+  when available 7732
+  zone Feralas
+  accept 7732                           -- Hadoken Swiftstrider: for Zilzibin Drumlore in Orgrimmar on 40-50/06

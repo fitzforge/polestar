@@ -125,9 +125,13 @@ return {
 	-- Step 20: Unstable Mana Rifts: mana for the eastern pylon
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
 	["Unstable Mana Rifts: mana for the eastern pylon"] = "Unstable Mana Rifts: doğu pilonu için mana",
-	-- {item:255662} Mana Sieve
+	-- {area:16677} Bristleback Retreat · {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift · Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
-	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "Coalesced Mana Crystal toplamak için Unstable Mana Rift'lerden çıkan mavi kıvılcımların içinden geç. {item:255662} çantanda kalsın. Doğudaki tamir için dört tane daha topla.",
+	-- was: ["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "Coalesced Mana Crystal toplamak için Unstable Mana Rift'lerden çıkan mavi kıvılcımların içinden geç. {item:255662} çantanda kalsın. Doğudaki tamir için dört tane daha topla."
+	["Walk through the blue sparks that spawn from Unstable Mana Rifts along the road east toward {area:16677} to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "",
+	-- {item:255667} Coalesced Mana Crystal · {item:255662} Mana Sieve
+	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
+	["{item:255667}, from the Unstable Mana Rifts along the valley road with the {item:255662}"] = "",
 
 	-- Step 21: Bristleback Retreat: repair the eastern pylon
 	-- {area:16677} Bristleback Retreat
@@ -143,52 +147,67 @@ return {
 	-- {npc:253471} Mordent Evenshade
 	["{npc:253471}: hear him out"] = "{npc:253471}: onu sonuna kadar dinle",
 
-	-- Step 23: Liranne
-	-- {quest:93568} Partially Digested Collar · {npc:255385} Liranne
-	["A Prowler gave up a {quest:93568}: {npc:255385}, north of the temple, knows whose it was."] = "Bir Prowler'dan bir {quest:93568} çıktı: tapınağın kuzeyindeki {npc:255385} onun kime ait olduğunu biliyor.",
+	-- Step 23: Prowlers: Partially Digested Collar
+	-- {item:259461} Partially Digested Collar
+	-- plural, as words: Prowlers = {npc:255207} Prowler
+	["Prowlers: {item:259461}"] = "",
+	-- {area:16678} Evenshade's Overlook · {npc:255385} Liranne · {item:259461} Partially Digested Collar
+	-- plural, as words: Prowlers = {npc:255207} Prowler · Nascent Pylon Protectors = {npc:276401} Nascent Pylon Protector
+	["Optional: Prowlers (levels 41-43) roam the slopes south-east of {area:16678} toward {npc:255385} and usually drop a {item:259461} within one or two kills. Keep clear of the elite Nascent Pylon Protectors that wander the road."] = "",
+	-- {item:259461} Partially Digested Collar
+	-- plural, as words: Prowlers = {npc:255207} Prowler
+	["{item:259461}, from Prowlers"] = "",
 
-	-- Step 24: The temple: Magister Kirandis
+	-- Step 24: Liranne
+	-- {npc:255385} Liranne · {npc:255207} Prowler
+	["{npc:255385}, north of the temple, knows whose collar the {npc:255207} carried."] = "",
+
+	-- Step 25: The temple: Magister Kirandis
 	-- {npc:254656} Magister Kirandis
 	["The temple: {npc:254656}"] = "Tapınak: {npc:254656}",
 	-- {npc:254656} Magister Kirandis · {npc:254578} Mithera · {quest:93341} Forlorn Gardens
 	["{npc:254656} waits inside the temple. Then {npc:254578}, on the temple's eastern side, has work in the {quest:93341}."] = "{npc:254656} tapınağın içinde bekliyor. Ardından tapınağın doğu tarafındaki {npc:254578}'nın {quest:93341}'da senin için bir işi var.",
 
-	-- Step 25: The Forlorn Gardens: the pedestal
+	-- Step 26: The Forlorn Gardens: the pedestal
 	-- {quest:93341} Forlorn Gardens
 	["The {quest:93341}: the pedestal"] = "{quest:93341}: kaide",
 	-- {quest:93341} Forlorn Gardens
 	["East of the temple the {quest:93341} have run wild, and their plants attack on sight. Examine the pedestal at the gardens' southern end."] = "Tapınağın doğusundaki {quest:93341} vahşileşmiş ve bitkileri seni görünce saldırıyor. Bahçelerin güney ucundaki kaideyi incele.",
 
-	-- Step 27: The Forlorn Gardens
+	-- Step 28: The Forlorn Gardens
 	-- {quest:93341} Forlorn Gardens
 	["The {quest:93341}"] = "{quest:93341}",
 	-- {npc:254674} Woodwyrd · {area:2100} Maraudon
 	-- plural, as words: Rowdy Roses = {npc:254566} Rowdy Rose · Terrible Tulips = {npc:254567} Terrible Tulip · Malevolent Marigolds = {npc:254572} Malevolent Marigold · Nascent Pylon Protectors = {npc:276401} Nascent Pylon Protector
 	["Rowdy Roses and Terrible Tulips grow all over the gardens; the Malevolent Marigolds keep to the northern part. {npc:254674}, the treant in the middle of the gardens, has a request of his own that needs water from {area:2100}, a dungeon: this guide leaves it.\nThe Shen'dralar who wander the gardens are neutral, like the temple's guards: leave them be and pull the flowers away from them. Careful: Nascent Pylon Protectors (elites, 43) wander the zone's middle, the gardens too: keep clear of them."] = "Rowdy Roses ve Terrible Tulips bahçelerin her yerinde yetişir; Malevolent Marigolds kuzey kısımda kalır. Bahçelerin ortasındaki treant {npc:254674}'ün kendine ait bir isteği var ve bunun için bir zindan olan {area:2100}'dan su gerekiyor: bu rehber onu atlıyor.\nBahçelerde dolaşan Shen'dralar, tapınağın muhafızları gibi tarafsızdır: onlara dokunma ve çiçekleri onlardan uzağa çek. Dikkat: Nascent Pylon Protectors (elitler, 43) bölgenin ortasında, bahçelerde de dolaşır: onlardan uzak dur.",
 
-	-- Step 28: Mithera
+	-- Step 29: Mithera
 	-- {npc:255486} Historian Biraxas · {npc:254656} Magister Kirandis · {npc:252711} Decrepit Pylon Protector
 	["{npc:255486}, inside the temple, has a task for you now that you have met {npc:254656}: the heart of a {npc:252711} (42-43, not elite), a short ride back up the road north."] = "{npc:254656} ile tanıştığına göre tapınağın içindeki {npc:255486}'ın senin için bir işi var: kuzeye giden yolda biraz geri gidince bulacağın bir {npc:252711}'ın kalbi (42-43, elit değil).",
 
-	-- Step 29: A Heart of Crystal
+	-- Step 30: A Heart of Crystal
 	["The west face of the western pylon, where it was repaired, is the quiet side. Elite patrols pass on the road, and the Protectors stand in groups around the east side."] = "Batı pilonunun, tamir edildiği batı yüzü sakin taraftır. Yoldan elit devriyeler geçer, Protector'lar da doğu tarafında gruplar hâlinde durur.",
 
-	-- Step 31: Mana Mania
+	-- Step 32: Mana Mania
 	-- {item:286648} Depleted Crystal Heart · {npc:264149} Unstable Mana Rift · {npc:276401} Nascent Pylon Protector
 	["The {item:286648} goes into an {npc:264149} on the road north of the temple. The {npc:276401} that comes out is an elite (level 43) but comes alone: most players in our recordings killed it without a group, from level 41 up."] = "{item:286648}, tapınağın kuzeyindeki yolda bulunan bir {npc:264149}'e atılır. İçinden çıkan {npc:276401} bir elittir (43. seviye) ama yalnız gelir: kayıtlarımızdaki oyuncuların çoğu onu grupsuz, 41. seviyeden itibaren öldürdü.",
 
-	-- Step 32: Shadowprey Village
-	-- {zone:2652} Shen'dralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:2408} Shadowprey Village · {area:1637} Orgrimmar · {zone:1444} Feralas · {area:1099} Camp Mojache
-	["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {area:1637} back to {area:1099}."] = "{zone:2652} tamam. {area:2657} üzerinden kuzeye dön, {area:405} bölgesinin güney kenarı boyunca batıya, {area:2408}'e git ve {area:1637}'a uç: sonraki rehber {zone:1444} rehberinin görev teslimleriyle oradan devam eder. Hearthstone'unu kullanmadan sakla ({area:1099} kampına bağlı): sonraki rehber onu {area:1637}'dan {area:1099} kampına dönmek için kullanır.",
+	-- Step 33: Shadowprey Village
+	-- {zone:2652} Shen'dralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:2408} Shadowprey Village · {area:1637} Orgrimmar · {zone:1444} Feralas · {area:1099} Camp Mojache · {zone:1445} Dustwallow Marsh
+	-- was: ["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {area:1637} back to {area:1099}."] = "{zone:2652} tamam. {area:2657} üzerinden kuzeye dön, {area:405} bölgesinin güney kenarı boyunca batıya, {area:2408}'e git ve {area:1637}'a uç: sonraki rehber {zone:1444} rehberinin görev teslimleriyle oradan devam eder. Hearthstone'unu kullanmadan sakla ({area:1099} kampına bağlı): sonraki rehber onu {area:1637}'dan {area:1099} kampına dönmek için kullanır."
+	["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {zone:1445} back to {area:1099}."] = "",
 	-- {area:2408} Shadowprey Village
 	["{area:2408} flight master"] = "{area:2408} uçuş ustası",
 
-	-- Step 33: Back to your route
+	-- Step 34: Back to your route
 	["Back to your route"] = "Rotana geri dön",
 	-- {zone:2652} Shen'dralas · {zone:1444} Feralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:1108} Forgotten Coast · {area:1116} Feathermoon Stronghold
 	["{zone:2652} is done. Your {zone:1444} guide picks up from here: ride back north through the {area:2657}, west along {area:405}'s southern edge and south into {zone:1444}, to the dock on the {area:1108} where the boat crosses to {area:1116}."] = "{zone:2652} tamam. {zone:1444} rehberin buradan devam eder: {area:2657} üzerinden kuzeye dön, {area:405} bölgesinin güney kenarı boyunca batıya git, sonra güneye, {zone:1444} bölgesine in ve {area:1108}'taki iskeleye git; gemi oradan {area:1116}'a geçer.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["A Prowler gave up a {quest:93568}: {npc:255385}, north of the temple, knows whose it was."] = "Bir Prowler'dan bir {quest:93568} çıktı: tapınağın kuzeyindeki {npc:255385} onun kime ait olduğunu biliyor.",
 	-- ["The Unstable Mana Rifts are the floating sparks along the road north, and with the {item:255662} in the bags they give Coalesced Mana Crystals. Each pylon takes four, and the repair uses them up."] = "Unstable Mana Rifts, kuzeye giden yol boyunca süzülen kıvılcımlardır; çantanda {item:255662} varken sana Coalesced Mana Crystal verirler. Her pilon dört tane ister ve tamir onları tüketir.",
 	-- ["The western repair used up the crystals, and the {item:271882} needs four more Coalesced Mana Crystals for the next repair."] = "Batıdaki tamir kristalleri bitirdi; bir sonraki tamir için {item:271882} dört Coalesced Mana Crystal daha ister.",
+	-- ["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "Coalesced Mana Crystal toplamak için Unstable Mana Rift'lerden çıkan mavi kıvılcımların içinden geç. {item:255662} çantanda kalsın. Doğudaki tamir için dört tane daha topla.",
+	-- ["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {area:1637} back to {area:1099}."] = "{zone:2652} tamam. {area:2657} üzerinden kuzeye dön, {area:405} bölgesinin güney kenarı boyunca batıya, {area:2408}'e git ve {area:1637}'a uç: sonraki rehber {zone:1444} rehberinin görev teslimleriyle oradan devam eder. Hearthstone'unu kullanmadan sakla ({area:1099} kampına bağlı): sonraki rehber onu {area:1637}'dan {area:1099} kampına dönmek için kullanır.",
 }

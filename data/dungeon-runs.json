@@ -1103,7 +1103,7 @@
 				{
 					"quest": 4081,
 					"after": {
-						"guide": "forever/horde/50-60/01-un-goro-crater",
+						"guide": "forever/horde/50-60/04-azshara",
 						"quest": 4061,
 						"goal": "accept"
 					},
@@ -1111,7 +1111,7 @@
 				}
 			],
 			"run": {
-				"guide": "forever/horde/50-60/01-un-goro-crater",
+				"guide": "forever/horde/50-60/04-azshara",
 				"after": {
 					"step": "Into the Searing Gorge",
 					"note": "the bridge into Blackrock Mountain the route crosses on the way to the Burning Steppes; the portal is down the walkways from it"
@@ -1135,7 +1135,7 @@
 			"handins": [
 				{
 					"quest": 4081,
-					"guide": "forever/horde/50-60/01-un-goro-crater",
+					"guide": "forever/horde/50-60/04-azshara",
 					"after": {
 						"quest": 4061,
 						"goal": "turnin"

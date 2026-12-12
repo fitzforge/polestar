@@ -126,9 +126,12 @@ return {
 	-- Step 20: Unstable Mana Rifts: mana for the eastern pylon
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
 	["Unstable Mana Rifts: mana for the eastern pylon"] = "",
-	-- {item:255662} Mana Sieve
+	-- {area:16677} Bristleback Retreat · {item:255662} Mana Sieve
 	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift · Coalesced Mana Crystals = {item:255667} Coalesced Mana Crystal
-	["Walk through the blue sparks that spawn from Unstable Mana Rifts to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "",
+	["Walk through the blue sparks that spawn from Unstable Mana Rifts along the road east toward {area:16677} to collect Coalesced Mana Crystals. Keep the {item:255662} in your bags. Gather four more for the eastern repair."] = "",
+	-- {item:255667} Coalesced Mana Crystal · {item:255662} Mana Sieve
+	-- plural, as words: Unstable Mana Rifts = {npc:264149} Unstable Mana Rift
+	["{item:255667}, from the Unstable Mana Rifts along the valley road with the {item:255662}"] = "",
 
 	-- Step 21: Bristleback Retreat: repair the eastern pylon
 	-- {area:16677} Bristleback Retreat
@@ -145,52 +148,64 @@ return {
 	-- {npc:253471} Mordent Evenshade
 	["{npc:253471}: hear him out"] = "{npc:253471}: escúchale",
 
-	-- Step 23: Liranne
-	-- {quest:93568} Partially Digested Collar · {npc:255385} Liranne
-	["A Prowler gave up a {quest:93568}: {npc:255385}, north of the temple, knows whose it was."] = "Un merodeador soltó un {quest:93568}: {npc:255385}, al norte del templo, sabe de quién era.",
+	-- Step 23: Prowlers: Partially Digested Collar
+	-- {item:259461} Partially Digested Collar
+	-- plural, as words: Prowlers = {npc:255207} Prowler
+	["Prowlers: {item:259461}"] = "",
+	-- {area:16678} Evenshade's Overlook · {npc:255385} Liranne · {item:259461} Partially Digested Collar
+	-- plural, as words: Prowlers = {npc:255207} Prowler · Nascent Pylon Protectors = {npc:276401} Nascent Pylon Protector
+	["Optional: Prowlers (levels 41-43) roam the slopes south-east of {area:16678} toward {npc:255385} and usually drop a {item:259461} within one or two kills. Keep clear of the elite Nascent Pylon Protectors that wander the road."] = "",
+	-- {item:259461} Partially Digested Collar
+	-- plural, as words: Prowlers = {npc:255207} Prowler
+	["{item:259461}, from Prowlers"] = "",
 
-	-- Step 24: The temple: Magister Kirandis
+	-- Step 24: Liranne
+	-- {npc:255385} Liranne · {npc:255207} Prowler
+	["{npc:255385}, north of the temple, knows whose collar the {npc:255207} carried."] = "",
+
+	-- Step 25: The temple: Magister Kirandis
 	-- {npc:254656} Magister Kirandis
 	["The temple: {npc:254656}"] = "El templo: {npc:254656}",
 	-- {npc:254656} Magister Kirandis · {npc:254578} Mithera · {quest:93341} Forlorn Gardens
 	["{npc:254656} waits inside the temple. Then {npc:254578}, on the temple's eastern side, has work in the {quest:93341}."] = "{npc:254656} espera dentro del templo. Después, {npc:254578}, en el lado este del templo, tiene trabajo en {quest:93341}.",
 
-	-- Step 25: The Forlorn Gardens: the pedestal
+	-- Step 26: The Forlorn Gardens: the pedestal
 	-- {quest:93341} Forlorn Gardens
 	["The {quest:93341}: the pedestal"] = "{quest:93341}: el pedestal",
 	-- {quest:93341} Forlorn Gardens
 	["East of the temple the {quest:93341} have run wild, and their plants attack on sight. Examine the pedestal at the gardens' southern end."] = "Al este del templo, {quest:93341} se han vuelto salvajes y sus plantas atacan nada más verte. Examina el pedestal del extremo sur de los jardines.",
 
-	-- Step 27: The Forlorn Gardens
+	-- Step 28: The Forlorn Gardens
 	-- {quest:93341} Forlorn Gardens
 	["The {quest:93341}"] = "{quest:93341}",
 	-- {npc:254674} Woodwyrd · {area:2100} Maraudon
 	-- plural, as words: Rowdy Roses = {npc:254566} Rowdy Rose · Terrible Tulips = {npc:254567} Terrible Tulip · Malevolent Marigolds = {npc:254572} Malevolent Marigold · Nascent Pylon Protectors = {npc:276401} Nascent Pylon Protector
 	["Rowdy Roses and Terrible Tulips grow all over the gardens; the Malevolent Marigolds keep to the northern part. {npc:254674}, the treant in the middle of the gardens, has a request of his own that needs water from {area:2100}, a dungeon: this guide leaves it.\nThe Shen'dralar who wander the gardens are neutral, like the temple's guards: leave them be and pull the flowers away from them. Careful: Nascent Pylon Protectors (elites, 43) wander the zone's middle, the gardens too: keep clear of them."] = "Las Rosas alborotadoras y los Tulipanes terribles crecen por todos los jardines; las Caléndulas malévolas se quedan en la parte norte. {npc:254674}, el antárbol del centro de los jardines, tiene su propio encargo, que requiere agua de {area:2100}, una mazmorra: esta guía lo deja.\nLos Shen'dralar que deambulan por los jardines son neutrales, como los guardias del templo: déjalos en paz y aparta las flores de ellos para atraerlas. Cuidado: los Protectores de pilón nacientes (élites, 43) deambulan por el centro de la zona, también por los jardines: mantente lejos de ellos.",
 
-	-- Step 28: Mithera
+	-- Step 29: Mithera
 	-- {npc:255486} Historian Biraxas · {npc:254656} Magister Kirandis · {npc:252711} Decrepit Pylon Protector
 	["{npc:255486}, inside the temple, has a task for you now that you have met {npc:254656}: the heart of a {npc:252711} (42-43, not elite), a short ride back up the road north."] = "{npc:255486}, dentro del templo, tiene una tarea para ti ahora que conoces a {npc:254656}: el corazón de un {npc:252711} (42-43, no élite), un poco más arriba por el camino al norte.",
 
-	-- Step 29: A Heart of Crystal
+	-- Step 30: A Heart of Crystal
 	["The west face of the western pylon, where it was repaired, is the quiet side. Elite patrols pass on the road, and the Protectors stand in groups around the east side."] = "",
 
-	-- Step 31: Mana Mania
+	-- Step 32: Mana Mania
 	-- {item:286648} Depleted Crystal Heart · {npc:264149} Unstable Mana Rift · {npc:276401} Nascent Pylon Protector
 	["The {item:286648} goes into an {npc:264149} on the road north of the temple. The {npc:276401} that comes out is an elite (level 43) but comes alone: most players in our recordings killed it without a group, from level 41 up."] = "",
 
-	-- Step 32: Shadowprey Village
-	-- {zone:2652} Shen'dralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:2408} Shadowprey Village · {area:1637} Orgrimmar · {zone:1444} Feralas · {area:1099} Camp Mojache
-	["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {area:1637} back to {area:1099}."] = "",
+	-- Step 33: Shadowprey Village
+	-- {zone:2652} Shen'dralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:2408} Shadowprey Village · {area:1637} Orgrimmar · {zone:1444} Feralas · {area:1099} Camp Mojache · {zone:1445} Dustwallow Marsh
+	["{zone:2652} is done. Ride back north through the {area:2657} and west along {area:405}'s southern edge to {area:2408} and fly to {area:1637}: the next guide picks up there, with the {zone:1444} guide's hand-ins. Keep your hearthstone (bound at {area:1099}): the next guide uses it to get from {zone:1445} back to {area:1099}."] = "",
 	-- {area:2408} Shadowprey Village
 	["{area:2408} flight master"] = "Maestro de vuelo de {area:2408}",
 
-	-- Step 33: Back to your route
+	-- Step 34: Back to your route
 	["Back to your route"] = "De vuelta a tu ruta",
 	-- {zone:2652} Shen'dralas · {zone:1444} Feralas · {area:2657} Valley of Bones · {area:405} Desolace · {area:1108} Forgotten Coast · {area:1116} Feathermoon Stronghold
 	["{zone:2652} is done. Your {zone:1444} guide picks up from here: ride back north through the {area:2657}, west along {area:405}'s southern edge and south into {zone:1444}, to the dock on the {area:1108} where the boat crosses to {area:1116}."] = "{zone:2652} terminado. Tu guía de {zone:1444} continúa desde aquí: vuelve al norte por {area:2657}, al oeste por el borde sur de {area:405} y al sur hacia {zone:1444}, hasta el muelle de {area:1108}, donde el barco cruza a {area:1116}.",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["A Prowler gave up a {quest:93568}: {npc:255385}, north of the temple, knows whose it was."] = "Un merodeador soltó un {quest:93568}: {npc:255385}, al norte del templo, sabe de quién era.",
 	-- ["East along the valley road to the eastern pylon and repair it the same way, a {npc:252711} first, coming in from the west: {npc:253527} (level 43, elite) and his bodyguards hold the south side of the quilboar camp, and a Corpsefeeder (level 45, elite) walks the road."] = "Ve al este por el camino del valle hasta el pilón oriental y repáralo igual, primero un {npc:252711}, entrando desde el oeste: {npc:253527} (nivel 43, élite) y sus guardaespaldas ocupan el lado sur del campamento jabaespín, y un Devoracadáveres (nivel 45, élite) recorre el camino.",
 	-- ["East through the valley to the strange crystal on its pedestal: clicking it starts {quest:92914}. The Decrepit Pylon Protectors (levels 42-43) around it are the mana elementals that guard it. Corpsefeeders (level 45, elite) roam the valley east of here."] = "Ve al este por el valle hasta el extraño cristal sobre su pedestal: al hacer clic en él empieza {quest:92914}. Los Protectores de pilón decrépitos (niveles 42-43) que lo rodean son los elementales de maná que lo guardan. Los Devoracadáveres (nivel 45, élite) deambulan por el valle al este de aquí.",
 	-- ["New in Forever: if a step is wrong, tell us on Polestar's Discord or GitHub and name the step.\nThe Outcast Necromancers and the Magram Necromancers of the valley drop a {quest:93644} whose writer lives in {zone:2652}: players got it within a few kills. The Magram centaurs leave you be until you attack; the Magram Necrokhans among them (level 45) are elites: leave them be.\nThe Gelkis and Magram centaurs have {area:2657} quest chains of their own, worth about 20,000 to 30,000 more experience, but each chain asks for Honored with its clan. The two clans are rivals, so work for one of them: the Gelkis and Magram Centaur Reputation guide, under Reputation, shows how."] = "Nuevo en Forever: si un paso está mal, avísanos en el Discord o GitHub de Polestar e indica el paso.\nLos Necrománticos parias y los Necrománticos Magram del valle sueltan {quest:93644}, cuyo autor vive en {zone:2652}: a los jugadores les salió en pocas muertes. Los centauros Magram no te atacan hasta que los atacas; los Necrokhans Magram que hay entre ellos (nivel 45) son élite: déjalos en paz.\nLos centauros Gelkis y Magram tienen sus propias cadenas de misiones en {area:2657}, que dan unos 20.000 a 30.000 de experiencia más, pero cada cadena pide Honorable con su clan. Los dos clanes son rivales, así que trabaja para uno de ellos: la guía de Reputación de los centauros Gelkis y Magram, en Reputación, explica cómo.",

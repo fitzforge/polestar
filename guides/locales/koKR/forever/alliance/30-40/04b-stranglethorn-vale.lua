@@ -10,24 +10,27 @@ return {
 	["For characters of 35 to 36, but several quests here are level 37-38: on purpose, for their experience. The water elementals are 36-37: pull them one at a time."] = "35~36레벨 캐릭터용이지만, 여기 퀘스트 몇 개는 37-38레벨입니다. 경험치를 위해 일부러 넣었습니다. 물의 정령은 36-37레벨이니 하나씩 끌어오세요.",
 
 	-- Step 1: Collin Mauren
+	-- {npc:4078} Collin Mauren · {object:2164} Slaughtered Lamb · {object:2101} Mage Quarter
+	["{npc:4078} is in the {object:2164}, in the {object:2101}."] = "",
 	-- {object:2164} Slaughtered Lamb
 	["In the {object:2164}, if you still carry it"] = "",
 
-	-- Step 2: Fly to Darkshire
+	-- Step 2: Kimberly Grant
+	-- {npc:11827} Kimberly Grant · {object:28027} Dwarven District · {object:2096} Trade District · {zone:1453} Stormwind
+	["{npc:11827} stands in the {object:28027} / {object:2096} side of {zone:1453}."] = "",
+	-- {npc:11827} Kimberly Grant · {quest:98156} Packaged Pristine Pelts · {area:489} Thalanaar
+	["{npc:11827}: {quest:98156} from {area:489}"] = "",
+
+	-- Step 3: Class training
+	["Class training"] = "직업 수련",
+	-- {object:2096} Trade District · {object:2100} Old Town · {object:2101} Mage Quarter · {npc:5504} Sheldras Moontree · {zone:1455} Ironforge
+	["Your level 34 ranks: the class trainers stand around the {object:2096}, {object:2100}, the Cathedral and the {object:2101}; {npc:5504}, the druid trainer, stands north-west of the {object:2101}. Shamans train in {zone:1455}, later in 30-40."] = "",
+
+	-- Step 4: Fly to Darkshire
 	-- {area:42} Darkshire
 	["Fly to {area:42}"] = "{area:42}(으)로 날아가세요",
 	-- {zone:1453} Stormwind
 	["{zone:1453} flight master"] = "{zone:1453} 비행 조련사",
-
-	-- Step 3: Clerk Daltry
-	-- {npc:267} Clerk Daltry · {area:42} Darkshire · {npc:661} Jonathan Carevin
-	["{npc:267} works in {area:42}'s town hall, a short walk from the flight master; {npc:661} stands just east of it."] = "",
-	-- {npc:661} Jonathan Carevin · {area:121} Tranquil Gardens Cemetery · {zone:1435} Swamp of Sorrows
-	["{npc:661}: the evidence lies in the {area:121}, on the next guide's way to the {zone:1435}: keep it"] = "",
-
-	-- Step 4: Clerk Daltry
-	-- {npc:267} Clerk Daltry · {area:42} Darkshire · {npc:661} Jonathan Carevin
-	["{npc:267} works in {area:42}'s town hall; {npc:661} stands just east of it."] = "{npc:267}은(는) {area:42} 시청에서 일하고, {npc:661}은(는) 그 바로 동쪽에 서 있습니다.",
 
 	-- Step 5: Stranglethorn Vale
 	-- {zone:1434} Stranglethorn Vale
@@ -42,6 +45,8 @@ return {
 	-- Step 7: Nesingwary's Expedition
 	-- {npc:717} Ajeck Rouack
 	["South along the road: the hunters' tents stand just west of it. {npc:717} and Hemet gave you these on the first loop: take them now only if you didn't."] = "길을 따라 남쪽으로 가세요. 사냥꾼들의 천막은 길 바로 서쪽에 있습니다. {npc:717}와(과) 헤멧이 첫 번째 순회에서 이 퀘스트들을 주었습니다. 받지 않았을 때만 지금 수락하세요.",
+	-- {npc:715} Hemet Nesingwary · {zone:1441} Thousand Needles
+	["{npc:715}, from {zone:1441}"] = "{zone:1441}에서 온 {npc:715}",
 	-- {npc:717} Ajeck Rouack · {npc:729} Sin'Dall
 	["{npc:717}. Keep it for the later visit if you skip {npc:729} on the raptor hill."] = "",
 	-- {npc:715} Hemet Nesingwary
@@ -75,11 +80,7 @@ return {
 	-- {item:2006} The Second Troll Legend · {object:58} Gri'lek the Wanderer
 	["{item:2006}: {object:58}; underwater"] = "",
 
-	-- Step 12: Water Elementals
-	-- plural, as words: Lesser Water Elementals = {npc:691} Lesser Water Elemental
-	["The haunted island lies just off the shore west of the second tablet: the Lesser Water Elementals rise from the water around it."] = "유령이 출몰하는 섬은 두 번째 석판 서쪽 해안 바로 앞에 있습니다. 하급 물의 정령이 섬 주변 물속에서 솟아오릅니다.",
-
-	-- Step 13: The Ruins of Zul'Kunda
+	-- Step 12: The Ruins of Zul'Kunda
 	-- {area:102} Ruins of Zul'Kunda
 	["The {area:102}"] = "{area:102}",
 	-- {npc:268992} Zimmix Sputterspark · {item:277957} Primitive Key
@@ -90,13 +91,17 @@ return {
 	-- {item:277957} Primitive Key
 	["{item:277957}, from the Bloodscalp trolls"] = "{item:277957}, 피투성이부족 트롤에게서",
 
-	-- Step 14: Escort Zimmix Sputterspark
+	-- Step 13: Escort Zimmix Sputterspark
 	-- {npc:268992} Zimmix Sputterspark
 	["Escort {npc:268992}"] = "{npc:268992} 호위",
 	-- {npc:268992} Zimmix Sputterspark · {npc:4631} Wharfmaster Lozgil · {area:35} Booty Bay
 	["Lead {npc:268992} out of the ruins and keep him alive: {npc:4631} in {area:35} takes the news at the end of this loop."] = "{npc:268992}을(를) 폐허 밖으로 데려가 살려 두십시오: 이 순회가 끝날 때 {area:35}의 {npc:4631}이(가) 소식을 받습니다.",
 	-- {npc:4631} Wharfmaster Lozgil · {area:35} Booty Bay
 	["For {npc:4631} in {area:35}, at the end of this loop"] = "이 경로 끝에 {area:35}의 {npc:4631}에게",
+
+	-- Step 14: Water Elementals
+	-- plural, as words: Lesser Water Elementals = {npc:691} Lesser Water Elemental
+	["South-west off the shore to the haunted island: the Lesser Water Elementals (36-37) rise from the water around it. Pull them one at a time."] = "",
 
 	-- Step 15: Sin'Dall on the raptor hill
 	-- {npc:729} Sin'Dall
@@ -112,7 +117,7 @@ return {
 	["The Lashtail raptors"] = "채찍꼬리랩터",
 	-- {quest:187} Tiger Mastery · {npc:729} Sin'Dall
 	-- plural, as words: Lashtail Raptors = {npc:686} Lashtail Raptor
-	["East from the ruins, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "",
+	["East from the coast, hunt Lashtail Raptors around the hill south-west of Nesingwary's camp. If you have {quest:187}, are at least 36 and see {npc:729} (37) alone, you can take her paw here or leave the hunt for your next visit."] = "",
 
 	-- Step 17: Ajeck Rouack
 	-- {npc:717} Ajeck Rouack
@@ -163,6 +168,10 @@ return {
 	["\"Sea Wolf\" MacKinley, on the top floor"] = "",
 	-- {npc:4631} Wharfmaster Lozgil
 	["{npc:4631}, on the docks"] = "{npc:4631}, 부두 위",
+	-- {npc:4631} Wharfmaster Lozgil · {quest:1180} Goblin Sponsorship · {area:392} Ratchet
+	["{npc:4631}: {quest:1180} from {area:392}"] = "",
+	-- {npc:4631} Wharfmaster Lozgil · {npc:2496} Baron Revilgaz
+	["{npc:4631}: for {npc:2496}, upstairs in the tavern"] = "",
 
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["East from the ruins to the hilltop south-west of Nesingwary's camp: the Lashtail Raptors run in the jungle around it. Leave {npc:729}, the great tiger (37) on the hilltop, to the 40-50 Stranglethorn guide: you're about 35 here. Then on to the hunters' tents."] = "폐허에서 동쪽으로 네싱워리 야영지 남서쪽 언덕 꼭대기로 가세요. 채찍꼬리랩터가 그 주변 밀림을 뛰어다닙니다. 언덕 꼭대기의 거대한 호랑이 {npc:729}(37)은(는) 40-50 가시덤불 골짜기 가이드로 남겨 두세요. 지금은 약 35레벨입니다. 그다음 사냥꾼들의 천막으로 가세요.",
@@ -176,7 +185,9 @@ return {
 	-- ["South from the compound to {area:37}: the Venture Co. Geologists in the camps on its shore carry the Tumbled Crystals, and the Shadowmaw Panthers prowl stealthed in the jungle south and east of it."] = "주둔지에서 남쪽의 {area:37}(으)로 가세요. 호숫가 야영지의 투자개발회사 지질학자가 연마된 수정을 가지고 있으며, 어둠아귀 표범은 호수 남쪽과 동쪽 밀림에서 은신한 채 어슬렁거립니다.",
 	-- ["South from the compound to {area:37}: the Venture Co. Geologists in the camps on its shore carry the Tumbled Crystals. Careful: Venture Co. Agents (39) walk among them: take the Geologists on the camps' edges, one at a time. Shadowmaw Panthers (37-38) prowl stealthed in the jungle south and east of the lake: keep to the shore camps."] = "주둔지에서 남쪽의 {area:37}(으)로 가세요. 호숫가 야영지의 투자개발회사 지질학자가 연마된 수정을 가지고 있습니다. 주의: 투자개발회사 요원(39)이 그 사이를 돌아다니니 야영지 가장자리의 지질학자를 하나씩 잡으세요. 그림자퓨마(37-38)가 호수 남쪽과 동쪽 밀림에서 은신한 채 어슬렁거리니 호숫가 야영지에 머무르세요.",
 	-- ["The Skullsplitter trolls hold the ruins east of the road between Nesingwary and {object:3202}."] = "백골가루부족 트롤은 네싱워리와 {object:3202} 사이 길 동쪽의 폐허를 차지하고 있습니다.",
+	-- ["The haunted island lies just off the shore west of the second tablet: the Lesser Water Elementals rise from the water around it."] = "유령이 출몰하는 섬은 두 번째 석판 서쪽 해안 바로 앞에 있습니다. 하급 물의 정령이 섬 주변 물속에서 솟아오릅니다.",
 	-- ["West across the jungle to the troll ruins: each holds one stone tablet of the troll legends, the first two in the ruins south-west of Nesingwary's camp, the last two on the hill in the north-west."] = "밀림을 가로질러 서쪽의 트롤 폐허로 가세요. 폐허마다 트롤 전설이 새겨진 석판이 하나씩 있습니다. 처음 두 개는 네싱워리 야영지 남서쪽 폐허에, 마지막 두 개는 북서쪽 언덕에 있습니다.",
+	-- ["{npc:267} works in {area:42}'s town hall; {npc:661} stands just east of it."] = "{npc:267}은(는) {area:42} 시청에서 일하고, {npc:661}은(는) 그 바로 동쪽에 서 있습니다.",
 	-- ["{npc:715}, if 30-40/04 didn't give it: the Lashtail Raptors, after the jungle ruins"] = "{npc:715}, 30-40/04에서 받지 않았다면: 채찍꼬리랩터, 밀림 폐허 다음에",
 	-- ["{npc:717}, if 30-40/04 didn't give it: {npc:729}, in the 40-50 Stranglethorn guide"] = "{npc:717}, 30-40/04에서 받지 않았다면: {npc:729}, 40-50 가시덤불 골짜기 가이드에서",
 	-- ["{npc:718}: the Shadowmaw Panthers prowl around {area:37}, after {area:101}"] = "{npc:718}: 어둠아귀 표범은 {area:101} 이후 {area:37} 주변을 어슬렁거립니다",

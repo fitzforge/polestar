@@ -3,7 +3,7 @@ guide forever/alliance/human/01-elwynn-forest
 title Elwynn Forest
 faction Alliance
 race Human
-levels 1-11
+levels 1-12
 zone Elwynn Forest
 next forever/alliance/02-westfall
 
@@ -27,7 +27,7 @@ step Northshire Abbey
 
 step Wolves
   tip Young Wolves and Timber Wolves roam the fields right around the Abbey.
-  collect 750 quest 33                        -- Tough Wolf Meat
+  collect 750 quest 33 @46.66,39.39 map 1429 -- Tough Wolf Meat
 
 step Deputy Willem
   tip Mages: Khelden Bremen, the mage trainer, stands upstairs in the Abbey: take the stairs inside, the arrow cannot tell the floors apart.

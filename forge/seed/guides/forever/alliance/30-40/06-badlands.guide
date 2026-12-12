@@ -2,23 +2,52 @@
 guide forever/alliance/30-40/06-badlands
 title Badlands
 faction Alliance
-levels 37-38
+levels 41-42
 zone Badlands
-next forever/alliance/30-40/06b-desolace
+next forever/alliance/40-50/01b-riverglades
 
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
 # Split 2026-11-13 (0.4.0 route audit, Refs #2025): this guide is the Badlands loop, ending in Thelsamar with Ghak
-# Healtouch's hand-in; Desolace's south loop that used to follow it is 30-40/06b-desolace, the default next guide.
+# Healtouch's hand-in, and hands on to 30-40/06b-desolace for Desolace's south loop before 40-50/01-stranglethorn-vale.
 # The Riverglades come later in the route (40-50/01b-riverglades, after Stranglethorn Vale), at the level of their port
 # and Western Front.
 # Level tidy (0.4.0): Scrounging's scrap (733) comes from the Dustbelcher Ogres (38-39) west of Agmond's End, away from the
 # Maulers and Shamans (41-43) further south-west; Lotwil's last test, the Bracers of Rock Binding (712, Greater Rock
 # Elementals 42-44), is left out of the solo route, and with it Lucien Tosselwrench's trade (716), which needs it.
-# Safety Checks (97617): Dorgaron gives it at the foot of the pass; the artifacts and the helmet come from the Shadowforge
-# diggers and the Stonevault Bonesnappers this guide already fights, and the Pristine Mattock, which lies among Agmond's
-# End's Stonevault Shamans (40-41) beside Murdaloc (42), waits for 40-50/02-badlands, which hands it in on its way north.
+# Since 2026-12-11: Agmond's End's Stonevault trogg combat (Indurium 1108, Murdaloc's Bonesnappers 739, and Safety Checks'
+# remaining Unstudied Artifacts 97617 against level 39-41 troggs) waits for 40-50/02-badlands, which already works
+# Agmond's End at 43-44 and hands 1108 in to Martek there. Hammertoe's Digsite still takes Dorgaron's helmet and
+# Shadowforge artifacts, and Battered Dwarven Skeleton hands in 738 and opens 739 for that later pass.
+
+step Fly to Thelsamar
+  when !zone "Loch Modan"
+  when !zone "Badlands"
+  when !zone "Dun Morogh"
+  when taxi "Thelsamar"
+  tip Fly to Thelsamar in Loch Modan.
+  fly "Thelsamar"
+  zone Loch Modan
+
+step To Thelsamar
+  when !zone "Loch Modan"
+  when !zone "Badlands"
+  zone Loch Modan
+  tip Follow the road east through Dun Morogh and the tunnel into Loch Modan to Thelsamar.
+  goto 37.1,49.4 "Thelsamar"
+
+step Thelsamar
+  zone Loch Modan
+  getfp "Thelsamar"
+  sethome "Stoutlager Inn"
+  accept 2500                         -- Ghak Healtouch, below ground
+
+step Prospector Ironband
+  zone Loch Modan
+  tip South-east along the loch to Ironband's dig site, right on the way to the Badlands pass.
+  turnin 707                          -- Prospector Ironband, from Ironforge
+  accept 738                          -- Prospector Ironband
 
 step Into Badlands
   zone Badlands
@@ -31,7 +60,7 @@ step Dorgaron
 
 step Badlands
   zone Badlands
-  goto 53.4,43.4 "Badlands"
+  goto 53.4,43.4 "Hammertoe's Digsite"
 
 # ---------------------------------------------------------------- Hammertoe's Digsite
 
@@ -66,27 +95,20 @@ step Hammertoe's Digsite
 step Valley of Fangs
   tip Martek and Rigglefuzz camp together in the Valley of Fangs, in the middle of the Badlands.
   turnin 1106                         -- Martek the Exiled
-  accept 1108
+  accept 1108                         -- Keep it: Agmond's End's Stonevault troggs (39-41) wait for the 40-50 Badlands visit
   accept 703                          -- Rigglefuzz
-  accept 705                          -- The clams lie on Stranglethorn's north-west coast, in the next guide: keep it
 
 step Agmond's End
-  tip The battered skeleton lies just east of the ogres, at the edge of the Stonevault trogg camp; the Bonesnappers and Shamans around it drop the flakes. Theldurin sits by the ruined camp further south.
+  tip The battered skeleton lies at the outer edge of Agmond's End: turn in Find Agmond and take Murdaloc for the 40-50 Badlands visit without pulling the Stonevault troggs (39-41) deeper in the camp. Theldurin sits by the ruined camp further south.
   turnin 738                          -- Battered Dwarven Skeleton
+  accept 739                          -- Keep it: Murdaloc and the Bonesnappers wait for the 40-50 Badlands visit
 
-step Agmond's End: kill these as you meet them
+step Buzzards east of Agmond's End
   zone Badlands
-  tip Buzzards circle the plain to the east. Careful: the Dustbelcher Maulers, Shamans and Wyrmhunters (40-43) camp far to the south-west: leave them.
-  tip The battered skeleton lies at the edge of the Stonevault trogg camp; Murdaloc, Agmond's killer, walks among the Bonesnappers.
-  tip Careful: the Stonevault Bonesnappers are 39-40 and the Shamans 40-41, a level or two over you here: pull them from the camp's edge, one at a time.
+  tip Buzzards circle the plain east of Agmond's End. Careful: the Dustbelcher Maulers, Shamans and Wyrmhunters (40-43) camp far to the south-west: leave them.
   tip Careful: Dustbelcher Lords are level 44-45. They use Battle Shout and Demoralizing Shout, and below 50% health they call for help from allies within 15 yd. Seven of them stand about 750 yd south of Kargath.
   collect 3404 quest 703              -- Buzzard Wing
   collect 7847 quest 2500 @50.0,60.0 map 1418 -- Buzzard Gizzard, if you still need one: the Buzzards east of Agmond's End drop it only rarely
-  accept 739                          -- Battered Dwarven Skeleton
-  note Murdaloc himself (42) walks among the Bonesnappers: leave him for the later Badlands guide at 43, and kill the Bonesnappers for this quest now.
-  collect 5797 quest 1108             -- Indurium Flake
-  kill 2893 quest 739                 -- Stonevault Bonesnapper
-  collect 278402 quest 97617          -- Unstudied Artifact, from the Shadowforge diggers and the Bonesnappers
 
 step Theldurin the Lost
   when group 709
@@ -116,9 +138,7 @@ step The Ancient Chest
   collect 4631 quest 709              -- Tablet of Ryun'eh; below ground
 
 step Valley of Fangs
-  tip Martek and Rigglefuzz camp in the Valley of Fangs, on the road between Uldaman and Agmond's End.
-  turnin 1108                         -- Martek the Exiled
-  accept 1137                         -- For Fizzle Brassbolts at the Mirage Raceway: the Tanaris guide passes him at 45, keep it
+  tip Rigglefuzz camps in the Valley of Fangs, on the road between Uldaman and Agmond's End.
   turnin 703                          -- Rigglefuzz
 
 step Sigrun Ironhew
@@ -129,7 +149,7 @@ step Theldurin the Lost
   when group 709
   tip Head south to Agmond's End.
   turnin 709
-  accept 727                          -- for Gerrig Bonegrip in Ironforge: keep it
+  accept 727                          -- To Ironforge for Yagyin's Digest: for Gerrig Bonegrip in Ironforge, keep it
 
 step Rock Elementals
   tip The Rock Elementals roam south-east of Lotwil; Giant Buzzards and Elder Crag Coyotes share the plain to their west. Careful: a Malevolent Mirage, a level 42 elite, drifts about the Dustbowl: give it a wide berth.

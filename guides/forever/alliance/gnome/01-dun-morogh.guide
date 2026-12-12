@@ -255,7 +255,7 @@ step Dun Morogh: kill these as you meet them
   zone Dun Morogh
   tip Crag Boars and Young Black Bears roam the fields from Rumbleshot's camp north-east to Kharanos and the depot: kill them on the walk back.
   collect 6952 quest 317.2                    -- Thick Bear Fur
-  collect 2886 quest 384.1                    -- Crag Boar Rib
+  collect 2886 quest 384.1 @36.4,54.2 map 1426 era -- Crag Boar Rib: Crag Boars and Large Crag Boars north-west of Kharanos
   collect 769 quest 317.1                     -- Chunk of Boar Meat
 
 step Mountaineer Dolf
@@ -592,7 +592,7 @@ step The west hills and the Algaz Station
   collect 3110 quest 416.1                    -- Tunnel Rat Ear: Tunnel Rat kobolds
   collect 3172 quest 418.1                    -- Boar Intestines: Mountain Boars
   collect 3173 quest 418.2                    -- Bear Meat: Elder Black Bears
-  collect 3174 quest 418.3                    -- Spider Ichor: Forest Lurkers
+  collect 3174 quest 418.3 @27.7,41.9 map 1432 era -- Spider Ichor: Forest Lurkers west of Thelsamar
   turnin 1339                                 -- Mountaineer Stormpike
   accept 307
   accept 1338                                 -- Furen Longbeard in Stormwind takes it
@@ -618,7 +618,11 @@ step Thelsamar
 step The Reagent Pouch
   zone Loch Modan
   only Shaman
+  loop
   tip South down the road past the tunnel post into Stonesplinter Valley: the Stonesplinter Seers (level 13-14) stand among the troggs in its middle. Stay out of the far south end, where Shamans and Bonesnappers (level 15-16) camp, and keep clear of Headsplitter (15) on his walk. The Seers come with other troggs and cast from range: pull one at a time.
+  goto 36.8,77.8
+  goto 35.5,80.1
+  goto 34.4,81.8
   collect 6652 quest 94466.2                  -- Reagent Pouch: Stonesplinter Seers
 
 step The Fire Spirit Stone

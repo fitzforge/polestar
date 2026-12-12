@@ -31,7 +31,8 @@ return {
 
 	-- Step 5: Ashenvale Outrunners
 	-- {quest:6503} Ashenvale Outrunners
-	["The night elf {quest:6503} (23-24) stalk the woods south and south-east of the lumber camp; they stealth, so watch for them."] = "{quest:6503} (23-24), des elfes de la nuit, rôdent dans les bois au sud et au sud-est du camp de bûcherons ; elles sont camouflées, restez attentif.",
+	-- plural, as words: Severed Sleepers = {npc:3801} Severed Sleeper
+	["The night elf {quest:6503} (23-24) stalk the woods south-west of the lumber camp; stay west of Sharptalon's patrol and the Severed Sleepers further south-east, and watch for stealthed scouts."] = "",
 
 	-- Step 6: Warsong lumber camp
 	["Warsong lumber camp"] = "Camp de bûcherons chanteguerre",
@@ -67,96 +68,59 @@ return {
 	-- Step 12: Zoram'gar Outpost
 	["Back to the outpost."] = "Retournez à l'avant-poste.",
 
-	-- Step 13: Fly to Thunder Bluff
-	-- {area:1638} Thunder Bluff
-	["Fly to {area:1638}"] = "Volez jusqu'aux {area:1638}",
-	-- {quest:1063} The Elder Crone · {area:1638} Thunder Bluff · {area:2897} Zoram'gar Outpost · {npc:4046} Magatha Grimtotem · {npc:3419} Apothecary Zamah · {npc:2216} Apothecary Lydon · {area:272} Tarren Mill · {zone:1454} Orgrimmar
-	["{quest:1063} first: fly to {area:1638} from the {area:2897} flight master. {npc:4046} and {npc:3419} send you to {npc:2216} in {area:272}, the next guide's base, and {area:1638}'s flight path takes you on to {zone:1454}."] = "{quest:1063} d'abord : volez jusqu'à {area:1638} depuis le maître de vol de {area:2897}. {npc:4046} et l'{npc:3419} vous envoient voir l'{npc:2216} à {area:272}, la base du guide suivant, et le trajet aérien de {area:1638} vous emmène ensuite à {zone:1454}.",
+	-- Step 13: Fly to Orgrimmar
+	-- {area:1637} Orgrimmar
+	["Fly to {area:1637}"] = "Prendre un vol pour {area:1637}",
+	-- {area:1637} Orgrimmar · {area:2897} Zoram'gar Outpost
+	-- was: ["Fly to {area:1637} from the {area:2897} flight master."] = "Volez jusqu'à {area:1637} depuis le maître de vol de {area:2897}."
+	["Fly direct to {area:1637} from the {area:2897} flight master."] = "",
 	-- {area:2897} Zoram'gar Outpost
 	["{area:2897} flight master"] = "Maître de vol de {area:2897}",
 
-	-- Step 14: Fly to Camp Taurajo
-	-- {area:378} Camp Taurajo
-	["Fly to {area:378}"] = "Volez jusqu'à {area:378}",
-	-- {quest:1063} The Elder Crone · {area:378} Camp Taurajo · {area:2897} Zoram'gar Outpost · {zone:1456} Thunder Bluff · {npc:4046} Magatha Grimtotem · {npc:3419} Apothecary Zamah · {npc:2216} Apothecary Lydon · {area:272} Tarren Mill · {zone:1454} Orgrimmar
-	["{quest:1063} first: fly to {area:378} from the {area:2897} flight master and walk on to {zone:1456}. {npc:4046} and {npc:3419} send you to {npc:2216} in {area:272}, the next guide's base, and {zone:1456}'s flight path takes you on to {zone:1454}."] = "{quest:1063} d'abord : volez jusqu'à {area:378} depuis le maître de vol de {area:2897} et continuez à pied jusqu'à {zone:1456}. {npc:4046} et l'{npc:3419} vous envoient voir l'{npc:2216} à {area:272}, la base du guide suivant, et le trajet aérien de {zone:1456} vous emmène ensuite à {zone:1454}.",
-
-	-- Step 15: To Thunder Bluff
-	-- {zone:1456} Thunder Bluff
-	["To {zone:1456}"] = "Vers les {zone:1456}",
-	-- {area:378} Camp Taurajo · {zone:1412} Mulgore · {area:222} Bloodhoof Village · {zone:1456} Thunder Bluff
-	["From {area:378} follow the road west through the gate into {zone:1412}, then north past {area:222} to {zone:1456}; a lift at the foot of the bluffs takes you up."] = "Depuis le {area:378}, suivez la route vers l'ouest et passez la porte vers {zone:1412}, puis allez au nord après {area:222} jusqu'aux {zone:1456} ; un ascenseur au pied des pitons vous fait monter.",
-	-- {zone:1456} Thunder Bluff
-	["{zone:1456}'s central rise"] = "Le plateau central des {zone:1456}",
-
-	-- Step 16: Thunder Bluff
-	-- {npc:2995} Tal · {npc:4046} Magatha Grimtotem · {area:1639} Elder Rise · {npc:3419} Apothecary Zamah · {area:2197} Pools of Vision · {area:1640} Spirit Rise
-	["{npc:2995}, the wind rider master, stands on the central rise: take his flight path if you don't have it. {npc:4046} stands on {area:1639} to the east; {npc:3419} in the {area:2197}, the caves under {area:1640} to the west."] = "{npc:2995}, le maître des coursiers du vent, se tient sur la butte centrale : prenez son trajet aérien si vous ne l'avez pas. {npc:4046} se tient sur {area:1639} à l'est ; l'{npc:3419} dans {area:2197}, les grottes sous {area:1640} à l'ouest.",
-	-- {npc:3419} Apothecary Zamah · {npc:2216} Apothecary Lydon · {area:272} Tarren Mill
-	["{npc:3419}: her note is for {npc:2216} in {area:272}, next guide"] = "{npc:3419} : sa note est pour l'{npc:2216} à {area:272}, guide suivant",
-
-	-- Step 17: Magatha Grimtotem
-	-- {quest:1063} The Elder Crone · {npc:4046} Magatha Grimtotem · {quest:1064} Forsaken Aid · {area:1639} Elder Rise · {npc:3419} Apothecary Zamah · {area:2197} Pools of Vision · {area:1640} Spirit Rise
-	["{quest:1063}'s errand is already with {npc:4046}: take {quest:1064} from her on {area:1639}, for {npc:3419} in the {area:2197}, under {area:1640}."] = "La course de {quest:1063} est déjà chez {npc:4046} : prenez {quest:1064} auprès d'elle sur {area:1639}, pour {npc:3419} dans {area:2197}, sous {area:1640}.",
-
-	-- Step 18: Apothecary Zamah
-	-- {quest:1064} Forsaken Aid · {npc:3419} Apothecary Zamah · {area:272} Tarren Mill · {area:2197} Pools of Vision · {area:1640} Spirit Rise
-	["{quest:1064} is already with {npc:3419}: take her note for {area:272} in the {area:2197}, under {area:1640}."] = "{quest:1064} est déjà chez {npc:3419} : prenez sa note pour {area:272} dans {area:2197}, sous {area:1640}.",
-
-	-- Step 19: Fly to Orgrimmar
-	-- {area:1637} Orgrimmar
-	["Fly to {area:1637}"] = "Prendre un vol pour {area:1637}",
-	-- {npc:2995} Tal · {area:1637} Orgrimmar
-	["Back up to {npc:2995} on the central rise and fly to {area:1637}."] = "Remontez voir {npc:2995} sur la butte centrale et volez jusqu'à {area:1637}.",
-
-	-- Step 20: Fly to Orgrimmar
-	-- {area:1637} Orgrimmar · {area:2897} Zoram'gar Outpost
-	["Fly to {area:1637} from the {area:2897} flight master."] = "Volez jusqu'à {area:1637} depuis le maître de vol de {area:2897}.",
-
-	-- Step 21: Druid trainer
+	-- Step 14: Druid trainer
 	["Druid trainer"] = "Maître des druides",
 	-- {npc:3034} Sheal Runetotem · {zone:1412} Mulgore · {zone:1454} Orgrimmar
 	["{npc:3034} in {zone:1412}; {zone:1454} has no druid trainer"] = "{npc:3034} en {zone:1412} ; {zone:1454} n'a pas de maître des druides",
 
-	-- Step 23: The Binding
+	-- Step 16: The Binding
 	-- {npc:5875} Gan'rul Bloodeye · {object:172960} Cleft of Shadow · {item:6626} Dogran's Pendant
 	["{npc:5875} stands in the {object:172960}. Use {item:6626} on the summoning circle there and defeat the succubus to bind her."] = "{npc:5875} se tient dans {object:172960}. Utilisez le {item:6626} sur le cercle d'invocation qui s'y trouve et vainquez la succube pour la lier.",
 
-	-- Step 24: Shenthul
+	-- Step 17: Shenthul
 	-- {quest:2478} Mission: Possible But Not Probable · {npc:3401} Shenthul · {object:172960} Cleft of Shadow
 	["If you did {quest:2478} with a group, {npc:3401} in the {object:172960} takes it now."] = "Si vous avez fait {quest:2478} en groupe, {npc:3401}, dans {object:172960}, la prend maintenant.",
 	-- {npc:2391} Serge Hinott · {area:272} Tarren Mill
 	["{npc:2391} in {area:272} teaches Poisons: keep it"] = "{npc:2391}, à {area:272}, enseigne les Poisons : gardez la quête",
 
-	-- Step 25: Zeppelin to Undercity
+	-- Step 18: Zeppelin to Undercity
 	-- {zone:1458} Undercity
 	["Zeppelin to {zone:1458}"] = "Zeppelin pour {zone:1458}",
 
-	-- Step 26: Brill
+	-- Step 19: Brill
 	-- {npc:246152} Shari Stilwell · {area:159} Brill
 	["{npc:246152} trains Paladins in {area:159}, a short walk north up the road from the zeppelin towers. Come back down the same road for Silverpine."] = "{npc:246152} entraîne les paladins à {area:159}, à courte distance au nord par la route depuis les tours des zeppelins. Redescendez la même route pour la forêt des Pins argentés.",
 
-	-- Step 27: Morbin Lightbane
+	-- Step 20: Morbin Lightbane
 	-- {area:153} Ruins of Lordaeron · {zone:1458} Undercity · {object:36126} Royal Quarter · {npc:266484} Morbin Lightbane · {npc:10181} Lady Sylvanas Windrunner
 	["For your {area:153} run: the zeppelin lands beside the ruins. Walk into the {zone:1458} through them and down to the {object:36126}: {npc:266484} stands there, near {npc:10181}."] = "Pour votre expédition dans {area:153} : le zeppelin atterrit à côté des ruines. Entrez dans {zone:1458} en les traversant et descendez jusqu'au {object:36126} : {npc:266484} s'y tient, près de {npc:10181}.",
 
-	-- Step 28: Ruins of Lordaeron
+	-- Step 21: Ruins of Lordaeron
 	-- {area:153} Ruins of Lordaeron · {zone:1458} Undercity · {item:268580} Intact Limbs · {npc:266484} Morbin Lightbane · {npc:250660} The Baron · {item:280438} Abominable Head · {npc:2055} Master Apothecary Faranell · {npc:256102} Crest of Lordaeron · {npc:7825} Oran Snakewrithe
 	["The {area:153} is a dungeon for a group of five, about levels 15 to 22, in the ruined city above the {zone:1458}: its portal is in the ruins you walked through.\nInside: every undead can drop {item:268580} for {npc:266484}, so clear as you go. {npc:250660} can drop an {item:280438}, which starts a quest for {npc:2055}, and a {npc:256102} found inside starts one for {npc:7825}: both are in the {zone:1458}, on this route's next stop there."] = "{area:153} est un donjon pour un groupe de cinq, vers les niveaux 15 à 22, dans la ville en ruine au-dessus de {zone:1458} : son portail se trouve dans les ruines que vous avez traversées.\nÀ l'intérieur : chaque mort-vivant peut lâcher des {item:268580} pour {npc:266484}, alors nettoyez au fur et à mesure. {npc:250660} peut lâcher une {item:280438}, qui lance une quête pour {npc:2055}, et un {npc:256102} trouvé à l'intérieur en lance une pour {npc:7825} : tous deux sont à {zone:1458}, lors de la prochaine étape de cet itinéraire là-bas.",
 	-- {quest:92421} Light's Justice · {item:268580} Intact Limbs
 	["{quest:92421}: the {item:268580}, inside"] = "{quest:92421} : les {item:268580}, à l'intérieur",
 
-	-- Step 29: The Sepulcher
+	-- Step 22: The Sepulcher
 	-- {zone:1421} Silverpine Forest · {area:228} The Sepulcher
 	["Out of the ruins, take the road south through Tirisfal into {zone:1421} and on to the {area:228}."] = "En sortant des ruines, prenez la route vers le sud à travers Tirisfal jusqu'à {zone:1421} et continuez jusqu'au {area:228}.",
 
-	-- Step 30: Strange Lockbox
+	-- Step 23: Strange Lockbox
 	-- {area:240} Dead Field · {object:177844} Strange Lockbox · {item:15882} Half Pendant of Aquatic Endurance · {area:228} The Sepulcher
 	["From the zeppelin towers, run south into Silverpine and west past the {area:240} to the coast: the {object:177844} lies at the bottom of very deep water there, beside an air fissure where you can breathe. Watch your breath on the way down. It holds the {item:15882} for Trial of the Sea Lion. Then on to the {area:228}."] = "Depuis les tours du zeppelin, courez vers le sud jusque dans la forêt des Pins argentés et vers l'ouest après le {area:240} jusqu'à la côte : le {object:177844} repose au fond d'une eau très profonde, à côté d'une fissure d'air où vous pouvez respirer. Surveillez votre souffle en descendant. Il contient la {item:15882} pour l'Épreuve du lion de mer. Puis continuez jusqu'au {area:228}.",
 	-- {item:15882} Half Pendant of Aquatic Endurance · {object:177844} Strange Lockbox
 	["{item:15882}, from the {object:177844}"] = "{item:15882}, dans le {object:177844}",
 
-	-- Step 31: The Sepulcher
+	-- Step 24: The Sepulcher
 	-- {area:228} The Sepulcher · {object:177844} Strange Lockbox · {npc:2121} Shadow Priest Allister · {npc:1937} Apothecary Renferrel
 	["Down the road through Silverpine to the {area:228}: from the zeppelin towers, south through Tirisfal; from the {object:177844}, south-east from the coast to the road. {npc:2121} and {npc:1937} stand by the crypt entrance."] = "Descendez la route à travers la forêt des Pins argentés jusqu'au {area:228} : depuis les tours des zeppelins, vers le sud à travers Tirisfal ; depuis le {object:177844}, vers le sud-est depuis la côte jusqu'à la route. {npc:2121} et {npc:1937} se tiennent près de l'entrée de la crypte.",
 	-- {npc:1937} Apothecary Renferrel · {area:272} Tarren Mill
@@ -166,17 +130,17 @@ return {
 	-- {npc:2121} Shadow Priest Allister · {area:233} Ambermill
 	["{npc:2121}: {area:233}'s pendants, on the same roads"] = "{npc:2121} : les pendentifs de {area:233}, sur les mêmes routes",
 
-	-- Step 32: Deathguard Podrig
+	-- Step 25: Deathguard Podrig
 	-- {npc:6389} Deathguard Podrig · {item:16210} Gordon's Crate · {zone:1458} Undercity
 	["{npc:6389} stands just west of the crypt entrance: hand him {item:16210} from the {zone:1458}."] = "{npc:6389} se tient juste à l'ouest de l'entrée de la crypte : remettez-lui {item:16210} venant de {zone:1458}.",
 
-	-- Step 33: High Executor Hadrec
+	-- Step 26: High Executor Hadrec
 	-- {area:236} Shadowfang Keep · {area:287} Hillsbrad · {npc:1952} High Executor Hadrec
 	["For your {area:236} run, at the end of the {area:287} guide: {npc:1952} stands below ground in the crypt."] = "Pour votre expédition dans {area:236}, à la fin du guide de {area:287} : {npc:1952} se tient sous terre, dans la crypte.",
 	-- {npc:1952} High Executor Hadrec
 	["{npc:1952}, below ground"] = "{npc:1952}, sous terre",
 
-	-- Step 34: Silverpine Forest: kill these as you meet them
+	-- Step 27: Silverpine Forest: kill these as you meet them
 	-- {zone:1421} Silverpine Forest
 	["{zone:1421}: kill these as you meet them"] = "{zone:1421} : tuez-les au passage",
 	-- {area:233} Ambermill · {quest:516} Beren's Peril
@@ -184,11 +148,11 @@ return {
 	["South down the road past Pyrewood: Dalaran Watchers and Wizards patrol the roads around {area:233}, and south-west of the town the Ravenclaw Drudgers and Guardians haunt the ruins of {quest:516} in the south-east of the forest. Careful: High Order Mages (30) walk the same roads among the Watchers and Wizards: leave them."] = "Descendez la route vers le sud en passant Bois-du-Bûcher : des Guetteurs et des Sorciers de Dalaran patrouillent sur les routes autour d'{area:233}, et au sud-ouest de la ville les Drudgers et les Gardiens Ravenclaw hantent les ruines de {quest:516}, dans le sud-est de la forêt. Attention : des Mages du Haut ordre (30) parcourent les mêmes routes parmi les Guetteurs et les Sorciers : laissez-les.",
 	["Below ground"] = "Sous terre",
 
-	-- Step 35: Ambermill
+	-- Step 28: Ambermill
 	-- {area:233} Ambermill · {npc:2540} Dalaran Serpent · {npc:2120} Archmage Ataeric
 	["On the roads around {area:233}, step into the town's outskirts: Protectors guard them and Mages the town; both drop pendants. Careful: each Mage (15) fights with a {npc:2540} (15) beside it: pull one Mage at a time from the outskirts. Stay out of the middle, where {npc:2120} (22) stands."] = "Sur les routes autour de {area:233}, avancez jusqu'aux abords du village : les Protecteurs gardent les abords et les Mages le village ; tous deux lâchent des pendentifs. Attention : chaque Mage (15) combat avec un {npc:2540} (15) à ses côtés : attirez un Mage à la fois depuis les abords. Évitez le centre, où se tient l'{npc:2120} (22).",
 
-	-- Step 36: Beren's Peril
+	-- Step 29: Beren's Peril
 	-- {quest:516} Beren's Peril · {npc:1973} Ravenclaw Guardian · {item:271343} Note Scrap · {object:645153} Offering Stone
 	["The Ravenclaw undead haunt the ruins of {quest:516}, east of the road in the south-east of the forest; a {npc:1973} drops the {item:271343} that leads to the {object:645153}.\nAn elite spirit (20) often stands beside the {object:645153}: pull the Ravenclaws away from the stone before you fight them."] = "Les morts-vivants Ravenclaw hantent les ruines de {quest:516}, à l'est de la route, dans le sud-est de la forêt ; un {npc:1973} lâche le {item:271343} qui mène à la {object:645153}.\nUn esprit élite (20) se tient souvent à côté de la {object:645153} : attirez les Ravenclaw loin de la pierre avant de les combattre.",
 	-- {item:271343} Note Scrap · {npc:1973} Ravenclaw Guardian
@@ -199,19 +163,19 @@ return {
 	-- plural, as words: Tortured Souls = {item:271350} Tortured Soul
 	["{item:271350}, from the Tortured Souls among the ruins; below ground"] = "{item:271350}, sur les Âmes torturées parmi les ruines ; sous terre",
 
-	-- Step 37: The Offering of Blood
+	-- Step 30: The Offering of Blood
 	-- {item:210713} Tortured Soul · {object:645153} Offering Stone · {quest:95883} The Tortured Soul
 	["The quest hands you a {item:210713}: use it beside the {object:645153} to offer your blood, then kill the elite spirit that answers.\n{quest:95883} is elite: grouping up is advised."] = "La quête vous remet un {item:210713} : utilisez-le à côté de {object:645153} pour offrir votre sang, puis tuez l'esprit élite qui répond.\n{quest:95883} est élite : il est conseillé de se grouper.",
 	-- {item:210713} Tortured Soul · {object:645153} Offering Stone
 	["{item:210713}, beside the {object:645153}: summons the elite spirit"] = "{item:210713}, à côté de {object:645153} : invoque l'esprit élite",
 
-	-- Step 38: Into Hillsbrad
+	-- Step 31: Into Hillsbrad
 	-- {area:287} Hillsbrad
 	["Into {area:287}"] = "Vers {area:287}",
 	-- {area:285} Southpoint Tower
 	["The road east to {area:285}"] = "La route de l'est vers {area:285}",
 
-	-- Step 39: Southpoint Tower
+	-- Step 32: Southpoint Tower
 	-- {area:287} Hillsbrad · {npc:2214} Deathstalker Lesh · {area:285} Southpoint Tower
 	["Back on the road south. Where it turns east into {area:287}, {npc:2214} waits at {area:285}."] = "De nouveau sur la route vers le sud. Là où elle tourne vers l'est dans {area:287}, {npc:2214} attend à {area:285}.",
 	-- {npc:2214} Deathstalker Lesh · {area:272} Tarren Mill
@@ -220,12 +184,16 @@ return {
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back to the outpost before heading east to Thistlefur."] = "Retour à l'avant-poste avant de partir vers l'est, vers les Crins-de-Chardon.",
 	-- ["Back to {npc:8582}"] = "Retour à {npc:8582}",
+	-- ["Back up to {npc:2995} on the central rise and fly to {area:1637}."] = "Remontez voir {npc:2995} sur la butte centrale et volez jusqu'à {area:1637}.",
 	-- ["Back west to Zoram'gar. {npc:12757} offers King of the Foulweald now; leave it for the next {zone:1440} visit at 26, when the walk east passes the Foulweald."] = "Revenez vers l'ouest jusqu'à Zoram'gar. {npc:12757} propose maintenant Le roi des Vile-sylve ; laissez-la pour la prochaine visite en {zone:1440}, au niveau 26, quand le trajet vers l'est passe par les Vile-sylve.",
 	-- ["East of Ziz, the Venture Company is clear-cutting {area:461}; one of the Operators carries the blueprints. {npc:4276} mines in the small mine on the east side: stay with him while he mines, Venture Co. thugs come for him."] = "À l'est de Ziz, la KapitalRisk rase {area:461} ; l'un des Opérateurs porte les plans. {npc:4276} creuse dans la petite mine du côté est : restez avec lui pendant qu'il mine, des brutes de la KapitalRisk viennent l'attaquer.",
 	-- ["East of Ziz, the Venture Company is clear-cutting {area:461}; one of the Operators carries the blueprints. {npc:4276} mines in the small mine on the east side: stay with him while he mines, Venture Co. thugs come for him.\nCareful: The kobolds arrive in waves. The first wave is melee fighters, and the second adds casters to the mix. Regular mobs in the mine respawn quickly and can join the fight while the waves are coming. A group is recommended."] = "À l'est de Ziz, la KapitalRisk rase {area:461} ; l'un des Opérateurs porte les plans. {npc:4276} creuse dans la petite mine du côté est : restez avec lui pendant qu'il mine, des brutes de la KapitalRisk viennent s'en prendre à lui.\nAttention : les kobolds arrivent par vagues. La première vague est composée de combattants au corps à corps, la seconde y ajoute des lanceurs de sorts. Les monstres normaux de la mine réapparaissent vite et peuvent rejoindre le combat pendant les vagues. Un groupe est recommandé.",
 	-- ["East of Zoram'gar, the Thistlefur furbolgs fill the village and the hills around their hold.\nCareful: A Shaman at 15% health or lower runs off to find help, which can pull extra furbolgs."] = "À l'est de Zoram'gar, les furbolgs Crins-de-chardon remplissent le village et les collines autour de leur repaire.\nAttention : un Chaman à 15 % de vie ou moins fuit chercher de l'aide, ce qui peut attirer des furbolgs en plus.",
 	-- ["Fly from {area:392} to {area:2897} on the {area:331} coast."] = "Volez de {area:392} jusqu'à {area:2897}, sur la côte d'{area:331}.",
+	-- ["Fly to {area:1637} from the {area:2897} flight master."] = "Volez jusqu'à {area:1637} depuis le maître de vol de {area:2897}.",
 	-- ["Fly to {area:1637} to train."] = "Volez jusqu'à {area:1637} pour vous entraîner.",
+	-- ["Fly to {area:1638}"] = "Volez jusqu'aux {area:1638}",
+	-- ["Fly to {area:378}"] = "Volez jusqu'à {area:378}",
 	-- ["Fly to {area:431} and head south down the road to the {area:1703}."] = "Volez jusqu'à {area:431} et descendez la route vers le sud jusqu'à {area:1703}.",
 	-- ["Fly to {area:431} and ride south down the road to the {area:1703}."] = "Volez jusqu'au {area:431} et descendez la route vers le sud jusqu'au {area:1703}.",
 	-- ["Fly to {area:431}: {npc:12837} waits in the inn for news of Ruul."] = "Prenez un vol pour le {area:431} : {npc:12837} attend dans l'auberge des nouvelles de Ruul.",
@@ -235,6 +203,7 @@ return {
 	-- ["Follow the road west to {area:460}."] = "Suivez la route vers l'ouest jusqu'à {area:460}.",
 	-- ["From the {area:380} follow the road north. {npc:8582} stands on the watch tower of the {area:1703} where the road enters {area:331}. Open the {item:16783} he gives you."] = "Depuis la {area:380}, suivez la route vers le nord. {npc:8582} se tient sur la tour de guet de {area:1703}, là où la route entre en {area:331}. Ouvrez la {item:16783} qu'il vous donne.",
 	-- ["From the {area:380} follow the road north. {npc:8582} stands on the watch tower of the {area:1703} where the road enters {zone:1440}. Open the {item:16783} he gives you."] = "Depuis {area:380}, suivez la route vers le nord. {npc:8582} se tient sur la tour de guet du {area:1703}, là où la route entre en {zone:1440}. Ouvrez {item:16783} qu'il vous donne.",
+	-- ["From {area:378} follow the road west through the gate into {zone:1412}, then north past {area:222} to {zone:1456}; a lift at the foot of the bluffs takes you up."] = "Depuis le {area:378}, suivez la route vers l'ouest et passez la porte vers {zone:1412}, puis allez au nord après {area:222} jusqu'aux {zone:1456} ; un ascenseur au pied des pitons vous fait monter.",
 	-- ["Gaea Dirt Mounds"] = "Monticules de poussière de Gaea ({object:177929})",
 	-- ["Gaea Seeds"] = "Graines de Gaea ({item:16205})",
 	-- ["Head back down the {area:1076} to {area:2539}."] = "Redescendez {area:1076} jusqu'à {area:2539}.",
@@ -258,10 +227,12 @@ return {
 	-- ["Sputtervalve in {area:392}: the next guide passes there"] = "Sputtervalve à {area:392} : le prochain guide y passe",
 	-- ["The Gaea Seeds lie in the grass around the southern shore of {area:464}, north of Sun Rock."] = "Les Graines de Gaea ({item:16205}) se trouvent dans l'herbe autour de la rive sud du {area:464}, au nord de Roche-Soleil.",
 	-- ["The Gaea Seeds lie in the grass around the southern shore of {area:464}, north of Sun Rock.\nCareful: Pridewings around the lake can aggro as a linked group."] = "Les Graines de Gaea se trouvent dans l'herbe autour de la rive sud du {area:464}, au nord du Roc-Soleil.\nAttention : les Fièrailes autour du lac peuvent attaquer en groupe lié.",
+	-- ["The night elf {quest:6503} (23-24) stalk the woods south and south-east of the lumber camp; they stealth, so watch for them."] = "{quest:6503} (23-24), des elfes de la nuit, rôdent dans les bois au sud et au sud-est du camp de bûcherons ; elles sont camouflées, restez attentif.",
 	-- ["The road climbs north as the {area:1076}. {quest:1483} has a hut where the road forks east to {area:461}."] = "La route grimpe vers le nord : c'est {area:1076}. {quest:1483} a une cabane là où la route bifurque vers l'est en direction de {area:461}.",
 	-- ["The {npc:12864} patrols the road east of {area:428} toward the {area:430}."] = "{npc:12864} patrouille sur la route à l'est de {area:428}, en direction de {area:430}.",
 	-- ["Thistlefur Hold"] = "Antre des Crins-de-Chardon",
 	-- ["To the {area:1497}"] = "Vers {area:1497}",
+	-- ["To {zone:1456}"] = "Vers les {zone:1456}",
 	-- ["{area:380} flight master"] = "Maître de vol de la {area:380}",
 	-- ["{area:431} flight master"] = "Maître de vol du {area:431}",
 	-- ["{area:431} is just north up the road."] = "{area:431} est juste au nord sur la route.",
@@ -283,6 +254,8 @@ return {
 	-- ["{npc:12837}, inside the inn"] = "{npc:12837}, dans l'auberge",
 	-- ["{npc:12867} stands at the lumber camp. The night elf Outrunners stalk the woods south-east of it; they stealth, so watch for them."] = "{npc:12867} se tient au camp de bûcherons. Les Coursiers elfes de la nuit rôdent dans les bois au sud-est ; ils sont camouflés, alors restez attentif.",
 	-- ["{npc:246344} in {zone:1456}; {zone:1454} has no paladin trainer"] = "{npc:246344} aux {zone:1456} ; {zone:1454} n'a pas de maître des paladins",
+	-- ["{npc:2995}, the wind rider master, stands on the central rise: take his flight path if you don't have it. {npc:4046} stands on {area:1639} to the east; {npc:3419} in the {area:2197}, the caves under {area:1640} to the west."] = "{npc:2995}, le maître des coursiers du vent, se tient sur la butte centrale : prenez son trajet aérien si vous ne l'avez pas. {npc:4046} se tient sur {area:1639} à l'est ; l'{npc:3419} dans {area:2197}, les grottes sous {area:1640} à l'ouest.",
+	-- ["{npc:3419}: her note is for {npc:2216} in {area:272}, next guide"] = "{npc:3419} : sa note est pour l'{npc:2216} à {area:272}, guide suivant",
 	-- ["{npc:3995}, below ground"] = "{npc:3995}, sous terre",
 	-- ["{npc:4198}'s next quest, Ordanus, is on the Alliance side of {area:331}. Skip it."] = "La quête suivante de {npc:4198}, Ordanus, se trouve du côté Alliance d'{area:331}. Passez-la.",
 	-- ["{npc:4198}'s next quest, Ordanus, is on the Alliance side of {zone:1440}. Skip it."] = "La quête suivante de {npc:4198}, Ordanus, se trouve du côté Alliance d'{zone:1440}. Passez-la.",
@@ -290,7 +263,12 @@ return {
 	-- ["{npc:4201}, inside"] = "{npc:4201}, à l'intérieur",
 	-- ["{npc:4276}, below ground"] = "{npc:4276}, sous terre",
 	-- ["{npc:4606} stands in the {object:36070}."] = "{npc:4606} se tient dans {object:36070}.",
+	-- ["{quest:1063} first: fly to {area:1638} from the {area:2897} flight master. {npc:4046} and {npc:3419} send you to {npc:2216} in {area:272}, the next guide's base, and {area:1638}'s flight path takes you on to {zone:1454}."] = "{quest:1063} d'abord : volez jusqu'à {area:1638} depuis le maître de vol de {area:2897}. {npc:4046} et l'{npc:3419} vous envoient voir l'{npc:2216} à {area:272}, la base du guide suivant, et le trajet aérien de {area:1638} vous emmène ensuite à {zone:1454}.",
+	-- ["{quest:1063} first: fly to {area:378} from the {area:2897} flight master and walk on to {zone:1456}. {npc:4046} and {npc:3419} send you to {npc:2216} in {area:272}, the next guide's base, and {zone:1456}'s flight path takes you on to {zone:1454}."] = "{quest:1063} d'abord : volez jusqu'à {area:378} depuis le maître de vol de {area:2897} et continuez à pied jusqu'à {zone:1456}. {npc:4046} et l'{npc:3419} vous envoient voir l'{npc:2216} à {area:272}, la base du guide suivant, et le trajet aérien de {zone:1456} vous emmène ensuite à {zone:1454}.",
+	-- ["{quest:1063}'s errand is already with {npc:4046}: take {quest:1064} from her on {area:1639}, for {npc:3419} in the {area:2197}, under {area:1640}."] = "La course de {quest:1063} est déjà chez {npc:4046} : prenez {quest:1064} auprès d'elle sur {area:1639}, pour {npc:3419} dans {area:2197}, sous {area:1640}.",
+	-- ["{quest:1064} is already with {npc:3419}: take her note for {area:272} in the {area:2197}, under {area:1640}."] = "{quest:1064} est déjà chez {npc:3419} : prenez sa note pour {area:272} dans {area:2197}, sous {area:1640}.",
 	-- ["{quest:1483}, inside"] = "{quest:1483}, à l'intérieur",
 	-- ["{zone:1442}: kill these as you meet them"] = "{zone:1442} : tuez-les au passage",
 	-- ["{zone:1454} flight master"] = "Maître de vol d'{zone:1454}",
+	-- ["{zone:1456}'s central rise"] = "Le plateau central des {zone:1456}",
 }

@@ -19,14 +19,16 @@ return {
 	-- Step 1: Orgrimmar
 	-- {object:172960} Cleft of Shadow · {object:172958} Valley of Honor
 	["From the flight master: the {object:172960}, then the Drag, then the {object:172958}."] = "从飞行管理员处出发：先到{object:172960}，然后穿过暗巷，再到{object:172958}。",
-	-- {npc:7010} Zilzibin Drumlore
-	["{npc:7010}, the Drag"] = "{npc:7010}，在暗巷区",
 	-- {npc:6986} Dran Droffers
 	["{npc:6986}, the Drag"] = "{npc:6986}，在暗巷区",
 	-- {zone:1425} Hinterlands
 	["for the {zone:1425}, around level 49"] = "留到去{zone:1425}时再做，大约49级",
 
-	-- Step 3: Fly to Thunder Bluff
+	-- Step 2: Zilzibin Drumlore
+	-- {npc:7010} Zilzibin Drumlore · {quest:7731} Stinglasher
+	["{npc:7010}, the Drag (catch-up if you already finished {quest:7731})"] = "",
+
+	-- Step 4: Fly to Thunder Bluff
 	-- {area:1638} Thunder Bluff
 	["Fly to {area:1638}"] = "飞往{area:1638}",
 	-- {area:1638} Thunder Bluff · {area:1099} Camp Mojache
@@ -34,41 +36,35 @@ return {
 	-- {zone:1454} Orgrimmar
 	["{zone:1454} flight master"] = "{zone:1454}飞行管理员",
 
-	-- Step 5: Fly to Camp Mojache
-	-- {area:1099} Camp Mojache
-	["Fly to {area:1099}"] = "飞往{area:1099}",
+	-- Step 6: Fly to Brackenwall Village
+	-- {area:496} Brackenwall Village
+	["Fly to {area:496}"] = "飞往{area:496}",
 	-- {zone:1456} Thunder Bluff
 	["{zone:1456} flight master"] = "{zone:1456}飞行管理员",
 
-	-- Step 6: Fly to Camp Mojache
-	-- {area:1099} Camp Mojache · {zone:1444} Feralas · {zone:1446} Tanaris
-	["Fly to {area:1099} (or hearth there, if your hearthstone is ready: it is still bound there from the {zone:1444} & {zone:1446} guide)."] = "飞往{area:1099}（如果炉石可用，也可以直接用炉石过去。按《{zone:1444}和{zone:1446}》指南设的炉石还绑在那里）。",
-
-	-- Step 7: Camp Mojache
-	-- {zone:1425} Hinterlands
-	["for the {zone:1425} owlbeasts, around level 49"] = "留到去{zone:1425}打枭兽时再做，大约49级",
-
-	-- Step 8: Fly to Brackenwall Village
-	-- {area:496} Brackenwall Village
-	["Fly to {area:496}"] = "飞往{area:496}",
-	-- {zone:1444} Feralas · {zone:1446} Tanaris · {area:496} Brackenwall Village
-	["No Muisek vessel to bring Uzer'i (you didn't take the {zone:1444} & {zone:1446} guide's chain): fly from here straight to {area:496}."] = "如果没有灵魂精华容器要带给巫医尤克里（之前没接《{zone:1444}和{zone:1446}》指南里的任务线），就从这里直飞{area:496}。",
-
-	-- Step 9: Fly to Brackenwall Village
-	-- {area:1099} Camp Mojache
-	["{area:1099} flight master"] = "{area:1099}的飞行管理员",
-
-	-- Step 10: Brackenwall Village
-	-- {npc:4500} Overlord Mok'Morokk · {npc:4502} Tharg · {npc:4501} Draz'Zilb · {area:511} Wyrmbog
-	["{npc:4500}, {npc:4502} and {npc:4501} (below ground) are in the village; their quests are for the {area:511} on this trip."] = "{npc:4500}、{npc:4502}和{npc:4501}（在地下）都在村里；他们的任务目标在本次要去的{area:511}。",
+	-- Step 8: Brackenwall Village
+	-- {npc:4500} Overlord Mok'Morokk · {npc:4502} Tharg · {npc:4883} Krak · {npc:4501} Draz'Zilb · {area:511} Wyrmbog
+	-- was: ["{npc:4500}, {npc:4502} and {npc:4501} (below ground) are in the village; their quests are for the {area:511} on this trip."] = "{npc:4500}、{npc:4502}和{npc:4501}（在地下）都在村里；他们的任务目标在本次要去的{area:511}。"
+	["{npc:4500}, {npc:4502}, {npc:4883} and {npc:4501} (below ground) are in the village; their quests are for the Bloodfen raptors and {area:511} on this trip."] = "",
+	-- {npc:4883} Krak · {quest:98192} Skin Careful, Skin Sharp
+	["{npc:4883}: {quest:98192}, Bloodfen raptors on the way south to Mudsprocket"] = "",
 	-- {npc:4501} Draz'Zilb
 	["{npc:4501}, below ground"] = "{npc:4501}：在地下",
 
-	-- Step 11: Dustwallow Marsh
+	-- Step 9: Bloodfen raptors
+	["Bloodfen raptors"] = "",
+	-- {object:2555} Musty Scroll · {area:498} Bloodfen Burrow
+	-- plural, as words: Bloodfen Razormaws = {npc:4356} Bloodfen Razormaw
+	["Ride south-west toward the {object:2555} and Mudsprocket: Bloodfen Razormaws and Lashtails (39-40) roam the marsh around {area:498}."] = "",
+	-- {item:279601} Intact Raptor Hide
+	-- plural, as words: Bloodfen Razormaws = {npc:4356} Bloodfen Razormaw
+	["{item:279601}, from Bloodfen Razormaws and Lashtails"] = "",
+
+	-- Step 10: Dustwallow Marsh
 	-- {object:2555} Musty Scroll
 	["The {object:2555}"] = "{object:2555}",
 
-	-- Step 12: The Musty Scroll
+	-- Step 11: The Musty Scroll
 	-- {object:2555} Musty Scroll
 	["Ride south-west to the {object:2555}."] = "向西南骑行到{object:2555}处。",
 	-- {object:2555} Musty Scroll
@@ -76,16 +72,16 @@ return {
 	-- {area:498} Bloodfen Burrow
 	["Inside {area:498}"] = "进入{area:498}内部",
 
-	-- Step 13: The Musty Scroll
+	-- Step 12: The Musty Scroll
 	-- {object:2555} Musty Scroll
 	["The {object:2555} lies to the south-west."] = "{object:2555}在西南方。",
 
-	-- Step 14: Mudsprocket
+	-- Step 13: Mudsprocket
 	["Mudsprocket"] = "泥链营地",
 	-- {object:2555} Musty Scroll · {area:511} Wyrmbog · {npc:270723} Drazzit Dripvalve · {npc:270727} Gizzix Grimegurgle · {item:280092} Wyrmtail
 	["South-east from the {object:2555} to Mudsprocket, the goblin camp at the {area:511}'s western edge: {npc:270723} and {npc:270727} stand together in the camp. Their whelps, scales and {item:280092} come on the same {area:511} loop as Brackenwall's quests."] = "从{object:2555}向东南前往{area:511}西缘的地精营地泥链营地：{npc:270723}和{npc:270727}一起站在营地里。他们要的雏龙、鳞片和{item:280092}在与蕨墙村任务相同的{area:511}路线上。",
 
-	-- Step 15: The Dragonmurk: kill these as you meet them
+	-- Step 14: The Dragonmurk: kill these as you meet them
 	-- {area:510} The Dragonmurk
 	["{area:510}: kill these as you meet them"] = "{area:510}：沿途遇到就击杀",
 	-- {area:511} Wyrmbog · {item:280092} Wyrmtail
@@ -94,28 +90,29 @@ return {
 	["{npc:4329} walks around {area:510}: look inside the circle on the map"] = "{npc:4329}在{area:510}附近巡逻，请在地图标出的圆圈内寻找",
 	["Below ground"] = "在地下",
 
-	-- Step 16: Mudsprocket
+	-- Step 15: Mudsprocket
 	["Back to Mudsprocket before you ride north."] = "向北骑行之前先回泥链营地。",
 
-	-- Step 17: Brackenwall Village
+	-- Step 16: Brackenwall Village
 	["Ride back north to Brackenwall."] = "向北骑回蕨墙村。",
 
-	-- Step 18: Onyxia's eggs
+	-- Step 17: Onyxia's eggs
 	["Onyxia's eggs"] = "奥妮克希亚的蛋",
 	-- {area:511} Wyrmbog
 	["The Eggs of Onyxia lie in the dragon caves in the {area:511}'s south-east, guarded by the scalebanes; smash five."] = "奥妮克希亚的蛋在{area:511}东南的龙穴里，由火鬃守卫看守；砸碎五个。",
 
-	-- Step 19: Muckshell crabs
+	-- Step 18: Muckshell crabs
 	["Muckshell crabs"] = "污壳龙虾人",
 	-- plural, as words: Muckshell Razorclaws = {npc:4405} Muckshell Razorclaw
 	["On the way back north from the dragon caves, the Muckshell Razorclaws and Pincers (41-44) crowd the shallows just north of the caves; about one in twenty carries the Jeweled Pendant Marg Speaks asks for."] = "从龙洞向北返回时，洞穴正北边不远的浅水区挤满了污壳锐爪龙虾人和污壳钳手龙虾人（41-44级）。约每二十只就有一只带着《玛尔格的嘱托》需要的宝石坠饰。",
 
-	-- Step 20: Level 45.37
-	["Level 45.37"] = "等级 45.37",
-	-- {npc:4500} Overlord Mok'Morokk · {area:511} Wyrmbog · {area:978} Zul'Farrak
-	["{npc:4500}'s challenge, back in Brackenwall, needs a group of three. Alone, grind the Firemane scouts here on the {area:511}'s northern edge to level 45.37 before you ride back north, so you don't come back down for it. Or, with a group, run the {area:978} dungeon instead."] = "回到蕨墙村后，{npc:4500}的挑战需要三人小队。独自一人的话，在向北骑回去之前，就在{area:511}北缘这里击杀火鬃斥候刷到45.37级，免得之后还要专程回来。也可组队挑战{area:978}地下城。",
-	-- {npc:4329} Firemane Scout
-	["grind on {npc:4329}"] = "击杀{npc:4329}刷经验",
+	-- Step 19: Gizmorium Shipping Crate
+	-- {item:5862} Seaforium Booster · {object:20727} Gizmorium Shipping Crate · {area:2240} Mirage Raceway
+	["Just north of the Muckshell shore, loot the {item:5862} from the {object:20727} for Razzeric at {area:2240} (handed in on the next guide)."] = "",
+
+	-- Step 20: Deadmire
+	-- {area:496} Brackenwall Village · {quest:1205} Deadmire · {npc:3441} Melor Stonehoof · {zone:1456} Thunder Bluff
+	["On the ride back north-west to {area:496}, kill {quest:1205} (45) in the central marsh for {npc:3441} (handed in at {zone:1456} on 40-50/06)."] = "",
 
 	-- Step 21: Brackenwall Village
 	-- {npc:4791} Nazeer Bloodpike · {item:5942} Jeweled Pendant
@@ -129,12 +126,28 @@ return {
 	-- {quest:1173} Challenge Overlord Mok'Morokk · {npc:4500} Overlord Mok'Morokk · {npc:4501} Draz'Zilb
 	["These are elite mobs: grouping up is encouraged, look for people to do it with. {quest:1173} needs a group of 3. Skip it if you are alone: the route has you grind the XP back.\n{npc:4500} is elite: grouping up is advised. Beat him down until he gives up, then report to {npc:4501}."] = "这些是精英怪：建议组队，找人一起做。{quest:1173} 需要三人小队。独自一人就跳过：路线会让你打怪补回这部分经验。\n{npc:4500} 是精英：建议组队。把他打到投降，然后向 {npc:4501} 汇报。",
 
+	-- Step 23: Camp Mojache
+	-- {area:1099} Camp Mojache · {zone:1444} Feralas · {zone:1446} Tanaris · {area:496} Brackenwall Village · {npc:8115} Witch Doctor Uzer'i · {area:1101} The Writhing Deep · {area:976} Gadgetzan
+	["Hearth back to {area:1099} (your Hearthstone is still bound there from the {zone:1444} & {zone:1446} guide), or fly from {area:496} if it is cooling down: {npc:8115} takes his delivery, then clear {area:1101} just south-east of camp before the {zone:1446} guide flies straight to {area:976}."] = "",
+	-- {zone:1425} Hinterlands
+	["for the {zone:1425} owlbeasts, around level 49"] = "留到去{zone:1425}打枭兽时再做，大约49级",
+
+	-- Step 24: The Writhing Deep
+	-- {area:1099} Camp Mojache · {quest:7731} Stinglasher
+	["The Zukk'ash hive burrows into the hills just south-east of {area:1099}; {quest:7731} (47) waits in its deepest chamber. Clear the hive around him and pull him alone at full health."] = "",
+
+	-- Step 26: Hadoken Swiftstrider: Zukk'ash Report
+	-- {npc:7875} Hadoken Swiftstrider · {npc:7010} Zilzibin Drumlore · {zone:1454} Orgrimmar
+	["{npc:7875}: for {npc:7010} in {zone:1454} on 40-50/06"] = "",
+
 	-- No longer in the guide (its English changed or it went away): reuse or delete.
 	-- ["Back east past {area:75}: the Atal'ai artifacts lie in the water and on the banks of the {quest:1424}."] = "往回向东经过{area:75}：阿塔莱神器在{quest:1424}的水里和岸边。",
 	-- ["Back to {npc:14637} on the dock."] = "回到码头上的{npc:14637}处。",
 	-- ["Coming from Stranglethorn, you carry these already. Starting here: {npc:5591} stands inside {area:75}'s great hall and {npc:1443} on its top floor."] = "从荆棘谷来的话，应该已经接了这些任务。若从这里开始：{npc:5591}在{area:75}的大厅内，{npc:1443}在顶层。",
 	-- ["Dragon caves"] = "龙穴",
 	-- ["East through the {area:511}: the Firemane scouts and ash tails roam its northern edge with the Searing hatchlings and whelps; the scalebanes guard the dragon caves further south-east. Mok'Morokk's snuff, grog and strongbox lie in the dragonkin camps."] = "向东穿过{area:511}：火鬃斥候和火鬃灰尾龙人与灼热龙崽、灼热雏龙一起在北缘游荡；火鬃守卫守着更东南方的龙穴。莫格穆洛克的鼻烟、烈酒和保险箱散落在龙人营地里。",
+	-- ["Fly to {area:1099}"] = "飞往{area:1099}",
+	-- ["Fly to {area:1099} (or hearth there, if your hearthstone is ready: it is still bound there from the {zone:1444} & {zone:1446} guide)."] = "飞往{area:1099}（如果炉石可用，也可以直接用炉石过去。按《{zone:1444}和{zone:1446}》指南设的炉石还绑在那里）。",
 	-- ["Fly to {area:75}"] = "飞往{area:75}",
 	-- ["Fly to {object:3202}"] = "飞往{object:3202}",
 	-- ["Follow the road south-east to the small Horde post on the shore. {npc:5592} takes the crocolisk flanks from the last swamp visit."] = "沿路向东南前往岸边的小型部落岗哨。{npc:5592}需要上次来沼泽时收集的鳄鱼肉。",
@@ -142,9 +155,11 @@ return {
 	-- ["Frayfeather hippogryphs"] = "乱羽角鹰兽",
 	-- ["Hearth to {area:1099}: your hearthstone is still bound there from the {zone:1444} & {zone:1446} guide."] = "使用炉石回{area:1099}：你的炉石仍绑定在那里，是在{zone:1444}和{zone:1446}指南中设置的。",
 	-- ["If you skipped {quest:1173}, grind here to level 45.41 to stay on the route's plan. Or, with a group, run the {area:978} dungeon or the {area:1517} dungeon instead."] = "如果跳过了{quest:1173}，就在这里刷怪到45.41级，跟上路线的等级规划。也可组队挑战{area:978}或{area:1517}副本。",
+	-- ["Level 45.37"] = "等级 45.37",
 	-- ["Level 45.41"] = "等级 45.41",
 	-- ["Monstrous Crawlers"] = "巨型淤泥蟹",
 	-- ["Murlocs of the Misty Reed"] = "芦苇丛中的鱼人",
+	-- ["No Muisek vessel to bring Uzer'i (you didn't take the {zone:1444} & {zone:1446} guide's chain): fly from here straight to {area:496}."] = "如果没有灵魂精华容器要带给巫医尤克里（之前没接《{zone:1444}和{zone:1446}》指南里的任务线），就从这里直飞{area:496}。",
 	-- ["No flight path to {area:75} yet (the {zone:2548} skip the {zone:1435}): ride north-east from {object:3202} through {zone:1431} and {zone:1430} into the swamp, then east along the road to {area:75}, and learn its flight path."] = "还没有{area:75}的飞行路线（{zone:2548}跳过了{zone:1435}）：从{object:3202}向东北骑行，穿过{zone:1431}和{zone:1430}进入沼泽，再沿路向东到{area:75}，学习那里的飞行路线。",
 	-- ["North-west along the road, the Rage Scar yetis live around the caves in the hills. Any of them can also drop a {quest:7738}, which starts a quest of its own."] = "沿道路向西北，狂暴的怒痕雪人住在山丘里的洞穴周围。它们也都可能掉落{quest:7738}，它可以开始一个单独的任务。",
 	-- ["Northspring harpies"] = "北泉鹰身人",
@@ -194,7 +209,9 @@ return {
 	-- ["for the {object:2555} in {zone:1445}, later in this guide"] = "交给{zone:1445}的{object:2555}，在本指南稍后",
 	-- ["for the {zone:1425} owlbeasts, around level 48"] = "交给{zone:1425}的枭兽任务，大约48级时",
 	-- ["for the {zone:1425}, around level 50"] = "留到{zone:1425}，大约50级时",
+	-- ["grind on {npc:4329}"] = "击杀{npc:4329}刷经验",
 	-- ["the {item:8523} from these errands: keep it, Tanaris Field Sampling hands it back in {area:976}"] = "这些任务给的{item:8523}要保留，稍后在{area:976}完成“塔纳利斯的样本”时交还",
+	-- ["{area:1099} flight master"] = "{area:1099}的飞行管理员",
 	-- ["{area:1108}: kill these as you meet them"] = "{area:1108}：沿途击杀以下目标",
 	-- ["{area:2403}: kill these as you meet them"] = "{area:2403}：沿途遇到就击杀",
 	-- ["{area:496} flight master"] = "{area:496}的飞行管理员",
@@ -203,8 +220,11 @@ return {
 	-- ["{npc:1443}, on the top floor"] = "{npc:1443}，位于最顶层",
 	-- ["{npc:2934}, on the way back to Zinge"] = "{npc:2934}，在返回金吉那里的路上",
 	-- ["{npc:4500} is elite: grouping up is advised. Beat him down until he gives up, then report to {npc:4501}."] = "{npc:4500}是精英：建议组队。把他打到认输，然后向{npc:4501}报告。",
+	-- ["{npc:4500}'s challenge, back in Brackenwall, needs a group of three. Alone, grind the Firemane scouts here on the {area:511}'s northern edge to level 45.37 before you ride back north, so you don't come back down for it. Or, with a group, run the {area:978} dungeon instead."] = "回到蕨墙村后，{npc:4500}的挑战需要三人小队。独自一人的话，在向北骑回去之前，就在{area:511}北缘这里击杀火鬃斥候刷到45.37级，免得之后还要专程回来。也可组队挑战{area:978}地下城。",
+	-- ["{npc:4500}, {npc:4502} and {npc:4501} (below ground) are in the village; their quests are for the {area:511} on this trip."] = "{npc:4500}、{npc:4502}和{npc:4501}（在地下）都在村里；他们的任务目标在本次要去的{area:511}。",
 	-- ["{npc:4773}, riding trainer"] = "{npc:4773}，骑术训练师",
 	-- ["{npc:5591}, inside"] = "{npc:5591}：在屋内",
+	-- ["{npc:7010}, the Drag"] = "{npc:7010}，在暗巷区",
 	-- ["{npc:7776}'s Northspring harpies (48-50) wait for your {zone:1444} visit at about 51: keep the quest."] = "{npc:7776}的北泉鹰身人（48-50级）留到约51级再来{zone:1444}时处理：保留该任务。",
 	-- ["{npc:7825}, the {object:36126}"] = "{npc:7825}，在{object:36126}",
 	-- ["{npc:7854}, inside"] = "{npc:7854}：在屋内",

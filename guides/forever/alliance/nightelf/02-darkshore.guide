@@ -3,7 +3,7 @@ guide forever/alliance/nightelf/02-darkshore
 title Darkshore
 race NightElf
 faction Alliance
-levels 13-16
+levels 12-15
 zone Darkshore
 next forever/alliance/02-westfall
 
@@ -145,7 +145,7 @@ step Auberdine
   vendor nearest
 
 step Cerellean Whiteclaw
-  tip Cerellean Whiteclaw waits where the pier meets the shore. Anaya Dawnrunner (16), whose pendant he wants, walks Ameth'Aran on the loop ahead: from level 14.5 you take it there, else on your next Darkshore visit.
+  tip Cerellean Whiteclaw waits where the pier meets the shore. Anaya Dawnrunner (16), whose pendant he wants, walks Ameth'Aran: from level 15 you take it after the second loop, else on your next Darkshore visit.
   accept 963                                  -- Cerellean Whiteclaw, on the pier
 
 step Rabid Thistle Bear on the way
@@ -154,7 +154,11 @@ step Rabid Thistle Bear on the way
 
 step Moonstalkers on the way
   along until q1002
+  loop
   tip The Moonstalkers (14-15) roam the hills of the loop ahead, south of Auberdine and around the Cliffspring River at its end: any of them drops the fangs. Leave the Moonstalker Sires (17-18) and Matriarchs (19-20) south of the Grove.
+  goto 38.0,59.7
+  goto 39.4,63.8
+  goto 40.6,70.0
   collect 5413 quest 1002                     -- Moonstalker Fangs
 
 # ---------------------------------------------------------------- Second loop
@@ -182,12 +186,6 @@ step Ameth'Aran
   interact 16393 quest 957.1 @42.4,61.8 map 1439 -- Ancient Flame
   kill 2164 quest 2138
 
-step Anaya's Pendant
-  when level>=14.5
-  when onquest 963
-  tip Careful: Anaya Dawnrunner (16) is over you: pull her on her own at full health. Lady Moongazer, a rare (17), also walks the ruins: leave her be.
-  collect 5382 quest 963                      -- Anaya's Pendant: Anaya Dawnrunner's ghost walks the ruins
-
 step The red crystal
   tip Back north-east into the mountains to the crystal.
   turnin 4812                                 -- Mysterious Red Crystal
@@ -208,7 +206,10 @@ step Cliffspring Falls
 
 step Buzzbox 323
   label q1002
+  loop
   tip Buzzbox 323 stands on the hill above the falls. He offers Buzzbox 525 next: its bears are far south, for your next Darkshore visit.
+  goto 49.5,27.0
+  goto 47.0,29.5
   collect 5413 quest 1002                     -- Moonstalker Fangs: the Moonstalkers around the river
   turnin 1002                                 -- Buzzbox 323
 
@@ -253,6 +254,13 @@ step Thundris Windweaver
   accept 4763                                 -- Thundris Windweaver
   use 12346 @37.8,44.0 map 1439
   collect 12347                               -- Filled Cleansing Bowl: fill the Empty Cleansing Bowl at the Auberdine Moonwell
+
+step Anaya's Pendant
+  when level>=15
+  when onquest 963
+  tip From level 15: south-east to the Ameth'Aran ruins for Anaya's Pendant before the boat.
+  tip Careful: Anaya Dawnrunner (16) walks the ruins: pull her on her own at full health. Lady Moongazer, a rare (17), also walks the ruins: leave her be.
+  collect 5382 quest 963                      -- Anaya's Pendant: Anaya Dawnrunner's ghost walks the ruins
 
 step Cerellean Whiteclaw
   when complete 963

@@ -569,10 +569,10 @@ test('flight path sweep (#972): travel tips name only flights the player can tak
 	const cases = [
 		// (Super Sticky 4504 is taken on the later Gadgetzan stop since the Alliance 40-60 order, #1228: the arrival step is found by Gaeriyan's hand-in.)
 		['alliance/40-50/07-un-goro-crater', 'turnin 2941', /From Ratchet/],
-		['alliance/50-60/02-felwood', 'turnin 5156', /Talonbranch/],
+		['alliance/50-60/03-winterspring', 'turnin 5156', /Talonbranch/],
 		['alliance/50-60/04-western-plaguelands', 'turnin 6028', /Timbermaw|Auberdine/],
 		['alliance/50-60/03-winterspring', 'turnin 5158', /^Fly to Ratchet/],
-		['alliance/50-60/03-winterspring', 'turnin 4502', /Cenarion Hold/],
+		// Volcanic Activity (4502) was dropped in the route rework.
 		['alliance/40-50/02-badlands', 'turnin 4488', /^Fly to Ratchet|Fly back to Theramore/],
 		['alliance/02-westfall', 'accept 1638', /Fly or walk/],
 		['alliance/02-westfall', 'turnin 94774', /Fly or walk/],
@@ -581,7 +581,7 @@ test('flight path sweep (#972): travel tips name only flights the player can tak
 		['horde/05-stonetalon-mountains', 'accept 95883', /Tarren Mill flight path|fly from the Undercity/],
 		['horde/07-ashenvale', 'accept 4542', /Fly from Thunder Bluff/],
 		['horde/07-ashenvale', 'turnin 1534', /Fly from Thunder Bluff/],
-		['horde/40-50/06-azshara', 'turnin 2932', /Valormok/],
+		['horde/40-50/05-the-hinterlands', 'turnin 2932', /Valormok/],
 		['horde/40-50/02-feralas', 'Alodan the Hopeful (Paladins).', /from Gadgetzan/],
 		// (Since the Horde 30-40 re-order the Druids fly from Orgrimmar and Shadowprey Village straight to Thunder Bluff.)
 		['horde/30-40/03-stranglethorn-vale', 'only Druid\n  zone Thunder Bluff\n  tip Fly from', /from Orgrimmar/],
@@ -622,7 +622,7 @@ test('Image of Archmage Modera is met at the Kirin Tor camp in Silverpine Forest
 // every guide (~/work/maintainer/kill-for-use-sweep): a kill goal whose objective is a use, tame, cure, scare or capture
 // names the action.
 test("Fyurie's report (#1458): Kodo Roundup uses the Kombobulator and counts at Smeed's camp, never 'Kill Aged Kodo'", { skip }, () => {
-	for (const guide of ['forever/alliance/30-40/02-desolace.guide', 'forever/horde/30-40/02-thousand-needles.guide']) {
+	for (const guide of ['forever/alliance/30-40/02-desolace.guide', 'forever/horde/30-40/04-dustwallow-marsh.guide']) {
 		const list = goals(guide);
 		assert.ok(!list.some(({ goal }) => goal.t === 'kill' && goal.quest === 5561), `${guide}: no kill goal for 5561`);
 		const use = at(list, 'use 13892', (g) => g.t === 'use' && g.item === 13892);

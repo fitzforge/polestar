@@ -2,111 +2,40 @@
 guide forever/horde/50-60/07-felwood
 title Felwood, Moonglade & Winterspring
 faction Horde
-levels 59-60
-zone Felwood
+levels 59-59
+zone Winterspring
+next forever/horde/50-60/06-silithus
+pitch Right out of Mount Hyjal in Everlook: Felwood, Winterspring and Timbermaw Hold before flying south to Silithus.
 
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
-# Hearthstone: no bind: the guide ends where it grinds, and Everlook's two stops are a short walk apart.
-# Left out: A Strange One (6605).
-# Flow (2026-11-20): the finisher after Silithus: 50-60/06 ends in Orgrimmar -> Splintertree Post -> Eridan (Linken's
-# Memory) -> Bloodvenom Post (Trull's Wild Guardians) -> Irontree Woods (Toxic Horrors) -> Moonglade (Umber, Rabine) ->
-# Winterspring (Donova: Strange Sources, Winterfall Runners; Salfa; Mau'ari's Luck Be With You, whose shards lie among
-# the Frostmaul giants of Frostwhisper Gorge, on the way to Darkwhisper Gorge) -> Everlook -> Winterfall Village.
-# Greta Mosshoof's chain, Salve via Hunting and the Red Key moved to 50-60/05's Felwood stop at about 56.5 (they are
-# level 54-58). The older notes below describe the export.
+# Hearthstone: no bind: the guide starts in Everlook right after Mount Hyjal, loops Felwood and Winterspring once,
+# and flies from Bloodvenom Post to Gadgetzan for 50-60/06-silithus (eliminating the old Silithus -> Orgrimmar ->
+# Splintertree -> Felwood continent bounce). Repeatable Beads for Salfa (8469) stays optional.
 
-step Orgrimmar
-  zone Orgrimmar
-  when !has 14047 x60
-  goto 45.3,63.7 "Orgrimmar flight master"
-# Built from the simulator's consensus route (Horde, visits 102-116) and
-# machine-checked with lint; not play-tested on Forever yet. The end of the
-# Horde leveling chain.
-#
-# Toxic Horrors and Winterfall Runners (5086, 5087) end the Winterfall
-# Firewater chain from 03-winterspring (taken since 0.3.7). Optional here:
-# Runecloth (6031), which Meilosh gives and takes only from Friendly with the Timbermaw (quest data: 3,000).
-#
-# Flow: the Undercity -> zeppelin to Orgrimmar (cloth donations) -> fly to
-# Splintertree Post -> ride north into Felwood: the Emerald Sanctuary (Greta,
-# Eridan) -> Jaedenar's braziers -> the Sanctuary -> Shadow Hold -> the
-# Sanctuary -> north past Jaedenar to Bloodvenom Post (Winna, Trull) ->
-# Irontree Woods -> Timbermaw Hold (Meilosh) -> through the tunnel to
-# Moonglade (Umber, Rabine) -> back through Timbermaw Hold into Winterspring
-# (Donova Snowden) -> Everlook (Umi) -> grind to 60 at Frostwhisper Gorge.
-#
-# Deviations from the export, for a smooth finish:
-# - (2026-11-20) Greta's chain moved to 50-60/05. Linken's Memory (3942) and Silver Heart (4084, its claws and
-#   heart from Irontree Woods on the ride north) bracket the guide at the Emerald Sanctuary; Aquementas (4005) leads
-#   to Tanaris and Un'Goro and stays out. Trull takes Wild Guardians (4741) on the way north and its last part
-#   (4721, Berserk Owlbeasts north of Everlook) and Guarding Secrets (4882) at the end, after Winterspring.
-# - Dropped trips that cost a long flight or ride for a few quests: the
-#   Blasted Lands, Swamp of Sorrows and Burning Steppes stops (3501, 2623,
-#   2801, 2681, 2702, 2701, 4810; the Fallen Hero's chain is worth well under
-#   a third of a level behind a flight from the Undercity and a zeppelin
-#   back), Stranglethorn (1036, 4621: Bloodsail reputation and elite targets;
-#   8240: a Zul'Gurub raid item), the Burning Steppes' Mother's Milk (4866:
-#   Blackrock Spire), Alterac Mountains (7241: a battleground quest, dropped
-#   with its accept), Ratchet and Duke Hydraxis after 60 (4502, 6804, 6805).
-# - The Undercity stop moved first (the route starts next to it) and holds no
-#   quests any more: Champion of the Banshee Queen (5961) is taken in 04 and
-#   handed in in 05, the Duke (6030) in 05; ... and a Batch of Ooze (4294)
-#   needs Un'Goro slime samples the route never collects.
-# - The two Orgrimmar stops are one, on the way to Felwood: the runecloth
-#   donations (7836, 7824). Calm Before the Storm (4509, 4511) went with Pawn
-#   Captures Queen in 06; Betrayed (3507) is not on the route (Azshara is 02).
-# - No hearth binds: the guide ends where it grinds. The export's binds (the
-#   Undercity, Booty Bay, Orgrimmar, Everlook, Light's Hope) served the
-#   dropped trips.
-# - The route ends at the Emerald Sanctuary after the last Winterspring loop; the top-up to 59.72 on the Rabid
-#   Shardtooths of Frostwhisper Gorge comes before the last hand-ins, which reach 60 (level model 2026-11-20, the version
-#   that skips steps behind their conditions: from 59.2, about 264 model minutes; it was about 80 minutes when the route
-#   reached this guide at 59.7). The hand-ins after it are worth about 0.3 level, Mau'ari's Luck Be With You included.
-#
-# Left out (besides the above): the Undercity's cloth donations (7813, 7814,
-# 7817), Camp Mojache (7492) and Vivian Lagrave (4769), never turned in;
-# Shards of the Felvine (5526: Dire Maul); Guarding Secrets' second part (4883, Nara Wildmane in Thunder Bluff).
+# ---------------------------------------------------------------- Everlook to Bloodvenom Post
 
-# ---------------------------------------------------------------- Orgrimmar
+step Innkeeper Vizzie
+  when zone "Winterspring"
+  when turnedin 93197
+  zone Winterspring
+  tip Back from Mount Hyjal in Everlook: Innkeeper Vizzie inside the inn has more mail for you from the Ice Thistle Yetis south-east of town, picked up on this guide's Winterspring loop.
+  accept 93406                        -- Innkeeper Vizzie: Unfrozen Deliveries
 
-step Vehena
-  when has 14047 x60
-  zone Orgrimmar
-  tip In the Valley of Spirits.
-  turnin 7836 direct -- sixty Runecloth
-
-step Rashona Straglash
-  when has 14047 x60
-  zone Orgrimmar
-  turnin 7824 direct -- sixty Runecloth
-
-step Fly to Splintertree Post
-  zone Orgrimmar
-  goto 45.3,63.7 "Orgrimmar flight master"
-  fly "Splintertree Post"
-  zone Ashenvale
-
-step Felwood
+step Fly to Bloodvenom Post
+  when zone "Winterspring"
+  zone Winterspring
+  goto 60.43,36.36 "Yugrek, the Horde flight master" live
+  fly "Bloodvenom Post"
   zone Felwood
-  goto 51.2,82.1 "The Emerald Sanctuary"
-
-# ---------------------------------------------------------------- Southern Felwood
-
-step The Emerald Sanctuary
-  zone Felwood
-  tip Fly to Splintertree Post and ride north-west along the road out of Ashenvale into Felwood. The Emerald Sanctuary is the druids' camp just past the border.
-  turnin 3942                         -- Eridan Bluewind, inside
-  accept 4084
-  note Silver Heart's Silvery Claws and Irontree Heart come from Irontree Woods on this guide's ride north; Eridan takes them at the end of the guide, back here.
 
 # ---------------------------------------------------------------- Northern Felwood
 
 step Rakaiah
   when onquest 5204
   zone Felwood
-  tip Only if Jessir Moonbow sent you after Rakaiah (the Blood Red Key's chain): on the ride north, turn west into Jaedenar and go into Shadow Hold, the cave at the back of the camp. Rakaiah (56) and the remains of Trey Lightforge are inside: kill her first, then the remains take her quest and give the next, which goes back to Jessir at the end of this guide.
+  tip Only if Jessir Moonbow sent you after Rakaiah (the Blood Red Key's chain): ride south to Jaedenar and enter Shadow Hold, the cave at the back of the camp. Kill Rakaiah (56) first, then the Remains of Trey Lightforge take her quest and give the next for Jessir.
   kill 9518 quest 5204.1              -- Rakaiah
   turnin 5204                         -- Remains of Trey Lightforge
   accept 5385
@@ -115,54 +44,31 @@ step Remains of Trey Lightforge
   when turnedin 5204
   when available 5385
   zone Felwood
-  tip Only if Jessir Moonbow sent you after Rakaiah (the Blood Red Key's chain): on the ride north, turn west into Jaedenar and go into Shadow Hold, the cave at the back of the camp. Rakaiah (56) and the remains of Trey Lightforge are inside: kill her first, then the remains take her quest and give the next, which goes back to Jessir at the end of this guide.
   accept 5385
 
 step Trull Failbane
   zone Felwood
   when complete 4741
-  tip Ride north along the road, past Jaedenar, to Bloodvenom Post.
+  tip Back north to Bloodvenom Post.
   turnin 4741                         -- Trull Failbane
 
 step Bloodvenom Post
   zone Felwood
-  tip Ride north along the road, past Jaedenar, to Bloodvenom Post.
   accept 4721
   note Trull's last Wild Guardians are the Berserk Owlbeasts north of Everlook, on this guide's Winterspring loop; he takes them at the end of the guide, back here.
 
 step Toxic Horrors
-  tip Ride north up the Felwood road to Irontree Woods; the Toxic Horrors ooze between the trees, and most of them drop a droplet. The Irontree Wanderers and Stompers (52-53) there carry Eridan's Irontree Heart, the Angerclaw bears and Felpaw wolves his Silvery Claws.
+  zone Felwood
+  tip Ride north up the Felwood road to Irontree Woods; the Toxic Horrors ooze between the trees, and most of them drop a droplet.
   tip Careful: Ancient Irontree Walkers, level 59 elites, walk among the Toxic Horrors, and Vartrus the Ancient (63, elite) roams the woods: work the Horrors at the north tip of Irontree Woods, one at a time.
   collect 12822 quest 5086.1 @50.6,22.4
-  collect 11172 quest 4084.1
-  collect 11173 quest 4084.2
-
-step Moonglade
-  zone Moonglade
-  goto 44.9,35.6 "Umber"
-
-# ---------------------------------------------------------------- Moonglade
-
-step Umber
-  zone Moonglade
-  tip Through the Timbermaw tunnel to Moonglade. Umber reads in a house in Nighthaven.
-  turnin 6844                         -- Umber walks around Nighthaven: look inside the circle on the map
-  accept 6845
-
-step Rabine Saturna
-  when complete 5527
-  turnin 5527
 
 step Class trainer
   only Druid
+  zone Moonglade
   train class only Druid
 
-step Rabine Saturna
-  turnin 6845
-  note Rabine's Shards of the Felvine needs Dire Maul. Skip it.
-
-step Umber
-  turnin 1185 direct
+# ---------------------------------------------------------------- Winterspring
 
 step Winterspring
   zone Winterspring
@@ -170,20 +76,24 @@ step Winterspring
 
 step Donova Snowden
   zone Winterspring
-  tip Back into the Timbermaw tunnel and take the Winterspring exit; Donova camps by the hot springs just outside.
+  tip Through the Timbermaw tunnel to its Winterspring exit; Donova camps by the hot springs just outside.
   turnin 980                          -- From Krakle in Un'Goro, if you didn't bring it to her earlier
-  accept 4842
   turnin 5086
   accept 5087
 
-# ---------------------------------------------------------------- Winterspring
+step Donova Snowden: Strange Sources
+  when available 4842
+  zone Winterspring
+  accept 4842                         -- Strange Sources: Darkwhisper Gorge, on this guide's Frostwhisper pass
 
 step Winterfall Runners
+  zone Winterspring
   tip The runners walk the road from Timbermaw Hold toward Winterfall Village in small groups; wait by the road near Donova and kill them as they pass. Each one carries a crate.
   tip Careful: Turning in spawns three or four level 56-57 Winterfall ambushers that attack you; you can escape them while mounted, in stealth or with Feign Death, and they then gather by the lake so you can take the next quest.
   collect 12829 quest 5087.1
 
 step Salfa
+  zone Winterspring
   accept 8464
   note Winterfall Activity's village is north-east of Everlook, on this guide's way back from Darkwhisper Gorge.
 
@@ -203,10 +113,11 @@ step Kernda
 
 step Witch Doctor Mau'ari
   zone Winterspring
-  tip Ride east along the road to Everlook: Harlo Wigglesworth sends you to Witch Doctor Mau'ari, who stands in the town, on the way to Frostwhisper Gorge.
+  tip Ride east along the road to Everlook: Harlo Wigglesworth sends you to Witch Doctor Mau'ari, who stands in the town, on the way to Frostwhisper Gorge; Evie Whirlbrew inside town wants Chimaera Fur and Owl Feathers.
   accept 6606 optional                -- Harlo Wigglesworth: A Little Luck
   turnin 6606 optional                -- Witch Doctor Mau'ari
   accept 969
+  accept 92859                        -- Evie Whirlbrew: Shroud of the Winter Wilds
 
 step Winterspring
   zone Winterspring
@@ -215,61 +126,79 @@ step Winterspring
 # ---------------------------------------------------------------- Darkwhisper Gorge and Winterfall Village
 
 step Darkwhisper Gorge
+  when onquest 4842
+  zone Winterspring
   tip Ride east, then south down Frostwhisper Gorge. The Frostmaul giants there are elite level 59-60: keep to the middle and keep moving. The strange source is at the mouth of Darkwhisper Gorge, at the south end.
   goto 59.8,74.2 "Darkwhisper Gorge"
   complete 4842
 
 step Frostmaul Shards
   when onquest 969
+  zone Winterspring
   tip The shards lie on the ground along the west side of Frostwhisper Gorge, among the Frostmaul Giants and Preservers. Careful: the giants are elites of 59-60: pick up the shards that lie clear of them, wait for a patrol to pass, and leave Kashoch the Reaver (60, east side) alone.
   collect 12334 x4 quest 969.1 @58.7,67.4 map 1452
 
-step Level 59.7
+step Shroud of the Winter Wilds
   zone Winterspring
-  when level<59.72
-  tip Top up here to about level 59.7 before the last hand-ins: Umi, Vizzie, Mau'ari, Winterfall Village, Donova, Salfa, Trull and Eridan take you the rest of the way to 60. The Rabid Shardtooths (59) of Frostwhisper Gorge, just north of the strange source, give far more experience than the furbolgs by Timbermaw Hold. Or, with a group, run the Scholomance dungeon or the Stratholme dungeon instead.
-  goto 60.1,71.2 map 1452 "Rabid Shardtooth"
-  level 59.72 grind 7446              -- grind on Rabid Shardtooth
+  tip On the ride north toward Everlook, Chillwind Chimaeras and Winterspring Owls roam the snowfields west and south of town for Evie Whirlbrew's fur and feathers.
+  collect 281241 quest 92859.1 @55.5,47.0 map 1452
+  collect 281242 quest 92859.2 @55.4,47.2 map 1452
 
 step Ice Thistle yetis
   when onquest 93406
   zone Winterspring
   tip On the ride north to Everlook, the Ice Thistle Yetis (55-56) in the hills south-east of the town carry Vizzie's Missing Mail: four pieces.
-  collect 258323 x4                   -- Missing Mail
+  collect 258323 x4 quest 93406       -- Missing Mail
 
 step Are We There, Yeti?
-  tip Legacki is in Everlook, to the north.
+  when onquest 5163
+  zone Winterspring
+  tip Only if you carry Umi's third prank: Legacki stands in Everlook, to the north.
   use 12928 quest 5163.1 @61.5,38.6 map 1452
   kill 10978 quest 5163.1 @61.5,38.6 map 1452 "Scare Legacki with Umi's Mechanical Yeti"
 
-step Everlook
-  turnin 5163                         -- Umi Rumplesnicker
+step Innkeeper Vizzie
+  when onquest 93406
+  zone Winterspring
   turnin 93406                        -- Innkeeper Vizzie, in the inn: Unfrozen Deliveries
+
+step Everlook
+  zone Winterspring
+  turnin 92859                        -- Evie Whirlbrew: Shroud of the Winter Wilds
 
 step Witch Doctor Mau'ari
   when onquest 969
+  zone Winterspring
   turnin 969
 
 step Winterfall Village
+  zone Winterspring
   tip The furbolg village fills the valley north-east of Everlook. Kill Shamans first; they heal. High Chief Winterfall (59, elite) and Xandivious (62) are in the cave at the back: stay out.
   kill 7440 quest 8464.2
   kill 7438 quest 8464.3
   kill 7439 quest 8464.1
 
 step Berserk Owlbeasts
+  zone Winterspring
   tip The Berserk Owlbeasts (58-59) roam the slopes of Frostsaber Rock, north of Everlook and west of the furbolg valley. Now and then an owlbeast drops a Blue-feathered Necklace: use it to start Guarding Secrets.
   kill 7454 quest 4721.1 @63.3,20.7
   collect 12558 optional              -- Blue-feathered Necklace
   accept 4882 item 12558 optional
 
 step Donova Snowden
+  zone Winterspring
   tip Ride back west along the road to Frostfire Hot Springs.
-  turnin 4842
   turnin 5087                         -- Donova Snowden
+
+step Donova Snowden: turn in Strange Sources
+  when onquest 4842
+  zone Winterspring
+  turnin 4842
 
 step High Chief Winterfall
   when group 5121
-  tip A group choice: Donova sends you after High Chief Winterfall (59, elite, with his guards) in the cave at the back of Winterfall Village, back east past Everlook; Xandivious (62) shares the cave: leave him. The High Chief carries a log for Donova, and her next errand goes to Kelek Skykeeper at the Emerald Sanctuary, this guide's last stop.
+  zone Winterspring
+  tip A group choice: Donova sends you after High Chief Winterfall (59, elite, with his guards) in the cave at the back of Winterfall Village, back east past Everlook; Xandivious (62) shares the cave: leave him. The High Chief carries a log for Donova, and her next errand goes to Kelek Skykeeper at the Emerald Sanctuary.
   accept 5121                         -- Donova Snowden
   kill 10738 quest 5121.1 @69.6,38.3  -- High Chief Winterfall, in the cave
   collect 12842                       -- the log he carries
@@ -279,19 +208,21 @@ step High Chief Winterfall
   accept 5128                         -- for Kelek Skykeeper at the Emerald Sanctuary
 
 step Salfa
+  zone Winterspring
   tip North of Donova, at the tunnel's Winterspring exit.
   turnin 8464
 
 step Beads for Salfa
-  tip Salfa takes the beads only once Winterfall Activity is handed in: any Winterfall furbolg can carry them, and the camps just south of Salfa are the closest.
-  goto 31.6,36.6 "Frostfire Winterfall camp"
-  collect 21383 x5
+  zone Winterspring
+  tip Optional repeatable Timbermaw turn-in: if you looted five Winterfall Spirit Beads from the furbolgs, hand them in to Salfa now.
+  collect 21383 x5 optional
 
 step Salfa
   when has 21383 x5
-  turnin 8469 direct
+  zone Winterspring
+  turnin 8469 direct optional
 
-# ---------------------------------------------------------------- Back to Felwood
+# ---------------------------------------------------------------- Back to Felwood and south to Gadgetzan
 
 step Trull Failbane
   zone Felwood
@@ -300,22 +231,25 @@ step Trull Failbane
 
 step Trull Failbane
   when onquest 4882
+  zone Felwood
   turnin 4882                         -- Guarding Secrets, from the Blue-feathered Necklace
   note Guarding Secrets goes on to Nara Wildmane in Thunder Bluff, off this route: leave it.
 
 step Jessir Moonbow
   when onquest 5385
+  zone Felwood
   tip South along the road to the Emerald Sanctuary: Jessir Moonbow, at its east side, takes Trey Lightforge's remains.
   turnin 5385                         -- Jessir Moonbow
 
 step Kelek Skykeeper
   when onquest 5128
+  zone Felwood
   tip Kelek Skykeeper, at the Emerald Sanctuary, takes the High Chief's words.
   turnin 5128                         -- Kelek Skykeeper
 
-step Eridan Bluewind
-  tip South along the road to the Emerald Sanctuary.
-  turnin 4084
-  note Eridan's Aquementas leads on to Tanaris and Un'Goro: leave it.
-  train class optional only Warrior,Hunter,Rogue,Priest,Shaman,Mage,Warlock -- In Orgrimmar: fly from Splintertree Post
-  train class optional only Druid,Paladin -- In Thunder Bluff
+step Fly to Gadgetzan
+  when !zone "Tanaris"
+  zone Felwood
+  goto 34.4,53.9 "Bloodvenom Post flight master"
+  fly "Gadgetzan"
+  zone Tanaris

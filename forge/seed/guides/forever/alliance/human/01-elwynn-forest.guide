@@ -3,7 +3,7 @@ guide forever/alliance/human/01-elwynn-forest
 title Elwynn Forest
 faction Alliance
 race Human
-levels 1-11
+levels 1-12
 zone Elwynn Forest
 next forever/alliance/02-westfall
 
@@ -27,7 +27,7 @@ step Northshire Abbey
 
 step Wolves
   tip Young Wolves and Timber Wolves roam the fields right around the Abbey.
-  collect 750 quest 33                        -- Tough Wolf Meat
+  collect 750 quest 33 @46.66,39.39 map 1429 -- Tough Wolf Meat
 
 step Deputy Willem
   tip Mages: Khelden Bremen, the mage trainer, stands upstairs in the Abbey: take the stairs inside, the arrow cannot tell the floors apart.
@@ -183,26 +183,31 @@ step Sam Sarsaparilla
 
 step Camping 101: Skinning
   when skill Skinning 1
+  when !knows 1229517
   tip Helene Peltskinner takes it once your Skinning skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97924                                -- Sam Sarsaparilla: for Helene Peltskinner on the lake shore
 
 step Camping 101: Leatherworking
   when skill Leatherworking 1
+  when !knows 1229432
   tip Adele Fielder takes it once your Leatherworking skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97922                                -- Sam Sarsaparilla: for Adele Fielder on the lake shore
 
 step Camping 101: Fishing
   when skill Fishing 1
+  when !knows 1229745
   tip Lee Brown takes it once your Fishing skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97920                                -- Sam Sarsaparilla: for Lee Brown on the lake shore
 
 step Camping 101: First Aid
   when skill "First Aid" 1
+  when !knows 1230117
   tip Michelle Belle takes it once your First Aid skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97919                                -- Sam Sarsaparilla: for Michelle Belle in the Lion's Pride Inn
 
 step Camping 101: Blacksmithing
   when skill Blacksmithing 1
+  when !knows 1230171
   tip Smith Argus takes it once your Blacksmithing skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97916                                -- Sam Sarsaparilla: for Smith Argus at the Goldshire smithy
 
@@ -440,6 +445,7 @@ step Jason Mathers
 step Crystal Lake: kill these as you meet them
   zone Elwynn Forest
   tip The murlocs on the east shore drop the kelp. Skinners: Gray Forest Wolves roam the woods between the lake and the Tower of Azora; Prowlers further east give pelts too.
+  tip Careful: Elder Finseer, a level 11 rare murloc, walks the river by Guard Thomas' bridge, east of the Prowlers' woods: leave him be.
   collect 1256 quest 112                      -- Crystal Kelp Fronds
   collect 247877 quest 91751 optional         -- Rough Wolf Pelts
 
@@ -510,6 +516,7 @@ step The gnoll camps
 
 # Players report the mine entrance near 61.6,54.1 (quest 76).
 step The Jasperlode Mine's entrance
+  keep door the work is inside the mine: its entrance first
   goto 61.6,54.1 "Jasperlode Mine"
 
 step Jasperlode Mine: kill these as you meet them
@@ -574,7 +581,7 @@ step Goldshire
 step Stormwind City
   only Mage
   zone Stormwind City
-  goto 38.6,79.3 "Stormwind City"
+  goto 38.6,79.3 "Jennea Cannon"
 
 step Jennea Cannon
   only Mage
@@ -586,7 +593,7 @@ step Jennea Cannon
 step Stormwind City
   only Warlock
   zone Stormwind City
-  goto 25.3,78.6 "Stormwind City"
+  goto 25.3,78.6 "Gakin the Darkbinder"
 
 # ---------------------------------------------------------------- Warlocks: Stormwind and east Elwynn
 
@@ -633,7 +640,7 @@ step The Binding
 step Back to Elwynn Forest
   only Mage,Warlock
   zone Elwynn Forest
-  goto 42.2,70.5 "Elwynn Forest"
+  goto 42.2,70.5 "Goldshire"
 
 step Taming the Beast
   zone Elwynn Forest

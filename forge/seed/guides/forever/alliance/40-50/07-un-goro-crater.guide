@@ -2,20 +2,20 @@
 guide forever/alliance/40-50/07-un-goro-crater
 title Tanaris & Un'Goro Crater
 faction Alliance
-levels 49-50
+levels 50-50
 zone Un'Goro Crater
-next forever/alliance/50-60/01-burning-steppes
-pitch Tanaris first (Gadgetzan hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the pylons, the bones and the hive wait for the later Un'Goro visit at about 54.
+next forever/alliance/50-60/02-felwood
+pitch Tanaris first (Gadgetzan hand-ins), then into Un'Goro. For characters of 49 to 50, but most quests here are level 51-53: on purpose, for their experience. This first visit keeps to the crater's eastern half, where the beasts are 48-52, so pull them one at a time; the western pylon, the bones and the hive wait for the later Un'Goro visit at about 54.
 
 # Forge's route search orders the quests of this guide and its guide writer writes the steps.
 # Fixes go into data/route-fixes.json, data/guide-fixes.json or forever-db/corrections, never
 # into this file.
 # Hearthstone: kept at Ironforge (bound in the Hinterlands guide), not Gadgetzan: the Burning Steppes guide opens
 # with the hearth back to Ironforge from the crater.
-# The Tanaris guide's Dunemaul Compound (5863) and Thistleshrub Valley (2605, 3362) are done on this guide's Gadgetzan
-# landing, at about 49.5 (their mobs are 46-50), and so is the Noxious Lair chain (82, 10, 110, 113, 162: Centipaar
-# 48-50, two over players on the Tanaris guide at about 47; Rise of the Silithid goes to Gracina on the Felwood
-# guide's Darnassus stop).
+# The Tanaris guide's Dunemaul Compound (5863) and Thistleshrub Valley's deeper Rootshapers (3362) are done on this
+# guide's Gadgetzan landing, along with the Noxious Lair chain (82, 10, 110, 113, 162), Sprinkle's Secret Ingredient
+# (2641 -> 2661 -> 2662), Ledger from Tanaris (4450: Overdue Package outside Theramore, turn-in at Krinkle Goodsteel),
+# and Cortello's Riddle part two (625, Bloodfen Burrow outside Theramore; part three 626 stays left out).
 # Fix round 1 (0.4.0): this first Un'Goro visit takes Torwa, the raft, Muigin's petals and the power crystals at
 # 49-50, with no top-up to 51; the pylons (4285, 4287, 4288), the bones and the expedition (3881, 3882, 3883) and
 # A-Me 01 (4243) are taken and done on the later Un'Goro visit (the Winterspring guide's, at about 54 since the
@@ -28,18 +28,23 @@ pitch Tanaris first (Gadgetzan hand-ins), then into Un'Goro. For characters of 4
 # The guide ends in the crater (fix round 2026-11-20): the Burning Steppes guide now opens with the hearth to
 # Ironforge, where Priests and Mages take their Azshara class quests and train, and does Azshara at its end, so the
 # flight to Astranaar and the Priest and Mage detour through Ironforge, Menethil Harbor and Auberdine are gone from here.
-# The Stone Circle (3444, from Marvon at the Broken Pillar on 40-50/04) is finished here (fix pass 2026-11-20): the
-# flight from Theramore stops at Ratchet, whose circle stands on the hill beside the flight master, and Marvon takes it
-# on the ride south past the Broken Pillar to the Gaping Chasm: 4,900 XP at about 49.5 instead of a five-guide carry
-# and a Broken Pillar detour on 50-60/03, which keeps both steps for a character who arrives with the quest.
+# The Stone Circle (3444, from Marvon at the Broken Pillar on 40-50/04) now stays for 50-60/03-winterspring's Ratchet
+# and Broken Pillar pass instead of bouncing Theramore -> Ratchet -> Gadgetzan here for a single click.
+# The Borrower (2941) and The Super Snapper FX (2944) now run on 40-50/04-tanaris and 40-50/05-the-hinterlands; this
+# guide keeps a conditional Gadgetzan turn-in for characters arriving with 2941.
+# Added here: The Northern Pylon (4285) and The Eastern Pylon (4287) moved from 50-60/03-winterspring after turning in
+# Crystals of Power (4284): both are non-combat clicks along the northern/eastern rim, leaving The Western Pylon (4288)
+# and Making Sense of It (4321) for the second Un'Goro visit. Also added on the Theramore and Tanaris landing: Our Man in
+# Theramore through The Return of the King? (95194 -> 95196 -> 95198, zero combat in Theramore), Razzeric's Tweaking
+# (1187 -> 1188, crate right beside Overdue Package), and Rumors for Kravel (1117). The level 50 grind hold is removed.
 
 step Fly to Menethil Harbor
-  skipto un-goro when !onquest 82,623,2605,2941,3362,3444,5863
+  skipto un-goro when !onquest 82,623,625,1117,1187,2641,2941,3362,4450,5863,95194
   fly "Menethil Harbor"
   zone Wetlands
 
 step Boat to Theramore
-  skipto un-goro when !onquest 82,623,2605,2941,3362,3444,5863
+  skipto un-goro when !onquest 82,623,625,1117,1187,2641,2941,3362,4450,5863,95194
   zone Wetlands
   goto 5.13,63.61 "Boat to Theramore"
 
@@ -48,33 +53,45 @@ step Theramore
   tip Privateer Groy stands on the docks where the boat lands.
   turnin 623                          -- Privateer Groy
 
-step Fly to Ratchet
-  when onquest 3444
-  when !complete 3444
-  when taxi "Ratchet"
+step Sully McCleary
+  when onquest 95194
   zone Dustwallow Marsh
-  tip Marvon's Stone Circle stands in Ratchet: fly there first, then on to Gadgetzan.
-  goto 67.5,51.2 "Theramore flight master"
-  fly "Ratchet"
-  zone The Barrens
+  tip Sully McCleary stands inside Theramore: talk to him at the docks, follow him west to the tower road, and eavesdrop at the Mage Tower (skip his elite follow-up The Secret Prison).
+  talk 260146 quest 95194.1           -- Sully McCleary
+  turnin 95194
+  accept 95196
+  talk 260271 quest 95196.1           -- Sully McCleary
+  turnin 95196
+  accept 95198
+  complete 95198 @66.3,49.0 map 1445
+  turnin 95198                        -- Sully McCleary
 
-step The Stone Circle
-  when onquest 3444
-  when taxi "Ratchet"
-  zone The Barrens
-  tip The Stone Circle stands on the hill just south-west of the flight master.
-  collect 10556 quest 3444.1 @62.5,38.5 map 1413 -- Stone Circle
+step Sully McCleary: Follow-up
+  when turnedin 95194
+  when available 95196
+  zone Dustwallow Marsh
+  accept 95196                        -- Sully McCleary: catch-up if 95194 was handed in before this guide
+  talk 260271 quest 95196.1           -- Sully McCleary
+  turnin 95196
+  accept 95198
+  complete 95198 @66.3,49.0 map 1445
+  turnin 95198                        -- Sully McCleary
+
+step Overdue Package
+  when onquest 4450,1187
+  zone Dustwallow Marsh
+  tip Ride just west out of Theramore along the road to the Damaged Crate at 54.0,55.8 for Goodsteel's Overdue Package, and grab Razzeric's Seaforium Booster from the Gizmorium Shipping Crate right beside it at 54.1,56.5.
+  collect 11724 quest 4450 @54.0,55.8 map 1445 -- Overdue Package
+  collect 5862 quest 1187 @54.06,56.54 map 1445 -- Seaforium Booster
+
+step Bloodfen Burrow
+  when onquest 625
+  zone Dustwallow Marsh
+  tip Continue south-west into Bloodfen Burrow (31.1,66.0) for the Musty Scroll (leave part three, which goes back to the Hinterlands).
+  turnin 625 object 2555 @31.1,66.0 map 1445
 
 step Fly to Gadgetzan
-  when complete 3444
-  zone The Barrens
-  goto 63.1,37.1 "Ratchet flight master"
-  fly "Gadgetzan"
-  zone Tanaris
-
-step Fly to Gadgetzan
-  skipto un-goro when !onquest 82,623,2605,2941,3362,3444,5863
-  when !complete 3444
+  skipto un-goro when !onquest 82,623,625,1117,1187,2641,2941,3362,4450,5863,95194
   zone Dustwallow Marsh
   goto 67.5,51.2 "Theramore flight master"
   fly "Gadgetzan"
@@ -82,23 +99,50 @@ step Fly to Gadgetzan
 
 # ---------------------------------------------------------------- Gadgetzan
 
+step Mirage Raceway
+  when onquest 1117,1187
+  zone Thousand Needles
+  tip Ride a minute north out of Gadgetzan onto the Shimmering Flats to hand in Kravel's rumors and Razzeric's Seaforium Booster, then ride straight back to Gadgetzan.
+  turnin 1117                         -- Kravel Koalbeard
+  turnin 1187                         -- Razzeric
+  accept 1188                         -- Razzeric: Safety First, for Shreev back in Gadgetzan
+
+step Mirage Raceway: Safety First
+  when turnedin 1187
+  when available 1188
+  zone Thousand Needles
+  accept 1188                         -- Razzeric: catch-up if 1187 was handed in before this guide
+
+step Shreev
+  when onquest 1188
+  zone Tanaris
+  turnin 1188                         -- Shreev, Gadgetzan
+
 step Gadgetzan
+  when onquest 2941
   zone Tanaris
   tip The flight lands in Gadgetzan.
   turnin 2941
 
-step Marin Noggenfogger
-  skipto un-goro when !onquest 82,623,2605,2941,3362,3444,5863
-  when !onquest 2605
-  when !turnedin 2605
+step Sprinkle
+  when complete 2641
   zone Tanaris
-  tip You missed this on the route's earlier visit here: it comes first now. It is quick and opens the quests after it.
-  accept 2605                         -- Marin Noggenfogger
+  tip Hand Sprinkle the Violet Tragan from the Hinterlands lake.
+  turnin 2641                         -- Sprinkle
 
-step Gadgetzan
-  skipto un-goro when !onquest 82,623,2605,2941,3362,3444,5863
-  when group 2944
-  accept 2944
+step Delivery for Marin
+  when turnedin 2641
+  zone Tanaris
+  tip Take Sprinkle's delivery right beside her to Marin Noggenfogger.
+  accept 2661                         -- Sprinkle
+  turnin 2661                         -- Marin Noggenfogger
+  accept 2662
+  turnin 2662
+
+step Krinkle Goodsteel
+  when complete 4450
+  zone Tanaris
+  turnin 4450                         -- Krinkle Goodsteel
 
 step The Noxious Lair
   zone Tanaris
@@ -115,28 +159,18 @@ step Dunemaul Compound
 
 step Thistleshrub Valley: kill these as you meet them
   zone Tanaris
-  tip Ride west into Thistleshrub Valley. The Dew Collectors drop the glands; only some are full, so keep the Laden one. Gnarled Thistleshrubs and Rootshapers share the valley.
+  tip Ride west into Thistleshrub Valley for the Gnarled Thistleshrubs and Rootshapers.
   tip Careful: the thistleshrubs wander a lot, so you can easily pull extra mobs.
-  collect 8428 x1 quest 2605          -- Laden Dew Gland
   kill 5485 quest 3362                -- Thistleshrub Rootshaper
   kill 5490 quest 3362                -- Gnarled Thistleshrub
 
 step Gadgetzan
-  skipto un-goro when !onquest 82,623,2605,2941,3362,3444,5863
+  skipto un-goro when !onquest 82,623,625,1117,1187,2641,2941,3362,4450,5863,95194
   tip Ride back north-east to Gadgetzan: Andi Lynn stands on the east side of town.
   turnin 5863                         -- Andi Lynn
-  turnin 2605                         -- Marin Noggenfogger
-  accept 2606
   turnin 3362                         -- Tran'rek
-  turnin 2606                         -- Sprinkle
   turnin 82                           -- Alchemist Pestlezugg, inside
   accept 10                           -- Senior Surveyor Fizzledowser
-
-step Broken Pillar
-  when complete 3444
-  tip On the ride south, Marvon Rivetseeker's dig camp stands at the Broken Pillar: hand him the Stone Circle.
-  turnin 3444                         -- Marvon Rivetseeker
-  note Marvon's next task, Into the Depths, is inside the Sunken Temple: skip it.
 
 step The Gaping Chasm
   tip Ride south past the Broken Pillar to the Gaping Chasm, the Hazzali tunnels; Scrimshank's gear lies deep inside.
@@ -211,9 +245,14 @@ step Fire Plume Ridge and the eastern jungle
   tip Careful: the Living Blazes (54-55) walk the top of Fire Plume Ridge, and the Bloodpetal Flayers and Trappers (51-53) hold the jungle's south: take your crystals from the ridge's foot and your petals in the north.
   tip Shizzle's scales: the Fledgling Pterrordax (48-50) glide over the north-east of the jungle and the Young Diemetradons (49-50) graze beside them. There are only ten of those: the Diemetradons (51) on the jungle's western edge, a short way west of the Threshers, drop the scales too. They are a level over you: take them one at a time.
   collect 11316 quest 4141 @56.6,35.0 -- Bloodpetal, from the Lashers and Threshers
-  collect 11018 quest 3764 @56.6,35.0 -- Un'Goro Soil, from the Threshers and the dirt piles
   collect 11831 quest 4503 @57.7,35.3 -- Webbed Pterrordax Scale, Fledgling Pterrordax
   collect 11830 quest 4503 @57.7,35.3 -- Webbed Diemetradon Scale, Young Diemetradon
+
+step Un'Goro Soil
+  when onquest 3764
+  zone Un'Goro Crater
+  tip Pick up Un'Goro Soil from the Bloodpetal Threshers and the dirt piles around the eastern jungle if you took Fandral's quest at 47.
+  collect 11018 quest 3764 npc 6511 @56.6,35.0 -- Un'Goro Soil, from the Threshers and the dirt piles
 
 step Lakkari Tar Pits
   tip Crystal clusters stand all over the crater. The pits' Tar Lords (53-54) and the oozes around them (50-54) are over you: take the clusters on the jungle's north-eastern edge, among the Lashers and young beasts (48-50).
@@ -224,12 +263,25 @@ step Lakkari Tar Pits
 
 step Marshal's Refuge
   turnin 4284                         -- J.D. Collie, below ground
+  accept 4285                         -- J.D. Collie, below ground: Northern Pylon
+  accept 4287                         -- J.D. Collie, below ground: Eastern Pylon
+  note Leave The Western Pylon (4288) for the second Un'Goro visit around 54: the elder beasts around it are 53-55.
   turnin 4141                         -- Muigin
   accept 4142                         -- For Gregan Brewspewer in Feralas: keep it
   turnin 4503                         -- Shizzle
 
-step Level 50
-  when level<50
-  tip Still short of level 50 after the refuge's hand-ins? The next guide opens in Ironforge with quests that need level 50: top up on the Bloodpetal Lashers and Threshers (48-50) of the eastern jungle, where you took the petals, before you leave the crater.
-  goto 56.6,35.0 map 1449 "Bloodpetal Thresher"
-  level 50 grind 6511                  -- grind on Bloodpetal Thresher
+step Northern Pylon
+  zone Un'Goro Crater
+  tip Ride east from Marshal's Refuge along the northern ridge to the Northern Crystal Pylon. Give the Pterrordax (50-52) space as you click it.
+  interact 164955 quest 4285.1
+
+step Eastern Pylon
+  zone Un'Goro Crater
+  tip Follow the eastern rim south-east above the jungle to the Eastern Crystal Pylon.
+  interact 164957 quest 4287.1
+
+step Marshal's Refuge
+  zone Un'Goro Crater
+  tip Ride back to J.D. Collie in the cave at Marshal's Refuge.
+  turnin 4285                         -- J.D. Collie, below ground
+  turnin 4287                         -- J.D. Collie, below ground

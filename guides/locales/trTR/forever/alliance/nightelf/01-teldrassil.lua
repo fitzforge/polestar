@@ -18,14 +18,15 @@ return {
 	-- {area:188} Shadowglen
 	["{area:188}: kill these as you meet them"] = "{area:188}: karşına çıktıkça bunları öldür",
 	-- {area:256} Aldrassil
-	-- plural, as words: Young Nightsabers = {npc:2031} Young Nightsaber · Young Thistle Boars = {npc:1984} Young Thistle Boar · Gnarlpine Totems = {item:279082} Gnarlpine Totem · Grells = {npc:1988} Grell
-	["Young Nightsabers and Young Thistle Boars (level 1-2) roam around {area:256}: start with them. The Gnarlpine Totems stand in the woods west of the tree, where the Grells (2-3) roam: take them once the beasts are done."] = "Young Nightsabers ve Young Thistle Boars (1-2. seviye) {area:256} çevresinde dolaşır: onlarla başla. Gnarlpine Totems, ağacın batısındaki ormanda, Grells (2-3) yaratıklarının dolaştığı yerde durur: hayvanlarla işin bitince onlara geç.",
+	-- plural, as words: Young Nightsabers = {npc:2031} Young Nightsaber · Young Thistle Boars = {npc:1984} Young Thistle Boar · Grells = {npc:1988} Grell
+	["Young Nightsabers and Young Thistle Boars (level 1-2) roam around {area:256}: kill them first before heading west into the Grells."] = "",
 
 	-- Step 3: The grells west of the tree
 	["The grells west of the tree"] = "Ağacın batısındaki grell'ler",
 	-- {item:3297} Fel Moss · {npc:1989} Grellkin
-	-- plural, as words: Grells = {npc:1988} Grell
-	["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "Grells (2-3. seviye), ağacın batısındaki ormanda, totemlerin yanında {item:3297} taşır. Daha kuzeydeki {npc:1989} 3-4. seviyededir: totemlerin yanındaki Grells yeterlidir.",
+	-- plural, as words: Grells = {npc:1988} Grell · Gnarlpine Totems = {item:279082} Gnarlpine Totem
+	-- was: ["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "Grells (2-3. seviye), ağacın batısındaki ormanda, totemlerin yanında {item:3297} taşır. Daha kuzeydeki {npc:1989} 3-4. seviyededir: totemlerin yanındaki Grells yeterlidir."
+	["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the Gnarlpine Totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "",
 
 	-- Step 4: Back at Aldrassil
 	-- {area:256} Aldrassil
@@ -260,36 +261,52 @@ return {
 	-- {npc:12429} Sentinel Shaya
 	["Heal and fortify {npc:12429}"] = "{npc:12429}: iyileştir ve güçlendir",
 
-	-- Step 41: Fel Rock's mouth
+	-- Step 41: Seek Redemption!
+	-- {area:186} Dolanaar · {npc:2150} Zenn Foulhoof · {npc:7234} Ferocitas the Dream Eater
+	-- plural, as words: Fel Cones = {object:1673} Fel Cone
+	["Fel Cones lie under the trees all around {area:186} and {npc:2150}: pick them up on the road east and hand them to {npc:2150} on the way to {npc:7234}."] = "Fel Cones, {area:186}'ın ve {npc:2150}'un çevresindeki ağaçların altında durur: doğuya giden yolda topla ve {npc:7234}'a giderken {npc:2150}'a ver.",
+
+	-- Step 42: Ferocitas the Dream Eater
+	-- {npc:7234} Ferocitas the Dream Eater · {area:260} Starbreeze Village · {item:8049} Gnarlpine Necklace
+	-- plural, as words: Gnarlpine Mystics = {npc:7235} Gnarlpine Mystic
+	["Gnarlpine Mystics and {npc:7234} camp north-east of {area:260}. {npc:7234} drops the {item:8049}: open it for the jewel.\nCareful: {npc:7234} waits near the camp fire with mystics around him, so pulling him without adds is hard."] = "Gnarlpine Mystics ve {npc:7234}, {area:260} köyünün kuzeydoğusunda kamp kurmuştur. {npc:7234} {item:8049} düşürür: mücevher için onu aç.\nDikkat: {npc:7234} etrafında mystic'lerle kamp ateşinin yakınında bekler, bu yüzden onu ek yaratıklar olmadan çekmek zordur.",
+	-- {item:8049} Gnarlpine Necklace · {npc:7234} Ferocitas the Dream Eater
+	["{item:8049}, from {npc:7234}"] = "{item:8049}, {npc:7234}'dan",
+
+	-- Step 43: Dolanaar
+	-- {area:186} Dolanaar · {area:262} Ban'ethil Barrow Den · {npc:3567} Tallonkai Swiftroot
+	["Back west to {area:186} before heading into {area:262}: hand {npc:3567} the jewel on the way."] = "",
+
+	-- Step 44: Fel Rock's mouth
 	-- {area:258} Fel Rock
 	["{area:258}'s mouth"] = "{area:258} mağarasının ağzı",
 
-	-- Step 42: Fel Rock
+	-- Step 45: Fel Rock
 	-- {npc:2038} Lord Melenas
 	["{npc:2038} waits inside the cave, at the bottom or up on the ledge; keep to the right."] = "{npc:2038} mağaranın içinde, dipte ya da yukarıdaki çıkıntıda bekler; sağda kal.",
 	-- {npc:2038} Lord Melenas
 	["{npc:2038}; below ground"] = "{npc:2038}; yer altında",
 
-	-- Step 43: The road to Darnassus
+	-- Step 46: The road to Darnassus
 	-- {zone:1457} Darnassus
 	["The road to {zone:1457}"] = "{zone:1457} yolu",
 	-- {area:258} Fel Rock
 	-- plural, as words: Gnarlpine Ambushers = {npc:2152} Gnarlpine Ambusher
 	["Gnarlpine Ambushers hide along the road west of {area:258}."] = "Gnarlpine Ambushers, {area:258}'un batısındaki yol boyunca saklanır.",
 
-	-- Step 44: Radnaal Maneweaver
+	-- Step 47: Radnaal Maneweaver
 	-- {npc:6287} Radnaal Maneweaver
 	["{npc:6287}, camped beside the road before Shayla"] = "{npc:6287}, Shayla'dan önce yolun kenarında kamp kurmuş",
 
-	-- Step 45: Nadyia Maneweaver
+	-- Step 48: Nadyia Maneweaver
 	-- {npc:3605} Nadyia Maneweaver · {npc:6287} Radnaal Maneweaver
 	["{npc:3605}, beside {npc:6287}"] = "{npc:3605}, {npc:6287}'ın yanında",
 
-	-- Step 46: Sentinel Shayla Nightbreeze
+	-- Step 49: Sentinel Shayla Nightbreeze
 	-- {area:261} Gnarlpine Hold
 	["West along the road toward the city. Shayla walks this stretch of road, from the arrow south-west to the bend at about 38,54 and back: if she isn't at the arrow, follow the road south-west. Every Gnarlpine furbolg drops fangs: the ambushers on this road, the barrow's and {area:261}'s all count."] = "Yol boyunca batıya, şehre doğru git. Shayla yolun bu kısmında, okun gösterdiği yerden güneybatıya, yaklaşık 38,54'teki virajın oraya kadar gidip gelir: okun gösterdiği yerde değilse yolu güneybatıya takip et. Her Gnarlpine furbolg'u diş düşürür: bu yoldaki pusucular, höyüktekiler ve {area:261}'dakilerin hepsi sayılır.",
 
-	-- Step 47: Darnassus
+	-- Step 50: Darnassus
 	-- {quest:922} Rellian Greenspyre · {area:1658} Cenarion Enclave · {npc:7316} Sister Aquinne · {npc:7313} Priestess A'moora · {npc:8396} Sentinel Dalia Sunblade · {item:279378} Lunar Pendant
 	["Into the city through the gate. {quest:922} is just south of the {area:1658} at the north end, {npc:7316} in the west, {npc:7313} and {npc:8396} in the Temple of the Moon at the south end. On the way back out, use Dalia's {item:279378} at the bank and at the city gate; the other two owls wait for your last visit."] = "Kapıdan şehre gir. {quest:922} kuzey uçtaki {area:1658}'in hemen güneyinde, {npc:7316} batıda, {npc:7313} ve {npc:8396} güney uçtaki Temple of the Moon'dadır. Dönüşte Dalia'nın verdiği {item:279378}'ı bankada ve şehir kapısında kullan; diğer iki baykuş son ziyaretini bekler.",
 	-- {npc:7313} Priestess A'moora
@@ -300,11 +317,11 @@ return {
 	["{item:279378}: the bank, on the way out"] = "{item:279378}: banka, çıkış yolunda",
 	["the city gate"] = "şehir kapısı",
 
-	-- Step 48: Ban'ethil Barrow Den's entrance
+	-- Step 51: Ban'ethil Barrow Den's entrance
 	-- {area:262} Ban'ethil Barrow Den
 	["{area:262}'s entrance"] = "{area:262} girişi",
 
-	-- Step 49: Ban'ethil Barrow Den
+	-- Step 52: Ban'ethil Barrow Den
 	-- {npc:275744} Sentinel Lynessa Duskblossom · {npc:7317} Oben Rageclaw
 	-- plural, as words: Gnarlpine Defenders = {npc:2010} Gnarlpine Defender
 	["The barrow is south of the road. {npc:275744} is held inside, {npc:7317} sleeps in its depths, and the four relic chests sit in the lower rooms. Its furbolgs drop Shayla's fangs.\nCareful: the barrow's Gnarlpine Defenders, Augurs and Shamans (7-9) stand in threes in the narrow tunnels: pull each group back toward the entrance before you go deeper."] = "Höyük yolun güneyindedir. {npc:275744} içeride tutsaktır, {npc:7317} derinliklerinde uyur ve dört kalıntı sandığı alt odalarda durur. Buradaki furbolg'lar Shayla'nın dişlerini düşürür.\nDikkat: höyüğün Gnarlpine Defenders, Augurs ve Shamans (7-9) yaratıkları dar tünellerde üçerli durur: daha derine inmeden önce her grubu girişe doğru çek.",
@@ -315,46 +332,34 @@ return {
 	-- plural, as words: Gnarlpine Shamans = {npc:2009} Gnarlpine Shaman
 	["Gnarlpine Shamans"] = "Gnarlpine Shamans",
 
-	-- Step 50: Rageclaw
+	-- Step 53: Rageclaw
 	-- {npc:7318} Rageclaw · {npc:7317} Oben Rageclaw · {area:736} Ban'ethil Hollow · {item:8149} Voodoo Charm
 	["{npc:7318} (level 10), {npc:7317}'s soulless body, walks around {area:736} in the den: kill him, then use {npc:7317}'s {item:8149}."] = "{npc:7318} (10. seviye), yani {npc:7317}'nun ruhsuz bedeni, inde {area:736} çevresinde dolaşır: onu öldür, sonra {npc:7317}'nun verdiği {item:8149}'ı kullan.",
 	-- {npc:7318} Rageclaw · {area:736} Ban'ethil Hollow
 	["{npc:7318}, in the den; walks around {area:736}: look inside the circle on the map"] = "{npc:7318}, inde; {area:736} çevresinde dolaşır: haritadaki dairenin içine bak",
 
-	-- Step 51: Escaping Ban'ethil
+	-- Step 54: Escaping Ban'ethil
 	-- {npc:275744} Sentinel Lynessa Duskblossom · {npc:2081} Sentinel Kyra Starsong · {area:186} Dolanaar
 	["Escort {npc:275744} out of the barrow; {npc:2081} in {area:186} takes the report."] = "{npc:275744}'a höyükten çıkana kadar eşlik et; raporu {area:186}'daki {npc:2081} alır.",
 	["Walk Lynessa out and keep her alive"] = "Lynessa'yı dışarı çıkar ve hayatta tut",
 	-- {area:736} Ban'ethil Hollow
 	["{area:736}, outside the barrow"] = "{area:736}, höyüğün dışında",
 
-	-- Step 52: The Pools of Arlithrien
+	-- Step 55: The Pools of Arlithrien
 	-- {area:478} Pools of Arlithrien
 	["The {area:478}"] = "{area:478}",
 	["South-west of the barrow. The moonwell sits by the pools."] = "Höyüğün güneybatısında. Ay kuyusu göletlerin yanındadır.",
 	-- {item:5621} Tourmaline Phial
 	["Use the {item:5621} at the moonwell"] = "Ay kuyusunda {item:5621} kullan",
 
-	-- Step 53: Gnarlpine Hold
+	-- Step 56: Gnarlpine Hold
 	-- {object:6751} Strange Fruited Plant
 	-- plural, as words: Gnarlpine Avengers = {npc:2013} Gnarlpine Avenger
 	["South of the pools. The {object:6751} grows by the Hold; the furbolgs around it drop the rest of the fangs.\nCareful: the Gnarlpine Avengers (9-10) and Augurs here stand close together and many players died at the Hold: pull them one at a time."] = "Göletlerin güneyinde. {object:6751} Hold'un yanında yetişir; çevresindeki furbolg'lar dişlerin geri kalanını düşürür.\nDikkat: buradaki Gnarlpine Avengers (9-10) ve Augurs birbirine yakın durur ve Hold'da birçok oyuncu öldü: onları teker teker çek.",
 
-	-- Step 55: Seek Redemption!
-	-- {area:186} Dolanaar · {npc:2150} Zenn Foulhoof · {npc:7234} Ferocitas the Dream Eater
-	-- plural, as words: Fel Cones = {object:1673} Fel Cone
-	["Fel Cones lie under the trees all around {area:186} and {npc:2150}: pick them up on the road east and hand them to {npc:2150} on the way to {npc:7234}."] = "Fel Cones, {area:186}'ın ve {npc:2150}'un çevresindeki ağaçların altında durur: doğuya giden yolda topla ve {npc:7234}'a giderken {npc:2150}'a ver.",
-
-	-- Step 56: Ferocitas the Dream Eater
-	-- {npc:7234} Ferocitas the Dream Eater · {area:260} Starbreeze Village · {item:8049} Gnarlpine Necklace
-	-- plural, as words: Gnarlpine Mystics = {npc:7235} Gnarlpine Mystic
-	["Gnarlpine Mystics and {npc:7234} camp north-east of {area:260}. {npc:7234} drops the {item:8049}: open it for the jewel.\nCareful: {npc:7234} waits near the camp fire with mystics around him, so pulling him without adds is hard."] = "Gnarlpine Mystics ve {npc:7234}, {area:260} köyünün kuzeydoğusunda kamp kurmuştur. {npc:7234} {item:8049} düşürür: mücevher için onu aç.\nDikkat: {npc:7234} etrafında mystic'lerle kamp ateşinin yakınında bekler, bu yüzden onu ek yaratıklar olmadan çekmek zordur.",
-	-- {item:8049} Gnarlpine Necklace · {npc:7234} Ferocitas the Dream Eater
-	["{item:8049}, from {npc:7234}"] = "{item:8049}, {npc:7234}'dan",
-
 	-- Step 57: Dolanaar
-	-- {area:264} Oracle Glade · {area:186} Dolanaar · {npc:3567} Tallonkai Swiftroot
-	["The road west to the {area:264} runs through {area:186}: hand {npc:3567} the jewel on the way."] = "Batıya, {area:264}'e giden yol {area:186}'dan geçer: yolda mücevheri {npc:3567}'a ver.",
+	-- {npc:2151} Moon Priestess Amara · {area:264} Oracle Glade
+	["{npc:2151} patrols the road west of the village: if she isn't at the arrow, follow the road until you meet her. Train your level 10 spells before heading north-west to the {area:264}."] = "",
 
 	-- Step 58: Tallonkai Swiftroot
 	-- {npc:3567} Tallonkai Swiftroot · {quest:932} Twisted Hatred · {npc:272116} Xethorr the Wicked · {area:264} Oracle Glade
@@ -400,32 +405,16 @@ return {
 	-- Step 64: Hatescreech and Windmistress Gaedress
 	-- {npc:272034} Hatescreech · {npc:272044} Windmistress Gaedress
 	["{npc:272034} and {npc:272044}"] = "{npc:272034} ve {npc:272044}",
-	-- {npc:272034} Hatescreech · {npc:272044} Windmistress Gaedress · {npc:272046} Witchmother Arysa · {npc:7319} Lady Sathrah
-	["{npc:272034} and {npc:272044} (level 10) fly just west of the moonwell. {npc:272046} (12) waits further north for the walk back from {npc:7319}."] = "{npc:272034} ve {npc:272044} (10. seviye), ay kuyusunun hemen batısında uçar. {npc:272046} (12) daha kuzeyde; onu {npc:7319}'dan dönerken halledersin.",
+	-- {npc:272034} Hatescreech · {npc:272044} Windmistress Gaedress · {object:6752} Strange Fronded Plant · {npc:7319} Lady Sathrah · {npc:272046} Witchmother Arysa · {area:186} Dolanaar
+	["{npc:272034} and {npc:272044} (level 10) fly just west of the moonwell, and the {object:6752} grows at the glade's north end. {npc:7319} and {npc:272046} (level 12) wait until you are level 11, after {area:186} and Ursal."] = "",
 
-	-- Step 65: Lady Sathrah
-	-- {object:6752} Strange Fronded Plant · {area:266} Wellspring Lake · {npc:7319} Lady Sathrah
-	["The {object:6752} grows at the glade's north end, on the way: then north along the island's northern edge by {area:266}, {npc:7319}, a level 12 spider, lurks."] = "{object:6752} yol üzerinde, açıklığın kuzey ucunda yetişir: sonra kuzeye, adanın kuzey kenarı boyunca {area:266} yanına git; 12. seviye bir örümcek olan {npc:7319} orada pusuda bekler.",
-
-	-- Step 66: Witchmother Arysa
-	-- {npc:272046} Witchmother Arysa
-	-- plural, as words: Bloodfeather Matriarchs = {npc:2021} Bloodfeather Matriarch
-	["On the way back south to the glade: {npc:272046} (level 12) flies on the slopes north-west of the moonwell, among Bloodfeather Matriarchs (11). Pull the harpies around her first."] = "Güneye, açıklığa dönerken: {npc:272046} (12. seviye), ay kuyusunun kuzeybatısındaki yamaçlarda Bloodfeather Matriarchs (11) arasında uçar. Önce etrafındaki harpileri çek.",
-
-	-- Step 67: Sentinel Arynia again
-	["Sentinel Arynia again"] = "Yine Sentinel Arynia",
-	-- {object:673378} Oracle Tree Bark
-	["{object:673378}, just west of the moonwell"] = "{object:673378}, ay kuyusunun hemen batısında",
-	-- {object:673378} Oracle Tree Bark · {zone:1457} Darnassus
-	["the same {object:673378}: Fandral in {zone:1457} takes it"] = "aynı {object:673378}: {zone:1457}'taki Fandral teslim alır",
-
-	-- Step 68: Sentinel Shayla Nightbreeze
+	-- Step 65: Sentinel Shayla Nightbreeze
 	-- {area:186} Dolanaar
 	["South from the glade to the road: Shayla walks the road west of {area:186}, from where the path down from the glade meets it south-west to the bend at about 38,54 and back."] = "Açıklıktan güneye, yola in: Shayla, {area:186}'ın batısındaki yolda, açıklıktan inen patikanın yolla birleştiği yerden güneybatıya, yaklaşık 38,54'teki virajın oraya kadar gidip gelir.",
 
-	-- Step 69: Dolanaar
+	-- Step 66: Dolanaar
 	-- {area:186} Dolanaar
-	["East along the road to {area:186}."] = "Yol boyunca doğuya, {area:186}'a git.",
+	["South from the glade to the road, then east to {area:186}."] = "",
 	-- {npc:6094} Byancie
 	["{npc:6094}, inside"] = "{npc:6094}, içeride",
 	-- {item:3371} Empty Vial · {npc:3614} Narret Shadowgrove · {npc:6094} Byancie
@@ -441,26 +430,23 @@ return {
 	-- {npc:3598} Kyra Windblade · {quest:1684} Elanaria · {zone:1457} Darnassus
 	["{npc:3598}, the warrior trainer: {quest:1684} in {zone:1457} takes it"] = "{npc:3598}, Warrior eğitmeni: {zone:1457}'taki {quest:1684} teslim alır",
 
-	-- Step 70: Tallonkai Swiftroot
+	-- Step 67: Tallonkai Swiftroot
 	-- {npc:3567} Tallonkai Swiftroot · {npc:272116} Xethorr the Wicked
 	["Back upstairs to {npc:3567} with the webwoods done and {npc:272116}'s moss."] = "Webwood'ları bitirip {npc:272116}'in yosunuyla üst kattaki {npc:3567}'a dön.",
 
-	-- Step 71: Lake Al'Ameth
+	-- Step 68: Lake Al'Ameth
 	-- {npc:2080} Denalan
-	-- plural, as words: Lasher Sproutlings = {npc:275703} Lasher Sproutling
-	["South-east of Dolanaar, to {npc:2080}. Lasher Sproutlings wander around him on the shore."] = "Dolanaar'ın güneydoğusuna, {npc:2080}'a git. Kıyıda çevresinde Lasher Sproutlings dolaşır.",
+	-- plural, as words: Sprouted Fronds = {object:7510} Sprouted Frond · Lasher Sproutlings = {npc:275703} Lasher Sproutling
+	["South-east of Dolanaar, to {npc:2080}: hand in both plants and take the Sprouted Fronds beside him. Lasher Sproutlings wander around him on the shore."] = "",
 
-	-- Step 72: Ursal the Mauler
-	-- {area:259} Lake Al'Ameth · {area:478} Pools of Arlithrien
-	["South-west from {area:259}, past the {area:478}: Ursal prowls the far south of the island.\nCareful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal."] = "{area:259}'ten güneybatıya, {area:478}'i geçerek git: Ursal adanın en güneyinde dolaşır.\nDikkat: kampta 9-11. seviye civarında kalabalık bir Gnarlpine grubu birbirine yakın durur, bu yüzden birkaçını birden çekmek kolaydır. Ursal ile dövüşmeden önce onları teker teker hallet.",
-
-	-- Step 73: Dolanaar again
+	-- Step 69: Dolanaar again
 	-- {area:186} Dolanaar
 	["{area:186} again"] = "Yine {area:186}",
-	-- {area:186} Dolanaar · {npc:6094} Byancie · {item:159} Refreshing Spring Water · {npc:6736} Innkeeper Keldamyr
-	["North-east from Ursal's den, back to {area:186}. {npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "Ursal'ın ininden kuzeydoğuya, {area:186}'a dön. {npc:6094} yapraklar ve şişeyle birlikte bir {item:159} ister: seninkini içtiysen teslim etmeden önce bu handaki {npc:6736}'den bir tane daha satın al.",
+	-- {area:259} Lake Al'Ameth · {area:186} Dolanaar · {npc:6094} Byancie · {item:159} Refreshing Spring Water · {npc:6736} Innkeeper Keldamyr
+	-- was: ["North-east from Ursal's den, back to {area:186}. {npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "Ursal'ın ininden kuzeydoğuya, {area:186}'a dön. {npc:6094} yapraklar ve şişeyle birlikte bir {item:159} ister: seninkini içtiysen teslim etmeden önce bu handaki {npc:6736}'den bir tane daha satın al."
+	["North-west from {area:259}, back to {area:186}. {npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "",
 
-	-- Step 74: Taming the Beast
+	-- Step 70: Taming the Beast
 	-- {item:15921} Taming Rod · {area:186} Dolanaar
 	-- plural, as words: Webwood Lurkers = {npc:1998} Webwood Lurker · Nightsaber Stalkers = {npc:2043} Nightsaber Stalker · Strigid Screechers = {npc:1996} Strigid Screecher
 	["Each of Dazalar's quests comes with a {item:15921} for the beast he names, and the rod goes back to him in {area:186}. Webwood Lurkers creep around the village, Nightsaber Stalkers and Strigid Screechers roam the woods south of it."] = "Dazalar'ın her görevinde, adını verdiği hayvan için sana bir {item:15921} verilir; çubuk {area:186} köyünde ona geri gider. Webwood Lurkers köyün çevresinde sürünür, Nightsaber Stalkers ve Strigid Screechers köyün güneyindeki ormanlarda dolaşır.",
@@ -473,27 +459,52 @@ return {
 	-- {npc:4146} Jocaste · {zone:1457} Darnassus
 	["{npc:4146} in {zone:1457} takes it"] = "{zone:1457}'taki {npc:4146} teslim alır",
 
-	-- Step 75: Sentinel Eralya Leafshadow
-	-- {area:186} Dolanaar · {zone:1457} Darnassus
-	["Take the road north-west from {area:186} again; she still lies beside it, on the way to {zone:1457}."] = "{area:186}'dan yine kuzeybatıya giden yolu izle; o hâlâ yolun kenarında, {zone:1457} yolunun üzerinde yatıyor.",
+	-- Step 71: Ursal the Mauler
+	-- {area:186} Dolanaar · {area:478} Pools of Arlithrien
+	-- was: ["South-west from {area:259}, past the {area:478}: Ursal prowls the far south of the island.\nCareful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal."] = "{area:259}'ten güneybatıya, {area:478}'i geçerek git: Ursal adanın en güneyinde dolaşır.\nDikkat: kampta 9-11. seviye civarında kalabalık bir Gnarlpine grubu birbirine yakın durur, bu yüzden birkaçını birden çekmek kolaydır. Ursal ile dövüşmeden önce onları teker teker hallet."
+	["South-west from {area:186}, past the {area:478}: Ursal prowls the far south of the island.\nCareful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal."] = "",
 
-	-- Step 76: Into Darnassus
+	-- Step 72: Dolanaar
+	-- {area:186} Dolanaar · {zone:1457} Darnassus
+	["North-east from Ursal's den back to {area:186}: hand in Ursal before heading west toward {zone:1457}."] = "",
+
+	-- Step 73: Sentinel Eralya Leafshadow
+	-- {area:186} Dolanaar · {area:264} Oracle Glade
+	["Take the road north-west from {area:186}; she still lies beside it, where the path turns north to the {area:264}."] = "",
+
+	-- Step 74: Lady Sathrah
+	-- {area:264} Oracle Glade · {area:266} Wellspring Lake · {npc:7319} Lady Sathrah
+	["North from Eralya back past the {area:264} along the island's northern edge by {area:266}, where {npc:7319}, a level 12 spider, lurks."] = "",
+
+	-- Step 75: Witchmother Arysa
+	-- {npc:272046} Witchmother Arysa
+	-- plural, as words: Bloodfeather Matriarchs = {npc:2021} Bloodfeather Matriarch
+	["On the way back south to the glade: {npc:272046} (level 12) flies on the slopes north-west of the moonwell, among Bloodfeather Matriarchs (11). Pull the harpies around her first."] = "Güneye, açıklığa dönerken: {npc:272046} (12. seviye), ay kuyusunun kuzeybatısındaki yamaçlarda Bloodfeather Matriarchs (11) arasında uçar. Önce etrafındaki harpileri çek.",
+
+	-- Step 76: Sentinel Arynia again
+	["Sentinel Arynia again"] = "Yine Sentinel Arynia",
+	-- {object:673378} Oracle Tree Bark
+	["{object:673378}, just west of the moonwell"] = "{object:673378}, ay kuyusunun hemen batısında",
+	-- {object:673378} Oracle Tree Bark · {zone:1457} Darnassus
+	["the same {object:673378}: Fandral in {zone:1457} takes it"] = "aynı {object:673378}: {zone:1457}'taki Fandral teslim alır",
+
+	-- Step 77: Into Darnassus
 	-- {area:1657} Darnassus
 	["Into {area:1657}"] = "{area:1657} şehrine",
 	-- {npc:4241} Mydrannul · {area:1659} Craftsmen's Terrace
 	["{npc:4241}, on the {area:1659} just inside the city"] = "{npc:4241}, şehrin hemen girişindeki {area:1659}'te",
 
-	-- Step 78: Elanaria
+	-- Step 79: Elanaria
 	-- {quest:1684} Elanaria · {area:1660} Warrior's Terrace
 	["{quest:1684} stands on the {area:1660}, just inside the city."] = "{quest:1684}, şehrin hemen girişindeki {area:1660}'te durur.",
 
-	-- Step 79: Vorlus Vilehoof
+	-- Step 80: Vorlus Vilehoof
 	-- {quest:1683} Vorlus Vilehoof · {area:736} Ban'ethil Hollow · {quest:1684} Elanaria
 	["Back out of the city gate and east along the road: {quest:1683} stands south of it, by {area:736}. Bring his horn back to {quest:1684}."] = "Şehir kapısından yeniden çık ve yol boyunca doğuya git: {quest:1683} yolun güneyinde, {area:736} yanında durur. Boynuzunu {quest:1684}'ya geri getir.",
 	-- {area:736} Ban'ethil Hollow
 	["East from the city gate to {area:736}"] = "Şehir kapısından doğuya, {area:736}'ya",
 
-	-- Step 81: Darnassus
+	-- Step 82: Darnassus
 	-- {area:1657} Darnassus · {item:279378} Lunar Pendant · {area:1659} Craftsmen's Terrace · {area:3425} Cenarion Hold · {npc:4241} Mydrannul · {npc:3516} Arch Druid Fandral Staghelm · {area:1658} Cenarion Enclave · {quest:922} Rellian Greenspyre · {npc:4092} Lariia · {npc:7999} Tyrande Whisperwind · {npc:7313} Priestess A'moora · {npc:8396} Sentinel Dalia Sunblade
 	["Follow the road west into {area:1657} and use the {item:279378} at the inn on the {area:1659} and at the tunnel mouth below {area:3425} for the last two owls. {npc:4241} stands on the {area:1659} just inside the city. {npc:3516} is in the {area:1658} at the north end of the city, {quest:922} just south of it; {npc:4092}, {npc:7999}, {npc:7313} and {npc:8396} are in the Temple of the Moon at the south end."] = "Yolu batıya takip ederek {area:1657}'a gir ve son iki baykuş için {item:279378}'ı {area:1659}'teki handa ve {area:3425}'un aşağısındaki tünel ağzında kullan. {npc:4241}, şehrin hemen girişindeki {area:1659}'te durur. {npc:3516} şehrin kuzey ucundaki {area:1658}'de, {quest:922} onun hemen güneyindedir; {npc:4092}, {npc:7999}, {npc:7313} ve {npc:8396} güney uçtaki Temple of the Moon'dadır.",
 	-- {npc:4088} Elanaria · {area:1660} Warrior's Terrace · {spell:71} Defensive Stance
@@ -501,26 +512,26 @@ return {
 	-- {item:279378} Lunar Pendant · {area:1659} Craftsmen's Terrace
 	["{item:279378}: the inn on the {area:1659}"] = "{item:279378}: {area:1659}'teki han",
 
-	-- Step 82: Warrior trainer
+	-- Step 83: Warrior trainer
 	["Warrior trainer"] = "Warrior eğitmeni",
 	-- {area:1660} Warrior's Terrace · {quest:1684} Elanaria
 	["Level 12 spells while you're on the {area:1660}: the warrior trainers stand beside {quest:1684}."] = "{area:1660}'teyken 12. seviye büyüleri: Warrior eğitmenleri {quest:1684}'nın yanında durur.",
 
-	-- Step 84: Darnassus
+	-- Step 85: Darnassus
 	-- {npc:3516} Arch Druid Fandral Staghelm · {area:1658} Cenarion Enclave
 	["{npc:3516}, in the {area:1658}"] = "{npc:3516}, {area:1658}'de",
 
-	-- Step 85: Cenarion Enclave
+	-- Step 86: Cenarion Enclave
 	-- {npc:4146} Jocaste · {area:1658} Cenarion Enclave · {spell:5149} Beast Training
 	["{npc:4146}, in the {area:1658}: {spell:5149}"] = "{npc:4146}, {area:1658}'de: {spell:5149}",
 
-	-- Step 86: Cenarion Enclave trainers
+	-- Step 87: Cenarion Enclave trainers
 	-- {area:1658} Cenarion Enclave
 	["{area:1658} trainers"] = "{area:1658} eğitmenleri",
 	-- {area:1658} Cenarion Enclave
 	["Level 12 spells while you're in the {area:1658}: the hunter, rogue and druid trainers all stand in it."] = "{area:1658}'deyken 12. seviye büyüleri: Hunter, Rogue ve Druid eğitmenlerinin hepsi oradadır.",
 
-	-- Step 88: Cenarion Enclave
+	-- Step 89: Cenarion Enclave
 	-- {npc:4217} Mathrengyl Bearwalker · {area:1658} Cenarion Enclave
 	["{npc:4217}, in the {area:1658}"] = "{npc:4217}, {area:1658}'de",
 	-- {area:3425} Cenarion Hold
@@ -534,45 +545,45 @@ return {
 	-- {npc:11401} Priestess Alathea
 	["{npc:11401}, in the Temple of the Moon: Starshards"] = "{npc:11401}, Temple of the Moon'da: Starshards",
 
-	-- Step 89: Priest trainer
+	-- Step 90: Priest trainer
 	["Priest trainer"] = "Priest eğitmeni",
 	-- {npc:11401} Priestess Alathea
 	["Level 12 spells while you're in the Temple of the Moon: the priest trainers stand beside {npc:11401}."] = "Temple of the Moon'dayken 12. seviye büyüleri: Priest eğitmenleri {npc:11401}'nın yanında durur.",
 
-	-- Step 90: Ilyenia Moonfire
+	-- Step 91: Ilyenia Moonfire
 	-- {npc:11866} Ilyenia Moonfire · {area:1660} Warrior's Terrace
 	["While you're here: learn Staves from {npc:11866} ({area:1660}, 10 silver); a Hunter's melee weapon is mostly its stats, and two-handers carry the most."] = "Buradayken: {npc:11866}'dan Staves öğren ({area:1660}, 10 gümüş); bir Hunter'ın yakın dövüş silahında asıl önemli olan statlarıdır ve en çok stat iki elli silahlarda bulunur.",
 
-	-- Step 91: Ilyenia Moonfire
+	-- Step 92: Ilyenia Moonfire
 	-- {npc:11866} Ilyenia Moonfire · {area:1660} Warrior's Terrace
 	["While you're here: learn Staves from {npc:11866} ({area:1660}, 10 silver); a staff carries more spell stats than a one-hander while you level."] = "Buradayken: {npc:11866}'dan Staves öğren ({area:1660}, 10 gümüş); seviye atlarken bir asa, tek elli bir silahtan daha fazla büyü statı taşır.",
 
-	-- Step 94: Alanna Raveneye
+	-- Step 95: Alanna Raveneye
 	-- {npc:3606} Alanna Raveneye · {quest:97940} Camping 101: Enchanting
 	["{npc:3606}, north of the city: {quest:97940}"] = "{npc:3606}, şehrin kuzeyinde: {quest:97940}",
 
-	-- Step 95: Portal to Teldrassil
+	-- Step 96: Portal to Teldrassil
 	-- {quest:940} Teldrassil
 	["Portal to {quest:940}"] = "{quest:940}'e giden portal",
 
-	-- Step 96: Rut'theran Village
+	-- Step 97: Rut'theran Village
 	-- {area:702} Rut'theran Village · {npc:10118} Nessa Shadowsong · {npc:3838} Vesprystus · {quest:6342} Flight to Auberdine · {area:442} Auberdine · {npc:4200} Laird
 	["Take the portal down to {area:702}. {npc:10118} stands on the dock, {npc:3838} by the hippogryphs. Once you have {quest:6342}, talk to {npc:3838} again and choose the flight to {area:442}: it is free and lands beside {npc:4200}. If the flight map opens instead, close it and talk to him again holding Shift."] = "Portaldan aşağı, {area:702} köyüne in. {npc:10118} iskelede, {npc:3838} hipogriflerin yanında durur. {quest:6342} görevini aldıktan sonra {npc:3838} ile yeniden konuş ve {area:442}'a uçuşu seç: ücretsizdir ve {npc:4200}'in yanına iner. Bunun yerine uçuş haritası açılırsa onu kapat ve Shift'i basılı tutarak onunla yeniden konuş.",
 	-- {npc:3838} Vesprystus · {quest:6342} Flight to Auberdine
 	["talk to {npc:3838} again: free with {quest:6342}"] = "{npc:3838} ile yeniden konuş: {quest:6342} ile ücretsiz",
 
-	-- Step 97: Auberdine
+	-- Step 98: Auberdine
 	-- {npc:3841} Caylais Moonfeather · {npc:4200} Laird
 	["Learn the flight path from {npc:3841} where you land. {npc:4200}'s fish stall is just north of her, by the docks.\nThe boat docks west of the village. The flight master stands on the hill south of the inn; the quest givers are spread along the main street."] = "İndiğin yerde {npc:3841}'dan uçuş noktasını öğren. {npc:4200}'in balık tezgâhı onun hemen kuzeyinde, iskelelerin yanındadır.\nGemi köyün batısına yanaşır. Uçuş ustası hanın güneyindeki tepede durur; görev verenler ana cadde boyunca dağılmıştır.",
 	["The WANTED poster outside the inn"] = "Hanın önündeki WANTED afişi",
 	-- {npc:3666} Wizbang Cranktoggle
 	["{npc:3666}, upstairs in the inn: take the stairs inside, the arrow cannot tell the floors apart"] = "{npc:3666}, hanın üst katında: içerideki merdiveni kullan, ok katları ayırt edemez",
 
-	-- Step 98: Return to Nessa
+	-- Step 99: Return to Nessa
 	-- {area:702} Rut'theran Village · {npc:3841} Caylais Moonfeather · {item:16263} Laird's Response · {npc:10118} Nessa Shadowsong · {area:442} Auberdine
 	["Fly back to {area:702} from {npc:3841}, hand {item:16263} to {npc:10118} on the dock, then fly back to {area:442}."] = "{npc:3841}'dan {area:702} köyüne geri uç, iskeledeki {npc:10118}'a {item:16263}'u ver, sonra {area:442}'a geri uç.",
 
-	-- Step 99: The Long Wash
+	-- Step 100: The Long Wash
 	-- {quest:983} Buzzbox 827 · {object:175207} Beached Sea Creature
 	-- plural, as words: Tide Crawlers = {npc:2232} Tide Crawler · Darkshore Threshers = {npc:2185} Darkshore Thresher
 	["Tide Crawlers scuttle along the shore below the village; {quest:983} stands on the beach just south of the docks. Darkshore Threshers swim in the shallows. The {object:175207} lies on the shore just south of the village."] = "Tide Crawler'lar köyün altındaki kıyı boyunca koşuşturur; {quest:983} rıhtımların hemen güneyindeki sahilde durur. Darkshore Thresher'lar sığ sularda yüzer. {object:175207} köyün hemen güneyindeki kıyıda yatar.",
@@ -582,17 +593,17 @@ return {
 	-- plural, as words: Thresher Eyes = {item:5412} Thresher Eye
 	["{quest:983}: Thresher Eyes, on the {zone:1439} guide's first beach stop"] = "{quest:983}: Thresher Eyes, {zone:1439} rehberinin ilk sahil durağında",
 
-	-- Step 100: Auberdine
+	-- Step 101: Auberdine
 	-- {npc:3649} Thundris Windweaver
 	["{npc:3649}, north end of the village"] = "{npc:3649}, köyün kuzey ucu",
 
-	-- Step 101: Gubber Blump
+	-- Step 102: Gubber Blump
 	-- {npc:10216} Gubber Blump · {item:12238} Darkshore Grouper
 	["Fishers only: {npc:10216} stands on the pier. His {item:12238} is fished from the pier itself."] = "Yalnızca Fishing yapanlar için: {npc:10216} iskelede durur. İstediği {item:12238} doğrudan iskeleden tutulur.",
 	-- {npc:10216} Gubber Blump
 	["{npc:10216}, on the pier"] = "{npc:10216}, iskelede",
 
-	-- Step 102: Moonglade
+	-- Step 103: Moonglade
 	-- {spell:18960} Teleport: Moonglade · {npc:11802} Dendrite Starblaze · {area:2361} Nighthaven · {quest:5929} Great Bear Spirit · {area:493} Moonglade · {npc:10897} Sindrayl · {npc:11800} Silva Fil'naveth · {area:702} Rut'theran Village
 	["Cast {spell:18960}. {npc:11802} is in {area:2361}; the {quest:5929} sits in the woods to the north-west. Learn {area:493}'s flight path from {npc:10897}, south of the lake, for later trips. Then {npc:11800} in {area:2361} flies Druids straight to {area:702} from her gossip: hers is no flight path to learn. {npc:11802} stands upstairs in his building: go up inside, the arrow cannot tell the floors apart."] = "{spell:18960} kullan. {npc:11802} {area:2361}'dadır; {quest:5929} kuzeybatıdaki ormandadır. Sonraki yolculuklar için gölün güneyindeki {npc:10897}'den {area:493}'in uçuş noktasını öğren. Ardından {area:2361}'daki {npc:11800}, konuşma seçeneğiyle Druid'leri doğrudan {area:702} köyüne uçurur: onunki öğrenilecek bir uçuş noktası değildir. {npc:11802} binasının üst katında durur: içeriden yukarı çık, ok katları ayırt edemez.",
 	-- {spell:18960} Teleport: Moonglade
@@ -600,33 +611,45 @@ return {
 	-- {quest:5929} Great Bear Spirit
 	["Speak with the {quest:5929}"] = "{quest:5929} ile konuş",
 
-	-- Step 103: Back to Darnassus
+	-- Step 104: Back to Darnassus
 	-- {npc:10118} Nessa Shadowsong · {npc:4217} Mathrengyl Bearwalker · {area:1658} Cenarion Enclave
 	["{npc:10118} stands on the Rut'theran dock where you land. Then take the portal up to {npc:4217} in the {area:1658}."] = "{npc:10118}, indiğin yerde, Rut'theran iskelesinde durur. Sonra portaldan yukarı çıkıp {area:1658}'deki {npc:4217}'a git.",
 
-	-- Step 106: Rut'theran Village flight master
+	-- Step 107: Rut'theran Village flight master
 	-- {area:702} Rut'theran Village
 	["{area:702} flight master"] = "{area:702} uçuş ustası",
 	-- {zone:1457} Darnassus
 	["Take the portal down from {zone:1457} to the hippogryphs."] = "{zone:1457}'tan portalla aşağı, hipogriflere in.",
 
-	-- Step 107: The Moonkin Stone
+	-- Step 108: The Moonkin Stone
 	-- {object:177525} Moonkin Stone
 	["The {object:177525}"] = "{object:177525}",
 	-- {object:177525} Moonkin Stone · {area:442} Auberdine · {item:15208} Cenarion Moondust
 	["The {object:177525} stands in the hills just east of {area:442}. The {item:15208} calls Lunaclaw there, and her spirit appears once she is defeated."] = "{object:177525}, {area:442} kasabasının hemen doğusundaki tepelerde duruyor. {item:15208} Lunaclaw'u oraya çağırır; o yenilince ruhu ortaya çıkar.",
 
-	-- Step 108: Auberdine flight master
+	-- Step 109: Auberdine flight master
 	-- {area:442} Auberdine
 	["{area:442} flight master"] = "{area:442} uçuş ustası",
 
-	-- Step 109: Body and Heart
+	-- Step 110: Body and Heart
 	-- {area:702} Rut'theran Village · {npc:4217} Mathrengyl Bearwalker · {area:442} Auberdine
 	["Fly to {area:702} once more and take the portal up to {npc:4217}, then fly back to {area:442}."] = "Bir kez daha {area:702} köyüne uç ve portaldan yukarı, {npc:4217}'a git, sonra {area:442}'a geri uç.",
 
-	-- Step 110: Back to Auberdine
+	-- Step 111: Back to Auberdine
 	-- {area:442} Auberdine
 	["Back to {area:442}"] = "{area:442}'a dön",
 	-- {area:702} Rut'theran Village
 	["Take the portal down to the hippogryphs at {area:702}."] = "Portaldan aşağı, {area:702} köyündeki hipogriflere in.",
+
+	-- No longer in the guide (its English changed or it went away): reuse or delete.
+	-- ["East along the road to {area:186}."] = "Yol boyunca doğuya, {area:186}'a git.",
+	-- ["Grells (level 2-3) carry {item:3297} in the woods west of the tree, by the totems. The {npc:1989} further north are level 3-4: the Grells by the totems are enough."] = "Grells (2-3. seviye), ağacın batısındaki ormanda, totemlerin yanında {item:3297} taşır. Daha kuzeydeki {npc:1989} 3-4. seviyededir: totemlerin yanındaki Grells yeterlidir.",
+	-- ["North-east from Ursal's den, back to {area:186}. {npc:6094} takes a {item:159} with the fronds and the vial: if you drank yours, buy another from {npc:6736} in this inn before you hand in."] = "Ursal'ın ininden kuzeydoğuya, {area:186}'a dön. {npc:6094} yapraklar ve şişeyle birlikte bir {item:159} ister: seninkini içtiysen teslim etmeden önce bu handaki {npc:6736}'den bir tane daha satın al.",
+	-- ["South-east of Dolanaar, to {npc:2080}. Lasher Sproutlings wander around him on the shore."] = "Dolanaar'ın güneydoğusuna, {npc:2080}'a git. Kıyıda çevresinde Lasher Sproutlings dolaşır.",
+	-- ["South-west from {area:259}, past the {area:478}: Ursal prowls the far south of the island.\nCareful: Gnarlpine of roughly level 9-11 crowd the camp and sit close together, so it is easy to pull several at once. Take them on singly before you engage Ursal."] = "{area:259}'ten güneybatıya, {area:478}'i geçerek git: Ursal adanın en güneyinde dolaşır.\nDikkat: kampta 9-11. seviye civarında kalabalık bir Gnarlpine grubu birbirine yakın durur, bu yüzden birkaçını birden çekmek kolaydır. Ursal ile dövüşmeden önce onları teker teker hallet.",
+	-- ["Take the road north-west from {area:186} again; she still lies beside it, on the way to {zone:1457}."] = "{area:186}'dan yine kuzeybatıya giden yolu izle; o hâlâ yolun kenarında, {zone:1457} yolunun üzerinde yatıyor.",
+	-- ["The road west to the {area:264} runs through {area:186}: hand {npc:3567} the jewel on the way."] = "Batıya, {area:264}'e giden yol {area:186}'dan geçer: yolda mücevheri {npc:3567}'a ver.",
+	-- ["The {object:6752} grows at the glade's north end, on the way: then north along the island's northern edge by {area:266}, {npc:7319}, a level 12 spider, lurks."] = "{object:6752} yol üzerinde, açıklığın kuzey ucunda yetişir: sonra kuzeye, adanın kuzey kenarı boyunca {area:266} yanına git; 12. seviye bir örümcek olan {npc:7319} orada pusuda bekler.",
+	-- ["Young Nightsabers and Young Thistle Boars (level 1-2) roam around {area:256}: start with them. The Gnarlpine Totems stand in the woods west of the tree, where the Grells (2-3) roam: take them once the beasts are done."] = "Young Nightsabers ve Young Thistle Boars (1-2. seviye) {area:256} çevresinde dolaşır: onlarla başla. Gnarlpine Totems, ağacın batısındaki ormanda, Grells (2-3) yaratıklarının dolaştığı yerde durur: hayvanlarla işin bitince onlara geç.",
+	-- ["{npc:272034} and {npc:272044} (level 10) fly just west of the moonwell. {npc:272046} (12) waits further north for the walk back from {npc:7319}."] = "{npc:272034} ve {npc:272044} (10. seviye), ay kuyusunun hemen batısında uçar. {npc:272046} (12) daha kuzeyde; onu {npc:7319}'dan dönerken halledersin.",
 }

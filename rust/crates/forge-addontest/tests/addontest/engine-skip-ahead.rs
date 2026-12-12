@@ -63,9 +63,9 @@ w.onQuest(5741, { { required = 1, fulfilled = 1 } })
 w.onQuest(92432, {  })"#;
 	for reload in [false, true] {
 		let out = place("Alliance", "forever/alliance/30-40/04b-stranglethorn-vale", before, reload);
-		// Its flight and the road into the jungle are hidden vias (#4467) and Clerk Daltry is not this player's: the
-		// placement keeps the guide's opening, the Rebel Camp, the first stop with work.
-		assert_eq!(out["live"], "Rebel Camp", "reload {reload}: {out}");
+		// Stormwind class training now opens the guide before the flight to Darkshire (hidden via, #4467): the
+		// placement keeps that opening stop instead of skipping ahead into Stranglethorn.
+		assert_eq!(out["live"], "Class training", "reload {reload}: {out}");
 	}
 }
 

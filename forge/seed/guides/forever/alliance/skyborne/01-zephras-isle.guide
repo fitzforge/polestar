@@ -135,49 +135,57 @@ step Raan Wildwind
 
 step Camping 101: Alchemy
   when skill Alchemy 1
+  when !knows 1230564
   tip Nyassa Swiftdraught takes it once your Alchemy skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97963                                -- Raan Wildwind: for Nyassa Swiftdraught
 
 step Camping 101: Blacksmithing
   when skill Blacksmithing 1
+  when !knows 1230171
   tip Aedi Thriceforged takes it once your Blacksmithing skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97964                                -- Raan Wildwind: for Aedi Thriceforged
 
 step Camping 101: First Aid
   when skill "First Aid" 1
+  when !knows 1230117
   tip Naleeia Tattermend takes it once your First Aid skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97965                                -- Raan Wildwind: for Naleeia Tattermend
 
 step Camping 101: Fishing
   when skill Fishing 1
+  when !knows 1229745
   tip Fenn Fairweather takes it once your Fishing skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97967                                -- Raan Wildwind: for Fenn Fairweather
 
 step Camping 101: Leatherworking
   when skill Leatherworking 1
+  when !knows 1229432
   tip Indari Sunseam takes it once your Leatherworking skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97969                                -- Raan Wildwind: for Indari Sunseam
 
 step Camping 101: Mining
   when skill Mining 1
+  when !knows 1230161
   tip Messana Crestwind takes it once your Mining skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97970                                -- Raan Wildwind: for Messana Crestwind
 
 step Camping 101: Skinning
   when skill Skinning 1
+  when !knows 1229517
   tip Mendalass Tattermend takes it once your Skinning skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97971                                -- Raan Wildwind: for Mendalass Tattermend
 
 step Camping 101: Tailoring
   when skill Tailoring 1
+  when !knows 1263425
   tip Taleen Shimmerthread takes it once your Tailoring skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 97973                                -- Raan Wildwind: for Taleen Shimmerthread
 
 step Camping 101: Enchanting
   when skill Enchanting 1
+  when !knows 1230643
   tip Nasalanna Windsinger takes it once your Enchanting skill is 20: gather or craft until then, the guide carries on meanwhile.
   accept 98286                                -- Raan Wildwind: for Nasalanna Windsinger
-
 step Camping 101: Herbalism
   when skill Herbalism 1
   when !knows 1229705
@@ -775,7 +783,7 @@ step Woo Ping
 step Stormwind City
   only Druid
   zone Stormwind City
-  goto 20.9,55.5 "Stormwind City"
+  goto 20.9,55.5 "Sheldras Moontree"
 
 step Sheldras Moontree
   only Druid
@@ -794,7 +802,7 @@ step Druid trainer
 step Stormwind City
   only Mage
   zone Stormwind City
-  goto 38.6,79.3 "Stormwind City"
+  goto 38.6,79.3 "Jennea Cannon"
 
 step Jennea Cannon
   only Mage
@@ -811,4 +819,4 @@ step Mirror Lake
 
 step Westfall
   zone Westfall
-  goto 59.9,19.4 "Westfall"
+  goto 59.9,19.4 "The Jansen Stead"
