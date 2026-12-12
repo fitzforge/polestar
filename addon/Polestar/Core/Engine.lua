@@ -20536,8 +20536,10 @@ function Own.hereTabOf(id, item)
 end
 
 -- The places of goal's item at most `top` levels up, as a list (the goal's candidates, else the goal), and the
--- creatures that drop it there (Own.hereNpcsOf's with the candidates'), or nil.
+-- creatures that drop it there (Own.hereNpcsOf's with the candidates'), or nil. An inside-instance collect
+-- goal's map/x/y point only at its entrance door (#5844), so leave it out of outdoor While-here lines.
 function Own.hereTabWhere(goal, top)
+	if goal.inside then return nil end
 	local where, npcs = {}, {}
 	local function level(p)
 		local l = p.lvl
@@ -20552,6 +20554,13 @@ function Own.hereTabWhere(goal, top)
 			end
 		end
 	elseif goal.map and goal.x and goal.y and level(goal) then
+		local X = ns.Codex
+		if (goal.npc or goal.fromId or goal.object) and X and X.IsLoaded and X.IsLoaded() then
+			local rec = (goal.npc and X.Npc and X.Npc(goal.npc))
+				or (goal.fromKind == "npc" and goal.fromId and X.Npc and X.Npc(goal.fromId))
+				or ((goal.object or (goal.fromKind == "object" and goal.fromId)) and X.Object and X.Object(goal.object or goal.fromId))
+			if rec and rec.instance then return nil end
+		end
 		where[1] = goal
 		for _, id in ipairs(Own.hereNpcsOf(goal) or NONE) do npcs[#npcs + 1] = id end
 	end

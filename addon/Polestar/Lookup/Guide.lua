@@ -905,8 +905,10 @@ local function questStep(q, from, isTarget, opts)
 					if o.map and o.x and o.y then s = o end
 					made[#made + 1] = madeLine(o.id, name)
 				end
-				goals[#goals + 1] = spawnSpots(at(itemFrom({ t = "collect", item = o.id, itemName = name,
+				local goal = spawnSpots(at(itemFrom({ t = "collect", item = o.id, itemName = name,
 					quest = not handIn and q.id or nil, oi = not handIn and oi or nil, count = count, title = q.title, group = eliteGroup(dropper) or eliteMark(o) }, o.id), s), spawns)
+				if source then goal.inside = true end
+				goals[#goals + 1] = goal
 			end
 		elseif o.type == "talk" and o.id then
 			-- Speak to an NPC (Hidden Enemies: Neeru Fireblade): the engine counts it by the
